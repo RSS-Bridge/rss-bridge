@@ -11,7 +11,8 @@ class DAVPanoramaBridge extends BridgeAbstract
 
     public function collectData()
     {
-        $dom = getSimpleHTMLDOM('https://www.alpenverein.de/panorama/');
+        $ttl = 24 * 60 * 60; // 1 day
+        $dom = getSimpleHTMLDOMCached('https://www.alpenverein.de/panorama/', $ttl);
         foreach ($dom->find('.editions-list article') as $li) {
             $a = $li->find('a', 0);
             $h2 = $a->find('h2', 0);
