@@ -82,14 +82,14 @@ class PornhubBridge extends BridgeAbstract
             $item['author'] = $this->getInput('q');
 
             // Title
-            $title = $element->find('a', 0)->getAttribute('title');
+            $title = $element->find('img', 0)->getAttribute('alt');
             if (is_null($title)) {
                 continue;
             }
             $item['title'] = $title;
 
             // Url
-            $url = $element->find('a', 0)->href;
+            $url = $element->find('a.linkVideoThumb', 0)->href;
             $item['uri'] = 'https://www.pornhub.com' . $url;
 
             // Duration
