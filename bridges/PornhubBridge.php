@@ -93,7 +93,7 @@ class PornhubBridge extends BridgeAbstract
             $item['uri'] = 'https://www.pornhub.com' . $url;
 
             // Duration
-            $marker = $element->find('div.marker-overlays var', 0);
+            $marker = $element->find('div.marker-overlays var', 0) ?? $element->find('span[data-title="Video Duration"]', 0);
             $duration = $marker->innertext ?? '';
 
             // Content
