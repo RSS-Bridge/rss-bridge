@@ -336,6 +336,11 @@ final class Response
         }
     }
 
+    public function isOK(): bool
+    {
+        return $this->code === 200;
+    }
+
     public function getBody(): string
     {
         return $this->body;

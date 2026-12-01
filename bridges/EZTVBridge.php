@@ -87,12 +87,18 @@ class EZTVBridge extends BridgeAbstract
 
     protected function getEztvUri()
     {
-        $html = getSimpleHTMLDom(self::URI);
-        $urls = $html->find('a.domainLink');
-        foreach ($urls as $url) {
-            $headers = get_headers($url->href);
-            if (substr($headers[0], 9, 3) === '200') {
-                return $url->href;
+        $html = getSimpleHTMLDom('https://eztvstatus.org/');
+
+        $links = $html->find('a.domainLink');
+        foreach ($links as $link) {
+            try {
+                $url = $link->href;
+                $response = getContents($url, [], [], true);
+                if ($response->isOK()) {
+                    return $url;
+                }
+            } catch (HttpException $e) {
+                // pass
             }
         }
         throw new Exception('No valid EZTV URI available');
