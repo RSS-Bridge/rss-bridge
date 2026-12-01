@@ -58,7 +58,8 @@ class IPBBridge extends FeedExpander
         try {
             $response = getContents($uri . '.xml', [], [], true);
             if ($response->isOK()) {
-                return $this->collectExpandableDatas($uri . '.xml');
+                $this->collectExpandableDatas($uri . '.xml');
+                return;
             }
         } catch (HttpException $e) {
             // pass
