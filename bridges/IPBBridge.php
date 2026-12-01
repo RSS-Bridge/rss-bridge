@@ -55,10 +55,14 @@ class IPBBridge extends FeedExpander
 
         // Forums might provide feeds, though that's optional *facepalm*
         // Let's check if there is a valid feed available
-        $headers = get_headers($uri . '.xml');
-
-        if ($headers[0] === 'HTTP/1.1 200 OK') { // Heureka! It's a valid feed!
-            return $this->collectExpandableDatas($uri . '.xml');
+        try {
+            $response = getContents($uri . '.xml', [], [], true);
+            if ($response->isOK()) {
+                $this->collectExpandableDatas($uri . '.xml');
+                return;
+            }
+        } catch (HttpException $e) {
+            // pass
         }
 
         // No valid feed, so do it the hard way

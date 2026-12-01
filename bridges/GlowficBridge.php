@@ -28,19 +28,25 @@ class GlowficBridge extends BridgeAbstract
     public function collectData()
     {
         $url = $this->getAPIURI();
-        $metadata = get_headers($url . '/replies', true);
-        $metadata['Last-Page'] = ceil($metadata['Total'] / $metadata['Per-Page']);
+
+        $response = getContents($url . '/replies', [], [], true);
+
+        $total = $response->getHeader('Total');
+        $perPage = $response->getHeader('Per-Page');
+
+        $lastPage = ceil($total / $perPage);
+
         if (
             !is_null($this->getInput('start_page')) &&
-            $this->getInput('start_page') < 1 && $metadata['Last-Page'] - $this->getInput('start_page') > 0
+            $this->getInput('start_page') < 1 && $lastPage - $this->getInput('start_page') > 0
         ) {
-            $first_page = $metadata['Last-Page'] - $this->getInput('start_page');
-        } elseif (!is_null($this->getInput('start_page')) && $this->getInput('start_page') <= $metadata['Last-Page']) {
+            $first_page = $lastPage - $this->getInput('start_page');
+        } elseif (!is_null($this->getInput('start_page')) && $this->getInput('start_page') <= $lastPage) {
             $first_page = $this->getInput('start_page');
         } else {
             $first_page = 1;
         }
-        for ($page_offset = $first_page; $page_offset <= $metadata['Last-Page']; $page_offset++) {
+        for ($page_offset = $first_page; $page_offset <= $lastPage; $page_offset++) {
             $jsonContents = getContents($url . '/replies?page=' . $page_offset);
             $replies = json_decode($jsonContents);
             foreach ($replies as $reply) {

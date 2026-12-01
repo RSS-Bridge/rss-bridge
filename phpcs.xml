@@ -41,6 +41,7 @@
         <element key="sizeof" value="count"/>
         <element key="sleep" value="" />
         <element key="usleep" value="" />
+        <element key="get_headers" value="getContents" />
         <element key="returnClientError" value="throwClientException"/>
         <element key="returnServerError" value="throwServerException"/>
       </property>
