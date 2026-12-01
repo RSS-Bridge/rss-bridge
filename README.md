@@ -287,6 +287,7 @@ Browse http://localhost:3000/
 [![Deploy on Pethost](https://pethost.dev/button.svg)](https://pethost.dev/templates/rss-bridge/)
 [![Deploy on Podway](https://podway.io/img/deploy-on-podway.svg)](https://podway.io/start?app=rss-bridge&ref=docs-rss-bridge)
 [![Deploy on Cottage](https://cottage.host/badge.svg)](https://cottage.host/deploy/rss-bridge)
+[![Self-host on Simafri](https://www.simafri.com/assets/img/self-host-on-simafri.svg)](https://www.simafri.com/en/guides/self-host-rss-bridge/)
 
 The Heroku quick deploy currently does not work. It might work if you fork this repo and
 modify the `repository` in `scalingo.json`. See https://github.com/RSS-Bridge/rss-bridge/issues/2688
