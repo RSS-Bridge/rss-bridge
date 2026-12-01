@@ -3,7 +3,7 @@
 class JustWatchBridge extends BridgeAbstract
 {
     const NAME = 'JustWatch';
-    const URI = 'https://justwatch.com';
+    const URI = 'https://www.justwatch.com';
     const DESCRIPTION = 'Returns latest releases on Streaming Platforms.';
     const MAINTAINER = 'Bocki';
     const CACHE_TIMEOUT = 3600;
