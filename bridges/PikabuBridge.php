@@ -4,7 +4,7 @@ class PikabuBridge extends BridgeAbstract
 {
     const NAME = 'Пикабу';
     const URI = 'https://pikabu.ru';
-    const DESCRIPTION = 'Выводит посты по тегу, сообществу или пользователю';
+    const DESCRIPTION = 'Посты Пикабу по тегу, сообществу, пользователю или теме';
     const MAINTAINER = 'em92';
 
     // tag pages have no separate "hot" order, /tag/<tag>/hot returns the same posts as "new",
@@ -59,6 +59,23 @@ class PikabuBridge extends BridgeAbstract
                 ],
                 'defaultValue' => 'time',
             ]
+        ],
+        'По теме' => [
+            'theme' => [
+                'name' => 'Тема',
+                'exampleValue' => 'animals',
+                'required' => true
+            ],
+            'filter' => [
+                'name' => 'Фильтр',
+                'type' => 'list',
+                'values' => [
+                    'Горячее' => 'hot',
+                    'Свежее' => 'new',
+                    'Лучшее' => 'best',
+                ],
+                'defaultValue' => 'hot',
+            ]
         ]
     ];
 
@@ -66,6 +83,15 @@ class PikabuBridge extends BridgeAbstract
 
     public function getURI()
     {
+        // theme pages select the order with a query parameter instead of a path
+        if ($this->getInput('theme')) {
+            $uri = self::URI . '/themes/' . rawurlencode($this->getInput('theme'));
+            if ($this->getInput('filter') != 'hot') {
+                $uri .= '?feed=' . rawurlencode($this->getInput('filter'));
+            }
+            return $uri;
+        }
+
         if ($this->getInput('tag')) {
             $uri = self::URI . '/tag/' . rawurlencode($this->getInput('tag'));
             $default_filter = 'new';
@@ -103,7 +129,9 @@ class PikabuBridge extends BridgeAbstract
     public function collectData()
     {
         $text_html = $this->getContentsFollowingRedirects($this->getURI());
-        $text_html = iconv('windows-1251', 'utf-8', $text_html);
+        // pages may contain stray UTF-8 bytes (e.g. in the footer of theme pages),
+        // iconv() fails on them, while mb_convert_encoding() replaces them
+        $text_html = mb_convert_encoding($text_html, 'UTF-8', 'Windows-1251');
         $html = str_get_html($text_html);
 
         $this->title = $html->find('title', 0)->innertext;
