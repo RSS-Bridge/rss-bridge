@@ -40,7 +40,7 @@ class PikabuBridge extends BridgeAbstract
                     'Горячее' => 'hot',
                     'Лучшее' => 'best',
                 ],
-                'defaultValue' => 'hot',
+                'defaultValue' => 'new',
             ]
         ],
         'По пользователю' => [
