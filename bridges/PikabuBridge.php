@@ -7,16 +7,8 @@ class PikabuBridge extends BridgeAbstract
     const DESCRIPTION = 'Выводит посты по тегу, сообществу или пользователю';
     const MAINTAINER = 'em92';
 
-    const PARAMETERS_FILTER = [
-        'name' => 'Фильтр',
-        'type' => 'list',
-        'values' => [
-            'Горячее' => 'hot',
-            'Свежее' => 'new',
-        ],
-        'defaultValue' => 'hot',
-    ];
-
+    // tag pages have no separate "hot" order, /tag/<tag>/hot returns the same posts as "new",
+    // so old feeds with filter=hot fall back to the default
     const PARAMETERS = [
         'По тегу' => [
             'tag' => [
@@ -24,7 +16,15 @@ class PikabuBridge extends BridgeAbstract
                 'exampleValue' => 'it',
                 'required' => true
             ],
-            'filter' => self::PARAMETERS_FILTER
+            'filter' => [
+                'name' => 'Фильтр',
+                'type' => 'list',
+                'values' => [
+                    'Свежее' => 'new',
+                    'Лучшее' => 'best',
+                ],
+                'defaultValue' => 'new',
+            ]
         ],
         'По сообществу' => [
             'community' => [
@@ -32,13 +32,32 @@ class PikabuBridge extends BridgeAbstract
                 'exampleValue' => 'linux',
                 'required' => true
             ],
-            'filter' => self::PARAMETERS_FILTER
+            'filter' => [
+                'name' => 'Фильтр',
+                'type' => 'list',
+                'values' => [
+                    'Все посты' => 'new',
+                    'Горячее' => 'hot',
+                    'Лучшее' => 'best',
+                ],
+                'defaultValue' => 'hot',
+            ]
         ],
         'По пользователю' => [
             'user' => [
                 'name' => 'Пользователь',
                 'exampleValue' => 'admin',
                 'required' => true
+            ],
+            'filter' => [
+                'name' => 'Фильтр',
+                'type' => 'list',
+                'values' => [
+                    'По времени' => 'time',
+                    'По рейтингу' => 'rating',
+                    '[Моё]' => 'mine',
+                ],
+                'defaultValue' => 'time',
             ]
         ]
     ];
@@ -47,22 +66,24 @@ class PikabuBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if ($this->getInput('user')) {
-            return self::URI . '/@' . rawurlencode($this->getInput('user'));
-        } elseif ($this->getInput('tag') || $this->getInput('community')) {
-            if ($this->getInput('tag')) {
-                $uri = self::URI . '/tag/' . rawurlencode($this->getInput('tag'));
-            } else {
-                $uri = self::URI . '/community/' . rawurlencode($this->getInput('community'));
-            }
-            // "new" is the default page, other filters have their own path
-            if ($this->getInput('filter') != 'new') {
-                $uri .= '/' . rawurlencode($this->getInput('filter'));
-            }
-            return $uri;
+        if ($this->getInput('tag')) {
+            $uri = self::URI . '/tag/' . rawurlencode($this->getInput('tag'));
+            $default_filter = 'new';
+        } elseif ($this->getInput('community')) {
+            $uri = self::URI . '/community/' . rawurlencode($this->getInput('community'));
+            $default_filter = 'new';
+        } elseif ($this->getInput('user')) {
+            $uri = self::URI . '/@' . rawurlencode($this->getInput('user'));
+            $default_filter = 'time';
         } else {
             return parent::getURI();
         }
+
+        // the site's default order is the bare page, other orders have their own path
+        if ($this->getInput('filter') != $default_filter) {
+            $uri .= '/' . rawurlencode($this->getInput('filter'));
+        }
+        return $uri;
     }
 
     public function getIcon()
