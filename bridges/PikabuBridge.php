@@ -126,6 +126,61 @@ class PikabuBridge extends BridgeAbstract
         }
     }
 
+    public function detectParameters($url)
+    {
+        if (!in_array(parse_url($url, PHP_URL_HOST), ['pikabu.ru', 'www.pikabu.ru', 'm.pikabu.ru'])) {
+            return null;
+        }
+        $path = rtrim(rawurldecode(parse_url($url, PHP_URL_PATH) ?? ''), '/');
+        parse_str(parse_url($url, PHP_URL_QUERY) ?? '', $query);
+
+        if (preg_match('#^/tag/([^/]+)$#', $path, $matches)) {
+            if (($query['st'] ?? '') == '2') {
+                return ['context' => 'По тегу', 'tag' => $matches[1], 'filter' => 'best'];
+            }
+            return ['context' => 'По тегу', 'tag' => $matches[1], 'filter' => 'new'];
+        }
+        if (preg_match('#^/tag/([^/]+)/hot$#', $path, $matches)) {
+            // tag pages have no separate "hot" order
+            return ['context' => 'По тегу', 'tag' => $matches[1], 'filter' => 'new'];
+        }
+        if (preg_match('#^/tag/([^/]+)/best$#', $path, $matches)) {
+            return ['context' => 'По тегу', 'tag' => $matches[1], 'filter' => 'best'];
+        }
+
+        if (preg_match('#^/community/([^/]+)$#', $path, $matches)) {
+            return ['context' => 'По сообществу', 'community' => $matches[1], 'filter' => 'new'];
+        }
+        if (preg_match('#^/community/([^/]+)/hot$#', $path, $matches)) {
+            return ['context' => 'По сообществу', 'community' => $matches[1], 'filter' => 'hot'];
+        }
+        if (preg_match('#^/community/([^/]+)/best$#', $path, $matches)) {
+            return ['context' => 'По сообществу', 'community' => $matches[1], 'filter' => 'best'];
+        }
+
+        if (preg_match('#^/@([^/]+)$#', $path, $matches)) {
+            return ['context' => 'По пользователю', 'user' => $matches[1], 'filter' => 'time'];
+        }
+        if (preg_match('#^/@([^/]+)/rating$#', $path, $matches)) {
+            return ['context' => 'По пользователю', 'user' => $matches[1], 'filter' => 'rating'];
+        }
+        if (preg_match('#^/@([^/]+)/mine$#', $path, $matches)) {
+            return ['context' => 'По пользователю', 'user' => $matches[1], 'filter' => 'mine'];
+        }
+
+        if (preg_match('#^/themes/([^/]+)$#', $path, $matches)) {
+            if (($query['feed'] ?? '') == 'new') {
+                return ['context' => 'По теме', 'theme' => $matches[1], 'filter' => 'new'];
+            }
+            if (($query['feed'] ?? '') == 'best') {
+                return ['context' => 'По теме', 'theme' => $matches[1], 'filter' => 'best'];
+            }
+            return ['context' => 'По теме', 'theme' => $matches[1], 'filter' => 'hot'];
+        }
+
+        return null;
+    }
+
     public function collectData()
     {
         $text_html = $this->getContentsFollowingRedirects($this->getURI());
