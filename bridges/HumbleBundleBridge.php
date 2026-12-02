@@ -94,15 +94,10 @@ class HumbleBundleBridge extends BridgeAbstract
         return '<img src="' . htmlspecialchars($url, ENT_QUOTES) . '" alt="">';
     }
 
-    protected function fetchPage(string $uri): string
-    {
-        return getContents($uri);
-    }
-
     // Next.js embeds a stream of newline-delimited JSON records and byte-counted text records.
     private function readRows(string $uri): array
     {
-        $html = $this->fetchPage($uri);
+        $html = getContents($uri);
         $stream = '';
         $prefix = 'self.__next_f.push(';
         $offset = 0;
@@ -145,17 +140,20 @@ class HumbleBundleBridge extends BridgeAbstract
         return $rows;
     }
 
-    private function objectsWith(array $tree, string $key): iterable
+    private function objectsWith(array $tree, string $key): array
     {
         if (array_key_exists($key, $tree)) {
-            yield $tree;
-            return;
+            return [$tree];
         }
+        $matches = [];
         foreach ($tree as $child) {
             if (is_array($child)) {
-                yield from $this->objectsWith($child, $key);
+                foreach ($this->objectsWith($child, $key) as $match) {
+                    $matches[] = $match;
+                }
             }
         }
+        return $matches;
     }
 
     private function description($text, array $rows): string
