@@ -53,7 +53,8 @@ class PikabuBridge extends BridgeAbstract
             return self::URI . '/@' . rawurlencode($this->getInput('user'));
         } elseif ($this->getInput('community')) {
             $uri = self::URI . '/community/' . rawurlencode($this->getInput('community'));
-            if ($this->getInput('filter') != 'hot') {
+            // "new" is the community's default page, other filters have their own path
+            if ($this->getInput('filter') != 'new') {
                 $uri .= '/' . rawurlencode($this->getInput('filter'));
             }
             return $uri;
