@@ -47,13 +47,15 @@ class PikabuBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if ($this->getInput('tag')) {
-            return self::URI . '/tag/' . rawurlencode($this->getInput('tag')) . '/' . rawurlencode($this->getInput('filter'));
-        } elseif ($this->getInput('user')) {
+        if ($this->getInput('user')) {
             return self::URI . '/@' . rawurlencode($this->getInput('user'));
-        } elseif ($this->getInput('community')) {
-            $uri = self::URI . '/community/' . rawurlencode($this->getInput('community'));
-            // "new" is the community's default page, other filters have their own path
+        } elseif ($this->getInput('tag') || $this->getInput('community')) {
+            if ($this->getInput('tag')) {
+                $uri = self::URI . '/tag/' . rawurlencode($this->getInput('tag'));
+            } else {
+                $uri = self::URI . '/community/' . rawurlencode($this->getInput('community'));
+            }
+            // "new" is the default page, other filters have their own path
             if ($this->getInput('filter') != 'new') {
                 $uri .= '/' . rawurlencode($this->getInput('filter'));
             }
@@ -79,9 +81,7 @@ class PikabuBridge extends BridgeAbstract
 
     public function collectData()
     {
-        $link = $this->getURI();
-
-        $text_html = getContents($link);
+        $text_html = $this->getContentsFollowingRedirects($this->getURI());
         $text_html = iconv('windows-1251', 'utf-8', $text_html);
         $html = str_get_html($text_html);
 
@@ -158,6 +158,25 @@ class PikabuBridge extends BridgeAbstract
             $item['uri'] = $title_element->href;
             $item['timestamp'] = strtotime($time->getAttribute('datetime'));
             $this->items[] = $item;
+        }
+    }
+
+    // tag pages redirect to the tag's canonical case (e.g. /tag/it -> /tag/IT),
+    // so follow redirects that stay on pikabu.ru
+    private function getContentsFollowingRedirects($url, $max_redirects = 1)
+    {
+        try {
+            return getContents($url);
+        } catch (HttpException $e) {
+            $location = $e->response->getHeader('location');
+            if (!in_array($e->getCode(), [301, 302, 303], true) || !$location || $max_redirects <= 0) {
+                throw $e;
+            }
+            $location = urljoin($url, $location);
+            if (!str_starts_with($location, self::URI . '/')) {
+                throw $e;
+            }
+            return $this->getContentsFollowingRedirects($location, $max_redirects - 1);
         }
     }
 }
