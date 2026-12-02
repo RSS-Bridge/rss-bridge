@@ -25,9 +25,14 @@ class VkVideoBridge extends BridgeAbstract
     ];
 
     const TEST_DETECT_PARAMETERS = [
-        'https://vkvideo.ru/@thoisoi' => ['u' => '@thoisoi'],
-        'https://vkvideo.ru/playlist/-142758151_-4' => ['p' => '-142758151_-4'],
+        'https://vkvideo.ru/@thoisoi' => ['context' => 'Channel', 'u' => '@thoisoi'],
+        'https://vkvideo.ru/playlist/-142758151_-4' => ['context' => 'Playlist', 'p' => '-142758151_-4'],
+        'https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M' => null,
+        'https://vkvideo.ru/playlist/' => null,
     ];
+
+    const CHANNEL_REGEX = '#vkvideo\.ru/(@[\w.]+)#';
+    const PLAYLIST_REGEX = '#vkvideo\.ru/playlist/([\d_-]+)#';
 
     // vkvideo.ru serves fully rendered pages (with videos embedded as JSON-LD)
     // to search engine crawlers, so a Googlebot user agent is used to fetch them.
@@ -53,11 +58,11 @@ class VkVideoBridge extends BridgeAbstract
 
     public function detectParameters($url)
     {
-        if (str_contains($url, '/playlist/')) {
-            return ['p' => $this->extractPlaylistId($url)];
+        if (preg_match(self::PLAYLIST_REGEX, $url, $matches)) {
+            return ['context' => 'Playlist', 'p' => $matches[1]];
         }
-        if (preg_match('#vkvideo\.ru/@#', $url)) {
-            return ['u' => $this->extractChannelHandle($url)];
+        if (preg_match(self::CHANNEL_REGEX, $url, $matches)) {
+            return ['context' => 'Channel', 'u' => $matches[1]];
         }
         return parent::detectParameters($url);
     }
@@ -72,7 +77,7 @@ class VkVideoBridge extends BridgeAbstract
         }
 
         if ($this->getInput('u')) {
-            $this->feedName = $gallery['name'] ?? null;
+            $this->feedName = isset($gallery['name']) ? html_entity_decode($gallery['name']) : null;
             $this->items = $this->collectChannelItems($gallery);
         } else {
             $this->feedName = $this->extractPageTitle($html);
@@ -120,23 +125,84 @@ class VkVideoBridge extends BridgeAbstract
 
     private function buildItem(array $video, string $uri): array
     {
-        $title = $video['name'] ?? 'Untitled';
+        $title = html_entity_decode($video['name'] ?? 'Untitled');
         $thumbnail = $video['thumbnailUrl'] ?? null;
+        // Channel videos have both dates, playlist videos only uploadDate
+        $date = $video['datePublished'] ?? $video['uploadDate'] ?? null;
 
         $content = '';
         if ($thumbnail) {
             $content .= '<p><a href="' . e($uri) . '"><img src="' . e($thumbnail) . '"></a></p>';
         }
+
+        $stats = [];
+        $duration = $this->formatDuration($video['duration'] ?? '');
+        if ($duration) {
+            $stats[] = 'Duration: ' . $duration;
+        }
+        $views = $this->extractViewCount($video);
+        if ($views !== null) {
+            $stats[] = 'Views: ' . number_format($views, 0, '.', ' ');
+        }
+        if ($stats) {
+            $content .= '<p>' . implode(' | ', $stats) . '</p>';
+        }
+
         if (!empty($video['description'])) {
             $content .= '<p>' . $video['description'] . '</p>';
         }
 
-        return [
+        $item = [
             'uri' => $uri,
             'title' => $title,
-            'timestamp' => isset($video['uploadDate']) ? strtotime($video['uploadDate']) : null,
+            'timestamp' => $date ? strtotime($date) : null,
             'content' => $content ?: e($title),
         ];
+        if (isset($video['author']['name'])) {
+            $item['author'] = html_entity_decode($video['author']['name']);
+        }
+        if ($thumbnail) {
+            $item['enclosures'] = [$thumbnail];
+        }
+
+        return $item;
+    }
+
+    /**
+     * Converts an ISO 8601 duration like PT1H17M47S to 1:17:47
+     */
+    private function formatDuration(string $duration): ?string
+    {
+        if (!preg_match('#^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$#', $duration, $matches) || $duration === 'PT') {
+            return null;
+        }
+        $hours = (int) ($matches[1] ?? 0);
+        $minutes = (int) ($matches[2] ?? 0);
+        $seconds = (int) ($matches[3] ?? 0);
+        if ($hours) {
+            return sprintf('%d:%02d:%02d', $hours, $minutes, $seconds);
+        }
+        return sprintf('%d:%02d', $minutes, $seconds);
+    }
+
+    private function extractViewCount(array $video): ?int
+    {
+        $statistics = $video['interactionStatistic'] ?? [];
+        if (!is_array($statistics)) {
+            return null;
+        }
+        if (isset($statistics['@type'])) {
+            $statistics = [$statistics];
+        }
+        foreach ($statistics as $statistic) {
+            if (!is_array($statistic)) {
+                continue;
+            }
+            if (str_ends_with($statistic['interactionType'] ?? '', 'WatchAction') && isset($statistic['userInteractionCount'])) {
+                return (int) $statistic['userInteractionCount'];
+            }
+        }
+        return null;
     }
 
     private function fetchHtml(string $url): string
@@ -172,7 +238,7 @@ class VkVideoBridge extends BridgeAbstract
 
     private function extractChannelHandle(string $input): string
     {
-        if (preg_match('#vkvideo\.ru/(@[\w.]+)#', $input, $matches)) {
+        if (preg_match(self::CHANNEL_REGEX, $input, $matches)) {
             return $matches[1];
         }
         $input = trim($input);
@@ -181,7 +247,7 @@ class VkVideoBridge extends BridgeAbstract
 
     private function extractPlaylistId(string $input): string
     {
-        if (preg_match('#vkvideo\.ru/playlist/([\d_-]+)#', $input, $matches)) {
+        if (preg_match(self::PLAYLIST_REGEX, $input, $matches)) {
             return $matches[1];
         }
         return trim($input);
