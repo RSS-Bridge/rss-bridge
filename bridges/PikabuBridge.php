@@ -189,7 +189,7 @@ class PikabuBridge extends BridgeAbstract
         $text_html = mb_convert_encoding($text_html, 'UTF-8', 'Windows-1251');
         $html = str_get_html($text_html);
 
-        $this->title = $html->find('title', 0)->innertext;
+        $this->title = html_entity_decode($html->find('title', 0)->innertext);
 
         foreach ($html->find('article.story') as $post) {
             $time = $post->find('time.story__datetime', 0);
@@ -269,7 +269,7 @@ class PikabuBridge extends BridgeAbstract
             if ($theme) {
                 $categories[] = trim($theme->plaintext);
             }
-            $categories = array_values(array_unique($categories));
+            $categories = array_values(array_unique(array_map('html_entity_decode', $categories)));
 
             $title_element = $post->find('.story__title-link', 0);
             if (str_contains($title_element->href, 'from=cpm')) {
@@ -287,8 +287,8 @@ class PikabuBridge extends BridgeAbstract
 
             $item = [];
             $item['categories'] = $categories;
-            $item['author'] = trim($post->find('.user__nick', 0)->plaintext);
-            $item['title'] = $title;
+            $item['author'] = html_entity_decode(trim($post->find('.user__nick', 0)->plaintext));
+            $item['title'] = html_entity_decode($title);
             $item['content'] = strip_tags(
                 backgroundToImg($post->find('.story__content-inner', 0)->innertext),
                 '<br><p><img><a><s><b><i><blockquote><ul><ol><li><h2><h3>'
