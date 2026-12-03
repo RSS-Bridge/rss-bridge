@@ -7,8 +7,8 @@ class PikabuBridge extends BridgeAbstract
     const DESCRIPTION = 'Посты Пикабу по тегу, сообществу, пользователю или теме';
     const MAINTAINER = 'em92';
 
-    // tag pages have no separate "hot" order, /tag/<tag>/hot returns the same posts as "new",
-    // so old feeds with filter=hot fall back to the default
+    // contexts sharing a parameter name need compatible values, so user and theme have their own;
+    // old tag feeds with filter=hot are treated as "new"
     const PARAMETERS = [
         'По тегу' => [
             'tag' => [
@@ -49,7 +49,7 @@ class PikabuBridge extends BridgeAbstract
                 'exampleValue' => 'balisangre',
                 'required' => true
             ],
-            'filter' => [
+            'user_filter' => [
                 'name' => 'Сортировка',
                 'type' => 'list',
                 'values' => [
@@ -66,7 +66,7 @@ class PikabuBridge extends BridgeAbstract
                 'exampleValue' => 'animals',
                 'required' => true
             ],
-            'filter' => [
+            'theme_filter' => [
                 'name' => 'Сортировка',
                 'type' => 'list',
                 'values' => [
@@ -81,33 +81,36 @@ class PikabuBridge extends BridgeAbstract
 
     public function getURI()
     {
-        // theme pages select the order with a query parameter instead of a path
-        if ($this->getInput('theme')) {
-            $uri = self::URI . '/themes/' . rawurlencode($this->getInput('theme'));
-            if ($this->getInput('filter') != 'hot') {
-                $uri .= '?feed=' . rawurlencode($this->getInput('filter'));
+        if ($this->getInput('tag')) {
+            $uri = self::URI . '/tag/' . rawurlencode($this->getInput('tag'));
+            if ($this->getInput('filter') == 'best') {
+                $uri .= '/best';
             }
             return $uri;
         }
-
-        if ($this->getInput('tag')) {
-            $uri = self::URI . '/tag/' . rawurlencode($this->getInput('tag'));
-            $default_filter = 'new';
-        } elseif ($this->getInput('community')) {
+        if ($this->getInput('community')) {
             $uri = self::URI . '/community/' . rawurlencode($this->getInput('community'));
-            $default_filter = 'new';
-        } elseif ($this->getInput('user')) {
+            if ($this->getInput('filter') != 'new') {
+                $uri .= '/' . rawurlencode($this->getInput('filter'));
+            }
+            return $uri;
+        }
+        if ($this->getInput('user')) {
             $uri = self::URI . '/@' . rawurlencode($this->getInput('user'));
-            $default_filter = 'time';
-        } else {
-            return parent::getURI();
+            if ($this->getInput('user_filter') != 'time') {
+                $uri .= '/' . rawurlencode($this->getInput('user_filter'));
+            }
+            return $uri;
         }
-
-        // the site's default order is the bare page, other orders have their own path
-        if ($this->getInput('filter') != $default_filter) {
-            $uri .= '/' . rawurlencode($this->getInput('filter'));
+        // theme pages select the order with a query parameter instead of a path
+        if ($this->getInput('theme')) {
+            $uri = self::URI . '/themes/' . rawurlencode($this->getInput('theme'));
+            if ($this->getInput('theme_filter') != 'hot') {
+                $uri .= '?feed=' . rawurlencode($this->getInput('theme_filter'));
+            }
+            return $uri;
         }
-        return $uri;
+        return parent::getURI();
     }
 
     public function getIcon()
@@ -118,17 +121,18 @@ class PikabuBridge extends BridgeAbstract
     public function getName()
     {
         if ($this->getInput('tag')) {
-            $name = 'Тег ' . $this->getInput('tag');
+            // old tag feeds with filter=hot have no label in the tag list
+            $name = 'Тег ' . $this->getInput('tag') . ' (' . ($this->getKey('filter') ?? 'Свежее') . ')';
         } elseif ($this->getInput('community')) {
-            $name = 'Сообщество ' . $this->getInput('community');
+            $name = 'Сообщество ' . $this->getInput('community') . ' (' . $this->getKey('filter') . ')';
         } elseif ($this->getInput('user')) {
-            $name = 'Пользователь ' . $this->getInput('user');
+            $name = 'Пользователь ' . $this->getInput('user') . ' (' . $this->getKey('user_filter') . ')';
         } elseif ($this->getInput('theme')) {
-            $name = 'Тема ' . $this->getInput('theme');
+            $name = 'Тема ' . $this->getInput('theme') . ' (' . $this->getKey('theme_filter') . ')';
         } else {
             return parent::getName();
         }
-        return parent::getName() . ' - ' . $name . ' (' . $this->getKey('filter') . ')';
+        return parent::getName() . ' - ' . $name;
     }
 
     public function detectParameters($url)
@@ -164,23 +168,23 @@ class PikabuBridge extends BridgeAbstract
         }
 
         if (preg_match('#^/@([^/]+)$#', $path, $matches)) {
-            return ['context' => 'По пользователю', 'user' => $matches[1], 'filter' => 'time'];
+            return ['context' => 'По пользователю', 'user' => $matches[1], 'user_filter' => 'time'];
         }
         if (preg_match('#^/@([^/]+)/rating$#', $path, $matches)) {
-            return ['context' => 'По пользователю', 'user' => $matches[1], 'filter' => 'rating'];
+            return ['context' => 'По пользователю', 'user' => $matches[1], 'user_filter' => 'rating'];
         }
         if (preg_match('#^/@([^/]+)/mine$#', $path, $matches)) {
-            return ['context' => 'По пользователю', 'user' => $matches[1], 'filter' => 'mine'];
+            return ['context' => 'По пользователю', 'user' => $matches[1], 'user_filter' => 'mine'];
         }
 
         if (preg_match('#^/themes/([^/]+)$#', $path, $matches)) {
             if (($query['feed'] ?? '') == 'new') {
-                return ['context' => 'По теме', 'theme' => $matches[1], 'filter' => 'new'];
+                return ['context' => 'По теме', 'theme' => $matches[1], 'theme_filter' => 'new'];
             }
             if (($query['feed'] ?? '') == 'best') {
-                return ['context' => 'По теме', 'theme' => $matches[1], 'filter' => 'best'];
+                return ['context' => 'По теме', 'theme' => $matches[1], 'theme_filter' => 'best'];
             }
-            return ['context' => 'По теме', 'theme' => $matches[1], 'filter' => 'hot'];
+            return ['context' => 'По теме', 'theme' => $matches[1], 'theme_filter' => 'hot'];
         }
 
         return null;
@@ -294,8 +298,8 @@ class PikabuBridge extends BridgeAbstract
 
             $item = [];
             $item['categories'] = $categories;
-            $nick = $post->find('.user__nick', 0);
-            $item['author'] = $nick ? html_entity_decode(trim($nick->plaintext)) : '';
+            // some posts have two .user__nick links, the first one is only an avatar
+            $item['author'] = html_entity_decode($post->getAttribute('data-author-name'));
             $item['title'] = html_entity_decode($title);
             $item['content'] = strip_tags(
                 backgroundToImg($content->innertext),
