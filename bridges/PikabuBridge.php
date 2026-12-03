@@ -17,7 +17,7 @@ class PikabuBridge extends BridgeAbstract
                 'required' => true
             ],
             'filter' => [
-                'name' => 'Фильтр',
+                'name' => 'Сортировка',
                 'type' => 'list',
                 'values' => [
                     'Свежее' => 'new',
@@ -33,7 +33,7 @@ class PikabuBridge extends BridgeAbstract
                 'required' => true
             ],
             'filter' => [
-                'name' => 'Фильтр',
+                'name' => 'Сортировка',
                 'type' => 'list',
                 'values' => [
                     'Все посты' => 'new',
@@ -46,11 +46,11 @@ class PikabuBridge extends BridgeAbstract
         'По пользователю' => [
             'user' => [
                 'name' => 'Пользователь',
-                'exampleValue' => 'admin',
+                'exampleValue' => 'balisangre',
                 'required' => true
             ],
             'filter' => [
-                'name' => 'Фильтр',
+                'name' => 'Сортировка',
                 'type' => 'list',
                 'values' => [
                     'По времени' => 'time',
@@ -67,7 +67,7 @@ class PikabuBridge extends BridgeAbstract
                 'required' => true
             ],
             'filter' => [
-                'name' => 'Фильтр',
+                'name' => 'Сортировка',
                 'type' => 'list',
                 'values' => [
                     'Горячее' => 'hot',
@@ -78,8 +78,6 @@ class PikabuBridge extends BridgeAbstract
             ]
         ]
     ];
-
-    protected $title = null;
 
     public function getURI()
     {
@@ -119,11 +117,18 @@ class PikabuBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (is_null($this->title)) {
-            return parent::getName();
+        if ($this->getInput('tag')) {
+            $name = 'Тег ' . $this->getInput('tag');
+        } elseif ($this->getInput('community')) {
+            $name = 'Сообщество ' . $this->getInput('community');
+        } elseif ($this->getInput('user')) {
+            $name = 'Пользователь ' . $this->getInput('user');
+        } elseif ($this->getInput('theme')) {
+            $name = 'Тема ' . $this->getInput('theme');
         } else {
-            return $this->title . ' - ' . parent::getName();
+            return parent::getName();
         }
+        return parent::getName() . ' - ' . $name . ' (' . $this->getKey('filter') . ')';
     }
 
     public function detectParameters($url)
@@ -188,8 +193,6 @@ class PikabuBridge extends BridgeAbstract
         // iconv() fails on them, while mb_convert_encoding() replaces them
         $text_html = mb_convert_encoding($text_html, 'UTF-8', 'Windows-1251');
         $html = str_get_html($text_html);
-
-        $this->title = html_entity_decode($html->find('title', 0)->innertext);
 
         foreach ($html->find('article.story') as $post) {
             $time = $post->find('time.story__datetime', 0);
