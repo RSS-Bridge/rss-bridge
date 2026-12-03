@@ -201,6 +201,7 @@ class PikabuBridge extends BridgeAbstract
                 '.story__read-more',
                 'script',
                 'svg.story-image__stretch',
+                'a[hidden]',
             ];
 
             foreach ($el_to_remove_selectors as $el_to_remove_selector) {
@@ -214,13 +215,36 @@ class PikabuBridge extends BridgeAbstract
                 $el->outertext = '<img src="' . $src . '">';
             }
 
+            // video players are rendered by JS, replace them with a thumbnail linked to the video
+            foreach ($post->find('[data-type=video]') as $el) {
+                $src = $el->getAttribute('data-source');
+                if (preg_match('#youtube\.com/embed/([\w-]+)#', $src, $matches)) {
+                    $src = 'https://www.youtube.com/watch?v=' . $matches[1];
+                }
+                $el->outertext = $this->videoLink($src, $el->getAttribute('data-thumbnail-url'));
+            }
+            foreach ($post->find('[data-type=video-file]') as $el) {
+                $source = $el->find('source', 0);
+                $src = $source ? $source->getAttribute('src') : $el->getAttribute('data-video-url');
+                $el->outertext = $this->videoLink($src, $el->getAttribute('data-poster'));
+            }
+
+            // external links go through a redirect: https://pikabu.ru/story/...?u=<url>&t=...&h=...
+            foreach ($post->find('a') as $a) {
+                if (!str_starts_with($a->href, self::URI . '/')) {
+                    continue;
+                }
+                parse_str(parse_url($a->href, PHP_URL_QUERY) ?? '', $query);
+                if (isset($query['u']) && preg_match('#^https?://#', $query['u'])) {
+                    $a->href = htmlspecialchars($query['u']);
+                }
+            }
+
             foreach ($post->find('img') as $img) {
-                $src = $img->getAttribute('src');
+                // full size image, then lazy loaded one
+                $src = $img->getAttribute('data-large-image') ?: $img->getAttribute('data-src') ?: $img->getAttribute('src');
                 if (!$src) {
-                    $src = $img->getAttribute('data-src');
-                    if (!$src) {
-                        continue;
-                    }
+                    continue;
                 }
                 $img->outertext = '<img src="' . $src . '">';
 
@@ -267,13 +291,24 @@ class PikabuBridge extends BridgeAbstract
             $item['title'] = $title;
             $item['content'] = strip_tags(
                 backgroundToImg($post->find('.story__content-inner', 0)->innertext),
-                '<br><p><img><a><s>
-			'
+                '<br><p><img><a><s><b><i><blockquote><ul><ol><li><h2><h3>'
             );
+            // links to users are relative, e.g. /@name
+            if ($item['content'] !== '') {
+                $item['content'] = defaultLinkTo($item['content'], self::URI);
+            }
             $item['uri'] = $title_element->href;
             $item['timestamp'] = strtotime($time->getAttribute('datetime'));
             $this->items[] = $item;
         }
+    }
+
+    private function videoLink($src, $thumbnail)
+    {
+        if ($thumbnail) {
+            return '<p><a href="' . $src . '"><img src="' . $thumbnail . '"></a></p>';
+        }
+        return '<p><a href="' . $src . '">Видео</a></p>';
     }
 
     // tag pages redirect to the tag's canonical case (e.g. /tag/it -> /tag/IT),
