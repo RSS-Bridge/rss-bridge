@@ -115,7 +115,7 @@ class PikabuBridge extends BridgeAbstract
 
     public function getIcon()
     {
-        return 'https://cs.pikabu.ru/assets/favicon.ico';
+        return 'https://cs.pikabu.ru/assets/images/apple-touch-icon-152x152.png';
     }
 
     public function getName()
