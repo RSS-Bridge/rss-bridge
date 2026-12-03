@@ -236,6 +236,17 @@ class PikabuBridge extends BridgeAbstract
                 }
             }
 
+            // community and theme are optional, not every post has them
+            $community_name = $post->find('.story__community-name', 0);
+            if ($community_name) {
+                $categories[] = trim($community_name->plaintext);
+            }
+            $theme = $post->find('a.story__topic', 0);
+            if ($theme) {
+                $categories[] = trim($theme->plaintext);
+            }
+            $categories = array_values(array_unique($categories));
+
             $title_element = $post->find('.story__title-link', 0);
             if (str_contains($title_element->href, 'from=cpm')) {
                 // skip sponsored posts
