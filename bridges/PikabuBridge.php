@@ -7,6 +7,33 @@ class PikabuBridge extends BridgeAbstract
     const DESCRIPTION = 'Посты Пикабу по тегу, сообществу, пользователю или теме';
     const MAINTAINER = 'em92';
 
+    const TEST_DETECT_PARAMETERS = [
+        'https://pikabu.ru/tag/IT' => ['context' => 'По тегу', 'tag' => 'IT', 'filter' => 'new'],
+        'https://pikabu.ru/tag/IT/hot' => ['context' => 'По тегу', 'tag' => 'IT', 'filter' => 'new'],
+        'https://pikabu.ru/tag/IT/best' => ['context' => 'По тегу', 'tag' => 'IT', 'filter' => 'best'],
+        'https://pikabu.ru/tag/IT?st=2&r=1' => ['context' => 'По тегу', 'tag' => 'IT', 'filter' => 'best'],
+        'https://m.pikabu.ru/tag/%D0%9A%D0%BE%D1%82/' => ['context' => 'По тегу', 'tag' => 'Кот', 'filter' => 'new'],
+        'https://pikabu.ru/community/debriefing' => ['context' => 'По сообществу', 'community' => 'debriefing', 'filter' => 'new'],
+        'https://pikabu.ru/community/debriefing/hot' => ['context' => 'По сообществу', 'community' => 'debriefing', 'filter' => 'hot'],
+        'https://pikabu.ru/community/debriefing/best' => ['context' => 'По сообществу', 'community' => 'debriefing', 'filter' => 'best'],
+        'https://pikabu.ru/@balisangre' => ['context' => 'По пользователю', 'user' => 'balisangre', 'user_filter' => 'time'],
+        'https://pikabu.ru/@balisangre/rating' => ['context' => 'По пользователю', 'user' => 'balisangre', 'user_filter' => 'rating'],
+        'https://pikabu.ru/@balisangre/mine' => ['context' => 'По пользователю', 'user' => 'balisangre', 'user_filter' => 'mine'],
+        'https://pikabu.ru/themes/animals' => ['context' => 'По теме', 'theme' => 'animals', 'theme_filter' => 'hot'],
+        'https://pikabu.ru/themes/animals?feed=new' => ['context' => 'По теме', 'theme' => 'animals', 'theme_filter' => 'new'],
+        'https://pikabu.ru/themes/animals?feed=best' => ['context' => 'По теме', 'theme' => 'animals', 'theme_filter' => 'best'],
+        'https://pikabu.ru/community/debriefing/search' => null,
+        'https://pikabu.ru/story/post_123' => null,
+        'https://example.com/tag/IT' => null,
+    ];
+
+    const ELEMENTS_TO_REMOVE = [
+        '.story__read-more',
+        'script',
+        'svg.story-image__stretch',
+        'a[hidden]',
+    ];
+
     // contexts sharing a parameter name need compatible values, so user and theme have their own;
     // old tag feeds with filter=hot are treated as "new"
     const PARAMETERS = [
@@ -206,16 +233,13 @@ class PikabuBridge extends BridgeAbstract
             if (is_null($time) || is_null($title_element) || is_null($content)) {
                 continue;
             }
+            if (str_contains($title_element->href, 'from=cpm')) {
+                // skip sponsored posts
+                continue;
+            }
 
-            $el_to_remove_selectors = [
-                '.story__read-more',
-                'script',
-                'svg.story-image__stretch',
-                'a[hidden]',
-            ];
-
-            foreach ($el_to_remove_selectors as $el_to_remove_selector) {
-                foreach ($post->find($el_to_remove_selector) as $el) {
+            foreach (self::ELEMENTS_TO_REMOVE as $selector) {
+                foreach ($post->find($selector) as $el) {
                     $el->outertext = '';
                 }
             }
@@ -283,31 +307,20 @@ class PikabuBridge extends BridgeAbstract
             }
             $categories = array_values(array_unique(array_map('html_entity_decode', $categories)));
 
-            if (str_contains($title_element->href, 'from=cpm')) {
-                // skip sponsored posts
-                continue;
-            }
-
-            $title = $title_element->plaintext;
-            $community_link = $post->find('.story__community-link', 0);
-            // adding special marker for "Maybe News" section
-            // these posts are fake
-            if (!is_null($community_link) && $community_link->getAttribute('href') == '/community/maybenews') {
-                $title = '[' . trim($community_link->plaintext) . '] ' . $title;
-            }
-
             $item = [];
             $item['categories'] = $categories;
             // some posts have two .user__nick links, the first one is only an avatar
             $item['author'] = html_entity_decode($post->getAttribute('data-author-name'));
-            $item['title'] = html_entity_decode($title);
+            $item['title'] = html_entity_decode($title_element->plaintext);
             $item['content'] = strip_tags(
                 backgroundToImg($content->innertext),
-                '<br><p><img><a><s><b><i><blockquote><ul><ol><li><h2><h3>'
+                '<br><p><img><a><s><b><i><blockquote><ul><ol><li><h2><h3><figure>'
             );
-            // links to users are relative, e.g. /@name
+            // the page is indented with tabs, which are left over after stripping the layout tags
+            $item['content'] = trim(preg_replace('/\s+/', ' ', $item['content']));
             if ($item['content'] !== '') {
-                $item['content'] = defaultLinkTo($item['content'], self::URI);
+                // drop class, target and other attributes; links to users are relative, e.g. /@name
+                $item['content'] = (string) defaultLinkTo(sanitize($item['content']), self::URI);
             }
             $item['uri'] = $title_element->href;
             $item['timestamp'] = strtotime($time->getAttribute('datetime'));
