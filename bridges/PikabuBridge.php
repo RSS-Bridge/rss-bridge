@@ -195,8 +195,11 @@ class PikabuBridge extends BridgeAbstract
         $html = str_get_html($text_html);
 
         foreach ($html->find('article.story') as $post) {
+            // ad placeholders have no time, skip anything else without a title or content too
             $time = $post->find('time.story__datetime', 0);
-            if (is_null($time)) {
+            $title_element = $post->find('.story__title-link', 0);
+            $content = $post->find('.story__content-inner', 0);
+            if (is_null($time) || is_null($title_element) || is_null($content)) {
                 continue;
             }
 
@@ -251,9 +254,11 @@ class PikabuBridge extends BridgeAbstract
                 }
                 $img->outertext = '<img src="' . $src . '">';
 
-                // it is assumed, that img's parents are links to post itself
-                // we don't need them
-                $img->parent()->outertext = $img->outertext;
+                // images are wrapped in links to the post itself, we don't need them
+                $parent = $img->parent();
+                if ($parent->tag == 'a' && $parent->href == $title_element->href) {
+                    $parent->outertext = $img->outertext;
+                }
             }
 
             $categories = [];
@@ -274,7 +279,6 @@ class PikabuBridge extends BridgeAbstract
             }
             $categories = array_values(array_unique(array_map('html_entity_decode', $categories)));
 
-            $title_element = $post->find('.story__title-link', 0);
             if (str_contains($title_element->href, 'from=cpm')) {
                 // skip sponsored posts
                 continue;
@@ -290,10 +294,11 @@ class PikabuBridge extends BridgeAbstract
 
             $item = [];
             $item['categories'] = $categories;
-            $item['author'] = html_entity_decode(trim($post->find('.user__nick', 0)->plaintext));
+            $nick = $post->find('.user__nick', 0);
+            $item['author'] = $nick ? html_entity_decode(trim($nick->plaintext)) : '';
             $item['title'] = html_entity_decode($title);
             $item['content'] = strip_tags(
-                backgroundToImg($post->find('.story__content-inner', 0)->innertext),
+                backgroundToImg($content->innertext),
                 '<br><p><img><a><s><b><i><blockquote><ul><ol><li><h2><h3>'
             );
             // links to users are relative, e.g. /@name
