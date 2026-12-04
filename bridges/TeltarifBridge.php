@@ -43,7 +43,8 @@ class TeltarifBridge extends FeedExpander
 
     protected function parseItem(array $item): ?array
     {
-        if (count($this->items) >= $this->maxItems || str_starts_with($item['title'] ?? '', 'ANZEIGE')) {
+        $title = $item['title'] ?? '';
+        if (count($this->items) >= $this->maxItems || strpos($title, 'ANZEIGE') === 0) {
             return null;
         }
 
@@ -70,12 +71,13 @@ class TeltarifBridge extends FeedExpander
 
         $authorNode = $xpath->query('//address')->item(0);
         if ($authorNode) {
-            $item['author'] = trim(preg_replace('/^Von\s+/i', '', $authorNode->textContent));
+            $item['author'] = trim((string)preg_replace('/^Von\s+/i', '', $authorNode->textContent));
         }
 
         $content = '';
 
-        $abstractNode = $xpath->query('//div[contains(concat(" ", normalize-space(@class), " "), " abstract ")]')->item(0);
+        $abstractQuery = '//div[contains(concat(" ", normalize-space(@class), " "), " abstract ")]';
+        $abstractNode = $xpath->query($abstractQuery)->item(0);
         if ($abstractNode) {
             $content .= $this->getInnerHtml($doc, $abstractNode) . "<br>\n<br>\n";
         }
@@ -89,23 +91,48 @@ class TeltarifBridge extends FeedExpander
         $artNode = $xpath->query('//div[contains(concat(" ", normalize-space(@class), " "), " art ")]')->item(0);
         if ($artNode) {
             // Skripte, Werbe-Container, Widgets und Bildunterschriften vorab entfernen
-            $removeQuery = './/script | .//style | .//noscript | .//aside | .//table | .//*[contains(@class, "ttAffiBoxWrapper") or contains(@class, "bf-banner") or contains(@class, "noprint") or contains(@class, "ttCopyAni") or @role="figure"]';
+            $removeQuery = './/script | .//style | .//noscript | .//aside | .//table'
+                . ' | .//*[contains(@class, "ttAffiBoxWrapper")'
+                . ' or contains(@class, "bf-banner")'
+                . ' or contains(@class, "noprint")'
+                . ' or contains(@class, "ttCopyAni")'
+                . ' or @role="figure"]';
             foreach ($xpath->query($removeQuery, $artNode) as $adNode) {
-                $adNode->parentNode?->removeChild($adNode);
+                if ($adNode->parentNode) {
+                    $adNode->parentNode->removeChild($adNode);
+                }
             }
 
             // Affiliate-Links in normalen Text umwandeln
-            foreach ($xpath->query('.//a[contains(@class, "ttAffiLink") or contains(@class, "affiliate-link") or contains(@rel, "sponsored")]', $artNode) as $affiLink) {
-                $textNode = $doc->createTextNode($affiLink->textContent);
-                $affiLink->parentNode?->replaceChild($textNode, $affiLink);
+            $affiQuery = './/a[contains(@class, "ttAffiLink")'
+                . ' or contains(@class, "affiliate-link")'
+                . ' or contains(@rel, "sponsored")]';
+            foreach ($xpath->query($affiQuery, $artNode) as $affiLink) {
+                if ($affiLink->parentNode) {
+                    $textNode = $doc->createTextNode($affiLink->textContent);
+                    $affiLink->parentNode->replaceChild($textNode, $affiLink);
+                }
             }
 
-            // Direkte lose Textknoten (z. B. nach </BLOCKQUOTE>) in <p> einwickeln
+            // Zusammenhängende lose Text- und Inline-Knoten (z. B. nach <div> oder </BLOCKQUOTE>) in <p> bündeln
+            $inlineTags = ['a', 'span', 'b', 'strong', 'i', 'em', 'u', 'br', 'sub', 'sup', 'code'];
+            $currentP = null;
             foreach (iterator_to_array($artNode->childNodes) as $node) {
-                if ($node->nodeType === XML_TEXT_NODE && trim($node->textContent) !== '') {
-                    $p = $doc->createElement('p');
-                    $artNode->insertBefore($p, $node);
-                    $p->appendChild($node);
+                $isText = $node->nodeType === XML_TEXT_NODE;
+                $isInline = $node->nodeType === XML_ELEMENT_NODE
+                    && in_array(strtolower($node->nodeName), $inlineTags, true);
+
+                if ($isText || $isInline) {
+                    if ($currentP === null) {
+                        if ($isText && trim($node->textContent) === '') {
+                            continue;
+                        }
+                        $currentP = $doc->createElement('p');
+                        $artNode->insertBefore($currentP, $node);
+                    }
+                    $currentP->appendChild($node);
+                } else {
+                    $currentP = null;
                 }
             }
 
@@ -117,8 +144,9 @@ class TeltarifBridge extends FeedExpander
                 $plain = trim($child->textContent);
 
                 // Eigenwerbungs-Absätze & interne Crosslinks überspringen
+                $promoQuery = './/a[starts-with(@href, "/blackfriday/") or starts-with(@href, "/tarifcheck/")]';
                 if (
-                    $xpath->query('.//a[starts-with(@href, "/blackfriday/") or starts-with(@href, "/tarifcheck/")]', $child)->length > 0 ||
+                    $xpath->query($promoQuery, $child)->length > 0 ||
                     preg_match('/^(Auch interessant|Mehr zum Thema|Lesen Sie auch)\s*:/iu', $plain)
                 ) {
                     continue;
