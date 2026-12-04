@@ -91,12 +91,17 @@ class TeltarifBridge extends FeedExpander
         $artNode = $xpath->query('//div[contains(concat(" ", normalize-space(@class), " "), " art ")]')->item(0);
         if ($artNode) {
             // Skripte, Werbe-Container, Widgets und Bildunterschriften vorab entfernen
-            $removeQuery = './/script | .//style | .//noscript | .//aside | .//table'
-                . ' | .//*[contains(@class, "ttAffiBoxWrapper")'
-                . ' or contains(@class, "bf-banner")'
-                . ' or contains(@class, "noprint")'
-                . ' or contains(@class, "ttCopyAni")'
-                . ' or @role="figure"]';
+            $adConditions = implode(' or ', [
+                'contains(@class, "ttAffiBoxWrapper")',
+                'contains(@class, "bf-banner")',
+                'contains(@class, "noprint")',
+                'contains(@class, "ttCopyAni")',
+                '@role="figure"',
+            ]);
+            $removeQuery = sprintf(
+                './/script | .//style | .//noscript | .//aside | .//table | .//*[%s]',
+                $adConditions
+            );
             foreach ($xpath->query($removeQuery, $artNode) as $adNode) {
                 if ($adNode->parentNode) {
                     $adNode->parentNode->removeChild($adNode);
@@ -104,9 +109,12 @@ class TeltarifBridge extends FeedExpander
             }
 
             // Affiliate-Links in normalen Text umwandeln
-            $affiQuery = './/a[contains(@class, "ttAffiLink")'
-                . ' or contains(@class, "affiliate-link")'
-                . ' or contains(@rel, "sponsored")]';
+            $affiConditions = implode(' or ', [
+                'contains(@class, "ttAffiLink")',
+                'contains(@class, "affiliate-link")',
+                'contains(@rel, "sponsored")',
+            ]);
+            $affiQuery = sprintf('.//a[%s]', $affiConditions);
             foreach ($xpath->query($affiQuery, $artNode) as $affiLink) {
                 if ($affiLink->parentNode) {
                     $textNode = $doc->createTextNode($affiLink->textContent);
