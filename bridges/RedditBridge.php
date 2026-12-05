@@ -58,7 +58,7 @@ class RedditBridge extends BridgeAbstract
             't' => [
                 'name' => 'Time',
                 'type' => 'list',
-                'title' => 'Sort by new, hot, top or relevancy',
+                'title' => 'Time period of the posts, from the last hour to all time',
                 'values' => [
                     'All' => 'all',
                     'Year' => 'year',
