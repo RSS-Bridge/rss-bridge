@@ -486,6 +486,27 @@ https://github.com/PHPCSStandards/PHP_CodeSniffer/wiki
 http://127.0.0.1:9001/
 
 
+### How to create a Pull Request (short version)
+
+The branch name can be anything, in this case it's `fix-362`.
+
+```shell
+git clone git@github.com:RSS-Bridge/rss-bridge.git
+cd rss-bridge/
+
+# From master branch, create a new branch fix-362 and switch into it
+git checkout -b fix-362
+
+echo 'useful change' >> README.md
+git add README.md
+
+# Review changes before commit
+git diff --staged
+
+git commit -m'docs: add useful change'
+git push --set-upstream origin fix-362
+```
+
 ## Explanation
 
 We are RSS-Bridge community, a group of developers continuing the project initiated by sebsauvage,
