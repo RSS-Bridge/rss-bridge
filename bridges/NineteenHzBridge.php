@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 class NineteenHzBridge extends BridgeAbstract
 {
     const NAME = '19Hz';
