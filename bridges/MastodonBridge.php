@@ -180,7 +180,13 @@ class MastodonBridge extends BridgeAbstract
         } else {
             $item['title'] .= $strippedContent;
         }
-        $item['uri'] = $object['id'];
+        // Link to the post page in "url" rather than the ActivityPub id. "url" can also be
+        // a Link object or an array, so fall back to the id unless it is a plain http(s) URL.
+        if (isset($object['url']) && is_string($object['url']) && preg_match('#^https?://#i', $object['url'])) {
+            $item['uri'] = $object['url'];
+        } else {
+            $item['uri'] = $object['id'];
+        }
         $item['timestamp'] = $object['published'];
 
         if (!isset($object['attachment'])) {
