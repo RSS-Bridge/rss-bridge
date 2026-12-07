@@ -16,4 +16,10 @@ class FeedItemTest extends TestCase
         $feedItem = \FeedItem::fromArray($item);
         $this->assertSame('kek', $feedItem->getTitle());
     }
+
+    public function testIntegerUid()
+    {
+        $feedItem = \FeedItem::fromArray(['uid' => 12345]);
+        $this->assertSame(sha1('12345'), $feedItem->getUid());
+    }
 }

@@ -232,6 +232,9 @@ class FeedItem
     public function setUid($uid): void
     {
         $this->uid = null;
+        if (is_int($uid)) {
+            $uid = (string) $uid;
+        }
         if (!is_string($uid)) {
             return;
         }
