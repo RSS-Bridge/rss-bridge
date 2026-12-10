@@ -31,8 +31,6 @@ abstract class WebDriverAbstract extends BridgeAbstract
 
     /**
      * Returns the webdriver object.
-     *
-     * @return RemoteWebDriver
      */
     protected function getDriver(): RemoteWebDriver
     {
@@ -82,8 +80,6 @@ abstract class WebDriverAbstract extends BridgeAbstract
      *
      * The Chrome options are added. Override this to change or add
      * more capabilities.
-     *
-     * @return WebDriverCapabilities
      */
     protected function getDesiredCapabilities(): WebDriverCapabilities
     {

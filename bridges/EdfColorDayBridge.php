@@ -26,7 +26,6 @@ class EdfColorDayBridge extends BridgeAbstract
     /**
      * @param simple_html_dom $html
      * @param string $contractUri
-     * @return void
      */
     private function tempo(string $json): void
     {
