@@ -570,7 +570,6 @@ class LiveTennisApiBridge extends BridgeAbstract
     }
 
     /**
-     * @param array|null $score
      * @return string the best instant available for this row, or the empty string
      */
     private static function matchTimestamp(array $match, ?array $score): string

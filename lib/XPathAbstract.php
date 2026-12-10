@@ -313,7 +313,6 @@ abstract class XPathAbstract extends BridgeAbstract
      * Internal helper method for quickly accessing all the user defined constants
      * in derived classes
      *
-     * @param $name
      * @return bool|string
      */
     private function getParam($name)
@@ -361,7 +360,6 @@ abstract class XPathAbstract extends BridgeAbstract
     /**
      * Should provide the feeds title
      *
-     * @param \DOMXPath $xpath
      * @return string
      */
     protected function provideFeedTitle(\DOMXPath $xpath)
@@ -375,7 +373,6 @@ abstract class XPathAbstract extends BridgeAbstract
     /**
      * Should provide the URL of the feed's favicon
      *
-     * @param \DOMXPath $xpath
      * @return string
      */
     protected function provideFeedIcon(\DOMXPath $xpath)
@@ -389,7 +386,6 @@ abstract class XPathAbstract extends BridgeAbstract
     /**
      * Should provide the feed's items.
      *
-     * @param \DOMXPath $xpath
      * @return \DOMNodeList|false
      */
     protected function provideFeedItems(\DOMXPath $xpath)
@@ -469,8 +465,6 @@ abstract class XPathAbstract extends BridgeAbstract
     }
 
     /**
-     * @param $param
-     * @param $value
      * @return string|array
      */
     protected function formatParamValue($param, $value)
@@ -598,7 +592,6 @@ abstract class XPathAbstract extends BridgeAbstract
     }
 
     /**
-     * @param $mediaUrl
      * @return string|void
      */
     protected function cleanMediaUrl($mediaUrl)
@@ -612,7 +605,6 @@ abstract class XPathAbstract extends BridgeAbstract
     }
 
     /**
-     * @param $typedResult
      * @param bool $returnXML
      * @param bool $escapeHtml
      * @return string
@@ -644,7 +636,6 @@ abstract class XPathAbstract extends BridgeAbstract
      * Useful in case of "broken" or "weird" characters in the feed where you'd normally
      * expect umlauts.
      *
-     * @param $input
      * @return string
      */
     protected function fixEncoding($input)

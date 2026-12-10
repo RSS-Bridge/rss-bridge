@@ -265,7 +265,6 @@ EOL,
 
     /**
      * Fixes URL encoding issues in input URL's
-     * @param $uri
      * @return string|string[]
      */
     private function encodeUri($uri)
