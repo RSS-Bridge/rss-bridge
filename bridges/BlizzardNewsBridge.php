@@ -56,7 +56,6 @@ class BlizzardNewsBridge extends BridgeAbstract
 
     /**
      * Source Web page URL (should provide either HTML or XML content)
-     * @return string
      */
     private function getSourceUrl(): string
     {

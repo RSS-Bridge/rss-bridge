@@ -293,7 +293,6 @@ abstract class XPathAbstract extends BridgeAbstract
 
     /**
      * Fix encoding
-     * @return bool
      */
     protected function getSettingFixEncoding(): bool
     {
@@ -302,7 +301,6 @@ abstract class XPathAbstract extends BridgeAbstract
 
     /**
      * Use raw item content
-     * @return bool
      */
     protected function getSettingUseRawItemContent(): bool
     {
