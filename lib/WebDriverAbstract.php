@@ -17,8 +17,6 @@ abstract class WebDriverAbstract extends BridgeAbstract
     /**
      * Holds the remote webdriver object, including configuration and
      * connection.
-     *
-     * @var RemoteWebDriver
      */
     protected RemoteWebDriver $driver;
 
