@@ -38,6 +38,7 @@ abstract class BridgeAbstract
 
     protected CacheInterface $cache;
     protected Logger $logger;
+    protected ?int $customCacheTimeout = null;
 
     public function __construct(
         CacheInterface $cache,
@@ -114,6 +115,11 @@ abstract class BridgeAbstract
     public function getCacheTimeout()
     {
         return static::CACHE_TIMEOUT;
+    }
+
+    public function setCustomCacheTimeout(?int $timeout): void
+    {
+        $this->customCacheTimeout = $timeout;
     }
 
     public function loadConfiguration()
