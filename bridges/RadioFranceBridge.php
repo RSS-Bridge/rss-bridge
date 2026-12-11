@@ -125,7 +125,7 @@ class RadioFranceBridge extends BridgeAbstract
     private function readAuthorsNamesFrom($persons_array)
     {
         $persons_names = array_map(fn($person_element) => $person_element->name, $persons_array);
-        return array_reduce($persons_names, function ($a, $b): string {
+        return array_reduce($persons_names, function (string $a, $b): string {
             if (!empty($a)) {
                 $a .= ', ';
             }

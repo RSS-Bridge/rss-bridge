@@ -373,7 +373,7 @@ class VkBridge extends BridgeAbstract
 
                 // unblur images (case of impf)
                 // get original images instead of thumbnails (case of impg)
-                $imgPrefix = array_reduce(['/impf/', '/impg/'], function ($a, $c) use ($parsed_src) {
+                $imgPrefix = array_reduce(['/impf/', '/impg/'], function (string $a, string $c) use ($parsed_src) {
                     if ($a) {
                         return $a;
                     }
