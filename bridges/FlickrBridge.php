@@ -250,7 +250,7 @@ class FlickrBridge extends BridgeAbstract
                 $areas[$area] = $sizeData['url'];
             }
         }
-        if ($areas) {
+        if ($areas !== []) {
             $minKey = min(array_keys($areas));
             $url = $areas[$minKey];
         } else {
