@@ -198,6 +198,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
                 return $tab->tabRenderer->content->sectionListRenderer->contents[0]->itemSectionRenderer->contents;
             }
         }
+        return null;
     }
 
     /**

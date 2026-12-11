@@ -98,6 +98,7 @@ class FicbookBridge extends BridgeAbstract
             case 'Fiction Comments':
                 return $this->collectCommentsData($html);
         }
+        return null;
     }
 
     private function collectSiteNews($html): void

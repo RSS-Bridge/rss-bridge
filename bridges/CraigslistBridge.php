@@ -50,6 +50,7 @@ class CraigslistBridge extends BridgeAbstract
             $params['search'] = $matches['search'];
             return $params;
         }
+        return null;
     }
 
     public function getURI()

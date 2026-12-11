@@ -116,6 +116,7 @@ class AmazonPriceTrackerBridge extends BridgeAbstract
         if ($json and count($json) > 0) {
             return array_keys($json)[0];
         }
+        return null;
     }
 
     /**

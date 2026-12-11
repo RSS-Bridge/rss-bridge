@@ -163,6 +163,7 @@ class ShanaprojectBridge extends BridgeAbstract
         }
 
         throwServerException('Could not extract background image!');
+        return null;
     }
 
     // Builds an URI to search for a specific anime (subber is left empty)

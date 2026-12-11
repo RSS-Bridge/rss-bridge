@@ -343,6 +343,7 @@ abstract class XPathAbstract extends BridgeAbstract
             case 'raw_content':
                 return $this->getSettingUseRawItemContent();
         }
+        return null;
     }
 
     /**
@@ -366,6 +367,7 @@ abstract class XPathAbstract extends BridgeAbstract
         if (count($title) === 1) {
             return $this->fixEncoding($this->getItemValueOrNodeValue($title));
         }
+        return null;
     }
 
     /**
@@ -379,6 +381,7 @@ abstract class XPathAbstract extends BridgeAbstract
         if (count($icon) === 1) {
             return $this->cleanMediaUrl($this->getItemValueOrNodeValue($icon));
         }
+        return null;
     }
 
     /**
@@ -590,14 +593,14 @@ abstract class XPathAbstract extends BridgeAbstract
     }
 
     /**
-     * @return string|void
+     * @return string|null
      */
     protected function cleanMediaUrl($mediaUrl)
     {
         $pattern = '~(?:http(?:s)?:)?[\/a-zA-Z0-9\-=_,\.\%]+\.(?:jpg|gif|png|jpeg|ico|mp3|webp){1}~i';
         $result = preg_match($pattern, $mediaUrl, $matches);
         if (1 !== $result) {
-            return;
+            return null;
         }
         return urljoin($this->feedUri, $matches[0]);
     }

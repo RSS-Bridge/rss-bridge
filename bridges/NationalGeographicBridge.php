@@ -77,6 +77,7 @@ class NationalGeographicBridge extends BridgeAbstract
             default:
                 throwServerException('Unknown topic: "' . $this->topicName . '"');
         }
+        return null;
     }
 
     public function getName()
