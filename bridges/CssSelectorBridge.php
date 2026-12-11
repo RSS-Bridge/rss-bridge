@@ -283,7 +283,7 @@ class CssSelectorBridge extends BridgeAbstract
         }
 
         if (empty($item['title'])) {
-            $article_title = $this->getPageTitle($entry_html, $title_cleanup);
+            $article_title = $this->getPageTitle($entry_html);
             if (!empty($title_default) && (empty($article_title) || $article_title === $this->feedName)) {
                 $article_title = $title_default;
             }
