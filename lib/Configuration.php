@@ -189,7 +189,7 @@ final class Configuration
         return self::VERSION;
     }
 
-    private static function throwConfigError($section, $key, $message = '')
+    private static function throwConfigError(string $section, string $key, string $message = '')
     {
         http_response_code(500);
         print ("Config [$section] => [$key] is invalid. $message");

@@ -129,7 +129,7 @@ class GBAtempBridge extends BridgeAbstract
         return 0;
     }
 
-    private function findItemImage($item, $selector)
+    private function findItemImage($item, string $selector)
     {
         $img = extractFromDelimiters($item->find($selector, 0)->style, 'url(', ')');
         $paramPos = strpos($img, '?');

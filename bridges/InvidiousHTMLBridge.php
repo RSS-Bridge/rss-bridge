@@ -49,7 +49,7 @@ class InvidiousHTMLBridge extends BridgeAbstract
         }
     }
 
-    private function collectFeedData($feed_type): void
+    private function collectFeedData(string $feed_type): void
     {
         $max_releases = $this->getInput('max_releases');
 

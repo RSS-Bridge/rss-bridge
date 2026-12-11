@@ -168,7 +168,7 @@ class IPBBridge extends FeedExpander
         }
     }
 
-    private function collectTopicHistory($html, $limit, $callback): void
+    private function collectTopicHistory($html, $limit, string $callback): void
     {
         // Make sure the callback is valid!
         if (!method_exists($this, $callback)) {
