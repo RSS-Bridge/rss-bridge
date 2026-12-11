@@ -12,7 +12,7 @@ class ForGifsBridge extends FeedExpander
         $this->collectExpandableDatas('https://forgifs.com/gallery/srss/7');
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $dom = str_get_html($item['content']);
         $img = $dom->find('img', 0);

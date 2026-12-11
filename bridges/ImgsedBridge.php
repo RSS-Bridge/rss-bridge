@@ -202,7 +202,7 @@ HTML,
         }
     }
 
-    private function parseDate($content)
+    private function parseDate($content): string
     {
         // Parse date, and transform the date into a timetamp, even in a case of a relative date
         $date = date_create();
@@ -274,7 +274,7 @@ HTML,
         return parent::getName();
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $params = [
             'post' => 'on',

@@ -29,7 +29,7 @@ but some RSS readers don\'t support this. "img" tag are supported by most browse
         $this->collectExpandableDatas('https://www.phoronix.com/rss.php', $this->getInput('n'));
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $itemUrl = $item['uri'];
 

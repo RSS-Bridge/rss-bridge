@@ -86,7 +86,7 @@ class JustETFBridge extends BridgeAbstract
         return $uri;
     }
 
-    public function getName()
+    public function getName(): string
     {
         $name = static::NAME;
 
@@ -124,7 +124,7 @@ class JustETFBridge extends BridgeAbstract
      * We don't know the timezone, so just assume +00:00 (or whatever
      * DateTime chooses)
      */
-    private function fixDate($date)
+    private function fixDate(string $date): string
     {
         switch ($this->getInput('lang')) {
             case 'en':
@@ -164,7 +164,7 @@ class JustETFBridge extends BridgeAbstract
 
     #region News
 
-    private function collectNews($html): void
+    private function collectNews(\simple_html_dom $html): void
     {
         $articles = $html->find('div.newsTopArticle')
             or throwServerException('No articles found! Layout might have changed!');
@@ -208,7 +208,7 @@ class JustETFBridge extends BridgeAbstract
         return $element->href;
     }
 
-    private function extractNewsDate($article)
+    private function extractNewsDate($article): string
     {
         $element = $article->find('div.subheadline', 0)
             or throwServerException('Date not found!');
@@ -275,7 +275,7 @@ class JustETFBridge extends BridgeAbstract
 
     #region Profile
 
-    private function collectProfile($html): void
+    private function collectProfile(\simple_html_dom $html): void
     {
         $item = [];
 
@@ -288,7 +288,7 @@ class JustETFBridge extends BridgeAbstract
         $this->items[] = $item;
     }
 
-    private function extractProfileDate($html)
+    private function extractProfileDate(\simple_html_dom $html): string
     {
         $element = $html->find('div.infobox div.vallabel', 0)
             or throwServerException('Date not found!');
@@ -298,7 +298,7 @@ class JustETFBridge extends BridgeAbstract
         return $this->fixDate($date);
     }
 
-    private function extractProfileTitle($html)
+    private function extractProfileTitle(\simple_html_dom $html)
     {
         $element = $html->find('span.h1', 0)
             or throwServerException('Title not found!');
@@ -306,7 +306,7 @@ class JustETFBridge extends BridgeAbstract
         return $element->plaintext;
     }
 
-    private function extractProfileContent($html)
+    private function extractProfileContent(\simple_html_dom $html): string
     {
         // There are a few thins we are interested:
         // - Investment Strategy
@@ -345,7 +345,7 @@ class JustETFBridge extends BridgeAbstract
         return $strategy_html . $description_html . $quote_html;
     }
 
-    private function extractProfileAuthor($html)
+    private function extractProfileAuthor(\simple_html_dom $html)
     {
         // Use ISIN + WKN as author
         // Notice: "identfier" is not a typo [sic]!

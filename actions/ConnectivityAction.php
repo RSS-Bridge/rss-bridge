@@ -37,7 +37,7 @@ class ConnectivityAction implements ActionInterface
         return $this->reportBridgeConnectivity($bridgeClassName);
     }
 
-    private function reportBridgeConnectivity($bridgeClassName): Response
+    private function reportBridgeConnectivity(string $bridgeClassName): Response
     {
         if (!$this->bridgeFactory->isEnabled($bridgeClassName)) {
             throw new \Exception('Bridge is not whitelisted!');

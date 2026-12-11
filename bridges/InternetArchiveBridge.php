@@ -41,14 +41,14 @@ class InternetArchiveBridge extends BridgeAbstract
         ],
     ];
 
-    private $skipClasses = [
+    private array $skipClasses = [
         'item-ia mobile-header hidden-tiles',
         'item-ia account-ia'
     ];
 
-    private $detectParamsRegex = '/https?:\/\/archive\.org\/details\/@([\w]+)(?:\?tab=([a-z-]+))?/';
+    private string $detectParamsRegex = '/https?:\/\/archive\.org\/details\/@([\w]+)(?:\?tab=([a-z-]+))?/';
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $params = [];
 
@@ -239,7 +239,7 @@ EOD;
         return $item;
     }
 
-    private function processHiddenDetails($html, $detailsDivNumber, $item)
+    private function processHiddenDetails($html, int $detailsDivNumber, array $item): array
     {
         $description = '';
 

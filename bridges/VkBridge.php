@@ -34,7 +34,7 @@ class VkBridge extends BridgeAbstract
 
     protected $pageName;
     protected $tz = 0;
-    private $urlRegex = '/vk\.com\/([\w.]+)/';
+    private string $urlRegex = '/vk\.com\/([\w.]+)/';
 
     public function getURI()
     {
@@ -54,7 +54,7 @@ class VkBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         if (preg_match($this->urlRegex, $url, $matches)) {
             return ['u' => $matches[1]];
@@ -373,7 +373,7 @@ class VkBridge extends BridgeAbstract
 
                 // unblur images (case of impf)
                 // get original images instead of thumbnails (case of impg)
-                $imgPrefix = array_reduce(['/impf/', '/impg/'], function ($a, $c) use ($parsed_src) {
+                $imgPrefix = array_reduce(['/impf/', '/impg/'], function (string $a, string $c) use ($parsed_src): string {
                     if ($a) {
                         return $a;
                     }
@@ -416,7 +416,7 @@ class VkBridge extends BridgeAbstract
                 $this->items[] = $pinned_post_item;
             } elseif ($last_post_id < $pinned_post_item['post_id']) {
                 $this->items[] = $pinned_post_item;
-                usort($this->items, fn($item1, $item2) => $item2['post_id'] - $item1['post_id']);
+                usort($this->items, fn(array $item1, array $item2) => $item2['post_id'] - $item1['post_id']);
             }
         }
     }
@@ -459,7 +459,7 @@ class VkBridge extends BridgeAbstract
         }
     }
 
-    private function getTitle($content)
+    private function getTitle($content): string
     {
         $content = explode('<br>', $content)[0];
         $content = strip_tags($content);

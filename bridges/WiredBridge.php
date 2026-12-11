@@ -50,7 +50,7 @@ class WiredBridge extends FeedExpander
         $this->collectExpandableDatas($feed_url, $limit);
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $originalContent = $item['content'];
 
@@ -71,7 +71,7 @@ class WiredBridge extends FeedExpander
         return $item;
     }
 
-    private function extractArticleContent($article)
+    private function extractArticleContent(\simple_html_dom $article)
     {
         $content = $article->find('article', 0);
         $truncate = true;

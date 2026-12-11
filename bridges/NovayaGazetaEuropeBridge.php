@@ -63,7 +63,7 @@ class NovayaGazetaEuropeBridge extends BridgeAbstract
                 $this->items[] = $item;
             }
         }
-        usort($this->items, fn($item1, $item2): int => $item2['timestamp'] <=> $item1['timestamp']);
+        usort($this->items, fn(array $item1, array $item2): int => $item2['timestamp'] <=> $item1['timestamp']);
         if ($this->getInput('limit') !== null) {
             $this->items = array_slice($this->items, 0, $this->getInput('limit'));
         }
@@ -81,7 +81,7 @@ class NovayaGazetaEuropeBridge extends BridgeAbstract
         }
     }
 
-    private static function convertBody($data)
+    private static function convertBody($data): string
     {
         $body = '';
         if ($data->previewUrl !== null && !$data->isPreviewHidden) {

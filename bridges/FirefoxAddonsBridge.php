@@ -103,7 +103,7 @@ EOD;
         return $html->innertext;
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $params = [];
 

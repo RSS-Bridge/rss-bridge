@@ -104,7 +104,7 @@ class FLZBridge extends BridgeAbstract
                 }
             }
         }
-        usort($items, fn($a, $b): int => ($b['timestamp'] ?? 0) <=> ($a['timestamp'] ?? 0));
+        usort($items, fn(array $a, array $b): int => ($b['timestamp'] ?? 0) <=> ($a['timestamp'] ?? 0));
         $limit = (int)$this->getInput('limit');
 
         foreach (array_slice($items, 0, $limit > 0 ? $limit : 50) as $item) {
@@ -130,8 +130,8 @@ class FLZBridge extends BridgeAbstract
 
     public function getName()
     {
-        $fields = array_filter(array_keys(self::PARAMETERS[self::CONTEXT]), fn($field): bool => preg_match('~^[rg]_~', $field) && $this->getInput($field));
-        $names = array_merge(array_map(fn($field): string => $this->label($field), $fields), $this->individualPlaces());
+        $fields = array_filter(array_keys(self::PARAMETERS[self::CONTEXT]), fn(string $field): bool => preg_match('~^[rg]_~', $field) && $this->getInput($field));
+        $names = array_merge(array_map(fn(string $field): string => $this->label($field), $fields), $this->individualPlaces());
         return $names ? self::NAME . ': ' . implode(' · ', $names) : parent::getName();
     }
 

@@ -31,7 +31,7 @@ class ReporterreBridge extends BridgeAbstract
         }
     }
 
-    private function extractContent($url)
+    private function extractContent($url): string
     {
         $html2 = getSimpleHTMLDOM($url);
         $html2 = defaultLinkTo($html2, self::URI);

@@ -132,7 +132,7 @@ EOD
     ];
 
     // $Item variable needs to be accessible from multiple functions without passing
-    private $item = [];
+    private array $item = [];
 
     public function getName()
     {
@@ -568,7 +568,7 @@ EXTERNAL;
         usort($this->items, ['TwitterV2Bridge', 'compareTweetDate']);
     }
 
-    private static function compareTweetDate($tweet1, $tweet2)
+    private static function compareTweetDate(array $tweet1, array $tweet2): int
     {
         return (strtotime($tweet1['timestamp']) < strtotime($tweet2['timestamp']) ? 1 : -1);
     }
@@ -579,7 +579,7 @@ EXTERNAL;
      * @param $params array additional URI parmaeters
      * @return object json data
      */
-    private function makeApiCall($api, $authHeaders, $params)
+    private function makeApiCall(string $api, array $authHeaders, array $params)
     {
         $uri = self::API_URI . $api . '?' . http_build_query($params);
         $result = getContents($uri, $authHeaders);
@@ -593,7 +593,7 @@ EXTERNAL;
      * @param $tweetText string current Tweet text
      * @return string modified tweet text
      */
-    private function replaceTweetURLs($tweetObject, $tweetText)
+    private function replaceTweetURLs($tweetObject, string $tweetText)
     {
         $foundUrls = false;
         // Rewrite URL links, based on URL list in tweet object
@@ -659,7 +659,7 @@ EXTERNAL;
      * @param $tweetObject object current Tweet JSON
      * @return string modified tweet text
      */
-    private function createTweetMediaHTML($tweetObject, $includesMedia, $retweetedMedia)
+    private function createTweetMediaHTML(object $tweetObject, $includesMedia, $retweetedMedia): string
     {
         $media_html = '';
         // Match media_keys in tweet to media list from, put matches into new array

@@ -176,7 +176,7 @@ class DeveloppezDotComBridge extends FeedExpander
      * Parse the content of every RSS item. And will try to get the full article
      * pointed by the item URL intead of the default abstract.
      */
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): ?array
     {
         if (count($this->items) >= $this->getInput('limit')) {
             return null;
@@ -216,7 +216,7 @@ class DeveloppezDotComBridge extends FeedExpander
     /**
      * Return the RSS url for selected domain
      */
-    private function getRssUrl()
+    private function getRssUrl(): string
     {
         $domain = $this->getInput('domain');
         if (!empty($domain)) {
@@ -239,7 +239,7 @@ class DeveloppezDotComBridge extends FeedExpander
      * Since Developpez.com only provides a short abstract of the article, we
      * use the url to retrieve the complete article and return it as the content
      */
-    private function extractFullText($articleHTMLContent)
+    private function extractFullText(\simple_html_dom $articleHTMLContent): ?string
     {
         // All blog entry contains a div with the class 'content'. This div
         // contains the complete blog article. But the RSS can also return
@@ -329,7 +329,7 @@ class DeveloppezDotComBridge extends FeedExpander
     /**
      * Return true in $txt is a HTML tag and not plain text
      */
-    private function isHtmlTagNotTxt($txt)
+    private function isHtmlTagNotTxt($txt): bool
     {
         if ($txt === '') {
             return false;
@@ -360,7 +360,7 @@ class DeveloppezDotComBridge extends FeedExpander
     /**
      * Retrieve all video url in the article
      */
-    private function getAllVideoUrl($item): array
+    private function getAllVideoUrl(\simple_html_dom $item): array
     {
         // Array of video url
         $url = [];
@@ -384,7 +384,7 @@ class DeveloppezDotComBridge extends FeedExpander
      * Retrieve URL video. We have to check for the src of an iframe
      * Work for Youtube. Will have to test for other video platform
      */
-    private function getVideoUrl($p)
+    private function getVideoUrl($p): ?string
     {
         $divVideo = $p->find('div.video-container', 0);
         if (empty($divVideo)) {

@@ -93,7 +93,7 @@ class ElektroARGOSBridge extends BridgeAbstract
      *
      * @return string The Name.
      */
-    public function getName()
+    public function getName(): string
     {
         $name = static::NAME;
 
@@ -119,7 +119,7 @@ class ElektroARGOSBridge extends BridgeAbstract
      * We don't know the timezone, so just assume +00:00 (or whatever
      * DateTime chooses)
      */
-    private function fixDate($date)
+    private function fixDate($date): string
     {
         $df = $this->parseDateTimeFromString($date);
 
@@ -154,7 +154,7 @@ class ElektroARGOSBridge extends BridgeAbstract
      * @param object $html The HTML object.
      * @return void
      */
-    private function collectNews($html): void
+    private function collectNews(\simple_html_dom $html): void
     {
         // Check if page contains articles and split by class
         $articles = $html->find('.com-news-feature-prerex') or
@@ -183,7 +183,7 @@ class ElektroARGOSBridge extends BridgeAbstract
      * @param object $html The HTML object.
      * @return void
      */
-    private function collectEvents($html): void
+    private function collectEvents(\simple_html_dom $html): void
     {
         // Check if page contains articles and split by class
         $articles = $html->find('.com-news-common-prerex') or
@@ -219,7 +219,7 @@ class ElektroARGOSBridge extends BridgeAbstract
      * @param object $html The HTML object.
      * @return void
      */
-    private function collectTopic($html): void
+    private function collectTopic(\simple_html_dom $html): void
     {
         // Check if page contains articles and split by class
         $articles = $html->find('.com-news-common-prerex') or

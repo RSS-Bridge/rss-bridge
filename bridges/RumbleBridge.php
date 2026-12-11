@@ -104,7 +104,7 @@ class RumbleBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('account')) {
             return 'Rumble.com - ' . $this->getInput('account');

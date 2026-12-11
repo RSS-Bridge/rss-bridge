@@ -85,7 +85,7 @@ class EuronewsBridge extends BridgeAbstract
         }
     }
 
-    private function getItemContent($url): array
+    private function getItemContent(string $url): array
     {
         try {
             $html = getSimpleHTMLDOMCached($url);
@@ -103,7 +103,7 @@ class EuronewsBridge extends BridgeAbstract
                 if ($item['@type'] == 'NewsArticle') {
                     if (array_key_exists('author', $item)) {
                         if (is_array($item['author'])) {
-                            $author = implode(', ', array_map(fn($e) => $e['name'], $item['author']));
+                            $author = implode(', ', array_map(fn(array $e) => $e['name'], $item['author']));
                         } elseif (array_key_exists('name', $item['author'])) {
                             $author = $item['author']['name'];
                         }

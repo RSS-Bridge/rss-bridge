@@ -79,12 +79,12 @@ class ErowallBridge extends BridgeAbstract
     }
 
 
-    private function getPagedURI($pgnum)
+    private function getPagedURI($pgnum): string
     {
         return $this->getURI() . "/page/$pgnum";
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $ret = self::URI;
         switch ($this->queriedContext) {
@@ -105,7 +105,7 @@ class ErowallBridge extends BridgeAbstract
         return $ret;
     }
 
-    public function getName()
+    public function getName(): string
     {
         $count = $this->getInput('count');
         $ret = 'Erowall ';

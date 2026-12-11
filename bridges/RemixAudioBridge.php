@@ -82,7 +82,7 @@ class RemixAudioBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    private function getUser($html): array
+    private function getUser(\simple_html_dom $html): array
     {
         return [
             'avatar' => $html->find('.cover-avatar img', 0)->src,

@@ -48,7 +48,7 @@ class ScribbleHubBridge extends FeedExpander
     }
 
     protected $author = '';
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $this->author = $item['author'];
         $item['comments'] = $item['uri'] . '#comments';
@@ -188,12 +188,12 @@ class ScribbleHubBridge extends FeedExpander
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::URI . 'favicon.ico';
     }
 
-    public function getName()
+    public function getName(): string
     {
         $name = parent::getName() . " $this->queriedContext";
         switch ($this->queriedContext) {

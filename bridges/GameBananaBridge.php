@@ -113,7 +113,7 @@ class GameBananaBridge extends BridgeAbstract
         return $name;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $uri = parent::getURI() . 'games/' . $this->getInput('gid');
         return $uri;

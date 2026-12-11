@@ -85,7 +85,7 @@ class FuturaSciencesBridge extends FeedExpander
         $this->collectExpandableDatas($url, 10);
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $item['uri'] = str_replace('#xtor%3DRSS-8', '', $item['uri']);
         $dom = getSimpleHTMLDOMCached($item['uri']);
@@ -97,7 +97,7 @@ class FuturaSciencesBridge extends FeedExpander
         return $item;
     }
 
-    private function extractArticleContent($article)
+    private function extractArticleContent(\simple_html_dom $article): string
     {
         $contents = $article->find('div.article-text', 0);
 
@@ -158,7 +158,7 @@ class FuturaSciencesBridge extends FeedExpander
     }
 
     // Extracts the author from an article or element
-    private function extractAuthor($article)
+    private function extractAuthor(\simple_html_dom $article): string
     {
         $article_author = $article->find('h3.epsilon', 0);
         if ($article_author) {

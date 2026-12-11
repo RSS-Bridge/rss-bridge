@@ -8,8 +8,8 @@ class ReutersBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Returns news from Reuters';
 
-    private $feedName = self::NAME;
-    private $useWireAPI = false;
+    private string $feedName = self::NAME;
+    private bool $useWireAPI = false;
 
     /**
      * Wireitem types allowed in the final story output
@@ -174,7 +174,7 @@ class ReutersBridge extends BridgeAbstract
         }
         $this->feedName = $section_name . ' | Reuters';
 
-        usort($stories, fn($story1, $story2): int => $story2['published_time'] <=> $story1['published_time']);
+        usort($stories, fn(array $story1, array $story2): int => $story2['published_time'] <=> $story1['published_time']);
 
         $stories = array_slice($stories, 0, 20);
 
@@ -245,7 +245,7 @@ class ReutersBridge extends BridgeAbstract
          */
         $reuters_allowed_wireitems = array_filter(
             $data,
-            fn($wireitem): bool => in_array(
+            fn(array $wireitem): bool => in_array(
                 $wireitem['wireitem_type'],
                 self::ALLOWED_WIREITEM_TYPES
             )
@@ -294,7 +294,7 @@ class ReutersBridge extends BridgeAbstract
     * @param boolean $is_article_uid {true|false} - A boolean flag to determined if using UID instead of url to fetch.
     * @return string A completed API URL to fetch data
     */
-    private function getAPIURL($endpoint, $fetch_type, $is_article_uid = false)
+    private function getAPIURL($endpoint, string $fetch_type, $is_article_uid = false)
     {
         $base_url = self::URI . '/pf/api/v3/content/fetch/';
         $wire_url = 'https://wireapi.reuters.com/v8';
@@ -427,7 +427,7 @@ class ReutersBridge extends BridgeAbstract
         return $content_detail;
     }
 
-    private function handleImage($images)
+    private function handleImage($images): string
     {
         $img_placeholder = '';
 
@@ -445,7 +445,7 @@ class ReutersBridge extends BridgeAbstract
         return $img_placeholder;
     }
 
-    private function handleAuthorName($authors)
+    private function handleAuthorName($authors): string
     {
         $author = '';
         $counter = 0;
@@ -462,7 +462,7 @@ class ReutersBridge extends BridgeAbstract
         return $author;
     }
 
-    private function handleArticleContent($contents)
+    private function handleArticleContent($contents): string
     {
         $description = '';
         foreach ($contents as $content) {
@@ -569,7 +569,7 @@ EOD;
         return $description;
     }
 
-    public function getName()
+    public function getName(): string
     {
         return $this->feedName;
     }

@@ -22,7 +22,7 @@ class MotatosBridge extends BridgeAbstract
         ],
     ]];
 
-    public function getName()
+    public function getName(): string
     {
         switch ($this->getInput('region')) {
             case 'at':
@@ -37,7 +37,7 @@ class MotatosBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         switch ($this->getInput('region')) {
             case 'at':

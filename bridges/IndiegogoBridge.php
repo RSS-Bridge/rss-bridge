@@ -103,7 +103,7 @@ class IndiegogoBridge extends BridgeAbstract
         }
     }
 
-    protected function getCategories()
+    protected function getCategories(): array
     {
         $selection = [
             'sort'  => 'trending',

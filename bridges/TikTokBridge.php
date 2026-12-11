@@ -127,7 +127,7 @@ EOD;
         }
     }
 
-    private function processUsername()
+    private function processUsername(): string
     {
         $username = trim($this->getInput('username'));
         if (preg_match('#^https?://www\.tiktok\.com/@(.*)$#', $username, $m)) {
@@ -139,7 +139,7 @@ EOD;
         return $username;
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         if (preg_match('/tiktok\.com\/(@[\w]+)/', $url, $matches) > 0) {
             return [

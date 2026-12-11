@@ -124,7 +124,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
             $categories = array_map('trim', $categories);
 
             // remove empty entries
-            $categories = array_filter($categories, fn($value): bool => !is_null($value) && $value !== '');
+            $categories = array_filter($categories, fn(string $value): bool => !is_null($value) && $value !== '');
 
             // set categories
             if (count($categories) > 0) {
@@ -139,7 +139,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
     }
 
     //-----------------------------------------------------
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         try {
             $parsedUrl = Url::fromString($url);
@@ -211,13 +211,13 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
     }
 
     //-----------------------------------------------------
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::BMD_FAV_ICON;
     }
 
     //-----------------------------------------------------
-    private function getMetaItemPropContent($elem, $key)
+    private function getMetaItemPropContent($elem, string $key)
     {
         if (($key != '') and (!is_null($elem))) {
             $metaElem = $elem->find('meta[itemprop=' . $key . ']', 0);

@@ -101,7 +101,7 @@ class GroupBundNaturschutzBridge extends XPathAbstract
     const XPATH_EXPRESSION_ITEM_TIMESTAMP = './/*[@itemprop="datePublished"]/@datetime';
     const XPATH_EXPRESSION_ITEM_ENCLOSURES = './/img/@src';
 
-    protected function getSourceUrl()
+    protected function getSourceUrl(): string
     {
         return 'https://' . $this->getInput('group') . '.bund-naturschutz.de/aktuelles';
     }

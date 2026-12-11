@@ -34,7 +34,7 @@ class GovTrackBridge extends FeedExpander
         }
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $html = getSimpleHTMLDOMCached($item['uri']);
         $html = defaultLinkTo($html, parent::getURI());
@@ -48,7 +48,7 @@ class GovTrackBridge extends FeedExpander
         return $item;
     }
 
-    private function collectEvent($uri, $limit): void
+    private function collectEvent(string $uri, $limit): void
     {
         $html = getSimpleHTMLDOMCached($uri);
         preg_match('/"csrfmiddlewaretoken" value="(.*)"/', $html, $preg);
@@ -99,7 +99,7 @@ class GovTrackBridge extends FeedExpander
         return $name;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('feed') == 'posts') {
             $url = parent::getURI() . $this->getInput('feed');

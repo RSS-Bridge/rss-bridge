@@ -42,7 +42,7 @@ class DonnonsBridge extends BridgeAbstract
         }
     }
 
-    private function collectDataByPage($page): void
+    private function collectDataByPage(int $page): void
     {
         $uri = $this->getPageURI($page);
 
@@ -103,7 +103,7 @@ class DonnonsBridge extends BridgeAbstract
         }
     }
 
-    private function getPageURI($page)
+    private function getPageURI(int $page): string
     {
         $uri = $this->getURI();
         $haveQueryParams = strpos($uri, '?') !== false;

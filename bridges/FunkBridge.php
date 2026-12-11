@@ -44,7 +44,7 @@ class FunkBridge extends BridgeAbstract
         }
     }
 
-    private function collectArticle($element): array
+    private function collectArticle(array $element): array
     {
         $item = [];
         $item['uri'] = static::URI . 'channel/' . $element['channelAlias'] . '/' . $element['alias'];
@@ -59,7 +59,7 @@ class FunkBridge extends BridgeAbstract
         return $item;
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $regex = '/^https?:\/\/(?:www\.)?funk\.net\/channel\/([^\/]+).*$/';
         if (preg_match($regex, $url, $urlMatches) > 0) {

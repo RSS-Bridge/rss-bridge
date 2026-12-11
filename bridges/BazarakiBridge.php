@@ -73,7 +73,7 @@ class BazarakiBridge extends BridgeAbstract
      * @param simple_html_dom $advert The SimpleHTMLDOM object for the advert page
      * @return string Processed HTML content
      */
-    private function processAdvertContent($advert)
+    private function processAdvertContent(\simple_html_dom $advert): string
     {
         // Get the content sections
         $header = $advert->find('div.announcement-content-header', 0);

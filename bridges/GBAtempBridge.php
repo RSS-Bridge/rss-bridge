@@ -77,7 +77,7 @@ class GBAtempBridge extends BridgeAbstract
         }
     }
 
-    private function fetchPostContent($uri)
+    private function fetchPostContent($uri): string
     {
         $html = getSimpleHTMLDOMCached($uri);
         if (!$html) {
@@ -90,7 +90,7 @@ class GBAtempBridge extends BridgeAbstract
         return $this->cleanupPostContent($var->innertext);
     }
 
-    private function buildItem($uri, $title, $author, $timestamp, $thumbnail, $content): array
+    private function buildItem($uri, string $title, $author, $timestamp, $thumbnail, string $content): array
     {
         $item = [];
         $item['uri'] = $uri;
@@ -104,14 +104,14 @@ class GBAtempBridge extends BridgeAbstract
         return $item;
     }
 
-    private function decodeHtmlEntities($text)
+    private function decodeHtmlEntities($text): string
     {
         $text = html_entity_decode($text);
         $convmap = [0x0, 0x2FFFF, 0, 0xFFFF];
         return trim(mb_decode_numericentity($text, $convmap, 'UTF-8'));
     }
 
-    private function cleanupPostContent($content)
+    private function cleanupPostContent($content): string
     {
         $content = defaultLinkTo($content, self::URI);
         $content = stripWithDelimiters($content, '<script', '</script>');
@@ -130,7 +130,7 @@ class GBAtempBridge extends BridgeAbstract
         return $time;
     }
 
-    private function findItemImage($item, $selector)
+    private function findItemImage($item, string $selector)
     {
         $img = extractFromDelimiters($item->find($selector, 0)->style, 'url(', ')');
         $paramPos = strpos($img, '?');

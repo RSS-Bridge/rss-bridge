@@ -169,7 +169,7 @@ class BukowskisBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 3600; // 1 hour
 
-    private $title;
+    private ?string $title = null;
 
     public function collectData(): void
     {

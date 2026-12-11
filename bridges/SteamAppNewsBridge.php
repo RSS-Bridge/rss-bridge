@@ -56,7 +56,7 @@ class SteamAppNewsBridge extends BridgeAbstract
         }
     }
 
-    private function collectArticle($json_item): array
+    private function collectArticle(array $json_item): array
     {
         $item = [];
         $item['uri'] = preg_replace('[ ]', '%20', $json_item['url']);
@@ -74,7 +74,7 @@ class SteamAppNewsBridge extends BridgeAbstract
         return $item;
     }
 
-    private function replaceBBcodes($text)
+    private function replaceBBcodes($text): ?string
     {
         //$text = strip_tags($text);
         $text = nl2br($text);

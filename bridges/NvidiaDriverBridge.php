@@ -48,7 +48,7 @@ class NvidiaDriverBridge extends FeedExpander
         ],
     ];
 
-    private $operatingSystem = '';
+    private string $operatingSystem = '';
 
     public function collectData(): void
     {
@@ -99,7 +99,7 @@ class NvidiaDriverBridge extends FeedExpander
         return 'https://www.nvidia.com/favicon.ico';
     }
 
-    public function getName()
+    public function getName(): string
     {
         $version = $this->getKey('whql') ?? '';
         return sprintf('NVIDIA %s %s Driver Releases', $this->operatingSystem, $version);

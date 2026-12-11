@@ -30,12 +30,12 @@ class VideoCardzBridge extends BridgeAbstract
         return 'https://videocardz.com/favicon-32x32.png?x66580';
     }
 
-    public function getName()
+    public function getName(): string
     {
         return !is_null($this->getKey('feed')) ? self::NAME . ' | ' . $this->getKey('feed') : self::NAME;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return self::URI . $this->getInput('feed');
     }

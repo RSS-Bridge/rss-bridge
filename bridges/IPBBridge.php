@@ -84,19 +84,19 @@ class IPBBridge extends FeedExpander
         }
     }
 
-    private function isForum($html)
+    private function isForum(\simple_html_dom $html): bool
     {
         return !is_null($html->find('div[data-controller*=forums.front.forum.forumPage]', 0))
         || !is_null($html->find(static::FORUM_TYPE_TABLE_FILTER, 0));
     }
 
-    private function isTopic($html)
+    private function isTopic(\simple_html_dom $html): bool
     {
         return !is_null($html->find('div[data-controller*=core.front.core.commentFeed]', 0))
         || !is_null($html->find(static::TOPIC_TYPE_DIV, 0));
     }
 
-    private function collectForum($html): void
+    private function collectForum(\simple_html_dom $html): void
     {
         // There are multiple forum designs in use (depends on version?)
         // 1 - Uses an ordered list (based on https://invisioncommunity.com/forums)
@@ -115,7 +115,7 @@ class IPBBridge extends FeedExpander
         }
     }
 
-    private function collectForumList($html): void
+    private function collectForumList(\simple_html_dom $html): void
     {
         foreach ($html->find(static::FORUM_TYPE_LIST_FILTER, 0)->children() as $row) {
             // Columns: Title, Statistics, Last modified
@@ -130,7 +130,7 @@ class IPBBridge extends FeedExpander
         }
     }
 
-    private function collectForumTable($html): void
+    private function collectForumTable(\simple_html_dom $html): void
     {
         foreach ($html->find(static::FORUM_TYPE_TABLE_FILTER, 0)->children() as $row) {
             // Columns: Icon, Content, Preview, Statistics, Last modified
@@ -149,7 +149,7 @@ class IPBBridge extends FeedExpander
         }
     }
 
-    private function collectTopic($html, $limit): void
+    private function collectTopic(\simple_html_dom $html, $limit): void
     {
         // There are multiple topic designs in use (depends on version?)
         // 1 - Uses articles (based on https://invisioncommunity.com/forums)
@@ -168,7 +168,7 @@ class IPBBridge extends FeedExpander
         }
     }
 
-    private function collectTopicHistory($html, $limit, $callback): void
+    private function collectTopicHistory(\simple_html_dom $html, $limit, string $callback): void
     {
         // Make sure the callback is valid!
         if (!method_exists($this, $callback)) {
@@ -305,7 +305,7 @@ class IPBBridge extends FeedExpander
     }
 
     /** Removes all unnecessary tags and adds formatting */
-    private function fixContent($html)
+    private function fixContent($html): string
     {
         // Restore quote highlighting
         foreach ($html->find('blockquote') as $quote) {

@@ -15,7 +15,7 @@ class Kanali6Bridge extends XPathAbstract
     const XPATH_EXPRESSION_ITEM_TIMESTAMP = './recfinisheddatetime';
     const XPATH_EXPRESSION_ITEM_ENCLOSURES = './filename';
 
-    public function getURI()
+    public function getURI(): string
     {
         return self::URI;
     }

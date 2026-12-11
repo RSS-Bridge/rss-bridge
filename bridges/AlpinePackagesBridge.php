@@ -108,7 +108,7 @@ class AlpinePackagesBridge extends BridgeAbstract
         return $data;
     }
 
-    private function getTdClassDom($element, $class)
+    private function getTdClassDom($element, string $class)
     {
         return $element->find('td[class=' . $class . ']')[0];
     }
@@ -172,7 +172,7 @@ class AlpinePackagesBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getUri()
+    public function getUri(): string
     {
         $package = $this->getInput('package');
         $branch = $this->getInput('branch');

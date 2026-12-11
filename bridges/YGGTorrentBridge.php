@@ -134,7 +134,7 @@ class YGGTorrentBridge extends BridgeAbstract
     /**
      * Convert special characters like é to %C3%A9 in the url
      */
-    private function processLink($url)
+    private function processLink($url): string
     {
         $url = explode('/', $url);
         foreach ($url as $index => $value) {
@@ -148,7 +148,7 @@ class YGGTorrentBridge extends BridgeAbstract
         return implode('/', $url);
     }
 
-    private function collectTorrentData($url): array
+    private function collectTorrentData(string $url): array
     {
         $page = defaultLinkTo(getSimpleHTMLDOMCached($url), self::URI);
         $author = $page->find('.informations tr', 5)->find('td', 1)->plaintext;

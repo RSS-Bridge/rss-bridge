@@ -57,7 +57,7 @@ class NationalGeographicBridge extends BridgeAbstract
         }
     }
 
-    private function getAPIURL($id)
+    private function getAPIURL(string $id): string
     {
         $context = preg_replace('/\s*/m', '', self::CONTEXT);
         $url = 'https://www.nationalgeographic.com/proxy/hub?context='
@@ -130,7 +130,7 @@ class NationalGeographicBridge extends BridgeAbstract
         }
     }
 
-    private function addStory($story): void
+    private function addStory(array $story): void
     {
         $content = '';
         $story_type = '';
@@ -179,7 +179,7 @@ class NationalGeographicBridge extends BridgeAbstract
     {
         $article_module = array_filter(
             $data,
-            function ($item) {
+            function (array $item) {
                 if (isset($item['id']) && $item['id'] == 'natgeo-template1-frame-1') {
                     return true;
                 }
@@ -194,7 +194,7 @@ class NationalGeographicBridge extends BridgeAbstract
                     $carry,
                     array_filter(
                         $module,
-                        fn($data): bool => $data['id'] == 'natgeo-template1-frame-1-module-1'
+                        fn(array $data): bool => $data['id'] == 'natgeo-template1-frame-1-module-1'
                     )
                 );
             },
@@ -204,7 +204,7 @@ class NationalGeographicBridge extends BridgeAbstract
         return $article_data[0];
     }
 
-    private function handleImages($image_module, $image_type)
+    private function handleImages(array $image_module, $image_type): string
     {
         $image_alt = '';
         $image_credit = '';

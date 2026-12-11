@@ -327,12 +327,12 @@ class BandcampBridge extends BridgeAbstract
         return json_encode($requestJson);
     }
 
-    private function getImageUrl($id, $size)
+    private function getImageUrl($id, int $size): string
     {
         return self::IMGURI . 'img/a' . $id . '_' . $size . '.jpg';
     }
 
-    private function apiGet($endpoint, $query_data)
+    private function apiGet(string $endpoint, array $query_data)
     {
         $url = self::URI . 'api/' . $endpoint . '?' . http_build_query($query_data);
         // todo: 429 Too Many Requests happens a lot
@@ -413,7 +413,7 @@ class BandcampBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $params = [];
 

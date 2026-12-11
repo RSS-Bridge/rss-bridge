@@ -56,7 +56,7 @@ class FreeTelechargerBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         switch ($this->queriedContext) {
             case 'Suivi de publication de série':
@@ -66,7 +66,7 @@ class FreeTelechargerBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         switch ($this->queriedContext) {
             case 'Suivi de publication de série':
@@ -76,7 +76,7 @@ class FreeTelechargerBridge extends BridgeAbstract
         }
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         // Example: https://www.free-telecharger.art/series-vf-hd/151432-wolf-saison-1-complete-web-dl-720p.html
 

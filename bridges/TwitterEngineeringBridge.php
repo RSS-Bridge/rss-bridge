@@ -14,7 +14,7 @@ class TwitterEngineeringBridge extends FeedExpander
         $this->collectExpandableDatas($url);
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $dom = getSimpleHTMLDOMCached($item['uri']);
         if (!$dom) {

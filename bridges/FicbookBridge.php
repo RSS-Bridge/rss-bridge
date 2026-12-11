@@ -61,7 +61,7 @@ class FicbookBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         switch ($this->queriedContext) {
             case 'Site News':
@@ -142,7 +142,7 @@ class FicbookBridge extends BridgeAbstract
             $this->items[] = $item;
 
             // Sort by time, descending
-            usort($this->items, fn($a, $b) => $b['timestamp'] - $a['timestamp']);
+            usort($this->items, fn(array $a, array $b) => $b['timestamp'] - $a['timestamp']);
         }
     }
 

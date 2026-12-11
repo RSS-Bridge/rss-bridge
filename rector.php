@@ -24,17 +24,26 @@ use Rector\Php71\Rector\List_\ListToArrayDestructRector;
 use Rector\Php74\Rector\Assign\NullCoalescingOperatorRector;
 use Rector\Php74\Rector\Closure\ClosureToArrowFunctionRector;
 use Rector\Php74\Rector\If_\IfToNullCoalescingAssignRector;
-use Rector\TypeDeclaration\Rector\ArrowFunction\AddArrowFunctionReturnTypeRector;
+use Rector\TypeDeclaration\Rector\ClassMethod\AddParamFromDimFetchKeyUseRector;
 use Rector\TypeDeclaration\Rector\ClassLike\AddVoidReturnTypeWhereNoReturnRector;
-use Rector\TypeDeclaration\Rector\ClassMethod\BoolReturnTypeFromBooleanConstReturnsRector;
-use Rector\TypeDeclaration\Rector\ClassMethod\PrivateMethodReturnTypeFromStrictNewArrayRector;
-use Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromReturnCastRector;
+use Rector\TypeDeclaration\Rector\Class_\ReturnTypeFromStrictTernaryRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromReturnDirectArrayRector;
-use Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromReturnNewRector;
-use Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromStrictTypedPropertyRector;
-use Rector\TypeDeclaration\Rector\ClassMethod\StringReturnTypeFromStrictScalarReturnsRector;
-use Rector\TypeDeclaration\Rector\Closure\AddClosureVoidReturnTypeWhereNoReturnRector;
-use Rector\TypeDeclaration\Rector\Closure\ClosureReturnTypeRector;
+use Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromStrictNewArrayRector;
+use Rector\TypeDeclaration\Rector\ClassMethod\StrictArrayParamDimFetchRector;
+use Rector\TypeDeclaration\Rector\ClassMethod\StringReturnTypeFromStrictStringReturnsRector;
+
+// base bridges other bridges extend
+$baseBridges = [
+    __DIR__ . '/bridges/BarraqueiroBridgeAbstract.php',
+    __DIR__ . '/bridges/CssSelectorBridge.php',
+    __DIR__ . '/bridges/DanbooruBridge.php',
+    __DIR__ . '/bridges/GelbooruBridge.php',
+    __DIR__ . '/bridges/MoebooruBridge.php',
+    __DIR__ . '/bridges/PepperBridgeAbstract.php',
+    __DIR__ . '/bridges/Releases3DSBridge.php',
+    __DIR__ . '/bridges/Shimmie2Bridge.php',
+    __DIR__ . '/bridges/SitemapBridge.php',
+];
 
 return RectorConfig::configure()
     ->withPaths([
@@ -53,17 +62,20 @@ return RectorConfig::configure()
         __DIR__ . '/lib/simplehtmldom',
 
         // base classes custom bridges and formats extend
-        AddVoidReturnTypeWhereNoReturnRector::class => [
-            __DIR__ . '/lib',
-            __DIR__ . '/bridges/BarraqueiroBridgeAbstract.php',
-            __DIR__ . '/bridges/CssSelectorBridge.php',
-            __DIR__ . '/bridges/DanbooruBridge.php',
-            __DIR__ . '/bridges/GelbooruBridge.php',
-            __DIR__ . '/bridges/MoebooruBridge.php',
-            __DIR__ . '/bridges/PepperBridgeAbstract.php',
-            __DIR__ . '/bridges/Releases3DSBridge.php',
-            __DIR__ . '/bridges/Shimmie2Bridge.php',
-            __DIR__ . '/bridges/SitemapBridge.php',
+        AddVoidReturnTypeWhereNoReturnRector::class => [__DIR__ . '/lib', ...$baseBridges],
+        ReturnTypeFromStrictNewArrayRector::class => $baseBridges,
+        ReturnTypeFromStrictTernaryRector::class => $baseBridges,
+        StringReturnTypeFromStrictStringReturnsRector::class => $baseBridges,
+        // read as a string with $category[0]
+        AddParamFromDimFetchKeyUseRector::class => [
+            __DIR__ . '/bridges/ThePirateBayBridge.php',
+        ],
+        // gets a Container, not an array
+        StrictArrayParamDimFetchRector::class => [
+            __DIR__ . '/lib/dependencies.php',
+            // string param reassigned to an array
+            __DIR__ . '/bridges/CodebergBridge.php',
+            __DIR__ . '/bridges/TelegramBridge.php',
         ],
         // keeps commented alternative feed urls
         RemoveDoubleAssignRector::class => [
@@ -89,20 +101,9 @@ return RectorConfig::configure()
             __DIR__ . '/lib',
         ],
     ])
+    ->withPreparedSets(typeDeclarations: true)
     ->withBootstrapFiles([__DIR__ . '/lib/bootstrap.php'])
     ->withRules([
-        // types
-        AddVoidReturnTypeWhereNoReturnRector::class,
-        PrivateMethodReturnTypeFromStrictNewArrayRector::class,
-        ReturnTypeFromReturnDirectArrayRector::class,
-        StringReturnTypeFromStrictScalarReturnsRector::class,
-        BoolReturnTypeFromBooleanConstReturnsRector::class,
-        ReturnTypeFromReturnNewRector::class,
-        ReturnTypeFromReturnCastRector::class,
-        ReturnTypeFromStrictTypedPropertyRector::class,
-        AddArrowFunctionReturnTypeRector::class,
-        ClosureReturnTypeRector::class,
-        AddClosureVoidReturnTypeWhereNoReturnRector::class,
 
         // php
         ClosureToArrowFunctionRector::class,

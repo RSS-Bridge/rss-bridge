@@ -12,7 +12,7 @@ abstract class BaseFormatTest extends TestCase
     /**
      * @return array<string, array{string, string}>
      */
-    public function sampleProvider()
+    public function sampleProvider(): array
     {
         $samples = [];
         foreach (glob(self::PATH_SAMPLES . '*.json') as $path) {

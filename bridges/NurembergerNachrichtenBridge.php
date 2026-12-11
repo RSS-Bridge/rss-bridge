@@ -50,7 +50,7 @@ class NurembergerNachrichtenBridge extends BridgeAbstract
         $this->handleNewsblock($listSite);
     }
 
-    private function handleNewsblock($listSite): void
+    private function handleNewsblock(\simple_html_dom $listSite): void
     {
         $main = $listSite->find('main', 0);
         foreach ($main->find('article') as $article) {
@@ -74,7 +74,7 @@ class NurembergerNachrichtenBridge extends BridgeAbstract
         }
     }
 
-    private function parseArticle($article, $link): array
+    private function parseArticle(\simple_html_dom $article, $link): array
     {
         $item = [];
         defaultLinkTo($article, self::URI);
@@ -115,7 +115,7 @@ class NurembergerNachrichtenBridge extends BridgeAbstract
         return $item;
     }
 
-    private function getTeaser($content)
+    private function getTeaser($content): string
     {
         $teaser = $content->find('p[class=article__teaser]', 0);
         if ($teaser === null) {
@@ -127,7 +127,7 @@ class NurembergerNachrichtenBridge extends BridgeAbstract
         return $teaser;
     }
 
-    private function getUseFullContent($rawContent)
+    private function getUseFullContent($rawContent): string
     {
         $content = '';
         foreach ($rawContent->children as $element) {
@@ -161,7 +161,7 @@ class NurembergerNachrichtenBridge extends BridgeAbstract
         return $content;
     }
 
-    private function getValidImage($picture)
+    private function getValidImage($picture): string
     {
         $img = $picture->find('img', 0);
         if ($img) {

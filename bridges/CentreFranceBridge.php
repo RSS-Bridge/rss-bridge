@@ -237,7 +237,7 @@ class CentreFranceBridge extends BridgeAbstract
         return $completeTitle;
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         if (empty($this->getInput('newspaper'))) {
             return static::URI . '/favicon.ico';
@@ -246,7 +246,7 @@ class CentreFranceBridge extends BridgeAbstract
         return 'https://www.' . $this->getInput('newspaper') . '/favicon.ico';
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $regex = '/^(https?:\/\/)?(www\.)?([a-z-]+\.fr)(\/)?([a-z-]+-[0-9]{5})?(\/)?$/';
         $url = strtolower($url);

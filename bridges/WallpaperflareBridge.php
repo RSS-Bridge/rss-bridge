@@ -25,7 +25,7 @@ class WallpaperflareBridge extends XPathAbstract
     const XPATH_EXPRESSION_ITEM_CATEGORIES = './/figcaption[@itemprop="caption description"]';
     const SETTING_FIX_ENCODING = false;
 
-    protected function getSourceUrl()
+    protected function getSourceUrl(): string
     {
         return 'https://www.wallpaperflare.com/search?wallpaper=' . $this->getInput('search');
     }
@@ -35,7 +35,7 @@ class WallpaperflareBridge extends XPathAbstract
         return 'https://www.google.com/s2/favicons?domain=wallpaperflare.com/';
     }
 
-    public function getName()
+    public function getName(): string
     {
         if (!is_null($this->getInput('search'))) {
             return 'Wallpaperflare - ' . $this->getInput('search');

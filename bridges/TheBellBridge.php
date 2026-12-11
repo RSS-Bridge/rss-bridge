@@ -42,7 +42,7 @@ class TheBellBridge extends BridgeAbstract
         'https://thebell.io/' => [],
     ];
 
-    public function getName()
+    public function getName(): string
     {
         $category = $this->getInput('category');
         if ($category) {
@@ -120,10 +120,10 @@ GQL;
         foreach ($edges as $edge) {
             $node = $edge['node'];
 
-            $authors = array_map(fn($a) => $a['name_ru'] !== '' ? $a['name_ru'] : $a['name_en'], $node['authors'] ?? []);
+            $authors = array_map(fn(array $a) => $a['name_ru'] !== '' ? $a['name_ru'] : $a['name_en'], $node['authors'] ?? []);
 
-            $categories = array_map(fn($c) => $c['title'], $node['categories'] ?? []);
-            $tags = array_map(fn($t) => $t['title'], $node['tags'] ?? []);
+            $categories = array_map(fn(array $c) => $c['title'], $node['categories'] ?? []);
+            $tags = array_map(fn(array $t) => $t['title'], $node['tags'] ?? []);
 
             $this->items[] = [
                 'uid'        => (string) $node['id'],
@@ -138,7 +138,7 @@ GQL;
         }
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         if (preg_match('/^https?:\/\/thebell\.io\/category\/([\w-]+)/i', $url, $m)) {
             return ['category' => $m[1]];

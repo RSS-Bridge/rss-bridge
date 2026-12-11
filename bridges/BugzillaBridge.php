@@ -44,10 +44,10 @@ class BugzillaBridge extends BridgeAbstract
 
     const SKIPPED_TAGS = ['advocacy', 'metoo', 'offtopic'];
 
-    private $instance;
+    private ?string $instance = null;
     private $bugid;
-    private $buguri;
-    private $title;
+    private ?string $buguri = null;
+    private ?string $title = null;
 
     public function getName()
     {
@@ -73,7 +73,7 @@ class BugzillaBridge extends BridgeAbstract
         $this->collectComments($url . '/comment');
         $this->collectUpdates($url . '/history');
 
-        usort($this->items, fn($a, $b): int => $b['timestamp'] <=> $a['timestamp']);
+        usort($this->items, fn(array $a, array $b): int => $b['timestamp'] <=> $a['timestamp']);
 
         if ($this->getInput('limit') > 0) {
             $this->items = array_slice($this->items, 0, $this->getInput('limit'));

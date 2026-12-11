@@ -70,7 +70,7 @@ class GolemBridge extends FeedExpander
         );
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): ?array
     {
         $item['content'] ??= '';
         $uri = $item['uri'];
@@ -122,7 +122,7 @@ class GolemBridge extends FeedExpander
         return $item;
     }
 
-    private function extractContent($page, $prevcontent)
+    private function extractContent($page, $prevcontent): string
     {
         $item = '';
 

@@ -102,7 +102,7 @@ class CraigslistBridge extends BridgeAbstract
         }
     }
 
-    private function getQueryResultsImages($html): array
+    private function getQueryResultsImages(\simple_html_dom $html): array
     {
         $images = [];
 

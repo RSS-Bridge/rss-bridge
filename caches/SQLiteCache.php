@@ -128,7 +128,7 @@ class SQLiteCache implements CacheInterface
         $this->db->query('DELETE FROM storage');
     }
 
-    private function createCacheKey($key)
+    private function createCacheKey(string $key): string
     {
         return hash('sha1', $key, true);
     }

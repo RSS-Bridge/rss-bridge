@@ -29,16 +29,16 @@ class SoundCloudBridge extends BridgeAbstract
         ]
     ]];
 
-    private $apiUrl = 'https://api-v2.soundcloud.com/';
+    private string $apiUrl = 'https://api-v2.soundcloud.com/';
     // Without url=http, player URL returns a 404
-    private $playerUrl = 'https://w.soundcloud.com/player/?url=http';
-    private $widgetUrl = 'https://widget.sndcdn.com/';
+    private string $playerUrl = 'https://w.soundcloud.com/player/?url=http';
+    private string $widgetUrl = 'https://widget.sndcdn.com/';
 
     private $feedTitle;
     private $feedIcon;
 
-    private $clientIdRegex = '/client_id.*?"(.+?)"/';
-    private $widgetRegex = '/widget-.+?\.js/';
+    private string $clientIdRegex = '/client_id.*?"(.+?)"/';
+    private string $widgetRegex = '/widget-.+?\.js/';
 
     public function collectData(): void
     {
@@ -152,7 +152,7 @@ HTML;
         throwServerException('Unable to find client ID.');
     }
 
-    private function buildApiUrl($endpoint, $parameters)
+    private function buildApiUrl(string $endpoint, array $parameters): string
     {
         return $this->apiUrl
             . $endpoint
@@ -187,7 +187,7 @@ HTML;
         return $this->getApi($endpoint, $parameters);
     }
 
-    private function getApi($endpoint, $parameters)
+    private function getApi(string $endpoint, array $parameters)
     {
         $parameters['client_id'] = $this->getClientID();
         $url = $this->buildApiUrl($endpoint, $parameters);
@@ -203,7 +203,7 @@ HTML;
         }
     }
 
-    private function getTrackList($tracks)
+    private function getTrackList($tracks): string
     {
         $trackids = '';
 

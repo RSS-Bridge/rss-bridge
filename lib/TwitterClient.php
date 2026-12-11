@@ -25,12 +25,12 @@ class TwitterClient
     private function getOauthAuthorization(
         $oauth_token,
         $oauth_token_secret,
-        $method = 'GET',
-        $url = '',
+        string $method = 'GET',
+        string $url = '',
         $body = '',
         $timestamp = null,
         $oauth_nonce = null
-    ) {
+    ): string {
         if (!$url) {
             return '';
         }
@@ -222,7 +222,7 @@ class TwitterClient
         ];
     }
 
-    public function fetchListTweets($query, $operation = ''): object
+    public function fetchListTweets(array $query, $operation = ''): object
     {
         $id = '';
         $this->fetchGuestToken();

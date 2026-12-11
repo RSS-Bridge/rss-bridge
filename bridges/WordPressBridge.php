@@ -34,7 +34,7 @@ class WordPressBridge extends FeedExpander
         }
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $dom = getSimpleHTMLDOMCached($item['uri']);
 

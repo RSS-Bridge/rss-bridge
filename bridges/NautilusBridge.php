@@ -89,7 +89,7 @@ class NautilusBridge extends FeedExpander
         $this->collectExpandableDatas($uri, (int)$this->getInput('limit'));
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $dom = getSimpleHTMLDOMCached(rtrim($item['uri'], '/'), 7 * 24 * 60 * 60);
         $next_data = $this->extractNextData($dom);
@@ -121,7 +121,7 @@ class NautilusBridge extends FeedExpander
         return $item;
     }
 
-    private function extractNextData($dom): ?array
+    private function extractNextData(\simple_html_dom $dom): ?array
     {
         $script = $dom->find('script#__NEXT_DATA__', 0);
         if (!$script) {

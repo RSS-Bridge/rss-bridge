@@ -35,12 +35,12 @@ class IdealoBridge extends BridgeAbstract
         ]
     ];
 
-    private $headers = [
+    private array $headers = [
         'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:139.0) Gecko/20100101 Firefox/139.0',
         'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
         'Accept-Language: fr-FR,fr;q=0.8,en-US;q=0.5,en;q=0.3'
     ];
-    private $options = [
+    private array $options = [
         CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
         CURLOPT_TRANSFER_ENCODING => 1,
         CURLOPT_ACCEPT_ENCODING => 'gzip, deflate, br'
@@ -55,7 +55,7 @@ class IdealoBridge extends BridgeAbstract
      * Returns the RSS Feed title when a RSS feed is rendered
      * @return string the RSS feed Title
      */
-    private function getFeedTitle()
+    private function getFeedTitle(): string
     {
         $link = $this->getInput('Link');
         $keyTITLE = $link . 'TITLE';
@@ -92,7 +92,7 @@ class IdealoBridge extends BridgeAbstract
      * Returns the Price as float
      * @return float rhe price converted in float
      */
-    private function convertPriceToFloat($price)
+    private function convertPriceToFloat($price): ?float
     {
         // Every price is stored / displayed as "xxx,xx €", but PHP can't convert it as float
 
@@ -112,7 +112,7 @@ class IdealoBridge extends BridgeAbstract
      * Returns the Price Trend emoji
      * @return string the Price Trend Emoji
      */
-    private function getPriceTrend($NewPrice, $OldPrice)
+    private function getPriceTrend($NewPrice, $OldPrice): string
     {
         $NewPrice = $this->convertPriceToFloat($NewPrice);
         $OldPrice = $this->convertPriceToFloat($OldPrice);

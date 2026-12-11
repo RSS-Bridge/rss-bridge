@@ -34,7 +34,7 @@ class PicartoBridge extends BridgeAbstract
         ];
     }
 
-    public function getName()
+    public function getName(): string
     {
         return 'Picarto - ' . $this->getInput('channel');
     }

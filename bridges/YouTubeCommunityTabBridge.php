@@ -27,14 +27,14 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 3600; // 1 hour
 
-    private $feedUrl = '';
+    private string $feedUrl = '';
     private $feedName = '';
-    private $itemTitle = '';
+    private string $itemTitle = '';
 
-    private $urlRegex = '/youtube\.com\/(channel|user|c)\/([\w]+)\/posts/';
-    private $jsonRegex = '/var ytInitialData = ([^<]*);<\/script>/';
+    private string $urlRegex = '/youtube\.com\/(channel|user|c)\/([\w]+)\/posts/';
+    private string $jsonRegex = '/var ytInitialData = ([^<]*);<\/script>/';
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $params = [];
 
@@ -145,7 +145,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
     /**
      * Build Posts URI
      */
-    private function buildPostsUri($value, $type)
+    private function buildPostsUri($value, string $type): string
     {
         return self::URI . '/' . $type . '/' . $value . '/posts';
     }
@@ -203,7 +203,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
     /**
      * Get text content for a post
      */
-    private function getText($runs)
+    private function getText($runs): string
     {
         $text = '';
 
@@ -225,7 +225,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
     /**
      * Get attachments for posts
      */
-    private function getAttachments($details)
+    private function getAttachments($details): string
     {
         $content = '';
 
@@ -293,7 +293,7 @@ EOD;
     /*
         Ellipsis text for title
     */
-    private function ellipsisTitle($text)
+    private function ellipsisTitle(string $text): string
     {
         $length = 100;
 

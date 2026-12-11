@@ -64,7 +64,7 @@ class I4wifiBridge extends BridgeAbstract
      *
      * @return string The Name.
      */
-    public function getName()
+    public function getName(): string
     {
         $name = static::NAME;
 
@@ -88,7 +88,7 @@ class I4wifiBridge extends BridgeAbstract
      * We don't know the timezone, so just assume +00:00 (or whatever
      * DateTime chooses)
      */
-    private function fixDate($date)
+    private function fixDate($date): string
     {
         $df = $this->parseDateTimeFromString($date);
 
@@ -123,7 +123,7 @@ class I4wifiBridge extends BridgeAbstract
      * @param object $html The HTML object.
      * @return void
      */
-    private function collectNews($html): void
+    private function collectNews(\simple_html_dom $html): void
     {
         $articles = $html->find('.timeline-item.timeline-item-right')
             or throwServerException('No articles found! Layout might have changed!');
@@ -168,7 +168,7 @@ class I4wifiBridge extends BridgeAbstract
      * @param object $article The article object.
      * @return string The date of the news article.
      */
-    private function extractNewsDate($article)
+    private function extractNewsDate($article): string
     {
         // Check if date is set
         $element = $article->find('.timeline-item-info', 0)

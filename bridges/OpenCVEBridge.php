@@ -186,10 +186,10 @@ class OpenCVEBridge extends BridgeAbstract
                 }
             }
         }
-        usort($this->items, fn($a, $b) => $b['timestamp'] - $a['timestamp']);
+        usort($this->items, fn(array $a, array $b) => $b['timestamp'] - $a['timestamp']);
     }
 
-    private function getTitle($titlePrefix, $cveItem)
+    private function getTitle(string $titlePrefix, $cveItem): string
     {
         $summary = $cveItem->description;
         $limit = $this->getInput('limit');
@@ -199,7 +199,7 @@ class OpenCVEBridge extends BridgeAbstract
         return $titlePrefix . $cveItem->cve_id . '. ' . $summary;
     }
 
-    private function fetchContents($cveItem, $titlePrefix, $instance, $authHeader): array
+    private function fetchContents($cveItem, string $titlePrefix, $instance, string $authHeader): array
     {
         $url = $instance . '/api/cve/' . $cveItem->cve_id;
 
@@ -244,7 +244,7 @@ class OpenCVEBridge extends BridgeAbstract
         return [$result, $title];
     }
 
-    private function getTitleFromDatum($datum, $titlePrefix)
+    private function getTitleFromDatum($datum, string $titlePrefix): string
     {
         $title = $titlePrefix;
         if (isset($datum->metrics->cvssV4_0->data->score)) {
@@ -269,7 +269,7 @@ class OpenCVEBridge extends BridgeAbstract
         return $title;
     }
 
-    private function getCVSSLabels($datum)
+    private function getCVSSLabels($datum): string
     {
         $cvss4 = '';
         $cvss31 = '';
@@ -291,7 +291,7 @@ class OpenCVEBridge extends BridgeAbstract
         return '<div class="labels-row">' . $cvss4 . $cvss31 . $cvss3 . $cvss2 . '</div>';
     }
 
-    private function formatCVSSLabel($score, $version, $critical_thr, $high_thr, $medium_thr)
+    private function formatCVSSLabel($score, string $version, int $critical_thr, int $high_thr, int $medium_thr): string
     {
         $text = 'n/a';
         $class = 'cvss-na-color';
@@ -330,7 +330,7 @@ class OpenCVEBridge extends BridgeAbstract
             EOD;
     }
 
-    private function cvssV3VectorToTable($cvssVector)
+    private function cvssV3VectorToTable($cvssVector): string
     {
         $vectorComponents = [];
         $parts = explode('/', $cvssVector);
@@ -392,7 +392,7 @@ class OpenCVEBridge extends BridgeAbstract
         return $html;
     }
 
-    private function cvssV2VectorToTable($cvssVector)
+    private function cvssV2VectorToTable($cvssVector): string
     {
         $vectorComponents = [];
         $parts = explode('/', $cvssVector);
@@ -474,7 +474,7 @@ class OpenCVEBridge extends BridgeAbstract
         return $html;
     }
 
-    private function cvssV4VectorToTable($cvssVector)
+    private function cvssV4VectorToTable($cvssVector): string
     {
         $vectorComponents = [];
         $parts = explode('/', $cvssVector);
@@ -551,7 +551,7 @@ class OpenCVEBridge extends BridgeAbstract
     }
 
 
-    private function getVendors($datum)
+    private function getVendors($datum): string
     {
         if (count((array)$datum->vendors) == 0) {
             return '';

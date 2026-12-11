@@ -53,7 +53,7 @@ class KoFiBridge extends BridgeAbstract
         $html->clear();
     }
 
-    private function getFullContent($html)
+    private function getFullContent(\simple_html_dom $html)
     {
         foreach ($html->find('script[type="text/javascript"]') as $script) {
             if (!empty($script->innertext)) {
@@ -72,7 +72,7 @@ class KoFiBridge extends BridgeAbstract
         }
     }
 
-    private function getPageId()
+    private function getPageId(): string
     {
         $html = getSimpleHTMLDOM(self::URI . '/' . $this->getInput('pageId'));
         $reportUrl = $html->find('div.modal-dialog div.mb a.btn')[1]->href;

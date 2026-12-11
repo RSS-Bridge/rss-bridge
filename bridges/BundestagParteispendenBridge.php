@@ -53,7 +53,7 @@ TMPL;
         }
     }
 
-    private function generateItemFromRow(simple_html_dom_node $row)
+    private function generateItemFromRow(simple_html_dom_node $row): ?array
     {
         // The row must have 5 columns. There are monthly header rows, which are ignored here.
         if (count($row->children) != 5) {

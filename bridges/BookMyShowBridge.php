@@ -1115,12 +1115,12 @@ class BookMyShowBridge extends BridgeAbstract
             }
         }
 
-        usort($this->items, fn($a, $b) => $b['timestamp'] - $a['timestamp']);
+        usort($this->items, fn(array $a, array $b) => $b['timestamp'] - $a['timestamp']);
 
         $this->items = array_slice($this->items, 0, 15);
     }
 
-    private function makeUrl($category)
+    private function makeUrl($category): string
     {
         return self::URL_PREFIX . $category;
     }
@@ -1144,7 +1144,7 @@ class BookMyShowBridge extends BridgeAbstract
      * @param  array $event
      * @see https://gist.github.com/captn3m0/6dbd539ca67579d22d6f90fab710ccd2 Sample JSON data for various events
      */
-    private function generateEventHtml($event, $category)
+    private function generateEventHtml(array $event, string $category): string
     {
         $html = $this->getDatesHtml($event['arrDates']);
         switch ($category) {
@@ -1184,7 +1184,7 @@ class BookMyShowBridge extends BridgeAbstract
      * Generates a simple Table with event Data
      * @todo Add support for jsonGenre as a tags row
      */
-    private function generateEventDetailsTable($event, $headers = self::TABLE_HEADERS): string
+    private function generateEventDetailsTable(array $event, $headers = self::TABLE_HEADERS): string
     {
         $table = '';
         foreach ($headers as $key => $header) {
@@ -1211,7 +1211,7 @@ EOT;
         return "<table>$table</table>";
     }
 
-    private function generateStandardHtml($event): string
+    private function generateStandardHtml(array $event): string
     {
         $table = $this->generateEventDetailsTable($event);
 
@@ -1231,7 +1231,7 @@ EOT;
      * Converts some movie details from child entries, such as language
      * into a single row item, either as a list, or as a Y/N
      */
-    private function generateInnerMovieDetails($data)
+    private function generateInnerMovieDetails($data): string
     {
         // Show list of languages and list of formats
         $headers = ['EventLanguage', 'EventDimension'];
@@ -1278,7 +1278,7 @@ EOT;
         return $html;
     }
 
-    private function generateMovieHtml($eventGroup): string
+    private function generateMovieHtml(array $eventGroup): string
     {
         $data = $eventGroup['ChildEvents'][0];
         $table = $this->generateEventDetailsTable($data, self::MOVIE_TABLE_HEADERS);
@@ -1305,12 +1305,12 @@ EOT;
     /**
      * Generates a canonical movie URL
      */
-    private function generateMovieUrl($eventGroup)
+    private function generateMovieUrl(array $eventGroup): string
     {
         return self::URI . '/movies/' . $eventGroup['EventURLTitle'] . '/' . $eventGroup['EventCode'];
     }
 
-    private function generateMoviesData($eventGroup): array
+    private function generateMoviesData(array $eventGroup): array
     {
         // Additional data picked up from the first Child Event
         $data = $eventGroup['ChildEvents'][0];
@@ -1334,7 +1334,7 @@ EOT;
         ];
     }
 
-    private function generateEventData($event, $category)
+    private function generateEventData($event, $category): ?array
     {
         if ($category == self::MOVIES) {
             return $this->generateMoviesData($event);
@@ -1346,7 +1346,7 @@ EOT;
     /**
      * Takes an event data as array and returns data for RSS Post
      */
-    private function generateGenericEventData($event, $category)
+    private function generateGenericEventData(array $event, string $category): ?array
     {
         $datetime = $event['Event_dtmCreated'];
         if (empty($datetime)) {
@@ -1375,7 +1375,7 @@ EOT;
      * Check if this is an online event. We can't rely on
      * EventIsWebView, since that is set to Y for everything
      */
-    private function isEventOnline($event): bool
+    private function isEventOnline(array $event): bool
     {
         if (isset($event['arrVenues']) && count($event['arrVenues']) === 1) {
             if (preg_match('/(Online|Zoom)/i', $event['arrVenues'][0]['VenueName'])) {
@@ -1386,7 +1386,7 @@ EOT;
         return false;
     }
 
-    private function matchesLanguage()
+    private function matchesLanguage(): bool
     {
         if ($this->getInput('language') !== 'all') {
             $language = $this->getInput('language');
@@ -1395,7 +1395,7 @@ EOT;
         return true;
     }
 
-    private function matchesOnline($event)
+    private function matchesOnline($event): bool
     {
         if ($this->getInput('include_online')) {
             return true;
@@ -1406,7 +1406,7 @@ EOT;
     /**
      * Currently only checks if the language filter matches
      */
-    private function matchesFilters($event)
+    private function matchesFilters($event): bool
     {
         return $this->matchesLanguage() and $this->matchesOnline($event);
     }
@@ -1451,7 +1451,7 @@ EOT;
      * Generates various URLs as per https://tools.ietf.org/html/rfc5870
      * and other standards
      */
-    private function generateDirectionsHtml($lat, $long, $address = '')
+    private function generateDirectionsHtml($lat, $long, $address = ''): string
     {
         $address = urlencode($address);
 

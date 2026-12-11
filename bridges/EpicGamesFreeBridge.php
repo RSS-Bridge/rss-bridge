@@ -69,7 +69,7 @@ class EpicGamesFreeBridge extends BridgeAbstract
             $item = [
                 'author' => $element['seller']['name'],
                 'content' => $element['description'],
-                'enclosures' => array_map(fn($item): string => $item['url'] . '#.image', $element['keyImages']), // Force image usage.
+                'enclosures' => array_map(fn(array $item): string => $item['url'] . '#.image', $element['keyImages']), // Force image usage.
                 'timestamp' => strtotime($promo['startDate']),
                 'title' => $element['title'],
                 'uri' => $uri,
@@ -78,7 +78,7 @@ class EpicGamesFreeBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $uri = parent::getURI() . $this->getInput('locale') . '/free-games';
         return $uri;

@@ -13,7 +13,7 @@ class BleepingComputerBridge extends FeedExpander
         $this->collectExpandableDatas($feed);
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $article_html = getSimpleHTMLDOMCached($item['uri']);
         if (!$article_html) {

@@ -332,12 +332,12 @@ class ItakuBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         return self::NAME;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return self::URI;
     }
@@ -680,7 +680,7 @@ class ItakuBridge extends BridgeAbstract
         }
     }
 
-    private function addItem($item): void
+    private function addItem(array $item): void
     {
         if (is_null($item)) {
             return;

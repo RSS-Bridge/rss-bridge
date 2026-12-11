@@ -79,7 +79,7 @@ class WikiLeaksBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    private function loadNewsItems($html): void
+    private function loadNewsItems(\simple_html_dom $html): void
     {
         $articles = $html->find('div.news-articles ul li');
 
@@ -101,7 +101,7 @@ class WikiLeaksBridge extends BridgeAbstract
         }
     }
 
-    private function loadLeakItems($html): void
+    private function loadLeakItems(\simple_html_dom $html): void
     {
         $articles = $html->find('li.tile');
 

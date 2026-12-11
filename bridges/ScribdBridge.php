@@ -18,7 +18,7 @@ class ScribdBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 3600;
 
-    private $profileUrlRegex = '/scribd\.com\/(user\/[0-9]+\/[\w-]+)\/?/';
+    private string $profileUrlRegex = '/scribd\.com\/(user\/[0-9]+\/[\w-]+)\/?/';
     private $feedName = '';
 
     public function collectData(): void

@@ -19,9 +19,9 @@ class PanneauPocketBridge extends BridgeAbstract
     ];
     const CACHE_TIMEOUT = 7200; // 2h
 
-    private $cityName = '';
+    private string $cityName = '';
 
-    public function getName()
+    public function getName(): string
     {
         return $this->cityName !== '' ? $this->cityName : self::NAME;
     }
@@ -66,7 +66,7 @@ class PanneauPocketBridge extends BridgeAbstract
         }
     }
 
-    private function extractCityName($dom)
+    private function extractCityName(\simple_html_dom $dom): string
     {
         $city = $dom->find('.sign-preview__title .infos .city', 0);
         if (!$city) {

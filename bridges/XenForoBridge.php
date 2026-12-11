@@ -50,7 +50,7 @@ class XenForoBridge extends BridgeAbstract
 
     private $title = '';
     private $threadurl = '';
-    private $version; // Holds the XenForo version
+    private ?string $version = null; // Holds the XenForo version
 
     public function getName()
     {
@@ -146,7 +146,7 @@ class XenForoBridge extends BridgeAbstract
                 break;
         }
 
-        usort($this->items, fn($a, $b): int => $b['timestamp'] <=> $a['timestamp']);
+        usort($this->items, fn(array $a, array $b): int => $b['timestamp'] <=> $a['timestamp']);
 
         $this->items = array_slice($this->items, 0, $this->getInput('limit'));
     }
@@ -368,7 +368,7 @@ class XenForoBridge extends BridgeAbstract
      * We don't know the timezone, so just assume +00:00 (or whatever
      * DateTime chooses)
      */
-    private function fixDate($date, $lang = 'en-US')
+    private function fixDate($date, $lang = 'en-US'): string
     {
         $mnamesen = [
             'January',

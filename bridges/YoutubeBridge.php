@@ -71,7 +71,7 @@ class YoutubeBridge extends BridgeAbstract
     ];
 
     private $feedName = '';
-    private $feeduri = '';
+    private string $feeduri = '';
     private $feedIconUrl = '';
     // This took from repo BetterVideoRss of VerifiedJoseph.
     const URI_REGEX = '/(https?:\/\/(?:www\.)?(?:[a-zA-Z0-9-.]{2,256}\.[a-z]{2,20})(\:[0-9]{2    ,4})?(?:\/[a-zA-Z0-9@:%_\+.,~#"\'!?&\/\/=\-*]+|\/)?)/ims'; //phpcs:ignore
@@ -206,7 +206,7 @@ class YoutubeBridge extends BridgeAbstract
                 }
             }
             $this->feedName = 'Playlist: ' . str_replace(' - YouTube', '', $html->find('title', 0)->plaintext);
-            usort($this->items, function ($item1, $item2) {
+            usort($this->items, function (array $item1, array $item2) {
                 if (!is_int($item1['timestamp']) && !is_int($item2['timestamp'])) {
                     $item1['timestamp'] = strtotime($item1['timestamp']);
                     $item2['timestamp'] = strtotime($item2['timestamp']);
@@ -234,7 +234,7 @@ class YoutubeBridge extends BridgeAbstract
         }
     }
 
-    private function fetchVideoDetails($videoId, &$author, &$description, &$timestamp): void
+    private function fetchVideoDetails($videoId, &$author, &$description, ?int &$timestamp): void
     {
         $url = self::URI . "/watch?v=$videoId";
         $html = $this->fetch($url, true);
@@ -433,7 +433,7 @@ class YoutubeBridge extends BridgeAbstract
         return array_reverse($enhancements);
     }
 
-    private function extractItemsFromXmlFeed($xml): void
+    private function extractItemsFromXmlFeed(\simple_html_dom $xml): void
     {
         $this->feedName = $this->decodeTitle($xml->find('feed > title', 0)->plaintext);
 
@@ -453,7 +453,7 @@ class YoutubeBridge extends BridgeAbstract
         }
     }
 
-    private function fetch($url, bool $cache = false)
+    private function fetch($url, bool $cache = false): \simple_html_dom
     {
         // "SOCS=CAI" pre-accepts all cookies to avoid redirects to "consent.youtube.com".
         $header = ['Accept-Language: en-US', 'Cookie: SOCS=CAI'];
@@ -465,7 +465,7 @@ class YoutubeBridge extends BridgeAbstract
         return getSimpleHTMLDOM($url, $header, [], true, true, DEFAULT_TARGET_CHARSET, $stripNewlines);
     }
 
-    private function fetchFeed($url)
+    private function fetchFeed($url): ?\simple_html_dom
     {
         try {
             return $this->fetch($url);
@@ -478,7 +478,7 @@ class YoutubeBridge extends BridgeAbstract
         }
     }
 
-    private function extractJsonFromHtml($html)
+    private function extractJsonFromHtml(\simple_html_dom $html)
     {
         // The JSON payload now has the potential to exceed 1 million characters.
         // This hits the default PCRE backtracking limit. Bypassing this by temporarily upping the limit.
@@ -582,7 +582,7 @@ class YoutubeBridge extends BridgeAbstract
         }
     }
 
-    private function wrapLockupViewModel($lockup)
+    private function wrapLockupViewModel($lockup): ?\stdClass
     {
         $videoId = $lockup->contentId ?? null;
         $title = $lockup->metadata->lockupMetadataViewModel->title->content ?? null;
@@ -640,7 +640,7 @@ class YoutubeBridge extends BridgeAbstract
         $this->items[] = $item;
     }
 
-    private function decodeTitle($title)
+    private function decodeTitle($title): string
     {
         // convert both &#1234; and &quot; to UTF-8
         return html_entity_decode($title, ENT_QUOTES, 'UTF-8');

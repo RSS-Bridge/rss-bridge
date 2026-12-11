@@ -37,10 +37,10 @@ Returns feeds for bug comments';
         ]
     ];
 
-    private $bugid = '';
+    private string $bugid = '';
     private $bugdesc = '';
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::URI . '/extensions/BMO/web/images/favicon.ico';
     }

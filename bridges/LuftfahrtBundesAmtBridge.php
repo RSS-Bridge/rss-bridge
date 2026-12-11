@@ -18,12 +18,12 @@ class LuftfahrtBundesAmtBridge extends XPathAbstract
     //const XPATH_EXPRESSION_ITEM_ENCLOSURES = './';
     //const XPATH_EXPRESSION_ITEM_CATEGORIES = './/';
 
-    protected function provideFeedIcon(\DOMXPath $xpath)
+    protected function provideFeedIcon(\DOMXPath $xpath): string
     {
         return parent::provideFeedIcon($xpath) . '?__blob=normal&v=3';
     }
 
-    protected function formatItemTimestamp($value)
+    protected function formatItemTimestamp($value): int
     {
         $value = trim($value);
         if (strpos($value, 'Uhr') !== false) {
@@ -37,7 +37,7 @@ class LuftfahrtBundesAmtBridge extends XPathAbstract
     }
 
     // remove jsession part
-    protected function formatItemUri($value)
+    protected function formatItemUri($value): string
     {
         $parts = explode(';', $value);
         return $parts[0];

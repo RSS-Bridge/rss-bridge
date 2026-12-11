@@ -119,7 +119,7 @@ class PixivBridge extends BridgeAbstract
         return $uri;
     }
 
-    private function getSearchURI()
+    private function getSearchURI(): string
     {
         switch ($this->queriedContext) {
             case 'Tag':
@@ -136,7 +136,7 @@ class PixivBridge extends BridgeAbstract
         return $uri;
     }
 
-    private function getDataFromJSON($json, $json_key)
+    private function getDataFromJSON($json, string $json_key)
     {
         $key = $json_key;
         if (
@@ -157,7 +157,7 @@ class PixivBridge extends BridgeAbstract
             if ($this->getOption('cookie') !== null) {
                 switch ($json_key) {
                     case 'illust':
-                        $json = array_reduce($json, function ($acc, $i) {
+                        $json = array_reduce($json, function ($acc, array $i) {
                             if ($i['illustType'] === 0) {
                                 $acc[] = $i;
                             }
@@ -165,7 +165,7 @@ class PixivBridge extends BridgeAbstract
                         }, []);
                         break;
                     case 'manga':
-                        $json = array_reduce($json, function ($acc, $i) {
+                        $json = array_reduce($json, function ($acc, array $i) {
                             if ($i['illustType'] === 1) {
                                 $acc[] = $i;
                             }return $acc;
@@ -204,11 +204,11 @@ class PixivBridge extends BridgeAbstract
         $content = array_filter($content, fn($v, $k): bool => !array_key_exists('isAdContainer', $v), ARRAY_FILTER_USE_BOTH);
 
         // Sort by updateDate to get newest works
-        usort($content, fn($a, $b): int => $b['updateDate'] <=> $a['updateDate']);
+        usort($content, fn(array $a, array $b): int => $b['updateDate'] <=> $a['updateDate']);
 
         //exclude AI generated works if unchecked.
         if ($this->getInput('ai') !== true) {
-            $content = array_filter($content, function ($v): bool {
+            $content = array_filter($content, function (array $v): bool {
                 $isAI = $v['aiType'] === 2;
                 return !$isAI;
             });
@@ -216,7 +216,7 @@ class PixivBridge extends BridgeAbstract
 
         //exclude R-18 works if unchecked.
         if ($this->getInput('mature') !== true) {
-            $content = array_filter($content, function ($v): bool {
+            $content = array_filter($content, function (array $v): bool {
                 $isMature = $v['xRestrict'] > 0;
                 return !$isMature;
             });

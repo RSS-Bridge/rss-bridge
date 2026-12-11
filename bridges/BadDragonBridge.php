@@ -124,14 +124,14 @@ class BadDragonBridge extends BridgeAbstract
      *     [flop] => on
      * )
      * */
-    private function setParam($inArr, &$outArr, $param, $strFrom, $strTo = null): void
+    private function setParam(array $inArr, array &$outArr, string $param, string $strFrom, $strTo = null): void
     {
         if (isset($inArr[$param]) && in_array($strFrom, $inArr[$param])) {
             $outArr[($strTo ?: $strFrom)] = 'on';
         }
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $params = [];
 
@@ -374,7 +374,7 @@ class BadDragonBridge extends BridgeAbstract
         }
     }
 
-    private function inputToURL($api = false)
+    private function inputToURL(bool $api = false): string
     {
         $url = self::URI;
         $url .= ($api ? 'api/inventory-toys?' : 'shop/clearance?');

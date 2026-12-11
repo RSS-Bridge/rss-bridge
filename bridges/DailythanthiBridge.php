@@ -38,7 +38,7 @@ class DailythanthiBridge extends BridgeAbstract
         ],
     ];
 
-    public function getName()
+    public function getName(): string
     {
         $topic = $this->getKey('topic');
         return self::NAME . ($topic ? ' - ' . ucfirst($topic) : '');
@@ -69,7 +69,7 @@ class DailythanthiBridge extends BridgeAbstract
         }
     }
 
-    private function constructContent($url)
+    private function constructContent(string $url): string
     {
         $dom = getSimpleHTMLDOMCached($url);
 

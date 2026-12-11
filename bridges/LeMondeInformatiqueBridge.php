@@ -12,7 +12,7 @@ class LeMondeInformatiqueBridge extends FeedExpander
         $this->collectExpandableDatas(self::URI . 'rss/rss.xml', 10);
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $article_html = getSimpleHTMLDOMCached($item['uri']);
 
@@ -33,7 +33,7 @@ class LeMondeInformatiqueBridge extends FeedExpander
         return $item;
     }
 
-    private function cleanArticle($article_html)
+    private function cleanArticle($article_html): string
     {
         $article_html = stripWithDelimiters($article_html, '<script', '</script>');
         $article_html = explode('<p class="contact-error', $article_html)[0] . '</div>';

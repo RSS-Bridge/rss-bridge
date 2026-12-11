@@ -29,9 +29,9 @@ class FiderBridge extends BridgeAbstract
         ],
     ];
 
-    private $instance;
-    private $posturi;
-    private $title;
+    private ?string $instance = null;
+    private ?string $posturi = null;
+    private ?string $title = null;
 
     public function getName()
     {
@@ -51,7 +51,7 @@ class FiderBridge extends BridgeAbstract
         $this->title = "$title - $name";
     }
 
-    protected function getItem($post, $response = false, $first = false)
+    protected function getItem($post, $response = false, $first = false): array
     {
         $item = [];
         $item['uri'] = $this->getURI();
@@ -121,7 +121,7 @@ class FiderBridge extends BridgeAbstract
             $this->items[] = $item;
         }
 
-        usort($this->items, fn($a, $b): int => $b['timestamp'] <=> $a['timestamp']);
+        usort($this->items, fn(array $a, array $b): int => $b['timestamp'] <=> $a['timestamp']);
 
         if ($this->getInput('limit') ?? 0 > 0) {
             $this->items = array_slice($this->items, 0, $this->getInput('limit'));

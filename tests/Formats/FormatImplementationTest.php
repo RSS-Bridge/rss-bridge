@@ -4,8 +4,8 @@ use PHPUnit\Framework\TestCase;
 
 class FormatImplementationTest extends TestCase
 {
-    private $class;
-    private $obj;
+    private ?string $class = null;
+    private ?object $obj = null;
 
     /**
      * @dataProvider dataFormatsProvider
@@ -27,7 +27,7 @@ class FormatImplementationTest extends TestCase
         $this->assertInstanceOf(FormatAbstract::class, $this->obj);
     }
 
-    public function dataFormatsProvider()
+    public function dataFormatsProvider(): array
     {
         $formats = [];
         foreach (glob(__DIR__ . '/../formats/*.php') as $path) {

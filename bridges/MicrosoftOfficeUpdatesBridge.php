@@ -29,7 +29,7 @@ class MicrosoftOfficeUpdatesBridge extends BridgeAbstract
         return 'https://learn.microsoft.com/favicon.ico';
     }
 
-    public function getName()
+    public function getName(): string
     {
         $channel = $this->getKey('channel');
         return self::NAME . ($channel ? ': ' . $channel : '');

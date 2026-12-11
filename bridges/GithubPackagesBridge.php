@@ -51,7 +51,7 @@ class GithubPackagesBridge extends BridgeAbstract
         ]
     ];
 
-    private function getPackageUri()
+    private function getPackageUri(): string
     {
         if (!empty($this->getInput('organization')) && !empty($this->getInput('repository')) && !empty($this->getInput('packagename'))) {
             if ($this->getInput('packagetype') === 'all') {
@@ -160,7 +160,7 @@ class GithubPackagesBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getUri()
+    public function getUri(): string
     {
         $packagetype = $this->getInput('packagetype');
         if ($this->getInput('organization')) {

@@ -185,7 +185,7 @@ class IndeedBridge extends BridgeAbstract
         return $this->title ?: parent::getName();
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         /**
          * Expected: https://<...>.indeed.<...>/cmp/<company>[/reviews][/...]

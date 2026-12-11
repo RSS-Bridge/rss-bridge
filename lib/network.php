@@ -57,7 +57,7 @@ class Ipv4Address
         return filter_var($this->ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_RES_RANGE) === false;
     }
 
-    public function __toString()
+    public function __toString(): string
     {
         return $this->ip;
     }

@@ -18,7 +18,7 @@ class OpenwhydBridge extends BridgeAbstract
 
     private $userName = '';
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::URI . '/images/favicon.ico';
     }
@@ -58,7 +58,7 @@ class OpenwhydBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         return (!empty($this->userName) ? $this->userName . ' - ' : '') . 'Openwhyd';
     }

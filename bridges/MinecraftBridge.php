@@ -68,7 +68,7 @@ class MinecraftBridge extends BridgeAbstract
     /**
      * For compatibility for tags from before 2026-02-12
      */
-    private function normalizeTags($tag)
+    private function normalizeTags($tag): string
     {
         $index = strpos($tag, '/');
         if ($index !== false) {

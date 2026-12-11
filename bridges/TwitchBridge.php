@@ -194,7 +194,7 @@ EOD;
     }
 
     // e.g. 01:53:27
-    private function formatTimestampTime($seconds)
+    private function formatTimestampTime($seconds): string
     {
         $floor = floor($seconds / 3600);
         $i = intval($seconds / 60) % 60;
@@ -204,7 +204,7 @@ EOD;
     }
 
     // e.g. 01h53m27s
-    private function formatQueryTime($seconds)
+    private function formatQueryTime($seconds): string
     {
         $floor = floor($seconds / 3600);
         $i = intval($seconds / 60) % 60;
@@ -220,7 +220,7 @@ EOD;
      * Official instructions for obtaining your own client ID can be found here:
      * https://dev.twitch.tv/docs/v5/#getting-a-client-id
      */
-    private function apiRequest($query, $variables)
+    private function apiRequest(string $query, array $variables)
     {
         $request = [
             'query'     => $query,
@@ -256,7 +256,7 @@ EOD;
         return parent::getURI();
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $params = [];
 

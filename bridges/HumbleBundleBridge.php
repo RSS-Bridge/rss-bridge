@@ -213,14 +213,14 @@ class HumbleBundleBridge extends BridgeAbstract
         return [];
     }
 
-    public function getName()
+    public function getName(): string
     {
         $name = parent::getName();
         $name .= $this->getInput('type') ? ' - ' . $this->getInput('type') : '';
         return $name;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $uri = parent::getURI() . $this->getInput('type');
         return $uri;

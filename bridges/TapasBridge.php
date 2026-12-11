@@ -43,7 +43,7 @@ class TapasBridge extends FeedExpander
         $this->collectExpandableDatas($this->getURI(), 10);
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
 //        $namespaces = $feedItem->getNamespaces(true);
 //        if (isset($namespaces['content'])) {
@@ -73,7 +73,7 @@ class TapasBridge extends FeedExpander
         return $item;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->id) {
             return self::URI . 'rss/series/' . $this->id;
