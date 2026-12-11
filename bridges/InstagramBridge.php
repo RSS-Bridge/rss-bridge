@@ -227,7 +227,7 @@ class InstagramBridge extends BridgeAbstract
     }
 
     // returns Sidecar(a post which has multiple media)'s contents and enclosures
-    protected function getInstagramSidecarData($uri, $postTitle, $mediaInfo, $textContent)
+    protected function getInstagramSidecarData($uri, $postTitle, $mediaInfo, $textContent): array
     {
         $enclosures = [];
         $content = '';
@@ -256,7 +256,7 @@ class InstagramBridge extends BridgeAbstract
     }
 
     // returns Video post's contents and enclosures
-    protected function getInstagramVideoData($uri, $mediaURI, $mediaInfo, $textContent)
+    protected function getInstagramVideoData($uri, $mediaURI, $mediaInfo, $textContent): array
     {
         $videoUrl = $mediaInfo->video_url ?? '';
 
