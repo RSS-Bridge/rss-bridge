@@ -222,7 +222,7 @@ class TwitterClient
         ];
     }
 
-    public function fetchListTweets($query, $operation = '')
+    public function fetchListTweets($query, $operation = ''): object
     {
         $id = '';
         $this->fetchGuestToken();
