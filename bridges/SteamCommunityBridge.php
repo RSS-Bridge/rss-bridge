@@ -201,7 +201,7 @@ class SteamCommunityBridge extends BridgeAbstract
         }
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         if ($this->getInput('category') === 'workshop') {
             $this->collectWorkshop();

@@ -209,7 +209,7 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
         return 'https://www3.nhk.or.jp/nhkworld/common/site_images/nw_webapp.ico';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $lang = $this->getInput('language');
         $show = $this->getInput('show');

@@ -10,7 +10,7 @@ class JustizAuktionBridge extends BridgeAbstract
     const MAINTAINER  = 'jummo4@yahoo.de';
     const URI_LINKS   = 'https://www.justiz-auktion.de/';
 
-    public function collectData()
+    public function collectData(): void
     {
         $dom = getSimpleHTMLDOM(self::URI);
         foreach ($dom->find('ul.auktionen li[id^="rlaid"]') as $entry) {

@@ -49,7 +49,7 @@ class TheGuardianBridge extends FeedExpander
 
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $feed = $this->getInput('feed');
         $url = 'https://feeds.theguardian.com/theguardian/' . $feed;

@@ -89,7 +89,7 @@ class FiderBridge extends BridgeAbstract
         return $item;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         // collect first post
         $this->instance = rtrim($this->getInput('instance'), '/');

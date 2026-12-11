@@ -46,7 +46,7 @@ class TCBScansBridge extends BridgeAbstract
     ]];
     const CACHE_TIMEOUT = 60 * 15;
 
-    public function collectData()
+    public function collectData(): void
     {
         $manga = $this->getInput('manga');
         $html = getSimpleHTMLDOMCached($this->getURI() . $manga);

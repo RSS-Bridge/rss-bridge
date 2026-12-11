@@ -46,7 +46,7 @@ class PicukiBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $re = '#let short_code = "(.*?)";\s*$#m';
         $html = getSimpleHTMLDOM($this->getURI());

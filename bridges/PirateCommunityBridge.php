@@ -61,7 +61,7 @@ class PirateCommunityBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
 

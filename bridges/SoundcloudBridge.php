@@ -40,7 +40,7 @@ class SoundCloudBridge extends BridgeAbstract
     private $clientIdRegex = '/client_id.*?"(.+?)"/';
     private $widgetRegex = '/widget-.+?\.js/';
 
-    public function collectData()
+    public function collectData(): void
     {
         $res = $this->getUser($this->getInput('u'));
 

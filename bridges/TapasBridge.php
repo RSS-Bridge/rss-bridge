@@ -30,7 +30,7 @@ class TapasBridge extends FeedExpander
 
     protected $id;
 
-    public function collectData()
+    public function collectData(): void
     {
         if (preg_match('/^[\d]+$/', $this->getInput('title'))) {
             $this->id = $this->getInput('title');

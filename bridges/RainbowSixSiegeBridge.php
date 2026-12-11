@@ -16,7 +16,7 @@ class RainbowSixSiegeBridge extends BridgeAbstract
         return 'https://static-dm.akamaized.net/siege/prod/favicon.ico';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $dlUrl = 'https://nimbus.ubisoft.com/api/v1/items?categoriesFilter=all';
         $dlUrl = $dlUrl . '&limit=6&mediaFilter=all&skip=0&startIndex=0&tags=BR-rainbow-six%20GA-siege';

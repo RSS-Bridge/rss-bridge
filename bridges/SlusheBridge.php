@@ -78,7 +78,7 @@ class SlusheBridge extends BridgeAbstract
         }
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         switch ($this->queriedContext) {
             case 'Artist':

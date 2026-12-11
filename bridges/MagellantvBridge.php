@@ -50,7 +50,7 @@ class MagellantvBridge extends BridgeAbstract
         return $tags;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         // Determine URL based on topic
         $topic = $this->getInput('topic');

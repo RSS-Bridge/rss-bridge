@@ -36,7 +36,7 @@ class SteamAppNewsBridge extends BridgeAbstract
         ]
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $apiTarget = 'https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/';
         // Example with params: https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=730&maxlength=0&count=20

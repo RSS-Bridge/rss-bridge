@@ -79,7 +79,7 @@ class FuturaSciencesBridge extends FeedExpander
         ]
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = self::URI . 'rss/' . $this->getInput('feed') . '.xml';
         $this->collectExpandableDatas($url, 10);

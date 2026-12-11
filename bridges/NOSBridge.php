@@ -34,7 +34,7 @@ class NOSBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = sprintf('https://www.nos.nl/%s', $this->getInput('topic'));
         $dom = getSimpleHTMLDOM($url);

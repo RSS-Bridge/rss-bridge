@@ -29,7 +29,7 @@ class FirefoxReleaseNotesBridge extends BridgeAbstract
         return sprintf('Firefox %s Release Notes', $platform ?? '');
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $platform = $this->getKey('platform');
         $input = $this->getInput('platform');

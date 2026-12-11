@@ -36,7 +36,7 @@ class ShanaprojectBridge extends BridgeAbstract
         return $this->uri ?? parent::getURI();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = $this->loadSeasonAnimeList();
 

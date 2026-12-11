@@ -16,7 +16,7 @@ final class GabBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $username = $this->getUsername();
         $response = json_decode(getContents(sprintf('https://gab.com/api/v1/account_by_username/%s', $username)));

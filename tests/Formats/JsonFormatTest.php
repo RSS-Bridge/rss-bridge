@@ -19,7 +19,7 @@ class JsonFormatTest extends BaseFormatTest
      * @dataProvider sampleProvider
      * @runInSeparateProcess
      */
-    public function testOutput(string $name, string $path)
+    public function testOutput(string $name, string $path): void
     {
         $data = $this->formatData('Json', $this->loadSample($path));
         $this->assertNotNull(json_decode($data), 'invalid JSON output: ' . json_last_error_msg());

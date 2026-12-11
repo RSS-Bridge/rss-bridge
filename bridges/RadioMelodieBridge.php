@@ -12,7 +12,7 @@ class RadioMelodieBridge extends BridgeAbstract
         return self::URI . '/img/favicon.png';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI . '/actu/');
         $list = $html->find('div[class=listArticles]', 0)->children();

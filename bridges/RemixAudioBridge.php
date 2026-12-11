@@ -24,7 +24,7 @@ class RemixAudioBridge extends BridgeAbstract
     private $feedTitle;
     private $feedIcon;
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
         $user = $this->getUser($html);

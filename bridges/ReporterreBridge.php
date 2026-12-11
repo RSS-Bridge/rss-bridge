@@ -10,7 +10,7 @@ class ReporterreBridge extends BridgeAbstract
     const URI = 'https://www.reporterre.net/';
     const DESCRIPTION = 'Returns the newest articles. See also their official feed https://reporterre.net/spip.php?page=backend-simple';
 
-    public function collectData()
+    public function collectData(): void
     {
         //$url = self::URI . 'spip.php?page=backend';
         $url = self::URI . 'spip.php?page=backend-simple';

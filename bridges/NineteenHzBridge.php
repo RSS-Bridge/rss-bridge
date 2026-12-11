@@ -116,7 +116,7 @@ class NineteenHzBridge extends BridgeAbstract
         return self::NAME;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $uri = $this->getURI();
         $html = $this->loadCacheValue($uri);

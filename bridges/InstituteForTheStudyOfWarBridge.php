@@ -26,7 +26,7 @@ class InstituteForTheStudyOfWarBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $filter = $this->getInput('searchURL');
         $limit = $this->getInput('limit');

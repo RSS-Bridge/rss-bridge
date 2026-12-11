@@ -24,7 +24,7 @@ class ThePintBridge extends BridgeAbstract
         ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $fulltext = (bool)$this->getInput('fulltext');
         $limit = (int)($this->getInput('limit') ?: 10);

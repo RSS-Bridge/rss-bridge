@@ -43,7 +43,7 @@ class FDroidRepoBridge extends BridgeAbstract
     // Stores repo information
     private $repo;
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->repo = $this->fetchData();
         switch ($this->queriedContext) {

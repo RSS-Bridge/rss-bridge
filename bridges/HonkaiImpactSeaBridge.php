@@ -25,7 +25,7 @@ class HonkaiImpactSeaBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $category = $this->getInput('category');
 

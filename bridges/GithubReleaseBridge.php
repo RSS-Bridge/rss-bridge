@@ -38,7 +38,7 @@ class GitHubReleaseBridge extends BridgeAbstract
         ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $owner = $this->getInput('owner');
         $repo = $this->getInput('repo');

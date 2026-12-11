@@ -24,7 +24,7 @@ but some RSS readers don\'t support this. "img" tag are supported by most browse
         ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas('https://www.phoronix.com/rss.php', $this->getInput('n'));
     }

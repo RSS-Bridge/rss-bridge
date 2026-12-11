@@ -30,7 +30,7 @@ class MinecraftBridge extends BridgeAbstract
         return 'https://www.minecraft.net/etc.clientlibs/minecraftnet/clientlibs/clientlib-site/resources/favicon.ico';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         /* Removing either "category=News" or "newsOnly=false" causes many articles to not be visible */
         $json = getContents('https://net-secondary.web.minecraft-services.net/api/v1.0/en-us/search?sortType=Recent&category=News&newsOnly=false');

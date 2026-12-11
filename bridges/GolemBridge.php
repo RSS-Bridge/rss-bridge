@@ -62,7 +62,7 @@ class GolemBridge extends FeedExpander
     const LIMIT = 5;
     const HEADERS = ['Cookie: golem_consent20=simple|261101;'];
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas(
             $this->getInput('category'),

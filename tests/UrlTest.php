@@ -9,7 +9,7 @@ use Url;
 
 class UrlTest extends TestCase
 {
-    public function testBasicUsage()
+    public function testBasicUsage(): void
     {
         $sut = Url::fromString('http://example.com/qqq?foo=bar');
 
@@ -26,7 +26,7 @@ class UrlTest extends TestCase
         $this->assertSame(443, $sut->getPort());
     }
 
-    public function testNormalization()
+    public function testNormalization(): void
     {
         $urls = [
             'http://example.com' => 'http://example.com/',
@@ -41,7 +41,7 @@ class UrlTest extends TestCase
         }
     }
 
-    public function testMutation()
+    public function testMutation(): void
     {
         $this->assertSame('http://example.com/foo', (Url::fromString('http://example.com/'))->withPath('/foo')->__toString());
         $this->assertSame('http://example.com/foo?a=b', (Url::fromString('http://example.com/?a=b'))->withPath('/foo')->__toString());
@@ -50,7 +50,7 @@ class UrlTest extends TestCase
         $this->assertSame('http://example.net/qqq?foo=bar', (Url::fromString('http://example.com/qqq?foo=bar'))->withHost('example.net')->__toString());
     }
 
-    public function testNormalizeScheme()
+    public function testNormalizeScheme(): void
     {
         $this->assertSame('http://example.com', Url::normalizeScheme('http://example.com'));
         $this->assertSame('http://example.com', Url::normalizeScheme('example.com'));

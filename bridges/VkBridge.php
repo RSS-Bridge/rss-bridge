@@ -63,7 +63,7 @@ class VkBridge extends BridgeAbstract
         return null;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         return;
         $text_html = $this->getContents();

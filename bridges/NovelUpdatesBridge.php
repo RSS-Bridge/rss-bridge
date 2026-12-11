@@ -26,7 +26,7 @@ class NovelUpdatesBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $fullhtml = getSimpleHTMLDOM($this->getURI());
 

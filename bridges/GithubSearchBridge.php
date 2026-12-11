@@ -17,7 +17,7 @@ class GithubSearchBridge extends BridgeAbstract
         ]
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::getURI());
 

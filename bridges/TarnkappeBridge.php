@@ -27,7 +27,7 @@ class TarnkappeBridge extends FeedExpander
     ]];
     const LIMIT = 10;
 
-    public function collectData()
+    public function collectData(): void
     {
         if (empty($this->getInput('category'))) {
             $category = 'https://tarnkappe.info/feed';

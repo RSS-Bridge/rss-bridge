@@ -16,7 +16,7 @@ class KoreusBridge extends FeedExpander
         return $item;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas('https://feeds.feedburner.com/Koreus-articles');
     }

@@ -22,7 +22,7 @@ class ManyVidsBridge extends BridgeAbstract
     private ?simple_html_dom $htmlDom = null;
     private ?string $parsedProfileInput = null;
 
-    public function collectData()
+    public function collectData(): void
     {
         $profile = $this->getInput('profile');
         if (!$profile) {

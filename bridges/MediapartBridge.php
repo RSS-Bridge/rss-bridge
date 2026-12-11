@@ -23,7 +23,7 @@ class MediapartBridge extends FeedExpander
     const CACHE_TIMEOUT = 7200; // 2h
     const DESCRIPTION = 'Returns the newest articles.';
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = self::URI . 'articles/feed';
         $this->collectExpandableDatas($url);

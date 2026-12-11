@@ -118,7 +118,7 @@ class GULPProjekteBridge extends WebDriverAbstract
      * @throws Facebook\WebDriver\Exception\NoSuchElementException
      * @throws Facebook\WebDriver\Exception\TimeoutException
      */
-    public function collectData()
+    public function collectData(): void
     {
         parent::collectData();
 

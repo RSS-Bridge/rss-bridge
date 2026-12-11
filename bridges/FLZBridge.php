@@ -83,7 +83,7 @@ class FLZBridge extends BridgeAbstract
     private int $postponedFeeds = 0;
     private int $postponedArticles = 0;
 
-    public function collectData()
+    public function collectData(): void
     {
         $feeds = $this->getFeeds();
         $filterAds = (bool)$this->getInput('filter_ads');

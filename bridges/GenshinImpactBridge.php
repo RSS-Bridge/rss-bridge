@@ -60,7 +60,7 @@ class GenshinImpactBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $category = $this->getInput('category') ?: self::CATEGORY_DEFAULT;
         $limit = $this->getInput('limit') ?: self::LIMIT_DEFAULT;

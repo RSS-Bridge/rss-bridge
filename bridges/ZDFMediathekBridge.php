@@ -19,7 +19,7 @@ class ZDFMediathekBridge extends BridgeAbstract
     ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->getInput('path');
         $data = $this->getJSON($url);

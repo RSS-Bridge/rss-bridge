@@ -52,7 +52,7 @@ class FlaschenpostBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $categories = [];
         if ($this->getInput('water')) {

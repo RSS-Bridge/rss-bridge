@@ -48,7 +48,7 @@ class GitHubPullRequestBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $client = new GithubClient($this->cache, $this->logger, $this->getOption('token'));
 

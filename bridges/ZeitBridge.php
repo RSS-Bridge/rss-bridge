@@ -51,7 +51,7 @@ class ZeitBridge extends FeedExpander
         ]
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->getInput('category');
         $limit = $this->getInput('limit') ?: 5;

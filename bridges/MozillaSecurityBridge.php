@@ -9,7 +9,7 @@ class MozillaSecurityBridge extends BridgeAbstract
     const DESCRIPTION = 'Mozilla Security Advisories';
     const WEBROOT = 'https://www.mozilla.org';
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
 

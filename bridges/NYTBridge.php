@@ -8,7 +8,7 @@ class NYTBridge extends FeedExpander
     const CACHE_TIMEOUT = 900; // 15 minutes
     const DESCRIPTION = 'RSS feed for the New York Times';
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = 'https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml';
         $this->collectExpandableDatas($url, 40);

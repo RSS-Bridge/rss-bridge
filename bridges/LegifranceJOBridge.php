@@ -14,7 +14,7 @@ class LegifranceJOBridge extends BridgeAbstract
     private $timestamp;
     private $uri;
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
 

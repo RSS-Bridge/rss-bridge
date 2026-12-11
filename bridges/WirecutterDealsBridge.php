@@ -8,7 +8,7 @@ class WirecutterDealsBridge extends BridgeAbstract
     const MAINTAINER = 'Vynce';
     const CACHE_TIMEOUT = 900; // 15 minutes
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
         $json = $html->getElementById('__NEXT_DATA__');

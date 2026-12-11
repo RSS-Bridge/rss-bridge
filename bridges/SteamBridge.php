@@ -23,7 +23,7 @@ class SteamBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $userid = $this->getInput('userid');
 

@@ -8,7 +8,7 @@ class HuntShowdownNewsBridge extends BridgeAbstract
     const DESCRIPTION = 'Returns the latest news from HuntShowdown.com/news';
     const BASE_URI = 'https://www.huntshowdown.com/';
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM('https://www.huntshowdown.com/news/tagged/news');
         $articles = defaultLinkTo($html, self::URI)->find('.col');

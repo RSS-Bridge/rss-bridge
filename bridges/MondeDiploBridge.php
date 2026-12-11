@@ -13,7 +13,7 @@ class MondeDiploBridge extends BridgeAbstract
         return trim(str_replace(['&nbsp;', '&nbsp'], ' ', $text));
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
 

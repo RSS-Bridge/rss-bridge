@@ -31,7 +31,7 @@ class MixCloudBridge extends BridgeAbstract
         return (strtotime($stream1['timestamp']) < strtotime($stream2['timestamp']) ? 1 : -1);
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $user = urlencode($this->getInput('u'));
         // Get Cloudcasts

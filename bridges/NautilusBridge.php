@@ -78,7 +78,7 @@ class NautilusBridge extends FeedExpander
         ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $uri = self::URI;
         if ($this->getInput('topic') && $this->getInput('topic') != 'default') {

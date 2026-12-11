@@ -60,7 +60,7 @@ class NyaaTorrentsBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $feedParser = new FeedParser();
         $feed = $feedParser->parseFeed(getContents($this->getURI()));

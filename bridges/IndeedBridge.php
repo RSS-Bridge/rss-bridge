@@ -132,7 +132,7 @@ class IndeedBridge extends BridgeAbstract
 
     private $title;
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->getURI();
         $limit = $this->getInput('limit') ?: 20;

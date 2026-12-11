@@ -9,7 +9,7 @@ class ParksOnTheAirBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 60; // 1m
     const DESCRIPTION = 'Parks On The Air Activator Spots';
 
-    public function collectData()
+    public function collectData(): void
     {
         $header = ['Content-type:application/json'];
         $opts = [CURLOPT_HTTPGET => 1];

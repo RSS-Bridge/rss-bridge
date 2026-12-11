@@ -24,7 +24,7 @@ class NextgovBridge extends FeedExpander
         ]
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = self::URI . 'rss/' . $this->getInput('category') . '/';
         $limit = 10;

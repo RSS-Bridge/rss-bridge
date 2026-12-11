@@ -58,7 +58,7 @@ class GGDealsBridge extends BridgeAbstract
         ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOMCached($this->getURI());
         $html = defaultLinkTo($html, self::URI);

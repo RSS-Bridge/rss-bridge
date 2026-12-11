@@ -64,7 +64,7 @@ class MastodonBridge extends BridgeAbstract
         ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         if ($this->getInput('norep') && $this->getInput('noboost') && $this->getInput('noregular')) {
             throw new \Exception('replies, boosts, or regular statuses must be allowed');

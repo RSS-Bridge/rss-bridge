@@ -33,7 +33,7 @@ class VixenBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $videosURL = $this->getURI() . '/videos';
 

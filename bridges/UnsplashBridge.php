@@ -45,7 +45,7 @@ class UnsplashBridge extends BridgeAbstract
         ]
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $filteredUser = $this->getInput('u');
         $width = $this->getInput('w');

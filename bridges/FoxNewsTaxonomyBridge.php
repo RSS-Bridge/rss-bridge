@@ -28,7 +28,7 @@ class FoxNewsTaxonomyBridge extends FeedExpander
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $feedUrl = 'https://moxie.foxnews.com/google-publisher/latest.xml';
 

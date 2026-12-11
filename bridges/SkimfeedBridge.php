@@ -507,7 +507,7 @@ class SkimfeedBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         // enable to export parameter lists
         // $this->exportBoxChannels(); die;

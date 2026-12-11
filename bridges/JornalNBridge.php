@@ -63,7 +63,7 @@ class JornalNBridge extends BridgeAbstract
         return self::URI . $this->getInput('feed');
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = sprintf(self::URI . '/%s', $this->getInput('feed'));
         $dom = getSimpleHTMLDOMCached($url);

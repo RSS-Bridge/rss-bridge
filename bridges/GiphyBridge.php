@@ -64,7 +64,7 @@ HTML
         }
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         /**
          * This uses Giphy's own undocumented public prod api key,

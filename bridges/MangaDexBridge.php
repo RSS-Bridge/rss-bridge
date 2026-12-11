@@ -192,7 +192,7 @@ class MangaDexBridge extends BridgeAbstract
         }
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $api_uri = $this->getAPI();
         $header = array_merge(self::HEADERS, [

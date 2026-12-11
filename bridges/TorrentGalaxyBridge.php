@@ -51,7 +51,7 @@ class TorrentGalaxyBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = self::URI
             . '/torrents.php?search=' . urlencode($this->getInput('search'))

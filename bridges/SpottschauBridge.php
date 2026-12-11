@@ -9,7 +9,7 @@ class SpottschauBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 86400; // 24h
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOMCached(self::URI, self::CACHE_TIMEOUT);
 

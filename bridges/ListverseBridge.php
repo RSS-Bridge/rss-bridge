@@ -8,7 +8,7 @@ class ListverseBridge extends FeedExpander
     const CACHE_TIMEOUT = 3600;
     const DESCRIPTION = 'RSS feed for Listverse';
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas('https://listverse.com/feed/', 15);
     }

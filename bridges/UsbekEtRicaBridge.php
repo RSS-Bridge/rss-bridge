@@ -25,7 +25,7 @@ class UsbekEtRicaBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $limit = $this->getInput('limit');
         $fullarticle = $this->getInput('fullarticle');

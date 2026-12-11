@@ -8,7 +8,7 @@ use PHPUnit\Framework\TestCase;
 
 class FeedItemTest extends TestCase
 {
-    public function test()
+    public function test(): void
     {
         $item = [
             'title' => 'kek',

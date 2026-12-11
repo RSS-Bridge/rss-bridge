@@ -114,7 +114,7 @@ class GogsBridge extends BridgeAbstract
         return 'https://gogs.io/img/favicon.ico';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
 

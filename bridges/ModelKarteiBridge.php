@@ -18,7 +18,7 @@ class ModelKarteiBridge extends BridgeAbstract
 
     private $feedName = '';
 
-    public function collectData()
+    public function collectData(): void
     {
         $model_id = preg_replace('/[^0-9]/', '', $this->getInput('model_id'));
         if (empty($model_id)) {

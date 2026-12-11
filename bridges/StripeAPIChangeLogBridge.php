@@ -8,7 +8,7 @@ class StripeAPIChangeLogBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 86400; // 24h
     const DESCRIPTION = 'Returns the changes made to the stripe.com API';
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
 

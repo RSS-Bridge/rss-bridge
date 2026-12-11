@@ -24,7 +24,7 @@ class StravaBridge extends BridgeAbstract
         return null;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $athleteID = $this->getInput('athleteID');
 

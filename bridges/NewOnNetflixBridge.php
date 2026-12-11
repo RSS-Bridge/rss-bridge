@@ -21,7 +21,7 @@ class NewOnNetflixBridge extends BridgeAbstract
     ]];
     const CACHE_TIMEOUT = 3600 * 24;
 
-    public function collectData()
+    public function collectData(): void
     {
         $baseURI = 'https://' . $this->getInput('country') . '.newonnetflix.info';
         $html = getSimpleHTMLDOMCached($baseURI . '/lastchance', self::CACHE_TIMEOUT);

@@ -82,7 +82,7 @@ class FlashbackBridge extends BridgeAbstract
         return self::NAME;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         if ($this->getInput('c')) {
             $page = self::URI . '/f' . $this->getInput('c');

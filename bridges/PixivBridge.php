@@ -194,7 +194,7 @@ class PixivBridge extends BridgeAbstract
         return $content;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->checkOptions();
         $proxy_url = $this->getOption('proxy_url');

@@ -26,7 +26,7 @@ class SeznamZpravyBridge extends BridgeAbstract
         return $this->feedName ?? parent::getName();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $ONE_DAY = 86500;
         switch ($this->queriedContext) {

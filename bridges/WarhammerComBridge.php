@@ -8,7 +8,7 @@ class WarhammerComBridge extends BridgeAbstract
     const MAINTAINER = 'thefranke';
     const CACHE_TIMEOUT = 86400;
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = static::URI . '/api/search/news/';
 

@@ -55,7 +55,7 @@ class ZonebourseBridge extends BridgeAbstract
         return self::NAME . ($topic ? ': ' . $topic : '');
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $dom = getSimpleHTMLDOM(self::URI . $this->getInput('topic'));
         $articles = $dom->find('table#newsScreener tbody tr');

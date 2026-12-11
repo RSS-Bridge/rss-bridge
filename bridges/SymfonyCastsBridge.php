@@ -8,7 +8,7 @@ class SymfonyCastsBridge extends BridgeAbstract
     const MAINTAINER = 'Park0';
     const CACHE_TIMEOUT = 3600;
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = 'https://symfonycasts.com/updates/find';
         $html = getSimpleHTMLDOM($url);

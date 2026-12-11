@@ -51,7 +51,7 @@ class OMonlineBridge extends BridgeAbstract
     ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         // construct URL
         $ort = $this->getInput('ort');

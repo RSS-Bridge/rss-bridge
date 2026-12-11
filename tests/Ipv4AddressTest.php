@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 
 class Ipv4AddressTest extends TestCase
 {
-    public function test()
+    public function test(): void
     {
         $reserved = [
             '127.0.0.1',

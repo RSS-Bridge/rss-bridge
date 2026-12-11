@@ -74,7 +74,7 @@ class MaalaimalarBridge extends BridgeAbstract
         return self::NAME . ($topic ? ' - ' . ucfirst($topic) : '');
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $dom = getSimpleHTMLDOM(self::URI . $this->getInput('topic'));
         $articles = $dom->find('div.mb-20.infinite-card-wrapper.white-section');

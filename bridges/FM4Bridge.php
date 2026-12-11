@@ -59,7 +59,7 @@ class FM4Bridge extends BridgeAbstract
         return $page_items;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         for ($cur_page = 1; $cur_page <= $this->getInput('pages'); $cur_page++) {
             $this->items = array_merge($this->items, $this->getPageData($this->getInput('tag'), $cur_page));

@@ -45,7 +45,7 @@ Returns feeds for bug comments';
         return self::URI . '/extensions/BMO/web/images/favicon.ico';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $limit = $this->getInput('limit');
         $sorting = $this->getInput('sorting');

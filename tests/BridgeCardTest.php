@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 
 class BridgeCardTest extends TestCase
 {
-    public function test()
+    public function test(): void
     {
         $entry = [
             'values' => [],
@@ -40,7 +40,7 @@ class BridgeCardTest extends TestCase
         );
     }
 
-    public function test2()
+    public function test2(): void
     {
         $this->assertSame('<input />', html_input([
         ]));

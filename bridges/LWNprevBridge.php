@@ -38,7 +38,7 @@ class LWNprevBridge extends BridgeAbstract
         }
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $archives = defaultLinkTo(getSimpleHTMLDOM(self::URI . 'Archives/'), self::URI);
         $links = $archives->find('a[href$="/bigpage"]');

@@ -45,7 +45,7 @@ class KitsuBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         if ($this->getInput('number_of_items') > 0 && $this->getInput('number_of_items') < 20) {
             $pageSize = $this->getInput('number_of_items');

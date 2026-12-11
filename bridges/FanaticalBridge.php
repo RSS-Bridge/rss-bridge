@@ -23,7 +23,7 @@ class FanaticalBridge extends BridgeAbstract
 
 
     const IMGURL = 'https://fanatical.imgix.net/product/original/';
-    public function collectData()
+    public function collectData(): void
     {
         $api = 'https://www.fanatical.com/api/all/en';
         $json = json_decode(getContents($api), true)['pickandmix'];

@@ -600,7 +600,7 @@ class TrelloBridge extends BridgeAbstract
         );
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $apiParams = [
             'actions_display' => 'true',

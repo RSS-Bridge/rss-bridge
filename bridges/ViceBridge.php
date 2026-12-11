@@ -21,7 +21,7 @@ class ViceBridge extends FeedExpander
         ]
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $feed = $this->getInput('feed');
         if ($feed === 'rss') {

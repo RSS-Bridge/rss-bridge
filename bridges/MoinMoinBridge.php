@@ -53,7 +53,7 @@ class MoinMoinBridge extends BridgeAbstract
 
     private $title = '';
 
-    public function collectData()
+    public function collectData(): void
     {
         /* MoinMoin uses a rather unpleasent representation of HTML. Instead of
          * using tags like <article/>, <navigation/>, <header/>, etc... it uses

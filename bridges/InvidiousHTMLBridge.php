@@ -40,7 +40,7 @@ class InvidiousHTMLBridge extends BridgeAbstract
 
     private $video_info = [];
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectFeedData('videos');
 

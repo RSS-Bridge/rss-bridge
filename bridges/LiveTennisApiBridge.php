@@ -94,7 +94,7 @@ class LiveTennisApiBridge extends BridgeAbstract
 
     private const API_BASE = 'https://api.livetennisapi.com/api/public/v1';
 
-    public function collectData()
+    public function collectData(): void
     {
         $apiKey = $this->getApiKey();
         $mode = (string) ($this->getInput('mode') ?? 'live');

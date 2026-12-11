@@ -221,7 +221,7 @@ EOD
         return json_decode(getContents($url), false);
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         // $data will contain an array of all found tweets (unfiltered)
         $data = null;

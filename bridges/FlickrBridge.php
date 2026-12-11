@@ -86,7 +86,7 @@ class FlickrBridge extends BridgeAbstract
 
     private $username = '';
 
-    public function collectData()
+    public function collectData(): void
     {
         switch ($this->queriedContext) {
             case 'Explore':

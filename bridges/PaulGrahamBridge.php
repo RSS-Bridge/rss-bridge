@@ -8,7 +8,7 @@ class PaulGrahamBridge extends BridgeAbstract
     const MAINTAINER = 'Claire (for Stéphane)';
     const CACHE_TIMEOUT = 3600;
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
 

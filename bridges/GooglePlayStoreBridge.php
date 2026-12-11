@@ -21,7 +21,7 @@ class GooglePlayStoreBridge extends BridgeAbstract
         ]
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $id = $this->getInput('id');
         $url = 'https://play.google.com/store/apps/details?id=' . $id;

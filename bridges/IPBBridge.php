@@ -38,7 +38,7 @@ class IPBBridge extends FeedExpander
         return $this->getInput('uri') ?: parent::getURI();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         // The URI cannot be the mainpage (or anything related)
         switch (parse_url($this->getInput('uri'), PHP_URL_PATH)) {

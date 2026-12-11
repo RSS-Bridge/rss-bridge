@@ -7,7 +7,7 @@ class GOGBridge extends BridgeAbstract
     const URI = 'https://gog.com';
     const DESCRIPTION = 'Returns the latest releases from GOG.com';
 
-    public function collectData()
+    public function collectData(): void
     {
         $values = getContents('https://catalog.gog.com/v1/catalog?limit=48&order=desc%3AstoreReleaseDate');
         $decodedValues = json_decode($values);

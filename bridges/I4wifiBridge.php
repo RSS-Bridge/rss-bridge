@@ -26,7 +26,7 @@ class I4wifiBridge extends BridgeAbstract
      * extraction to the appropriate method (currently only `collectNews`).
      */
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOMCached($this->getURI(), 86400);
 

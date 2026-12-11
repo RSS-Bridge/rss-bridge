@@ -25,7 +25,7 @@ class TikTokBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 60 * 60; // 1h
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOMCached('https://www.tiktok.com/embed/' . $this->processUsername());
         $authorProfilePicture = $html->find('img[data-e2e=creator-profile-userInfo-Avatar]', 0)->src ?? '';

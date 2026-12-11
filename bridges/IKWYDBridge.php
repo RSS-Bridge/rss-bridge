@@ -63,7 +63,7 @@ class IKWYDBridge extends BridgeAbstract
         }
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $ip = $this->getInput('ip');
         $root = self::URI . 'en/peer/?ip=' . $ip;

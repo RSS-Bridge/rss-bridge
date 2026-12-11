@@ -20,7 +20,7 @@ class FirefoxAddonsBridge extends BridgeAbstract
 
     private $feedName = '';
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
 

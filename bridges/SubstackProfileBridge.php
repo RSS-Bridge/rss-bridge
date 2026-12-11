@@ -15,7 +15,7 @@ class SubstackProfileBridge extends BridgeAbstract
 
     private $name;
     private $icon;
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOMCached($this->getURI());
         if (preg_match('/<script [^>]*id="preloads-json"[^>]*>(.+?)<\/script>/', $html, $preg) !== 1) {

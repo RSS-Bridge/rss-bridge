@@ -21,7 +21,7 @@ class UrlebirdBridge extends BridgeAbstract
 
     private $title;
 
-    public function collectData()
+    public function collectData(): void
     {
         switch ($this->getInput('query')[0]) {
             case '@':

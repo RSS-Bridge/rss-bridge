@@ -115,7 +115,7 @@ class MarktplaatsBridge extends BridgeAbstract
     ];
     const CACHE_TIMEOUT = 900;
 
-    public function collectData()
+    public function collectData(): void
     {
         $query = '';
         $excludeGlobal = false;

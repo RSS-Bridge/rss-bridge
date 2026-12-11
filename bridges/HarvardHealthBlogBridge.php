@@ -17,7 +17,7 @@ class HarvardHealthBlogBridge extends BridgeAbstract
         ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $dom = getSimpleHTMLDOM(self::URI);
         $count = 0;

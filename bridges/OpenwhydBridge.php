@@ -23,7 +23,7 @@ class OpenwhydBridge extends BridgeAbstract
         return self::URI . '/images/favicon.ico';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = '';
         if (strlen(preg_replace('/[^0-9a-f]/', '', $this->getInput('u'))) == 24) {

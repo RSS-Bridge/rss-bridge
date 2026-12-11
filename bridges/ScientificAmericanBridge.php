@@ -27,7 +27,7 @@ class ScientificAmericanBridge extends FeedExpander
     const FEED = 'http://rss.sciam.com/ScientificAmerican-Global';
     const ISSUES = 'https://www.scientificamerican.com/archive/issues/';
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectIssues();
         $items = [

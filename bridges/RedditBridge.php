@@ -126,7 +126,7 @@ class RedditBridge extends BridgeAbstract
 
     private ?RedditClient $redditClient = null;
 
-    public function collectData()
+    public function collectData(): void
     {
         $forbiddenKey = 'reddit_forbidden';
         if ($this->cache->get($forbiddenKey)) {

@@ -121,7 +121,7 @@ class InstagramBridge extends BridgeAbstract
         return $pk;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $directLink = !is_null($this->getInput('direct_links')) && $this->getInput('direct_links');
 

@@ -9,7 +9,7 @@ class OpenwrtSecurityBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 3600;
     const WEBROOT = 'https://openwrt.org';
 
-    public function collectData()
+    public function collectData(): void
     {
         $item = [];
         $html = getSimpleHTMLDOM(self::URI);

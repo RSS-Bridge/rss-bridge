@@ -12,7 +12,7 @@ class UberEngineeringBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 3600;
     const ARTICLE_FEED_PATH = '/us/en/blog/engineering/';
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getContents(self::URI);
         $articles = self::extractArticleFeedFromHtml($html, self::ARTICLE_FEED_PATH);

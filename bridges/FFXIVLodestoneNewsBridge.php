@@ -46,7 +46,7 @@ class FFXIVLodestoneNewsBridge extends BridgeAbstract
         return 'https://lds-img.finalfantasyxiv.com/pc/global/images/favicon.ico?1720069015';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $json = getContents(
             "https://lodestonenews.com/news/{$this->getInput('category')}?locale={$this->getInput('region')}"

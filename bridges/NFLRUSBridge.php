@@ -7,7 +7,7 @@ class NFLRUSBridge extends BridgeAbstract
     const DESCRIPTION = 'Returns the recent articles published on nflrus.ru';
     const MAINTAINER = 'Maxim Shpak';
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
         $html = defaultLinkTo($html, self::URI);

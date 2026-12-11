@@ -132,7 +132,7 @@ class NACSouthGermanyMediaLibraryBridge extends BridgeAbstract
         }
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         # Collect items
         $this->collectDataFromCurrentAndLastYear(self::BAYERN2_ROOT_URI, [$this, 'collectDataForBayern2']);

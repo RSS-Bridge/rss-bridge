@@ -8,7 +8,7 @@ class TwitterEngineeringBridge extends FeedExpander
     const DESCRIPTION = 'Returns the newest articles.';
     const CACHE_TIMEOUT = 21600; // 6h
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = 'https://blog.twitter.com/engineering/en_us/blog.rss';
         $this->collectExpandableDatas($url);

@@ -37,7 +37,7 @@ The default URI shows the Madara demo page.';
         return $this->getInput('url') ?? self::URI;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = $this->queryAjaxChapters();
 

@@ -29,7 +29,7 @@ class JourTempoBridge extends BridgeAbstract
         'pp' => 'https://jourtempo.fr/couleurs/jours-pp1-pp2/',
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $signal = $this->getInput('signal') ?? 'ejp';
         $json = getContents(self::API . $signal . '.json', ['Accept: application/json']);

@@ -42,7 +42,7 @@ class TldrTechBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $topic = $this->getInput('topic');
         $limit = $this->getInput('limit');

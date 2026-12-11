@@ -25,7 +25,7 @@ class RobinhoodSnacksBridge extends BridgeAbstract
         'TE: trailers'
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI, self::FAKE_HEADERS);
         $html = defaultLinkTo($html, $this->getURI());

@@ -19,7 +19,7 @@ class CacheImplementationTest extends TestCase
     /**
      * @dataProvider getCacheClassNames
      */
-    public function testClassName($path)
+    public function testClassName($path): void
     {
         $this->assertTrue($path === ucfirst($path), 'class name must start with uppercase character');
         $this->assertEquals(0, substr_count($path, ' '), 'class name must not contain spaces');
@@ -29,7 +29,7 @@ class CacheImplementationTest extends TestCase
     /**
      * @dataProvider getCacheClassNames
      */
-    public function testClassType($path)
+    public function testClassType($path): void
     {
         $this->assertTrue(is_subclass_of($path, CacheInterface::class), 'class must be subclass of CacheInterface');
     }

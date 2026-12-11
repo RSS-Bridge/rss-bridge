@@ -8,7 +8,7 @@ class IGNBridge extends FeedExpander
     const CACHE_TIMEOUT = 3600;
     const DESCRIPTION = 'RSS Feed For IGN';
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas('http://feeds.ign.com/ign/all', 2);
     }

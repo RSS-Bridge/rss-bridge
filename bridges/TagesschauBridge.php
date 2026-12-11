@@ -61,7 +61,7 @@ class TagesschauBridge extends FeedExpander
         ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->getFeedUrl($this->getInput('feed'));
         $this->collectExpandableDatas($url);

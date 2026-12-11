@@ -8,7 +8,7 @@ class TheOatmealBridge extends FeedExpander
     const MAINTAINER = 't0stiman';
     const DONATION_URI = 'https://ko-fi.com/tostiman';
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = self::URI . 'feed/rss';
         $this->collectExpandableDatas($url, 10);

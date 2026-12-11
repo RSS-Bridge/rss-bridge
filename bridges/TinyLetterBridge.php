@@ -36,7 +36,7 @@ class TinyLetterBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $archives = $this->getURI() . '/archive';
         $html = getSimpleHTMLDOMCached($archives);

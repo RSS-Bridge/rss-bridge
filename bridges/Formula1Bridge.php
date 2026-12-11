@@ -30,7 +30,7 @@ class Formula1Bridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $limit = $this->getInput('limit') ?: self::LIMIT_DEFAULT;
         $limit = min(self::LIMIT_MAX, max(self::LIMIT_MIN, $limit));

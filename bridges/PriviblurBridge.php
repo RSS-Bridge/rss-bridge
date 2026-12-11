@@ -19,7 +19,7 @@ class PriviblurBridge extends BridgeAbstract
     private $title;
     private $favicon = 'https://www.tumblr.com/favicon.ico';
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->getURI();
         $html = getSimpleHTMLDOM($url);

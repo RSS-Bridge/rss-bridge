@@ -13,14 +13,14 @@ final class UtilsTest extends TestCase
         \Configuration::loadConfiguration();
     }
 
-    public function testConvertLazyLoading()
+    public function testConvertLazyLoading(): void
     {
         $html = '<img data-src="foo.png" src="">';
         $expected = '<img src="foo.png">';
         $this->assertSame($expected, convertLazyLoading($html));
     }
 
-    public function testParseSrcSet()
+    public function testParseSrcSet(): void
     {
         $srcset = 'elva-fairy-480w.jpg 480w, elva-fairy-800w.jpg 800w';
         $expected = [
@@ -31,7 +31,7 @@ final class UtilsTest extends TestCase
         $this->assertSame('elva-fairy-800w.jpg', parseSrcsetLargestImageUrl($srcset));
     }
 
-    public function testTruncate()
+    public function testTruncate(): void
     {
         $this->assertSame('f...', truncate('foo', 1));
         $this->assertSame('fo...', truncate('foo', 2));
@@ -40,7 +40,7 @@ final class UtilsTest extends TestCase
         $this->assertSame('fo[...]', truncate('foo', 2, '[...]'));
     }
 
-    public function testFormatBytes()
+    public function testFormatBytes(): void
     {
         $this->assertSame('1 B', format_bytes(1));
         $this->assertSame('1 KB', format_bytes(1024));
@@ -49,28 +49,28 @@ final class UtilsTest extends TestCase
         $this->assertSame('1 TB', format_bytes(1024 ** 4));
     }
 
-    public function testSanitizePathName()
+    public function testSanitizePathName(): void
     {
         $this->assertSame('index.php', _sanitize_path_name('/home/satoshi/rss-bridge/index.php', '/home/satoshi/rss-bridge'));
         $this->assertSame('tests/UtilsTest.php', _sanitize_path_name('/home/satoshi/rss-bridge/tests/UtilsTest.php', '/home/satoshi/rss-bridge'));
         $this->assertSame('bug in lib/kek.php', _sanitize_path_name('bug in /home/satoshi/rss-bridge/lib/kek.php', '/home/satoshi/rss-bridge'));
     }
 
-    public function testSanitizePathNameInErrorMessage()
+    public function testSanitizePathNameInErrorMessage(): void
     {
         $raw       = 'Error: Argument 1 passed to foo() must be an instance of kk, string given, called in /home/satoshi/rss-bridge/bridges/RumbleBridge.php';
         $sanitized = 'Error: Argument 1 passed to foo() must be an instance of kk, string given, called in bridges/RumbleBridge.php';
         $this->assertSame($sanitized, _sanitize_path_name($raw, '/home/satoshi/rss-bridge'));
     }
 
-    public function testCreateRandomString()
+    public function testCreateRandomString(): void
     {
         $this->assertSame(2, strlen(create_random_string(1)));
         $this->assertSame(4, strlen(create_random_string(2)));
         $this->assertSame(6, strlen(create_random_string(3)));
     }
 
-    public function testUrljoin()
+    public function testUrljoin(): void
     {
         $base = '/';
         $rel = 'https://example.com/foo';

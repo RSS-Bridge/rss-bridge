@@ -49,7 +49,7 @@ class PillowfortBridge extends BridgeAbstract
      * This bridge uses that json file and HTML/CSS similar
      * to the Twitter bridge for formatting.
      */
-    public function collectData()
+    public function collectData(): void
     {
         $jsonSite = getContents($this->getJSONURI());
 

@@ -24,7 +24,7 @@ class FeedExpanderExampleBridge extends FeedExpander
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         switch ($this->getInput('version')) {
             case 'rss_0_9_1':
