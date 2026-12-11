@@ -538,7 +538,7 @@ class BlueskyBridge extends BridgeAbstract
     }
 
     //used if handle verification fails, fallsback to displayName or DID depending on context.
-    private function fallbackAuthor(array $author, $reason)
+    private function fallbackAuthor(array $author, string $reason)
     {
         if ($author['handle'] === 'handle.invalid') {
             switch ($reason) {

@@ -326,7 +326,7 @@ class MoinMoinBridge extends BridgeAbstract
     }
 
     /* This function is a copy from CNETBridge */
-    private function stripWithDelimiters($string, $start, $end)
+    private function stripWithDelimiters($string, string $start, string $end)
     {
         while (strpos($string, $start) !== false) {
             $section_to_remove = substr($string, strpos($string, $start));

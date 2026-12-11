@@ -332,7 +332,7 @@ class BandcampBridge extends BridgeAbstract
         return self::IMGURI . 'img/a' . $id . '_' . $size . '.jpg';
     }
 
-    private function apiGet($endpoint, $query_data)
+    private function apiGet(string $endpoint, $query_data)
     {
         $url = self::URI . 'api/' . $endpoint . '?' . http_build_query($query_data);
         // todo: 429 Too Many Requests happens a lot

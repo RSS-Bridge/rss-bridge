@@ -124,7 +124,7 @@ class BadDragonBridge extends BridgeAbstract
      *     [flop] => on
      * )
      * */
-    private function setParam(array $inArr, &$outArr, $param, $strFrom, $strTo = null): void
+    private function setParam(array $inArr, &$outArr, string $param, string $strFrom, $strTo = null): void
     {
         if (isset($inArr[$param]) && in_array($strFrom, $inArr[$param])) {
             $outArr[($strTo ?: $strFrom)] = 'on';

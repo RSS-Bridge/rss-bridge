@@ -25,7 +25,7 @@ class TwitterClient
     private function getOauthAuthorization(
         $oauth_token,
         $oauth_token_secret,
-        $method = 'GET',
+        string $method = 'GET',
         string $url = '',
         $body = '',
         $timestamp = null,
