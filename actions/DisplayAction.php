@@ -66,7 +66,7 @@ class DisplayAction implements ActionInterface
         return $response;
     }
 
-    private function createResponse(Request $request, BridgeAbstract $bridge, string $format)
+    private function createResponse(Request $request, BridgeAbstract $bridge, string $format): Response
     {
         $items = [];
 
