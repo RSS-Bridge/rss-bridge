@@ -109,7 +109,7 @@ class NACSouthGermanyMediaLibraryBridge extends BridgeAbstract
      * Collect the current broadcasts plus the most recent yearly archive.
      * Crawling every yearly archive page triggers the site's rate limit (HTTP 429).
      */
-    private function collectDataFromCurrentAndLastYear(string $rootURI, $customizeItemCall): void
+    private function collectDataFromCurrentAndLastYear(string $rootURI, array $customizeItemCall): void
     {
         $rootPage = getSimpleHTMLDOM($rootURI);
         $this->collectDataInList($rootPage, $customizeItemCall);
