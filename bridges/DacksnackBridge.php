@@ -12,7 +12,7 @@ class DacksnackBridge extends BridgeAbstract
         return self::URI . '/upload/favicon/2591047722.png';
     }
 
-    private function parseSwedishDates($dateString)
+    private function parseSwedishDates(string $dateString)
     {
         // Mapping of Swedish month names to English month names
         $monthNames = [

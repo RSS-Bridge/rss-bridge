@@ -74,7 +74,7 @@ class OneFortuneADayBridge extends BridgeAbstract
         }
     }
 
-    private function getQuote($seed): string
+    private function getQuote(string $seed): string
     {
         $quotes = explode(
             '//',

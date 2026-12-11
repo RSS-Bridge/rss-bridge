@@ -85,7 +85,7 @@ class EuronewsBridge extends BridgeAbstract
         }
     }
 
-    private function getItemContent($url): array
+    private function getItemContent(string $url): array
     {
         try {
             $html = getSimpleHTMLDOMCached($url);

@@ -33,7 +33,7 @@ class MistralAIBridge extends BridgeAbstract
         }
     }
 
-    private function parsePage($url): void
+    private function parsePage(string $url): void
     {
         $html = getSimpleHTMLDOMCached($url, 7 * 24 * 60 * 60);
         $title = $html->find('h1.hero-title', 0)->plaintext;

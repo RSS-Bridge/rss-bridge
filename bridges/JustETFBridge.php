@@ -124,7 +124,7 @@ class JustETFBridge extends BridgeAbstract
      * We don't know the timezone, so just assume +00:00 (or whatever
      * DateTime chooses)
      */
-    private function fixDate($date)
+    private function fixDate(string $date)
     {
         switch ($this->getInput('lang')) {
             case 'en':

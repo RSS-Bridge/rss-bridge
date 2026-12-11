@@ -90,7 +90,7 @@ class ScientificAmericanBridge extends FeedExpander
         return $items;
     }
 
-    private function parseIssue($issue_link): array
+    private function parseIssue(string $issue_link): array
     {
         $items = [];
         $html = getSimpleHTMLDOMCached($issue_link);

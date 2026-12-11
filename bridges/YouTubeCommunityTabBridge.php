@@ -294,7 +294,7 @@ EOD;
     /*
         Ellipsis text for title
     */
-    private function ellipsisTitle($text)
+    private function ellipsisTitle(string $text)
     {
         $length = 100;
 
