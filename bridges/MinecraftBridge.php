@@ -50,9 +50,7 @@ class MinecraftBridge extends BridgeAbstract
             $imageUrl = $article->image;
 
             /* All posts have this article-page tag. Removing it. */
-            $tags = array_filter($article->tags, function ($value) {
-                return $value !== 'article-page';
-            });
+            $tags = array_filter($article->tags, fn($value) => $value !== 'article-page');
             $tags = array_map([$this, 'normalizeTags'], $tags);
 
             $this->items[] = [

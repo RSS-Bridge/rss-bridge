@@ -103,9 +103,7 @@ class EuronewsBridge extends BridgeAbstract
                 if ($item['@type'] == 'NewsArticle') {
                     if (array_key_exists('author', $item)) {
                         if (is_array($item['author'])) {
-                            $author = implode(', ', array_map(function ($e) {
-                                return $e['name'];
-                            }, $item['author']));
+                            $author = implode(', ', array_map(fn($e) => $e['name'], $item['author']));
                         } elseif (array_key_exists('name', $item['author'])) {
                             $author = $item['author']['name'];
                         }

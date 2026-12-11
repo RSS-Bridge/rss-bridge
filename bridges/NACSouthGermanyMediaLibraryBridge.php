@@ -139,8 +139,6 @@ class NACSouthGermanyMediaLibraryBridge extends BridgeAbstract
         $this->collectDataFromCurrentAndLastYear(self::SWR1_ROOT_URI, [$this, 'collectDataForSWR1']);
 
         # Sort items by decreasing timestamp
-        usort($this->items, function ($a, $b) {
-            return strtotime($b['timestamp']) <=> strtotime($a['timestamp']);
-        });
+        usort($this->items, fn($a, $b) => strtotime($b['timestamp']) <=> strtotime($a['timestamp']));
     }
 }

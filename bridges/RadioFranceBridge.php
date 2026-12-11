@@ -103,9 +103,7 @@ class RadioFranceBridge extends BridgeAbstract
                     $pseudo_html_array = array_map([$this, 'convertJsonElementToHTML'], $model_content->bodyJson);
                     $pseudo_html_text = array_reduce(
                         $pseudo_html_array,
-                        function ($text, $element) {
-                            return $text . "\n" . $element;
-                        },
+                        fn($text, $element) => $text . "\n" . $element,
                         ''
                     );
                     $item['content'] .= $pseudo_html_text;
@@ -126,9 +124,7 @@ class RadioFranceBridge extends BridgeAbstract
 
     private function readAuthorsNamesFrom($persons_array)
     {
-        $persons_names = array_map(function ($person_element) {
-            return $person_element->name;
-        }, $persons_array);
+        $persons_names = array_map(fn($person_element) => $person_element->name, $persons_array);
         return array_reduce($persons_names, function ($a, $b) {
             if (!empty($a)) {
                 $a .= ', ';
@@ -177,9 +173,7 @@ class RadioFranceBridge extends BridgeAbstract
     private function convertJsonChildrenToHTML($children)
     {
         $converted = array_map([$this, 'convertJsonElementToHTML'], $children);
-        return array_reduce($converted, function ($a, $b) {
-            return $a . $b;
-        }, '');
+        return array_reduce($converted, fn($a, $b) => $a . $b, '');
     }
 
     private function removeAds($element)

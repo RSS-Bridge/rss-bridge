@@ -1115,9 +1115,7 @@ class BookMyShowBridge extends BridgeAbstract
             }
         }
 
-        usort($this->items, function ($a, $b) {
-            return $b['timestamp'] - $a['timestamp'];
-        });
+        usort($this->items, fn($a, $b) => $b['timestamp'] - $a['timestamp']);
 
         $this->items = array_slice($this->items, 0, 15);
     }

@@ -231,9 +231,7 @@ class HeiseBridge extends FeedExpander
 
             $authors = $header->find('.creator__names .creator__name');
             if ($authors) {
-                $item['author'] = implode(', ', array_map(function ($e) {
-                    return $e->plaintext;
-                }, $authors));
+                $item['author'] = implode(', ', array_map(fn($e) => $e->plaintext, $authors));
             }
         }
 

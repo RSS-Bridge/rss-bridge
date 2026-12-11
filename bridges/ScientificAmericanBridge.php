@@ -49,9 +49,7 @@ class ScientificAmericanBridge extends FeedExpander
         }
 
         if ($this->getInput('addContents') == 1) {
-            usort($this->items, function ($item1, $item2) {
-                return $item2['timestamp'] - $item1['timestamp'];
-            });
+            usort($this->items, fn($item1, $item2) => $item2['timestamp'] - $item1['timestamp']);
         }
     }
 

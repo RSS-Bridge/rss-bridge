@@ -175,9 +175,7 @@ class ReutersBridge extends BridgeAbstract
         }
         $this->feedName = $section_name . ' | Reuters';
 
-        usort($stories, function ($story1, $story2) {
-            return $story2['published_time'] <=> $story1['published_time'];
-        });
+        usort($stories, fn($story1, $story2) => $story2['published_time'] <=> $story1['published_time']);
 
         $stories = array_slice($stories, 0, 20);
 
@@ -248,12 +246,10 @@ class ReutersBridge extends BridgeAbstract
          */
         $reuters_allowed_wireitems = array_filter(
             $data,
-            function ($wireitem) {
-                return in_array(
-                    $wireitem['wireitem_type'],
-                    self::ALLOWED_WIREITEM_TYPES
-                );
-            }
+            fn($wireitem) => in_array(
+                $wireitem['wireitem_type'],
+                self::ALLOWED_WIREITEM_TYPES
+            )
         );
 
         /*
@@ -267,14 +263,12 @@ class ReutersBridge extends BridgeAbstract
                     $carry,
                     array_filter(
                         $wireitem_templates,
-                        function (
+                        fn(
                             array $template_data
-                        ) {
-                            return in_array(
-                                $template_data['type'],
-                                self::ALLOWED_TEMPLATE_TYPES
-                            );
-                        }
+                        ) => in_array(
+                            $template_data['type'],
+                            self::ALLOWED_TEMPLATE_TYPES
+                        )
                     )
                 );
             },

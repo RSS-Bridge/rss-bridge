@@ -41,9 +41,7 @@ class InternationalInstituteForStrategicStudiesBridge extends BridgeAbstract
                 'uri' => self::URI . $record->Link,
                 'title' => $record->Heading,
                 'categories' => [$record->Topic],
-                'author' => join(', ', array_map(function ($author) {
-                    return $author->Name;
-                }, $record->Authors)),
+                'author' => join(', ', array_map(fn($author) => $author->Name, $record->Authors)),
                 'timestamp' => DateTime::createFromFormat('jS F Y', $record->Date)->format('U'),
                 'content' => $content,
                 'enclosures' => $enclosures

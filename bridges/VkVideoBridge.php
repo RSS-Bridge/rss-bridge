@@ -96,9 +96,7 @@ class VkVideoBridge extends BridgeAbstract
             $items[$uri] = $this->buildItem($video, $uri);
         }
 
-        usort($items, function ($a, $b) {
-            return $b['timestamp'] <=> $a['timestamp'];
-        });
+        usort($items, fn($a, $b) => $b['timestamp'] <=> $a['timestamp']);
 
         return $items;
     }

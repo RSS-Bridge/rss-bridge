@@ -16,9 +16,7 @@ class KilledbyMicrosoftBridge extends BridgeAbstract
         $discontinuedServices = json_decode($json, true);
 
         // Sort the array based on dateClose in descending order
-        usort($discontinuedServices, function ($a, $b) {
-            return strtotime($b['dateClose']) - strtotime($a['dateClose']);
-        });
+        usort($discontinuedServices, fn($a, $b) => strtotime($b['dateClose']) - strtotime($a['dateClose']));
 
         // Slice the array to limit the number of items processed
         $discontinuedServices = array_slice($discontinuedServices, 0, 15);

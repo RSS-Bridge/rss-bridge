@@ -69,9 +69,7 @@ class FDroidRepoBridge extends BridgeAbstract
     private function getAllUpdates()
     {
         $apps = $this->repo['apps'];
-        usort($apps, function ($a, $b) {
-            return $b[$this->getInput('sorting')] <=> $a[$this->getInput('sorting')];
-        });
+        usort($apps, fn($a, $b) => $b[$this->getInput('sorting')] <=> $a[$this->getInput('sorting')]);
         $apps = array_slice($apps, 0, self::ITEM_LIMIT);
         foreach ($apps as $app) {
             $latest = reset($this->repo['packages'][$app['packageName']]);
