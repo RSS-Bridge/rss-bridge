@@ -51,7 +51,7 @@ class FiderBridge extends BridgeAbstract
         $this->title = "$title - $name";
     }
 
-    protected function getItem($post, $response = false, $first = false)
+    protected function getItem($post, $response = false, $first = false): array
     {
         $item = [];
         $item['uri'] = $this->getURI();

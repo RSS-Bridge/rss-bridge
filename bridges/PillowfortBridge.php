@@ -169,7 +169,7 @@ EOD;
         return $text;
     }
 
-    protected function getItemFromPost(array $post)
+    protected function getItemFromPost(array $post): array
     {
         //check if its a reblog.
         if ($post['original_post_id'] == null) {

@@ -102,7 +102,7 @@ class EZTVBridge extends BridgeAbstract
         throw new Exception('No valid EZTV URI available');
     }
 
-    protected function getItemFromTorrent($torrent)
+    protected function getItemFromTorrent($torrent): array
     {
         $episode_url = $torrent->episode_url ?? null;
         $torrent_url = $torrent->torrent_url ?? null;

@@ -195,7 +195,7 @@ class BridgeImplementationTest extends TestCase
         $this->assertNotFalse(filter_var($this->bridge->getURI(), FILTER_VALIDATE_URL));
     }
 
-    public function dataBridgesProvider()
+    public function dataBridgesProvider(): array
     {
         $bridges = [];
         foreach (glob(__DIR__ . '/../bridges/*Bridge.php') as $path) {

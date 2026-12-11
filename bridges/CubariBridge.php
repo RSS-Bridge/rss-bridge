@@ -83,7 +83,7 @@ class CubariBridge extends BridgeAbstract
         return hash('sha1', preg_replace('/[^a-zA-Z0-9\-\.]/', '', ucwords(strtolower($string))));
     }
 
-    protected function getItemFromChapter($chapnum, array $chapter)
+    protected function getItemFromChapter($chapnum, array $chapter): array
     {
         $item = [];
 
