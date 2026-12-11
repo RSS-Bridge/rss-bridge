@@ -42,7 +42,6 @@ class ShadertoyBridge extends BridgeAbstract
     public function collectData()
     {
         $category = $this->getInput('category');
-        $json = null;
 
         if ($category == 'sotw') {
             $url = static::URI . '/playlist/week';

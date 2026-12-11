@@ -151,7 +151,6 @@ class ReutersBridge extends BridgeAbstract
         $data = Json::decode($json);
 
         $stories = [];
-        $section_name = '';
         if ($this->useWireAPI) {
             $reuters_wireitems = $data['wireitems'];
             $section_name = $data['wire_name'];

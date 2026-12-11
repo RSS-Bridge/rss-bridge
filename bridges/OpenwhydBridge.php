@@ -25,7 +25,6 @@ class OpenwhydBridge extends BridgeAbstract
 
     public function collectData()
     {
-        $html = '';
         if (strlen(preg_replace('/[^0-9a-f]/', '', $this->getInput('u'))) == 24) {
             // is input the userid ?
             $html = getSimpleHTMLDOM(
