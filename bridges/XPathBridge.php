@@ -258,7 +258,7 @@ EOL,
      */
     private function encodeUri($uri)
     {
-        $uri = $uri ?? '';
+        $uri ??= '';
         if (
             strpos($uri, 'https%3A%2F%2F') === 0
             || strpos($uri, 'http%3A%2F%2F') === 0

@@ -60,7 +60,7 @@ register_shutdown_function(function () use ($logger): void {
 
 date_default_timezone_set(Configuration::getConfig('system', 'timezone'));
 
-$argv = $argv ?? null;
+$argv ??= null;
 if ($argv) {
     parse_str(implode('&', array_slice($argv, 1)), $cliArgs);
     $request = Request::fromCli($cliArgs);

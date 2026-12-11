@@ -320,7 +320,7 @@ EOD;
         }
 
         // ensure all URLs are made clickable
-        $url = $url ?? $content;
+        $url ??= $content;
 
         if (filter_var($url, FILTER_VALIDATE_URL)) {
             return '<a href="' . $url . '" target="_blank">' . $content . '</a>';

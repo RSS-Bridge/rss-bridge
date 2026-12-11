@@ -8,7 +8,7 @@ function render(string $template, array $context = []): string
     if ($template === 'base.html.php') {
         throw new \Exception('Do not render base.html.php into itself');
     }
-    $context['messages'] = $context['messages'] ?? [];
+    $context['messages'] ??= [];
     if (Configuration::getConfig('system', 'message')) {
         $context['messages'][] = [
             'body' => Configuration::getConfig('system', 'message'),
