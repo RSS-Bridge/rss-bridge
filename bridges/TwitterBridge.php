@@ -121,8 +121,8 @@ EOD
         ]
     ];
 
-    private $apiKey     = null;
-    private $guestToken = null;
+    private $apiKey;
+    private $guestToken;
     private $authHeaders = [];
     private ?string $feedIconUrl = null;
 

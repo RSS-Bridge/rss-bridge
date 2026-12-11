@@ -32,7 +32,7 @@ class CVEDetailsBridge extends BridgeAbstract
         ],
     ]];
 
-    private $html = null;
+    private $html;
     private $vendor = '';
     private $product = '';
 

@@ -34,8 +34,8 @@ class SoundCloudBridge extends BridgeAbstract
     private $playerUrl = 'https://w.soundcloud.com/player/?url=http';
     private $widgetUrl = 'https://widget.sndcdn.com/';
 
-    private $feedTitle = null;
-    private $feedIcon = null;
+    private $feedTitle;
+    private $feedIcon;
 
     private $clientIdRegex = '/client_id.*?"(.+?)"/';
     private $widgetRegex = '/widget-.+?\.js/';
