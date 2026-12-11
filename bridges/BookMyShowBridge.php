@@ -1386,7 +1386,7 @@ EOT;
         return false;
     }
 
-    private function matchesLanguage()
+    private function matchesLanguage(): bool
     {
         if ($this->getInput('language') !== 'all') {
             $language = $this->getInput('language');
@@ -1395,7 +1395,7 @@ EOT;
         return true;
     }
 
-    private function matchesOnline($event)
+    private function matchesOnline($event): bool
     {
         if ($this->getInput('include_online')) {
             return true;
@@ -1406,7 +1406,7 @@ EOT;
     /**
      * Currently only checks if the language filter matches
      */
-    private function matchesFilters($event)
+    private function matchesFilters($event): bool
     {
         return $this->matchesLanguage() and $this->matchesOnline($event);
     }

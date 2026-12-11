@@ -329,7 +329,7 @@ class DeveloppezDotComBridge extends FeedExpander
     /**
      * Return true in $txt is a HTML tag and not plain text
      */
-    private function isHtmlTagNotTxt($txt)
+    private function isHtmlTagNotTxt($txt): bool
     {
         if ($txt === '') {
             return false;

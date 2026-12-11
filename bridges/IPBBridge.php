@@ -84,13 +84,13 @@ class IPBBridge extends FeedExpander
         }
     }
 
-    private function isForum(\simple_html_dom $html)
+    private function isForum(\simple_html_dom $html): bool
     {
         return !is_null($html->find('div[data-controller*=forums.front.forum.forumPage]', 0))
         || !is_null($html->find(static::FORUM_TYPE_TABLE_FILTER, 0));
     }
 
-    private function isTopic(\simple_html_dom $html)
+    private function isTopic(\simple_html_dom $html): bool
     {
         return !is_null($html->find('div[data-controller*=core.front.core.commentFeed]', 0))
         || !is_null($html->find(static::TOPIC_TYPE_DIV, 0));
