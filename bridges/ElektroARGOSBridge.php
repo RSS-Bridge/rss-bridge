@@ -649,6 +649,6 @@ class ElektroARGOSBridge extends BridgeAbstract
         // first letter to uppercase
         $title = ucfirst($title);
 
-        return trim((string)$title);
+        return trim($title);
     }
 }
