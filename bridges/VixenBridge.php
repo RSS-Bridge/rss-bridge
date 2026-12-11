@@ -98,7 +98,7 @@ class VixenBridge extends BridgeAbstract
     {
         $content = "<img src=\"$imageURI\" referrerpolicy=\"no-referrer\"/><p>$description</p>";
         $modelLinks = array_map(
-            fn($model): string => $this->makeLink($this->getURI() . "/models/$model[slugged]", $model['name']),
+            fn(array $model): string => $this->makeLink($this->getURI() . "/models/$model[slugged]", $model['name']),
             $models
         );
         return $content . '<p>Starring: ' . implode(' & ', $modelLinks) . '</p>';

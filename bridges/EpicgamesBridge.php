@@ -81,7 +81,7 @@ class EpicgamesBridge extends BridgeAbstract
         }
 
         // Sort data
-        usort($this->items, function ($item1, $item2): int {
+        usort($this->items, function (array $item1, array $item2): int {
             if ($item2['timestamp'] == $item1['timestamp']) {
                 return 0;
             }

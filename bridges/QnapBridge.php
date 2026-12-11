@@ -27,6 +27,6 @@ DESCRIPTION;
             $item['content'] = $image . '<br><br>' . $post->desc;
             $this->items[] = $item;
         }
-        usort($this->items, fn($a, $b): bool => $a['timestamp'] < $b['timestamp']);
+        usort($this->items, fn(array $a, array $b): bool => $a['timestamp'] < $b['timestamp']);
     }
 }

@@ -179,7 +179,7 @@ class NationalGeographicBridge extends BridgeAbstract
     {
         $article_module = array_filter(
             $data,
-            function ($item) {
+            function (array $item) {
                 if (isset($item['id']) && $item['id'] == 'natgeo-template1-frame-1') {
                     return true;
                 }
@@ -194,7 +194,7 @@ class NationalGeographicBridge extends BridgeAbstract
                     $carry,
                     array_filter(
                         $module,
-                        fn($data): bool => $data['id'] == 'natgeo-template1-frame-1-module-1'
+                        fn(array $data): bool => $data['id'] == 'natgeo-template1-frame-1-module-1'
                     )
                 );
             },
