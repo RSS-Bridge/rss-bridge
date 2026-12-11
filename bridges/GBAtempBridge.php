@@ -111,7 +111,7 @@ class GBAtempBridge extends BridgeAbstract
         return trim(mb_decode_numericentity($text, $convmap, 'UTF-8'));
     }
 
-    private function cleanupPostContent($content)
+    private function cleanupPostContent($content): string
     {
         $content = defaultLinkTo($content, self::URI);
         $content = stripWithDelimiters($content, '<script', '</script>');

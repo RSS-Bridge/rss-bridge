@@ -66,7 +66,7 @@ class InvidiousHTMLBridge extends BridgeAbstract
         }
     }
 
-    private function getFeedType($feed_type)
+    private function getFeedType($feed_type): \simple_html_dom
     {
         $url = 'https://' . $this->getInput('invidious') . '/channel/' . $this->getInput('channel') . '/' . $feed_type;
         return getSimpleHTMLDOMCached($url);

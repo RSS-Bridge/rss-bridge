@@ -142,7 +142,7 @@ EOT;
      * Return \simple_html_dom object
      * for the entire html of the product page
      */
-    private function getHtml()
+    private function getHtml(): \simple_html_dom
     {
         $uri = $this->getURI();
 
