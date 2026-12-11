@@ -69,7 +69,7 @@ class AO3Bridge extends BridgeAbstract
     ];
     private $title;
 
-    private function getContentsWithFallback($url, $headers)
+    private function getContentsWithFallback($url, array $headers)
     {
         $mirrors = [
             'https://insecure.archiveofourown.org/',
