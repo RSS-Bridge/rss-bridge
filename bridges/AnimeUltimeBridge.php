@@ -77,42 +77,36 @@ class AnimeUltimeBridge extends BridgeAbstract
 
                         $item_fansub = $release->find('td', 2)->plaintext;
                         $item_type = $release->find('td', 4)->plaintext;
-
-                        if (!empty($item_uri)) {
-                            // Retrieve description from description page
-                            $html_item = getContents($item_uri);
-                            // Convert html from iso-8859-1 => utf8
-                            $html_item = utf8_encode($html_item);
-                            $item_description = substr(
-                                $html_item,
-                                strpos($html_item, 'class="principal_contain" align="center">') + 41
-                            );
-                            $item_description = substr(
-                                $item_description,
-                                0,
-                                strpos($item_description, '<div id="table">')
-                            );
-
-                            // Convert relative image src into absolute image src, remove line breaks
-                            $item_description = defaultLinkTo($item_description, self::URI);
-                            $item_description = str_replace("\r", '', $item_description);
-                            $item_description = str_replace("\n", '', $item_description);
-
-                            //Build and add final item
-                            $item = [];
-                            $item['uri'] = $item_uri;
-                            $item['title'] = $item_name . ' ' . $item_type . ' ' . $item_episode;
-                            $item['author'] = $item_fansub;
-                            $item['timestamp'] = $item_date;
-                            $item['enclosures'] = [$item_image];
-                            $item['content'] = $item_description;
-                            $this->items[] = $item;
-                            $processedOK++;
-
-                            //Stop processing once limit is reached
-                            if ($processedOK >= 10) {
-                                return;
-                            }
+                        // Retrieve description from description page
+                        $html_item = getContents($item_uri);
+                        // Convert html from iso-8859-1 => utf8
+                        $html_item = utf8_encode($html_item);
+                        $item_description = substr(
+                            $html_item,
+                            strpos($html_item, 'class="principal_contain" align="center">') + 41
+                        );
+                        $item_description = substr(
+                            $item_description,
+                            0,
+                            strpos($item_description, '<div id="table">')
+                        );
+                        // Convert relative image src into absolute image src, remove line breaks
+                        $item_description = defaultLinkTo($item_description, self::URI);
+                        $item_description = str_replace("\r", '', $item_description);
+                        $item_description = str_replace("\n", '', $item_description);
+                        //Build and add final item
+                        $item = [];
+                        $item['uri'] = $item_uri;
+                        $item['title'] = $item_name . ' ' . $item_type . ' ' . $item_episode;
+                        $item['author'] = $item_fansub;
+                        $item['timestamp'] = $item_date;
+                        $item['enclosures'] = [$item_image];
+                        $item['content'] = $item_description;
+                        $this->items[] = $item;
+                        $processedOK++;
+                        //Stop processing once limit is reached
+                        if ($processedOK >= 10) {
+                            return;
                         }
                     }
                 }
