@@ -579,7 +579,7 @@ EXTERNAL;
      * @param $params array additional URI parmaeters
      * @return object json data
      */
-    private function makeApiCall(string $api, $authHeaders, $params)
+    private function makeApiCall(string $api, array $authHeaders, $params)
     {
         $uri = self::API_URI . $api . '?' . http_build_query($params);
         $result = getContents($uri, $authHeaders);
