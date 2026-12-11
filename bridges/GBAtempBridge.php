@@ -32,7 +32,7 @@ class GBAtempBridge extends BridgeAbstract
                     $time = $this->findItemDate($newsItem);
                     $author = $newsItem->find('a.username', 0)->plaintext;
                     $title = $this->decodeHtmlEntities($newsItem->find('h2.news_title', 0)->plaintext);
-                    $content = $this->fetchPostContent($url, self::URI);
+                    $content = $this->fetchPostContent($url);
                     $this->items[] = $this->buildItem($url, $title, $author, $time, $img, $content);
                     unset($newsItem); // Some items are heavy, freeing the item proactively helps saving memory
                 }
@@ -58,7 +58,7 @@ class GBAtempBridge extends BridgeAbstract
                     $title = $this->decodeHtmlEntities($tutorialItem->find('a', 1)->plaintext);
                     $time = $this->findItemDate($tutorialItem);
                     $author = $tutorialItem->find('a.username', 0)->plaintext;
-                    $content = $this->fetchPostContent($url, self::URI);
+                    $content = $this->fetchPostContent($url);
                     $this->items[] = $this->buildItem($url, $title, $author, $time, null, $content);
                     unset($tutorialItem); // Free up memory
                 }
@@ -69,7 +69,7 @@ class GBAtempBridge extends BridgeAbstract
                     $title = $this->decodeHtmlEntities($postItem->find('a', 1)->plaintext);
                     $time = $this->findItemDate($postItem);
                     $author = $postItem->find('a.username', 0)->plaintext;
-                    $content = $this->fetchPostContent($url, self::URI);
+                    $content = $this->fetchPostContent($url);
                     $this->items[] = $this->buildItem($url, $title, $author, $time, null, $content);
                     unset($postItem); // Free up memory
                 }
@@ -77,7 +77,7 @@ class GBAtempBridge extends BridgeAbstract
         }
     }
 
-    private function fetchPostContent($uri, $site_url)
+    private function fetchPostContent($uri)
     {
         $html = getSimpleHTMLDOMCached($uri);
         if (!$html) {

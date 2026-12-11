@@ -17,9 +17,6 @@ class GizmodoBridge extends FeedExpander
         $this->handleFigureTags($html);
         $this->handleIframeTags($html);
 
-        // Get header image
-        $image = $html->find('meta[property="og:image"]', 0)->content;
-
         $item['content'] = $html->find('div.js_post-content', 0)->innertext ?? '';
 
         // Get categories

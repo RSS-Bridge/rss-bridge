@@ -255,9 +255,11 @@ class AnfrBridge extends BridgeAbstract
                 $station['address']['postCode']
             );
 
-            $array_reduce = array_reduce($station['frequencies'], static function ($carry, $frequency): string {
-                return sprintf('%s<li>%s : %s</li>', $carry, $frequency['frequency'], $frequency['status']);
-            }, '');
+            $array_reduce = array_reduce(
+                $station['frequencies'],
+                static fn($carry, $frequency): string => sprintf('%s<li>%s : %s</li>', $carry, $frequency['frequency'], $frequency['status']),
+                ''
+            );
 
             $content = sprintf(
                 '<h1>Adresse complète</h1><p>%s<br>%s<br>%s</p><h1>Fréquences</h1><p><ul>%s</ul></p>',

@@ -234,9 +234,6 @@ class HeiseBridge extends FeedExpander
                 $item['author'] = implode(', ', array_map(fn($e) => $e->plaintext, $authors));
             }
         }
-
-        //fix for embbedded youtube-videos
-        $oldlink = '';
         foreach ($article->find('div.video__yt-container') as &$ytvideo) {
             $ytResult = handleYoutube($ytvideo->innertext);
             if ($ytResult) {

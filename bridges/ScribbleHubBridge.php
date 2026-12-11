@@ -78,9 +78,6 @@ class ScribbleHubBridge extends FeedExpander
         $item_sid   = $dom->find('#mysid', 0)->value;
         $item['categories'] = [$item_story, $item_sid];
 
-        //Generate UID
-        $item_pid = $dom->find('#mypostid', 0)->value;
-
         return $item;
     }
 

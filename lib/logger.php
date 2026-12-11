@@ -145,7 +145,7 @@ final class StreamHandler
             $record['message'],
             $context
         );
-        $bytes = file_put_contents($this->stream, $text, FILE_APPEND);
+        file_put_contents($this->stream, $text, FILE_APPEND);
     }
 }
 

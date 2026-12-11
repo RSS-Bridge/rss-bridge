@@ -44,7 +44,6 @@ class RaiPlaySoundBridge extends BridgeAbstract
     {
         $url = $this->getInput('path');
         $limit = $this->getInput('limit');
-        $html = getContents($url);
         $dom = getSimpleHTMLDOM($url);
         $h1 = $dom->find('h1');
         if (str_contains($url, '/programmi/') === true) {

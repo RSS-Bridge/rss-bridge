@@ -79,8 +79,6 @@ class FSecureBlogBridge extends BridgeAbstract
         $html = getSimpleHTMLDOMCached($url, 60 * 60);
         $items = $html->find('section.b-blog .l-blog__content__listing div.c-listing-item');
 
-        $catName = trim($html->find('section.b-blog .c-blog-header__title', 0)->plaintext);
-
         foreach ($items as $item) {
             $url = $item->getAttribute('data-url');
             if (!$this->collectArticle($url)) {

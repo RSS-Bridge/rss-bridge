@@ -69,7 +69,6 @@ class NovayaGazetaEuropeBridge extends BridgeAbstract
         }
         foreach ($this->items as &$item) {
             $block = $item['block'];
-            $body = '';
             if (property_exists($block, 'body') && $block->body !== null) {
                 $body = self::convertBody($block);
             } else {

@@ -84,8 +84,6 @@ class XenForoBridge extends BridgeAbstract
             throwClientException('The URL you provided is invalid!');
         }
 
-        $urlparts = parse_url($this->threadurl, PHP_URL_SCHEME);
-
         // Scheme must be "http" or "https"
         if (preg_match('/http[s]{0,1}/', parse_url($this->threadurl, PHP_URL_SCHEME)) == false) {
             throwClientException('The URL you provided doesn\'t specify a valid scheme (http or https)!');

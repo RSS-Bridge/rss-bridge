@@ -213,6 +213,5 @@ class AnidexBridge extends BridgeAbstract
             }
             $element = null;
         }
-        $results = null;
     }
 }

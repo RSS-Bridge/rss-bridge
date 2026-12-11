@@ -55,7 +55,6 @@ final class FrontpageAction implements ActionInterface
     ): string {
         $uri = $bridge->getURI();
         $name = $bridge->getName();
-        $icon = $bridge->getIcon();
         $description = $bridge->getDescription();
         $parameters = $bridge->getParameters();
 

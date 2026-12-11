@@ -53,7 +53,7 @@ class DailymotionBridge extends BridgeAbstract
         $apiData = json_decode($apiJson, true);
 
         if ($this->queriedContext === 'By playlist id') {
-            $this->feedName = $this->getPlaylistTitle($this->getInput('p'));
+            $this->feedName = $this->getPlaylistTitle();
         }
 
         foreach ($apiData['list'] as $apiItem) {
@@ -127,7 +127,7 @@ class DailymotionBridge extends BridgeAbstract
         return $uri;
     }
 
-    private function getPlaylistTitle($id)
+    private function getPlaylistTitle()
     {
         $apiJson = getContents($this->apiUrl . '/playlist/' . $this->getInput('p'));
         $apiData = json_decode($apiJson, true);
