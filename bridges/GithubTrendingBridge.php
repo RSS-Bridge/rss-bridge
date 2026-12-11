@@ -68,7 +68,6 @@ class GithubTrendingBridge extends BridgeAbstract
                     'Boo' => 'boo',
                     'Brainfuck' => 'brainfuck',
                     'Brightscript' => 'brightscript',
-                    'Zeek' => 'zeek',
                     'C' => 'c',
                     'C#' => 'c%23',     // already URL encoded
                     'C++' => 'c++',

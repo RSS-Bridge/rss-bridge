@@ -78,7 +78,6 @@ class SkimfeedBridge extends BridgeAbstract
                         'Mashable' => '/news/mashable.html',
                         'Ad Week' => '/news/ad-week.html',
                         'The Chive' => '/news/the-chive.html',
-                        'BoingBoing' => '/news/boingboing.html',
                         'Vice' => '/news/vice.html',
                         'ClientsFromHell' => '/news/clientsfromhell.html',
                         'How Stuff Works' => '/news/how-stuff-works.html',
