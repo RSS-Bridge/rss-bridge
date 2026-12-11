@@ -160,7 +160,7 @@ class CodebergBridge extends BridgeAbstract
         return $this->defaultBranch;
     }
 
-    private function getRepo()
+    private function getRepo(): string
     {
         return $this->getInput('username') . '/' . $this->getInput('repo');
     }

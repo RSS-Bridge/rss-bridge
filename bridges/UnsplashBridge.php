@@ -107,7 +107,7 @@ class UnsplashBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         $filteredUser = $this->getInput('u') ?? '';
         if (strlen($filteredUser) > 0) {

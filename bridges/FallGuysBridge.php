@@ -139,12 +139,12 @@ class FallGuysBridge extends BridgeAbstract
         return self::buildNewsUri('');
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::BASE_URI . '/favicon.ico';
     }
 
-    private function buildNewsUri(string $slug)
+    private function buildNewsUri(string $slug): string
     {
         $locale = $this->getInput('locale') ?? self::DEFAULT_LOCALE;
         $uri = self::BASE_URI . '/news';

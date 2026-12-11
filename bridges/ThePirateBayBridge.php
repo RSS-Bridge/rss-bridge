@@ -222,7 +222,7 @@ HTML;
         $this->items[] = $item;
     }
 
-    private function renderSize($size)
+    private function renderSize($size): string
     {
         if ($size < 1024) {
             return $size . ' B';
@@ -240,12 +240,12 @@ HTML;
         return round($size / 1024 ** 4, 2) . ' TB';
     }
 
-    private function renderUploadDate($added)
+    private function renderUploadDate($added): string
     {
         return date('Y-m-d', $added ?: time());
     }
 
-    private function renderCategory($category)
+    private function renderCategory($category): string
     {
         $mainCategory = sprintf(
             '<a href="%s/search.php?q=category:%s">%s</a>',
@@ -264,7 +264,7 @@ HTML;
         return sprintf('%s > %s', $mainCategory, $subCategory);
     }
 
-    private function renderUser($torrent)
+    private function renderUser($torrent): string
     {
         if ($torrent->username === 'Anonymous') {
             return $torrent->username . ' ' . $this->renderStatusImage($torrent->status);
@@ -278,7 +278,7 @@ HTML;
         );
     }
 
-    private function renderStatusImage($status)
+    private function renderStatusImage($status): string
     {
         if ($status == 'trusted') {
             return sprintf(
@@ -320,7 +320,7 @@ HTML;
         return '';
     }
 
-    private function renderImdbLink($imdb)
+    private function renderImdbLink($imdb): string
     {
         return sprintf(
             '<a href="%s">%s</a>',

@@ -49,12 +49,12 @@ class ABolaBridge extends BridgeAbstract
         return 'https://abola.pt/img/icons/favicon-96x96.png';
     }
 
-    public function getName()
+    public function getName(): string
     {
         return !is_null($this->getKey('feed')) ? self::NAME . ' | ' . $this->getKey('feed') : self::NAME;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return self::URI . $this->getInput('feed');
     }

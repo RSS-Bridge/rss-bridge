@@ -15,7 +15,7 @@ class MsnMondeBridge extends FeedExpander
         return 'MSN Actualités';
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return self::URI;
     }

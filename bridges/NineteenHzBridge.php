@@ -98,13 +98,13 @@ class NineteenHzBridge extends BridgeAbstract
         ],
     ]];
 
-    public function getURI()
+    public function getURI(): string
     {
         $listing = $this->getInput('listing') ?: 'LosAngeles';
         return self::URI . 'eventlisting_' . explode('/', $listing)[0] . '.php';
     }
 
-    public function getName()
+    public function getName(): string
     {
         $listing = $this->getInput('listing');
         foreach (self::PARAMETERS[0]['listing']['values'] as $region => $locations) {

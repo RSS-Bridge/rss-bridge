@@ -139,7 +139,7 @@ final class Url
         return $this->__toString();
     }
 
-    public function __toString()
+    public function __toString(): string
     {
         if (in_array($this->port, [80, 443])) {
             $port = '';

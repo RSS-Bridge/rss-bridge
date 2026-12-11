@@ -69,7 +69,7 @@ class Vk2Bridge extends BridgeAbstract
         return null;
     }
 
-    protected function getPostURI($post)
+    protected function getPostURI($post): string
     {
         $r = 'https://vk.com/wall' . $post['owner_id'] . '_';
         if (isset($post['reply_post_id'])) {

@@ -74,7 +74,7 @@ class GithubSearchBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $searchValue = $this->getInput('s');
         if (isset($searchValue)) {

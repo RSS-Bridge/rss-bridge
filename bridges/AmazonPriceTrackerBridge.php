@@ -59,7 +59,7 @@ class AmazonPriceTrackerBridge extends BridgeAbstract
     /**
      * Generates domain name given a amazon TLD
      */
-    private function getDomainName()
+    private function getDomainName(): string
     {
         return 'https://www.amazon.' . $this->getInput('tld');
     }
@@ -93,7 +93,7 @@ class AmazonPriceTrackerBridge extends BridgeAbstract
     /**
      * Title used by the feed if none could be found
      */
-    private function getDefaultTitle()
+    private function getDefaultTitle(): string
     {
         return 'Amazon.' . $this->getInput('tld') . ': ' . $this->getInput('asin');
     }

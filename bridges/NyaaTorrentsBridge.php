@@ -88,7 +88,7 @@ class NyaaTorrentsBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         $name = parent::getName();
         $name .= $this->getInput('u') ? ' - ' . $this->getInput('u') : '';
@@ -97,12 +97,12 @@ class NyaaTorrentsBridge extends BridgeAbstract
         return $name;
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::URI . 'static/favicon.png';
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $params = [
             'f' => $this->getInput('f'),

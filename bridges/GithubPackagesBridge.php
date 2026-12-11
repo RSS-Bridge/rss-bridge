@@ -160,7 +160,7 @@ class GithubPackagesBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getUri()
+    public function getUri(): string
     {
         $packagetype = $this->getInput('packagetype');
         if ($this->getInput('organization')) {

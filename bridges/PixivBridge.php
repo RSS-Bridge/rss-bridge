@@ -119,7 +119,7 @@ class PixivBridge extends BridgeAbstract
         return $uri;
     }
 
-    private function getSearchURI()
+    private function getSearchURI(): string
     {
         switch ($this->queriedContext) {
             case 'Tag':

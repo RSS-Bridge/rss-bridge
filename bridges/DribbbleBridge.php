@@ -92,7 +92,7 @@ favicon-63b2904a073c89b52b19aa08cebc16a154bcf83fee8ecc6439968b1e6db569c7.ico';
         return null;
     }
 
-    private function getImageTag($preview_path, $title)
+    private function getImageTag($preview_path, $title): string
     {
         return sprintf(
             '<br /> <a href="%s"><img srcset="%s" alt="%s" /></a>',
@@ -102,7 +102,7 @@ favicon-63b2904a073c89b52b19aa08cebc16a154bcf83fee8ecc6439968b1e6db569c7.ico';
         );
     }
 
-    private function getFullSizeImagePath($preview_path)
+    private function getFullSizeImagePath($preview_path): string
     {
         // Get last image from srcset
         $src_set_urls = explode(',', $preview_path);

@@ -106,7 +106,7 @@ class MangaDexBridge extends BridgeAbstract
     protected $feedName = '';
     protected $feedURI = '';
 
-    protected function buildArrayQuery($name, $array)
+    protected function buildArrayQuery($name, $array): string
     {
         $query = '';
         foreach ($array as $item) {
@@ -115,7 +115,7 @@ class MangaDexBridge extends BridgeAbstract
         return $query;
     }
 
-    protected function getAPI()
+    protected function getAPI(): string
     {
         $params = [
             'limit' => $this->getInput('limit')

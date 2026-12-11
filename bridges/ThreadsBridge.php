@@ -44,7 +44,7 @@ class ThreadsBridge extends BridgeAbstract
         return null;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return self::URI . '@' . $this->getInput('u');
     }

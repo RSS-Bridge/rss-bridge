@@ -145,7 +145,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
     /**
      * Build Posts URI
      */
-    private function buildPostsUri($value, $type)
+    private function buildPostsUri($value, $type): string
     {
         return self::URI . '/' . $type . '/' . $value . '/posts';
     }
@@ -203,7 +203,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
     /**
      * Get text content for a post
      */
-    private function getText($runs)
+    private function getText($runs): string
     {
         $text = '';
 

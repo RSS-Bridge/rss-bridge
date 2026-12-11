@@ -100,7 +100,7 @@ class KununuBridge extends BridgeAbstract
     /**
     * Returns JSON API url
     */
-    private function getAPI()
+    private function getAPI(): string
     {
         $company = $this->fixCompanyName($this->getInput('company'));
         $site = $this->getInput('site');
@@ -128,7 +128,7 @@ class KununuBridge extends BridgeAbstract
     /**
     * Returns the description from a given article
     */
-    private function extractArticleDescription($json)
+    private function extractArticleDescription($json): string
     {
         $retVal = '';
         foreach ($json['texts'] as $text) {

@@ -27,7 +27,7 @@ class AutoJMBridge extends BridgeAbstract
             ]
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::URI . 'favicon.ico';
     }
@@ -42,7 +42,7 @@ class AutoJMBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         switch ($this->queriedContext) {
             case 'Afficher les offres de véhicules disponible sur la recheche AutoJM':

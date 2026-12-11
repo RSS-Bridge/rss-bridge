@@ -149,7 +149,7 @@ class UberNewsroomBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if (is_null($this->getInput('region')) === false) {
             return self::URI . '/' . $this->getInput('region') . '/newsroom';

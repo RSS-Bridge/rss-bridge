@@ -180,7 +180,7 @@ class NineGagBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('d')) {
             $name = sprintf('%s - %s', '9GAG', $this->getKey('d'));
@@ -197,7 +197,7 @@ class NineGagBridge extends BridgeAbstract
         return self::NAME;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $uri = $this->getInput('g');
         if ($uri === 'default') {
@@ -251,7 +251,7 @@ class NineGagBridge extends BridgeAbstract
         return $content;
     }
 
-    protected static function getPhoto($post)
+    protected static function getPhoto($post): string
     {
         $image = $post['images']['image460'];
         $photo = '<picture>';
@@ -270,7 +270,7 @@ class NineGagBridge extends BridgeAbstract
         return $photo;
     }
 
-    protected static function getAnimated($post)
+    protected static function getAnimated($post): string
     {
         $poster = $post['images']['image460']['url'];
         $sources = $post['images'];
@@ -296,7 +296,7 @@ class NineGagBridge extends BridgeAbstract
         return $video;
     }
 
-    protected static function getArticle($post)
+    protected static function getArticle($post): string
     {
         $blocks = $post['article']['blocks'];
         $medias = $post['article']['medias'];

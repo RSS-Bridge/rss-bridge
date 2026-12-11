@@ -62,7 +62,7 @@ class LfcPlBridge extends BridgeAbstract
         }
     }
 
-    private function getContent($article)
+    private function getContent($article): string
     {
         $content = $article->find('.news-body', 0)->innertext;
         $commentsHtml = $article->find('#comments', 0);

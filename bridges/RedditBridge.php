@@ -336,7 +336,7 @@ class RedditBridge extends BridgeAbstract
         return 'https://www.redditstatic.com/desktop2x/img/favicon/favicon-96x96.png';
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->queriedContext == 'single') {
             return 'Reddit r/' . $this->getInput('r');
@@ -347,17 +347,17 @@ class RedditBridge extends BridgeAbstract
         }
     }
 
-    private function urlEncodePathParts($link)
+    private function urlEncodePathParts($link): string
     {
         return self::URI . implode('/', array_map('urlencode', explode('/', $link)));
     }
 
-    private function createFigureLink($href, $src, $caption)
+    private function createFigureLink($href, $src, $caption): string
     {
         return sprintf('<a href="%s"><figure><figcaption>%s</figcaption><img src="%s"/></figure></a>', $href, $caption, $src);
     }
 
-    private function createLink($href, $text)
+    private function createLink($href, $text): string
     {
         return sprintf('<a href="%s">%s</a>', $href, $text);
     }

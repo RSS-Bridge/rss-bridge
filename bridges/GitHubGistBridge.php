@@ -20,7 +20,7 @@ class GitHubGistBridge extends BridgeAbstract
 
     private $filename;
 
-    public function getURI()
+    public function getURI(): string
     {
         $id = $this->getInput('id') ?: '';
 
@@ -96,7 +96,7 @@ class GitHubGistBridge extends BridgeAbstract
     }
 
     /** Removes all unnecessary tags and adds formatting */
-    private function fixContent($content)
+    private function fixContent($content): string
     {
         // Restore code (inside <pre />) highlighting
         foreach ($content->find('pre') as $pre) {

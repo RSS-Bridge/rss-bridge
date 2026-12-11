@@ -8,7 +8,7 @@ class BlaguesDeMerdeBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 7200; // 2h
     const DESCRIPTION = 'Blagues De Merde';
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::URI . 'assets/img/favicon.ico';
     }

@@ -17,7 +17,7 @@ class CubariBridge extends BridgeAbstract
 
     private $mangaTitle = '';
 
-    public function getName()
+    public function getName(): string
     {
         if (!empty($this->mangaTitle)) {
             return $this->mangaTitle . ' - ' . self::NAME;
@@ -26,7 +26,7 @@ class CubariBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('gist') != '') {
             return self::URI . '/read/gist/' . $this->getEncodedGist();
@@ -64,7 +64,7 @@ class CubariBridge extends BridgeAbstract
         array_multisort(array_column($this->items, 'timestamp'), SORT_DESC, $this->items);
     }
 
-    protected function getEncodedGist()
+    protected function getEncodedGist(): string
     {
         $url = $this->getInput('gist');
 
@@ -78,7 +78,7 @@ class CubariBridge extends BridgeAbstract
         }
     }
 
-    private function getSanitizedHash($string)
+    private function getSanitizedHash($string): string
     {
         return hash('sha1', preg_replace('/[^a-zA-Z0-9\-\.]/', '', ucwords(strtolower($string))));
     }

@@ -21,7 +21,7 @@ class SongkickBridge extends BridgeAbstract
 
     private $name = '';
 
-    public function getURI()
+    public function getURI(): string
     {
         return sprintf(self::ARTIST_URI, $this->getInput('artistid'));
     }

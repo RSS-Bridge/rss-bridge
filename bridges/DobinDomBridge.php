@@ -89,7 +89,7 @@ class DobinDomBridge extends BridgeAbstract
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         // default location favicon.ico is broken
         return self::URI . '/favicon.svg';

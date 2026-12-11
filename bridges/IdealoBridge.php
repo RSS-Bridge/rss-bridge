@@ -55,7 +55,7 @@ class IdealoBridge extends BridgeAbstract
      * Returns the RSS Feed title when a RSS feed is rendered
      * @return string the RSS feed Title
      */
-    private function getFeedTitle()
+    private function getFeedTitle(): string
     {
         $link = $this->getInput('Link');
         $keyTITLE = $link . 'TITLE';
@@ -112,7 +112,7 @@ class IdealoBridge extends BridgeAbstract
      * Returns the Price Trend emoji
      * @return string the Price Trend Emoji
      */
-    private function getPriceTrend($NewPrice, $OldPrice)
+    private function getPriceTrend($NewPrice, $OldPrice): string
     {
         $NewPrice = $this->convertPriceToFloat($NewPrice);
         $OldPrice = $this->convertPriceToFloat($OldPrice);

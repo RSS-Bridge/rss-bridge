@@ -63,7 +63,7 @@ class WarhammerComBridge extends BridgeAbstract
      * site 308-redirects to /{locale}/articles/{uuid}/{slug}/. Build the final
      * URL directly so the article fetch doesn't fail on the redirect.
      */
-    private function getArticleUrl($article)
+    private function getArticleUrl($article): string
     {
         $path = '/' . trim($article->uri, '/') . '/';
         $locale = $article->site ?? 'en-gb';

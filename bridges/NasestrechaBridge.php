@@ -64,7 +64,7 @@ class NasestrechaBridge extends BridgeAbstract
      *
      * @return string The Name.
      */
-    public function getName()
+    public function getName(): string
     {
         $name = static::NAME;
 

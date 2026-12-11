@@ -9,7 +9,7 @@ class AllocineFRSortiesBridge extends BridgeAbstract
     const URI = self::BASE_URI . '/film/sorties-semaine/';
     const DESCRIPTION = 'Bridge for AlloCiné - Sorties cinéma cette semaine';
 
-    public function getName()
+    public function getName(): string
     {
         return self::NAME;
     }

@@ -53,7 +53,7 @@ class WirecutterDealsBridge extends BridgeAbstract
         EOD;
     }
 
-    private function jsonToHtml($node)
+    private function jsonToHtml($node): string
     {
         if ($node['type'] == 'text') {
             return htmlspecialchars($node['data'], ENT_QUOTES, 'UTF-8');
@@ -84,7 +84,7 @@ class WirecutterDealsBridge extends BridgeAbstract
         return '';
     }
 
-    private function generateContent($deal)
+    private function generateContent($deal): string
     {
         $img_link = $deal->image->source;
         $content = "<p><img src=\"https://cdn.thewirecutter.com/{$img_link}?width=314&amp;quality=75&amp;crop=3:2&amp;auto=webp\"></p>";

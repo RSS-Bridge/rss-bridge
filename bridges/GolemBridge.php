@@ -122,7 +122,7 @@ class GolemBridge extends FeedExpander
         return $item;
     }
 
-    private function extractContent($page, $prevcontent)
+    private function extractContent($page, $prevcontent): string
     {
         $item = '';
 

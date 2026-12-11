@@ -7,7 +7,7 @@ class XbooruBridge extends GelbooruBridge
     const URI = 'https://xbooru.com/';
     const DESCRIPTION = 'Returns images from given page';
 
-    protected function buildThumbnailURI($element)
+    protected function buildThumbnailURI($element): string
     {
         return $this->getURI() . 'thumbnails/' . $element->directory
         . '/thumbnail_' . $element->hash . '.jpg';

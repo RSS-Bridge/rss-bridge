@@ -1120,7 +1120,7 @@ class BookMyShowBridge extends BridgeAbstract
         $this->items = array_slice($this->items, 0, 15);
     }
 
-    private function makeUrl($category)
+    private function makeUrl($category): string
     {
         return self::URL_PREFIX . $category;
     }
@@ -1144,7 +1144,7 @@ class BookMyShowBridge extends BridgeAbstract
      * @param  array $event
      * @see https://gist.github.com/captn3m0/6dbd539ca67579d22d6f90fab710ccd2 Sample JSON data for various events
      */
-    private function generateEventHtml($event, $category)
+    private function generateEventHtml($event, $category): string
     {
         $html = $this->getDatesHtml($event['arrDates']);
         switch ($category) {
@@ -1231,7 +1231,7 @@ EOT;
      * Converts some movie details from child entries, such as language
      * into a single row item, either as a list, or as a Y/N
      */
-    private function generateInnerMovieDetails($data)
+    private function generateInnerMovieDetails($data): string
     {
         // Show list of languages and list of formats
         $headers = ['EventLanguage', 'EventDimension'];
@@ -1305,7 +1305,7 @@ EOT;
     /**
      * Generates a canonical movie URL
      */
-    private function generateMovieUrl($eventGroup)
+    private function generateMovieUrl($eventGroup): string
     {
         return self::URI . '/movies/' . $eventGroup['EventURLTitle'] . '/' . $eventGroup['EventCode'];
     }
@@ -1451,7 +1451,7 @@ EOT;
      * Generates various URLs as per https://tools.ietf.org/html/rfc5870
      * and other standards
      */
-    private function generateDirectionsHtml($lat, $long, $address = '')
+    private function generateDirectionsHtml($lat, $long, $address = ''): string
     {
         $address = urlencode($address);
 

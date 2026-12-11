@@ -30,7 +30,7 @@ class TwitterClient
         $body = '',
         $timestamp = null,
         $oauth_nonce = null
-    ) {
+    ): string {
         if (!$url) {
             return '';
         }

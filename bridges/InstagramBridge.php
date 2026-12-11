@@ -269,7 +269,7 @@ class InstagramBridge extends BridgeAbstract
         return [$content, [$videoUrl]];
     }
 
-    protected function getTextContent($media)
+    protected function getTextContent($media): string
     {
         $textContent = '(no text)';
         //Process the first element, that isn't in the node graph

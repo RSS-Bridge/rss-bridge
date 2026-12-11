@@ -42,7 +42,7 @@ class TheBellBridge extends BridgeAbstract
         'https://thebell.io/' => [],
     ];
 
-    public function getName()
+    public function getName(): string
     {
         $category = $this->getInput('category');
         if ($category) {

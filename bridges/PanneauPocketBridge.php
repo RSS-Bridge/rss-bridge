@@ -66,7 +66,7 @@ class PanneauPocketBridge extends BridgeAbstract
         }
     }
 
-    private function extractCityName($dom)
+    private function extractCityName($dom): string
     {
         $city = $dom->find('.sign-preview__title .infos .city', 0);
         if (!$city) {

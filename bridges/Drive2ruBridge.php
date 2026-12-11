@@ -178,7 +178,7 @@ class Drive2ruBridge extends BridgeAbstract
         return $content;
     }
 
-    private function addCommentsLink($content, $url)
+    private function addCommentsLink($content, $url): string
     {
         return $content . '<br><a href="' . $url . '#comments">Перейти к комментариям</a>';
     }

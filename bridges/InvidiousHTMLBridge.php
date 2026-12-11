@@ -122,7 +122,7 @@ class InvidiousHTMLBridge extends BridgeAbstract
         return $document_wrapper->innertext;
     }
 
-    private function findVideoThumbnailURI($yt_item)
+    private function findVideoThumbnailURI($yt_item): string
     {
         $img = $yt_item->getElementByTagName('img');
         return 'https://' . $this->getInput('invidious') . $img->src;

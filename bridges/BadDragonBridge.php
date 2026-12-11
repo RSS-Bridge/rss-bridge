@@ -374,7 +374,7 @@ class BadDragonBridge extends BridgeAbstract
         }
     }
 
-    private function inputToURL($api = false)
+    private function inputToURL($api = false): string
     {
         $url = self::URI;
         $url .= ($api ? 'api/inventory-toys?' : 'shop/clearance?');

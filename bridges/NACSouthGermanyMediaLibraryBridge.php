@@ -34,7 +34,7 @@ class NACSouthGermanyMediaLibraryBridge extends BridgeAbstract
         return 'https://nak-sued.de/static/themes/sued/images/logo.png';
     }
 
-    private static function parseTimestamp($title)
+    private static function parseTimestamp($title): string
     {
         if (preg_match('/([0-9]+)\.\s*([^\s]+)\s*([0-9]+)/', $title, $matches)) {
             $day = $matches[1];

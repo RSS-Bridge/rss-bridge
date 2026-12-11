@@ -89,7 +89,7 @@ class BlueskyBridge extends BridgeAbstract
         return parent::getDescription();
     }
 
-    private function parseExternal($external, $did)
+    private function parseExternal($external, $did): string
     {
         $description = '';
         $externalUri = $external['uri'];
@@ -518,7 +518,7 @@ class BlueskyBridge extends BridgeAbstract
         string $postUri,
         array $postRecord,
         string $type
-    ) {
+    ): string {
         $description = '';
         if ($type === 'quote') {
             // Quoted post/reply from bbb @bbb.com:
@@ -552,7 +552,7 @@ class BlueskyBridge extends BridgeAbstract
         return $author['handle'];
     }
 
-    private function generateVerboseTitle($post)
+    private function generateVerboseTitle($post): string
     {
         //use "Post by A, replying to B, quoting C" instead of post contents
         $title = '';

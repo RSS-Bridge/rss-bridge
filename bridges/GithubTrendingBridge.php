@@ -631,7 +631,7 @@ class GithubTrendingBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    private function constructUrl()
+    private function constructUrl(): string
     {
         $url = self::URI;
         $language = $this->getInput('language');

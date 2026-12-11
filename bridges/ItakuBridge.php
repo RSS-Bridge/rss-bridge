@@ -332,12 +332,12 @@ class ItakuBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         return self::NAME;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return self::URI;
     }

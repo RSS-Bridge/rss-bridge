@@ -24,7 +24,7 @@ class FSecureBlogBridge extends BridgeAbstract
         ]
     ];
 
-    public function getURI()
+    public function getURI(): string
     {
         $lang = $this->getInput('language') or 'en';
         if ($lang === 'en') {

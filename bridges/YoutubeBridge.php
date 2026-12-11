@@ -640,7 +640,7 @@ class YoutubeBridge extends BridgeAbstract
         $this->items[] = $item;
     }
 
-    private function decodeTitle($title)
+    private function decodeTitle($title): string
     {
         // convert both &#1234; and &quot; to UTF-8
         return html_entity_decode($title, ENT_QUOTES, 'UTF-8');

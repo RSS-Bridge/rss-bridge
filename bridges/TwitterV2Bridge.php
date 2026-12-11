@@ -659,7 +659,7 @@ EXTERNAL;
      * @param $tweetObject object current Tweet JSON
      * @return string modified tweet text
      */
-    private function createTweetMediaHTML($tweetObject, $includesMedia, $retweetedMedia)
+    private function createTweetMediaHTML($tweetObject, $includesMedia, $retweetedMedia): string
     {
         $media_html = '';
         // Match media_keys in tweet to media list from, put matches into new array

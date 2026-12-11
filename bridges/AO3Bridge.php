@@ -260,7 +260,7 @@ class AO3Bridge extends BridgeAbstract
         $this->items = array_reverse($this->items);
     }
 
-    public function getName()
+    public function getName(): string
     {
         $name = parent::getName() . " $this->queriedContext";
         if (isset($this->title)) {
@@ -269,7 +269,7 @@ class AO3Bridge extends BridgeAbstract
         return $name;
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::URI . '/favicon.ico';
     }

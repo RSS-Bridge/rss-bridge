@@ -143,7 +143,7 @@ class CubariProxyBridge extends BridgeAbstract
         return $uri;
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return parent::getURI() . '/static/favicon.png';
     }

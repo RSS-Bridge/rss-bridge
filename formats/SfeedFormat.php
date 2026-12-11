@@ -44,7 +44,7 @@ class SfeedFormat extends FormatAbstract
         return '';
     }
 
-    private function getCategories(array $cats)
+    private function getCategories(array $cats): string
     {
         $toReturn = '';
         $i = 1;

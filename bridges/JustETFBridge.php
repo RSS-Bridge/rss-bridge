@@ -306,7 +306,7 @@ class JustETFBridge extends BridgeAbstract
         return $element->plaintext;
     }
 
-    private function extractProfileContent($html)
+    private function extractProfileContent($html): string
     {
         // There are a few thins we are interested:
         // - Investment Strategy

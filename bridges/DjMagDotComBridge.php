@@ -24,7 +24,7 @@ class DjMagDotComBridge extends BridgeAbstract
         return 'https://djmag.com/sites/default/files/favicons/favicon-32x32.png?v=2024';
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return self::URI . 'news';
     }

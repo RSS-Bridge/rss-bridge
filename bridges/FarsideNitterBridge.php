@@ -92,7 +92,7 @@ class FarsideNitterBridge extends FeedExpander
         return parent::getName();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('linkbacktotwitter')) {
             return self::HOST . $this->getInput('username');

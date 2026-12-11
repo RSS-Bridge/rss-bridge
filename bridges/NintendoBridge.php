@@ -484,20 +484,20 @@ class NintendoBridge extends XPathAbstract
         }
     }
 
-    protected function provideFeedTitle(\DOMXPath $xpath)
+    protected function provideFeedTitle(\DOMXPath $xpath): string
     {
         $category = $this->getInput('category');
         $categoryName = array_search($category, self::PARAMETERS['']['category']['values']);
         return 'all' === $category ? self::NAME : $categoryName . ' Software-Updates';
     }
 
-    protected function getSourceUrl()
+    protected function getSourceUrl(): string
     {
         $category = $this->getCurrentCategory();
         return 'https://www.nintendo.com/' . $this->getLocale() . '/' . self::FEED_SOURCE_URL[$category][$this->getLanguage()];
     }
 
-    protected function getExpressionItem()
+    protected function getExpressionItem(): string
     {
         $category = $this->getCurrentCategory();
         return 'sf' === $category ? self::XPATH_EXPRESSION_ITEM_FIRMWARE : self::XPATH_EXPRESSION_ITEM;
@@ -517,7 +517,7 @@ class NintendoBridge extends XPathAbstract
         );
     }
 
-    protected function getExpressionItemCategories()
+    protected function getExpressionItemCategories(): string
     {
         $category = $this->getCurrentCategory();
         $categoryName = array_search($category, self::PARAMETERS['']['category']['values']);
@@ -593,7 +593,7 @@ class NintendoBridge extends XPathAbstract
         return $date->getTimestamp();
     }
 
-    protected function generateItemId(array $item)
+    protected function generateItemId(array $item): string
     {
         return $this->getCurrentCategory() . '-' . $this->lastId;
     }

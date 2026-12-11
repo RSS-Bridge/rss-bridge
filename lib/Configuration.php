@@ -171,7 +171,7 @@ final class Configuration
         self::$config[strtolower($section)][strtolower($key)] = $value;
     }
 
-    public static function getVersion()
+    public static function getVersion(): string
     {
         $headFile = __DIR__ . '/../.git/HEAD';
 

@@ -8,7 +8,7 @@ class MondeDiploBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 21600; //6h
     const DESCRIPTION = 'Returns most recent results from MondeDiplo.';
 
-    private function cleanText($text)
+    private function cleanText($text): string
     {
         return trim(str_replace(['&nbsp;', '&nbsp'], ' ', $text));
     }

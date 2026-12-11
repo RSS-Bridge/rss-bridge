@@ -70,7 +70,7 @@ class CeskaTelevizeBridge extends BridgeAbstract
         return strtotime($date);
     }
 
-    private function fixChars($text)
+    private function fixChars($text): string
     {
         return html_entity_decode($text, ENT_QUOTES, 'UTF-8');
     }

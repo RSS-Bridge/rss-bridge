@@ -86,7 +86,7 @@ class PillowfortBridge extends BridgeAbstract
         }
     }
 
-    protected function getJSONURI()
+    protected function getJSONURI(): string
     {
         return $this -> getURI() . '/json/?p=1';
     }
@@ -115,7 +115,7 @@ EOD;
         }
     }
 
-    protected function genImagesText($media)
+    protected function genImagesText($media): string
     {
         $dimensions = $this -> getInput('image');
         $text = '';

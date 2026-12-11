@@ -73,7 +73,7 @@ class TapasBridge extends FeedExpander
         return $item;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->id) {
             return self::URI . 'rss/series/' . $this->id;

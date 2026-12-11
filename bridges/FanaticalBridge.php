@@ -71,7 +71,7 @@ class FanaticalBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         $name = parent::getName();
         $name .= $this->getKey('type') ? ' - ' . $this->getKey('type') : '';

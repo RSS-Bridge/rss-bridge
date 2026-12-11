@@ -30,7 +30,7 @@ class LaTeX3ProjectNewslettersBridge extends BridgeAbstract
         return $item;
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::URI . '/favicon.ico';
     }

@@ -152,7 +152,7 @@ HTML;
         throwServerException('Unable to find client ID.');
     }
 
-    private function buildApiUrl($endpoint, $parameters)
+    private function buildApiUrl($endpoint, $parameters): string
     {
         return $this->apiUrl
             . $endpoint
@@ -203,7 +203,7 @@ HTML;
         }
     }
 
-    private function getTrackList($tracks)
+    private function getTrackList($tracks): string
     {
         $trackids = '';
 

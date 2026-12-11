@@ -18,7 +18,7 @@ class LuftfahrtBundesAmtBridge extends XPathAbstract
     //const XPATH_EXPRESSION_ITEM_ENCLOSURES = './';
     //const XPATH_EXPRESSION_ITEM_CATEGORIES = './/';
 
-    protected function provideFeedIcon(\DOMXPath $xpath)
+    protected function provideFeedIcon(\DOMXPath $xpath): string
     {
         return parent::provideFeedIcon($xpath) . '?__blob=normal&v=3';
     }

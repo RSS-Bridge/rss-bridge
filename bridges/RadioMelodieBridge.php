@@ -7,7 +7,7 @@ class RadioMelodieBridge extends BridgeAbstract
     const DESCRIPTION = 'Retourne les actualités publiées par Radio Melodie';
     const MAINTAINER = 'sysadminstory';
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::URI . '/img/favicon.png';
     }
@@ -100,7 +100,7 @@ class RadioMelodieBridge extends BridgeAbstract
     /*
      * Function to rewrite image URL to use the real Image URL and not the resized one (which is very slow)
      */
-    private function rewriteImage($url)
+    private function rewriteImage($url): string
     {
         $parts = explode('?', $url);
         parse_str(html_entity_decode($parts[1]), $params);

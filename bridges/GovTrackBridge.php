@@ -99,7 +99,7 @@ class GovTrackBridge extends FeedExpander
         return $name;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('feed') == 'posts') {
             $url = parent::getURI() . $this->getInput('feed');

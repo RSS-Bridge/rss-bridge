@@ -93,12 +93,12 @@ class SamsungMobileChangelogBridge extends BridgeAbstract
     }
 
 
-    private function getBaseURL()
+    private function getBaseURL(): string
     {
         return self::URI . $this->getInput('device') . '/' . $this->getInput('region') . '/';
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('device')) {
             return $this->getBaseURL() . 'doc.html';
@@ -107,7 +107,7 @@ class SamsungMobileChangelogBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->device_name) {
             return htmlspecialchars_decode($this->device_name) . ' - Changelog';

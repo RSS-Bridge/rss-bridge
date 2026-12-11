@@ -70,7 +70,7 @@ class UnogsBridge extends BridgeAbstract
         ]
     ];
 
-    public function getName()
+    public function getName(): string
     {
         $feedName = '';
         if ($this->queriedContext == 'Global') {
