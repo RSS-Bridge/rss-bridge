@@ -13,7 +13,7 @@ class VarietyBridge extends FeedExpander
         $this->collectExpandableDatas('https://feeds.feedburner.com/variety/headlines', 15);
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $articlePage = getSimpleHTMLDOM($item['uri']);
 

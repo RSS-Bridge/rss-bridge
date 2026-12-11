@@ -14,7 +14,7 @@ class FreeCodeCampBridge extends FeedExpander
         $this->collectExpandableDatas('https://www.freecodecamp.org/news/rss/', 15);
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $dom = getSimpleHTMLDOM($item['uri']);
 

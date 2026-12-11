@@ -33,7 +33,7 @@ class ArsTechnicaBridge extends FeedExpander
         $this->collectExpandableDatas($url, 10);
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $item_html = getSimpleHTMLDOMCached($item['uri']);
         $item_html = defaultLinkTo($item_html, self::URI);

@@ -30,7 +30,7 @@ class AkamaiBridge extends FeedExpander
         );
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $page = getSimpleHTMLDOMCached($item['uri'], self::CACHE_TIMEOUT, self::HEADERS);
         $page = defaultLinkTo($page, $item['uri']);

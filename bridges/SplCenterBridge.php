@@ -38,7 +38,7 @@ class SplCenterBridge extends FeedExpander
         }
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $articleHtml = getSimpleHTMLDOMCached($item['uri']);
 

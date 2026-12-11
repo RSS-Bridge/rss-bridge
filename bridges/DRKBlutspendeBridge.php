@@ -63,7 +63,7 @@ class DRKBlutspendeBridge extends FeedExpander
         $this->collectExpandableDatas(self::buildAppointmentsURI(), $limitItems);
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $html = getSimpleHTMLDOMCached($item['uri']);
 

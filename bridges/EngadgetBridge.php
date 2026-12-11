@@ -15,7 +15,7 @@ class EngadgetBridge extends FeedExpander
         $this->collectExpandableDatas($url, $max);
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $itemUrl = trim($item['uri']);
         if (!$itemUrl) {

@@ -103,7 +103,7 @@ class EconomistBridge extends FeedExpander
         $this->collectExpandableDatas($url, $limit);
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $headers = [];
         if ($this->getOption('cookie')) {

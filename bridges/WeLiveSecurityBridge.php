@@ -12,7 +12,7 @@ class WeLiveSecurityBridge extends FeedExpander
         ],
     ];
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $html = getSimpleHTMLDOMCached($item['uri']);
         if (!$html) {

@@ -11,7 +11,7 @@ class QwantzBridge extends FeedExpander
         $this->collectExpandableDatas(self::URI . 'rssfeed.php');
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $item['author'] = 'Ryan North';
 

@@ -48,7 +48,7 @@ class ScribbleHubBridge extends FeedExpander
     }
 
     protected $author = '';
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $this->author = $item['author'];
         $item['comments'] = $item['uri'] . '#comments';
