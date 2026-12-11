@@ -87,7 +87,7 @@ class ThreadsBridge extends BridgeAbstract
                 }
                 $candidateCode = $post['code'];
                 // code should be like CzZk4-USq1O or Cy3m1VnRiwP or Cywjyrdv9T6 or CzZk4-USq1O
-                if (grapheme_strlen($candidateCode) == 11 and !isset($gatheredPosts[$candidateCode])) {
+                if (grapheme_strlen($candidateCode) == 11 && !isset($gatheredPosts[$candidateCode])) {
                     $gatheredPosts[$candidateCode] = [
                         'code' => $candidateCode,
                         'taken_at' => $post['taken_at'] ?? null,

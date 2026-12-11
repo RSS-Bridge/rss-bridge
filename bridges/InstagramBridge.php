@@ -93,7 +93,7 @@ class InstagramBridge extends BridgeAbstract
         $headers[] = 'Accept-Language: en-US,en;q=0.9,ru;q=0.8';
         $headers[] = 'Accept-Encoding: gzip, deflate, br';
         $headers[] = 'Accept: */*';
-        if ($sessionId and $dsUserId) {
+        if ($sessionId && $dsUserId) {
             $headers[] = 'cookie: sessionid=' . $sessionId . '; ds_user_id=' . $dsUserId;
         }
         return getContents($uri, $headers);

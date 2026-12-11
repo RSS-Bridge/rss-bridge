@@ -102,8 +102,7 @@ class BugzillaBridge extends BridgeAbstract
         foreach ($json['bugs'][$this->bugid]['comments'] as $comment) {
             $item = [];
             if (
-                $this->getInput('skiptags') and
-                array_intersect(self::SKIPPED_TAGS, $comment['tags'])
+                $this->getInput('skiptags') && array_intersect(self::SKIPPED_TAGS, $comment['tags'])
             ) {
                 continue;
             }
@@ -113,7 +112,7 @@ class BugzillaBridge extends BridgeAbstract
             $item['timestamp'] = $comment['creation_time'];
             $item['author'] = $this->getUser($comment['creator']);
             $item['content'] = $comment['text'];
-            if (isset($comment['is_markdown']) and $comment['is_markdown']) {
+            if (isset($comment['is_markdown']) && $comment['is_markdown']) {
                 $item['content'] = markdownToHtml($item['content']);
             }
             if (!is_null($comment['attachment_id'])) {
@@ -169,7 +168,7 @@ class BugzillaBridge extends BridgeAbstract
         $url = $this->instance . '/rest/user/' . $user . '?include_fields=real_name';
         try {
             $json = self::getJSON($url);
-            if (isset($json['error']) and $json['error']) {
+            if (isset($json['error']) && $json['error']) {
                 throw new Exception();
             }
         } catch (Exception $e) {

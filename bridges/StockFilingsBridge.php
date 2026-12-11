@@ -49,7 +49,7 @@ class StockFilingsBridge extends FeedExpander
             }
             parse_str(html_entity_decode(parse_url($href, PHP_URL_QUERY)), $query);
 
-            if (isset($query['output']) and ($query['output'] == 'atom')) {
+            if (isset($query['output']) && $query['output'] == 'atom') {
                 return $href;
             }
         }

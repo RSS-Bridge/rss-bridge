@@ -48,7 +48,7 @@ class FourchanBridge extends BridgeAbstract
                 $var = $element->find('.file a', 0);
                 $item['image'] = $var->href ?? '';
                 $item['imageThumb'] = $element->find('.file img', 0)->src;
-                if (!isset($item['imageThumb']) and strpos($item['image'], '.swf') !== false) {
+                if (!isset($item['imageThumb']) && strpos($item['image'], '.swf') !== false) {
                     $item['imageThumb'] = 'http://i.imgur.com/eO0cxf9.jpg';
                 }
             }
