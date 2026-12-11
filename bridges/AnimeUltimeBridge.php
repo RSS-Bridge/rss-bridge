@@ -20,8 +20,6 @@ class AnimeUltimeBridge extends BridgeAbstract
         ]
     ]];
 
-    private $filter = 'Releases';
-
     public function collectData(): void
     {
         //Add type filter if provided
