@@ -511,7 +511,7 @@ class NintendoBridge extends XPathAbstract
         $language = $this->getLanguage();
         return str_replace(
             ['{{id_here}}', '{{label_here}}'],
-            [$this->lastId, static::GAME_COUNTRY_DATE_SUBSTRING_PART[$category][$language]],
+            [$this->lastId, self::GAME_COUNTRY_DATE_SUBSTRING_PART[$category][$language]],
             static::XPATH_EXPRESSION_ITEM_TIMESTAMP
         );
     }
