@@ -29,9 +29,9 @@ class FiderBridge extends BridgeAbstract
         ],
     ];
 
-    private $instance;
-    private $posturi;
-    private $title;
+    private ?string $instance = null;
+    private ?string $posturi = null;
+    private ?string $title = null;
 
     public function getName()
     {

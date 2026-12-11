@@ -9,7 +9,7 @@ final class Configuration
 {
     private const VERSION = '2025-08-05';
 
-    private static $config = [];
+    private static array $config = [];
 
     private function __construct()
     {

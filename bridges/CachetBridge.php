@@ -23,7 +23,7 @@ class CachetBridge extends BridgeAbstract
     ];
     const CACHE_TIMEOUT = 300;
 
-    private $componentCache = [];
+    private array $componentCache = [];
 
     public function getURI()
     {

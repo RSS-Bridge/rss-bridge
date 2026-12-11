@@ -22,10 +22,8 @@ class RaiPlaySoundBridge extends BridgeAbstract
 
     /**
      * Holds the title of the current show
-     *
-     * @var string
      */
-    private $title;
+    private ?string $title = null;
 
     /**
      * Holds the URI of the show
@@ -38,7 +36,7 @@ class RaiPlaySoundBridge extends BridgeAbstract
      * Holds the icon of the feed
      *
      */
-    private $icon;
+    private ?string $icon = null;
 
     public function collectData(): void
     {

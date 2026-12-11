@@ -38,7 +38,7 @@ class KemonoBridge extends BridgeAbstract
         'limit' => self::LIMIT,
     ]];
 
-    private $author;
+    private ?string $author = null;
 
     private function isCoomer()
     {

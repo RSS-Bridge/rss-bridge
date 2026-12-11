@@ -35,10 +35,10 @@ class TelegramBridge extends BridgeAbstract
     ];
 
     const CACHE_TIMEOUT = 60 * 60; // 1h
-    private $feedName = '';
+    private string $feedName = '';
     private $feedIcon = '';
 
-    private $enclosures = [];
+    private array $enclosures = [];
     private $itemTitle = '';
 
     private const BACKGROUND_IMAGE_REGEX = "/background-image:url\('(.*)'\)/";

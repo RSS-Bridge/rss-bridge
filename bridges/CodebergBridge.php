@@ -68,14 +68,14 @@ class CodebergBridge extends BridgeAbstract
         ]
     ];
 
-    private $defaultBranch = 'main';
-    private $issueTitle = '';
+    private string $defaultBranch = 'main';
+    private string $issueTitle = '';
 
-    private $urlRegex = '/codeberg\.org\/([\w]+)\/([\w]+)(?:\/commits\/branch\/([\w]+))?/';
-    private $issuesUrlRegex = '/codeberg\.org\/([\w]+)\/([\w]+)\/issues/';
-    private $pullsUrlRegex = '/codeberg\.org\/([\w]+)\/([\w]+)\/pulls/';
-    private $releasesUrlRegex = '/codeberg\.org\/([\w]+)\/([\w]+)\/releases/';
-    private $issueCommentsUrlRegex = '/codeberg\.org\/([\w]+)\/([\w]+)\/issues\/([0-9]+)/';
+    private string $urlRegex = '/codeberg\.org\/([\w]+)\/([\w]+)(?:\/commits\/branch\/([\w]+))?/';
+    private string $issuesUrlRegex = '/codeberg\.org\/([\w]+)\/([\w]+)\/issues/';
+    private string $pullsUrlRegex = '/codeberg\.org\/([\w]+)\/([\w]+)\/pulls/';
+    private string $releasesUrlRegex = '/codeberg\.org\/([\w]+)\/([\w]+)\/releases/';
+    private string $issueCommentsUrlRegex = '/codeberg\.org\/([\w]+)\/([\w]+)\/issues\/([0-9]+)/';
 
     public function collectData(): void
     {

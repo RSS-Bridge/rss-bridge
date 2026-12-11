@@ -39,8 +39,8 @@ class DailymotionBridge extends BridgeAbstract
 
     private $feedName = '';
 
-    private $apiUrl = 'https://api.dailymotion.com';
-    private $apiFields = 'created_time,description,id,owner.screenname,tags,thumbnail_url,title,url';
+    private string $apiUrl = 'https://api.dailymotion.com';
+    private string $apiFields = 'created_time,description,id,owner.screenname,tags,thumbnail_url,title,url';
 
     public function getIcon(): string
     {

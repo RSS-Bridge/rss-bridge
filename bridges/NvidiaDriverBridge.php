@@ -48,7 +48,7 @@ class NvidiaDriverBridge extends FeedExpander
         ],
     ];
 
-    private $operatingSystem = '';
+    private string $operatingSystem = '';
 
     public function collectData(): void
     {

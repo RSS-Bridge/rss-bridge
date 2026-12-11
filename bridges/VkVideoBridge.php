@@ -38,7 +38,7 @@ class VkVideoBridge extends BridgeAbstract
     // to search engine crawlers, so a Googlebot user agent is used to fetch them.
     const USER_AGENT = 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)';
 
-    private $feedName;
+    private ?string $feedName = null;
 
     public function getURI()
     {

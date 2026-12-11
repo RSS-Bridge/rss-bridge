@@ -24,8 +24,8 @@ class CNETFranceBridge extends FeedExpander
         ]
     ];
 
-    private $bannedTitle = [];
-    private $bannedURL = [];
+    private array $bannedTitle = [];
+    private array $bannedURL = [];
 
     public function collectData(): void
     {

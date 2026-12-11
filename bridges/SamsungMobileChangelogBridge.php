@@ -22,7 +22,7 @@ class SamsungMobileChangelogBridge extends BridgeAbstract
             ],
         ]
     ];
-    private $device_name = '';
+    private string $device_name = '';
 
     const STR_BUILD_NUMBER = 'Build Number';
     const STR_ANDROID_VERSION = 'Android version';

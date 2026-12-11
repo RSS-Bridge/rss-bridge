@@ -29,16 +29,16 @@ class SoundCloudBridge extends BridgeAbstract
         ]
     ]];
 
-    private $apiUrl = 'https://api-v2.soundcloud.com/';
+    private string $apiUrl = 'https://api-v2.soundcloud.com/';
     // Without url=http, player URL returns a 404
-    private $playerUrl = 'https://w.soundcloud.com/player/?url=http';
-    private $widgetUrl = 'https://widget.sndcdn.com/';
+    private string $playerUrl = 'https://w.soundcloud.com/player/?url=http';
+    private string $widgetUrl = 'https://widget.sndcdn.com/';
 
     private $feedTitle;
     private $feedIcon;
 
-    private $clientIdRegex = '/client_id.*?"(.+?)"/';
-    private $widgetRegex = '/widget-.+?\.js/';
+    private string $clientIdRegex = '/client_id.*?"(.+?)"/';
+    private string $widgetRegex = '/widget-.+?\.js/';
 
     public function collectData(): void
     {

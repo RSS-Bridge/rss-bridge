@@ -51,7 +51,7 @@ class MoinMoinBridge extends BridgeAbstract
         ]
     ];
 
-    private $title = '';
+    private string $title = '';
 
     public function collectData(): void
     {

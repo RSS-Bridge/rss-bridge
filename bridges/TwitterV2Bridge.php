@@ -132,7 +132,7 @@ EOD
     ];
 
     // $Item variable needs to be accessible from multiple functions without passing
-    private $item = [];
+    private array $item = [];
 
     public function getName()
     {

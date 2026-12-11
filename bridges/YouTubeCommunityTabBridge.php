@@ -27,12 +27,12 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 3600; // 1 hour
 
-    private $feedUrl = '';
+    private string $feedUrl = '';
     private $feedName = '';
     private $itemTitle = '';
 
-    private $urlRegex = '/youtube\.com\/(channel|user|c)\/([\w]+)\/posts/';
-    private $jsonRegex = '/var ytInitialData = ([^<]*);<\/script>/';
+    private string $urlRegex = '/youtube\.com\/(channel|user|c)\/([\w]+)\/posts/';
+    private string $jsonRegex = '/var ytInitialData = ([^<]*);<\/script>/';
 
     public function detectParameters($url): ?array
     {

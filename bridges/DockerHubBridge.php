@@ -45,9 +45,9 @@ class DockerHubBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 3600; // 1 hour
 
-    private $apiURL = 'https://hub.docker.com/v2/repositories/';
-    private $imageUrlRegex = '/hub\.docker\.com\/r\/([\w]+)\/([\w-]+)\/?/';
-    private $officialImageUrlRegex = '/hub\.docker\.com\/_\/([\w-]+)\/?/';
+    private string $apiURL = 'https://hub.docker.com/v2/repositories/';
+    private string $imageUrlRegex = '/hub\.docker\.com\/r\/([\w]+)\/([\w-]+)\/?/';
+    private string $officialImageUrlRegex = '/hub\.docker\.com\/_\/([\w-]+)\/?/';
 
     public function detectParameters($url): ?array
     {

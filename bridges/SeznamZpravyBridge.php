@@ -19,7 +19,7 @@ class SeznamZpravyBridge extends BridgeAbstract
         ]
     ];
 
-    private $feedName;
+    private ?string $feedName = null;
 
     public function getName()
     {

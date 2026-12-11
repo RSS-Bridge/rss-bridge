@@ -12,7 +12,7 @@ class AwwwardsBridge extends BridgeAbstract
     const SITEURI = 'https://www.awwwards.com/sites/';
     const ASSETSURI = 'https://assets.awwwards.com/awards/media/cache/thumb_417_299/';
 
-    private $sites = [];
+    private array $sites = [];
 
     public function collectData(): void
     {
