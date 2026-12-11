@@ -287,13 +287,13 @@ EOD
         }
 
         // Extract Media data into array
-        isset($data->includes->media) ? $includesMedia = $data->includes->media : $includesMedia = null;
+        $includesMedia = isset($data->includes->media) ? $data->includes->media : null;
 
         // Extract additional Users data into array
-        isset($data->includes->users) ? $includesUsers = $data->includes->users : $includesUsers = null;
+        $includesUsers = isset($data->includes->users) ? $data->includes->users : null;
 
         // Extract additional Tweets data into array
-        isset($data->includes->tweets) ? $includesTweets = $data->includes->tweets : $includesTweets = null;
+        $includesTweets = isset($data->includes->tweets) ? $data->includes->tweets : null;
 
         // Extract main Tweets data into array
         $tweets = $data->data;
@@ -323,12 +323,12 @@ EOD
             $retweetedData = $this->makeApiCall('/tweets', $authHeaders, $params);
 
             // Extract retweets Media data into array
-            isset($retweetedData->includes->media) ? $retweetedMedia
-            = $retweetedData->includes->media : $retweetedMedia = null;
+            $retweetedMedia
+            = isset($retweetedData->includes->media) ? $retweetedData->includes->media : null;
 
             // Extract retweets additional Users data into array
-            isset($retweetedData->includes->users) ? $retweetedUsers
-            = $retweetedData->includes->users : $retweetedUsers = null;
+            $retweetedUsers
+            = isset($retweetedData->includes->users) ? $retweetedData->includes->users : null;
         }
 
         // Create output array with all required elements for each tweet
