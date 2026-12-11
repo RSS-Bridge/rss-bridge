@@ -66,7 +66,7 @@ class CVEDetailsBridge extends BridgeAbstract
 
     // Make the actual request to cvedetails.com and stores the response
     // (HTML) for later use and extract vendor and product from it.
-    private function fetchContent()
+    private function fetchContent(): void
     {
         // build url
         // Return the URL to query.

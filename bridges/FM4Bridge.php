@@ -28,7 +28,7 @@ class FM4Bridge extends BridgeAbstract
         ]
     ];
 
-    private function getPageData($tag, $page)
+    private function getPageData($tag, $page): array
     {
         if ($tag) {
             $uri = self::URI . '/tags/' . $tag;

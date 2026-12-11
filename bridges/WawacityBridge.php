@@ -132,7 +132,7 @@ class WawacityBridge extends BridgeAbstract
         return $cached ?? self::URI;
     }
 
-    private function collectCatalogueData($categorie, $sousCategorie)
+    private function collectCatalogueData($categorie, $sousCategorie): void
     {
         $query = 'p=' . rawurlencode($categorie);
         if ($sousCategorie !== '') {
@@ -174,7 +174,7 @@ class WawacityBridge extends BridgeAbstract
         }
     }
 
-    private function collectHomepageData($widget)
+    private function collectHomepageData($widget): void
     {
         if ($widget !== '' && !array_key_exists($widget, self::HOMEPAGE_WIDGETS)) {
             throwServerException(

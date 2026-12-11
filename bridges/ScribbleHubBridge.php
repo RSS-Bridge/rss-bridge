@@ -84,7 +84,7 @@ class ScribbleHubBridge extends FeedExpander
         return $item;
     }
 
-    private function collectList($url)
+    private function collectList($url): void
     {
         $html = getSimpleHTMLDOMCached($url);
         foreach ($html->find('.search_main_box') as $element) {
@@ -152,7 +152,7 @@ class ScribbleHubBridge extends FeedExpander
     }
 
     protected $title = '';
-    private function collectSeries($url)
+    private function collectSeries($url): void
     {
         $html = getSimpleHTMLDOMCached($url, 86400, [], [CURLOPT_COOKIE => 'toc_show=999']);
         $author = $html->find('.auth_name_fic', 0)->plaintext;

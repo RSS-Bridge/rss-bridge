@@ -66,7 +66,7 @@ class FDroidRepoBridge extends BridgeAbstract
         return $data;
     }
 
-    private function getAllUpdates()
+    private function getAllUpdates(): void
     {
         $apps = $this->repo['apps'];
         usort($apps, function ($a, $b) {
@@ -127,7 +127,7 @@ EOD;
         }
     }
 
-    private function getPackage($package)
+    private function getPackage($package): void
     {
         if (!isset($this->repo['packages'][$package])) {
             throw new \Exception('Invalid Package Name');

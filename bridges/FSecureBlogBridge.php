@@ -61,7 +61,7 @@ class FSecureBlogBridge extends BridgeAbstract
         }
     }
 
-    private function collectCategory($category)
+    private function collectCategory($category): void
     {
         $url = $this->getURI() . "/category/$category/";
         while ($url) {
@@ -96,7 +96,7 @@ class FSecureBlogBridge extends BridgeAbstract
 
     // Returns a boolean whether to continue collecting articles
     // i.e. date is after oldest cutoff
-    private function collectArticle($url)
+    private function collectArticle($url): bool
     {
         if (array_key_exists($url, $this->seen)) {
             return true;

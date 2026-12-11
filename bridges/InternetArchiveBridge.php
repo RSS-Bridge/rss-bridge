@@ -154,7 +154,7 @@ class InternetArchiveBridge extends BridgeAbstract
         return $this->getInput('username');
     }
 
-    private function processUpload($result)
+    private function processUpload($result): array
     {
         $item = [];
 
@@ -180,7 +180,7 @@ EOD;
         return $item;
     }
 
-    private function processReview($result)
+    private function processReview($result): array
     {
         $item = [];
 
@@ -202,7 +202,7 @@ EOD;
         return $item;
     }
 
-    private function processWebArchives($result)
+    private function processWebArchives($result): array
     {
         $item = [];
 
@@ -219,7 +219,7 @@ EOD;
         return $item;
     }
 
-    private function processCollection($result)
+    private function processCollection($result): array
     {
         $item = [];
 

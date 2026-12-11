@@ -216,7 +216,7 @@ class FlickrBridge extends BridgeAbstract
         return json_decode($model_text, true);
     }
 
-    private function getPhotoModels($json, $filter)
+    private function getPhotoModels($json, $filter): array
     {
         // The JSON model contains a "legend" array, where each element contains
         // the path to an element in the "main" object
@@ -238,7 +238,7 @@ class FlickrBridge extends BridgeAbstract
         return $photo_models;
     }
 
-    private function extractEnclosures($model)
+    private function extractEnclosures($model): array
     {
         $areas = [];
 

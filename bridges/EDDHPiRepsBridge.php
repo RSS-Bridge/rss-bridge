@@ -31,7 +31,7 @@ class EDDHPiRepsBridge extends BridgeAbstract
         return 'https://eddh.de/favicon.ico';
     }
 
-    private function extractTexts($nodes)
+    private function extractTexts($nodes): array
     {
         $texts = [];
         $i = 0;

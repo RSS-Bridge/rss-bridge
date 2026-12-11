@@ -49,7 +49,7 @@ class KilledbyMicrosoftBridge extends BridgeAbstract
         }
     }
 
-    private function formatTitle($name, $dateOpen, $dateClose)
+    private function formatTitle($name, $dateOpen, $dateClose): string
     {
         // Extract years from dateOpen and dateClose
         $yearOpen = date('Y', strtotime($dateOpen));

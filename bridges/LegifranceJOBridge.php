@@ -45,7 +45,7 @@ class LegifranceJOBridge extends BridgeAbstract
         }
     }
 
-    private function extractItem($section, $subsection = null, $origin = null)
+    private function extractItem($section, $subsection = null, $origin = null): array
     {
         $item = [];
         $item['author'] = $this->author;

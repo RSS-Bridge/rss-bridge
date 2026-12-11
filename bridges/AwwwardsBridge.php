@@ -43,7 +43,7 @@ class AwwwardsBridge extends BridgeAbstract
         return 'https://www.awwwards.com/favicon.ico';
     }
 
-    private function fetchSites()
+    private function fetchSites(): void
     {
         $sites = getSimpleHTMLDOM(self::SITESURI);
         foreach ($sites->find('.grid-sites li') as $li) {

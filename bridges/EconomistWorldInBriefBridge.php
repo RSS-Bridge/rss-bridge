@@ -88,7 +88,7 @@ class EconomistWorldInBriefBridge extends BridgeAbstract
         }
     }
 
-    private function splitGobbets($gobbets)
+    private function splitGobbets($gobbets): void
     {
         $today = new Datetime();
         $today->setTime(0, 0, 0, 0);
@@ -114,7 +114,7 @@ class EconomistWorldInBriefBridge extends BridgeAbstract
         }
     }
 
-    private function mergeGobbets($gobbets)
+    private function mergeGobbets($gobbets): void
     {
         $today = new Datetime();
         $today->setTime(0, 0, 0, 0);
@@ -131,7 +131,7 @@ class EconomistWorldInBriefBridge extends BridgeAbstract
         ];
     }
 
-    private function collectArticles($articles)
+    private function collectArticles($articles): void
     {
         $i = 0;
         $today = new Datetime();
@@ -165,7 +165,7 @@ class EconomistWorldInBriefBridge extends BridgeAbstract
         }
     }
 
-    private function addQuote($quote)
+    private function addQuote($quote): void
     {
         $today = new Datetime();
         $today->setTime(0, 0, 0, 0);
@@ -178,7 +178,7 @@ class EconomistWorldInBriefBridge extends BridgeAbstract
         ];
     }
 
-    private function mergeEverything()
+    private function mergeEverything(): void
     {
         $today = new Datetime();
         $today->setTime(0, 0, 0, 0);

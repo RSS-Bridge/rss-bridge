@@ -56,7 +56,7 @@ class SteamAppNewsBridge extends BridgeAbstract
         }
     }
 
-    private function collectArticle($json_item)
+    private function collectArticle($json_item): array
     {
         $item = [];
         $item['uri'] = preg_replace('[ ]', '%20', $json_item['url']);

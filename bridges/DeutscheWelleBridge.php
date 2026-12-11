@@ -130,7 +130,7 @@ class DeutscheWelleBridge extends FeedExpander
     }
 
     // https://www.php.net/manual/en/function.parse-url.php#106731
-    private function unparseUrl($parsed_url)
+    private function unparseUrl($parsed_url): string
     {
         $scheme = isset($parsed_url['scheme']) ? $parsed_url['scheme'] . '://' : '';
         $host = isset($parsed_url['host']) ? $parsed_url['host'] : '';

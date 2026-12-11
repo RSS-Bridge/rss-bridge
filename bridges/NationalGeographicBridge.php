@@ -94,7 +94,7 @@ class NationalGeographicBridge extends BridgeAbstract
         return array_search($topic, static::PARAMETERS[self::CONTEXT_BY_TOPIC][self::PARAMETER_TOPIC]['values']);
     }
 
-    private function collectMagazine()
+    private function collectMagazine(): void
     {
         $stories = [];
 
@@ -112,7 +112,7 @@ class NationalGeographicBridge extends BridgeAbstract
         }
     }
 
-    private function collectLatestStories()
+    private function collectLatestStories(): void
     {
         $stories = [];
 
@@ -130,7 +130,7 @@ class NationalGeographicBridge extends BridgeAbstract
         }
     }
 
-    private function addStory($story)
+    private function addStory($story): void
     {
         $title = 'Unknown title';
         $content = '';
@@ -259,7 +259,7 @@ EOD;
         return $wrapper;
     }
 
-    private function getFullArticle($uri)
+    private function getFullArticle($uri): array
     {
         $html = getContents($uri);
 

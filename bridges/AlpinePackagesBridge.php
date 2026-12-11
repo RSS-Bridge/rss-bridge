@@ -62,7 +62,7 @@ class AlpinePackagesBridge extends BridgeAbstract
         return $element->find('a')[0];
     }
 
-    private function getElementData($element)
+    private function getElementData($element): array
     {
         $classes = [
             'package',

@@ -187,7 +187,7 @@ EOD;
         return $url . '/tags/?&name=' . $name;
     }
 
-    private function getImagesTable($result)
+    private function getImagesTable($result): string
     {
         $data = '';
 

@@ -1127,7 +1127,7 @@ class BookMyShowBridge extends BridgeAbstract
         return self::URL_PREFIX . $category;
     }
 
-    private function getDatesHtml($dates)
+    private function getDatesHtml($dates): string
     {
         $tz = new DateTimeZone(self::TIMEZONE);
         $firstDate = DateTime::createFromFormat('Ymd', $dates[0]['ShowDateCode'], $tz)
@@ -1165,7 +1165,7 @@ class BookMyShowBridge extends BridgeAbstract
      * Generates a simple Venue HTML, even for multiple venues
      * spread across multiple dates as a description list.
      */
-    private function generateVenueHtml($venues)
+    private function generateVenueHtml($venues): string
     {
         $html = '<h3>Venues</h3><table><thead><tr><th>Venue</th><th>Directions</th></tr></thead><tbody>';
 
@@ -1186,7 +1186,7 @@ class BookMyShowBridge extends BridgeAbstract
      * Generates a simple Table with event Data
      * @todo Add support for jsonGenre as a tags row
      */
-    private function generateEventDetailsTable($event, $headers = self::TABLE_HEADERS)
+    private function generateEventDetailsTable($event, $headers = self::TABLE_HEADERS): string
     {
         $table = '';
         foreach ($headers as $key => $header) {
@@ -1213,7 +1213,7 @@ EOT;
         return "<table>$table</table>";
     }
 
-    private function generateStandardHtml($event)
+    private function generateStandardHtml($event): string
     {
         $table = $this->generateEventDetailsTable($event);
 
@@ -1280,7 +1280,7 @@ EOT;
         return $html;
     }
 
-    private function generateMovieHtml($eventGroup)
+    private function generateMovieHtml($eventGroup): string
     {
         $data = $eventGroup['ChildEvents'][0];
         $table = $this->generateEventDetailsTable($data, self::MOVIE_TABLE_HEADERS);
@@ -1312,7 +1312,7 @@ EOT;
         return self::URI . '/movies/' . $eventGroup['EventURLTitle'] . '/' . $eventGroup['EventCode'];
     }
 
-    private function generateMoviesData($eventGroup)
+    private function generateMoviesData($eventGroup): array
     {
         // Additional data picked up from the first Child Event
         $data = $eventGroup['ChildEvents'][0];
@@ -1377,7 +1377,7 @@ EOT;
      * Check if this is an online event. We can't rely on
      * EventIsWebView, since that is set to Y for everything
      */
-    private function isEventOnline($event)
+    private function isEventOnline($event): bool
     {
         if (isset($event['arrVenues']) && count($event['arrVenues']) === 1) {
             if (preg_match('/(Online|Zoom)/i', $event['arrVenues'][0]['VenueName'])) {
@@ -1440,7 +1440,7 @@ EOT;
      * @param  string $city City Code
      * @return array list of headers
      */
-    private function makeHeaders($city)
+    private function makeHeaders($city): array
     {
         $uniqid = uniqid();
         $rgn = urlencode("|Code=$city|");

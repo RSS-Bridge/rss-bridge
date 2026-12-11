@@ -219,7 +219,7 @@ class BandcampBridge extends BridgeAbstract
      *   primary_image  ?object  cover art; ->image_id (int) builds the art URL
      *   result_type    string   'a' = album, 't' = track
      */
-    private function buildTagItem($entry)
+    private function buildTagItem($entry): array
     {
         $url = $entry->item_url;
         // album_artist is null when the release artist is the band itself
@@ -247,7 +247,7 @@ class BandcampBridge extends BridgeAbstract
         ];
     }
 
-    private function buildTralbumItem($tralbum_data)
+    private function buildTralbumItem($tralbum_data): array
     {
         $band_data = $tralbum_data->band;
 

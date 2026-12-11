@@ -34,7 +34,7 @@ class SubstackProfileBridge extends BridgeAbstract
         }
     }
 
-    private function processAttachment(array $element)
+    private function processAttachment(array $element): array
     {
         $item = [];
         switch ($element['type']) {

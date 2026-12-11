@@ -201,7 +201,7 @@ class OpenCVEBridge extends BridgeAbstract
         return $titlePrefix . $cveItem->cve_id . '. ' . $summary;
     }
 
-    private function fetchContents($cveItem, $titlePrefix, $instance, $authHeader)
+    private function fetchContents($cveItem, $titlePrefix, $instance, $authHeader): array
     {
         $url = $instance . '/api/cve/' . $cveItem->cve_id;
 
@@ -318,7 +318,7 @@ class OpenCVEBridge extends BridgeAbstract
         return $item;
     }
 
-    private function getLinks($id)
+    private function getLinks($id): string
     {
         return <<<EOD
             <h3>Links</h3>

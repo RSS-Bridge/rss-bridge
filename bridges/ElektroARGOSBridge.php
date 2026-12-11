@@ -134,7 +134,7 @@ class ElektroARGOSBridge extends BridgeAbstract
      * @param object $article The article object.
      * @return array An array of image URLs.
      */
-    private function extractImages($article)
+    private function extractImages($article): array
     {
         // Notice: We can have zero or more images (though it should mostly be 1)
         $elements = $article->find('img');

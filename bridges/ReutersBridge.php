@@ -359,7 +359,7 @@ class ReutersBridge extends BridgeAbstract
         throwServerException('unsupported endpoint');
     }
 
-    private function addStories($title, $content, $timestamp, $author, $url, $category)
+    private function addStories($title, $content, $timestamp, $author, $url, $category): void
     {
         $item = [];
         $item['categories'] = $category;
@@ -371,7 +371,7 @@ class ReutersBridge extends BridgeAbstract
         $this->items[] = $item;
     }
 
-    private function getArticle($feed_uri, $is_article_uid = false)
+    private function getArticle($feed_uri, $is_article_uid = false): array
     {
         // Temp fix to try to avoid reuters anti-bot
         return [

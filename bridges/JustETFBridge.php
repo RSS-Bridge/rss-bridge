@@ -141,7 +141,7 @@ class JustETFBridge extends BridgeAbstract
         return date_format($df, 'U');
     }
 
-    private function extractImages($article)
+    private function extractImages($article): array
     {
         // Notice: We can have zero or more images (though it should mostly be 1)
         $elements = $article->find('img');
@@ -164,7 +164,7 @@ class JustETFBridge extends BridgeAbstract
 
     #region News
 
-    private function collectNews($html)
+    private function collectNews($html): void
     {
         $articles = $html->find('div.newsTopArticle')
             or throwServerException('No articles found! Layout might have changed!');
@@ -275,7 +275,7 @@ class JustETFBridge extends BridgeAbstract
 
     #region Profile
 
-    private function collectProfile($html)
+    private function collectProfile($html): void
     {
         $item = [];
 

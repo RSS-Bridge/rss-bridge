@@ -23,7 +23,7 @@ class HytaleBridge extends BridgeAbstract
         }
     }
 
-    private function addBlogPost($blogPost)
+    private function addBlogPost($blogPost): void
     {
         $item = [];
 

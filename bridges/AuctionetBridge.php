@@ -309,7 +309,7 @@ class AuctionetBridge extends BridgeAbstract
      * as a HTML entities encoded JSON structure
      * which is used to hydrate the React component for the list of auctions
      */
-    private function parsePageData($data)
+    private function parsePageData($data): array
     {
         $key = 'data-react-props="';
         $keyLength = strlen($key);

@@ -494,7 +494,7 @@ class BlueskyBridge extends BridgeAbstract
         }
     }
 
-    private function getPostVideoDescription(array $video, $authorDID)
+    private function getPostVideoDescription(array $video, $authorDID): string
     {
         //https://video.bsky.app/watch/$did/$cid/thumbnail.jpg
         $videoCID = $video['ref']['$link'];
@@ -504,7 +504,7 @@ class BlueskyBridge extends BridgeAbstract
         return "<figure><video loop $thumbnail preload=\"none\" controls src=\"$videoURL\" type=\"$videoMime\"/></figure>";
     }
 
-    private function getPostImageDescription(array $image)
+    private function getPostImageDescription(array $image): string
     {
         $thumbnailUrl = $image['thumb'] ?? $image['thumbnail'];
         $fullsizeUrl = $image['fullsize'];

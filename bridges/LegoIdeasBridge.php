@@ -89,7 +89,7 @@ EOD
     /**
      * Returns the API query
      */
-    private function getHttpPostData()
+    private function getHttpPostData(): string
     {
         $phase = $this->getInput('idea_phase');
         $minSupporters = $this->getInput('support_value_min');

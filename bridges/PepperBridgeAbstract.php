@@ -208,7 +208,7 @@ HEREDOC;
      * Check if the string $str contains any of the string of the array $arr
      * @return boolean true if the string matched anything otherwise false
      */
-    private function contains($str, array $arr)
+    private function contains($str, array $arr): bool
     {
         foreach ($arr as $a) {
             if (stripos($str, $a) !== false) {

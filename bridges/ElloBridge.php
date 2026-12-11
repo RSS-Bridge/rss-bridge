@@ -85,7 +85,7 @@ class ElloBridge extends BridgeAbstract
         return $content;
     }
 
-    private function getEnclosures($post, $postData)
+    private function getEnclosures($post, $postData): array
     {
         $assets = [];
         foreach ($post->links->assets as $asset) {

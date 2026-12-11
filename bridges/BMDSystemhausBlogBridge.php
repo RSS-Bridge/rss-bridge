@@ -232,7 +232,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
     }
 
     //-----------------------------------------------------
-    private function getURIbyCountry($country)
+    private function getURIbyCountry($country): string
     {
         switch (strtolower($country)) {
             case 'at':
