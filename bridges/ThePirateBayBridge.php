@@ -227,17 +227,17 @@ HTML;
         if ($size < 1024) {
             return $size . ' B';
         }
-        if ($size < pow(1024, 2)) {
+        if ($size < 1024 ** 2) {
             return round($size / 1024, 2) . ' KB';
         }
-        if ($size < pow(1024, 3)) {
-            return round($size / pow(1024, 2), 2) . ' MB';
+        if ($size < 1024 ** 3) {
+            return round($size / 1024 ** 2, 2) . ' MB';
         }
-        if ($size < pow(1024, 4)) {
-            return round($size / pow(1024, 3), 2) . ' GB';
+        if ($size < 1024 ** 4) {
+            return round($size / 1024 ** 3, 2) . ' GB';
         }
 
-        return round($size / pow(1024, 4), 2) . ' TB';
+        return round($size / 1024 ** 4, 2) . ' TB';
     }
 
     private function renderUploadDate($added)
