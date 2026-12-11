@@ -257,7 +257,7 @@ class ReutersBridge extends BridgeAbstract
         */
         $reuters_wireitem_templates = array_reduce(
             $reuters_allowed_wireitems,
-            function (array $carry, array $wireitem) {
+            function (array $carry, array $wireitem): array {
                 $wireitem_templates = $wireitem['templates'];
                 return array_merge(
                     $carry,

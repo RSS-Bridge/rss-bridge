@@ -208,7 +208,7 @@ class PixivBridge extends BridgeAbstract
 
         //exclude AI generated works if unchecked.
         if ($this->getInput('ai') !== true) {
-            $content = array_filter($content, function ($v) {
+            $content = array_filter($content, function ($v): bool {
                 $isAI = $v['aiType'] === 2;
                 return !$isAI;
             });
@@ -216,7 +216,7 @@ class PixivBridge extends BridgeAbstract
 
         //exclude R-18 works if unchecked.
         if ($this->getInput('mature') !== true) {
-            $content = array_filter($content, function ($v) {
+            $content = array_filter($content, function ($v): bool {
                 $isMature = $v['xRestrict'] > 0;
                 return !$isMature;
             });

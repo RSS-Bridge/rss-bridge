@@ -152,7 +152,7 @@ function html_find_seo_metadata($html)
 
     // Utility function for checking if JSON array matches one of the desired ld+json object types
     // A JSON object may have a single ld+json @type as a string OR several types at once as a list
-    $ldjson_is_of_type = function ($json, $allowed_types) {
+    $ldjson_is_of_type = function ($json, $allowed_types): bool {
         if (isset($json['@type'])) {
             $json_types = $json['@type'];
             if (!is_array($json_types)) {

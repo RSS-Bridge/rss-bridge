@@ -75,7 +75,7 @@ class FeedMergeBridge extends FeedExpander
         }
 
         // Sort by timestamp, uri, title in descending order
-        usort($this->items, function ($a, $b) {
+        usort($this->items, function ($a, $b): int {
             $t1 = $a['timestamp'] ?? $a['uri'] ?? $a['title'];
             $t2 = $b['timestamp'] ?? $b['uri'] ?? $b['title'];
             return $t2 <=> $t1;

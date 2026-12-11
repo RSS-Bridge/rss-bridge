@@ -83,7 +83,7 @@ class Mailman2Bridge extends BridgeAbstract
             }
         }
 
-        $pluck = function ($header, $mail) {
+        $pluck = function ($header, $mail): ?string {
             // Not necessary to escape the header here
             $pattern = sprintf('/(?<=%s:).*$/m', $header);
             if (preg_match($pattern, $mail, $m)) {

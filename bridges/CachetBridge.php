@@ -82,7 +82,7 @@ class CachetBridge extends BridgeAbstract
             throwClientException('/api/v1/incidents returned no valid json');
         }
 
-        usort($incidents->data, function ($a, $b) {
+        usort($incidents->data, function ($a, $b): int {
             $timeA = strtotime($a->updated_at);
             $timeB = strtotime($b->updated_at);
             return $timeA > $timeB ? -1 : 1;

@@ -27,7 +27,7 @@ $container['http_client'] = fn(): CurlHttpClient => new CurlHttpClient();
 
 $container['cache_factory'] = fn($c): CacheFactory => new CacheFactory($c['logger']);
 
-$container['logger'] = function () {
+$container['logger'] = function (): SimpleLogger {
     $logger = new SimpleLogger('rssbridge');
     if (Configuration::getConfig('system', 'env') === 'dev') {
         $logger->addHandler(new ErrorLogHandler(Logger::DEBUG));

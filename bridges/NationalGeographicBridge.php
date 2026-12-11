@@ -190,7 +190,7 @@ class NationalGeographicBridge extends BridgeAbstract
 
         $article_data = array_reduce(
             $article_module,
-            function (array $carry, array $item) {
+            function (array $carry, array $item): array {
                 $module = $item['mods'];
                 return array_merge(
                     $carry,
