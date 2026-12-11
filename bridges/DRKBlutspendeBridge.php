@@ -187,7 +187,7 @@ class DRKBlutspendeBridge extends FeedExpander
         return parent::getURI();
     }
 
-    private function buildAppointmentsURI()
+    private function buildAppointmentsURI(): string
     {
         $term = $this->getInput('term') ?? '';
         $radius = $this->getInput('radius') ?? '';

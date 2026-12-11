@@ -39,7 +39,7 @@ class BakaUpdatesMangaReleasesBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this -> queriedContext == 'By series') {
             $series_id = $this->getInput('series_id');
@@ -61,12 +61,12 @@ class BakaUpdatesMangaReleasesBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    private function getSanitizedHash($string)
+    private function getSanitizedHash($string): string
     {
         return hash('sha1', preg_replace('/[^a-zA-Z0-9\-\.]/', '', ucwords(strtolower($string))));
     }
 
-    private function filterText($text)
+    private function filterText($text): string
     {
         return rtrim($text, '* ');
     }

@@ -148,7 +148,7 @@ class ModifyBridge extends FeedExpander
         return $item;
     }
 
-    private function buildPattern($pattern)
+    private function buildPattern($pattern): string
     {
         if (! str_contains($pattern, '#')) {
             $delimiter = '#';

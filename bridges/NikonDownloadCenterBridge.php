@@ -8,13 +8,13 @@ class NikonDownloadCenterBridge extends BridgeAbstract
     const MAINTAINER = 'sal0max';
     const CACHE_TIMEOUT = 60 * 60 * 2; // 2 hours
 
-    public function getURI()
+    public function getURI(): string
     {
         $year = date('Y');
         return self::URI . 'en/update/index/' . $year . '.html';
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::URI . 'favicon.ico';
     }

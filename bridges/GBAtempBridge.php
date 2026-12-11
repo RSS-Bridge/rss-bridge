@@ -104,7 +104,7 @@ class GBAtempBridge extends BridgeAbstract
         return $item;
     }
 
-    private function decodeHtmlEntities($text)
+    private function decodeHtmlEntities($text): string
     {
         $text = html_entity_decode($text);
         $convmap = [0x0, 0x2FFFF, 0, 0xFFFF];

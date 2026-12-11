@@ -237,7 +237,7 @@ class CentreFranceBridge extends BridgeAbstract
         return $completeTitle;
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         if (empty($this->getInput('newspaper'))) {
             return static::URI . '/favicon.ico';

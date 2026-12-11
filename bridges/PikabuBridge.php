@@ -328,7 +328,7 @@ class PikabuBridge extends BridgeAbstract
         }
     }
 
-    private function videoLink($src, $thumbnail)
+    private function videoLink($src, $thumbnail): string
     {
         if ($thumbnail) {
             return '<p><a href="' . $src . '"><img src="' . $thumbnail . '"></a></p>';

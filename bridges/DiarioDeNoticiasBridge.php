@@ -36,7 +36,7 @@ class DiarioDeNoticiasBridge extends BridgeAbstract
         return 'https://static.globalnoticias.pt/dn/common/images/favicons/favicon-128.png';
     }
 
-    public function getName()
+    public function getName(): string
     {
         switch ($this->queriedContext) {
             case 'Tag':
@@ -48,7 +48,7 @@ class DiarioDeNoticiasBridge extends BridgeAbstract
         return $name;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         switch ($this->queriedContext) {
             case 'Tag':

@@ -205,7 +205,7 @@ class JustWatchBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return 'https://www.justwatch.com/' . $this->getInput('country');
     }

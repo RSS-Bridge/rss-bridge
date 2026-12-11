@@ -97,7 +97,7 @@ class CVEDetailsBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('vendor_id') == '') {
             return self::NAME;

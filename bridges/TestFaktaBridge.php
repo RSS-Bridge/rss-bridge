@@ -7,7 +7,7 @@ class TestFaktaBridge extends BridgeAbstract
     const DESCRIPTION = 'Letest independent tests by Testfakta';
     const MAINTAINER = 'ajain-93';
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::URI . '/themes/testfakta/favicon.ico';
     }

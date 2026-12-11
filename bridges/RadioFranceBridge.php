@@ -47,7 +47,7 @@ class RadioFranceBridge extends BridgeAbstract
         return $domain;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return $this->getDomain() . '/' . $this->getInput('page');
     }

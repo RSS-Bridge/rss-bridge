@@ -29,7 +29,7 @@ class StockFilingsBridge extends FeedExpander
     /**
      * Generates search URL
      */
-    private function getSearchUrl()
+    private function getSearchUrl(): string
     {
         return self::SEARCH_URL . $this->getInput('ticker');
     }

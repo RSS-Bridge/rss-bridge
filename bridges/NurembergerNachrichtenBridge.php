@@ -115,7 +115,7 @@ class NurembergerNachrichtenBridge extends BridgeAbstract
         return $item;
     }
 
-    private function getTeaser($content)
+    private function getTeaser($content): string
     {
         $teaser = $content->find('p[class=article__teaser]', 0);
         if ($teaser === null) {
@@ -126,7 +126,7 @@ class NurembergerNachrichtenBridge extends BridgeAbstract
         return '<p class="article__teaser">' . $teaser . '</p>';
     }
 
-    private function getUseFullContent($rawContent)
+    private function getUseFullContent($rawContent): string
     {
         $content = '';
         foreach ($rawContent->children as $element) {
@@ -160,7 +160,7 @@ class NurembergerNachrichtenBridge extends BridgeAbstract
         return $content;
     }
 
-    private function getValidImage($picture)
+    private function getValidImage($picture): string
     {
         $img = $picture->find('img', 0);
         if ($img) {

@@ -90,7 +90,7 @@ class COPRBridge extends BridgeAbstract
         usort($this->items, fn($a, $b): int => strtotime($b['timestamp']) <=> strtotime($a['timestamp']));
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('user') && $this->getInput('project')) {
             return sprintf(
@@ -102,7 +102,7 @@ class COPRBridge extends BridgeAbstract
         return self::NAME;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('user') && $this->getInput('project')) {
             return sprintf(

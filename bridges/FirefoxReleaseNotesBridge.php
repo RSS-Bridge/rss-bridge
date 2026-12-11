@@ -23,7 +23,7 @@ class FirefoxReleaseNotesBridge extends BridgeAbstract
         ]
     ];
 
-    public function getName()
+    public function getName(): string
     {
         $platform = $this->getKey('platform');
         return sprintf('Firefox %s Release Notes', $platform ?? '');

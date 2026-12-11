@@ -55,7 +55,7 @@ class NextgovBridge extends FeedExpander
         return $item;
     }
 
-    private function extractContent($url)
+    private function extractContent($url): string
     {
         $article = getSimpleHTMLDOMCached($url);
 

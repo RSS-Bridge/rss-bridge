@@ -69,7 +69,7 @@ class AlfaBankByBridge extends BridgeAbstract
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return static::URI . '/local/images/favicon.ico';
     }

@@ -69,7 +69,7 @@ class AppleAppStoreBridge extends BridgeAbstract
 
     private $name;
 
-    private function makeHtmlUrl()
+    private function makeHtmlUrl(): string
     {
         $id = $this->getInput('id');
         $country = strtolower($this->getInput('country'));

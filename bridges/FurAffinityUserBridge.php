@@ -50,12 +50,12 @@ class FurAffinityUserBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         return self::NAME . ' for ' . $this->getInput('searchUsername');
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return self::URI . '/user/' . $this->getInput('searchUsername');
     }

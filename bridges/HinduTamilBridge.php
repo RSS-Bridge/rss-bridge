@@ -46,7 +46,7 @@ class HinduTamilBridge extends FeedExpander
         ],
     ];
 
-    public function getName()
+    public function getName(): string
     {
         $topic = $this->getKey('topic');
         return self::NAME . ($topic ? ' - ' . $topic : '');

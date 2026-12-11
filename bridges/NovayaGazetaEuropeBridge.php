@@ -81,7 +81,7 @@ class NovayaGazetaEuropeBridge extends BridgeAbstract
         }
     }
 
-    private function convertBody($data)
+    private function convertBody($data): string
     {
         $body = '';
         if ($data->previewUrl !== null && !$data->isPreviewHidden) {

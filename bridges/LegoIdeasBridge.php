@@ -32,7 +32,7 @@ Once a project reaches 10,000 supporters, it gets reviewed by the lego experts.'
         ]
     ];
 
-    public function getURI()
+    public function getURI(): string
     {
         // link to the corresponding page on the website, not the api endpoint
         return self::URI . 'search/global_search/ideas'
@@ -81,7 +81,7 @@ EOD
     /**
      * Returns the API endpoint
      */
-    private function getHttpPostURI()
+    private function getHttpPostURI(): string
     {
         return self::URI . '/search/global_search/ideas';
     }

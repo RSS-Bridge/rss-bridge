@@ -178,7 +178,7 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
         'ar','fa','ur'
     ];
 
-    public function getURI()
+    public function getURI(): string
     {
         if (($this->getInput('show')) && ($this->getInput('language'))) {
             return self::URI . '/nhkworld/' . $this->getInput('language') . '/shows/' . $this->getInput('show') . '/';

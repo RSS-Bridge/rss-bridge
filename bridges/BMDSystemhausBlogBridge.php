@@ -211,7 +211,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
     }
 
     //-----------------------------------------------------
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::BMD_FAV_ICON;
     }

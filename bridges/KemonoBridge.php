@@ -110,7 +110,7 @@ class KemonoBridge extends BridgeAbstract
         return $name;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $service = $this->getInput('service');
         $user = $this->getInput('user');

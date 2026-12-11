@@ -172,7 +172,7 @@ class AlpinePackagesBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getUri()
+    public function getUri(): string
     {
         $package = $this->getInput('package');
         $branch = $this->getInput('branch');

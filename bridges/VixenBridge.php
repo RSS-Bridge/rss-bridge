@@ -74,7 +74,7 @@ class VixenBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $param = $this->getInput('site');
         return $param ? "https://www.$param.com" : self::URI;
@@ -83,7 +83,7 @@ class VixenBridge extends BridgeAbstract
     /**
      * Return name of the bridge. Default is needed for bridge index list
      */
-    public function getName()
+    public function getName(): string
     {
         $param = $this->getInput('site');
         return $param ? "$param Bridge" : self::NAME;
@@ -94,7 +94,7 @@ class VixenBridge extends BridgeAbstract
         return "<a href=\"$URI\">$text</a>";
     }
 
-    private function generateContent($imageURI, $description, $models)
+    private function generateContent($imageURI, $description, $models): string
     {
         $content = "<img src=\"$imageURI\" referrerpolicy=\"no-referrer\"/><p>$description</p>";
         $modelLinks = array_map(

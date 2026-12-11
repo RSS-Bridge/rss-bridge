@@ -60,7 +60,7 @@ class FlashbackBridge extends BridgeAbstract
     ]
     ];
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('c')) {
             $category = $this->getInput('c');

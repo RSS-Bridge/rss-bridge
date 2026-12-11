@@ -88,7 +88,7 @@ class LeagueOfLegendsNewsBridge extends BridgeAbstract
         }
     }
 
-    private function getSiteUrl()
+    private function getSiteUrl(): string
     {
         $lang = $this->getInput('language');
         $category = $this->getInput('category');

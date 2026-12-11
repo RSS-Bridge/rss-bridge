@@ -40,7 +40,7 @@ class GoogleGroupsBridge extends XPathAbstract
     const XPATH_EXPRESSION_ITEM_CATEGORIES = '';
     const SETTING_FIX_ENCODING = true;
 
-    protected function getSourceUrl()
+    protected function getSourceUrl(): string
     {
         $source = self::URI;
 

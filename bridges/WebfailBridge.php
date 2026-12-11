@@ -141,18 +141,18 @@ class WebfailBridge extends BridgeAbstract
         }
     }
 
-    private function fixTitle($title)
+    private function fixTitle($title): string
     {
         // This fixes titles that include umlauts (in German language)
         return html_entity_decode($title, ENT_QUOTES | ENT_HTML401, 'UTF-8');
     }
 
-    private function getVideoId($onclick)
+    private function getVideoId($onclick): string
     {
         return substr($onclick, 21, 11);
     }
 
-    private function getImageHiResUri($url)
+    private function getImageHiResUri($url): string
     {
         // https://de.webfail.com/ef524fae509?tag=ffdt
         // http://cdn.webfail.com/upl/img/ef524fae509/post2.jpg

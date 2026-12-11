@@ -152,7 +152,7 @@ HTML;
         return null;
     }
 
-    private function buildApiUrl($endpoint, $parameters)
+    private function buildApiUrl($endpoint, $parameters): string
     {
         return $this->apiUrl
             . $endpoint

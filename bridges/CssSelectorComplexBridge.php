@@ -240,7 +240,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
      * @param string $title_cleanup optional string to remove from webpage title, e.g. " | BlogName"
      * @return string Webpage title
      */
-    protected function getTitle($page, $title_cleanup)
+    protected function getTitle($page, $title_cleanup): string
     {
         if (is_string($page)) {
             $page = getSimpleHTMLDOMCached($page, 86400, $this->getHeaders());

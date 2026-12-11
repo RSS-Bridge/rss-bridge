@@ -68,7 +68,7 @@ class HonkaiImpactSeaBridge extends BridgeAbstract
         return 'https://honkaiimpact3.hoyoverse.com/favicon.ico';
     }
 
-    private function getArticleUri($json_item)
+    private function getArticleUri($json_item): string
     {
         return 'https://honkaiimpact3.hoyoverse.com/asia/en-us/news/' . $json_item['contentId'];
     }

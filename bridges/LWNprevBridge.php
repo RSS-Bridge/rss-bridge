@@ -11,7 +11,7 @@ class LWNprevBridge extends BridgeAbstract
 
     private $editionTimeStamp;
 
-    public function getURI()
+    public function getURI(): string
     {
         return self::URI . 'free/bigpage';
     }
@@ -150,7 +150,7 @@ EOD;
         return $items;
     }
 
-    private function getItemPrefix(&$cat, &$cats)
+    private function getItemPrefix(&$cat, &$cats): string
     {
         $cat1 = '';
         $cat2 = '';

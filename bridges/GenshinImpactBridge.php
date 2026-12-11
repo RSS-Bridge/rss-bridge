@@ -96,7 +96,7 @@ class GenshinImpactBridge extends BridgeAbstract
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::FAVICON_URL;
     }

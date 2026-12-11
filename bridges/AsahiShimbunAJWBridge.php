@@ -34,7 +34,7 @@ class AsahiShimbunAJWBridge extends BridgeAbstract
         ]
     ];
 
-    private function getSectionURI($section)
+    private function getSectionURI($section): string
     {
         return $this->getURI() . $section . '/';
     }

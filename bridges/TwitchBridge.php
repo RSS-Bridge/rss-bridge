@@ -194,7 +194,7 @@ EOD;
     }
 
     // e.g. 01:53:27
-    private function formatTimestampTime($seconds)
+    private function formatTimestampTime($seconds): string
     {
         $floor = floor($seconds / 3600);
         $i = intval($seconds / 60) % 60;
@@ -204,7 +204,7 @@ EOD;
     }
 
     // e.g. 01h53m27s
-    private function formatQueryTime($seconds)
+    private function formatQueryTime($seconds): string
     {
         $floor = floor($seconds / 3600);
         $i = intval($seconds / 60) % 60;

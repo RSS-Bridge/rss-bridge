@@ -31,7 +31,7 @@ class CastorusBridge extends BridgeAbstract
     ];
 
     // Extracts the title from an actitiy
-    private function extractActivityTitle($activity)
+    private function extractActivityTitle($activity): string
     {
         $title = $activity->find('a', 0);
 
@@ -43,7 +43,7 @@ class CastorusBridge extends BridgeAbstract
     }
 
     // Extracts the url from an actitiy
-    private function extractActivityUrl($activity)
+    private function extractActivityUrl($activity): string
     {
         $url = $activity->find('a', 0);
 

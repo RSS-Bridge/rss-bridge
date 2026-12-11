@@ -65,12 +65,12 @@ class GlowficBridge extends BridgeAbstract
         }
     }
 
-    private function getAPIURI()
+    private function getAPIURI(): string
     {
         return parent::getURI() . '/api/v1/posts/' . $this->getInput('post_id');
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return parent::getURI() . '/posts/' . $this->getInput('post_id');
     }

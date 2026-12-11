@@ -30,7 +30,7 @@ class SteamCommunityBridge extends BridgeAbstract
         ]
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::URI . '/favicon.ico';
     }
@@ -40,7 +40,7 @@ class SteamCommunityBridge extends BridgeAbstract
         return getSimpleHTMLDOM($this->getURI());
     }
 
-    public function getName()
+    public function getName(): string
     {
         $category = $this->getInput('category');
 
@@ -59,7 +59,7 @@ class SteamCommunityBridge extends BridgeAbstract
         return $titleItem->innertext . ' (' . ucwords($category) . ')';
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('category') === 'workshop') {
             return self::URI . '/workshop/browse/?appid='

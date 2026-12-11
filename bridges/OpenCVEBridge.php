@@ -189,7 +189,7 @@ class OpenCVEBridge extends BridgeAbstract
         usort($this->items, fn($a, $b) => $b['timestamp'] - $a['timestamp']);
     }
 
-    private function getTitle($titlePrefix, $cveItem)
+    private function getTitle($titlePrefix, $cveItem): string
     {
         $summary = $cveItem->description;
         $limit = $this->getInput('limit');
@@ -244,7 +244,7 @@ class OpenCVEBridge extends BridgeAbstract
         return [$result, $title];
     }
 
-    private function getTitleFromDatum($datum, $titlePrefix)
+    private function getTitleFromDatum($datum, $titlePrefix): string
     {
         $title = $titlePrefix;
         if (isset($datum->metrics->cvssV4_0->data->score)) {
@@ -269,7 +269,7 @@ class OpenCVEBridge extends BridgeAbstract
         return $title;
     }
 
-    private function getCVSSLabels($datum)
+    private function getCVSSLabels($datum): string
     {
         $cvss4 = '';
         $cvss31 = '';
@@ -329,7 +329,7 @@ class OpenCVEBridge extends BridgeAbstract
             EOD;
     }
 
-    private function cvssV3VectorToTable($cvssVector)
+    private function cvssV3VectorToTable($cvssVector): string
     {
         $vectorComponents = [];
         $parts = explode('/', $cvssVector);
@@ -389,7 +389,7 @@ class OpenCVEBridge extends BridgeAbstract
             </div>';
     }
 
-    private function cvssV2VectorToTable($cvssVector)
+    private function cvssV2VectorToTable($cvssVector): string
     {
         $vectorComponents = [];
         $parts = explode('/', $cvssVector);
@@ -469,7 +469,7 @@ class OpenCVEBridge extends BridgeAbstract
             </div>';
     }
 
-    private function cvssV4VectorToTable($cvssVector)
+    private function cvssV4VectorToTable($cvssVector): string
     {
         $vectorComponents = [];
         $parts = explode('/', $cvssVector);
@@ -544,7 +544,7 @@ class OpenCVEBridge extends BridgeAbstract
     }
 
 
-    private function getVendors($datum)
+    private function getVendors($datum): string
     {
         if (count((array)$datum->vendors) === 0) {
             return '';

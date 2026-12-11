@@ -73,7 +73,7 @@ class KoFiBridge extends BridgeAbstract
         return null;
     }
 
-    private function getPageId()
+    private function getPageId(): string
     {
         $html = getSimpleHTMLDOM(self::URI . '/' . $this->getInput('pageId'));
         $reportUrl = $html->find('div.modal-dialog div.mb a.btn')[1]->href;

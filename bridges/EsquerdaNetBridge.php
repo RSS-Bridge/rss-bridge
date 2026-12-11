@@ -58,7 +58,7 @@ class EsquerdaNetBridge extends FeedExpander
         return $item;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $type = $this->getInput('feed');
         return self::URI . '/rss/' . $type;

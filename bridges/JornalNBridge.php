@@ -50,7 +50,7 @@ class JornalNBridge extends BridgeAbstract
         return 'https://www.jornaln.pt/wp-content/uploads/2023/01/cropped-NovoLogoJornal_Instagram-192x192.png';
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getKey('feed')) {
             return self::NAME . ' | ' . $this->getKey('feed');
@@ -58,7 +58,7 @@ class JornalNBridge extends BridgeAbstract
         return self::NAME;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return self::URI . $this->getInput('feed');
     }

@@ -23,7 +23,7 @@ class TebeoBridge extends FeedExpander
         ]
     ]];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::URI . 'images/header_logo.png';
     }

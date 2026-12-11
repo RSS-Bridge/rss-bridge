@@ -426,7 +426,7 @@ class ReutersBridge extends BridgeAbstract
         ];
     }
 
-    private function handleImage($images)
+    private function handleImage($images): string
     {
         $img_placeholder = '';
 
@@ -444,7 +444,7 @@ class ReutersBridge extends BridgeAbstract
         return $img_placeholder;
     }
 
-    private function handleAuthorName($authors)
+    private function handleAuthorName($authors): string
     {
         $author = '';
         $counter = 0;
@@ -461,7 +461,7 @@ class ReutersBridge extends BridgeAbstract
         return $author;
     }
 
-    private function handleArticleContent($contents)
+    private function handleArticleContent($contents): string
     {
         $description = '';
         foreach ($contents as $content) {

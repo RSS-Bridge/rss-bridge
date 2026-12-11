@@ -49,7 +49,7 @@ class ZonebourseBridge extends BridgeAbstract
         ],
     ];
 
-    public function getName()
+    public function getName(): string
     {
         $topic = $this->getKey('topic');
         return self::NAME . ($topic ? ': ' . $topic : '');

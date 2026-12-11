@@ -72,7 +72,7 @@ class TCBScansBridge extends BridgeAbstract
         $this->items[] = $item;
     }
 
-    private function getFullChapter($uri)
+    private function getFullChapter($uri): string
     {
         $html = getSimpleHTMLDOMCached($uri);
         $pictures = $html->find('picture.fixed-ratio');
@@ -86,7 +86,7 @@ class TCBScansBridge extends BridgeAbstract
         return $img_html;
     }
 
-    public function getName()
+    public function getName(): string
     {
         if (!is_null($this->getKey('manga'))) {
             return $this->getKey('manga') . ' | ' . self::NAME;
@@ -95,7 +95,7 @@ class TCBScansBridge extends BridgeAbstract
         return self::NAME;
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return $this->getURI() . '/files/favicon-32x32.png';
     }

@@ -68,7 +68,7 @@ class MaalaimalarBridge extends BridgeAbstract
         ],
     ];
 
-    public function getName()
+    public function getName(): string
     {
         $topic = $this->getKey('topic');
         return self::NAME . ($topic ? ' - ' . ucfirst($topic) : '');
@@ -100,7 +100,7 @@ class MaalaimalarBridge extends BridgeAbstract
         }
     }
 
-    private function constructContent($article)
+    private function constructContent($article): string
     {
         $content = '';
         $imageElement = $article->find('div.ignore-autoplay img', 0);

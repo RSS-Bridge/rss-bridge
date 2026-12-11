@@ -34,7 +34,7 @@ class BooruprojectBridge extends DanbooruBridge
     const TAGATTRIBUTE = 'title';
     const PIDBYPAGE = 20;
 
-    protected function getFullURI()
+    protected function getFullURI(): string
     {
         return $this->getURI()
         . 'index.php?page=post&s=list&pid='
@@ -42,7 +42,7 @@ class BooruprojectBridge extends DanbooruBridge
         . '&tags=' . urlencode($this->getInput('t'));
     }
 
-    protected function getTags($element)
+    protected function getTags($element): string
     {
         $tags = parent::getTags($element);
         $tags = explode(' ', $tags);

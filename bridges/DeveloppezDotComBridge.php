@@ -216,7 +216,7 @@ class DeveloppezDotComBridge extends FeedExpander
     /**
      * Return the RSS url for selected domain
      */
-    private function getRssUrl()
+    private function getRssUrl(): string
     {
         $domain = $this->getInput('domain');
         if (!empty($domain)) {
