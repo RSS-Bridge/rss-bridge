@@ -119,7 +119,7 @@ class PixivBridge extends BridgeAbstract
         return $uri;
     }
 
-    private function getSearchURI($mode)
+    private function getSearchURI()
     {
         switch ($this->queriedContext) {
             case 'Tag':
@@ -179,7 +179,7 @@ class PixivBridge extends BridgeAbstract
 
     private function collectWorksArray()
     {
-        $content = $this->getData($this->getSearchURI($this->getInput('mode')), true, true);
+        $content = $this->getData($this->getSearchURI(), true, true);
         if ($this->getInput('mode') == 'all') {
             $total = [];
             foreach (self::JSON_KEY_MAP[$this->queriedContext] as $json_key) {

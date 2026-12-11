@@ -118,7 +118,7 @@ HTML;
             // This is typically a m3u8 which I don't know how to present in a browser
             $streamingUrl = $post->vid;
         }
-        $this->processMetadata($post);
+        $this->processMetadata();
 
         return $content;
     }
@@ -128,7 +128,7 @@ HTML;
         return 'https://gettr.com/favicon.ico';
     }
 
-    private function processMetadata(stdClass $post): void
+    private function processMetadata(): void
     {
     }
 }
