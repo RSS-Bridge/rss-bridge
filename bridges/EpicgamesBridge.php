@@ -42,7 +42,7 @@ class EpicgamesBridge extends BridgeAbstract
         ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $api = 'https://store-content.ak.epicgames.com/api/';
 

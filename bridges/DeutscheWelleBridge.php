@@ -66,7 +66,7 @@ class DeutscheWelleBridge extends FeedExpander
         ]
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas($this->getInput('feed'));
     }

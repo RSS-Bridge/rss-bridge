@@ -8,7 +8,7 @@ class BastaBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 7200; // 2h
     const DESCRIPTION = 'Returns the newest articles.';
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI . 'spip.php?page=backend');
 

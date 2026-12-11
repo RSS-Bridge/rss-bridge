@@ -8,7 +8,7 @@ class CollegeDeFranceBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 10800; // 3h
     const DESCRIPTION = 'Returns the latest audio and video from CollegeDeFrance';
 
-    public function collectData()
+    public function collectData(): void
     {
         $months = [
             '01' => 'janv.',

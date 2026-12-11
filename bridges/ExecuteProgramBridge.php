@@ -7,7 +7,7 @@ class ExecuteProgramBridge extends BridgeAbstract
     const DESCRIPTION = 'Unofficial feed for the www.executeprogram.com blog';
     const MAINTAINER = 'dvikan';
 
-    public function collectData()
+    public function collectData(): void
     {
         $data = json_decode(getContents('https://www.executeprogram.com/api/pages/blog'));
 

@@ -27,7 +27,7 @@ class CNETFranceBridge extends FeedExpander
     private $bannedTitle = [];
     private $bannedURL = [];
 
-    public function collectData()
+    public function collectData(): void
     {
         $title = $this->getInput('title');
         $url = $this->getInput('url');

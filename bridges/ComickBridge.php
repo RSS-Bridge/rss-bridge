@@ -119,7 +119,7 @@ class ComickBridge extends BridgeAbstract
         return json_decode($content, true);
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $slug = $this->getInput('slug');
         $lang = $this->getInput('lang');

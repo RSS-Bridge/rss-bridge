@@ -6,7 +6,7 @@ class BarraqueiroOesteBridge extends BarraqueiroBridgeAbstract
     const URI = 'https://barraqueiro-oeste.pt/';
     const DESCRIPTION = 'Barraqueiro Oeste - Informação ao Público';
 
-    public function collectData()
+    public function collectData(): void
     {
         parent::collectDataBarraqueiro(self::URI, self::URI . '/barraqueirooeste/Barraqueiro-Oeste');
     }

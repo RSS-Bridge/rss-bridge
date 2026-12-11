@@ -29,7 +29,7 @@ class DuckDuckGoBridge extends BridgeAbstract
         ]
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $query = [
             'kd' => '-1',

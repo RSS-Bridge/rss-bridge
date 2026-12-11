@@ -22,7 +22,7 @@ class AtmoNouvelleAquitaineBridge extends BridgeAbstract
     // actual download on the first request.
     const COMMUNES_URI = 'https://www.atmo-nouvelleaquitaine.org/sites/nouvelleaquitaine/files/geojsons/communes/communes_500_siam_7.geojson';
 
-    public function collectData()
+    public function collectData(): void
     {
         $city = $this->resolveCity(trim($this->getInput('city')));
         // Commune names can contain spaces/accents (e.g. "La Rochelle"); the site

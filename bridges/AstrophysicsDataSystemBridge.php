@@ -33,7 +33,7 @@ class AstrophysicsDataSystemBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $headers = [
             'Cookie: core=always;'

@@ -22,7 +22,7 @@ class AppleMusicBridge extends BridgeAbstract
 
     private $title;
 
-    public function collectData()
+    public function collectData(): void
     {
         $items = $this->getJson();
         $artist = $this->getArtist($items);

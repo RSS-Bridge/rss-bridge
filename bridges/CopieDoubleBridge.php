@@ -8,7 +8,7 @@ class CopieDoubleBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 14400; // 4h
     const DESCRIPTION = 'CopieDouble';
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
 

@@ -53,7 +53,7 @@ class CentreFranceBridge extends BridgeAbstract
         'août' => 8, 'septembre' => 9, 'octobre' => 10, 'novembre' => 11, 'décembre' => 12
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $value = $this->getInput('limit');
         if (is_numeric($value) && (int)$value >= 0) {

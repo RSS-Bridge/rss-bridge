@@ -22,7 +22,7 @@ class DobinDomBridge extends BridgeAbstract
         ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $token = $this->getToken();
         try {

@@ -106,7 +106,7 @@ class AO3Bridge extends BridgeAbstract
         throw new \Exception('Failed to fetch URL');
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         switch ($this->queriedContext) {
             case 'Bookmarks':

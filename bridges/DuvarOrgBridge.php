@@ -32,7 +32,7 @@ class DuvarOrgBridge extends BridgeAbstract
         ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $postCount = $this->getInput('postcount');
         $urlSuffix = $this->getInput('urlsuffix');

@@ -218,7 +218,7 @@ class AppleAppStoreBridge extends BridgeAbstract
         return $version_history;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->debugLog('Getting app data');
         $data = $this->getAppData();

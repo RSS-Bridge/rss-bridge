@@ -132,7 +132,7 @@ class BlueskyBridge extends BridgeAbstract
         return $text;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $user_id = $this->getInput('user_id');
         $handle_match = preg_match('/(?:[a-zA-Z]*\.)+([a-zA-Z](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)/', $user_id, $handle_res); //gets the TLD in $handle_match[1]

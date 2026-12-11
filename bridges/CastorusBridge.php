@@ -84,7 +84,7 @@ class CastorusBridge extends BridgeAbstract
         return $price->innertext;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $zip_filter = trim($this->getInput('zip'));
         $city_filter = trim($this->getInput('city'));

@@ -77,7 +77,7 @@ class CodebergBridge extends BridgeAbstract
     private $releasesUrlRegex = '/codeberg\.org\/([\w]+)\/([\w]+)\/releases/';
     private $issueCommentsUrlRegex = '/codeberg\.org\/([\w]+)\/([\w]+)\/issues\/([0-9]+)/';
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->getURI();
         $html = getSimpleHTMLDOM($url);

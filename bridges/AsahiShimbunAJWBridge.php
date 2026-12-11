@@ -39,7 +39,7 @@ class AsahiShimbunAJWBridge extends BridgeAbstract
         return $this->getURI() . $section . '/';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getSectionURI($this->getInput('section')));
 

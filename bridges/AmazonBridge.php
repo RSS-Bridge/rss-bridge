@@ -52,7 +52,7 @@ class AmazonBridge extends BridgeAbstract
         ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $baseUrl = sprintf('https://www.amazon.%s', $this->getInput('tld'));
 

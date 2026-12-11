@@ -64,7 +64,7 @@ class BlizzardNewsBridge extends BridgeAbstract
         return $baseUrl .= implode('&', array_map(fn($id) => 'feedCxpProductIds[]=' . $id, self::PRODUCT_IDS));
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $feedContent = json_decode(getContents($this->getSourceUrl()), true);
 

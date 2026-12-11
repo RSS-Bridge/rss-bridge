@@ -59,7 +59,7 @@ class ABolaBridge extends BridgeAbstract
         return self::URI . $this->getInput('feed');
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = sprintf('https://abola.pt/%s', $this->getInput('feed'));
         $dom = getSimpleHTMLDOM($url);

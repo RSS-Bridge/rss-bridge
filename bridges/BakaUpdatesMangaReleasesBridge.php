@@ -30,7 +30,7 @@ class BakaUpdatesMangaReleasesBridge extends BridgeAbstract
 
     private $feedName = '';
 
-    public function collectData()
+    public function collectData(): void
     {
         if ($this -> queriedContext == 'By series') {
             $this -> collectDataBySeries();

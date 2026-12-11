@@ -14,7 +14,7 @@ class DagensNyheterDirektBridge extends BridgeAbstract
         return 'https://cdn.dn-static.se/images/favicon__c2dd3284b46ffdf4d520536e526065fa8.svg';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $NEWSURL = self::BASEURL . '/ajax/direkt/';
 

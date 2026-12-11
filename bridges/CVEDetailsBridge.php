@@ -36,7 +36,7 @@ class CVEDetailsBridge extends BridgeAbstract
     private $vendor = '';
     private $product = '';
 
-    public function collectData()
+    public function collectData(): void
     {
         if ($this->html == null) {
             $this->fetchContent();

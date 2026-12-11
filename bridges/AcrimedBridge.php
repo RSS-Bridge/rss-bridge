@@ -18,7 +18,7 @@ class AcrimedBridge extends FeedExpander
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = 'https://www.acrimed.org/spip.php?page=backend';
         $limit = $this->getInput('limit');

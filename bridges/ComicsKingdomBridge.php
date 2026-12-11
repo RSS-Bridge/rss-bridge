@@ -26,7 +26,7 @@ class ComicsKingdomBridge extends BridgeAbstract
 
     protected $comicName;
 
-    public function collectData()
+    public function collectData(): void
     {
         $json = getContents($this->getURI());
         $data = json_decode($json, false);

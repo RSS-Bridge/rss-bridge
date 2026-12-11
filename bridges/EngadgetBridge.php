@@ -8,7 +8,7 @@ class EngadgetBridge extends FeedExpander
     const CACHE_TIMEOUT = 3600;
     const DESCRIPTION = 'Article content for Engadget.';
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = 'https://www.engadget.com/rss.xml';
         $max = 10;

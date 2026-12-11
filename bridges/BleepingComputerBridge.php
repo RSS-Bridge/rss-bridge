@@ -7,7 +7,7 @@ class BleepingComputerBridge extends FeedExpander
     const URI = 'https://www.bleepingcomputer.com/';
     const DESCRIPTION = 'Returns the newest articles.';
 
-    public function collectData()
+    public function collectData(): void
     {
         $feed = static::URI . 'feed/';
         $this->collectExpandableDatas($feed);

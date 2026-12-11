@@ -68,7 +68,7 @@ class CachetBridge extends BridgeAbstract
         return $component->data->name;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $ping = getContents(urljoin($this->getURI(), '/api/v1/ping'));
         if (!$this->validatePing($ping)) {

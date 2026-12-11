@@ -39,7 +39,7 @@ class AlbionOnlineBridge extends BridgeAbstract
         ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $api = 'https://albiononline.com/';
         // Example: https://albiononline.com/en/changelog/1/5

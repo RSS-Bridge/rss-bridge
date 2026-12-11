@@ -57,7 +57,7 @@ class ARDMediathekBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $oldTz = date_default_timezone_get();
 

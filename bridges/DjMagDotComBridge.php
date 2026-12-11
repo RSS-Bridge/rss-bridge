@@ -73,7 +73,7 @@ class DjMagDotComBridge extends BridgeAbstract
         return [$timestamp, $content, $author];
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $limit = max(0, min($this->getInput('limit'), 20));
         $url = $this->getUri();

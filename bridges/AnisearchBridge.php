@@ -28,7 +28,7 @@ class AnisearchBridge extends BridgeAbstract
         ]
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $baseurl = 'https://www.anisearch.de/';
         $trailers = false;

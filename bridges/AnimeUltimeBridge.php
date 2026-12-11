@@ -22,7 +22,7 @@ class AnimeUltimeBridge extends BridgeAbstract
 
     private $filter = 'Releases';
 
-    public function collectData()
+    public function collectData(): void
     {
         //Add type filter if provided
         $typeFilter = $this->getKey('type');

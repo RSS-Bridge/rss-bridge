@@ -26,7 +26,7 @@ class EsquerdaNetBridge extends FeedExpander
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         parent::collectExpandableDatas($this->getURI());
     }

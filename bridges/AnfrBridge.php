@@ -177,7 +177,7 @@ class AnfrBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $urlParts = [
             'id' => 'observatoire_2g_3g_4g',

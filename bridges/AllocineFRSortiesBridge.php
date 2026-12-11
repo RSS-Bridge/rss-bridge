@@ -14,7 +14,7 @@ class AllocineFRSortiesBridge extends BridgeAbstract
         return self::NAME;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
 

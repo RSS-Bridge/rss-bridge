@@ -61,7 +61,7 @@ class ARDAudiothekBridge extends BridgeAbstract
      */
     private $icon;
 
-    public function collectData()
+    public function collectData(): void
     {
         $path = $this->getInput('path');
         $limit = $this->getInput('limit');

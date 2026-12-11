@@ -154,7 +154,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
         return $headers;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->getInput('home_page');
         $headers = $this->getHeaders();

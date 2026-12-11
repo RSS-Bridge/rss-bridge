@@ -46,7 +46,7 @@ class CssSelectorFeedExpanderBridge extends CssSelectorBridge
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->getInput('feed');
         $content_selector = $this->getInput('content_selector');

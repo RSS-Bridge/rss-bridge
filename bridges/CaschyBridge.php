@@ -26,7 +26,7 @@ class CaschyBridge extends FeedExpander
     ]];
     const LIMIT = 5;
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas(
             $this->getInput('category'),

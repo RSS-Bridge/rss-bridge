@@ -171,7 +171,7 @@ class BukowskisBridge extends BridgeAbstract
 
     private $title;
 
-    public function collectData()
+    public function collectData(): void
     {
         $baseUrl = 'https://www.bukowskis.com';
         $category = $this->getInput('category');

@@ -9,7 +9,7 @@ class EDDHPiRepsBridge extends BridgeAbstract
     //const PARAMETERS = [];
     //const CACHE_TIMEOUT = 3600;
 
-    public function collectData()
+    public function collectData(): void
     {
         $dom = getSimpleHTMLDOM(self::URI);
         foreach ($dom->find('table table table td') as $itemnode) {

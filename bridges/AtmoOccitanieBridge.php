@@ -17,7 +17,7 @@ class AtmoOccitanieBridge extends BridgeAbstract
     ]];
     const CACHE_TIMEOUT = 7200; // 2h
 
-    public function collectData()
+    public function collectData(): void
     {
         $uri = self::URI . $this->getInput('city');
 

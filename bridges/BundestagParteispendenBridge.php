@@ -20,7 +20,7 @@ TMPL;
         return 'https://www.bundestag.de/static/appdata/includes/images/layout/favicon.ico';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $ajaxUri = self::URI;
 

@@ -21,7 +21,7 @@ class CryptomeBridge extends BridgeAbstract
         return self::URI . '/favicon.ico';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
 

@@ -8,7 +8,7 @@ class CourrierInternationalBridge extends FeedExpander
     const CACHE_TIMEOUT = 300; // 5 min
     const DESCRIPTION = 'Returns the newest articles';
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas(static::URI . 'feed/all/rss.xml', 20);
     }

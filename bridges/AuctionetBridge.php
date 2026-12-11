@@ -227,7 +227,7 @@ class AuctionetBridge extends BridgeAbstract
 
     private $title;
 
-    public function collectData()
+    public function collectData(): void
     {
         // Each page contains 48 auctions
         // So we fetch 10 pages so we decrease the likelihood

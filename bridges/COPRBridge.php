@@ -26,7 +26,7 @@ class COPRBridge extends BridgeAbstract
         ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = sprintf(
             'https://copr.fedorainfracloud.org/coprs/%s/%s/builds/',

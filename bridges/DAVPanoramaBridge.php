@@ -9,7 +9,7 @@ class DAVPanoramaBridge extends BridgeAbstract
     const DESCRIPTION = 'Magazine of the German Alpine Club (Deutscher Alpenverein, DAV) called Panorama.';
     const MAINTAINER = 'ServiusHack';
 
-    public function collectData()
+    public function collectData(): void
     {
         $ttl = 24 * 60 * 60; // 1 day
         $dom = getSimpleHTMLDOMCached('https://www.alpenverein.de/panorama/', $ttl);

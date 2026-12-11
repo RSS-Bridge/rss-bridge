@@ -27,7 +27,7 @@ class ElloBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $header = [
             'Authorization: Bearer ' . $this->getAPIKey()

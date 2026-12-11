@@ -61,7 +61,7 @@ class CraigslistBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $uri = $this->getURI();
         $html = getSimpleHTMLDOM($uri);

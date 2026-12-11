@@ -104,7 +104,7 @@ class EdfColorDayBridge extends BridgeAbstract
         return ($year - 1) . '-' . $year; // e.g., 2023-2024
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $contract = $this->getKey('contract');
 

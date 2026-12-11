@@ -28,7 +28,7 @@ class DiarioDoAlentejoBridge extends BridgeAbstract
         return 'https://www.diariodoalentejo.pt/images/favicon/apple-touch-icon.png';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         /* This is slow as molasses (>30s!), keep the cache timeout high to avoid killing the host */
         $html = getSimpleHTMLDOMCached($this->getURI() . '/pt/noticias-listagem.aspx');

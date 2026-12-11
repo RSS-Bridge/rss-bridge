@@ -21,7 +21,7 @@ class BrotFuerDieWeltBridge extends BridgeAbstract
     ]];
     const CACHE_TIMEOUT = 3600;
 
-    public function collectData()
+    public function collectData(): void
     {
         $newsType = $this->getInput('newsType');
         $pageURI = 'https://www.brot-fuer-die-welt.de/blog/alle-beitraege/';

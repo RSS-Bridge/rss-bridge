@@ -79,7 +79,7 @@ class EconomistBridge extends FeedExpander
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         // get if topics or blogs were selected and store the selected category
         switch ($this->queriedContext) {

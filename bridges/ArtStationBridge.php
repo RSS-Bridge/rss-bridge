@@ -56,7 +56,7 @@ class ArtStationBridge extends BridgeAbstract
         return json_decode($jsonProjectStr);
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $searchTerm = $this->getInput('q');
         $jsonQuery = $this->fetchSearch($searchTerm);
