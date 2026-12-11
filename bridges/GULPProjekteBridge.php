@@ -67,11 +67,10 @@ class GULPProjekteBridge extends WebDriverAbstract
             if (str_starts_with($logo, 'http')) {
                 // different domain
                 return $logo;
-            } else {
-                // relative path
-                $remove = substr(self::URI, strrpos(self::URI, '/') + 1);
-                return substr(self::URI, 0, -strlen($remove)) . $logo;
             }
+            // relative path
+            $remove = substr(self::URI, strrpos(self::URI, '/') + 1);
+            return substr(self::URI, 0, -strlen($remove)) . $logo;
         } catch (NoSuchElementException $e) {
             return false;
         }

@@ -56,7 +56,7 @@ class NovayaGazetaEuropeBridge extends BridgeAbstract
                     'uri' => self::URI . '/articles/' . $block->slug,
                     'block' => $block,
                     'title' => $title,
-                    'author' => join(', ', array_map(fn($author) => $author->name, $block->authors)),
+                    'author' => implode(', ', array_map(fn($author) => $author->name, $block->authors)),
                     'timestamp' => $block->date / 1000,
                     'categories' => $block->tags
                 ];
@@ -70,18 +70,18 @@ class NovayaGazetaEuropeBridge extends BridgeAbstract
         foreach ($this->items as &$item) {
             $block = $item['block'];
             if (property_exists($block, 'body') && $block->body !== null) {
-                $body = self::convertBody($block);
+                $body = $this->convertBody($block);
             } else {
                 $record_json = getContents("https://novayagazeta.eu/api/v1/get/record?slug={$block->slug}");
                 $record_data = json_decode($record_json);
-                $body = self::convertBody($record_data->record);
+                $body = $this->convertBody($record_data->record);
             }
             $item['content'] = $body;
             unset($item['block']);
         }
     }
 
-    private static function convertBody($data)
+    private function convertBody($data)
     {
         $body = '';
         if ($data->previewUrl !== null && !$data->isPreviewHidden) {

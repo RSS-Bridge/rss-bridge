@@ -187,7 +187,7 @@ class SubstackProfileBridge extends BridgeAbstract
     public function getName()
     {
         $name = parent::getName();
-        if (isset($this->name)) {
+        if ($this->name !== null) {
             $name .= " - $this->name";
         }
         return $name;

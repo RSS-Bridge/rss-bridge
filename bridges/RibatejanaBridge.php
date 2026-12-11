@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 class RibatejanaBridge extends BarraqueiroBridgeAbstract
 {
     const NAME = 'Ribatejana';

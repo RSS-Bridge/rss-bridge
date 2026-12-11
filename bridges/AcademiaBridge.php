@@ -63,7 +63,7 @@ class AcademiaBridge extends BridgeAbstract
         $data = Json::decode($json->innertext);
 
         $articles = $data['subjectOf'] ?? null;
-        if (!is_array($articles) || empty($articles)) {
+        if (!is_array($articles) || $articles === []) {
             throwServerException('Invalid or empty content');
         }
 

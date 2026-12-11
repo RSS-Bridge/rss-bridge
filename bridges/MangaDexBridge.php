@@ -265,8 +265,8 @@ class MangaDexBridge extends BridgeAbstract
                 }
             }
             $item['content'] = 'Groups: ' .
-                             (empty($groups) ? 'No Group' : implode(', ', $groups));
-            if (!empty($users)) {
+                             ($groups === [] ? 'No Group' : implode(', ', $groups));
+            if ($users !== []) {
                 $item['content'] .= '<br>Other Users: ' . implode(', ', $users);
             }
 

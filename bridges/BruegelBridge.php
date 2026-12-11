@@ -56,6 +56,6 @@ class BruegelBridge extends BridgeAbstract
 
         $authors = array_map(fn($author) => $author->plaintext, $authorsElements);
 
-        return join(', ', $authors);
+        return implode(', ', $authors);
     }
 }

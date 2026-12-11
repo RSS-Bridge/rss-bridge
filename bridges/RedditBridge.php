@@ -185,7 +185,7 @@ class RedditBridge extends BridgeAbstract
         $min_comments = $this->getInput('min_comments');
 
         foreach ($subreddits as $subreddit) {
-            $parameters = self::createSearchParameters($search, $flareInput, $subreddit, $user, $section, $time, $this->queriedContext);
+            $parameters = $this->createSearchParameters($search, $flareInput, $subreddit, $user, $section, $time, $this->queriedContext);
             $response = $this->getRedditClient()->search($parameters);
 
             $parsedJson = Json::decode($response->getBody(), false);
@@ -306,7 +306,7 @@ class RedditBridge extends BridgeAbstract
         usort($this->items, fn($a, $b): int => $b['timestamp'] <=> $a['timestamp']);
     }
 
-    private static function createSearchParameters($search, $flareInput, $subreddit, bool $user, $section, $time, $queriedContext): array
+    private function createSearchParameters($search, $flareInput, $subreddit, bool $user, $section, $time, $queriedContext): array
     {
         $keywords = '';
 

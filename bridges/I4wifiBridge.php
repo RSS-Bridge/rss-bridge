@@ -66,9 +66,7 @@ class I4wifiBridge extends BridgeAbstract
 
         $name .= ($this->queriedContext) ? ' - ' . $this->queriedContext : '';
 
-        switch ($this->queriedContext) {
-            case 'Product news':
-                break;
+        if ($this->queriedContext == 'Product news') {
         }
 
         return $name;

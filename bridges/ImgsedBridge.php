@@ -286,11 +286,11 @@ HTML,
             $params['context'] = 'Username';
             // Extract detected domain using the regex
             $domain = $matches[8] ?? $matches[4];
-            if ($domain == 'imgsed.com') {
+            if ($domain === 'imgsed.com') {
                 $params['u'] = $matches[10];
                 return $params;
             }
-            if ($domain == 'instagram.com') {
+            if ($domain === 'instagram.com') {
                 $params['u'] = $matches[5];
                 return $params;
             }

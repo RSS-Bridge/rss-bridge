@@ -132,7 +132,7 @@ class OpenCVEBridge extends BridgeAbstract
             $query = [];
             foreach ($params as $param) {
                 [$key, $value] = explode(':', $param);
-                if ($key == 'title') {
+                if ($key === 'title') {
                     $queryName = $value;
                 } else {
                     $query[$key] = $value;

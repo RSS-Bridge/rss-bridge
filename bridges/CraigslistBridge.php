@@ -118,7 +118,7 @@ class CraigslistBridge extends BridgeAbstract
                         foreach ($item->item->image as $imageUrl) {
                             $productImages[] = $imageUrl;
                         }
-                        if (!empty($productImages)) {
+                        if ($productImages !== []) {
                             $images[$item->position] = $productImages;
                         }
                     }

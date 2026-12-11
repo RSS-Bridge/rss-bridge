@@ -66,9 +66,7 @@ class NasestrechaBridge extends BridgeAbstract
 
         $name .= ($this->queriedContext) ? ' - ' . $this->queriedContext : '';
 
-        switch ($this->queriedContext) {
-            case 'Articles, news and reviews from from construction and housing':
-                break;
+        if ($this->queriedContext == 'Articles, news and reviews from from construction and housing') {
         }
 
         return $name;

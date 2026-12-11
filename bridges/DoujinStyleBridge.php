@@ -95,7 +95,7 @@ class DoujinStyleBridge extends BridgeAbstract
                             $item['categories'][] = $tag;
                         }
 
-                        $item['content'] .= '<br>Tags: ' . join(', ', $item['categories']);
+                        $item['content'] .= '<br>Tags: ' . implode(', ', $item['categories']);
                         break;
                     case 'Format:':
                         $item['content'] .= "<br>Format: $value->plaintext";

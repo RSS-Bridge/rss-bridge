@@ -103,10 +103,7 @@ class AmazonPriceTrackerBridge extends BridgeAbstract
      */
     public function getName()
     {
-        if (isset($this->title)) {
-            return $this->title;
-        }
-        return parent::getName();
+        return $this->title ?? parent::getName();
     }
 
     private function parseDynamicImage($attribute)

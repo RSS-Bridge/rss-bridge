@@ -309,7 +309,7 @@ final class Response
     ];
     private string $body;
     private int $code;
-    private array $headers;
+    private array $headers = [];
 
     public function __construct(
         string $body = '',
@@ -318,7 +318,6 @@ final class Response
     ) {
         $this->body = $body;
         $this->code = $code;
-        $this->headers = [];
 
         foreach ($headers as $name => $value) {
             $name = mb_strtolower($name);

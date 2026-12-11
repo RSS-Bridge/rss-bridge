@@ -76,7 +76,7 @@ class BAEBridge extends BridgeAbstract
             $timestampStr = str_replace('h', ':', $timestampStr);
             $timestampStrSplit = explode('/', $timestampStr);
             if (count($timestampStrSplit) === 3) {
-                $timestampStr = join('/', [$timestampStrSplit[1], $timestampStrSplit[0], $timestampStrSplit[2]]);
+                $timestampStr = implode('/', [$timestampStrSplit[1], $timestampStrSplit[0], $timestampStrSplit[2]]);
             }
             $item['timestamp'] = strtotime($timestampStr) - $tzOffset;
 

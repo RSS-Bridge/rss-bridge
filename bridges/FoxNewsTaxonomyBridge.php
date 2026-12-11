@@ -45,7 +45,7 @@ class FoxNewsTaxonomyBridge extends FeedExpander
 
             // Include
             $shouldKeep = true;
-            if (!empty($includes)) {
+            if ($includes !== []) {
                 $shouldKeep = false;
                 if ($this->matchesRules($categories, $uri, $includes)) {
                     $shouldKeep = true;
@@ -53,7 +53,7 @@ class FoxNewsTaxonomyBridge extends FeedExpander
             }
 
             // Exclude
-            if ($shouldKeep && !empty($excludes)) {
+            if ($shouldKeep && $excludes !== []) {
                 if ($this->matchesRules($categories, $uri, $excludes)) {
                     $shouldKeep = false;
                 }

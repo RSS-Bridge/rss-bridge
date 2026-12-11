@@ -52,7 +52,7 @@ class TldrTechBridge extends BridgeAbstract
             $response = getContents($url, [], [], true);
         } catch (HttpException $e) {
             $response = $e->response;
-            if (!$response || $response->getCode() != 307) {
+            if (!$response instanceof \Response || $response->getCode() !== 307) {
                 throw $e;
             }
         }

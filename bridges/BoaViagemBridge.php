@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 class BoaViagemBridge extends BarraqueiroBridgeAbstract
 {
     const NAME = 'Boa Viagem';

@@ -235,7 +235,7 @@ class GitlabIssueBridge extends BridgeAbstract
         $editors = array_map(fn($author): string => $author->plaintext, $editors);
 
         $author_str = implode(' ', $authors);
-        if ($editors) {
+        if ($editors !== []) {
             $author_str .= ', ' . implode(' ', $editors);
         }
         return defaultLinkTo($author_str, 'https://' . $this->getInput('h') . '/');

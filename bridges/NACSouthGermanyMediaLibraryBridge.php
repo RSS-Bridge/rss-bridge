@@ -34,7 +34,7 @@ class NACSouthGermanyMediaLibraryBridge extends BridgeAbstract
         return 'https://nak-sued.de/static/themes/sued/images/logo.png';
     }
 
-    private static function parseTimestamp($title)
+    private function parseTimestamp($title)
     {
         if (preg_match('/([0-9]+)\.\s*([^\s]+)\s*([0-9]+)/', $title, $matches)) {
             $day = $matches[1];
@@ -98,7 +98,7 @@ class NACSouthGermanyMediaLibraryBridge extends BridgeAbstract
             $item = [
                 'title' => $title,
                 'content' => $content,
-                'timestamp' => self::parseTimestamp($title),
+                'timestamp' => $this->parseTimestamp($title),
             ];
             $this->items[] = $customizeItemCall($parent, $item);
         }

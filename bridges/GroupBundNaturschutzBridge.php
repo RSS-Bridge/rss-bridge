@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 class GroupBundNaturschutzBridge extends XPathAbstract
 {
     const NAME = 'BUND Naturschutz in Bayern e.V. - Kreisgruppen';

@@ -324,7 +324,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
             $links_with_elements[$url_element->href] = $entry;
         }
 
-        if (empty($links_with_elements)) {
+        if ($links_with_elements === []) {
             throwClientException('The provided URL selector matches some elements, but they do not 
                 contain links.');
         }

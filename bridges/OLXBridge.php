@@ -187,9 +187,9 @@ EOF;
                 $category = $parameter->find('a', 0)->plaintext ?? false;
 
                 if ($category = empty($category) ? false : trim($category)) {
-                    if ($category == 'Tak') {
+                    if ($category === 'Tak') {
                         $category = $parameter->find('span', 0)->plaintext ?? '';
-                    } elseif ($category == 'Nie') {
+                    } elseif ($category === 'Nie') {
                         continue;
                     }
 
