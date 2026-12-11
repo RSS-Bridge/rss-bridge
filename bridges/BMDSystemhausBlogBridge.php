@@ -139,7 +139,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
     }
 
     //-----------------------------------------------------
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         try {
             $parsedUrl = Url::fromString($url);

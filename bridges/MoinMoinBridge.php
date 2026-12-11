@@ -229,7 +229,7 @@ class MoinMoinBridge extends BridgeAbstract
      *
      * Notice: Some pages don't provide author information
      */
-    private function findAuthor($html)
+    private function findAuthor($html): ?string
     {
         /* Example:
          * <p id="pageinfo" class="info" dir="ltr" lang="en">MoinMoin: LocalSpellingWords

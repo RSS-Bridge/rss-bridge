@@ -145,7 +145,7 @@ EOT;
         return getSimpleHTMLDOM($uri);
     }
 
-    private function scrapePriceTwister($html)
+    private function scrapePriceTwister($html): ?array
     {
         $json = $html->find('.twister-plus-buying-options-price-data', 0);
         if ($json == null) {

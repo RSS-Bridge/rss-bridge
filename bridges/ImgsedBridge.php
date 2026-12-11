@@ -274,7 +274,7 @@ HTML,
         return parent::getName();
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $params = [
             'post' => 'on',

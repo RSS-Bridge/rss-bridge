@@ -417,7 +417,7 @@ EOD;
         return $html;
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $params = [];
 

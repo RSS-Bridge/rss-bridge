@@ -607,7 +607,7 @@ class FurAffinityBridge extends BridgeAbstract
      */
     private $FA_AUTH_COOKIE;
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $params = [];
 

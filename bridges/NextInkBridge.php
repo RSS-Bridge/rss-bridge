@@ -110,7 +110,7 @@ class NextInkBridge extends FeedExpander
         }
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): ?array
     {
         $html = getSimpleHTMLDOMCached($item['uri']);
         $html = convertLazyLoading($html);

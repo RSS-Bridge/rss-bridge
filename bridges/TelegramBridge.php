@@ -434,7 +434,7 @@ EOD;
         return ltrim($username, '@');
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $detectParamsRegex = '/^https?:\/\/(?:(?:t|telegram)\.me\/(?:s\/)?([\w]+)|([\w]+)\.t\.me\/?)$/';
         $params = [];
