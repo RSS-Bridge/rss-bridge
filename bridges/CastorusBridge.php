@@ -116,13 +116,13 @@ class CastorusBridge extends BridgeAbstract
             . '</p>';
 
             if (
-                !(substr($item['title'], 0, strlen($zip_filter)) === $zip_filter)
+                substr($item['title'], 0, strlen($zip_filter)) !== $zip_filter
             ) {
                 continue; // Skip this item
             }
 
             if (
-                !(substr($item['title'], strpos($item['title'], ' ') + 1, strlen($city_filter)) === $city_filter)
+                substr($item['title'], strpos($item['title'], ' ') + 1, strlen($city_filter)) !== $city_filter
             ) {
                 continue; // Skip this item
             }
