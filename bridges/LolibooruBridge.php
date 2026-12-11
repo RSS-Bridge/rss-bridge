@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 class LolibooruBridge extends MoebooruBridge
 {
     const MAINTAINER = 'mitsukarenai';

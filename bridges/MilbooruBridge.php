@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 class MilbooruBridge extends Shimmie2Bridge
 {
     const MAINTAINER = 'mitsukarenai';

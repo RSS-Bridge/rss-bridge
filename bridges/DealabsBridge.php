@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 class DealabsBridge extends PepperBridgeAbstract
 {
     const NAME = 'Dealabs';

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 class MspabooruBridge extends GelbooruBridge
 {
     const MAINTAINER = 'mitsukarenai';
