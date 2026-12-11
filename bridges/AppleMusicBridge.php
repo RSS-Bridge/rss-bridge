@@ -70,7 +70,7 @@ class AppleMusicBridge extends BridgeAbstract
         $json = json_decode($html);
         $result = $json->results;
 
-        if (!is_array($result) || count($result) == 0) {
+        if (!is_array($result) || count($result) === 0) {
             throwServerException('There is no artist with id "' . $this->getInput('artist') . '".');
         }
 

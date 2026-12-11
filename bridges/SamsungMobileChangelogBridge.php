@@ -55,10 +55,12 @@ class SamsungMobileChangelogBridge extends BridgeAbstract
                 $reachedStart = true;
                 $item = [];
                 continue;
-            } else if (!$reachedStart) {
+            }
+            if (!$reachedStart) {
                 // Skip non-changelog elements
                 continue;
-            } else if ($element->tag == 'div' && $element->getAttribute('class') == 'row') {
+            }
+            if ($element->tag == 'div' && $element->getAttribute('class') == 'row') {
                 // Debug::log('Processing row element');
                 $build = $element->find('div', 0)->plaintext;
                 $build = str_replace(self::STR_BUILD_NUMBER . ' : ', '', $build);
@@ -82,13 +84,11 @@ class SamsungMobileChangelogBridge extends BridgeAbstract
                 $item['content'] .= '<br><b>Changelog: </b><br>';
 
                 continue;
-            } else {
-                $item['content'] .= $element;
-                $this->items[] = $item;
-
-                // break;
-                continue;
             }
+            $item['content'] .= $element;
+            $this->items[] = $item;
+            // break;
+            continue;
         }
     }
 
@@ -102,17 +102,15 @@ class SamsungMobileChangelogBridge extends BridgeAbstract
     {
         if ($this->getInput('device')) {
             return $this->getBaseURL() . 'doc.html';
-        } else {
-            return self::URI;
         }
+        return self::URI;
     }
 
     public function getName()
     {
         if ($this->device_name) {
             return htmlspecialchars_decode($this->device_name) . ' - Changelog';
-        } else {
-            return self::NAME;
         }
+        return self::NAME;
     }
 }

@@ -51,31 +51,29 @@ class BlueskyBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (isset($this->profile)) {
+        if ($this->profile !== null) {
             if ($this->profile['handle'] === 'handle.invalid') {
                 return sprintf('Bluesky - %s', $this->profile['displayName']);
-            } else {
-                return sprintf('Bluesky - %s (@%s)', $this->profile['displayName'], $this->profile['handle']);
             }
+            return sprintf('Bluesky - %s (@%s)', $this->profile['displayName'], $this->profile['handle']);
         }
         return parent::getName();
     }
 
     public function getURI()
     {
-        if (isset($this->profile)) {
+        if ($this->profile !== null) {
             if ($this->profile['handle'] === 'handle.invalid') {
                 return self::URI . '/profile/' . $this->profile['did'];
-            } else {
-                return self::URI . '/profile/' . $this->profile['handle'];
             }
+            return self::URI . '/profile/' . $this->profile['handle'];
         }
         return parent::getURI();
     }
 
     public function getIcon()
     {
-        if (isset($this->profile)) {
+        if ($this->profile !== null) {
             return $this->profile['avatar'];
         }
         return parent::getIcon();
@@ -83,7 +81,7 @@ class BlueskyBridge extends BridgeAbstract
 
     public function getDescription()
     {
-        if (isset($this->profile)) {
+        if ($this->profile !== null) {
             return $this->profile['description'];
         }
         return parent::getDescription();
@@ -105,7 +103,7 @@ class BlueskyBridge extends BridgeAbstract
             //link embed preview
             $host = parse_url($externalUri)['host'];
             $thumbDesc = $thumb ? ('<img src="https://cdn.bsky.app/img/feed_thumbnail/plain/' . $did . '/' . $thumb['ref']['$link'] . '@jpeg"/>') : '';
-            $externalDescription = strlen($externalDescription) > 0 ? "<figcaption>($host) $externalDescription</figcaption>" : '';
+            $externalDescription = (string) $externalDescription !== '' ? "<figcaption>($host) $externalDescription</figcaption>" : '';
             $description .= '<br><blockquote><b><a href="' . $externalUri . '">' . $externalTitle . '</a></b>';
             $description .= '<figure>' . $thumbDesc . $externalDescription . '</figure></blockquote>';
         }
@@ -508,7 +506,7 @@ class BlueskyBridge extends BridgeAbstract
     {
         $thumbnailUrl = $image['thumb'] ?? $image['thumbnail'];
         $fullsizeUrl = $image['fullsize'];
-        $alt = strlen($image['alt']) > 0 ? '<figcaption>' . e($image['alt']) . '</figcaption>' : '';
+        $alt = (string) $image['alt'] !== '' ? '<figcaption>' . e($image['alt']) . '</figcaption>' : '';
         return "<figure><a href=\"$fullsizeUrl\"><img src=\"$thumbnailUrl\"></a>$alt</figure>";
     }
 

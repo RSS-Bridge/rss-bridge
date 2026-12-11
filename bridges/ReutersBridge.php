@@ -347,6 +347,7 @@ class ReutersBridge extends BridgeAbstract
                 return $base_url . 'articles-by-section-alias-or-id-v1?query=' . $json_query;
         }
         throwServerException('unsupported endpoint');
+        return null;
     }
 
     private function addStories($title, $content, $timestamp, $author, $url, $category): void
@@ -439,7 +440,7 @@ class ReutersBridge extends BridgeAbstract
             $img = "<img src=\"$image_url\" alt=\"$image_alt_text\">";
             $img_caption = "<figcaption style=\"text-align: center;\"><i>$image_caption</i></figcaption>";
             $figure = "<figure>$img \t $img_caption</figure>";
-            $img_placeholder = $img_placeholder . $figure;
+            $img_placeholder .= $figure;
         }
 
         return $img_placeholder;
@@ -453,7 +454,7 @@ class ReutersBridge extends BridgeAbstract
             //Formatting author's name.
             $name = $data['name'];
             $counter++;
-            if ($counter == count($authors)) {
+            if ($counter === count($authors)) {
                 $author .= $name;
             } else {
                 $author .= $name . ', ';
@@ -472,28 +473,28 @@ class ReutersBridge extends BridgeAbstract
             }
             switch ($content['type']) {
                 case 'paragraph':
-                    $description = $description . "<p>$data</p>";
+                    $description .= "<p>$data</p>";
                     break;
                 case 'heading':
-                    $description = $description . "<h3>$data</h3>";
+                    $description .= "<h3>$data</h3>";
                     break;
                 case 'infographics':
-                    $description = $description . "<img src=\"$data\">";
+                    $description .= "<img src=\"$data\">";
                     break;
                 case 'inline_items':
                     $item_list = $content['items'];
-                    $description = $description . '<p>';
+                    $description .= '<p>';
                     foreach ($item_list as $item) {
                         if ($item['type'] == 'text') {
-                            $description = $description . $item['content'];
+                            $description .= $item['content'];
                         } else {
-                            $description = $description . $item['symbol'];
+                            $description .= $item['symbol'];
                         }
                     }
-                    $description = $description . '</p>';
+                    $description .= '</p>';
                     break;
                 case 'p_table':
-                    $description = $description . $content['content'];
+                    $description .= $content['content'];
                     break;
                 case 'upstream_embed':
                     $media_type = $content['media_type'];

@@ -650,7 +650,8 @@ class YoutubeBridge extends BridgeAbstract
     {
         if (!is_null($this->getInput('p'))) {
             return static::URI . '/playlist?list=' . $this->getInput('p');
-        } elseif ($this->feeduri) {
+        }
+        if ($this->feeduri) {
             return $this->feeduri;
         }
 
@@ -675,8 +676,7 @@ class YoutubeBridge extends BridgeAbstract
     {
         if (empty($this->feedIconUrl)) {
             return parent::getIcon();
-        } else {
-            return $this->feedIconUrl;
         }
+        return $this->feedIconUrl;
     }
 }

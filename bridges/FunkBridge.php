@@ -46,17 +46,17 @@ class FunkBridge extends BridgeAbstract
 
     private function collectArticle($element): array
     {
-        $item = [];
-        $item['uri'] = static::URI . 'channel/' . $element['channelAlias'] . '/' . $element['alias'];
-        $item['title'] = $element['title'];
-        $item['timestamp'] = $element['publicationDate'];
-        $item['author'] = str_replace('-' . $element['channelId'], '', $element['channelAlias']);
-        $item['content'] = $element['shortDescription'];
-        $item['enclosures'] = [
-            'https://www.funk.net/api/v4.0/thumbnails/' . $element['imageLandscape']
+        return [
+            'uri' => static::URI . 'channel/' . $element['channelAlias'] . '/' . $element['alias'],
+            'title' => $element['title'],
+            'timestamp' => $element['publicationDate'],
+            'author' => str_replace('-' . $element['channelId'], '', $element['channelAlias']),
+            'content' => $element['shortDescription'],
+            'enclosures' => [
+                'https://www.funk.net/api/v4.0/thumbnails/' . $element['imageLandscape']
+            ],
+            'uid' => $element['entityId'],
         ];
-        $item['uid'] = $element['entityId'];
-        return $item;
     }
 
     public function detectParameters($url)
@@ -67,9 +67,8 @@ class FunkBridge extends BridgeAbstract
                 'context' => 'Channel',
                 'channel' => $urlMatches[1]
             ];
-        } else {
-            return null;
         }
+        return null;
     }
 
     public function getIcon(): string
@@ -79,12 +78,10 @@ class FunkBridge extends BridgeAbstract
 
     public function getName()
     {
-        switch ($this->queriedContext) {
-            case 'Channel':
-                if (!empty($this->getInput('channel'))) {
-                    return $this->getInput('channel');
-                }
-                break;
+        if ($this->queriedContext == 'Channel') {
+            if (!empty($this->getInput('channel'))) {
+                return $this->getInput('channel');
+            }
         }
         return parent::getName();
     }

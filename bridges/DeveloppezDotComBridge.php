@@ -200,7 +200,7 @@ class DeveloppezDotComBridge extends FeedExpander
 
         // Now we will attach video url in item
         $videosUrl = $this->getAllVideoUrl($articleHTMLContent);
-        if (!empty($videosUrl)) {
+        if ($videosUrl !== []) {
             $item['enclosures'] = array_merge($item['enclosures'], $videosUrl);
         }
 
@@ -319,11 +319,10 @@ class DeveloppezDotComBridge extends FeedExpander
         if (!empty($decodedTxt)) {
             // We manage to decode the text, so we take the decoded version
             return $this->formatParagraph($decodedTxt);
-        } else {
-            // Otherwise we take the non decoded version and hope it will
-            // be displayed not too ugly in the fulltext content
-            return $this->formatParagraph($pTxt);
         }
+        // Otherwise we take the non decoded version and hope it will
+        // be displayed not too ugly in the fulltext content
+        return $this->formatParagraph($pTxt);
     }
 
     /**

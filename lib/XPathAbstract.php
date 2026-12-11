@@ -343,6 +343,7 @@ abstract class XPathAbstract extends BridgeAbstract
             case 'raw_content':
                 return $this->getSettingUseRawItemContent();
         }
+        return null;
     }
 
     /**
@@ -366,6 +367,7 @@ abstract class XPathAbstract extends BridgeAbstract
         if (count($title) === 1) {
             return $this->fixEncoding($this->getItemValueOrNodeValue($title));
         }
+        return null;
     }
 
     /**
@@ -379,6 +381,7 @@ abstract class XPathAbstract extends BridgeAbstract
         if (count($icon) === 1) {
             return $this->cleanMediaUrl($this->getItemValueOrNodeValue($icon));
         }
+        return null;
     }
 
     /**
@@ -436,7 +439,7 @@ abstract class XPathAbstract extends BridgeAbstract
                 $typedResult = @$xpath->evaluate($expression, $entry);
                 if (
                     $typedResult === false || ($typedResult instanceof \DOMNodeList && count($typedResult) === 0)
-                    || (is_string($typedResult) && strlen(trim($typedResult)) === 0)
+                    || (is_string($typedResult) && (string) trim($typedResult) === '')
                 ) {
                     continue;
                 }
@@ -524,7 +527,7 @@ abstract class XPathAbstract extends BridgeAbstract
      */
     protected function formatItemUri($value)
     {
-        if (strlen($value) === 0) {
+        if ((string) $value === '') {
             return '';
         }
         if (
@@ -590,14 +593,14 @@ abstract class XPathAbstract extends BridgeAbstract
     }
 
     /**
-     * @return string|void
+     * @return string|null
      */
     protected function cleanMediaUrl($mediaUrl)
     {
         $pattern = '~(?:http(?:s)?:)?[\/a-zA-Z0-9\-=_,\.\%]+\.(?:jpg|gif|png|jpeg|ico|mp3|webp){1}~i';
         $result = preg_match($pattern, $mediaUrl, $matches);
         if (1 !== $result) {
-            return;
+            return null;
         }
         return urljoin($this->feedUri, $matches[0]);
     }
@@ -616,13 +619,17 @@ abstract class XPathAbstract extends BridgeAbstract
 
         if ($typedResult instanceof \DOMElement) {
             return $returnXML ? ($typedResult->ownerDocument ?? $typedResult)->saveXML($typedResult) : $typedResult->nodeValue;
-        } elseif ($typedResult instanceof \DOMAttr) {
+        }
+        if ($typedResult instanceof \DOMAttr) {
             return $typedResult->value;
-        } elseif ($typedResult instanceof \DOMText) {
+        }
+        if ($typedResult instanceof \DOMText) {
             return $typedResult->wholeText;
-        } elseif (is_string($typedResult)) {
+        }
+        if (is_string($typedResult)) {
             return $typedResult;
-        } elseif (null === $typedResult) {
+        }
+        if (null === $typedResult) {
             return '';
         }
 

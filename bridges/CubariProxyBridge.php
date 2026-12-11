@@ -125,7 +125,7 @@ class CubariProxyBridge extends BridgeAbstract
     public function getName()
     {
         $name = parent::getName();
-        if (isset($this->title)) {
+        if ($this->title !== null) {
             $name .= ' - ' . $this->title;
         }
         return $name;

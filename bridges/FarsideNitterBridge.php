@@ -59,19 +59,18 @@ class FarsideNitterBridge extends FeedExpander
         } catch (\Exception $e) {
             if ($attempt >= self::MAX_RETRIES) {
                 throw $e;
-            } else {
-                $this->getRSS($attempt++);
             }
+            $this->getRSS($attempt++);
         }
     }
 
     protected function parseItem(array $item)
     {
         if ($this->getInput('noreply') && substr($item['title'], 0, 5) == 'R to ') {
-            return;
+            return null;
         }
         if ($this->getInput('noretweet') && substr($item['title'], 0, 6) == 'RT by ') {
-            return;
+            return null;
         }
         $item['title'] = truncate($item['title']);
         if (preg_match('/(\/status\/.+)/', $item['uri'], $matches) > 0) {
@@ -96,8 +95,7 @@ class FarsideNitterBridge extends FeedExpander
     {
         if ($this->getInput('linkbacktotwitter')) {
             return self::HOST . $this->getInput('username');
-        } else {
-            return self::URI . $this->getInput('username');
         }
+        return self::URI . $this->getInput('username');
     }
 }

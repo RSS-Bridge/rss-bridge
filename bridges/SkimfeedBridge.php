@@ -653,6 +653,7 @@ class SkimfeedBridge extends BridgeAbstract
 
             return urldecode($value);
         }
+        return null;
     }
 
     /**
@@ -800,11 +801,6 @@ EOD;
         if (!$title) {
             return false;
         }
-
-        if ($title->plaintext === 'Skimfeed V5.5 - Tech News') {
-            return true;
-        }
-
-        return false;
+        return $title->plaintext === 'Skimfeed V5.5 - Tech News';
     }
 }

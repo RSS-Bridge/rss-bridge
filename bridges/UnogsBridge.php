@@ -144,10 +144,8 @@ EOD;
         $feed = $this->getInput('feed');
         $country_code = '';
 
-        switch ($this->queriedContext) {
-            case 'Country':
-                $country_code = $this->getInput('country_code');
-                break;
+        if ($this->queriedContext == 'Country') {
+            $country_code = $this->getInput('country_code');
         }
 
         $limit = $this->getInput('limit') ?? 30;

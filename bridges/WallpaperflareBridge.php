@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 class WallpaperflareBridge extends XPathAbstract
 {
     const NAME = 'Wallpaperflare';
@@ -39,8 +41,7 @@ class WallpaperflareBridge extends XPathAbstract
     {
         if (!is_null($this->getInput('search'))) {
             return 'Wallpaperflare - ' . $this->getInput('search');
-        } else {
-            return 'Wallpaperflare';
         }
+        return 'Wallpaperflare';
     }
 }

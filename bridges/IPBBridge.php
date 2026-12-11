@@ -226,7 +226,8 @@ class IPBBridge extends FeedExpander
         // Do we have a previous page? (inactive means no)
         if (!is_null($html->find('li[class=ipsPagination_prev ipsPagination_inactive]', 0))) {
             return null; // No, or no more
-        } elseif (!is_null($html->find('li[class=ipsPagination_prev]', 0))) {
+        }
+        if (!is_null($html->find('li[class=ipsPagination_prev]', 0))) {
             return $html->find('.ipsPagination_prev a', 0)->href;
         }
 

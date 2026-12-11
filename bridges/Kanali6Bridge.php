@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 class Kanali6Bridge extends XPathAbstract
 {
     const NAME = 'Kanali6 Latest Podcasts';

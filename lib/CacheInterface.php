@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 interface CacheInterface
 {
     public function get(string $key, $default = null);

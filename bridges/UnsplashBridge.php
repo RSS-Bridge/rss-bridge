@@ -54,7 +54,7 @@ class UnsplashBridge extends BridgeAbstract
         $jpgQuality = $this->getInput('jpg_q');
 
         $url = 'https://unsplash.com/napi';
-        if (strlen($filteredUser) > 0) {
+        if ((string) $filteredUser !== '') {
             $url .= '/users/' . $filteredUser;
         }
         $url .= '/photos?page=1&per_page=' . $max;
@@ -110,10 +110,9 @@ class UnsplashBridge extends BridgeAbstract
     public function getName()
     {
         $filteredUser = $this->getInput('u') ?? '';
-        if (strlen($filteredUser) > 0) {
+        if ((string) $filteredUser !== '') {
             return $filteredUser . ' - ' . self::NAME;
-        } else {
-            return self::NAME;
         }
+        return self::NAME;
     }
 }

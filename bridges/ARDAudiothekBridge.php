@@ -70,7 +70,7 @@ class ARDAudiothekBridge extends BridgeAbstract
         date_default_timezone_set('Europe/Berlin');
 
         $pathComponents = explode('/', $path);
-        if (empty($pathComponents)) {
+        if ($pathComponents === []) {
             throwClientException('Path may not be empty');
         }
         if (count($pathComponents) < 2) {
@@ -78,7 +78,7 @@ class ARDAudiothekBridge extends BridgeAbstract
         } else {
             $lastKey = count($pathComponents) - 1;
             $showID = $pathComponents[$lastKey];
-            if (strlen($showID) === 0) {
+            if ((string) $showID === '') {
                 $showID = $pathComponents[$lastKey - 1];
             }
         }
@@ -95,13 +95,13 @@ class ARDAudiothekBridge extends BridgeAbstract
         $offset = 0;
         $numberOfElements = 1;
 
-        while ($answerLength != 0 && $offset < $numberOfElements && (is_null($limit) || $offset < $limit)) {
+        while ($answerLength !== 0 && $offset < $numberOfElements && (is_null($limit) || $offset < $limit)) {
             $json2 = getContents($url . '?offset=' . $offset);
             $data2 = Json::decode($json2, false);
             $processedJSON = $data2->data->programSet;
 
             $answerLength = count($processedJSON->items->nodes);
-            $offset = $offset + $answerLength;
+            $offset += $answerLength;
             $numberOfElements = $processedJSON->numberOfElements;
 
             foreach ($processedJSON->items->nodes as $audio) {
@@ -137,7 +137,7 @@ class ARDAudiothekBridge extends BridgeAbstract
         $this->icon = str_replace(self::IMAGEWIDTHPLACEHOLDER, self::IMAGEWIDTH, $processedJSON->image->url1X1);
         // add image file extension to URL so icon is shown in generated RSS feeds, see
         // https://github.com/RSS-Bridge/rss-bridge/blob/4aed05c7b678b5673386d61374bba13637d15487/formats/MrssFormat.php#L76
-        $this->icon = $this->icon . self::IMAGEEXTENSION;
+        $this->icon .= self::IMAGEEXTENSION;
 
         $this->items = array_slice($this->items, 0, $limit);
 

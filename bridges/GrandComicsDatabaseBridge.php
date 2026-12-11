@@ -29,7 +29,7 @@ class GrandComicsDatabaseBridge extends BridgeAbstract
         foreach ($list as $article) {
             // Skip empty rows
             $emptyRow = $article->find('td.empty_month');
-            if (count($emptyRow) != 0) {
+            if (count($emptyRow) !== 0) {
                 continue;
             }
 

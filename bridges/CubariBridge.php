@@ -21,18 +21,16 @@ class CubariBridge extends BridgeAbstract
     {
         if (!empty($this->mangaTitle)) {
             return $this->mangaTitle . ' - ' . self::NAME;
-        } else {
-            return self::NAME;
         }
+        return self::NAME;
     }
 
     public function getURI()
     {
         if ($this->getInput('gist') != '') {
             return self::URI . '/read/gist/' . $this->getEncodedGist();
-        } else {
-            return self::URI;
         }
+        return self::URI;
     }
 
     /**
@@ -72,10 +70,9 @@ class CubariBridge extends BridgeAbstract
             // raw or gist is first match.
             $unencoded = $matches[1] . $matches[2];
             return base64_encode($unencoded);
-        } else {
-            // todo: fix this
-            return '';
         }
+        // todo: fix this
+        return '';
     }
 
     private function getSanitizedHash($string)

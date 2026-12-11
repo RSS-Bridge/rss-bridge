@@ -27,7 +27,7 @@ class AtomFormat extends FormatAbstract
 
         $feedArray = $this->getFeed();
         foreach ($feedArray as $feedKey => $feedValue) {
-            if (in_array($feedKey, ['donationUri'])) {
+            if ($feedKey == 'donationUri') {
                 continue;
             }
             if ($feedKey === 'name') {

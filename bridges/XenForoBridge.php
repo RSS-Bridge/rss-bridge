@@ -54,9 +54,8 @@ class XenForoBridge extends BridgeAbstract
 
     public function getName()
     {
-        switch ($this->queriedContext) {
-            case self::CONTEXT_THREAD:
-                return $this->title . ' - ' . static::NAME;
+        if ($this->queriedContext == self::CONTEXT_THREAD) {
+            return $this->title . ' - ' . static::NAME;
         }
 
         return parent::getName();
@@ -64,9 +63,8 @@ class XenForoBridge extends BridgeAbstract
 
     public function getURI()
     {
-        switch ($this->queriedContext) {
-            case self::CONTEXT_THREAD:
-                return $this->threadurl;
+        if ($this->queriedContext == self::CONTEXT_THREAD) {
+            return $this->threadurl;
         }
 
         return parent::getURI();

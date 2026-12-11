@@ -35,7 +35,7 @@ class ZenodoBridge extends BridgeAbstract
             $raw_date = $element->find('small.text-muted', 0)->innertext;
             $clean_date = str_replace('Uploaded on ', '', $raw_date);
 
-            $content = $content . $raw_date;
+            $content .= $raw_date;
 
             $item['timestamp'] = $clean_date;
 

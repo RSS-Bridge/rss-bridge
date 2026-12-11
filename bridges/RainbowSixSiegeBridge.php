@@ -19,8 +19,8 @@ class RainbowSixSiegeBridge extends BridgeAbstract
     public function collectData(): void
     {
         $dlUrl = 'https://nimbus.ubisoft.com/api/v1/items?categoriesFilter=all';
-        $dlUrl = $dlUrl . '&limit=6&mediaFilter=all&skip=0&startIndex=0&tags=BR-rainbow-six%20GA-siege';
-        $dlUrl = $dlUrl . '&locale=en-us&fallbackLocale=en-us&environment=master';
+        $dlUrl .= '&limit=6&mediaFilter=all&skip=0&startIndex=0&tags=BR-rainbow-six%20GA-siege';
+        $dlUrl .= '&locale=en-us&fallbackLocale=en-us&environment=master';
         $jsonString = getContents($dlUrl, [
             'Authorization: ' . self::NIMBUS_API_KEY,
         ]);
@@ -33,7 +33,7 @@ class RainbowSixSiegeBridge extends BridgeAbstract
             $jsonItem = $json[$i];
 
             $uri = 'https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates';
-            $uri = $uri . $jsonItem['button']['buttonUrl'];
+            $uri .= $jsonItem['button']['buttonUrl'];
 
             $thumbnail = '<img src="' . $jsonItem['thumbnail']['url'] . '" alt="Thumbnail" />';
             $content = $thumbnail . '<br />' . markdownToHtml($jsonItem['content']);

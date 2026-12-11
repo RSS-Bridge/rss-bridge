@@ -257,7 +257,7 @@ HTML,
             }
 
             // If no content type is selected, this bridge does nothing, so we return an error
-            if (count($types) == 0) {
+            if (count($types) === 0) {
                 throwClientException('You must select at least one of the content type : Post, Stories or Tags !');
             }
             $typesText = $types[0] ?? '';
@@ -286,17 +286,16 @@ HTML,
             $params['context'] = 'Username';
             // Extract detected domain using the regex
             $domain = $matches[8] ?? $matches[4];
-            if ($domain == 'imgsed.com') {
+            if ($domain === 'imgsed.com') {
                 $params['u'] = $matches[10];
                 return $params;
-            } elseif ($domain == 'instagram.com') {
+            }
+            if ($domain === 'instagram.com') {
                 $params['u'] = $matches[5];
                 return $params;
-            } else {
-                return null;
             }
-        } else {
             return null;
         }
+        return null;
     }
 }

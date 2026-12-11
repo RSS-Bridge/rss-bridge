@@ -131,8 +131,7 @@ class MangaDexBridge extends BridgeAbstract
 
         switch ($this->queriedContext) {
             case 'Title Chapters':
-                preg_match(self::TITLE_REGEX, $this->getInput('url'), $matches)
-                or throwClientException('Invalid URL Parameter');
+                preg_match(self::TITLE_REGEX, $this->getInput('url'), $matches) || throwClientException('Invalid URL Parameter');
                 $this->feedURI = self::URI . 'title/' . $matches['uuid'];
                 $params['order[readableAt]'] = 'desc';
                 if (!$this->getInput('external')) {
@@ -266,8 +265,8 @@ class MangaDexBridge extends BridgeAbstract
                 }
             }
             $item['content'] = 'Groups: ' .
-                             (empty($groups) ? 'No Group' : implode(', ', $groups));
-            if (!empty($users)) {
+                             ($groups === [] ? 'No Group' : implode(', ', $groups));
+            if ($users !== []) {
                 $item['content'] .= '<br>Other Users: ' . implode(', ', $users);
             }
 

@@ -195,7 +195,7 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
                 return html_entity_decode($html->find('meta[property="og:title"]', 0)->content, ENT_QUOTES, 'UTF-8');
             } catch (\Exception $e) {
                 if ((int)$e->getCode() === 404) {
-                    throw new \Exception('Error: NHK World-Japan show was not found.  Not all shows are available in all languages.', 404);
+                    throw new \Exception('Error: NHK World-Japan show was not found.  Not all shows are available in all languages.', 404, $e);
                 }
                 throw $e;
             }

@@ -72,7 +72,7 @@ class GameBananaBridge extends BridgeAbstract
 
             $item['enclosures'] = [];
             foreach ($element[4] as $file) { // Place mod downloads in enclosures
-                array_push($item['enclosures'], 'https://files.gamebanana.com/mods/' . $file['_sFile']);
+                $item['enclosures'][] = 'https://files.gamebanana.com/mods/' . $file['_sFile'];
             }
 
             // Get screenshots from element[3]
@@ -107,7 +107,7 @@ class GameBananaBridge extends BridgeAbstract
     public function getName()
     {
         $name = parent::getName();
-        if (isset($this->title)) {
+        if ($this->title !== null) {
             $name .= " - $this->title";
         }
         return $name;

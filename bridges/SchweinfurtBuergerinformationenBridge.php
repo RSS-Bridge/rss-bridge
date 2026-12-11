@@ -96,7 +96,7 @@ class SchweinfurtBuergerinformationenBridge extends BridgeAbstract
 
         // If there's a teaser, make it more eye-catching,
         // so that it is clear, that this is not part of the actual content.
-        if (strlen(trim($teaser)) > 0) {
+        if ((string) trim($teaser) !== '') {
             $content = '<i><strong>' . $teaser . '</strong></i>' . $content;
         }
 

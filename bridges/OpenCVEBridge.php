@@ -132,7 +132,7 @@ class OpenCVEBridge extends BridgeAbstract
             $query = [];
             foreach ($params as $param) {
                 [$key, $value] = explode(':', $param);
-                if ($key == 'title') {
+                if ($key === 'title') {
                     $queryName = $value;
                 } else {
                     $query[$key] = $value;
@@ -341,7 +341,7 @@ class OpenCVEBridge extends BridgeAbstract
 
         for ($i = 1; $i < count($parts); $i++) {
             $component = explode(':', $parts[$i]);
-            if (count($component) == 2) {
+            if (count($component) === 2) {
                 $vectorComponents[$component[0]] = $component[1];
             }
         }
@@ -399,7 +399,7 @@ class OpenCVEBridge extends BridgeAbstract
 
         foreach ($parts as $part) {
             $component = explode(':', $part);
-            if (count($component) == 2) {
+            if (count($component) === 2) {
                 $vectorComponents[$component[0]] = $component[1];
             }
         }
@@ -485,7 +485,7 @@ class OpenCVEBridge extends BridgeAbstract
 
         for ($i = 1; $i < count($parts); $i++) {
             $component = explode(':', $parts[$i]);
-            if (count($component) == 2) {
+            if (count($component) === 2) {
                 $vectorComponents[$component[0]] = $component[1];
             }
         }
@@ -553,14 +553,14 @@ class OpenCVEBridge extends BridgeAbstract
 
     private function getVendors($datum)
     {
-        if (count((array)$datum->vendors) == 0) {
+        if (count((array)$datum->vendors) === 0) {
             return '';
         }
 
         $vendor_data = [];
         foreach ($datum->vendors as $vendor_str) {
             $pieces = explode('$PRODUCT$', $vendor_str);
-            if (count($pieces) == 1) {
+            if (count($pieces) === 1) {
                 $vendor = $pieces[0];
                 if (!array_key_exists($vendor, $vendor_data)) {
                     $vendor_data[$vendor] = [];
@@ -571,7 +571,7 @@ class OpenCVEBridge extends BridgeAbstract
                 if (!array_key_exists($vendor, $vendor_data)) {
                     $vendor_data[$vendor] = [];
                 }
-                array_push($vendor_data[$vendor], $product);
+                $vendor_data[$vendor][] = $product;
             }
         }
 

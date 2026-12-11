@@ -56,9 +56,8 @@ class AllocineFRBridge extends BridgeAbstract
             $category = $this->getInput('category');
             if (array_key_exists($category, $categories)) {
                 return static::URI . $this->getLastSeasonURI($categories[$category]);
-            } else {
-                throwClientException('Emission inconnue');
             }
+            throwClientException('Emission inconnue');
         }
 
         return parent::getURI();

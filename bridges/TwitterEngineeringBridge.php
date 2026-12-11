@@ -38,12 +38,12 @@ class TwitterEngineeringBridge extends FeedExpander
 
         $item['content'] = $article_body;
         $item['timestamp'] = strtotime($dom->find('span.b02-blog-post-no-masthead__date', 0)->innertext);
-        $item['categories'] = self::getCategoriesFromTags($dom);
+        $item['categories'] = $this->getCategoriesFromTags($dom);
 
         return $item;
     }
 
-    private static function getCategoriesFromTags($article_html): array
+    private function getCategoriesFromTags($article_html): array
     {
         $tags_list_items = [$article_html->find('.post__tags > ul > li')];
         $categories = [];

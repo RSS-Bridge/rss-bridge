@@ -37,7 +37,7 @@ class DagensNyheterDirektBridge extends BridgeAbstract
             }
 
             foreach ($article_content->find('p') as $p) {
-                $article_html = $article_html . $p;
+                $article_html .= $p;
             }
 
             $this->items[] = [

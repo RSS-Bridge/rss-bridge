@@ -218,7 +218,7 @@ final class FrontpageAction implements ActionInterface
                 ];
             }
 
-            if ($params) {
+            if ($params !== []) {
                 $form .= html_tag('i', 'i', $params) . "\n";
             } else {
                 $form .= html_tag('i', ' ', ['class' => 'no-info']) . "\n";

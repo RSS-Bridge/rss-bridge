@@ -157,7 +157,7 @@ class AssociatedPressNewsBridge extends BridgeAbstract
                         $promo['category'] ?? null,
                         $isCustom ? $screenCategory : null,
                     ])));
-                    if ($categories) {
+                    if ($categories !== []) {
                         $item['categories'] = $categories;
                     }
 
@@ -215,7 +215,7 @@ class AssociatedPressNewsBridge extends BridgeAbstract
                         $child->outertext = '';
                     }
                 }
-                $item['content'] = $item['content'] . $body->innertext;
+                $item['content'] .= $body->innertext;
             }
         }
 
@@ -223,7 +223,7 @@ class AssociatedPressNewsBridge extends BridgeAbstract
         if ($authorsDiv) {
             $nodes = $authorsDiv->find('a, span.Link');
             $names = array_map(fn($n) => $n->plaintext, $nodes);
-            if ($names) {
+            if ($names !== []) {
                 $item['author'] = implode(', ', $names);
             }
         }

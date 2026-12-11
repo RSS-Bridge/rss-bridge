@@ -33,10 +33,8 @@ class I4wifiBridge extends BridgeAbstract
         defaultLinkTo($html, static::URI);
 
         // Router
-        switch ($this->queriedContext) {
-            case 'Product news':
-                $this->collectNews($html);
-                break;
+        if ($this->queriedContext == 'Product news') {
+            $this->collectNews($html);
         }
     }
 
@@ -50,10 +48,8 @@ class I4wifiBridge extends BridgeAbstract
         $uri = static::URI;
 
         // URI Router
-        switch ($this->queriedContext) {
-            case 'Product news':
-                $uri .= '/';
-                break;
+        if ($this->queriedContext == 'Product news') {
+            $uri .= '/';
         }
 
         return $uri;
@@ -70,9 +66,7 @@ class I4wifiBridge extends BridgeAbstract
 
         $name .= ($this->queriedContext) ? ' - ' . $this->queriedContext : '';
 
-        switch ($this->queriedContext) {
-            case 'Product news':
-                break;
+        if ($this->queriedContext == 'Product news') {
         }
 
         return $name;

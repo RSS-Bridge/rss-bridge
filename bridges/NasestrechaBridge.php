@@ -33,10 +33,8 @@ class NasestrechaBridge extends BridgeAbstract
         defaultLinkTo($html, static::URI);
 
         // Router
-        switch ($this->queriedContext) {
-            case 'Articles, news and reviews from from construction and housing':
-                $this->collectNews($html);
-                break;
+        if ($this->queriedContext == 'Articles, news and reviews from from construction and housing') {
+            $this->collectNews($html);
         }
     }
 
@@ -50,10 +48,8 @@ class NasestrechaBridge extends BridgeAbstract
         $uri = static::URI;
 
         // URI Router
-        switch ($this->queriedContext) {
-            case 'Articles, news and reviews from from construction and housing':
-                $uri .= 'clanky/';
-                break;
+        if ($this->queriedContext == 'Articles, news and reviews from from construction and housing') {
+            $uri .= 'clanky/';
         }
 
         return $uri;
@@ -70,9 +66,7 @@ class NasestrechaBridge extends BridgeAbstract
 
         $name .= ($this->queriedContext) ? ' - ' . $this->queriedContext : '';
 
-        switch ($this->queriedContext) {
-            case 'Articles, news and reviews from from construction and housing':
-                break;
+        if ($this->queriedContext == 'Articles, news and reviews from from construction and housing') {
         }
 
         return $name;

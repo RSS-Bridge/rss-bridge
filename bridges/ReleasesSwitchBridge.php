@@ -1,8 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 // This bridge depends on Releases3DSBridge
 if (!class_exists('Releases3DSBridge')) {
-    include('Releases3DSBridge.php');
+    include(__DIR__ . '/Releases3DSBridge.php');
 }
 
 class ReleasesSwitchBridge extends Releases3DSBridge

@@ -412,7 +412,7 @@ class VkBridge extends BridgeAbstract
         }
 
         if (!is_null($pinned_post_item)) {
-            if (count($this->items) == 0) {
+            if (count($this->items) === 0) {
                 $this->items[] = $pinned_post_item;
             } elseif ($last_post_id < $pinned_post_item['post_id']) {
                 $this->items[] = $pinned_post_item;
@@ -425,14 +425,14 @@ class VkBridge extends BridgeAbstract
     {
         $onclick = $a->getAttribute('onclick');
         preg_match('/return showPhoto\(.+?({.*})/', $onclick, $preg_match_result);
-        if (count($preg_match_result) == 0) {
-            return;
+        if (count($preg_match_result) === 0) {
+            return null;
         }
 
         $arg = htmlspecialchars_decode(str_replace('queue:1', '"queue":1', $preg_match_result[1]));
         $data = json_decode($arg, true);
         if ($data == null) {
-            return;
+            return null;
         }
 
         $thumb = $data['temp']['base'] . $data['temp']['x_'][0];
@@ -454,9 +454,8 @@ class VkBridge extends BridgeAbstract
 
         if ($original) {
             return "<a href='$original'><img src='$thumb'></a>";
-        } else {
-            return backgroundToImg($a);
         }
+        return backgroundToImg($a);
     }
 
     private function getTitle($content)
@@ -464,7 +463,7 @@ class VkBridge extends BridgeAbstract
         $content = explode('<br>', $content)[0];
         $content = strip_tags($content);
         preg_match('/^[:\,"\w\ \p{L}\(\)\?#«»\-\–\—||&\.%\\₽\/+\;\!]+/mu', htmlspecialchars_decode($content), $result);
-        if (count($result) == 0) {
+        if (count($result) === 0) {
             return 'untitled';
         }
         return $result[0];
@@ -475,33 +474,32 @@ class VkBridge extends BridgeAbstract
         $accurateDateElement = $post->find('span.rel_date', 0);
         if ($accurateDateElement) {
             return $accurateDateElement->getAttribute('time');
-        } else {
-            $strdate = $post->find('time.PostHeaderSubtitle__item', 0)->plaintext ?? null;
-            if (!$strdate) {
-                return 0;
+        }
+        $strdate = $post->find('time.PostHeaderSubtitle__item', 0)->plaintext ?? null;
+        if (!$strdate) {
+            return 0;
+        }
+        $strdate = preg_replace('/[\x00-\x1F\x7F-\xFF]/', ' ', $strdate);
+
+        $date = date_parse($strdate);
+        if (!$date['year']) {
+            if (strstr($strdate, 'today') !== false) {
+                $strdate = date('d-m-Y') . ' ' . $strdate;
+            } elseif (strstr($strdate, 'yesterday ') !== false) {
+                $time = time() - 60 * 60 * 24;
+                $strdate = date('d-m-Y', $time) . ' ' . $strdate;
+            } elseif ($date['month'] && intval(date('m')) < $date['month']) {
+                $strdate = $strdate . ' ' . (date('Y') - 1);
+            } else {
+                $strdate = $strdate . ' ' . date('Y');
             }
-            $strdate = preg_replace('/[\x00-\x1F\x7F-\xFF]/', ' ', $strdate);
 
             $date = date_parse($strdate);
-            if (!$date['year']) {
-                if (strstr($strdate, 'today') !== false) {
-                    $strdate = date('d-m-Y') . ' ' . $strdate;
-                } elseif (strstr($strdate, 'yesterday ') !== false) {
-                    $time = time() - 60 * 60 * 24;
-                    $strdate = date('d-m-Y', $time) . ' ' . $strdate;
-                } elseif ($date['month'] && intval(date('m')) < $date['month']) {
-                    $strdate = $strdate . ' ' . (date('Y') - 1);
-                } else {
-                    $strdate = $strdate . ' ' . date('Y');
-                }
-
-                $date = date_parse($strdate);
-            } elseif ($date['hour'] === false) {
-                $date['hour'] = $date['minute'] = '00';
-            }
-            return strtotime($date['day'] . '-' . $date['month'] . '-' . $date['year'] . ' ' .
-                $date['hour'] . ':' . $date['minute']) - $this->tz;
+        } elseif ($date['hour'] === false) {
+            $date['hour'] = $date['minute'] = '00';
         }
+        return strtotime($date['day'] . '-' . $date['month'] . '-' . $date['year'] . ' ' .
+            $date['hour'] . ':' . $date['minute']) - $this->tz;
     }
 
     private function getContents()
@@ -535,6 +533,7 @@ class VkBridge extends BridgeAbstract
         }
 
         throwServerException('Too many redirects, while retreving content from VK');
+        return null;
     }
 
     protected function appendVideo($video_title, $video_link, $previewImg, &$content_suffix): void

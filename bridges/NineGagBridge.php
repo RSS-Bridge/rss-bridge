@@ -229,7 +229,7 @@ class NineGagBridge extends BridgeAbstract
     {
         if ($this->p === null) {
             $value = (int) $this->getInput('p');
-            $value = ($value < self::MIN_NBR_PAGE) ? self::MIN_NBR_PAGE : $value;
+            $value = max(self::MIN_NBR_PAGE, $value);
             $value = ($value > self::MAX_NBR_PAGE) ? self::MAX_NBR_PAGE : $value;
 
             $this->p = $value;
@@ -310,7 +310,7 @@ class NineGagBridge extends BridgeAbstract
             }
         }
 
-        $content = join('</div><div>', $contents);
+        $content = implode('</div><div>', $contents);
         $content = sprintf(
             '<%1$s>%2$s</%1$s>',
             'div',
@@ -325,20 +325,18 @@ class NineGagBridge extends BridgeAbstract
         $text = trim($text);
 
         if (preg_match('/^>\s(?<text>.*)/', $text, $matches)) {
-            $text = sprintf(
+            return sprintf(
                 '<%1$s>%2$s</%1$s>',
                 'blockquote',
                 $matches['text']
             );
-        } else {
-            $text = sprintf(
-                '<%1$s>%2$s</%1$s>',
-                'p',
-                $text
-            );
         }
 
-        return $text;
+        return sprintf(
+            '<%1$s>%2$s</%1$s>',
+            'p',
+            $text
+        );
     }
 
     protected static function getCategories($post)

@@ -110,7 +110,7 @@ class AtmoNouvelleAquitaineBridge extends BridgeAbstract
             $parts[] = "$label : $qualificatif";
         }
 
-        return $parts ? implode('; ', $parts) . '.' : '';
+        return $parts !== [] ? implode('; ', $parts) . '.' : '';
     }
 
     /**
@@ -166,7 +166,7 @@ class AtmoNouvelleAquitaineBridge extends BridgeAbstract
                 $taxonParts[] = "$taxonLabel : $taxonQualif";
             }
         }
-        if ($taxonParts) {
+        if ($taxonParts !== []) {
             $message .= ' Détail par pollen : ' . implode(', ', $taxonParts) . '.';
         }
 
@@ -212,7 +212,7 @@ class AtmoNouvelleAquitaineBridge extends BridgeAbstract
             $matches[$code] = $nom;
         }
 
-        if (!$matches) {
+        if ($matches === []) {
             throwServerException(
                 sprintf(
                     'Aucune commune de Nouvelle-Aquitaine ne correspond à "%s". Vérifiez l\'orthographe, ou précisez le code INSEE avec le format "Nom/Code".',

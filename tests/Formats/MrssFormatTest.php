@@ -6,6 +6,8 @@
  * http://www.rssboard.org/media-rss
  */
 
+declare(strict_types=1);
+
 namespace RssBridge\Tests\Formats;
 
 require_once __DIR__ . '/BaseFormatTest.php';

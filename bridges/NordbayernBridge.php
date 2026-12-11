@@ -113,7 +113,7 @@ class NordbayernBridge extends BridgeAbstract
     public function collectData(): void
     {
         $region = $this->getInput('region');
-        if ($region !== 'nurnberg' && $region !== 'fuerth' && $region !== 'erlangen') {
+        if (!in_array($region, ['nurnberg', 'fuerth', 'erlangen'], true)) {
             $region = 'region/' . $region;
         }
         $url = self::URI . '/' . $region;

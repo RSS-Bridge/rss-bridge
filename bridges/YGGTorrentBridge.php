@@ -112,10 +112,10 @@ class YGGTorrentBridge extends BridgeAbstract
 
         foreach ($results->find('tr') as $row) {
             $count++;
-            if ($count == 1) {
+            if ($count === 1) {
                 continue; // Skip table header
             }
-            if ($count == 22) {
+            if ($count === 22) {
                 break; // Stop processing after 21 items (20 + 1 table header)
             }
             $item = [];

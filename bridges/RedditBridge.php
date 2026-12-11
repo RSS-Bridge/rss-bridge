@@ -185,7 +185,7 @@ class RedditBridge extends BridgeAbstract
         $min_comments = $this->getInput('min_comments');
 
         foreach ($subreddits as $subreddit) {
-            $parameters = self::createSearchParameters($search, $flareInput, $subreddit, $user, $section, $time, $this->queriedContext);
+            $parameters = $this->createSearchParameters($search, $flareInput, $subreddit, $user, $section, $time, $this->queriedContext);
             $response = $this->getRedditClient()->search($parameters);
 
             $parsedJson = Json::decode($response->getBody(), false);
@@ -306,13 +306,13 @@ class RedditBridge extends BridgeAbstract
         usort($this->items, fn($a, $b): int => $b['timestamp'] <=> $a['timestamp']);
     }
 
-    private static function createSearchParameters($search, $flareInput, $subreddit, bool $user, $section, $time, $queriedContext): array
+    private function createSearchParameters($search, $flareInput, $subreddit, bool $user, $section, $time, $queriedContext): array
     {
         $keywords = '';
 
         if ($search) {
             $keywords = str_replace([',', ' '], ' ', $search);
-            $keywords = $keywords . ' ';
+            $keywords .= ' ';
         }
 
         if ($flareInput && $queriedContext == 'single') {
@@ -340,11 +340,11 @@ class RedditBridge extends BridgeAbstract
     {
         if ($this->queriedContext == 'single') {
             return 'Reddit r/' . $this->getInput('r');
-        } elseif ($this->queriedContext == 'user') {
-            return 'Reddit u/' . $this->getInput('u');
-        } else {
-            return self::NAME;
         }
+        if ($this->queriedContext == 'user') {
+            return 'Reddit u/' . $this->getInput('u');
+        }
+        return self::NAME;
     }
 
     private function urlEncodePathParts($link)
@@ -394,14 +394,14 @@ class RedditBridge extends BridgeAbstract
                 'context' => 'single',
                 'r' => $pathSegments[2],
             ];
-        } elseif ($pathSegments[1] == 'user') {
+        }
+        if ($pathSegments[1] == 'user') {
             return [
                 'context' => 'user',
                 'u' => $pathSegments[2],
             ];
-        } else {
-            return null;
         }
+        return null;
     }
 
     private function getRedditClient(): RedditClient

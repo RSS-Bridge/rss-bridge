@@ -74,6 +74,7 @@ class MotatosBridge extends BridgeAbstract
             case 'se':
                 return 'https://api.findify.io/v4/3ae86b36-a1bd-4442-a3d9-2af6845908e6/smart-collection/new-arrivals';
         }
+        return null;
     }
 
     public function collectData(): void

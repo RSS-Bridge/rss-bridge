@@ -30,7 +30,7 @@ class StravaBridge extends BridgeAbstract
 
         $dom = getSimpleHTMLDOM(self::URI . '/athletes/' . $athleteID);
         $scriptRegex = "/data-react-props='(.*?)'/";
-        preg_match($scriptRegex, $dom, $matches) or throwServerException('Could not find json');
+        preg_match($scriptRegex, $dom, $matches) || throwServerException('Could not find json');
         $jsonData = json_decode(html_entity_decode($matches[1]));
         $this->feedName = $jsonData->athlete->name . "'s Recent Activities";
         $this->iconURL = $jsonData->athlete->avatarUrl;
@@ -65,17 +65,15 @@ class StravaBridge extends BridgeAbstract
     {
         if (empty($this->feedName)) {
             return parent::getName();
-        } else {
-            return $this->feedName;
         }
+        return $this->feedName;
     }
 
     public function getIcon()
     {
         if (empty($this->iconURL)) {
             return parent::getIcon();
-        } else {
-            return $this->iconURL;
         }
+        return $this->iconURL;
     }
 }

@@ -233,10 +233,10 @@ EOD
 
                 // Set params to filter out replies and/or retweets
                 if ($hideReplies) {
-                    $params['query'] = $params['query'] . ' -is:reply';
+                    $params['query'] .= ' -is:reply';
                 }
                 if ($hideRetweets) {
-                    $params['query'] = $params['query'] . ' -is:retweet';
+                    $params['query'] .= ' -is:retweet';
                 }
 
                 $data = $this->makeApiCall('/tweets/search/recent', $authHeaders, $params);
@@ -287,13 +287,13 @@ EOD
         }
 
         // Extract Media data into array
-        isset($data->includes->media) ? $includesMedia = $data->includes->media : $includesMedia = null;
+        $includesMedia = $data->includes->media ?? null;
 
         // Extract additional Users data into array
-        isset($data->includes->users) ? $includesUsers = $data->includes->users : $includesUsers = null;
+        $includesUsers = $data->includes->users ?? null;
 
         // Extract additional Tweets data into array
-        isset($data->includes->tweets) ? $includesTweets = $data->includes->tweets : $includesTweets = null;
+        $includesTweets = $data->includes->tweets ?? null;
 
         // Extract main Tweets data into array
         $tweets = $data->data;
@@ -312,7 +312,7 @@ EOD
 
             // Set default params for API query
             $params = [
-                'ids'           => join(',', $includesTweetsIds),
+                'ids'           => implode(',', $includesTweetsIds),
                 'tweet.fields'  => 'entities,attachments',
                 'expansions'    => 'author_id,attachments.media_keys',
                 'media.fields'  => 'type,url,preview_image_url',
@@ -323,12 +323,12 @@ EOD
             $retweetedData = $this->makeApiCall('/tweets', $authHeaders, $params);
 
             // Extract retweets Media data into array
-            isset($retweetedData->includes->media) ? $retweetedMedia
-            = $retweetedData->includes->media : $retweetedMedia = null;
+            $retweetedMedia
+            = $retweetedData->includes->media ?? null;
 
             // Extract retweets additional Users data into array
-            isset($retweetedData->includes->users) ? $retweetedUsers
-            = $retweetedData->includes->users : $retweetedUsers = null;
+            $retweetedUsers
+            = $retweetedData->includes->users ?? null;
         }
 
         // Create output array with all required elements for each tweet
@@ -678,7 +678,7 @@ EXTERNAL;
             }
         }
         // If no matches found, check the retweet Media includes
-        if (empty($tweetMedia) && isset($retweetedMedia)) {
+        if ($tweetMedia === [] && isset($retweetedMedia)) {
             foreach ($retweetedMedia as $retweetedMedium) {
                 if (
                     in_array(

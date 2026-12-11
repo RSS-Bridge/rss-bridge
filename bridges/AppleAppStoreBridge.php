@@ -111,7 +111,7 @@ class AppleAppStoreBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (isset($this->name)) {
+        if ($this->name !== null) {
             return sprintf('%s - AppStore Updates', $this->name);
         }
 
@@ -148,7 +148,7 @@ class AppleAppStoreBridge extends BridgeAbstract
         try {
             $json = Json::decode($serializedServerData);
         } catch (\Exception $e) {
-            throw new \Exception(sprintf('Failed to parse serialized server data: %s', $e->getMessage()));
+            throw new \Exception(sprintf('Failed to parse serialized server data: %s', $e->getMessage()), $e->getCode(), $e);
         }
 
         if (!isset($json['data']) || empty($json['data'])) {
@@ -211,7 +211,7 @@ class AppleAppStoreBridge extends BridgeAbstract
             }
         }
 
-        if (empty($version_history)) {
+        if ($version_history === []) {
             $this->debugLog('No version history found');
         }
 

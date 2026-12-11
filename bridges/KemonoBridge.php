@@ -104,7 +104,7 @@ class KemonoBridge extends BridgeAbstract
     public function getName()
     {
         $name = parent::getName();
-        if (isset($this->author)) {
+        if ($this->author !== null) {
             $name .= ' - ' . $this->author;
         }
         return $name;

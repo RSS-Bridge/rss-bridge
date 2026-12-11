@@ -82,9 +82,8 @@ class BakaUpdatesMangaReleasesBridge extends BridgeAbstract
         if (@$this -> filterHTML($manga -> find('a', 0) -> href) != null) {
             preg_match('/id=([0-9]*)/', $this -> filterHTML($manga -> find('a', 0) -> href), $match);
             return $match[1];
-        } else {
-            return 0;
         }
+        return 0;
     }
 
     private function collectDataBySeries(): void

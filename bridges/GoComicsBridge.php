@@ -45,7 +45,7 @@ class GoComicsBridge extends BridgeAbstract
                     This is likely GoComics\' use of Bunny Shield blocking requests from this bridge.  Try reducing your feed update 
                     frequency, running your own RSS-Bridge instance, or hosting an instance from a different IP/location.
                     MSG
-                    , 403);
+                    , 403, $e);
             }
             throw $e;
         }

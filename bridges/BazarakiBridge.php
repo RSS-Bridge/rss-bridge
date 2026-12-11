@@ -127,13 +127,13 @@ class BazarakiBridge extends BridgeAbstract
             // Replace "Yesterday" with actual date
             $time = str_replace('Yesterday', date('Y-m-d', strtotime('-1 day')), $timeString);
             return date('Y-m-d H:i:s', strtotime($time));
-        } elseif (strpos($timeString, 'Today') !== false) {
+        }
+        if (strpos($timeString, 'Today') !== false) {
             // Replace "Today" with actual date
             $time = str_replace('Today', date('Y-m-d'), $timeString);
             return date('Y-m-d H:i:s', strtotime($time));
-        } else {
-            // For other formats, return as is and let strtotime handle it
-            return $timeString;
         }
+        // For other formats, return as is and let strtotime handle it
+        return $timeString;
     }
 }

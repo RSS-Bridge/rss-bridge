@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use Rector\CodeQuality\Rector\ClassMethod\InlineArrayReturnAssignRector;
+use Rector\CodeQuality\Rector\ClassMethod\LocallyCalledStaticMethodToNonStaticRector;
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\Array_\RemoveDuplicatedArrayKeyRector;
 use Rector\DeadCode\Rector\Assign\RemoveDoubleAssignRector;
@@ -85,10 +87,16 @@ return RectorConfig::configure()
         RemoveOverriddenAssignBeforeIfElseRector::class => [
             __DIR__ . '/bridges/ReutersBridge.php',
         ],
+        // appends with [] and reads the array in a heredoc
+        InlineArrayReturnAssignRector::class => [
+            __DIR__ . '/bridges/InternetArchiveBridge.php',
+        ],
         ReturnTypeFromReturnDirectArrayRector::class => [
             __DIR__ . '/lib',
         ],
+        LocallyCalledStaticMethodToNonStaticRector::class,
     ])
+    ->withPreparedSets(codeQuality: true)
     ->withBootstrapFiles([__DIR__ . '/lib/bootstrap.php'])
     ->withRules([
         // types
