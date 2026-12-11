@@ -71,7 +71,7 @@ class DeutscheWelleBridge extends FeedExpander
         $this->collectExpandableDatas($this->getInput('feed'));
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $parsedUri = parse_url($item['uri']);
         unset($parsedUri['query']);

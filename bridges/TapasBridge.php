@@ -43,7 +43,7 @@ class TapasBridge extends FeedExpander
         $this->collectExpandableDatas($this->getURI(), 10);
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
 //        $namespaces = $feedItem->getNamespaces(true);
 //        if (isset($namespaces['content'])) {

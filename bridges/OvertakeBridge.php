@@ -13,7 +13,7 @@ class OvertakeBridge extends FeedExpander
         $this->collectExpandableDatas('https://www.overtake.gg/ams/index.rss', 10);
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $articlePage = getSimpleHTMLDOMCached($item['uri']);
 

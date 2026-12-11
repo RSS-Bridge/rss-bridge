@@ -29,7 +29,7 @@ class MediapartBridge extends FeedExpander
         $this->collectExpandableDatas($url);
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $itemUrl = $item['uri'];
 

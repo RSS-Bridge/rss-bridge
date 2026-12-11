@@ -25,7 +25,7 @@ class UniverseTodayBridge extends FeedExpander
         $this->collectExpandableDatas(self::URI . 'rss.xml', (int)$this->getInput('limit'));
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $dom = getSimpleHTMLDOMCached($item['uri'], 7 * 24 * 60 * 60);
         $article_main = $dom->find('main > article', 0);
