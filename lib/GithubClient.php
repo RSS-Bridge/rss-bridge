@@ -30,7 +30,7 @@ class GithubClient
         $issues = $this->fetch(sprintf('/repos/%s/%s/issues?per_page=30', $owner, $repo));
 
         // Exclude pull requests
-        $issues = array_filter($issues, fn($issue) => ! isset($issue['pull_request']));
+        $issues = array_filter($issues, fn($issue): bool => ! isset($issue['pull_request']));
 
         return array_map([$this, 'map'], $issues);
     }

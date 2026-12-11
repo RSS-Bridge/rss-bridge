@@ -157,7 +157,7 @@ class MangaDexBridge extends BridgeAbstract
         }
 
         // Remove null keys
-        $params = array_filter($params, fn($v) => !empty($v));
+        $params = array_filter($params, fn($v): bool => !empty($v));
 
         $uri .= '?' . http_build_query($params);
 

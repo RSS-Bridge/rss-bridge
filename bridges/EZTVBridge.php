@@ -80,7 +80,7 @@ class EZTVBridge extends BridgeAbstract
                 $this->items[] = $this->getItemFromTorrent($torrent);
             }
         }
-        usort($this->items, fn($torrent1, $torrent2) => $torrent2['timestamp'] <=> $torrent1['timestamp']);
+        usort($this->items, fn($torrent1, $torrent2): int => $torrent2['timestamp'] <=> $torrent1['timestamp']);
     }
 
     protected function getEztvUri()

@@ -45,7 +45,7 @@ final class WordPressPluginUpdateBridge extends BridgeAbstract
             ];
         }
 
-        usort($this->items, fn($a, $b) => version_compare($b['title'], $a['title']));
+        usort($this->items, fn($a, $b): int => version_compare($b['title'], $a['title']));
     }
 
     /**

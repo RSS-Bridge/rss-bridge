@@ -70,8 +70,8 @@ class PresidenciaPTBridge extends BridgeAbstract
                     $item['uri'] = self::URI . $link->href;
                     $item['description'] = $element;
                     $item['timestamp'] = str_ireplace(
-                        array_map(fn($name) => ' de ' . $name . ' de ', self::PT_MONTH_NAMES),
-                        array_map(fn($num) => sprintf('-%02d-', $num), range(1, count(self::PT_MONTH_NAMES))),
+                        array_map(fn($name): string => ' de ' . $name . ' de ', self::PT_MONTH_NAMES),
+                        array_map(fn($num): string => sprintf('-%02d-', $num), range(1, count(self::PT_MONTH_NAMES))),
                         $edt
                     );
 

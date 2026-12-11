@@ -65,7 +65,7 @@ final class CurlHttpClient implements HttpClient
     public function request(string $url, array $config = []): Response
     {
         // Remove null values
-        $config = array_filter($config, fn ($value) => $value !== null);
+        $config = array_filter($config, fn ($value): bool => $value !== null);
 
         $ch = curl_init($url);
 

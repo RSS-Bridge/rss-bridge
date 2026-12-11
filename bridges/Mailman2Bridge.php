@@ -118,7 +118,7 @@ class Mailman2Bridge extends BridgeAbstract
             '/(\w+) <(.*) at (.*)>/' => '<a href="mailto:$2@$3">$1</a>', // emails
             '/(\*|\*\*|__)(.*?)\1/' => '<strong>\2</strong>', // bold
             // blockquotes
-            '/(.*)\s+((?:^>.*+\n)+)/m' => fn($regs) => sprintf(
+            '/(.*)\s+((?:^>.*+\n)+)/m' => fn($regs): string => sprintf(
                 '<details><summary>%s</summary><blockquote style="font-style:italic;">%s</blockquote></details>',
                 $regs[1],
                 preg_replace('/^>/m', '', $regs[2])

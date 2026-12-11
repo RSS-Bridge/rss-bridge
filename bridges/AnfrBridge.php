@@ -244,7 +244,7 @@ class AnfrBridge extends BridgeAbstract
             );
         }
 
-        usort($frequenciesByStation, static fn ($a, $b) => $b['lastUpdate'] <=> $a['lastUpdate']);
+        usort($frequenciesByStation, static fn ($a, $b): int => $b['lastUpdate'] <=> $a['lastUpdate']);
 
         foreach ($frequenciesByStation as $station) {
             $title = sprintf(

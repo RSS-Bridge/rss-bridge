@@ -73,7 +73,7 @@ class BugzillaBridge extends BridgeAbstract
         $this->collectComments($url . '/comment');
         $this->collectUpdates($url . '/history');
 
-        usort($this->items, fn($a, $b) => $b['timestamp'] <=> $a['timestamp']);
+        usort($this->items, fn($a, $b): int => $b['timestamp'] <=> $a['timestamp']);
 
         if ($this->getInput('limit') > 0) {
             $this->items = array_slice($this->items, 0, $this->getInput('limit'));

@@ -106,6 +106,6 @@ class KitsuBridge extends BridgeAbstract
             $this->items[] = $item;
         }
 
-        usort($this->items, fn($item1, $item2) => $item2['timestamp'] <=> $item1['timestamp']);
+        usort($this->items, fn($item1, $item2): int => $item2['timestamp'] <=> $item1['timestamp']);
     }
 }

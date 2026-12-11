@@ -91,8 +91,8 @@ class AtmoOccitanieBridge extends BridgeAbstract
 
         // Both arrays are a rolling window of daily codes ending on tomorrow's
         // forecast: last entry = tomorrow, the one before it = today.
-        usort($cityIqa, fn($a, $b) => $a['date'] <=> $b['date']);
-        usort($cityPollen, fn($a, $b) => $a['date'] <=> $b['date']);
+        usort($cityIqa, fn($a, $b): int => $a['date'] <=> $b['date']);
+        usort($cityPollen, fn($a, $b): int => $a['date'] <=> $b['date']);
 
         $airLegend = $this->readIndiceLegend($html, "Qualité de l'air");
         $pollenLegend = $this->readIndiceLegend($html, 'Prévision Pollens');

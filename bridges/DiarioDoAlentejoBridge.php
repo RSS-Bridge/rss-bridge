@@ -42,8 +42,8 @@ class DiarioDoAlentejoBridge extends BridgeAbstract
             $item['title'] = $item_link->innertext;
 
             $item['timestamp'] = str_ireplace(
-                array_map(fn($name) => ' ' . $name . ' ', self::PT_MONTH_NAMES),
-                array_map(fn($num) => sprintf('-%02d-', $num), range(1, count(self::PT_MONTH_NAMES))),
+                array_map(fn($name): string => ' ' . $name . ' ', self::PT_MONTH_NAMES),
+                array_map(fn($num): string => sprintf('-%02d-', $num), range(1, count(self::PT_MONTH_NAMES))),
                 $element->find('span.date', 0)->innertext
             );
 
