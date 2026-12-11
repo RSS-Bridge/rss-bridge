@@ -134,7 +134,7 @@ class FallGuysBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return self::buildNewsUri('');
     }

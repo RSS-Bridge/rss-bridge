@@ -474,7 +474,7 @@ class NintendoBridge extends XPathAbstract
         return 'https://www.nintendo.com/eu/media/images/01_website_elements/icons/favicon.ico';
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $category = $this->getInput('category');
         if ('all' === $category) {
