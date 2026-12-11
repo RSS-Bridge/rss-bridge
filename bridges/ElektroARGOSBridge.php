@@ -154,7 +154,7 @@ class ElektroARGOSBridge extends BridgeAbstract
      * @param object $html The HTML object.
      * @return void
      */
-    private function collectNews($html)
+    private function collectNews($html): void
     {
         // Check if page contains articles and split by class
         $articles = $html->find('.com-news-feature-prerex') or
@@ -183,7 +183,7 @@ class ElektroARGOSBridge extends BridgeAbstract
      * @param object $html The HTML object.
      * @return void
      */
-    private function collectEvents($html)
+    private function collectEvents($html): void
     {
         // Check if page contains articles and split by class
         $articles = $html->find('.com-news-common-prerex') or
@@ -219,7 +219,7 @@ class ElektroARGOSBridge extends BridgeAbstract
      * @param object $html The HTML object.
      * @return void
      */
-    private function collectTopic($html)
+    private function collectTopic($html): void
     {
         // Check if page contains articles and split by class
         $articles = $html->find('.com-news-common-prerex') or

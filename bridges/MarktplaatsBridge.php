@@ -237,7 +237,7 @@ class MarktplaatsBridge extends BridgeAbstract
      *
      * @return void
      */
-    private static function printArrayAsCode($array, $indent = 0)
+    private static function printArrayAsCode($array, $indent = 0): void
     {
         foreach ($array as $key => $value) {
             if (is_array($value)) {
