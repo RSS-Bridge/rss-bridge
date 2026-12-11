@@ -439,7 +439,7 @@ abstract class XPathAbstract extends BridgeAbstract
                 $typedResult = @$xpath->evaluate($expression, $entry);
                 if (
                     $typedResult === false || ($typedResult instanceof \DOMNodeList && count($typedResult) === 0)
-                    || (is_string($typedResult) && strlen(trim($typedResult)) === 0)
+                    || (is_string($typedResult) && (string) trim($typedResult) === '')
                 ) {
                     continue;
                 }
@@ -527,7 +527,7 @@ abstract class XPathAbstract extends BridgeAbstract
      */
     protected function formatItemUri($value)
     {
-        if (strlen($value) === 0) {
+        if ((string) $value === '') {
             return '';
         }
         if (
