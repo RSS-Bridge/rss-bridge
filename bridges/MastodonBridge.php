@@ -89,7 +89,7 @@ class MastodonBridge extends BridgeAbstract
         }
     }
 
-    protected function parseStatus($content)
+    protected function parseStatus(array $content)
     {
         $item = [];
         switch ($content['type']) {
@@ -162,7 +162,7 @@ class MastodonBridge extends BridgeAbstract
         return $item;
     }
 
-    protected function parseObject($object, $item)
+    protected function parseObject($object, array $item)
     {
         // If object is a link to another object, fetch it
         if (is_string($object)) {

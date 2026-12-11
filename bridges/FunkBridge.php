@@ -44,7 +44,7 @@ class FunkBridge extends BridgeAbstract
         }
     }
 
-    private function collectArticle($element): array
+    private function collectArticle(array $element): array
     {
         $item = [];
         $item['uri'] = static::URI . 'channel/' . $element['channelAlias'] . '/' . $element['alias'];

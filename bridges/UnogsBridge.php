@@ -114,7 +114,7 @@ class UnogsBridge extends BridgeAbstract
         return $image_link;
     }
 
-    private function handleData($data): void
+    private function handleData(array $data): void
     {
         $item = [];
         $item['title'] = $data['title'] . ' - ' . $data['year'];

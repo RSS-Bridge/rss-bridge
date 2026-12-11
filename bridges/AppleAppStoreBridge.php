@@ -159,7 +159,7 @@ class AppleAppStoreBridge extends BridgeAbstract
         return $json['data'][0]['data'] ?? $json['data'][0];
     }
 
-    private function extractAppDetails($data): array
+    private function extractAppDetails(array $data): array
     {
         if (isset($data['lockup'])) {
             $this->name = $data['lockup']['title'] ?? null;
@@ -188,7 +188,7 @@ class AppleAppStoreBridge extends BridgeAbstract
         return [$this->name, 'Unknown Developer'];
     }
 
-    private function getVersionHistory($data): array
+    private function getVersionHistory(array $data): array
     {
         $this->debugLog('Extracting version history from serialized server data');
 

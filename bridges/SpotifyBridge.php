@@ -257,7 +257,7 @@ class SpotifyBridge extends BridgeAbstract
         return $entries;
     }
 
-    private function getAlbumData($album): array
+    private function getAlbumData(array $album): array
     {
         $item = [];
         $item['title'] = $album['name'];
@@ -272,7 +272,7 @@ class SpotifyBridge extends BridgeAbstract
         return $item;
     }
 
-    private function getTrackData($track): array
+    private function getTrackData(array $track): array
     {
         $item = [];
         $item['title'] = $track['track']['name'];
@@ -284,7 +284,7 @@ class SpotifyBridge extends BridgeAbstract
         return $item;
     }
 
-    private function getEpisodeData($episode): array
+    private function getEpisodeData(array $episode): array
     {
         $item = [];
         $item['title'] = $episode['name'];
@@ -300,7 +300,7 @@ class SpotifyBridge extends BridgeAbstract
         return $item;
     }
 
-    private function getDate($entry)
+    private function getDate(array $entry)
     {
         if (isset($entry['type'])) {
             $type = 'release_date';

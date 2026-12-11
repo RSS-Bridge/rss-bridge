@@ -57,7 +57,7 @@ class TarnkappeBridge extends FeedExpander
         return $item;
     }
 
-    private function addArticleToItem($item, $article)
+    private function addArticleToItem(array $item, $article)
     {
         $item['content'] = $article->find('a.image-header', 0);
 

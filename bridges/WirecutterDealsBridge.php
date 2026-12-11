@@ -53,7 +53,7 @@ class WirecutterDealsBridge extends BridgeAbstract
         EOD;
     }
 
-    private function jsonToHtml($node): string
+    private function jsonToHtml(array $node): string
     {
         if ($node['type'] == 'text') {
             return htmlspecialchars($node['data'], ENT_QUOTES, 'UTF-8');

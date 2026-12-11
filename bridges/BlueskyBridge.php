@@ -89,7 +89,7 @@ class BlueskyBridge extends BridgeAbstract
         return parent::getDescription();
     }
 
-    private function parseExternal($external, $did): string
+    private function parseExternal(array $external, $did): string
     {
         $description = '';
         $externalUri = $external['uri'];
@@ -112,7 +112,7 @@ class BlueskyBridge extends BridgeAbstract
         return $description;
     }
 
-    private function textToDescription($record)
+    private function textToDescription(array $record)
     {
         if (isset($record['value'])) {
             $record = $record['value'];
@@ -538,7 +538,7 @@ class BlueskyBridge extends BridgeAbstract
     }
 
     //used if handle verification fails, fallsback to displayName or DID depending on context.
-    private function fallbackAuthor($author, $reason)
+    private function fallbackAuthor(array $author, $reason)
     {
         if ($author['handle'] === 'handle.invalid') {
             switch ($reason) {
@@ -552,7 +552,7 @@ class BlueskyBridge extends BridgeAbstract
         return $author['handle'];
     }
 
-    private function generateVerboseTitle($post): string
+    private function generateVerboseTitle(array $post): string
     {
         //use "Post by A, replying to B, quoting C" instead of post contents
         $title = '';

@@ -187,7 +187,7 @@ HTML;
         return $this->getApi($endpoint, $parameters);
     }
 
-    private function getApi($endpoint, $parameters)
+    private function getApi($endpoint, array $parameters)
     {
         $parameters['client_id'] = $this->getClientID();
         $url = $this->buildApiUrl($endpoint, $parameters);

@@ -80,7 +80,7 @@ class ZeitBridge extends FeedExpander
         return $item;
     }
 
-    private function parseArticle($item, $article)
+    private function parseArticle(array $item, $article)
     {
         $article = $article->find('main', 0);
 
