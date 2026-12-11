@@ -128,7 +128,7 @@ class InvidiousHTMLBridge extends BridgeAbstract
         return 'https://' . $this->getInput('invidious') . $img->src;
     }
 
-    private function findVideoChannelName($html)
+    private function findVideoChannelName(\simple_html_dom $html)
     {
         $span = $html->find('span.channel-name', 0);
         return $span->innertext;

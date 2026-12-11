@@ -79,7 +79,7 @@ class AmazonPriceTrackerBridge extends BridgeAbstract
      * Scrapes the product title from the html page
      * returns the default title if scraping fails
      */
-    private function getTitle($html)
+    private function getTitle(\simple_html_dom $html)
     {
         $titleTag = $html->find('#productTitle', 0);
 
@@ -119,7 +119,7 @@ class AmazonPriceTrackerBridge extends BridgeAbstract
     /**
      * Returns a generated image tag for the product
      */
-    private function getImage($html): string
+    private function getImage(\simple_html_dom $html): string
     {
         $image = 'https://placekitten.com/200/300';
         $imageSrc = $html->find('#main-image-container img', 0);
@@ -145,7 +145,7 @@ EOT;
         return getSimpleHTMLDOM($uri);
     }
 
-    private function scrapePriceTwister($html): ?array
+    private function scrapePriceTwister(\simple_html_dom $html): ?array
     {
         $json = $html->find('.twister-plus-buying-options-price-data', 0);
         if ($json == null) {
@@ -166,7 +166,7 @@ EOT;
         return null;
     }
 
-    private function scrapePriceGeneric($html): array
+    private function scrapePriceGeneric(\simple_html_dom $html): array
     {
         $default = [
             'price'         => null,

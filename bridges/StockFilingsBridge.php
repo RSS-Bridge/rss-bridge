@@ -37,7 +37,7 @@ class StockFilingsBridge extends FeedExpander
     /**
      * Returns the Company Name
      */
-    private function getRssFeed($html)
+    private function getRssFeed(\simple_html_dom $html)
     {
         $links = $html->find('#contentDiv a');
 
