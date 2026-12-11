@@ -194,7 +194,7 @@ class MarktplaatsBridge extends BridgeAbstract
     /**
      * Method can be used to scrape the subcategories from marktplaats
      */
-    private static function scrapeSubCategories()
+    private static function scrapeSubCategories(): array
     {
         $main = [];
         $main['Select a category'] = '';

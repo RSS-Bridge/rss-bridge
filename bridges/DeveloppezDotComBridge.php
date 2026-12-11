@@ -360,7 +360,7 @@ class DeveloppezDotComBridge extends FeedExpander
     /**
      * Retrieve all video url in the article
      */
-    private function getAllVideoUrl($item)
+    private function getAllVideoUrl($item): array
     {
         // Array of video url
         $url = [];

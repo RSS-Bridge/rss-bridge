@@ -247,7 +247,7 @@ class BandcampBridge extends BridgeAbstract
         ];
     }
 
-    private function buildTralbumItem($tralbum_data)
+    private function buildTralbumItem($tralbum_data): array
     {
         $band_data = $tralbum_data->band;
 

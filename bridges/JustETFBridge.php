@@ -141,7 +141,7 @@ class JustETFBridge extends BridgeAbstract
         return date_format($df, 'U');
     }
 
-    private function extractImages($article)
+    private function extractImages($article): array
     {
         // Notice: We can have zero or more images (though it should mostly be 1)
         $elements = $article->find('img');

@@ -46,7 +46,7 @@ class SchweinfurtBuergerinformationenBridge extends BridgeAbstract
         }
     }
 
-    private function getArticleIDsFromPage($page)
+    private function getArticleIDsFromPage($page): array
     {
         $url = sprintf(self::URI . '?art_pager=%d', $page);
         $html = getSimpleHTMLDOMCached($url, self::INDEX_CACHE_TIMEOUT);
@@ -66,7 +66,7 @@ class SchweinfurtBuergerinformationenBridge extends BridgeAbstract
         return $articleIDs;
     }
 
-    private function generateItemFromArticle($id)
+    private function generateItemFromArticle($id): array
     {
         $url = sprintf(self::ARTICLE_URI, $id);
         $html = getSimpleHTMLDOMCached($url, self::ARTICLE_CACHE_TIMEOUT);

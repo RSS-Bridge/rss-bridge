@@ -74,7 +74,7 @@ class NurembergerNachrichtenBridge extends BridgeAbstract
         }
     }
 
-    private function parseArticle($article, $link)
+    private function parseArticle($article, $link): array
     {
         $item = [];
         defaultLinkTo($article, self::URI);

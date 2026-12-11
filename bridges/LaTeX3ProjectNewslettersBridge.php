@@ -19,7 +19,7 @@ class LaTeX3ProjectNewslettersBridge extends BridgeAbstract
         }
     }
 
-    private function collectArticle($element)
+    private function collectArticle($element): array
     {
         $item = [];
         $item['uri'] = static::URI . $element->find('td', 1)->find('a', 0)->href;

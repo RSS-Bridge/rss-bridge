@@ -125,7 +125,7 @@ EOD;
         return $item;
     }
 
-    private function getFeatureContents(&$html)
+    private function getFeatureContents(&$html): array
     {
         $items = [];
         foreach ($html->getElementsByTagName('h3') as $title) {
@@ -263,7 +263,7 @@ EOD;
         return $items;
     }
 
-    private function getBriefItems(&$html)
+    private function getBriefItems(&$html): array
     {
         $items = [];
         $cats = ['','',''];

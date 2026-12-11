@@ -188,7 +188,7 @@ EOT;
         return null;
     }
 
-    private function scrapePriceGeneric($html)
+    private function scrapePriceGeneric($html): array
     {
         $default = [
             'price'         => null,

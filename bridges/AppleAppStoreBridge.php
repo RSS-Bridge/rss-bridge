@@ -188,7 +188,7 @@ class AppleAppStoreBridge extends BridgeAbstract
         return [$this->name, 'Unknown Developer'];
     }
 
-    private function getVersionHistory($data)
+    private function getVersionHistory($data): array
     {
         $this->debugLog('Extracting version history from serialized server data');
 

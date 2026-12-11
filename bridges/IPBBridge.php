@@ -283,7 +283,7 @@ class IPBBridge extends FeedExpander
     }
 
     /** Returns all images from the provide HTML DOM */
-    private function findImages($html)
+    private function findImages($html): array
     {
         $images = [];
 
