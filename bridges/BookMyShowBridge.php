@@ -1312,7 +1312,7 @@ EOT;
         return self::URI . '/movies/' . $eventGroup['EventURLTitle'] . '/' . $eventGroup['EventCode'];
     }
 
-    private function generateMoviesData($eventGroup)
+    private function generateMoviesData($eventGroup): array
     {
         // Additional data picked up from the first Child Event
         $data = $eventGroup['ChildEvents'][0];
@@ -1440,7 +1440,7 @@ EOT;
      * @param  string $city City Code
      * @return array list of headers
      */
-    private function makeHeaders($city)
+    private function makeHeaders($city): array
     {
         $uniqid = uniqid();
         $rgn = urlencode("|Code=$city|");

@@ -238,7 +238,7 @@ class FlickrBridge extends BridgeAbstract
         return $photo_models;
     }
 
-    private function extractEnclosures($model)
+    private function extractEnclosures($model): array
     {
         $areas = [];
 

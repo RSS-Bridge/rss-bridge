@@ -332,7 +332,7 @@ class LeBonCoinBridge extends BridgeAbstract
 
     public static $LBC_API_KEY = 'ba0c2dad52b3ec';
 
-    private function getRange($field, $range_min, $range_max)
+    private function getRange($field, $range_min, $range_max): array
     {
         if (
             !is_null($range_min)

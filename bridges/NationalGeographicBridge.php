@@ -259,7 +259,7 @@ EOD;
         return $wrapper;
     }
 
-    private function getFullArticle($uri)
+    private function getFullArticle($uri): array
     {
         $html = getContents($uri);
 
