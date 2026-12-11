@@ -652,7 +652,7 @@ class GithubTrendingBridge extends BridgeAbstract
             $queryParams['spoken_language_code'] = trim($spokenLanguage);
         }
 
-        if (!empty($queryParams)) {
+        if ($queryParams !== []) {
             $url .= '?' . http_build_query($queryParams);
         }
 

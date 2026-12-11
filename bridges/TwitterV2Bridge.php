@@ -678,7 +678,7 @@ EXTERNAL;
             }
         }
         // If no matches found, check the retweet Media includes
-        if (empty($tweetMedia) && isset($retweetedMedia)) {
+        if ($tweetMedia === [] && isset($retweetedMedia)) {
             foreach ($retweetedMedia as $retweetedMedium) {
                 if (
                     in_array(

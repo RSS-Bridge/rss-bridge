@@ -313,7 +313,7 @@ abstract class BridgeAbstract
         $contexts = $this->getParameters();
 
         if (
-            empty($contexts)
+            $contexts === []
             && preg_match($regex, $url, $urlMatches) > 0
             && preg_match($regex, static::URI, $bridgeUriMatches) > 0
             && $urlMatches[3] === $bridgeUriMatches[3]

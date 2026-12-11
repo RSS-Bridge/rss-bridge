@@ -151,7 +151,7 @@ class AnidexBridge extends BridgeAbstract
                 $results[] = $link->href;
             }
         }
-        if (empty($results) && empty($this->getInput('q'))) {
+        if ($results === [] && empty($this->getInput('q'))) {
             throwServerException('No results from Anidex: ' . $search_url);
         }
 
