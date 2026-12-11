@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 class AnthropicNewsBridge extends XPathAbstract
 {
     const NAME = 'Anthropic News';

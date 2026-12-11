@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 class FliegermagazinBridge extends XPathAbstract
 {
     const NAME = 'fliegermagazin';
