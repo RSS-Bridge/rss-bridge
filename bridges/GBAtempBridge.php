@@ -47,7 +47,7 @@ class GBAtempBridge extends BridgeAbstract
                     $time = $this->findItemDate($content);
                     $intro = '<p><b>' . ($content->find('div#review_introduction', 0)->plaintext) . '</b></p>';
                     $review = $content->find('div#review_main', 0)->innertext;
-                    $content = $this->cleanupPostContent($intro . $review, self::URI);
+                    $content = $this->cleanupPostContent($intro . $review);
                     $this->items[] = $this->buildItem($url, $title, $author, $time, $img, $content);
                     unset($reviewItem); // Free up memory
                 }
@@ -87,7 +87,7 @@ class GBAtempBridge extends BridgeAbstract
         if (!$var) {
             $var = $html->find('div.message-userContent article.message-body', 0);
         }
-        return $this->cleanupPostContent($var->innertext, $site_url);
+        return $this->cleanupPostContent($var->innertext);
     }
 
     private function buildItem($uri, $title, $author, $timestamp, $thumbnail, $content)
@@ -111,7 +111,7 @@ class GBAtempBridge extends BridgeAbstract
         return trim(mb_decode_numericentity($text, $convmap, 'UTF-8'));
     }
 
-    private function cleanupPostContent($content, $site_url)
+    private function cleanupPostContent($content)
     {
         $content = defaultLinkTo($content, self::URI);
         $content = stripWithDelimiters($content, '<script', '</script>');

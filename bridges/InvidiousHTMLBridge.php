@@ -76,7 +76,7 @@ class InvidiousHTMLBridge extends BridgeAbstract
     {
         $this->video_info['id']            = $this->findVideoID($yt_item);
         $this->video_info['title']         = $this->findVideoTitle($yt_item);
-        $this->video_info['description']   = $this->findVideoDescription($yt_item);
+        $this->video_info['description']   = $this->findVideoDescription();
         $this->video_info['thumbnail_uri'] = $this->findVideoThumbnailURI($yt_item);
         $this->video_info['date-uploaded'] = $this->findVideoUploadDate($yt_item);
 
@@ -111,14 +111,12 @@ class InvidiousHTMLBridge extends BridgeAbstract
         return $p->innertext;
     }
 
-    private function findVideoDescription($yt_item)
+    private function findVideoDescription()
     {
         if (!$this->getInput('includedescription')) {
             return '';
         }
-
         $url = 'https://' . $this->getInput('invidious') . '/watch?v=' . $this->video_info['id'];
-
         $html = getSimpleHTMLDOMCached($url);
         $document_wrapper = $html->getElementById('descriptionWrapper');
         return $document_wrapper->innertext;
