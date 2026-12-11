@@ -34,7 +34,8 @@
     },
     "require-dev": {
         "phpunit/phpunit": "^9",
-        "squizlabs/php_codesniffer": "^4"
+        "squizlabs/php_codesniffer": "^4",
+        "rector/rector": "^2.0"
     },
     "suggest": {
         "php-webdriver/webdriver": "Required for Selenium usage",
