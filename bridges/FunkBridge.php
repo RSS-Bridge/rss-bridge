@@ -46,17 +46,17 @@ class FunkBridge extends BridgeAbstract
 
     private function collectArticle($element): array
     {
-        $item = [];
-        $item['uri'] = static::URI . 'channel/' . $element['channelAlias'] . '/' . $element['alias'];
-        $item['title'] = $element['title'];
-        $item['timestamp'] = $element['publicationDate'];
-        $item['author'] = str_replace('-' . $element['channelId'], '', $element['channelAlias']);
-        $item['content'] = $element['shortDescription'];
-        $item['enclosures'] = [
-            'https://www.funk.net/api/v4.0/thumbnails/' . $element['imageLandscape']
+        return [
+            'uri' => static::URI . 'channel/' . $element['channelAlias'] . '/' . $element['alias'],
+            'title' => $element['title'],
+            'timestamp' => $element['publicationDate'],
+            'author' => str_replace('-' . $element['channelId'], '', $element['channelAlias']),
+            'content' => $element['shortDescription'],
+            'enclosures' => [
+                'https://www.funk.net/api/v4.0/thumbnails/' . $element['imageLandscape']
+            ],
+            'uid' => $element['entityId'],
         ];
-        $item['uid'] = $element['entityId'];
-        return $item;
     }
 
     public function detectParameters($url)
