@@ -291,7 +291,7 @@ class OpenCVEBridge extends BridgeAbstract
         return '<div class="labels-row">' . $cvss4 . $cvss31 . $cvss3 . $cvss2 . '</div>';
     }
 
-    private function formatCVSSLabel($score, $version, $critical_thr, $high_thr, $medium_thr)
+    private function formatCVSSLabel($score, $version, $critical_thr, $high_thr, $medium_thr): string
     {
         $text = 'n/a';
         $class = 'cvss-na-color';

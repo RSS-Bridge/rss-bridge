@@ -203,7 +203,7 @@ HTML;
         }
     }
 
-    private function getTrackList($tracks)
+    private function getTrackList($tracks): string
     {
         $trackids = '';
 

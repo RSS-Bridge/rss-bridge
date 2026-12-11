@@ -44,7 +44,7 @@ class SteamCommunityBridge extends BridgeAbstract
     {
         $category = $this->getInput('category');
 
-        if (is_null('i') || is_null($category)) {
+        if (is_null($category)) {
             return self::NAME;
         }
 

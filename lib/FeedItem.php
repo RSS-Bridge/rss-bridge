@@ -193,13 +193,12 @@ class FeedItem
         }
         foreach ($enclosures as $enclosure) {
             if (
-                !filter_var(
+                filter_var(
                     $enclosure,
                     FILTER_VALIDATE_URL,
                     FILTER_FLAG_PATH_REQUIRED
-                )
+                ) && !in_array($enclosure, $this->enclosures)
             ) {
-            } elseif (!in_array($enclosure, $this->enclosures)) {
                 $this->enclosures[] = $enclosure;
             }
         }

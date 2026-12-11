@@ -203,7 +203,7 @@ class NationalGeographicBridge extends BridgeAbstract
         return $article_data[0];
     }
 
-    private function handleImages($image_module, $image_type)
+    private function handleImages($image_module, $image_type): string
     {
         $image_alt = '';
         $image_credit = '';

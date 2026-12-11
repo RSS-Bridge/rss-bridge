@@ -489,7 +489,7 @@ HEREDOC;
         $hide_local = $this->getInput('hide_local');
         $priceFrom = $this->getInput('priceFrom');
         $priceTo = $this->getInput('priceTo');
-        $url = $this->i8n('bridge-uri')
+        return $this->i8n('bridge-uri')
             . 'search?q='
             . urlencode($q)
             . '&hide_expired=' . $hide_expired
@@ -502,7 +502,6 @@ HEREDOC;
              * time_frame : Search will not be on a limited timeframe
              */
             . '&search_fields[]=1&search_fields[]=2&search_fields[]=3&sort_by=new&time_frame=0';
-        return $url;
     }
 
     /**

@@ -299,7 +299,7 @@ class YoutubeBridge extends BridgeAbstract
             if (isset($descEnhancement['url'])) {
                 $descBefore = mb_substr($description, 0, $descEnhancement['pos']);
                 $descValue = mb_substr($description, $descEnhancement['pos'], $descEnhancement['len']);
-                $descAfter = mb_substr($description, $descEnhancement['pos'] + $descEnhancement['len'], null);
+                $descAfter = mb_substr($description, $descEnhancement['pos'] + $descEnhancement['len']);
 
                 // Extended trim for the display value of internal links, e.g.:
                 // FAVICON • Video Name
