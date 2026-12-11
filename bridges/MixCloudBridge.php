@@ -26,7 +26,7 @@ class MixCloudBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    private static function compareDate(array $stream1, array $stream2)
+    private static function compareDate(array $stream1, array $stream2): int
     {
         return (strtotime($stream1['timestamp']) < strtotime($stream2['timestamp']) ? 1 : -1);
     }

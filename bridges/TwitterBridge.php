@@ -584,7 +584,7 @@ EOD;
         return $this->feedIconUrl ?? parent::getIcon();
     }
 
-    private static function compareTweetId(array $tweet1, array $tweet2)
+    private static function compareTweetId(array $tweet1, array $tweet2): int
     {
         return (intval($tweet1['id']) < intval($tweet2['id']) ? 1 : -1);
     }

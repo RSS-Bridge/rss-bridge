@@ -234,7 +234,7 @@ class KleinanzeigenBridge extends BridgeAbstract
         $this->items[] = $item;
     }
 
-    private function findCategoryId()
+    private function findCategoryId(): int
     {
         if ($this->getInput('category')) {
             $html = getSimpleHTMLDOM($this->getURI() . '/s-kategorie-baum.html');
