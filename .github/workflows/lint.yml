@@ -41,6 +41,18 @@ jobs:
       - run: composer global require dealerdirect/phpcodesniffer-composer-installer phpcompatibility/php-compatibility
       - run: ~/.composer/vendor/bin/phpcs . --standard=phpcompatibility.xml --warning-severity=0 --extensions=php -p
 
+  rector:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+      - run: composer install
+      - run: vendor/bin/rector --dry-run --ansi
+
   executable_php_files_check:
     runs-on: ubuntu-24.04-arm
     steps:
