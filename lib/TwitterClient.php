@@ -78,7 +78,7 @@ class TwitterClient
         return 'OAuth realm="http://api.twitter.com/", ' . implode(', ', $header_values);
     }
 
-    private function extractTweetAndUsersFromGraphQL($timeline)
+    private function extractTweetAndUsersFromGraphQL($timeline): object
     {
         if (isset($timeline->data->user)) {
             $result = $timeline->data->user->result;
