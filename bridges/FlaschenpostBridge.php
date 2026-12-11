@@ -325,13 +325,21 @@ EOD;
         $q = false;
         $len = strlen($json);
         for ($l = $c = $i = 0; $i < $len; $i++) {
-            $json[$i] == '"' && ($i > 0 ? $json[$i - 1] : '') != '\\' && $q = !$q;
+            if ($json[$i] == '"' && ($i > 0 ? $json[$i - 1] : '') != '\\') {
+                $q = !$q;
+            }
             if (!$q && in_array($json[$i], [' ', "\r", "\n", "\t"])) {
                 continue;
             }
-            in_array($json[$i], ['{', '[']) && !$q && $l++;
-            in_array($json[$i], ['}', ']']) && !$q && $l--;
-            (isset($objects[$c]) && $objects[$c] .= $json[$i]) || $objects[$c] = $json[$i];
+            if (in_array($json[$i], ['{', '[']) && !$q) {
+                $l++;
+            }
+            if (in_array($json[$i], ['}', ']']) && !$q) {
+                $l--;
+            }
+            if (!(isset($objects[$c]) && $objects[$c] .= $json[$i])) {
+                $objects[$c] = $json[$i];
+            }
             $c += ($l == 0);
         }
         return $objects ?? [];
