@@ -12,7 +12,7 @@ class UsesTechbridge extends BridgeAbstract
     {
         $html = getSimpleHTMLDOM(self::URI);
 
-        foreach ($html->find('div[class=PersonInner]') as $index => $a) {
+        foreach ($html->find('div[class=PersonInner]') as $a) {
             $item = []; // Create an empty item
             $articlePath = $a->find('a[class=displayLink]', 0)->href;
             $item['title'] = $a->find('img', 0)->getAttribute('alt');

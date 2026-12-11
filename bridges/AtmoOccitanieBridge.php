@@ -34,7 +34,7 @@ class AtmoOccitanieBridge extends BridgeAbstract
 
         $i = 0;
         $len = count($recommendationsItemDom);
-        foreach ($recommendationsItemDom as $key => $value) {
+        foreach ($recommendationsItemDom as $value) {
             if ($i == 0) {
                 $recommendationsMessage .= trim($value->innertext) . '.';
             } else {

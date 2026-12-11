@@ -1169,7 +1169,7 @@ class BookMyShowBridge extends BridgeAbstract
     {
         $html = '<h3>Venues</h3><table><thead><tr><th>Venue</th><th>Directions</th></tr></thead><tbody>';
 
-        foreach ($venues as $i => $venueData) {
+        foreach ($venues as $venueData) {
             $venueName = $venueData['VenueName'];
             $address = $venueData['VenueAddress'];
             $lat = $venueData['VenueLatitude'];

@@ -43,7 +43,7 @@ class CVEDetailsBridge extends BridgeAbstract
         }
 
         $var = $this->html->find('#searchresults > div > div.row');
-        foreach ($var as $i => $tr) {
+        foreach ($var as $tr) {
             $uri = $tr->find('h3 > a', 0)->href ?? null;
             $title = $tr->find('h3 > a', 0)->innertext;
             $content = $tr->find('.cvesummarylong', 0)->innertext ?? '';

@@ -182,7 +182,7 @@ class PixivBridge extends BridgeAbstract
         $content = $this->getData($this->getSearchURI($this->getInput('mode')), true, true);
         if ($this->getInput('mode') == 'all') {
             $total = [];
-            foreach (self::JSON_KEY_MAP[$this->queriedContext] as $mode => $json_key) {
+            foreach (self::JSON_KEY_MAP[$this->queriedContext] as $json_key) {
                 $current = $this->getDataFromJSON($content, $json_key);
                 $total = array_merge($total, $current);
             }

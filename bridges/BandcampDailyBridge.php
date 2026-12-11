@@ -99,7 +99,7 @@ class BandcampDailyBridge extends BridgeAbstract
 
         $articles = $html->find('articles-list', 0);
 
-        foreach ($articles->find('div.list-article') as $index => $article) {
+        foreach ($articles->find('div.list-article') as $article) {
             $item = [];
 
             $articlePath = $article->find('a.title', 0)->href;

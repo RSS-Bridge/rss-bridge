@@ -53,7 +53,7 @@ class SubitoBridge extends BridgeAbstract
 
             $features_html = [];
             $price_html = '';
-            foreach ($post->features as $key => $feature) {
+            foreach ($post->features as $feature) {
                 $html = $feature->label . ': ';
                 $skip_feature = false;
 

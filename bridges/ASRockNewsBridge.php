@@ -16,7 +16,7 @@ class ASRockNewsBridge extends BridgeAbstract
 
         $html = defaultLinkTo($html, self::URI . '/news/');
 
-        foreach ($html->find('div.inner > a') as $index => $a) {
+        foreach ($html->find('div.inner > a') as $a) {
             $item = [];
 
             $articlePath = $a->href;

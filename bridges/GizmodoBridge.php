@@ -53,7 +53,7 @@ class GizmodoBridge extends FeedExpander
 
     private function handleFigureTags($html)
     {
-        foreach ($html->find('figure') as $index => $figure) {
+        foreach ($html->find('figure') as $figure) {
             if (isset($figure->attr['data-id'])) {
                 $id = $figure->attr['data-id'];
                 $format = $figure->attr['data-format'];

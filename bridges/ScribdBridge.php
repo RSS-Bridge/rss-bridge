@@ -27,7 +27,7 @@ class ScribdBridge extends BridgeAbstract
 
         $this->feedName = $html->find('div.header', 0)->plaintext;
 
-        foreach ($html->find('ul.document_cells > li') as $index => $li) {
+        foreach ($html->find('ul.document_cells > li') as $li) {
             $item = [];
 
             $item['title'] = $li->find('div.under_title', 0)->plaintext;

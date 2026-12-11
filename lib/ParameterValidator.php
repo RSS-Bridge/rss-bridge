@@ -11,7 +11,7 @@ class ParameterValidator
 
         foreach ($input as $name => $value) {
             $registered = false;
-            foreach ($parameters as $contextName => $contextParameters) {
+            foreach ($parameters as $contextParameters) {
                 if (!array_key_exists($name, $contextParameters)) {
                     continue;
                 }
@@ -156,7 +156,7 @@ class ParameterValidator
         }
         if (!in_array($filteredValue, $expectedValues)) {
             // Check sub-values?
-            foreach ($expectedValues as $subName => $subValue) {
+            foreach ($expectedValues as $subValue) {
                 if (is_array($subValue) && in_array($filteredValue, $subValue)) {
                     return $filteredValue;
                 }

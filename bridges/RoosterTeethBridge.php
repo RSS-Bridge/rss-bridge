@@ -93,7 +93,7 @@ class RoosterTeethBridge extends BridgeAbstract
 
         $htmlArray = json_decode($htmlJSON, true);
 
-        foreach ($htmlArray['data'] as $key => $value) {
+        foreach ($htmlArray['data'] as $value) {
             $item = [];
 
             if (!$this->getInput('first') && $value['attributes']['is_sponsors_only']) {

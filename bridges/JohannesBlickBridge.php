@@ -12,7 +12,7 @@ class JohannesBlickBridge extends BridgeAbstract
         $html = getSimpleHTMLDOM(self::URI);
 
         $html = defaultLinkTo($html, self::URI);
-        foreach ($html->find('ul[class=easyfolderlisting] > li > a') as $index => $a) {
+        foreach ($html->find('ul[class=easyfolderlisting] > li > a') as $a) {
             $item = []; // Create an empty item
             $articlePath = $a->href;
             $item['title'] = $a->innertext;

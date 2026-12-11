@@ -43,7 +43,7 @@ class LWNprevBridge extends BridgeAbstract
         $archives = defaultLinkTo(getSimpleHTMLDOM(self::URI . 'Archives/'), self::URI);
         $links = $archives->find('a[href$="/bigpage"]');
         // Skip the first result, as we assume it returns 403 and is not freely available.
-        foreach (array_slice($links, 1, self::LIMIT) as $i => $link) {
+        foreach (array_slice($links, 1, self::LIMIT) as $link) {
             $content = getContents($link->href);
             $this->collectEdition($content);
         }

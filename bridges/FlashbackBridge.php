@@ -106,7 +106,7 @@ class FlashbackBridge extends BridgeAbstract
         if ($this->getInput('c') || $this->getInput('a')) {
             $category = $this->getInput('c');
             $array = $html->find('table#threadslist tbody tr');
-            foreach ($array as $key => $element) {
+            foreach ($array as $element) {
                 $item = [];
                 $item['uri'] = self::URI . $element->find('td.td_title a', 0)->href;
                 $item['title'] = trim(utf8_encode($element->find('td.td_title a', 0)->innertext));
@@ -133,7 +133,7 @@ class FlashbackBridge extends BridgeAbstract
             $tags = $html->find('div.hidden-xs a.tag');
             $array = $html->find('div.post');
 
-            foreach ($array as $key => $element) {
+            foreach ($array as $element) {
                 $item = [];
                 $item['uri_post'] = self::URI . $element->find('div.post-heading a', 2)->href;
                 $item['uri'] = self::URI . '/' . preg_split('/(\/s)/', $item['uri_post'])[1] . '#' .
@@ -159,7 +159,7 @@ class FlashbackBridge extends BridgeAbstract
                 }
                 $item['content'] = trim(preg_replace('/\t+/', '', $element->find('div.post_message', 0)));
                 $item['uid'] = preg_split('/(\#|\/)/', $element->find('div.post-heading a', 2)->href)[1];
-                foreach ($tags as $tag_key => $tag) {
+                foreach ($tags as $tag) {
                     $item['categories'][] = trim(utf8_encode($tag->innertext));
                 }
                 $this->items[] = $item;
@@ -167,7 +167,7 @@ class FlashbackBridge extends BridgeAbstract
             // } elseif ( $this->getInput('u') ) {
         } elseif ($this->getInput('s')) {
             $array = $html->find('div.post');
-            foreach ($array as $key => $element) {
+            foreach ($array as $element) {
                 $item = [];
                 $item['uri'] = self::URI . $element->find('div.post-body a', 0)->href;
                 $item['uri_thread'] = $page . $element->find('div.post-heading a', 0)->href . 's';

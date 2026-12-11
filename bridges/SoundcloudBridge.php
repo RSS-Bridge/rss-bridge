@@ -52,7 +52,7 @@ class SoundCloudBridge extends BridgeAbstract
 
         $hasTrackObject = ['all', 'reposts', 'likes'];
 
-        foreach ($apiItems->collection as $index => $apiItem) {
+        foreach ($apiItems->collection as $apiItem) {
             if (in_array($this->getInput('t'), $hasTrackObject) === true) {
                 $apiItem = $apiItem->playlist ?? $apiItem->track;
             }
