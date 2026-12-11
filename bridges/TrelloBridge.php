@@ -557,7 +557,7 @@ class TrelloBridge extends BridgeAbstract
         return json_decode(getContents($url));
     }
 
-    private function renderAction($action, $textOnly = false)
+    private function renderAction($action, bool $textOnly = false)
     {
         if (!array_key_exists($action->display->translationKey, self::ACTION_TEXTS)) {
             return '';
