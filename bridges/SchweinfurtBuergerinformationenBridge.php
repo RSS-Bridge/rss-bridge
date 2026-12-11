@@ -46,7 +46,7 @@ class SchweinfurtBuergerinformationenBridge extends BridgeAbstract
         }
     }
 
-    private function getArticleIDsFromPage($page): array
+    private function getArticleIDsFromPage(int $page): array
     {
         $url = sprintf(self::URI . '?art_pager=%d', $page);
         $html = getSimpleHTMLDOMCached($url, self::INDEX_CACHE_TIMEOUT);
