@@ -325,20 +325,18 @@ class NineGagBridge extends BridgeAbstract
         $text = trim($text);
 
         if (preg_match('/^>\s(?<text>.*)/', $text, $matches)) {
-            $text = sprintf(
+            return sprintf(
                 '<%1$s>%2$s</%1$s>',
                 'blockquote',
                 $matches['text']
             );
-        } else {
-            $text = sprintf(
-                '<%1$s>%2$s</%1$s>',
-                'p',
-                $text
-            );
         }
 
-        return $text;
+        return sprintf(
+            '<%1$s>%2$s</%1$s>',
+            'p',
+            $text
+        );
     }
 
     protected static function getCategories($post)

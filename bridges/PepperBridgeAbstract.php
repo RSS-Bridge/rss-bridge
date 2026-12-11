@@ -403,11 +403,9 @@ HEREDOC;
     private function getDealLocation($jsonDealData)
     {
         if ($jsonDealData['props']['thread']['isLocal']) {
-            $content = '<div>' . $this->i8n('deal-type') . ' : ' . $this->i8n('localdeal') . '</div>';
-        } else {
-            $content = '';
+            return '<div>' . $this->i8n('deal-type') . ' : ' . $this->i8n('localdeal') . '</div>';
         }
-        return $content;
+        return '';
     }
 
     /**
