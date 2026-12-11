@@ -50,7 +50,7 @@ class XenForoBridge extends BridgeAbstract
 
     private $title = '';
     private $threadurl = '';
-    private $version; // Holds the XenForo version
+    private ?string $version = null; // Holds the XenForo version
 
     public function getName()
     {

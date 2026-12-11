@@ -128,7 +128,7 @@ class DesoutterBridge extends BridgeAbstract
         ]
     ];
 
-    private $title;
+    private ?string $title = null;
 
     public function getURI()
     {

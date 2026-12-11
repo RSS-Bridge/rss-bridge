@@ -39,8 +39,8 @@ class Vk2Bridge extends BridgeAbstract
 
     protected $ownerNames = [];
     protected $pageName;
-    private $urlRegex = '/vk\.com\/([\w.]+)/';
-    private $rateLimitCacheKey = 'vk2_rate_limit';
+    private string $urlRegex = '/vk\.com\/([\w.]+)/';
+    private string $rateLimitCacheKey = 'vk2_rate_limit';
 
     public function getURI()
     {

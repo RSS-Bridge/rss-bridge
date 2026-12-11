@@ -8,8 +8,8 @@ class ReutersBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Returns news from Reuters';
 
-    private $feedName = self::NAME;
-    private $useWireAPI = false;
+    private string $feedName = self::NAME;
+    private bool $useWireAPI = false;
 
     /**
      * Wireitem types allowed in the final story output

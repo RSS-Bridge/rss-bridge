@@ -4,8 +4,8 @@ use PHPUnit\Framework\TestCase;
 
 class FormatImplementationTest extends TestCase
 {
-    private $class;
-    private $obj;
+    private ?string $class = null;
+    private ?object $obj = null;
 
     /**
      * @dataProvider dataFormatsProvider

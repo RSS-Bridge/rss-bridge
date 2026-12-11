@@ -605,7 +605,7 @@ class FurAffinityBridge extends BridgeAbstract
      * This was aquired by creating a new user on FA then
      * extracting the cookie from the browsers dev console.
      */
-    private $FA_AUTH_COOKIE;
+    private ?string $FA_AUTH_COOKIE = null;
 
     public function detectParameters($url): ?array
     {

@@ -38,7 +38,7 @@ class InvidiousHTMLBridge extends BridgeAbstract
         ]
     ]];
 
-    private $video_info = [];
+    private array $video_info = [];
 
     public function collectData(): void
     {

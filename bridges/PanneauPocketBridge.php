@@ -19,7 +19,7 @@ class PanneauPocketBridge extends BridgeAbstract
     ];
     const CACHE_TIMEOUT = 7200; // 2h
 
-    private $cityName = '';
+    private string $cityName = '';
 
     public function getName()
     {

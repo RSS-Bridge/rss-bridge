@@ -124,7 +124,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
         ]
     ];
 
-    private $feedName = '';
+    private string $feedName = '';
 
     public function getURI()
     {

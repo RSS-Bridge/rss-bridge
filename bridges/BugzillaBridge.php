@@ -44,10 +44,10 @@ class BugzillaBridge extends BridgeAbstract
 
     const SKIPPED_TAGS = ['advocacy', 'metoo', 'offtopic'];
 
-    private $instance;
+    private ?string $instance = null;
     private $bugid;
-    private $buguri;
-    private $title;
+    private ?string $buguri = null;
+    private ?string $title = null;
 
     public function getName()
     {
