@@ -616,13 +616,17 @@ abstract class XPathAbstract extends BridgeAbstract
 
         if ($typedResult instanceof \DOMElement) {
             return $returnXML ? ($typedResult->ownerDocument ?? $typedResult)->saveXML($typedResult) : $typedResult->nodeValue;
-        } elseif ($typedResult instanceof \DOMAttr) {
+        }
+        if ($typedResult instanceof \DOMAttr) {
             return $typedResult->value;
-        } elseif ($typedResult instanceof \DOMText) {
+        }
+        if ($typedResult instanceof \DOMText) {
             return $typedResult->wholeText;
-        } elseif (is_string($typedResult)) {
+        }
+        if (is_string($typedResult)) {
             return $typedResult;
-        } elseif (null === $typedResult) {
+        }
+        if (null === $typedResult) {
             return '';
         }
 

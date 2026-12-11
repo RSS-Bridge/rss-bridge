@@ -240,14 +240,12 @@ class MoinMoinBridge extends BridgeAbstract
 
         if (is_null($pageinfo)) {
             return null;
-        } else {
-            $author = $pageinfo->find('[title=]', 0);
-            if (is_null($author)) {
-                return null;
-            } else {
-                return trim(explode('@', $author->title)[0]);
-            }
         }
+        $author = $pageinfo->find('[title=]', 0);
+        if (is_null($author)) {
+            return null;
+        }
+        return trim(explode('@', $author->title)[0]);
     }
 
     /**
@@ -262,12 +260,11 @@ class MoinMoinBridge extends BridgeAbstract
 
         if (is_null($pageinfo)) {
             return null;
-        } else {
-            $timestamp = $pageinfo->innertext;
-            $matches = [];
-            preg_match('/.+?(?=\().+?(?=\d)([0-9\-\s\:]+)/m', $pageinfo, $matches);
-            return strtotime($matches[1]);
         }
+        $timestamp = $pageinfo->innertext;
+        $matches = [];
+        preg_match('/.+?(?=\().+?(?=\d)([0-9\-\s\:]+)/m', $pageinfo, $matches);
+        return strtotime($matches[1]);
     }
 
     /**

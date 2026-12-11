@@ -569,28 +569,27 @@ function handleYoutube(string $string)
         return render_template(__DIR__ . '/../templates/youtube-iframe.html.php', [
             'url' => $embedUri,
         ]);
-    } else {
-        $videoUri = 'https://www.youtube.com/watch?v=' . $videoID;
-
-        $thumbnailJpegBaseUri = 'https://i.ytimg.com/vi/' . $videoID;
-        $jpegSrcset = sprintf(
-            '%1$s/mqdefault.jpg 320w, %1$s/0.jpg 480w, %1$s/hqdefault.jpg 481w, %1$s/sddefault.jpg 640w, %1$s/hq720.jpg 720w, %1$s/maxresdefault.jpg 721w',
-            $thumbnailJpegBaseUri
-        );
-
-        $thumbnailWebpBaseUri = 'https://i.ytimg.com/vi_webp/' . $videoID;
-        $webpSrcset = sprintf(
-            '%1$s/mqdefault.webp 320w, %1$s/0.webp 480w, %1$s/hqdefault.webp 481w, %1$s/sddefault.webp 640w, %1$s/hq720.webp 720w, %1$s/maxresdefault.webp 721w',
-            $thumbnailWebpBaseUri
-        );
-
-        $fallbackUri = $thumbnailJpegBaseUri . '/maxresdefault.jpg';
-
-        return render_template(__DIR__ . '/../templates/youtube-picture.html.php', [
-            'videoUri'      => $videoUri,
-            'webpSrcset'    => $webpSrcset,
-            'jpegSrcset'    => $jpegSrcset,
-            'fallbackUri'   => $fallbackUri,
-        ]);
     }
+    $videoUri = 'https://www.youtube.com/watch?v=' . $videoID;
+
+    $thumbnailJpegBaseUri = 'https://i.ytimg.com/vi/' . $videoID;
+    $jpegSrcset = sprintf(
+        '%1$s/mqdefault.jpg 320w, %1$s/0.jpg 480w, %1$s/hqdefault.jpg 481w, %1$s/sddefault.jpg 640w, %1$s/hq720.jpg 720w, %1$s/maxresdefault.jpg 721w',
+        $thumbnailJpegBaseUri
+    );
+
+    $thumbnailWebpBaseUri = 'https://i.ytimg.com/vi_webp/' . $videoID;
+    $webpSrcset = sprintf(
+        '%1$s/mqdefault.webp 320w, %1$s/0.webp 480w, %1$s/hqdefault.webp 481w, %1$s/sddefault.webp 640w, %1$s/hq720.webp 720w, %1$s/maxresdefault.webp 721w',
+        $thumbnailWebpBaseUri
+    );
+
+    $fallbackUri = $thumbnailJpegBaseUri . '/maxresdefault.jpg';
+
+    return render_template(__DIR__ . '/../templates/youtube-picture.html.php', [
+        'videoUri'      => $videoUri,
+        'webpSrcset'    => $webpSrcset,
+        'jpegSrcset'    => $jpegSrcset,
+        'fallbackUri'   => $fallbackUri,
+    ]);
 }

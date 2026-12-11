@@ -296,9 +296,8 @@ class PatreonBridge extends BridgeAbstract
             if ($html) {
                 preg_match('#"name": "(.*)"#', $html->save(), $matches);
                 return 'Patreon posts from ' . stripcslashes($matches[1]);
-            } else {
-                return $this->getInput('creator') . 'posts from Patreon';
             }
+            return $this->getInput('creator') . 'posts from Patreon';
         }
 
         return parent::getName();

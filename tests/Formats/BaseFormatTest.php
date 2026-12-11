@@ -46,9 +46,8 @@ abstract class BaseFormatTest extends TestCase
                 'meta' => $data['meta'],
                 'items' => $items,
             ];
-        } else {
-            $this->fail('invalid test sample: ' . basename($path, '.json'));
         }
+        $this->fail('invalid test sample: ' . basename($path, '.json'));
     }
 
     private function setServerVars(array $list): void

@@ -39,8 +39,7 @@ class WallpaperflareBridge extends XPathAbstract
     {
         if (!is_null($this->getInput('search'))) {
             return 'Wallpaperflare - ' . $this->getInput('search');
-        } else {
-            return 'Wallpaperflare';
         }
+        return 'Wallpaperflare';
     }
 }

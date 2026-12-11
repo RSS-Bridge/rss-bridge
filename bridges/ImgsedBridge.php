@@ -289,14 +289,13 @@ HTML,
             if ($domain == 'imgsed.com') {
                 $params['u'] = $matches[10];
                 return $params;
-            } elseif ($domain == 'instagram.com') {
+            }
+            if ($domain == 'instagram.com') {
                 $params['u'] = $matches[5];
                 return $params;
-            } else {
-                return null;
             }
-        } else {
             return null;
         }
+        return null;
     }
 }

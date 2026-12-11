@@ -373,9 +373,8 @@ class ElektroARGOSBridge extends BridgeAbstract
         // and to ensure that the function always returns a string
         if ($element != null) {
             return $element->innertext;
-        } else {
-            return '';
         }
+        return '';
     }
 
     /**

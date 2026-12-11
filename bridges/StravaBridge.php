@@ -65,17 +65,15 @@ class StravaBridge extends BridgeAbstract
     {
         if (empty($this->feedName)) {
             return parent::getName();
-        } else {
-            return $this->feedName;
         }
+        return $this->feedName;
     }
 
     public function getIcon()
     {
         if (empty($this->iconURL)) {
             return parent::getIcon();
-        } else {
-            return $this->iconURL;
         }
+        return $this->iconURL;
     }
 }

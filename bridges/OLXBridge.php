@@ -49,9 +49,8 @@ EOF;
             $uri .= (parse_url($uri, PHP_URL_QUERY) ? '&' : '?') . 'search%5Border%5D=created_at:desc';
 
             return $uri;
-        } else {
-            return parent::getURI();
         }
+        return parent::getURI();
     }
 
     public function getName()

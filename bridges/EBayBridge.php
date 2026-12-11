@@ -34,9 +34,8 @@ class EBayBridge extends BridgeAbstract
             $uri .= '&_dmd=1';
 
             return $uri;
-        } else {
-            return parent::getURI();
         }
+        return parent::getURI();
     }
 
     public function getName()

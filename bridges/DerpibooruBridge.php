@@ -58,9 +58,8 @@ class DerpibooruBridge extends BridgeAbstract
         if (!is_null($this->getInput('q'))) {
             return 'Derpibooru search for: '
                 . $this->getInput('q');
-        } else {
-            return parent::getName();
         }
+        return parent::getName();
     }
 
     public function getURI()
@@ -71,9 +70,8 @@ class DerpibooruBridge extends BridgeAbstract
             . urlencode($this->getInput('f'))
             . '&q='
             . urlencode($this->getInput('q'));
-        } else {
-            return parent::getURI();
         }
+        return parent::getURI();
     }
 
     public function collectData(): void

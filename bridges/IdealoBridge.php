@@ -103,9 +103,8 @@ class IdealoBridge extends BridgeAbstract
             $price = str_replace('€', '', $price);
             // Convert to float
             return floatval($price);
-        } else {
-            return $price;
         }
+        return $price;
     }
 
     /**

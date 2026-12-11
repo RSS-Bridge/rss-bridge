@@ -54,9 +54,8 @@ class BlueskyBridge extends BridgeAbstract
         if (isset($this->profile)) {
             if ($this->profile['handle'] === 'handle.invalid') {
                 return sprintf('Bluesky - %s', $this->profile['displayName']);
-            } else {
-                return sprintf('Bluesky - %s (@%s)', $this->profile['displayName'], $this->profile['handle']);
             }
+            return sprintf('Bluesky - %s (@%s)', $this->profile['displayName'], $this->profile['handle']);
         }
         return parent::getName();
     }
@@ -66,9 +65,8 @@ class BlueskyBridge extends BridgeAbstract
         if (isset($this->profile)) {
             if ($this->profile['handle'] === 'handle.invalid') {
                 return self::URI . '/profile/' . $this->profile['did'];
-            } else {
-                return self::URI . '/profile/' . $this->profile['handle'];
             }
+            return self::URI . '/profile/' . $this->profile['handle'];
         }
         return parent::getURI();
     }

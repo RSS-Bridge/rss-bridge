@@ -669,15 +669,14 @@ class ItakuBridge extends BridgeAbstract
                 $data = getContents($url, $httpHeaders, $curlOptions);
             }
             return json_decode($data, true);
-        } else { //get simpleHTMLDOM object
-            if ($cache) {
-                $html = getSimpleHTMLDOMCached($url, 86400); // 24 hours
-            } else {
-                $html = getSimpleHTMLDOM($url);
-            }
-            $html = defaultLinkTo($html, $url);
-            return $html;
+        } //get simpleHTMLDOM object
+        if ($cache) {
+            $html = getSimpleHTMLDOMCached($url, 86400); // 24 hours
+        } else {
+            $html = getSimpleHTMLDOM($url);
         }
+        $html = defaultLinkTo($html, $url);
+        return $html;
     }
 
     private function addItem($item): void
