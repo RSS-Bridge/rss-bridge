@@ -17,7 +17,7 @@ $container = require __DIR__ . '/lib/dependencies.php';
 
 $logger = $container['logger'];
 
-set_exception_handler(function (\Throwable $e) use ($logger) {
+set_exception_handler(function (\Throwable $e) use ($logger): void {
     $response = new Response(render(__DIR__ . '/templates/exception.html.php', ['e' => $e]), 500);
     $response->send();
     $logger->error('Uncaught Exception', ['e' => $e]);
@@ -44,7 +44,7 @@ set_error_handler(function ($code, $message, $file, $line) use ($logger) {
 });
 
 // There might be some fatal errors which are not caught by set_error_handler() or \Throwable.
-register_shutdown_function(function () use ($logger) {
+register_shutdown_function(function () use ($logger): void {
     $error = error_get_last();
     if ($error) {
         $message = sprintf(
