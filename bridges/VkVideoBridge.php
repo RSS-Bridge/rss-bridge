@@ -142,7 +142,7 @@ class VkVideoBridge extends BridgeAbstract
         if ($views !== null) {
             $stats[] = 'Views: ' . number_format($views, 0, '.', ' ');
         }
-        if ($stats) {
+        if ($stats !== []) {
             $content .= '<p>' . implode(' | ', $stats) . '</p>';
         }
 

@@ -118,7 +118,7 @@ class SkyArteBridge extends BridgeAbstract
             $content .= '<p><strong>Artista:</strong> ' . htmlspecialchars($artist) . '</p>';
         }
 
-        if ($curators) {
+        if ($curators !== []) {
             $content .= '<p><strong>Curatori:</strong> ' . htmlspecialchars(implode(', ', $curators)) . '</p>';
         }
 
