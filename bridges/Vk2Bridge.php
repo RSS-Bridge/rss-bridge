@@ -245,7 +245,7 @@ class Vk2Bridge extends BridgeAbstract
         $this->generateFeed($r);
     }
 
-    protected function generateFeed($r)
+    protected function generateFeed($r): void
     {
         $ownerId = 0;
 

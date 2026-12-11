@@ -215,7 +215,7 @@ class MangaDexBridge extends BridgeAbstract
         }
     }
 
-    protected function getChapters($content)
+    protected function getChapters($content): void
     {
         foreach ($content as $chapter) {
             $item = [];

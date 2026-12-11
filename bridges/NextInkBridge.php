@@ -86,7 +86,7 @@ class NextInkBridge extends FeedExpander
         }
     }
 
-    protected function collectArticlesFromHtmlListing($url, $limit)
+    protected function collectArticlesFromHtmlListing($url, $limit): void
     {
         $html = getSimpleHTMLDOM($url);
         $html = convertLazyLoading($html);

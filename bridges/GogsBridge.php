@@ -138,7 +138,7 @@ class GogsBridge extends BridgeAbstract
         }
     }
 
-    protected function collectCommitsData($html)
+    protected function collectCommitsData($html): void
     {
         $commits = $html->find('#commits-table tbody tr')
             or throwServerException('Unable to find commits');
@@ -154,7 +154,7 @@ class GogsBridge extends BridgeAbstract
         }
     }
 
-    protected function collectIssuesData($html)
+    protected function collectIssuesData($html): void
     {
         $issues = $html->find('.issue.list li')
             or throwServerException('Unable to find issues');
@@ -182,7 +182,7 @@ class GogsBridge extends BridgeAbstract
         }
     }
 
-    protected function collectSingleIssueData($html)
+    protected function collectSingleIssueData($html): void
     {
         $comments = $html->find('.comments .comment')
             or throwServerException('Unable to find comments');
@@ -200,7 +200,7 @@ class GogsBridge extends BridgeAbstract
         $this->items = array_reverse($this->items);
     }
 
-    protected function collectReleasesData($html)
+    protected function collectReleasesData($html): void
     {
         $releases = $html->find('#release-list li')
             or throwServerException('Unable to find releases');
