@@ -103,8 +103,6 @@ class IvooxBridge extends BridgeAbstract
         $originalLocales = explode(';', setlocale(LC_ALL, 0));
         setlocale(LC_ALL, 'es_ES.utf8');
 
-        $xml = '';
-        $html = '';
         $url_feed = '';
         if ($this->getInput('s')) { /* Search  modes */
             $this->request = str_replace(' ', '-', $this->getInput('s'));

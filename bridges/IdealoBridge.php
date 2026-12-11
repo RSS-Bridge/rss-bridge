@@ -57,7 +57,6 @@ class IdealoBridge extends BridgeAbstract
      */
     private function getFeedTitle()
     {
-        $cacheDuration = 604800;
         $link = $this->getInput('Link');
         $keyTITLE = $link . 'TITLE';
         $product = $this->loadCacheValue($keyTITLE);

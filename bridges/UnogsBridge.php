@@ -143,7 +143,6 @@ EOD;
     public function collectData()
     {
         $feed = $this->getInput('feed');
-        $is_global = false;
         $country_code = '';
 
         switch ($this->queriedContext) {

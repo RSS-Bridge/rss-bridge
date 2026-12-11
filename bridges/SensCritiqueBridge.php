@@ -34,7 +34,6 @@ class SensCritiqueBridge extends BridgeAbstract
 
     public function collectData()
     {
-        $categories = [];
         foreach (self::PARAMETERS[$this->queriedContext] as $category => $properties) {
             if ($this->getInput($category)) {
                 $uri = self::URI;

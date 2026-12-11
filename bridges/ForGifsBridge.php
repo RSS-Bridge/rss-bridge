@@ -16,7 +16,6 @@ class ForGifsBridge extends FeedExpander
     {
         $dom = str_get_html($item['content']);
         $img = $dom->find('img', 0);
-        $poster = $img->src;
 
         // The actual gif is the same path but its id must be decremented by one.
         // Example:
