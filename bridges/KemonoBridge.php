@@ -40,7 +40,7 @@ class KemonoBridge extends BridgeAbstract
 
     private ?string $author = null;
 
-    private function isCoomer()
+    private function isCoomer(): bool
     {
         $haystack = $this->getInput('service') ?? '';
         return str_contains($haystack, 'fans');
