@@ -292,7 +292,7 @@ class Vk2Bridge extends BridgeAbstract
         $content = explode('<br>', $content)[0];
         $content = strip_tags($content);
         preg_match('/^[:\,"\w\ \p{L}\(\)\?#«»\-\–\—||&\.%\\₽\/+\;\!]+/mu', htmlspecialchars_decode($content), $result);
-        if (count($result) == 0) {
+        if (count($result) === 0) {
             return 'untitled';
         }
         return $result[0];

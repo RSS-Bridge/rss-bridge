@@ -53,7 +53,7 @@ class HonkaiImpactSeaBridge extends BridgeAbstract
 
             // Picture
             foreach ($article_json['data']['ext'] as $ext) {
-                if ($ext['arrtName'] == '新闻封面' && count($ext['value']) == 1) {
+                if ($ext['arrtName'] == '新闻封面' && count($ext['value']) === 1) {
                     $item['enclosures'] = [$ext['value'][0]['url']];
                     break;
                 }

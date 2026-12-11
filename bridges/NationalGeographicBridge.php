@@ -282,7 +282,7 @@ EOD;
         $counter = 0;
         foreach ($authors as $author) {
             $counter++;
-            if ($counter == count($authors)) {
+            if ($counter === count($authors)) {
                 $authors_name .= $author['displayName'];
             } else {
                 $authors_name .= $author['displayName'] . ', ';

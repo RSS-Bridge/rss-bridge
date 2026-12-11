@@ -204,7 +204,7 @@ class CrewbayBridge extends BridgeAbstract
             $this->items[] = $item;
             $limit += 1;
 
-            if ($limit == 10) {
+            if ($limit === 10) {
                 break;
             }
         }
