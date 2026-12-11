@@ -251,17 +251,4 @@ class MarktplaatsBridge extends BridgeAbstract
             }
         }
     }
-
-    private static function printScrapeArray(): void
-    {
-        $array = (MarktplaatsBridge::scrapeSubCategories());
-
-        echo '$myArray = [' . PHP_EOL;
-        self::printArrayAsCode($array['main'], 1);
-        echo '];' . PHP_EOL;
-
-        echo '$myArray = [' . PHP_EOL;
-        self::printArrayAsCode($array['sub'], 1);
-        echo '];' . PHP_EOL;
-    }
 }

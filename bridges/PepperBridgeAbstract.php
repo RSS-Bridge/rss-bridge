@@ -202,20 +202,6 @@ HEREDOC;
     }
 
     /**
-     * Check if the string $str contains any of the string of the array $arr
-     * @return boolean true if the string matched anything otherwise false
-     */
-    private function contains($str, array $arr): bool
-    {
-        foreach ($arr as $a) {
-            if (stripos($str, $a) !== false) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /**
      * Get the Price from a Deal if it exists
      * @return string String of the deal price
      */
@@ -425,26 +411,6 @@ HEREDOC;
         return '<img src="' . $this->i8n('image-host') . $content['props']['thread']['mainImage']['path'] . '/'
             . $content['props']['thread']['mainImage']['name'] . '/re/202x202/qt/70/'
             . $content['props']['thread']['mainImage']['uid'] . '"/>';
-    }
-
-    /**
-     * Get the originating country from a Deal if it exists
-     * @return string String of the deal originating country
-     * DEPRECATED : the deal on the result list does not contain this info anymore
-     */
-    private function getShipsFrom($dealMeta)
-    {
-        $metas = $dealMeta['props']['metaRibbons'] ?? [];
-        $shipsFrom = null;
-        foreach ($metas as $meta) {
-            if ($meta['type'] == 'dispatched-from') {
-                $shipsFrom = $meta['text'];
-            }
-        }
-        if ($shipsFrom != null) {
-            return '<div>' . $shipsFrom . '</div>';
-        }
-        return '';
     }
 
     /**

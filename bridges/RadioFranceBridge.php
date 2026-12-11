@@ -174,27 +174,4 @@ class RadioFranceBridge extends BridgeAbstract
         $converted = array_map([$this, 'convertJsonElementToHTML'], $children);
         return array_reduce($converted, fn($a, $b): string => $a . $b, '');
     }
-
-    private function removeAds($element)
-    {
-        $ads = $element->find('AdSlot');
-        foreach ($ads as $ad) {
-            $ad->remove();
-        }
-        return $element;
-    }
-
-    /**
-     * Replaces all relative URIs with absolute ones
-     * @param $element A simplehtmldom element
-     * @return The $element->innertext with all URIs replaced
-     */
-    private function replaceUriInHtmlElement($element)
-    {
-        $returned = $element->innertext;
-        foreach (self::REPLACED_ATTRIBUTES as $initial => $final) {
-            $returned = str_replace($initial . '="/', $final . '="' . self::URI . '/', $returned);
-        }
-        return $returned;
-    }
 }
