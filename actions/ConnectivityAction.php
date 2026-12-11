@@ -56,7 +56,7 @@ class ConnectivityAction implements ActionInterface
         try {
             $response = getContents($bridge::URI, [], $curl_opts, true);
             $result['http_code'] = $response->getCode();
-            if (in_array($result['http_code'], [200])) {
+            if ($result['http_code'] == 200) {
                 $result['successful'] = true;
             }
         } catch (\Exception $e) {
