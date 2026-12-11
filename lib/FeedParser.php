@@ -15,7 +15,7 @@ final class FeedParser
 {
     public function parseFeed(string $xmlString): array
     {
-        $xmlString = $this->prepareXml($xmlString);
+        $xmlString = self::prepareXml($xmlString);
 
         libxml_use_internal_errors(true);
         $xml = simplexml_load_string(trim($xmlString));
@@ -87,7 +87,7 @@ final class FeedParser
         return $feed;
     }
 
-    private function prepareXml(string $xmlString): string
+    private static function prepareXml(string $xmlString): string
     {
         // Remove Unicode BOM
         $bom = pack('H*', 'EFBBBF');
