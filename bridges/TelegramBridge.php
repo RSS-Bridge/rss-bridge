@@ -204,7 +204,7 @@ class TelegramBridge extends BridgeAbstract
         return parent::getIcon();
     }
 
-    private function processReply($messageDiv)
+    private function processReply($messageDiv): string
     {
         $reply = $messageDiv->find('a.tgme_widget_message_reply', 0);
         $author = $reply->find('span.tgme_widget_message_author_name', 0)->plaintext;
@@ -253,7 +253,7 @@ EOD;
         return '';
     }
 
-    private function processPoll($messageDiv)
+    private function processPoll($messageDiv): string
     {
         $poll = $messageDiv->find('div.tgme_widget_message_poll', 0);
 
@@ -277,7 +277,7 @@ EOD;
 EOD;
     }
 
-    private function processLinkPreview($messageDiv)
+    private function processLinkPreview($messageDiv): string
     {
         $image = '';
         $title = '';
@@ -315,7 +315,7 @@ EOD;
 EOD;
     }
 
-    private function processVideo($messageDiv)
+    private function processVideo($messageDiv): string
     {
         if (!$this->itemTitle) {
             $this->itemTitle = '@' . $this->normalizeUsername() . ' posted a video';
@@ -360,7 +360,7 @@ EOD;
         return $photos;
     }
 
-    private function processNotSupported($messageDiv)
+    private function processNotSupported($messageDiv): string
     {
         if (!$this->itemTitle) {
             $this->itemTitle = '@' . $this->normalizeUsername() . ' posted a video';
@@ -401,7 +401,7 @@ EOD;
         return $attachments;
     }
 
-    private function processLocation($messageDiv)
+    private function processLocation($messageDiv): string
     {
         if (!$this->itemTitle) {
             $this->itemTitle = '@' . $this->normalizeUsername() . ' posted a location';

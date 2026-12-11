@@ -123,7 +123,7 @@ class AmazonPriceTrackerBridge extends BridgeAbstract
     /**
      * Returns a generated image tag for the product
      */
-    private function getImage($html)
+    private function getImage($html): string
     {
         $image = 'https://placekitten.com/200/300';
         $imageSrc = $html->find('#main-image-container img', 0);

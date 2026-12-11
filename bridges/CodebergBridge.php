@@ -368,7 +368,7 @@ HTML;
     /**
      * Extract downloads for a releases
      */
-    private function extractDownloads($html, $skipFirst = false)
+    private function extractDownloads($html, $skipFirst = false): string
     {
         $downloads = '';
 

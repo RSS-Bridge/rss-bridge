@@ -318,7 +318,7 @@ class OpenCVEBridge extends BridgeAbstract
         return $item;
     }
 
-    private function getLinks($id)
+    private function getLinks($id): string
     {
         return <<<EOD
             <h3>Links</h3>

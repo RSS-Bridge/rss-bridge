@@ -1127,7 +1127,7 @@ class BookMyShowBridge extends BridgeAbstract
         return self::URL_PREFIX . $category;
     }
 
-    private function getDatesHtml($dates)
+    private function getDatesHtml($dates): string
     {
         $tz = new DateTimeZone(self::TIMEZONE);
         $firstDate = DateTime::createFromFormat('Ymd', $dates[0]['ShowDateCode'], $tz)
@@ -1165,7 +1165,7 @@ class BookMyShowBridge extends BridgeAbstract
      * Generates a simple Venue HTML, even for multiple venues
      * spread across multiple dates as a description list.
      */
-    private function generateVenueHtml($venues)
+    private function generateVenueHtml($venues): string
     {
         $html = '<h3>Venues</h3><table><thead><tr><th>Venue</th><th>Directions</th></tr></thead><tbody>';
 
@@ -1186,7 +1186,7 @@ class BookMyShowBridge extends BridgeAbstract
      * Generates a simple Table with event Data
      * @todo Add support for jsonGenre as a tags row
      */
-    private function generateEventDetailsTable($event, $headers = self::TABLE_HEADERS)
+    private function generateEventDetailsTable($event, $headers = self::TABLE_HEADERS): string
     {
         $table = '';
         foreach ($headers as $key => $header) {
@@ -1213,7 +1213,7 @@ EOT;
         return "<table>$table</table>";
     }
 
-    private function generateStandardHtml($event)
+    private function generateStandardHtml($event): string
     {
         $table = $this->generateEventDetailsTable($event);
 
@@ -1280,7 +1280,7 @@ EOT;
         return $html;
     }
 
-    private function generateMovieHtml($eventGroup)
+    private function generateMovieHtml($eventGroup): string
     {
         $data = $eventGroup['ChildEvents'][0];
         $table = $this->generateEventDetailsTable($data, self::MOVIE_TABLE_HEADERS);
