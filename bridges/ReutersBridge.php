@@ -347,6 +347,7 @@ class ReutersBridge extends BridgeAbstract
                 return $base_url . 'articles-by-section-alias-or-id-v1?query=' . $json_query;
         }
         throwServerException('unsupported endpoint');
+        return null;
     }
 
     private function addStories($title, $content, $timestamp, $author, $url, $category): void

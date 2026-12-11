@@ -70,6 +70,7 @@ class KoFiBridge extends BridgeAbstract
                 }
             }
         }
+        return null;
     }
 
     private function getPageId()

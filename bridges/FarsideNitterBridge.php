@@ -68,10 +68,10 @@ class FarsideNitterBridge extends FeedExpander
     protected function parseItem(array $item)
     {
         if ($this->getInput('noreply') && substr($item['title'], 0, 5) == 'R to ') {
-            return;
+            return null;
         }
         if ($this->getInput('noretweet') && substr($item['title'], 0, 6) == 'RT by ') {
-            return;
+            return null;
         }
         $item['title'] = truncate($item['title']);
         if (preg_match('/(\/status\/.+)/', $item['uri'], $matches) > 0) {

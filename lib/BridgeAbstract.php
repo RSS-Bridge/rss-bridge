@@ -303,6 +303,7 @@ abstract class BridgeAbstract
                 }
             }
         }
+        return null;
     }
 
     public function detectParameters($url)

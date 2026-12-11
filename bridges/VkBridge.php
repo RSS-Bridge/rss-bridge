@@ -426,13 +426,13 @@ class VkBridge extends BridgeAbstract
         $onclick = $a->getAttribute('onclick');
         preg_match('/return showPhoto\(.+?({.*})/', $onclick, $preg_match_result);
         if (count($preg_match_result) === 0) {
-            return;
+            return null;
         }
 
         $arg = htmlspecialchars_decode(str_replace('queue:1', '"queue":1', $preg_match_result[1]));
         $data = json_decode($arg, true);
         if ($data == null) {
-            return;
+            return null;
         }
 
         $thumb = $data['temp']['base'] . $data['temp']['x_'][0];
@@ -533,6 +533,7 @@ class VkBridge extends BridgeAbstract
         }
 
         throwServerException('Too many redirects, while retreving content from VK');
+        return null;
     }
 
     protected function appendVideo($video_title, $video_link, $previewImg, &$content_suffix): void

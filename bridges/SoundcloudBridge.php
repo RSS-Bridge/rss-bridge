@@ -149,6 +149,7 @@ HTML;
         }
 
         throwServerException('Unable to find client ID.');
+        return null;
     }
 
     private function buildApiUrl($endpoint, $parameters)

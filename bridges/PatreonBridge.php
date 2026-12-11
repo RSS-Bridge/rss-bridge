@@ -252,6 +252,7 @@ class PatreonBridge extends BridgeAbstract
                 return $include;
             }
         }
+        return null;
     }
 
     private function apiGet($endpoint, $query_data = [])
@@ -323,6 +324,7 @@ class PatreonBridge extends BridgeAbstract
             }
         }
         throwServerException('Too many redirects for ' . $this->getURI());
+        return null;
     }
 
     public function getURI()

@@ -14,6 +14,7 @@ class PepperBridgeAbstract extends BridgeAbstract
             case $this->i8n('context-talk'):
                 return $this->collectDataTalk();
         }
+        return null;
     }
 
     /**

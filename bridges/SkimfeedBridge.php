@@ -653,5 +653,6 @@ class SkimfeedBridge extends BridgeAbstract
 
             return urldecode($value);
         }
+        return null;
     }
 }

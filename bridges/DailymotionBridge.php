@@ -146,5 +146,6 @@ class DailymotionBridge extends BridgeAbstract
             case 'From search results':
                 return $this->apiUrl . '/videos?search=' . $this->getInput('s') . '&fields=' . urlencode($this->apiFields) . '&limit=5';
         }
+        return null;
     }
 }
