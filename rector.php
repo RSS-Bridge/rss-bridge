@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Rector\CodeQuality\Rector\ClassMethod\InlineArrayReturnAssignRector;
+use Rector\CodeQuality\Rector\ClassMethod\LocallyCalledStaticMethodToNonStaticRector;
 use Rector\CodeQuality\Rector\FunctionLike\SimplifyUselessVariableRector;
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\Assign\RemoveDoubleAssignRector;
@@ -110,6 +111,7 @@ return RectorConfig::configure()
         ReturnTypeFromReturnDirectArrayRector::class => [
             __DIR__ . '/lib',
         ],
+        LocallyCalledStaticMethodToNonStaticRector::class,
     ])
     ->withPreparedSets(deadCode: true, codeQuality: true)
     ->withBootstrapFiles([__DIR__ . '/lib/bootstrap.php'])
