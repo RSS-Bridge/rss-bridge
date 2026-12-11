@@ -27,7 +27,7 @@ class CachetBridge extends BridgeAbstract
 
     public function getURI()
     {
-        return $this->getInput('host') === null ? 'https://cachethq.io/' : $this->getInput('host');
+        return $this->getInput('host') ?? 'https://cachethq.io/';
     }
 
     /**

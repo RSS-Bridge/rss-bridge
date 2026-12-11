@@ -136,7 +136,7 @@ class RadioFranceBridge extends BridgeAbstract
     private function convertJsonElementToHTML($jsonElement)
     {
         $childText = isset($jsonElement->children) ? $this->convertJsonChildrenToHTML($jsonElement->children) : '';
-        $valueText = isset($jsonElement->value) ? $jsonElement->value : '';
+        $valueText = $jsonElement->value ?? '';
         switch ($jsonElement->type) {
             case 'text':
                 return "{$childText}{$valueText}";

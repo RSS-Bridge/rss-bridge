@@ -347,7 +347,7 @@ EOD
                 continue;
             }
 
-            $tweetId = (isset($legacy_info->id_str) ? $legacy_info->id_str : $tweet->rest_id);
+            $tweetId = ($legacy_info->id_str ?? $tweet->rest_id);
             // Skip pinned tweet
             if ($hidePinned && ($tweetId === $pinnedTweetId)) {
                 continue;
@@ -398,7 +398,7 @@ EOD
                     $item['username']  = $data->user_info->legacy->screen_name;
                     $item['fullname']  = $data->user_info->legacy->name;
                     $item['avatar']    = $data->user_info->legacy->profile_image_url_https;
-                    $item['id']        = (isset($realtweet->id_str) ? $realtweet->id_str : $tweetId);
+                    $item['id']        = ($realtweet->id_str ?? $tweetId);
                     break;
                 case 'By list':
                 case 'By list ID':
