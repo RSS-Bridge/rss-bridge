@@ -195,10 +195,7 @@ class SubstackProfileBridge extends BridgeAbstract
 
     public function getIcon()
     {
-        if (isset($this->icon)) {
-            return $this->icon;
-        }
-        return parent::getIcon();
+        return $this->icon ?? parent::getIcon();
     }
 
     public function getURI()

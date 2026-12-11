@@ -23,10 +23,7 @@ class SeznamZpravyBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (isset($this->feedName)) {
-            return $this->feedName;
-        }
-        return parent::getName();
+        return $this->feedName ?? parent::getName();
     }
 
     public function collectData()
