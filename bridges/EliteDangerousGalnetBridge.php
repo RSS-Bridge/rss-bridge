@@ -24,7 +24,7 @@ class EliteDangerousGalnetBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $language = $this->getInput('language');
         $url = 'https://cms.zaonce.net/';

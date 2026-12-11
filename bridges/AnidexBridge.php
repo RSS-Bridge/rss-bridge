@@ -108,7 +108,7 @@ class AnidexBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         // Build Search URL from user-provided parameters
         $search_url = self::ALTERNATE_URI . '?s=upload_timestamp&o=desc';

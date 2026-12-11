@@ -14,7 +14,7 @@ class AwwwardsBridge extends BridgeAbstract
 
     private $sites = [];
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->fetchSites();
 

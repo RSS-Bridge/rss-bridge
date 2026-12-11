@@ -1092,7 +1092,7 @@ class BookMyShowBridge extends BridgeAbstract
     // The city information is passed via a cookie
     const URL_PREFIX = 'https://in.bookmyshow.com/serv/getData?cmd=QUICKBOOK&type=';
 
-    public function collectData()
+    public function collectData(): void
     {
         $city = $this->getInput('city');
         $category = $this->getInput('category');

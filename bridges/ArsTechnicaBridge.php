@@ -27,7 +27,7 @@ class ArsTechnicaBridge extends FeedExpander
             ]
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = 'https://feeds.arstechnica.com/arstechnica/' . $this->getInput('section');
         $this->collectExpandableDatas($url, 10);

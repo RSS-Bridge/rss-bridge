@@ -104,7 +104,7 @@ class BandcampBridge extends BridgeAbstract
         return 'https://s4.bcbits.com/img/bc_favicon.ico';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         switch ($this->queriedContext) {
             case 'By tag':

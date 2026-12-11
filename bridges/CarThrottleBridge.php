@@ -33,7 +33,7 @@ class CarThrottleBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->items = [];
 

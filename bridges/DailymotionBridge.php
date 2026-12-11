@@ -47,7 +47,7 @@ class DailymotionBridge extends BridgeAbstract
         return 'https://static1.dmcdn.net/neon-user-ssr/prod/favicons/apple-icon-60x60.831b96ed0a8eca7f6539.png';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $apiJson = getContents($this->getApiUrl());
         $apiData = json_decode($apiJson, true);

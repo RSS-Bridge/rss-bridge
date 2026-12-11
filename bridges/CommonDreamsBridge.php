@@ -7,7 +7,7 @@ class CommonDreamsBridge extends FeedExpander
     const URI = 'https://www.commondreams.org/';
     const DESCRIPTION = 'Returns the newest articles.';
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas('http://www.commondreams.org/rss.xml', 10);
     }

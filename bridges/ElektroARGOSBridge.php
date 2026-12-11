@@ -29,7 +29,7 @@ class ElektroARGOSBridge extends BridgeAbstract
      * resolves relative links within the content, and then delegates the data
      * extraction to the appropriate method (currently only `collectNews` for the 'Articles' context).
      */
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOMCached($this->getURI(), self::CACHE_TIMEOUT);
 

@@ -17,7 +17,7 @@ class ElsevierBridge extends BridgeAbstract
         ]
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         // Not all journals have the /recent-articles page
         $url = sprintf('https://www.journals.elsevier.com/%s/recent-articles/', $this->getInput('j'));

@@ -71,7 +71,7 @@ class AllegroBridge extends BridgeAbstract
         return $url;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getContents($this->getURI(), [], [CURLOPT_COOKIE => $this->getInput('cookie')]);
 

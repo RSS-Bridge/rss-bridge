@@ -45,7 +45,7 @@ class DacksnackBridge extends BridgeAbstract
         return $dateValue->getTimestamp();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $NEWSURL = self::URI;
         $html = getSimpleHTMLDOMCached($NEWSURL, 18000);

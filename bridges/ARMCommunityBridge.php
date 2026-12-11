@@ -33,7 +33,7 @@ class ARMCommunityBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $category = '/community/arm-community-blogs/b/' . $this->getInput('community');
 

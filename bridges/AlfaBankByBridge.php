@@ -28,7 +28,7 @@ class AlfaBankByBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $business = $this->getInput('business') == 'newsBusiness';
         $fullContent = $this->getInput('fullContent') == 'on';

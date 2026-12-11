@@ -81,7 +81,7 @@ class DiceBridge extends BridgeAbstract
         return 'https://assets.dice.com/techpro/img/favicons/favicon.ico';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $uri = 'https://www.dice.com/jobs/advancedResult.html';
         $uri .= '?for_one=' . urlencode($this->getInput('for_one'));

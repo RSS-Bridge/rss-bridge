@@ -193,7 +193,7 @@ class Drive2ruBridge extends BridgeAbstract
         }
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         switch ($this->queriedContext) {
             default:

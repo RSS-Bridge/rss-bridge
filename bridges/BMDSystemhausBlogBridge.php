@@ -51,7 +51,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
     ];
 
     //-----------------------------------------------------
-    public function collectData()
+    public function collectData(): void
     {
         // get website content
         $html = getSimpleHTMLDOM($this->getURI());

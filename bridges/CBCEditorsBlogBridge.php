@@ -7,7 +7,7 @@ class CBCEditorsBlogBridge extends BridgeAbstract
     const URI = 'https://www.cbc.ca/news/editorsblog';
     const DESCRIPTION = 'Recent CBC Editor\'s Blog posts';
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
 

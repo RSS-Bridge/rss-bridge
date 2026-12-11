@@ -62,7 +62,7 @@ class EBayBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
 

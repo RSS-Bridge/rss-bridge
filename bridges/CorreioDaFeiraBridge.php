@@ -45,7 +45,7 @@ class CorreioDaFeiraBridge extends BridgeAbstract
         return self::URI . $this->getInput('feed');
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = sprintf('https://www.correiodafeira.pt/categoria/%s', $this->getInput('feed'));
         $dom = getSimpleHTMLDOM($url);

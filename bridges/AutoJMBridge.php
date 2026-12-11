@@ -52,7 +52,7 @@ class AutoJMBridge extends BridgeAbstract
         }
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         // Get the number of result for this search
         $search_url = self::URI . $this->getInput('url') . '&open=energy&onlyFilters=false';

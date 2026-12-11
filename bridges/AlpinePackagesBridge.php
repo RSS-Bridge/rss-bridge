@@ -113,7 +113,7 @@ class AlpinePackagesBridge extends BridgeAbstract
         return $element->find('td[class=' . $class . ']')[0];
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $dom = getSimpleHTMLDOM($this->getUri());
         $dom = defaultLinkTo($dom, self::URI);

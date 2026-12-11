@@ -29,7 +29,7 @@ class ErowallBridge extends BridgeAbstract
         'Most downloaded' => []
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $requestedCount = $this->getInput('count');
         $count = 0;

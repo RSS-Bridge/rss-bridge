@@ -22,7 +22,7 @@ class AkamaiBridge extends FeedExpander
         'Accept-Language: en',
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas(
             self::FEED_URI,

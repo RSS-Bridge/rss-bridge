@@ -45,7 +45,7 @@ class CubariBridge extends BridgeAbstract
      *
      * This bridge uses just the raw/gist and generates matching cubari urls.
      */
-    public function collectData()
+    public function collectData(): void
     {
         // TODO: fix trivial SSRF
         $json = getContents($this->getInput('gist'));

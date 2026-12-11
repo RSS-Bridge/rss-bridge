@@ -25,7 +25,7 @@ class BruegelBridge extends BridgeAbstract
         return self::URI . '/themes/custom/bruegel/assets/favicon/android-icon-72x72.png';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = self::URI . $this->getInput('category');
         $html = getSimpleHTMLDOM($url);

@@ -27,7 +27,7 @@ class ExplosmBridge extends BridgeAbstract
         return self::URI;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $limit = $this->getInput('limit');
         $url = self::URI . '/comics/' . $this->getLatestSlug();

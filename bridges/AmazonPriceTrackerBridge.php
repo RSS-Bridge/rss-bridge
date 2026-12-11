@@ -238,7 +238,7 @@ EOT;
         return $default;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = $this->getHtml();
         $this->title = $this->getTitle($html);

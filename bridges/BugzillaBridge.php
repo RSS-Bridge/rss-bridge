@@ -62,7 +62,7 @@ class BugzillaBridge extends BridgeAbstract
         return $this->buguri ?? parent::getURI();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->instance = rtrim($this->getInput('instance'), '/');
         $this->bugid = $this->getInput('id');

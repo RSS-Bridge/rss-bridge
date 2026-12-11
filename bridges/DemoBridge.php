@@ -34,7 +34,7 @@ class DemoBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $item = [];
         $item['author'] = 'Me!';

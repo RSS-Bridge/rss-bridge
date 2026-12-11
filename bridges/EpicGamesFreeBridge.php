@@ -38,7 +38,7 @@ class EpicGamesFreeBridge extends BridgeAbstract
         ]
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = 'https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?';
         $params = [

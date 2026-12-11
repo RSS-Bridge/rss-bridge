@@ -147,7 +147,7 @@ class DesoutterBridge extends BridgeAbstract
         return isset($this->title) ? $this->title . ' - ' . parent::getName() : parent::getName();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         // Uncomment to generate list of languages automtically (dev mode)
         /*

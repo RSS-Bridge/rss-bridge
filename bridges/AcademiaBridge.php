@@ -39,7 +39,7 @@ class AcademiaBridge extends BridgeAbstract
         return self::NAME;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $topic = $this->getInput('topic');
         $sort = $this->getInput('sort') ?? 'Newest';

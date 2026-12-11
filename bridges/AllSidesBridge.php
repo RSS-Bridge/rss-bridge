@@ -26,7 +26,7 @@ class AllSidesBridge extends BridgeAbstract
 
     private const ROUNDUPS_URI = self::URI . '/headline-roundups';
 
-    public function collectData()
+    public function collectData(): void
     {
         switch ($this->queriedContext) {
             case 'Headline Roundups':

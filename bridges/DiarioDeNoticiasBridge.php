@@ -60,7 +60,7 @@ class DiarioDeNoticiasBridge extends BridgeAbstract
         return $url;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $archives = $this->getURI();
         $html = getSimpleHTMLDOMCached($archives);

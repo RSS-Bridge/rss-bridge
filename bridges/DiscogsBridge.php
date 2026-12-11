@@ -80,7 +80,7 @@ class DiscogsBridge extends BridgeAbstract
         ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $headers = [];
 

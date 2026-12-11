@@ -8,7 +8,7 @@ class EASeedBridge extends BridgeAbstract
     const MAINTAINER = 'thefranke';
     const CACHE_TIMEOUT = 86400; // 24h
 
-    public function collectData()
+    public function collectData(): void
     {
         $dom = getSimpleHTMLDOM(static::URI);
         $dom = $dom->find('ea-grid', 0);

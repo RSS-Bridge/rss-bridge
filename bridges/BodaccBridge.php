@@ -155,7 +155,7 @@ class BodaccBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $parameters = [
             'select'    => 'id,dateparution,typeavis_lib,familleavis_lib,commercant,ville,cp',

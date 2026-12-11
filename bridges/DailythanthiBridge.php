@@ -44,7 +44,7 @@ class DailythanthiBridge extends BridgeAbstract
         return self::NAME . ($topic ? ' - ' . ucfirst($topic) : '');
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $dom = getSimpleHTMLDOM(self::URI . '/' . $this->getInput('topic'));
 

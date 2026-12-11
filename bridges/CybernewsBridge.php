@@ -11,7 +11,7 @@ class CybernewsBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 3600; // 1 hour
     const MAX_ARTICLES  = 5;
 
-    public function collectData()
+    public function collectData(): void
     {
         $urls = get_sitemap('https://cybernews.com/news-sitemap.xml');
 

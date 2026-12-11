@@ -13,7 +13,7 @@ class BlaguesDeMerdeBridge extends BridgeAbstract
         return self::URI . 'assets/img/favicon.ico';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
 

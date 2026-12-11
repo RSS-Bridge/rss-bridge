@@ -82,7 +82,7 @@ class AssociatedPressNewsBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $path = $this->getInput('category') ?: '/';
 

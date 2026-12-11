@@ -32,7 +32,7 @@ class DauphineLibereBridge extends FeedExpander
         ]
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = self::URI . 'rss';
 

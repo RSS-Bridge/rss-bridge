@@ -26,7 +26,7 @@ class BazarakiBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->getInput('url');
         if (! str_starts_with($url, 'https://www.bazaraki.com/')) {

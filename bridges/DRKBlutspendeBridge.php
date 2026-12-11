@@ -57,7 +57,7 @@ class DRKBlutspendeBridge extends FeedExpander
         'Obst',
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $limitItems = intval($this->getInput('limit_items'));
         $this->collectExpandableDatas(self::buildAppointmentsURI(), $limitItems);
