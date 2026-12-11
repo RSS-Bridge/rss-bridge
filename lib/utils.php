@@ -91,7 +91,7 @@ function trace_from_exception(\Throwable $e): array
 
 function trace_to_call_points(array $trace): array
 {
-    return array_map(fn($frame) => frame_to_call_point($frame), $trace);
+    return array_map(fn($frame): string => frame_to_call_point($frame), $trace);
 }
 
 function frame_to_call_point(array $frame): string
