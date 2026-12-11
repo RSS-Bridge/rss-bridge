@@ -24,6 +24,7 @@ use Rector\Php71\Rector\List_\ListToArrayDestructRector;
 use Rector\Php74\Rector\Assign\NullCoalescingOperatorRector;
 use Rector\Php74\Rector\Closure\ClosureToArrowFunctionRector;
 use Rector\Php74\Rector\If_\IfToNullCoalescingAssignRector;
+use Rector\TypeDeclaration\Rector\ClassMethod\AddParamFromDimFetchKeyUseRector;
 use Rector\TypeDeclaration\Rector\ClassLike\AddVoidReturnTypeWhereNoReturnRector;
 use Rector\TypeDeclaration\Rector\Class_\ReturnTypeFromStrictTernaryRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromReturnDirectArrayRector;
@@ -65,6 +66,10 @@ return RectorConfig::configure()
         ReturnTypeFromStrictNewArrayRector::class => $baseBridges,
         ReturnTypeFromStrictTernaryRector::class => $baseBridges,
         StringReturnTypeFromStrictStringReturnsRector::class => $baseBridges,
+        // read as a string with $category[0]
+        AddParamFromDimFetchKeyUseRector::class => [
+            __DIR__ . '/bridges/ThePirateBayBridge.php',
+        ],
         // gets a Container, not an array
         StrictArrayParamDimFetchRector::class => [
             __DIR__ . '/lib/dependencies.php',
