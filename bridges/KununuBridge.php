@@ -128,7 +128,7 @@ class KununuBridge extends BridgeAbstract
     /**
     * Returns the description from a given article
     */
-    private function extractArticleDescription($json): string
+    private function extractArticleDescription(array $json): string
     {
         $retVal = '';
         foreach ($json['texts'] as $text) {

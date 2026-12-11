@@ -124,7 +124,7 @@ class TagesspiegelBridge extends FeedExpander
         return $this->parseArticle($item, $article);
     }
 
-    private function parseArticle($item, $article)
+    private function parseArticle(array $item, $article)
     {
         $item['categories'] = [];
 

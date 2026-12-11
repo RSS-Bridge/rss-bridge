@@ -96,7 +96,7 @@ EOD;
     /**
      * Extract data breach type(s)
      */
-    private function breachType($breach): string
+    private function breachType(array $breach): string
     {
         $content = '';
 

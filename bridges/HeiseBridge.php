@@ -204,7 +204,7 @@ class HeiseBridge extends FeedExpander
         return $item;
     }
 
-    private function addArticleToItem($item, $article)
+    private function addArticleToItem(array $item, $article)
     {
         // relink URIs, as the previous a-img tags weren't recognized by this function
         $article = defaultLinkTo($article, $item['uri']);

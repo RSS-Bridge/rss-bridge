@@ -206,7 +206,7 @@ HEREDOC;
      * Get the Price from a Deal if it exists
      * @return string String of the deal price
      */
-    private function getPrice($jsonDealData)
+    private function getPrice(array $jsonDealData)
     {
         if ($jsonDealData['props']['thread']['discountType'] == null) {
             $price = $jsonDealData['props']['thread']['price'];
@@ -220,7 +220,7 @@ HEREDOC;
      * Get the Publish Date from a Deal if it exists
      * @return integer Timestamp of the published date of the deal
      */
-    private function getPublishedDate($jsonDealData)
+    private function getPublishedDate(array $jsonDealData)
     {
         return $jsonDealData['props']['thread']['publishedAt'];
     }
@@ -229,7 +229,7 @@ HEREDOC;
      * Get the Deal Author from a Deal if it exists
      * @return String Author of the deal
      */
-    private function getDealAuthor($jsonDealData)
+    private function getDealAuthor(array $jsonDealData)
     {
         return $jsonDealData['props']['thread']['user']['username'];
     }
@@ -238,7 +238,7 @@ HEREDOC;
      * Get the Title from a Deal if it exists
      * @return string String of the deal title
      */
-    private function getTitle($jsonDealData)
+    private function getTitle(array $jsonDealData)
     {
         return $jsonDealData['props']['thread']['title'];
     }
@@ -297,7 +297,7 @@ HEREDOC;
      * Get the URI from a Deal if it exists
      * @return string String of the deal URI
      */
-    private function getDealURI($jsonDealData)
+    private function getDealURI(array $jsonDealData)
     {
         $dealSlug = $jsonDealData['props']['thread']['titleSlug'];
         $dealId = $jsonDealData['props']['thread']['threadId'];
@@ -308,7 +308,7 @@ HEREDOC;
      * Get the Shipping costs from a Deal if it exists
      * @return string String of the deal shipping Cost
      */
-    private function getShippingCost($jsonDealData)
+    private function getShippingCost(array $jsonDealData)
     {
         $isFree = $jsonDealData['props']['thread']['shipping']['isFree'];
         $price = $jsonDealData['props']['thread']['shipping']['price'];
@@ -324,7 +324,7 @@ HEREDOC;
      * Get the temperature from a Deal if it exists
      * @return string String of the deal temperature
      */
-    private function getTemperature($data)
+    private function getTemperature(array $data)
     {
         return $data['props']['thread']['temperature'] . '°';
     }
@@ -343,7 +343,7 @@ HEREDOC;
      * Get the source of a Deal if it exists
      * @return string String of the deal source
      */
-    private function getSource($jsonData)
+    private function getSource(array $jsonData)
     {
         if ($jsonData['props']['thread']['merchant'] != null) {
             $path = $this->i8n('uri-merchant') . $jsonData['props']['thread']['merchant']['merchantId'];
@@ -357,7 +357,7 @@ HEREDOC;
      * Get the original Price and discout from a Deal if it exists
      * @return string String of the deal original price and discount
      */
-    private function getDiscount($jsonDealData)
+    private function getDiscount(array $jsonDealData)
     {
         $oldPrice = $jsonDealData['props']['thread']['nextBestPrice'];
         $newPrice = $jsonDealData['props']['thread']['price'];
@@ -381,7 +381,7 @@ HEREDOC;
      * Get the Deal location if it exists
      * @return string String of the deal location
      */
-    private function getDealLocation($jsonDealData)
+    private function getDealLocation(array $jsonDealData)
     {
         if ($jsonDealData['props']['thread']['isLocal']) {
             return '<div>' . $this->i8n('deal-type') . ' : ' . $this->i8n('localdeal') . '</div>';

@@ -255,7 +255,7 @@ class PatreonBridge extends BridgeAbstract
         return null;
     }
 
-    private function apiGet($endpoint, $query_data = [])
+    private function apiGet($endpoint, array $query_data = [])
     {
         $query_data['json-api-version'] = 1.0;
         $query_data['json-api-use-default-includes'] = 0;

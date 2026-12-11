@@ -568,7 +568,7 @@ EXTERNAL;
         usort($this->items, ['TwitterV2Bridge', 'compareTweetDate']);
     }
 
-    private static function compareTweetDate($tweet1, $tweet2)
+    private static function compareTweetDate(array $tweet1, array $tweet2)
     {
         return (strtotime($tweet1['timestamp']) < strtotime($tweet2['timestamp']) ? 1 : -1);
     }

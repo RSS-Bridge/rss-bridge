@@ -1144,7 +1144,7 @@ class BookMyShowBridge extends BridgeAbstract
      * @param  array $event
      * @see https://gist.github.com/captn3m0/6dbd539ca67579d22d6f90fab710ccd2 Sample JSON data for various events
      */
-    private function generateEventHtml($event, $category): string
+    private function generateEventHtml(array $event, $category): string
     {
         $html = $this->getDatesHtml($event['arrDates']);
         switch ($category) {
@@ -1184,7 +1184,7 @@ class BookMyShowBridge extends BridgeAbstract
      * Generates a simple Table with event Data
      * @todo Add support for jsonGenre as a tags row
      */
-    private function generateEventDetailsTable($event, $headers = self::TABLE_HEADERS): string
+    private function generateEventDetailsTable(array $event, $headers = self::TABLE_HEADERS): string
     {
         $table = '';
         foreach ($headers as $key => $header) {
@@ -1211,7 +1211,7 @@ EOT;
         return "<table>$table</table>";
     }
 
-    private function generateStandardHtml($event): string
+    private function generateStandardHtml(array $event): string
     {
         $table = $this->generateEventDetailsTable($event);
 
@@ -1278,7 +1278,7 @@ EOT;
         return $html;
     }
 
-    private function generateMovieHtml($eventGroup): string
+    private function generateMovieHtml(array $eventGroup): string
     {
         $data = $eventGroup['ChildEvents'][0];
         $table = $this->generateEventDetailsTable($data, self::MOVIE_TABLE_HEADERS);
@@ -1305,12 +1305,12 @@ EOT;
     /**
      * Generates a canonical movie URL
      */
-    private function generateMovieUrl($eventGroup): string
+    private function generateMovieUrl(array $eventGroup): string
     {
         return self::URI . '/movies/' . $eventGroup['EventURLTitle'] . '/' . $eventGroup['EventCode'];
     }
 
-    private function generateMoviesData($eventGroup): array
+    private function generateMoviesData(array $eventGroup): array
     {
         // Additional data picked up from the first Child Event
         $data = $eventGroup['ChildEvents'][0];
@@ -1346,7 +1346,7 @@ EOT;
     /**
      * Takes an event data as array and returns data for RSS Post
      */
-    private function generateGenericEventData($event, $category): ?array
+    private function generateGenericEventData(array $event, $category): ?array
     {
         $datetime = $event['Event_dtmCreated'];
         if (empty($datetime)) {
@@ -1375,7 +1375,7 @@ EOT;
      * Check if this is an online event. We can't rely on
      * EventIsWebView, since that is set to Y for everything
      */
-    private function isEventOnline($event): bool
+    private function isEventOnline(array $event): bool
     {
         if (isset($event['arrVenues']) && count($event['arrVenues']) === 1) {
             if (preg_match('/(Online|Zoom)/i', $event['arrVenues'][0]['VenueName'])) {

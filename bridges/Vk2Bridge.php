@@ -69,7 +69,7 @@ class Vk2Bridge extends BridgeAbstract
         return null;
     }
 
-    protected function getPostURI($post): string
+    protected function getPostURI(array $post): string
     {
         $r = 'https://vk.com/wall' . $post['owner_id'] . '_';
         if (isset($post['reply_post_id'])) {
@@ -82,7 +82,7 @@ class Vk2Bridge extends BridgeAbstract
 
     // This function is based on SlackCoyote's vkfeed2rss
     // https://github.com/em92/vkfeed2rss
-    protected function generateContentFromPost($post)
+    protected function generateContentFromPost(array $post)
     {
         // it's what we will return
         $ret = $post['text'];
@@ -245,7 +245,7 @@ class Vk2Bridge extends BridgeAbstract
         $this->generateFeed($r);
     }
 
-    protected function generateFeed($r): void
+    protected function generateFeed(array $r): void
     {
         $ownerId = 0;
 

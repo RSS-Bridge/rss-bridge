@@ -45,7 +45,7 @@ class NACSouthGermanyMediaLibraryBridge extends BridgeAbstract
         return '';
     }
 
-    private static function collectDataForSWR1($parent, $item)
+    private static function collectDataForSWR1($parent, array $item)
     {
         # Find link
         $sourceURI = $parent->find('a', 1)->href;
@@ -64,7 +64,7 @@ class NACSouthGermanyMediaLibraryBridge extends BridgeAbstract
         return $item;
     }
 
-    private static function collectDataForBayern2($parent, $item)
+    private static function collectDataForBayern2($parent, array $item)
     {
         # Find link
         $relativeURICode = $parent->find('a', 0)->onclick;
