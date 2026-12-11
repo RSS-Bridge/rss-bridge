@@ -337,8 +337,8 @@ EOD
             // Skip own Retweets...
             if (isset($legacy_info->retweeted_status) && $legacy_info->retweeted_status->user->id_str === $tweet->user->id_str) {
                 continue;
-            // phpcs:ignore
             }
+            // phpcs:ignore
             if (isset($legacy_info->retweeted_status_result) && $tweet->retweeted_status_result->result->legacy->user_id_str === $legacy_info->user_id_str) {
                 continue;
             }
@@ -553,7 +553,7 @@ EOD;
                     }
                     break;
                 case 'By username':
-                    if ($this->getInput('noretweet') && strtolower($item['username']) != strtolower($this->getInput('u'))) {
+                    if ($this->getInput('noretweet') && strtolower($item['username']) !== strtolower($this->getInput('u'))) {
                         continue 2; // switch + for-loop!
                     }
                     break;
