@@ -303,14 +303,7 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
     protected function getLocaleString($string)
     {
         $language = $this->getInput('language');
-        if (isset(self::$labels[$string][$language])) {
-            return self::$labels[$string][$language];
-        }
 
-        if (isset(self::$labels[$string]['en'])) {
-            return self::$labels[$string]['en'];
-        }
-
-        return '';
+        return self::$labels[$string][$language] ?? self::$labels[$string]['en'] ?? '';
     }
 }
