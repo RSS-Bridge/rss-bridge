@@ -89,6 +89,7 @@ return RectorConfig::configure()
             __DIR__ . '/lib',
         ],
     ])
+    ->withPreparedSets(typeDeclarations: true)
     ->withBootstrapFiles([__DIR__ . '/lib/bootstrap.php'])
     ->withRules([
         // types
