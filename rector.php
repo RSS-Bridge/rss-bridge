@@ -82,6 +82,12 @@ return RectorConfig::configure()
         RemoveUnusedPrivateMethodParameterRector::class => [
             __DIR__ . '/bridges/ReutersBridge.php',
         ],
+        // used as 'ClassName' callable, see https://github.com/rectorphp/rector-src/pull/9222
+        \Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodRector::class => [
+            __DIR__ . '/bridges/MixCloudBridge.php',
+            __DIR__ . '/bridges/TwitterBridge.php',
+            __DIR__ . '/bridges/TwitterV2Bridge.php',
+        ],
         RemoveOverriddenAssignBeforeIfElseRector::class => [
             __DIR__ . '/bridges/ReutersBridge.php',
         ],
@@ -90,6 +96,7 @@ return RectorConfig::configure()
         ],
     ])
     ->withBootstrapFiles([__DIR__ . '/lib/bootstrap.php'])
+    ->withRules([\Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodRector::class])
     ->withRules([
         // types
         AddVoidReturnTypeWhereNoReturnRector::class,

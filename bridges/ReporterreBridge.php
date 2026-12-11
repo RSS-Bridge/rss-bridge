@@ -30,20 +30,4 @@ class ReporterreBridge extends BridgeAbstract
             }
         }
     }
-
-    private function extractContent($url)
-    {
-        $html2 = getSimpleHTMLDOM($url);
-        $html2 = defaultLinkTo($html2, self::URI);
-
-        foreach ($html2->find('div[style=text-align:justify]') as $e) {
-            $text = $e->outertext;
-        }
-
-        $html2->clear();
-        unset($html2);
-
-        $text = strip_tags($text, '<p><br><a><img>');
-        return $text;
-    }
 }

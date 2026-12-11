@@ -277,25 +277,6 @@ class ElektroARGOSBridge extends BridgeAbstract
     }
 
     /**
-     * Extracts the URI of the news article.
-     *
-     * @param object $article The article object.
-     * @return string The URI of the news article.
-     */
-    private function extractLetterUri($article)
-    {
-        // Return URI of the article
-        $element = $article->find('a.ws-btn', 0);
-
-        // Element empty check
-        if ($element == null) {
-            return '';
-        }
-
-        return $element->href;
-    }
-
-    /**
      * Extracts the date of the news article.
      *
      * @param object $article The article object.
@@ -308,124 +289,6 @@ class ElektroARGOSBridge extends BridgeAbstract
             throwServerException('Date not found!');
 
         return $element->plaintext;
-    }
-
-    /**
-     * Extracts the description of the news article.
-     *
-     * @param object $article The article object.
-     * @return string The description of the news article.
-     */
-    private function extractNewsDescription($article)
-    {
-        // Extract description
-        $element = $article->find('ul.ws-product-information__piece-description', 0)->find('li', 0) or
-            throwServerException('Description not found!');
-
-        return $element->innertext;
-    }
-
-    /**
-     * Extracts the description of the news article.
-     *
-     * @param object $article The article object.
-     * @return string The description of the news article.
-     */
-    private function extractNewsDescription1($article)
-    {
-        // Extract description
-        $element = $article->find('div.ws-product-price-validity', 0)->find('div', 0) or
-            throwServerException('Description not found!');
-
-        return $element->innertext;
-    }
-
-    /**
-     * Extracts the description of the news article.
-     *
-     * @param object $article The article object.
-     * @return string The description of the news article.
-     */
-    private function extractNewsDescription2($article)
-    {
-        // Extract description
-        $element = $article->find('div.ws-product-price-validity', 0)->find('div', 1) or
-            throwServerException('Description not found!');
-
-        return $element->innertext;
-    }
-
-    /**
-     * Extracts the description of the news article.
-     *
-     * @param object $article The article object.
-     * @return string The description of the news article.
-     */
-    private function extractNewsDescription3($article)
-    {
-        // Extract description
-        $element = $article->find('div.ws-product-badge-text', 0);
-
-        // Check if element is not null
-        // If it is null, return empty string
-        // If it is not null, return the inner text
-        // This is to avoid errors when the element is not found
-        // and to ensure that the function always returns a string
-        if ($element != null) {
-            return $element->innertext;
-        } else {
-            return '';
-        }
-    }
-
-    /**
-     * Extracts the description of the news article.
-     *
-     * @param object $article The article object.
-     * @return string The description of the news article.
-     */
-    private function extractNewsDescription4($article)
-    {
-        // Extract description
-        $element = $article->find('div.ws-product-price-type__value', 0);
-
-        return $element->innertext;
-    }
-
-    /**
-     * Extracts the description of the news article.
-     *
-     * @param object $article The article object.
-     * @return string The description of the news article.
-     */
-    private function extractNewsDescription5($article)
-    {
-        // Extract description
-        $element = $article->find('div.ws-product-price-type__label', 0);
-
-        return $element->innertext;
-    }
-
-    /**
-     * Extracts the description of the news article.
-     *
-     * @param object $article The article object.
-     * @return string The description of the news article.
-     */
-    private function extractNewsDescription6($article)
-    {
-        // Extract description
-        $element = $article->find('div.ws-product-price', 0)->find('div.ws-product-price-type', 1);
-
-        // Element empty check
-        if ($element == null) {
-            return '';
-        }
-
-        // Not null, so we can safely access the element
-        $element = $element->find('div.ws-product-price-type__value', 0);
-
-        return $element->innertext;
     }
 
     /**
@@ -470,20 +333,6 @@ class ElektroARGOSBridge extends BridgeAbstract
             or throwServerException('Title not found!');
 
         return $element->plaintext;
-    }
-
-    /**
-     * Extracts the description of the letter article.
-     *
-     * @param object $article The article object.
-     * @return string The description of the news article.
-     */
-    private function extractLetterDescription($article)
-    {
-        // Extract description
-        $element = $article->find('a', 0);
-
-        return $element;
     }
 
     /**
@@ -561,94 +410,5 @@ class ElektroARGOSBridge extends BridgeAbstract
 
         // If no format matches or parsing failed
         return null;
-    }
-
-    /**
-     * Finds values from an associative array whose keys are substrings of a given text.
-     *
-     * The function iterates through the `$map` associative array. For each key,
-     * it checks if that key exists as a substring within the input `$text`.
-     * If found, the corresponding value from the map is added to the result array.
-     * The search is case-sensitive and treats special characters literally.
-     *
-     * @param string $text The input text string to search within.
-     * @param array $map An associative array (key => value). Keys from this array will be searched for in `$text`.
-     * @return array An array of values whose corresponding keys were found as substrings in `$text`. Returns an empty array if no keys are found.
-     */
-    private function findValuesByKeySubstring(string $text, array $map): array
-    {
-        $foundValues = [];  // Initialize array for found values
-
-        // Iterate through each key => value pair in the map
-        foreach ($map as $key => $value) {
-            // Use strpos(), which finds the position of the first occurrence of a substring.
-            // Returns the position (including 0) or `false` if the substring is not found.
-            // We use `!== false` to correctly handle the case where the key starts at position 0.
-            // Cast key to string for robustness (though array keys are usually strings or ints).
-            // `strpos` treats special characters in the key and text literally.
-
-            //          echo "Key: $key, Text: $text<BR>\n";
-            if (strpos($text, $key) !== false) {
-                // If the key was found in the text, add its corresponding value to the result array
-                $foundValues[] = $value;
-            }
-        }
-
-        // Return the array of found values
-        return $foundValues;
-    }
-
-    /**
-     * Removes Czech diacritics from a given string.
-     *
-     * This function replaces Czech characters with their ASCII equivalents.
-     * For example, 'á' becomes 'a', 'č' becomes 'c', etc.
-     *
-     * @param string $text The input string with Czech diacritics.
-     * @return string The string with Czech diacritics removed.
-     */
-    private function removeCzechDiacritics(string $text): string
-    {
-        $czech = [
-            'á', 'č', 'ď', 'é', 'ě', 'í', 'ň', 'ó', 'ř', 'š', 'ť', 'ú', 'ů', 'ý', 'ž',
-            'Á', 'Č', 'Ď', 'É', 'Ě', 'Í', 'Ň', 'Ó', 'Ř', 'Š', 'Ť', 'Ú', 'Ů', 'Ý', 'Ž'
-        ];
-        $ascii = [
-            'a', 'c', 'd', 'e', 'e', 'i', 'n', 'o', 'r', 's', 't', 'u', 'u', 'y', 'z',
-            'A', 'C', 'D', 'E', 'E', 'I', 'N', 'O', 'R', 'S', 'T', 'U', 'U', 'Y', 'Z'
-        ];
-
-        return str_replace($czech, $ascii, $text);
-    }
-
-    // endregion
-
-    /**
-     * Creates title by clean URI by removing unwanted characters and leaves last part of the URI.
-     *
-     * @param string $text The input string with Czech diacritics.
-     * @return string The string with Czech diacritics removed.
-    */
-    private function formatTitleFromURI(string $uri): string
-    {
-        // get last part of the URI
-        $title = basename($uri);
-
-        // Pattern: /[^\p{L}\p{N}]+/u
-        // [^...] - Match any character NOT in the set
-        // \p{L}  - Any Unicode letter (including 'é', 'ü', 'ñ', etc.)
-        // \p{N}  - Any Unicode number (0-9 and other numeric characters)
-        // +      - Match one or more occurrences of the preceding pattern consecutively
-        // /u     - Unicode modifier, essential for \p{} constructs
-        $pattern = '/[^\p{L}\p{N}]+/u';
-        $replacement = ' '; // Replace with a single space
-
-        // lets replace
-        $title = preg_replace($pattern, $replacement, $title);
-
-        // first letter to uppercase
-        $title = ucfirst($title);
-
-        return trim((string)$title);
     }
 }
