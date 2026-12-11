@@ -45,10 +45,7 @@ class CraigslistBridge extends BridgeAbstract
     public function detectParameters($url)
     {
         if (preg_match(self::URL_REGEX, $url, $matches)) {
-            $params = [];
-            $params['region'] = $matches['region'];
-            $params['search'] = $matches['search'];
-            return $params;
+            return ['region' => $matches['region'], 'search' => $matches['search']];
         }
         return null;
     }

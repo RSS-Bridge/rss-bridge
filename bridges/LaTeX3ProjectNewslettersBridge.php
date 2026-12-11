@@ -21,13 +21,13 @@ class LaTeX3ProjectNewslettersBridge extends BridgeAbstract
 
     private function collectArticle($element): array
     {
-        $item = [];
-        $item['uri'] = static::URI . $element->find('td', 1)->find('a', 0)->href;
-        $item['title'] = $element->find('td', 1)->find('a', 0)->plaintext;
-        $item['timestamp'] = DateTime::createFromFormat('Y/m/d', $element->find('td', 0)->plaintext)->getTimestamp();
-        $item['content'] = $element->find('td', 2)->plaintext;
-        $item['author'] = 'LaTeX3 Project';
-        return $item;
+        return [
+            'uri' => static::URI . $element->find('td', 1)->find('a', 0)->href,
+            'title' => $element->find('td', 1)->find('a', 0)->plaintext,
+            'timestamp' => DateTime::createFromFormat('Y/m/d', $element->find('td', 0)->plaintext)->getTimestamp(),
+            'content' => $element->find('td', 2)->plaintext,
+            'author' => 'LaTeX3 Project',
+        ];
     }
 
     public function getIcon()
