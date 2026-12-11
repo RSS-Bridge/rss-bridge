@@ -78,7 +78,7 @@ class ARDAudiothekBridge extends BridgeAbstract
         } else {
             $lastKey = count($pathComponents) - 1;
             $showID = $pathComponents[$lastKey];
-            if (strlen($showID) === 0) {
+            if ((string) $showID === '') {
                 $showID = $pathComponents[$lastKey - 1];
             }
         }

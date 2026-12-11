@@ -471,7 +471,7 @@ class ItakuBridge extends BridgeAbstract
             }
 
             foreach ($tag_types as $type => $str) {
-                if (strlen($str) > 0) {
+                if ((string) $str !== '') {
                     $content .= "🏷 <b>{$type}:</b> {$str}<br/>";
                 }
             }
@@ -543,7 +543,7 @@ class ItakuBridge extends BridgeAbstract
             }
 
             foreach ($tag_types as $type => $str) {
-                if (strlen($str) > 0) {
+                if ((string) $str !== '') {
                     $content .= "🏷 <b>{$type}:</b> {$str}<br/>";
                 }
             }
@@ -613,7 +613,7 @@ class ItakuBridge extends BridgeAbstract
             }
 
             foreach ($tag_types as $type => $str) {
-                if (strlen($str) > 0) {
+                if ((string) $str !== '') {
                     $content .= "🏷 <b>{$type}:</b> {$str}<br/>";
                 }
             }

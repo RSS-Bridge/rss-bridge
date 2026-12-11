@@ -273,7 +273,7 @@ class PixivBridge extends BridgeAbstract
         $proxy = $this->getOption('proxy_url');
         if ($proxy) {
             if (
-                !(strlen($proxy) > 0 && preg_match('/https?:\/\/.*/', $proxy))
+                !((string) $proxy !== '' && preg_match('/https?:\/\/.*/', $proxy))
             ) {
                 throwServerException('Invalid proxy_url value set. The proxy must include the HTTP/S at the beginning of the url.');
             }
