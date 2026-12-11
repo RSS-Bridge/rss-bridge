@@ -185,8 +185,6 @@ class FlickrBridge extends BridgeAbstract
             default:
                 return parent::getName();
         }
-
-        return parent::getName();
     }
 
     private function extractJsonModel($html)
