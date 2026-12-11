@@ -29,7 +29,7 @@ class MixologyBridge extends BridgeAbstract
         }
     }
 
-    protected function parseTeaser($teaser)
+    protected function parseTeaser($teaser): array
     {
         $result = [];
 

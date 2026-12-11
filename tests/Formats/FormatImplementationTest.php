@@ -27,7 +27,7 @@ class FormatImplementationTest extends TestCase
         $this->assertInstanceOf(FormatAbstract::class, $this->obj);
     }
 
-    public function dataFormatsProvider()
+    public function dataFormatsProvider(): array
     {
         $formats = [];
         foreach (glob(__DIR__ . '/../formats/*.php') as $path) {
