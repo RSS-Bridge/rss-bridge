@@ -71,7 +71,7 @@ class BakaUpdatesMangaReleasesBridge extends BridgeAbstract
         return rtrim($text, '* ');
     }
 
-    private function filterHTML($text)
+    private function filterHTML($text): string
     {
         return $this->filterText(html_entity_decode($text));
     }

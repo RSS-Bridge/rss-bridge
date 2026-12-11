@@ -453,7 +453,7 @@ class YoutubeBridge extends BridgeAbstract
         }
     }
 
-    private function fetch($url, bool $cache = false)
+    private function fetch($url, bool $cache = false): \simple_html_dom
     {
         // "SOCS=CAI" pre-accepts all cookies to avoid redirects to "consent.youtube.com".
         $header = ['Accept-Language: en-US', 'Cookie: SOCS=CAI'];
