@@ -149,8 +149,6 @@ class InstagramBridge extends BridgeAbstract
             }
 
             switch ($this->getInput('media_type')) {
-                case 'all':
-                    break;
                 case 'video':
                     if ($media->__typename != 'GraphVideo' || !$media->is_video) {
                         continue 2;
@@ -166,6 +164,7 @@ class InstagramBridge extends BridgeAbstract
                         continue 2;
                     }
                     break;
+                case 'all':
                 default:
                     break;
             }

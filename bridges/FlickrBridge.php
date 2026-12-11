@@ -90,10 +90,6 @@ class FlickrBridge extends BridgeAbstract
     {
         switch ($this->queriedContext) {
             case 'Explore':
-                $filter = 'photo-lite-models';
-                $html = getSimpleHTMLDOM($this->getURI());
-                break;
-
             case 'By keyword':
                 $filter = 'photo-lite-models';
                 $html = getSimpleHTMLDOM($this->getURI());

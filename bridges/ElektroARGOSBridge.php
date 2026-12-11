@@ -101,9 +101,7 @@ class ElektroARGOSBridge extends BridgeAbstract
 
         switch ($this->queriedContext) {
             case 'News and articles':
-                break;
             case 'Events':
-                break;
             case 'Topics and Promos':
                 break;
         }

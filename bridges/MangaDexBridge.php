@@ -209,8 +209,6 @@ class MangaDexBridge extends BridgeAbstract
 
         switch ($this->queriedContext) {
             case 'Title Chapters':
-                $this->getChapters($content);
-                break;
             case 'Search Chapters':
                 $this->getChapters($content);
                 break;

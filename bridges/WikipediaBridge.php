@@ -89,12 +89,10 @@ class WikipediaBridge extends BridgeAbstract
     public function collectData()
     {
         switch ($this->getInput('subject')) {
-            case 'tfa':
-                $subject = WIKIPEDIA_SUBJECT_TFA;
-                break;
             case 'dyk':
                 $subject = WIKIPEDIA_SUBJECT_DYK;
                 break;
+            case 'tfa':
             default:
                 $subject = WIKIPEDIA_SUBJECT_TFA;
                 break;
