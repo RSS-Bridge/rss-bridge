@@ -110,7 +110,7 @@ class ThePirateBayBridge extends BridgeAbstract
         }
     }
 
-    private function processKeyword($keyword)
+    private function processKeyword($keyword): void
     {
         $keyword = trim($keyword);
         switch ($this->getInput('crit')) {
@@ -155,7 +155,7 @@ class ThePirateBayBridge extends BridgeAbstract
         }
     }
 
-    private function processTorrent($torrent)
+    private function processTorrent($torrent): void
     {
         // Extracted these trackers from the magnet links on thepiratebay.org
         $trackers = [

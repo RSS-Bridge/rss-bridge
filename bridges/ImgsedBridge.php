@@ -63,7 +63,7 @@ class ImgsedBridge extends BridgeAbstract
         }
     }
 
-    private function collectPosts()
+    private function collectPosts(): void
     {
         $username = $this->getInput('u');
         $html = getSimpleHTMLDOMCached(self::URI . $username . '/');
@@ -113,7 +113,7 @@ HTML,
         }
     }
 
-    private function collectStories()
+    private function collectStories(): void
     {
         try {
             $username = $this->getInput('u');
@@ -148,7 +148,7 @@ HTML,
         }
     }
 
-    private function collectTaggeds()
+    private function collectTaggeds(): void
     {
         $username = $this->getInput('u');
         try {

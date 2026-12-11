@@ -93,7 +93,7 @@ class YoutubeBridge extends BridgeAbstract
         }
     }
 
-    private function collectDataInternal()
+    private function collectDataInternal(): void
     {
         $html = '';
         $url_feed = '';
@@ -234,7 +234,7 @@ class YoutubeBridge extends BridgeAbstract
         }
     }
 
-    private function fetchVideoDetails($videoId, &$author, &$description, &$timestamp)
+    private function fetchVideoDetails($videoId, &$author, &$description, &$timestamp): void
     {
         $url = self::URI . "/watch?v=$videoId";
         $html = $this->fetch($url, true);
@@ -433,7 +433,7 @@ class YoutubeBridge extends BridgeAbstract
         return array_reverse($enhancements);
     }
 
-    private function extractItemsFromXmlFeed($xml)
+    private function extractItemsFromXmlFeed($xml): void
     {
         $this->feedName = $this->decodeTitle($xml->find('feed > title', 0)->plaintext);
 
@@ -495,7 +495,7 @@ class YoutubeBridge extends BridgeAbstract
         return $data;
     }
 
-    private function fetchItemsFromFromJsonData($jsonData)
+    private function fetchItemsFromFromJsonData($jsonData): void
     {
         $minimumDurationSeconds = ($this->getInput('duration_min') ?: -1) * 60;
         $maximumDurationSeconds = ($this->getInput('duration_max') ?: INF) * 60;
@@ -620,7 +620,7 @@ class YoutubeBridge extends BridgeAbstract
         return $wrapper;
     }
 
-    private function addItem($videoId, $title, $author, $description, $timestamp, $thumbnail = '')
+    private function addItem($videoId, $title, $author, $description, $timestamp, $thumbnail = ''): void
     {
         $description = nl2br($description);
 

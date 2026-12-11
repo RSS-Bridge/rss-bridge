@@ -49,7 +49,7 @@ class InvidiousHTMLBridge extends BridgeAbstract
         }
     }
 
-    private function collectFeedData($feed_type)
+    private function collectFeedData($feed_type): void
     {
         $max_releases = $this->getInput('max_releases');
 
@@ -72,7 +72,7 @@ class InvidiousHTMLBridge extends BridgeAbstract
         return getSimpleHTMLDOMCached($url);
     }
 
-    private function collectVideoData($yt_item)
+    private function collectVideoData($yt_item): void
     {
         $this->video_info['id']            = $this->findVideoID($yt_item);
         $this->video_info['title']         = $this->findVideoTitle($yt_item);
@@ -83,7 +83,7 @@ class InvidiousHTMLBridge extends BridgeAbstract
         $this->addItem();
     }
 
-    private function addItem()
+    private function addItem(): void
     {
         $item['uri']        = 'https://' . $this->getInput('invidious') . '/watch?v=' . $this->video_info['id'];
         $item['title']      = $this->video_info['title'];

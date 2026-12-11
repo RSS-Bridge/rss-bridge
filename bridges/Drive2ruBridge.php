@@ -78,7 +78,7 @@ class Drive2ruBridge extends BridgeAbstract
 
     private $title;
 
-    private function getUserContent($url)
+    private function getUserContent($url): void
     {
         $html = getSimpleHTMLDOM($url);
         $this->title = $html->find('title', 0)->innertext;
@@ -103,7 +103,7 @@ class Drive2ruBridge extends BridgeAbstract
         }
     }
 
-    private function getLogbooksContent($url)
+    private function getLogbooksContent($url): void
     {
         $html = getSimpleHTMLDOM($url);
         $this->title = $html->find('title', 0)->innertext;
@@ -128,7 +128,7 @@ class Drive2ruBridge extends BridgeAbstract
         }
     }
 
-    private function getNews()
+    private function getNews(): void
     {
         $html = getSimpleHTMLDOM('https://www.drive2.ru/editorial/');
         $this->title = $html->find('title', 0)->innertext;

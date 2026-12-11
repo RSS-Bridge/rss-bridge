@@ -12,13 +12,13 @@ class UnraidCommunityApplicationsBridge extends BridgeAbstract
 
     private $apps = [];
 
-    private function fetchApps()
+    private function fetchApps(): void
     {
         $this->apps = getContents(self::APPSURI);
         $this->apps = json_decode($this->apps, true)['applist'];
     }
 
-    private function sortApps()
+    private function sortApps(): void
     {
         usort($this->apps, function ($app1, $app2) {
             return $app1['FirstSeen'] < $app2['FirstSeen'] ? 1 : -1;

@@ -30,7 +30,7 @@ class IvooxBridge extends BridgeAbstract
         $episode_description,
         $publication_date,
         $episode_duration
-    ) {
+    ): void {
         $item = [];
         $item['title'] = htmlspecialchars_decode($podcast_name . ': ' . $episode_title);
         $item['author'] = $author_name;
@@ -42,7 +42,7 @@ class IvooxBridge extends BridgeAbstract
         $this->items[] = $item;
     }
 
-    private function ivBridgeParseHtmlListing($html)
+    private function ivBridgeParseHtmlListing($html): void
     {
         $limit = 4;
         $count = 0;

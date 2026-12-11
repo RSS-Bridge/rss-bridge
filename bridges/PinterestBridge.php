@@ -33,7 +33,7 @@ class PinterestBridge extends FeedExpander
         $this->fixLowRes();
     }
 
-    private function fixLowRes()
+    private function fixLowRes(): void
     {
         $newitems = [];
         $pattern = '/https\:\/\/i\.pinimg\.com\/[a-zA-Z0-9]*x\//';

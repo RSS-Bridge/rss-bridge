@@ -75,7 +75,7 @@ class SteamCommunityBridge extends BridgeAbstract
             . '/?p=1&browsefilter=mostrecent';
     }
 
-    private function collectMedia()
+    private function collectMedia(): void
     {
         $category = $this->getInput('category');
         $html = $this->getMainPage();
@@ -147,7 +147,7 @@ class SteamCommunityBridge extends BridgeAbstract
         }
     }
 
-    private function collectWorkshop()
+    private function collectWorkshop(): void
     {
         $category = $this->getInput('category');
         $html = $this->getMainPage();

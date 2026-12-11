@@ -118,7 +118,7 @@ class AppleAppStoreBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    private function debugLog($message)
+    private function debugLog($message): void
     {
         if ($this->getInput('debug')) {
             $this->logger->info(sprintf('[AppleAppStoreBridge] %s', $message));

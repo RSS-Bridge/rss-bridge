@@ -160,7 +160,7 @@ class XenForoBridge extends BridgeAbstract
      * @param $html A simplehtmldom object
      * @param $url The url from which $html was loaded
      */
-    private function extractThreadPostsV1($html, $url)
+    private function extractThreadPostsV1($html, $url): void
     {
         $lang = $html->find('html', 0)->lang;
 
@@ -247,7 +247,7 @@ class XenForoBridge extends BridgeAbstract
         }
     }
 
-    private function extractThreadPostsV2($html, $url)
+    private function extractThreadPostsV2($html, $url): void
     {
         $lang = $html->find('html', 0)->lang;
 
@@ -282,7 +282,7 @@ class XenForoBridge extends BridgeAbstract
         }
     }
 
-    private function extractPagesV1($html)
+    private function extractPagesV1($html): void
     {
         // A navigation bar becomes available if the number of posts grows too
         // high. When this happens we need to load further pages (from last backwards)
@@ -318,7 +318,7 @@ class XenForoBridge extends BridgeAbstract
         }
     }
 
-    private function extractPagesV2($html)
+    private function extractPagesV2($html): void
     {
         // A navigation bar becomes available if the number of posts grows too
         // high. When this happens we need to load further pages (from last backwards)

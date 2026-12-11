@@ -65,7 +65,7 @@ class WebfailBridge extends BridgeAbstract
         }
     }
 
-    private function extractNews($html, $type)
+    private function extractNews($html, $type): void
     {
         $news = $html->find('#main', 0)->find('a.wf-list-news');
         foreach ($news as $element) {
@@ -109,7 +109,7 @@ class WebfailBridge extends BridgeAbstract
         }
     }
 
-    private function extractArticle($html)
+    private function extractArticle($html): void
     {
         $articles = $html->find('article');
         foreach ($articles as $article) {

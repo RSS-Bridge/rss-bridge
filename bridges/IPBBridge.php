@@ -96,7 +96,7 @@ class IPBBridge extends FeedExpander
         || !is_null($html->find(static::TOPIC_TYPE_DIV, 0));
     }
 
-    private function collectForum($html)
+    private function collectForum($html): void
     {
         // There are multiple forum designs in use (depends on version?)
         // 1 - Uses an ordered list (based on https://invisioncommunity.com/forums)
@@ -115,7 +115,7 @@ class IPBBridge extends FeedExpander
         }
     }
 
-    private function collectForumList($html)
+    private function collectForumList($html): void
     {
         foreach ($html->find(static::FORUM_TYPE_LIST_FILTER, 0)->children() as $row) {
             // Columns: Title, Statistics, Last modified
@@ -130,7 +130,7 @@ class IPBBridge extends FeedExpander
         }
     }
 
-    private function collectForumTable($html)
+    private function collectForumTable($html): void
     {
         foreach ($html->find(static::FORUM_TYPE_TABLE_FILTER, 0)->children() as $row) {
             // Columns: Icon, Content, Preview, Statistics, Last modified
@@ -149,7 +149,7 @@ class IPBBridge extends FeedExpander
         }
     }
 
-    private function collectTopic($html, $limit)
+    private function collectTopic($html, $limit): void
     {
         // There are multiple topic designs in use (depends on version?)
         // 1 - Uses articles (based on https://invisioncommunity.com/forums)
@@ -168,7 +168,7 @@ class IPBBridge extends FeedExpander
         }
     }
 
-    private function collectTopicHistory($html, $limit, $callback)
+    private function collectTopicHistory($html, $limit, $callback): void
     {
         // Make sure the callback is valid!
         if (!method_exists($this, $callback)) {

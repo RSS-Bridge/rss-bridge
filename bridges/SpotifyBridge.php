@@ -114,7 +114,7 @@ class SpotifyBridge extends BridgeAbstract
         }
     }
 
-    private function collectDataInternal()
+    private function collectDataInternal(): void
     {
         $this->fetchAccessToken();
 
@@ -147,7 +147,7 @@ class SpotifyBridge extends BridgeAbstract
         }
     }
 
-    private function fetchAccessToken()
+    private function fetchAccessToken(): void
     {
         $cacheKey = sprintf('SpotifyBridge:%s:%s', $this->getInput('clientid'), $this->getInput('clientsecret'));
 
@@ -337,7 +337,7 @@ class SpotifyBridge extends BridgeAbstract
         return $this->name;
     }
 
-    private function getFirstEntry()
+    private function getFirstEntry(): void
     {
         $spotifyUri = $this->getInput('spotifyuri');
 

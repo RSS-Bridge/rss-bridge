@@ -50,7 +50,7 @@ class NurembergerNachrichtenBridge extends BridgeAbstract
         $this->handleNewsblock($listSite);
     }
 
-    private function handleNewsblock($listSite)
+    private function handleNewsblock($listSite): void
     {
         $main = $listSite->find('main', 0);
         foreach ($main->find('article') as $article) {

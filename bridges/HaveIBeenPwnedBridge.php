@@ -112,7 +112,7 @@ EOD;
     /**
      * Order Breaches by date added or date breached
      */
-    private function orderBreaches()
+    private function orderBreaches(): void
     {
         $sortBy = $this->getInput('order');
         $sort = [];
@@ -127,7 +127,7 @@ EOD;
     /**
      * Create items from breaches array
      */
-    private function createItems()
+    private function createItems(): void
     {
         $limit = $this->getInput('item_limit');
 

@@ -87,7 +87,7 @@ class BakaUpdatesMangaReleasesBridge extends BridgeAbstract
         }
     }
 
-    private function collectDataBySeries()
+    private function collectDataBySeries(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
 
@@ -152,7 +152,7 @@ class BakaUpdatesMangaReleasesBridge extends BridgeAbstract
         }
     }
 
-    private function collectDataByList()
+    private function collectDataByList(): void
     {
         $this -> feedName = 'Releases';
         $list = [];

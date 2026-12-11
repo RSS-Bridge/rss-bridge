@@ -272,7 +272,7 @@ class PixivBridge extends BridgeAbstract
         }
     }
 
-    private function checkOptions()
+    private function checkOptions(): void
     {
         $proxy = $this->getOption('proxy_url');
         if ($proxy) {
@@ -295,7 +295,7 @@ class PixivBridge extends BridgeAbstract
         }
     }
 
-    private function checkCookie(array $headers)
+    private function checkCookie(array $headers): void
     {
         if (array_key_exists('set-cookie', $headers)) {
             foreach ($headers['set-cookie'] as $value) {

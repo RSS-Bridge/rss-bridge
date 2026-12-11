@@ -31,7 +31,7 @@ class GoodreadsBridge extends BridgeAbstract
         ],
     ];
 
-    private function collectAuthorBooks($url)
+    private function collectAuthorBooks($url): void
     {
         $regex = '/goodreads\.com\/author\/show\/(\d+[^\/?#]*)/';
 

@@ -168,7 +168,7 @@ class CodebergBridge extends BridgeAbstract
     /**
      * Extract commits
      */
-    private function extractCommits($html)
+    private function extractCommits($html): void
     {
         $table = $html->find('table#commits-table', 0);
         $tbody = $table->find('tbody.commit-list', 0);
@@ -203,7 +203,7 @@ class CodebergBridge extends BridgeAbstract
     /**
      * Extract issues
      */
-    private function extractIssues($html)
+    private function extractIssues($html): void
     {
         $issueList = $html->find('div#issue-list', 0);
 
@@ -239,7 +239,7 @@ class CodebergBridge extends BridgeAbstract
     /**
      * Extract issue comments
      */
-    private function extractIssueComments($html)
+    private function extractIssueComments($html): void
     {
         $this->issueTitle = $html->find('span#issue-title', 0)->plaintext
             . ' (' . $html->find('span.index', 0)->plaintext . ')';
@@ -273,7 +273,7 @@ class CodebergBridge extends BridgeAbstract
     /**
      * Extract pulls
      */
-    private function extractPulls($html)
+    private function extractPulls($html): void
     {
         $div = $html->find('div#issue-list', 0);
 
@@ -317,7 +317,7 @@ class CodebergBridge extends BridgeAbstract
     /**
      * Extract releases
      */
-    private function extractReleases($html)
+    private function extractReleases($html): void
     {
         $ul = $html->find('ul#release-list', 0);
 
@@ -350,7 +350,7 @@ HTML;
         }
     }
 
-    private function extractTags($html)
+    private function extractTags($html): void
     {
         $tags = $html->find('td.tag');
         if ($tags === []) {

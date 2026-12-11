@@ -559,7 +559,7 @@ class SkimfeedBridge extends BridgeAbstract
         }
     }
 
-    private function extractFeed($html, $author)
+    private function extractFeed($html, $author): void
     {
         $articles = $html->find('li')
             or throwServerException('Could not find articles!');
@@ -597,7 +597,7 @@ class SkimfeedBridge extends BridgeAbstract
         }
     }
 
-    private function extractHotTopics($html)
+    private function extractHotTopics($html): void
     {
         $topics = $html->find('#popbox ul li')
             or throwServerException('Could not find topics!');
@@ -621,7 +621,7 @@ class SkimfeedBridge extends BridgeAbstract
         }
     }
 
-    private function extractCustomFeed($html)
+    private function extractCustomFeed($html): void
     {
         $boxes = $html->find('#boxx .boxes')
             or throwServerException('Could not find boxes!');
@@ -662,7 +662,7 @@ class SkimfeedBridge extends BridgeAbstract
      *
      * Returns the 'box' array from the source site
      */
-    private function exportBoxChannels()
+    private function exportBoxChannels(): void
     {
         $html = getSimpleHTMLDOMCached(static::URI);
 
@@ -718,7 +718,7 @@ EOD;
      *
      * Returns the 'techs' array from the source site
      */
-    private function exportTechChannels()
+    private function exportTechChannels(): void
     {
         $html = getSimpleHTMLDOMCached(static::URI);
 

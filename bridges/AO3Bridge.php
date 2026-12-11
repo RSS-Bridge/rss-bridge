@@ -125,7 +125,7 @@ class AO3Bridge extends BridgeAbstract
      * Feed for lists of works (e.g. recent works, search results, filtered tags,
      * bookmarks, series, collections).
      */
-    private function collectList($url)
+    private function collectList($url): void
     {
         $headers = self::HEADERS;
         $response = $this->getContentsWithFallback($url, $headers);
@@ -225,7 +225,7 @@ class AO3Bridge extends BridgeAbstract
     /**
      * Feed for recent chapters of a specific work.
      */
-    private function collectWork($url)
+    private function collectWork($url): void
     {
         $headers = self::HEADERS;
         $response = getContents($url . '/navigate', $headers);

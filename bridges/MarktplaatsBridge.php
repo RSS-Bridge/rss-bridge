@@ -252,7 +252,7 @@ class MarktplaatsBridge extends BridgeAbstract
         }
     }
 
-    private static function printScrapeArray()
+    private static function printScrapeArray(): void
     {
         $array = (MarktplaatsBridge::scrapeSubCategories());
 

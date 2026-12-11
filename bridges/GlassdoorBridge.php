@@ -95,7 +95,7 @@ class GlassdoorBridge extends BridgeAbstract
         }
     }
 
-    private function collectBlogData($html, $limit)
+    private function collectBlogData($html, $limit): void
     {
         $posts = $html->find('div.post')
             or throwServerException('Unable to find blog posts!');
@@ -118,7 +118,7 @@ class GlassdoorBridge extends BridgeAbstract
         }
     }
 
-    private function collectReviewData($html, $limit)
+    private function collectReviewData($html, $limit): void
     {
         $reviews = $html->find('#ReviewsFeed li[id^="empReview]')
             or throwServerException('Unable to find reviews!');

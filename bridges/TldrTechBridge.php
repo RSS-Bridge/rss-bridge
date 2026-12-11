@@ -87,7 +87,7 @@ class TldrTechBridge extends BridgeAbstract
         }
     }
 
-    private function extractItem(Url $url)
+    private function extractItem(Url $url): void
     {
         $pathParts = explode('/', $url->getPath());
         $date = strtotime(end($pathParts));

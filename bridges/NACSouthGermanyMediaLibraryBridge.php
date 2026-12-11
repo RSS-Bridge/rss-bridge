@@ -83,7 +83,7 @@ class NACSouthGermanyMediaLibraryBridge extends BridgeAbstract
         return $item;
     }
 
-    private function collectDataInList($page, $customizeItemCall)
+    private function collectDataInList($page, $customizeItemCall): void
     {
         foreach ($page->find('div.flex-columns.entry') as $parent) {
             # Find title
@@ -109,7 +109,7 @@ class NACSouthGermanyMediaLibraryBridge extends BridgeAbstract
      * Collect the current broadcasts plus the most recent yearly archive.
      * Crawling every yearly archive page triggers the site's rate limit (HTTP 429).
      */
-    private function collectDataFromCurrentAndLastYear($rootURI, $customizeItemCall)
+    private function collectDataFromCurrentAndLastYear($rootURI, $customizeItemCall): void
     {
         $rootPage = getSimpleHTMLDOM($rootURI);
         $this->collectDataInList($rootPage, $customizeItemCall);

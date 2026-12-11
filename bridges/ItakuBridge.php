@@ -680,7 +680,7 @@ class ItakuBridge extends BridgeAbstract
         }
     }
 
-    private function addItem($item)
+    private function addItem($item): void
     {
         if (is_null($item)) {
             return;

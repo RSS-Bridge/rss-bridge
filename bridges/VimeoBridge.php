@@ -108,7 +108,7 @@ class VimeoBridge extends BridgeAbstract
         }
     }
 
-    private function addClip($element)
+    private function addClip($element): void
     {
         $item = [];
 
@@ -126,7 +126,7 @@ class VimeoBridge extends BridgeAbstract
         $this->items[] = $item;
     }
 
-    private function addOnDemand($element)
+    private function addOnDemand($element): void
     {
         $item = [];
 
@@ -147,7 +147,7 @@ class VimeoBridge extends BridgeAbstract
         $this->items[] = $item;
     }
 
-    private function addPeople($element)
+    private function addPeople($element): void
     {
         $item = [];
 
@@ -163,7 +163,7 @@ class VimeoBridge extends BridgeAbstract
         $this->items[] = $item;
     }
 
-    private function addChannel($element)
+    private function addChannel($element): void
     {
         $item = [];
 
@@ -179,7 +179,7 @@ class VimeoBridge extends BridgeAbstract
         $this->items[] = $item;
     }
 
-    private function addGroup($element)
+    private function addGroup($element): void
     {
         $item = [];
 
