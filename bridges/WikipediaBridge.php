@@ -214,7 +214,7 @@ class WikipediaBridge extends BridgeAbstract
 
         // Let's remove a couple of things from the article
         $table = $content->find('#toc', 0); // Table of contents
-        if (!$table === false) {
+        if ((bool) $table) {
             $table->outertext = '';
         }
 

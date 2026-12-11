@@ -161,7 +161,7 @@ function getContents(
             $e = HttpException::fromResponse($response, $url);
             throw $e;
     }
-    if ($returnFull === true) {
+    if ($returnFull) {
         return $response;
     }
     return $response->getBody();
