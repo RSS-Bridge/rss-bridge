@@ -77,7 +77,7 @@ class InternetArchiveBridge extends BridgeAbstract
             $detailsDivNumber = 0;
 
             $results = $html->find('div.results > div[data-id]');
-            foreach ($results as $index => $result) {
+            foreach ($results as $result) {
                 $item = [];
 
                 if (in_array($result->class, $this->skipClasses)) {

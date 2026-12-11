@@ -6,7 +6,7 @@ class ScientificAmericanBridge extends FeedExpander
     const NAME = 'Scientific American';
     const URI = 'https://www.scientificamerican.com/';
 
-    const CACHE_TIMEOUT = 60 * 60 * 1; // 1 hour
+    const CACHE_TIMEOUT = 60 * 60; // 1 hour
     const DESCRIPTION = 'All articles from the latest feed, plus articles in issues.';
 
     const PARAMETERS = [

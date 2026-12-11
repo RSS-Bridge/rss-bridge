@@ -158,6 +158,7 @@ class RadioFranceBridge extends BridgeAbstract
             case 'list_item':
                 return "<li>{$childText}{$valueText}</li>\n";
             case 'bounce':
+            case 'audio':
                 return '';
             case 'paragraph':
                 return "<p>{$childText}{$valueText}</p>\n";
@@ -165,8 +166,6 @@ class RadioFranceBridge extends BridgeAbstract
                 return "<blockquote>{$childText}{$valueText}</blockquote>\n";
             case 'link':
                 return "<a href=\"{$jsonElement->data->href}\">{$childText}{$valueText}</a>\n";
-            case 'audio':
-                return '';
             case 'embed':
                 return $jsonElement->data->html;
             default:

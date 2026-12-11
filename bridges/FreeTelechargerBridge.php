@@ -61,7 +61,6 @@ class FreeTelechargerBridge extends BridgeAbstract
         switch ($this->queriedContext) {
             case 'Suivi de publication de série':
                 return $this->showTitle . ' ' . $this->showTechDetails . ' - ' . self::NAME;
-                break;
             default:
                 return self::NAME;
         }
@@ -72,7 +71,6 @@ class FreeTelechargerBridge extends BridgeAbstract
         switch ($this->queriedContext) {
             case 'Suivi de publication de série':
                 return self::URI . $this->getInput('url');
-                break;
             default:
                 return self::URI;
         }

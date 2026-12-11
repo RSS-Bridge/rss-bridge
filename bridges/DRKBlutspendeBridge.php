@@ -6,7 +6,7 @@ class DRKBlutspendeBridge extends FeedExpander
     const NAME = 'DRK-Blutspende';
     const BASE_URI = 'https://www.drk-blutspende.de';
     const URI = self::BASE_URI;
-    const CACHE_TIMEOUT = 60 * 60 * 1; // 1 hour
+    const CACHE_TIMEOUT = 60 * 60; // 1 hour
     const DESCRIPTION = 'German Red Cross (Deutsches Rotes Kreuz) blood donation service feed with more details';
     const CONTEXT_APPOINTMENTS = 'Termine';
     const PARAMETERS = [

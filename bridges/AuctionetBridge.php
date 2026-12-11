@@ -295,7 +295,6 @@ class AuctionetBridge extends BridgeAbstract
     private function getDocumentTitle($data)
     {
         $title_elem = '<title>';
-        $title_elem_length = strlen($title_elem);
         $title_start = strpos($data, $title_elem);
         $title_end = strpos($data, '</title>', $title_start);
         $title_length = $title_end - $title_start + strlen($title_elem);

@@ -163,7 +163,7 @@ class PatreonBridge extends BridgeAbstract
 
                 case 'image_file':
                     $item['content'] .= '<p>';
-                    foreach ($post->relationships->images->data as $key => $image) {
+                    foreach ($post->relationships->images->data as $image) {
                         $image = $this->findInclude($posts, 'media', $image->id)->attributes;
                         $image_fullres = $image->download_url ?? $image->image_urls->url ?? $image->image_urls->original ?? null;
                         $filename = $image->file_name ?? '';
@@ -213,7 +213,7 @@ class PatreonBridge extends BridgeAbstract
             if (isset($post->relationships->poll->data)) {
                 $poll = $this->findInclude($posts, 'poll', $post->relationships->poll->data->id);
                 $item['content'] .= "<p><table><tr><th><b>Poll: {$poll->attributes->question_text}</b></th></tr>";
-                foreach ($poll->relationships->choices->data as $key => $poll_option) {
+                foreach ($poll->relationships->choices->data as $poll_option) {
                     $poll_option = $this->findInclude($posts, 'poll_choice', $poll_option->id);
                     $poll_option_text = $poll_option->attributes->text_content ?? null;
                     if (isset($poll_option_text)) {

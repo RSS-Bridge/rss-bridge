@@ -175,7 +175,7 @@ EOT;
         }
 
         $data = json_decode($json->innertext, true);
-        foreach ($data as $key => $value) {
+        foreach ($data as $value) {
             $value = $value[0];
             return [
                 'displayPrice' => $value['displayPrice'],

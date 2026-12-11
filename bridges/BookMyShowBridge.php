@@ -1110,7 +1110,7 @@ class BookMyShowBridge extends BridgeAbstract
 
         foreach ($data as $event) {
             $item = $this->generateEventData($event, $category);
-            if ($item and $this->matchesFilters($category, $event)) {
+            if ($item and $this->matchesFilters($event)) {
                 $this->items[] = $item;
             }
         }
@@ -1169,7 +1169,7 @@ class BookMyShowBridge extends BridgeAbstract
     {
         $html = '<h3>Venues</h3><table><thead><tr><th>Venue</th><th>Directions</th></tr></thead><tbody>';
 
-        foreach ($venues as $i => $venueData) {
+        foreach ($venues as $venueData) {
             $venueName = $venueData['VenueName'];
             $address = $venueData['VenueAddress'];
             $lat = $venueData['VenueLatitude'];
@@ -1408,7 +1408,7 @@ EOT;
     /**
      * Currently only checks if the language filter matches
      */
-    private function matchesFilters($category, $event)
+    private function matchesFilters($event)
     {
         return $this->matchesLanguage() and $this->matchesOnline($event);
     }

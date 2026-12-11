@@ -42,9 +42,6 @@ class YorushikaBridge extends BridgeAbstract
     public function collectData()
     {
         switch ($this->getInput('lang')) {
-            case 'jp':
-                $url = 'https://yorushika.com/news/5/';
-                break;
             case 'en':
                 $url = 'https://yorushika.com/news/5/?lang=en';
                 break;
@@ -57,6 +54,7 @@ class YorushikaBridge extends BridgeAbstract
             case 'zh-cn':
                 $url = 'https://yorushika.com/news/5/?lang=zh-cn';
                 break;
+            case 'jp':
             default:
                 $url = 'https://yorushika.com/news/5/';
                 break;

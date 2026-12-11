@@ -314,7 +314,6 @@ class ReutersBridge extends BridgeAbstract
                 $base_query = [
                     'website' => 'reuters',
                 ];
-                $query = [];
 
                 if ($is_article_uid) {
                     $query = [
@@ -329,7 +328,6 @@ class ReutersBridge extends BridgeAbstract
                 $query = array_merge($base_query, $query);
                 $json_query = json_encode($query);
                 return $base_url . 'article-by-id-or-url-v1?query=' . $json_query;
-                break;
             case 'section':
                 if ($this->useWireAPI) {
                     if (strpos($endpoint, 'chan:') !== false) {
@@ -354,7 +352,6 @@ class ReutersBridge extends BridgeAbstract
 
                 $json_query = json_encode($query);
                 return $base_url . 'articles-by-section-alias-or-id-v1?query=' . $json_query;
-                break;
         }
         throwServerException('unsupported endpoint');
     }
@@ -445,7 +442,6 @@ class ReutersBridge extends BridgeAbstract
             // Add more image to article.
             $image_url = $image['url'];
             $image_caption = $image['caption'] ?? $image['alt_text'] ?? $image['subtitle'] ?? '';
-            $image_alt_text = '';
             $image_alt_text = $image['alt_text'] ?? $image_caption;
             $img = "<img src=\"$image_url\" alt=\"$image_alt_text\">";
             $img_caption = "<figcaption style=\"text-align: center;\"><i>$image_caption</i></figcaption>";

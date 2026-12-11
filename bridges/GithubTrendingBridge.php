@@ -528,7 +528,6 @@ class GithubTrendingBridge extends BridgeAbstract
                     'Vim script' => 'vim-script',
                     'Vim Snippet' => 'vim-snippet',
                     'Visual Basic .NET' => 'visual-basic-.net',
-                    'Visual Basic .NET' => 'visual-basic-.net',
                     'Volt' => 'volt',
                     'Vue' => 'vue',
                     'Wavefront Material' => 'wavefront-material',

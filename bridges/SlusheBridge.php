@@ -69,13 +69,10 @@ class SlusheBridge extends BridgeAbstract
         switch ($this->queriedContext) {
             case 'Artist':
                 return 'Slushe Artist: ' . $this->getInput('artist_name');
-                break;
             case 'Category':
                 return 'Slushe Category: ' . $this->getInput('category');
-                break;
             case 'Search':
                 return 'Slushe Search: ' . $this->getInput('search_term');
-                break;
             default:
                 return self::NAME;
         }

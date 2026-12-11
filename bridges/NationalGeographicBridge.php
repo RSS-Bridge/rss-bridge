@@ -314,6 +314,7 @@ EOD;
                     }
                     switch ($module['cmsType']) {
                         case 'image':
+                        case 'video':
                             $content .= $this->handleImages($module, $module['cmsType']);
                             break;
                         case 'imagegroup':
@@ -337,9 +338,6 @@ EOD;
                             foreach ($gallery as $image) {
                                 $content .= $this->handleImages($image, $module['cmsType']);
                             }
-                            break;
-                        case 'video':
-                            $content .= $this->handleImages($module, $module['cmsType']);
                             break;
                         case 'pullquote':
                             $quote = $module['quote'];

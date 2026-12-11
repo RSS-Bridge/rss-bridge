@@ -173,9 +173,4 @@ class ModifyBridge extends FeedExpander
         }
         return parent::getURI();
     }
-
-    public function getName()
-    {
-        return parent::getName();
-    }
 }

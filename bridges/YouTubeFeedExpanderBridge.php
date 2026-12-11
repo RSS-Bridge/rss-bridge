@@ -38,11 +38,6 @@ class YouTubeFeedExpanderBridge extends FeedExpander
         ]
     ]];
 
-    public function getIcon()
-    {
-        return parent::getIcon();
-    }
-
     public function collectData()
     {
         $url = 'https://www.youtube.com/feeds/videos.xml?channel_id=' . $this->getInput('channel');

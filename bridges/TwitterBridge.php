@@ -121,9 +121,6 @@ EOD
         ]
     ];
 
-    private $apiKey     = null;
-    private $guestToken = null;
-    private $authHeaders = [];
     private ?string $feedIconUrl = null;
 
     public function detectParameters($url)

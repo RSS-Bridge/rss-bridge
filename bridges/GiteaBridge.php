@@ -171,8 +171,6 @@ class GiteaBridge extends BridgeAbstract
                 $this->collectPullRequestsData($html);
                 break;
             case 'Single issue':
-                $this->collectSingleIssueOrPrData($html);
-                break;
             case 'Single pull request':
                 $this->collectSingleIssueOrPrData($html);
                 break;

@@ -110,8 +110,6 @@ class AO3Bridge extends BridgeAbstract
     {
         switch ($this->queriedContext) {
             case 'Bookmarks':
-                $this->collectList($this->getURI());
-                break;
             case 'List':
                 $this->collectList($this->getURI());
                 break;

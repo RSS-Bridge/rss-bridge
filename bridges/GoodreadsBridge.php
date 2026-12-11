@@ -89,7 +89,6 @@ class GoodreadsBridge extends BridgeAbstract
 
             default:
                 throw new Exception('Invalid context', 1);
-            break;
         }
     }
 }

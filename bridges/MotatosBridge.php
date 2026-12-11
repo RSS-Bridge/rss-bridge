@@ -26,13 +26,10 @@ class MotatosBridge extends BridgeAbstract
     {
         switch ($this->getInput('region')) {
             case 'at':
-                return 'Motatos';
             case 'dk':
-                return 'Motatos';
             case 'de':
                 return 'Motatos';
             case 'fi':
-                return 'Matsmart';
             case 'se':
                 return 'Matsmart';
             default:

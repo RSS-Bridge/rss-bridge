@@ -59,7 +59,7 @@ class EpicgamesBridge extends BridgeAbstract
         // Merge data
         $decodedData = array_merge(json_decode($dataSticky), json_decode($dataBlog));
 
-        foreach ($decodedData as $key => $value) {
+        foreach ($decodedData as $value) {
             $item = [];
             $item['uri'] = self::URI . $value->url;
             $item['title'] = $value->title;
