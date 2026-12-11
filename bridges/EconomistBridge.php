@@ -130,7 +130,7 @@ class EconomistBridge extends FeedExpander
         }
         if ($article) {
             $elem = $article->find('div', 0);
-            list($content, $audio_url) = $this->processContent($dom, $elem);
+            [$content, $audio_url] = $this->processContent($dom, $elem);
             $item['content'] = $content;
             if ($audio_url != null) {
                 $item['enclosures'] = [$audio_url];

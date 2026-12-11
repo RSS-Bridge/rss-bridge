@@ -79,8 +79,8 @@ class DRKBlutspendeBridge extends FeedExpander
 
         $images = self::parseImages($detailsElement->find('.fotos', 0));
         usort($images, function ($imageA, $imageB): int {
-            list($titleA) = $imageA;
-            list($titleB) = $imageB;
+            [$titleA] = $imageA;
+            [$titleB] = $imageB;
             $prioA = 0;
             $prioB = 0;
             foreach (self::IMAGE_PRIORITIES as $prioIndex => $prioTitleNeedle) {
@@ -118,13 +118,13 @@ class DRKBlutspendeBridge extends FeedExpander
         }
 
         $majorOffers = array_filter($offers, fn($title): bool => !in_array($title, self::OFFER_LOW_PRIORITIES), ARRAY_FILTER_USE_KEY);
-        foreach ($majorOffers as $offerTitle => list($offerText, $offerImages)) {
+        foreach ($majorOffers as $offerTitle => [$offerText, $offerImages]) {
             $itemContent .= <<<HTML
             <div>
                 <h3>{$offerTitle}</h3>
                 <p>{$offerText}</p>
             HTML;
-            foreach ($offerImages as list($imageTitle, $imageUrl)) {
+            foreach ($offerImages as [$imageTitle, $imageUrl]) {
                 $itemContent .= <<<HTML
                 <figure>
                     <img src="{$imageUrl}">
@@ -142,7 +142,7 @@ class DRKBlutspendeBridge extends FeedExpander
             <div>
                 <h3>Fotos</h3>
             HTML;
-            foreach ($images as list($imageTitle, $imageUrl)) {
+            foreach ($images as [$imageTitle, $imageUrl]) {
                 $itemContent .= <<<HTML
                 <figure>
                     <img src="{$imageUrl}">
@@ -156,7 +156,7 @@ class DRKBlutspendeBridge extends FeedExpander
         }
 
         $minorOffers = array_filter($offers, fn($title): bool => in_array($title, self::OFFER_LOW_PRIORITIES), ARRAY_FILTER_USE_KEY);
-        foreach ($minorOffers as $offerTitle => list($offerText)) {
+        foreach ($minorOffers as $offerTitle => [$offerText]) {
             $itemContent .= <<<HTML
             <div>
                 <h3>{$offerTitle}</h3>
@@ -170,7 +170,7 @@ class DRKBlutspendeBridge extends FeedExpander
         $item['description'] = null;
         $item['enclosures'] = array_map(
             function ($image): string {
-                list($title, $url) = $image;
+                [$title, $url] = $image;
                 return $url . '#' . urlencode(str_replace(' ', '_', $title));
             },
             $images
