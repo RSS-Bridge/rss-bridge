@@ -89,7 +89,7 @@ class MastodonBridge extends BridgeAbstract
         }
     }
 
-    protected function parseStatus(array $content)
+    protected function parseStatus(array $content): ?array
     {
         $item = [];
         switch ($content['type']) {
@@ -162,7 +162,7 @@ class MastodonBridge extends BridgeAbstract
         return $item;
     }
 
-    protected function parseObject($object, array $item)
+    protected function parseObject($object, array $item): array
     {
         // If object is a link to another object, fetch it
         if (is_string($object)) {
@@ -224,13 +224,13 @@ class MastodonBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    private function getInstance()
+    private function getInstance(): string
     {
         preg_match('/^@[a-zA-Z0-9_]+@(.+)/', $this->getInput('canusername'), $matches);
         return $matches[1];
     }
 
-    private function getUsername()
+    private function getUsername(): string
     {
         preg_match('/^@([a-zA-Z_0-9_]+)@.+/', $this->getInput('canusername'), $matches);
         return $matches[1];

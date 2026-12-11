@@ -30,7 +30,7 @@ class EDDHPresseschauBridge extends XPathAbstract
         return $author;
     }
 
-    protected function formatItemTimestamp($value)
+    protected function formatItemTimestamp($value): int
     {
         $parts = explode('(', $value);
         $ws = ["\n", "\t", ' ', ')'];

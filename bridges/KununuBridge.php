@@ -113,7 +113,7 @@ class KununuBridge extends BridgeAbstract
     /*
     * Returns a fixed version of the provided company name
     */
-    private function fixCompanyName($company)
+    private function fixCompanyName($company): ?string
     {
         $company = trim($company);
         $company = str_replace(' ', '-', $company);

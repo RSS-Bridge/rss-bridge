@@ -306,7 +306,7 @@ class RedditBridge extends BridgeAbstract
         usort($this->items, fn(array $a, array $b): int => $b['timestamp'] <=> $a['timestamp']);
     }
 
-    private static function createSearchParameters($search, $flareInput, $subreddit, bool $user, $section, $time, $queriedContext): array
+    private static function createSearchParameters($search, $flareInput, $subreddit, bool $user, $section, $time, ?string $queriedContext): array
     {
         $keywords = '';
 

@@ -569,7 +569,7 @@ EOD;
         return $description;
     }
 
-    public function getName()
+    public function getName(): string
     {
         return $this->feedName;
     }

@@ -300,7 +300,7 @@ class SpotifyBridge extends BridgeAbstract
         return $item;
     }
 
-    private function getDate(array $entry)
+    private function getDate(array $entry): int
     {
         if (isset($entry['type'])) {
             $type = 'release_date';

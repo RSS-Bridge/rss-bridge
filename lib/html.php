@@ -299,7 +299,7 @@ function defaultLinkTo($dom, $url)
  * @param string $srcset Content of srcset html attribute
  * @return array Content of srcset attribute as { size => url } array
  */
-function parseSrcset(string $srcset)
+function parseSrcset(string $srcset): array
 {
     // The srcset format is more tricky to parse that it seems:
     //   URLs may contain commas, and space after comma is not mandatory, so the following is valid:
@@ -545,7 +545,7 @@ function markdownToHtml($string, $config = [])
  * @param string $string A string containing a YouTube video URL or directly a video ID.
  * @return string A HTML snippet either with an iframe or a clickable thumbnail. An empty string if no YouTube video ID is found.
  */
-function handleYoutube(string $string)
+function handleYoutube(string $string): string
 {
     $useIframe = Configuration::getConfig('youtube', 'iframe');
     $useNocookie = Configuration::getConfig('youtube', 'nocookie');

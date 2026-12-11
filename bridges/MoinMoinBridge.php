@@ -163,7 +163,7 @@ class MoinMoinBridge extends BridgeAbstract
      * [1] The section title
      * [2] The section content
      */
-    private function splitSections($html)
+    private function splitSections(\simple_html_dom $html): ?array
     {
         $content = $html->find('div#page', 0)->innertext
             or throwServerException('Unable to find <div id="page"/>!');
@@ -229,7 +229,7 @@ class MoinMoinBridge extends BridgeAbstract
      *
      * Notice: Some pages don't provide author information
      */
-    private function findAuthor($html): ?string
+    private function findAuthor(?\simple_html_dom $html): ?string
     {
         /* Example:
          * <p id="pageinfo" class="info" dir="ltr" lang="en">MoinMoin: LocalSpellingWords
@@ -255,7 +255,7 @@ class MoinMoinBridge extends BridgeAbstract
      *
      * Notice: Some pages don't provide this information
      */
-    private function findTimestamp($html)
+    private function findTimestamp(?\simple_html_dom $html)
     {
         // See example of findAuthor()
         $pageinfo = $html->find('[id="pageinfo"]', 0);
@@ -274,7 +274,7 @@ class MoinMoinBridge extends BridgeAbstract
      * Returns the original HTML with all anchors fixed (makes relative anchors
      * absolute)
      */
-    private function fixAnchors($html, $source = null)
+    private function fixAnchors(\simple_html_dom $html, $source = null): \simple_html_dom
     {
         $source = $source ?: $this->getURI();
 
@@ -301,7 +301,7 @@ class MoinMoinBridge extends BridgeAbstract
      * Loads the full article of a given anchor (if the anchor is from the same
      * wiki domain)
      */
-    private function followAnchor($anchor)
+    private function followAnchor($anchor): ?\simple_html_dom
     {
         if (strrpos($anchor, $this->findDomain($this->getInput('source')) === false)) {
             return null;
@@ -318,7 +318,7 @@ class MoinMoinBridge extends BridgeAbstract
     /**
      * Finds the domain for a given URI
      */
-    private function findDomain($uri)
+    private function findDomain($uri): string
     {
         $matches = [];
         preg_match('/(http[s]{0,1}:\/\/.+?(?=\/))/', $uri, $matches);

@@ -125,7 +125,7 @@ EOD;
         return $item;
     }
 
-    private function getFeatureContents(&$html): array
+    private function getFeatureContents(\DOMDocument &$html): array
     {
         $items = [];
         foreach ($html->getElementsByTagName('h3') as $title) {
@@ -201,7 +201,7 @@ EOD;
     /**
      * @return mixed[][]
      */
-    private function getAnnouncements(&$html): array
+    private function getAnnouncements(\DOMDocument &$html): array
     {
         $items = [];
         $cats = ['','',''];
@@ -266,7 +266,7 @@ EOD;
         return $items;
     }
 
-    private function getBriefItems(&$html): array
+    private function getBriefItems(\DOMDocument &$html): array
     {
         $items = [];
         $cats = ['','',''];

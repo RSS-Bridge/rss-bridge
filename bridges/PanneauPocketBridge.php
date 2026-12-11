@@ -21,7 +21,7 @@ class PanneauPocketBridge extends BridgeAbstract
 
     private string $cityName = '';
 
-    public function getName()
+    public function getName(): string
     {
         return $this->cityName !== '' ? $this->cityName : self::NAME;
     }

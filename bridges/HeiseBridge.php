@@ -158,7 +158,10 @@ class HeiseBridge extends FeedExpander
         );
     }
 
-    protected function parseItem(array $item)
+    /**
+     * @return mixed[]
+     */
+    protected function parseItem(array $item): array
     {
         $sessioncookie = $this->getInput('sessioncookie');
 
@@ -204,7 +207,7 @@ class HeiseBridge extends FeedExpander
         return $item;
     }
 
-    private function addArticleToItem(array $item, $article)
+    private function addArticleToItem(array $item, $article): array
     {
         // relink URIs, as the previous a-img tags weren't recognized by this function
         $article = defaultLinkTo($article, $item['uri']);

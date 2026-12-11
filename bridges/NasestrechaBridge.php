@@ -88,7 +88,7 @@ class NasestrechaBridge extends BridgeAbstract
      * We don't know the timezone, so just assume +00:00 (or whatever
      * DateTime chooses)
      */
-    private function fixDate(string $date)
+    private function fixDate(string $date): string
     {
         $df = $this->parseDateTimeFromString($date);
 
@@ -164,7 +164,7 @@ class NasestrechaBridge extends BridgeAbstract
      * @param object $article The article object.
      * @return string The date of the news article.
      */
-    private function extractNewsDate($article)
+    private function extractNewsDate($article): string
     {
         // Check if date is set
         $element = $article->find('div.post__info', 0)->find('span', 0)

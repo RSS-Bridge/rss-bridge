@@ -579,7 +579,7 @@ EXTERNAL;
      * @param $params array additional URI parmaeters
      * @return object json data
      */
-    private function makeApiCall(string $api, array $authHeaders, $params)
+    private function makeApiCall(string $api, array $authHeaders, array $params)
     {
         $uri = self::API_URI . $api . '?' . http_build_query($params);
         $result = getContents($uri, $authHeaders);
@@ -593,7 +593,7 @@ EXTERNAL;
      * @param $tweetText string current Tweet text
      * @return string modified tweet text
      */
-    private function replaceTweetURLs($tweetObject, $tweetText)
+    private function replaceTweetURLs($tweetObject, string $tweetText)
     {
         $foundUrls = false;
         // Rewrite URL links, based on URL list in tweet object
@@ -659,7 +659,7 @@ EXTERNAL;
      * @param $tweetObject object current Tweet JSON
      * @return string modified tweet text
      */
-    private function createTweetMediaHTML($tweetObject, $includesMedia, $retweetedMedia): string
+    private function createTweetMediaHTML(object $tweetObject, $includesMedia, $retweetedMedia): string
     {
         $media_html = '';
         // Match media_keys in tweet to media list from, put matches into new array

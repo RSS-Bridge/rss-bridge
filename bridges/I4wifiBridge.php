@@ -88,7 +88,7 @@ class I4wifiBridge extends BridgeAbstract
      * We don't know the timezone, so just assume +00:00 (or whatever
      * DateTime chooses)
      */
-    private function fixDate($date)
+    private function fixDate($date): string
     {
         $df = $this->parseDateTimeFromString($date);
 
@@ -168,7 +168,7 @@ class I4wifiBridge extends BridgeAbstract
      * @param object $article The article object.
      * @return string The date of the news article.
      */
-    private function extractNewsDate($article)
+    private function extractNewsDate($article): string
     {
         // Check if date is set
         $element = $article->find('.timeline-item-info', 0)

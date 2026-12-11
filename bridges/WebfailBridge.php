@@ -152,7 +152,7 @@ class WebfailBridge extends BridgeAbstract
         return substr($onclick, 21, 11);
     }
 
-    private function getImageHiResUri($url): string
+    private function getImageHiResUri(string $url): string
     {
         // https://de.webfail.com/ef524fae509?tag=ffdt
         // http://cdn.webfail.com/upl/img/ef524fae509/post2.jpg

@@ -558,7 +558,7 @@ class SkimfeedBridge extends BridgeAbstract
         }
     }
 
-    private function extractFeed(\simple_html_dom $html, $author): void
+    private function extractFeed(\simple_html_dom $html, string $author): void
     {
         $articles = $html->find('li')
             or throwServerException('Could not find articles!');

@@ -107,7 +107,7 @@ final class Url
         return $clone;
     }
 
-    public function withPort(int $port)
+    public function withPort(int $port): self
     {
         $clone = clone $this;
         $clone->port = $port;

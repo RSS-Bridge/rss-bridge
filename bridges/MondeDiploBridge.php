@@ -35,7 +35,7 @@ class MondeDiploBridge extends BridgeAbstract
         }
     }
 
-    private function getItemTitle($title, $datesAuteurs)
+    private function getItemTitle($title, $datesAuteurs): string
     {
         $itemTitle = $this->cleanText($title);
         if (strlen($datesAuteurs) > 0) {

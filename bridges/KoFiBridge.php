@@ -53,7 +53,7 @@ class KoFiBridge extends BridgeAbstract
         $html->clear();
     }
 
-    private function getFullContent($html)
+    private function getFullContent(\simple_html_dom $html)
     {
         foreach ($html->find('script[type="text/javascript"]') as $script) {
             if (!empty($script->innertext)) {

@@ -110,7 +110,7 @@ class ThePirateBayBridge extends BridgeAbstract
         }
     }
 
-    private function processKeyword($keyword): void
+    private function processKeyword(string $keyword): void
     {
         $keyword = trim($keyword);
         switch ($this->getInput('crit')) {

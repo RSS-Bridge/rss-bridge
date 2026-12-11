@@ -143,7 +143,7 @@ class DisplayAction implements ActionInterface
         return new Response($body, 200, $headers);
     }
 
-    private function createFeedItemFromException($e, BridgeAbstract $bridge): array
+    private function createFeedItemFromException(\Throwable $e, BridgeAbstract $bridge): array
     {
         $item = [];
 

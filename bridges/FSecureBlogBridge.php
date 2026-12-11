@@ -61,7 +61,7 @@ class FSecureBlogBridge extends BridgeAbstract
         }
     }
 
-    private function collectCategory($category): void
+    private function collectCategory(string $category): void
     {
         $url = $this->getURI() . "/category/$category/";
         while ($url) {

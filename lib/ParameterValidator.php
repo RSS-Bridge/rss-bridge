@@ -141,7 +141,7 @@ class ParameterValidator
         return $filteredValue;
     }
 
-    private function validateCheckboxValue($value)
+    private function validateCheckboxValue($value): ?bool
     {
         return filter_var($value, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
     }

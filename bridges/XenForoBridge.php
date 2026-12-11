@@ -368,7 +368,7 @@ class XenForoBridge extends BridgeAbstract
      * We don't know the timezone, so just assume +00:00 (or whatever
      * DateTime chooses)
      */
-    private function fixDate($date, $lang = 'en-US')
+    private function fixDate($date, $lang = 'en-US'): string
     {
         $mnamesen = [
             'January',

@@ -59,7 +59,10 @@ class ZeitBridge extends FeedExpander
         $this->collectExpandableDatas($url, $limit);
     }
 
-    protected function parseItem(array $item)
+    /**
+     * @return mixed[]
+     */
+    protected function parseItem(array $item): array
     {
         $item['enclosures'] = [];
 
@@ -80,7 +83,7 @@ class ZeitBridge extends FeedExpander
         return $item;
     }
 
-    private function parseArticle(array $item, $article)
+    private function parseArticle(array $item, $article): array
     {
         $article = $article->find('main', 0);
 

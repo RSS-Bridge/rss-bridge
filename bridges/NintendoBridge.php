@@ -567,7 +567,7 @@ class NintendoBridge extends XPathAbstract
         return $value;
     }
 
-    protected function formatItemTimestamp($value)
+    protected function formatItemTimestamp($value): int
     {
         $category = $this->getCurrentCategory();
         $language = $this->getLanguage();

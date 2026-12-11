@@ -152,7 +152,7 @@ HTML;
         throwServerException('Unable to find client ID.');
     }
 
-    private function buildApiUrl($endpoint, array $parameters): string
+    private function buildApiUrl(string $endpoint, array $parameters): string
     {
         return $this->apiUrl
             . $endpoint
@@ -187,7 +187,7 @@ HTML;
         return $this->getApi($endpoint, $parameters);
     }
 
-    private function getApi($endpoint, array $parameters)
+    private function getApi(string $endpoint, array $parameters)
     {
         $parameters['client_id'] = $this->getClientID();
         $url = $this->buildApiUrl($endpoint, $parameters);

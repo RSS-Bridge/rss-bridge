@@ -551,14 +551,14 @@ class TrelloBridge extends BridgeAbstract
     private $feedName = '';
     private $feedURI = '';
 
-    private function queryAPI(string $path, $params = [])
+    private function queryAPI(string $path, array $params = [])
     {
         $url = 'https://trello.com/1/' . $path . '?' . http_build_query($params);
         $data = json_decode(getContents($url));
         return $data;
     }
 
-    private function renderAction($action, bool $textOnly = false)
+    private function renderAction($action, bool $textOnly = false): string
     {
         if (!array_key_exists($action->display->translationKey, self::ACTION_TEXTS)) {
             return '';

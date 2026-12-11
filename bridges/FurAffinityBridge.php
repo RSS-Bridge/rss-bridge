@@ -816,7 +816,7 @@ class FurAffinityBridge extends BridgeAbstract
         }
     }
 
-    private function postFASimpleHTMLDOM($data)
+    private function postFASimpleHTMLDOM(array $data)
     {
         $opts = [
                 CURLOPT_CUSTOMREQUEST => 'POST',
@@ -834,7 +834,7 @@ class FurAffinityBridge extends BridgeAbstract
         return $html;
     }
 
-    private function getFASimpleHTMLDOM($url, $cache = false)
+    private function getFASimpleHTMLDOM($url, bool $cache = false)
     {
         $header = [
                 'Cookie: ' . $this->FA_AUTH_COOKIE
@@ -863,7 +863,7 @@ class FurAffinityBridge extends BridgeAbstract
         }
     }
 
-    private function itemsFromJournalList($html, $limit): void
+    private function itemsFromJournalList($html, int $limit): void
     {
         foreach ($html->find('table[id^=jid:]') as $journal) {
             # allows limit = -1 to mean 'unlimited'
@@ -910,7 +910,7 @@ class FurAffinityBridge extends BridgeAbstract
         $this->items[] = $item;
     }
 
-    private function itemsFromSubmissionList($html, $limit): void
+    private function itemsFromSubmissionList($html, int $limit): void
     {
         $cache = ($this->getInput('cache') === true);
 

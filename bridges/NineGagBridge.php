@@ -238,7 +238,7 @@ class NineGagBridge extends BridgeAbstract
         return $this->p;
     }
 
-    protected static function getContent(array $post)
+    protected static function getContent(array $post): string
     {
         if ($post['type'] === 'Animated') {
             $content = self::getAnimated($post);
@@ -320,7 +320,7 @@ class NineGagBridge extends BridgeAbstract
         return $content;
     }
 
-    protected static function getRichText($text = '')
+    protected static function getRichText($text = ''): string
     {
         $text = trim($text);
 

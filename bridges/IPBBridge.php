@@ -115,7 +115,7 @@ class IPBBridge extends FeedExpander
         }
     }
 
-    private function collectForumList($html): void
+    private function collectForumList(\simple_html_dom $html): void
     {
         foreach ($html->find(static::FORUM_TYPE_LIST_FILTER, 0)->children() as $row) {
             // Columns: Title, Statistics, Last modified
@@ -130,7 +130,7 @@ class IPBBridge extends FeedExpander
         }
     }
 
-    private function collectForumTable($html): void
+    private function collectForumTable(\simple_html_dom $html): void
     {
         foreach ($html->find(static::FORUM_TYPE_TABLE_FILTER, 0)->children() as $row) {
             // Columns: Icon, Content, Preview, Statistics, Last modified
@@ -168,7 +168,7 @@ class IPBBridge extends FeedExpander
         }
     }
 
-    private function collectTopicHistory($html, $limit, string $callback): void
+    private function collectTopicHistory(\simple_html_dom $html, $limit, string $callback): void
     {
         // Make sure the callback is valid!
         if (!method_exists($this, $callback)) {

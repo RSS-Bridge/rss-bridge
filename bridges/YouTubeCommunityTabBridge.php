@@ -29,7 +29,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
 
     private string $feedUrl = '';
     private $feedName = '';
-    private $itemTitle = '';
+    private string $itemTitle = '';
 
     private string $urlRegex = '/youtube\.com\/(channel|user|c)\/([\w]+)\/posts/';
     private string $jsonRegex = '/var ytInitialData = ([^<]*);<\/script>/';
@@ -225,7 +225,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
     /**
      * Get attachments for posts
      */
-    private function getAttachments($details)
+    private function getAttachments($details): string
     {
         $content = '';
 
@@ -293,7 +293,7 @@ EOD;
     /*
         Ellipsis text for title
     */
-    private function ellipsisTitle(string $text)
+    private function ellipsisTitle(string $text): string
     {
         $length = 100;
 
