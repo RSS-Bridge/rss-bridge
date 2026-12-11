@@ -165,7 +165,6 @@ EOL,
 
     /**
      * Source Web page URL (should provide either HTML or XML content)
-     * @return string
      */
     protected function getSourceUrl(): string
     {
@@ -174,7 +173,6 @@ EOL,
 
     /**
      * XPath expression for extracting the feed items from the source page
-     * @return string
      */
     protected function getExpressionItem(): string
     {
@@ -183,7 +181,6 @@ EOL,
 
     /**
      * XPath expression for extracting an item title from the item context
-     * @return string
      */
     protected function getExpressionItemTitle(): string
     {
@@ -192,7 +189,6 @@ EOL,
 
     /**
      * XPath expression for extracting an item's content from the item context
-     * @return string
      */
     protected function getExpressionItemContent(): string
     {
@@ -201,7 +197,6 @@ EOL,
 
     /**
      * Use raw item content
-     * @return bool
      */
     protected function getSettingUseRawItemContent(): bool
     {
@@ -210,7 +205,6 @@ EOL,
 
     /**
      * XPath expression for extracting an item link from the item context
-     * @return string
      */
     protected function getExpressionItemUri(): string
     {
@@ -219,7 +213,6 @@ EOL,
 
     /**
      * XPath expression for extracting an item author from the item context
-     * @return string
      */
     protected function getExpressionItemAuthor(): string
     {
@@ -228,7 +221,6 @@ EOL,
 
     /**
      * XPath expression for extracting an item timestamp from the item context
-     * @return string
      */
     protected function getExpressionItemTimestamp(): string
     {
@@ -238,7 +230,6 @@ EOL,
     /**
      * XPath expression for extracting item enclosures (media content like
      * images or movies) from the item context
-     * @return string
      */
     protected function getExpressionItemEnclosures(): string
     {
@@ -247,7 +238,6 @@ EOL,
 
     /**
      * XPath expression for extracting an item category from the item context
-     * @return string
      */
     protected function getExpressionItemCategories(): string
     {
@@ -256,7 +246,6 @@ EOL,
 
     /**
      * Fix encoding
-     * @return bool
      */
     protected function getSettingFixEncoding(): bool
     {
@@ -265,7 +254,6 @@ EOL,
 
     /**
      * Fixes URL encoding issues in input URL's
-     * @param $uri
      * @return string|string[]
      */
     private function encodeUri($uri)

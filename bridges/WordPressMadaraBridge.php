@@ -111,7 +111,6 @@ The default URI shows the Madara demo page.';
      * The 'id' key contains the manga title id, used for the old ajax api.
      * The 'root' key contains the website root.
      *
-     * @param $url
      * @return array
      */
     protected function getMangaInfo($url)

@@ -128,9 +128,6 @@ HTML;
         return 'https://gettr.com/favicon.ico';
     }
 
-    /**
-     * @param stdClass $post
-     */
     private function processMetadata(stdClass $post): void
     {
         // Unused metadata, maybe used later

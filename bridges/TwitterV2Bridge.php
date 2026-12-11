@@ -629,8 +629,6 @@ EXTERNAL;
     /**
      * Find User object for Retweeted/Quoted tweet
      * @param $tweetObject object current Tweet JSON
-     * @param $retweetedUsers
-     * @param $includesUsers
      * @return object found User
      */
     private function getTweetUser($tweetObject, $retweetedUsers, $includesUsers)
@@ -659,8 +657,6 @@ EXTERNAL;
     /**
      * Generates HTML for embedded media
      * @param $tweetObject object current Tweet JSON
-     * @param $includesMedia
-     * @param $retweetedMedia
      * @return string modified tweet text
      */
     private function createTweetMediaHTML($tweetObject, $includesMedia, $retweetedMedia)
