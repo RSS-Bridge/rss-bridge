@@ -77,7 +77,7 @@ class GBAtempBridge extends BridgeAbstract
         }
     }
 
-    private function fetchPostContent($uri)
+    private function fetchPostContent($uri): string
     {
         $html = getSimpleHTMLDOMCached($uri);
         if (!$html) {
@@ -90,7 +90,7 @@ class GBAtempBridge extends BridgeAbstract
         return $this->cleanupPostContent($var->innertext);
     }
 
-    private function buildItem($uri, $title, $author, $timestamp, $thumbnail, $content): array
+    private function buildItem($uri, string $title, $author, $timestamp, $thumbnail, string $content): array
     {
         $item = [];
         $item['uri'] = $uri;

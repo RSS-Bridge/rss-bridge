@@ -66,7 +66,7 @@ class InvidiousHTMLBridge extends BridgeAbstract
         }
     }
 
-    private function getFeedType($feed_type): \simple_html_dom
+    private function getFeedType(string $feed_type): \simple_html_dom
     {
         $url = 'https://' . $this->getInput('invidious') . '/channel/' . $this->getInput('channel') . '/' . $feed_type;
         return getSimpleHTMLDOMCached($url);
@@ -134,13 +134,13 @@ class InvidiousHTMLBridge extends BridgeAbstract
         return $span->innertext;
     }
 
-    private function findVideoUploadDate($yt_item)
+    private function findVideoUploadDate($yt_item): string
     {
         $p = $yt_item->find('p.video-data', 0);
         return $this->parseRelativeTime($p->innertext);
     }
 
-    private function parseRelativeTime($relativeTime)
+    private function parseRelativeTime($relativeTime): string
     {
         $now = new DateTime();
         $relativeTime = trim($relativeTime);

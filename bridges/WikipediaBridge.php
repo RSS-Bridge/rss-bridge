@@ -141,7 +141,7 @@ class WikipediaBridge extends BridgeAbstract
         $element,
         $fullArticle,
         string $anchorText = '...',
-        $anchorFallbackIndex = 0
+        int $anchorFallbackIndex = 0
     ): void {
         // Clean the bottom of the featured article
         if ($element->find('ul', -1)) {

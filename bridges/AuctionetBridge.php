@@ -261,7 +261,7 @@ class AuctionetBridge extends BridgeAbstract
 
     /* HELPERS */
 
-    private function getUrl($page): string
+    private function getUrl(int $page): string
     {
         $category = $this->getInput('category');
         $language = $this->getInput('language');

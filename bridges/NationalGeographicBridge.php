@@ -57,7 +57,7 @@ class NationalGeographicBridge extends BridgeAbstract
         }
     }
 
-    private function getAPIURL($id): string
+    private function getAPIURL(string $id): string
     {
         $context = preg_replace('/\s*/m', '', self::CONTEXT);
         return 'https://www.nationalgeographic.com/proxy/hub?context='

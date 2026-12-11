@@ -458,7 +458,7 @@ class VkBridge extends BridgeAbstract
         return backgroundToImg($a);
     }
 
-    private function getTitle($content)
+    private function getTitle($content): string
     {
         $content = explode('<br>', $content)[0];
         $content = strip_tags($content);

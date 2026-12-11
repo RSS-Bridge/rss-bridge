@@ -103,7 +103,7 @@ class DonnonsBridge extends BridgeAbstract
         }
     }
 
-    private function getPageURI($page): string
+    private function getPageURI(int $page): string
     {
         $uri = $this->getURI();
         $haveQueryParams = strpos($uri, '?') !== false;

@@ -18,7 +18,7 @@ class DeutscherAeroClubBridge extends XPathAbstract
     const XPATH_EXPRESSION_ITEM_ENCLOSURES = './/img/@src';
     //const XPATH_EXPRESSION_ITEM_CATEGORIES = './/';
 
-    protected function formatItemTimestamp($value)
+    protected function formatItemTimestamp($value): int
     {
         $dti = DateTimeImmutable::createFromFormat('Y-m-d', $value);
         $dti = $dti->setTime(0, 0, 0);

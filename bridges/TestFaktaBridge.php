@@ -12,7 +12,7 @@ class TestFaktaBridge extends BridgeAbstract
         return self::URI . '/themes/testfakta/favicon.ico';
     }
 
-    private function parseSwedishDates($dateString)
+    private function parseSwedishDates(string $dateString)
     {
         // Mapping of Swedish month names to English month names
         $months = [

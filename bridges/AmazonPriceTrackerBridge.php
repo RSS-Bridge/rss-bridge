@@ -79,7 +79,7 @@ class AmazonPriceTrackerBridge extends BridgeAbstract
      * Scrapes the product title from the html page
      * returns the default title if scraping fails
      */
-    private function getTitle(\simple_html_dom $html)
+    private function getTitle(\simple_html_dom $html): string
     {
         $titleTag = $html->find('#productTitle', 0);
 

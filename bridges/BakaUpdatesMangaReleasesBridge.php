@@ -28,7 +28,7 @@ class BakaUpdatesMangaReleasesBridge extends BridgeAbstract
     const LIMIT_ITEMS = 10;
     const RELEASES_URL = 'https://www.mangaupdates.com/releases.html';
 
-    private $feedName = '';
+    private string $feedName = '';
 
     public function collectData(): void
     {

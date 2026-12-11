@@ -678,7 +678,7 @@ class ItakuBridge extends BridgeAbstract
         return defaultLinkTo($html, $url);
     }
 
-    private function addItem($item): void
+    private function addItem(array $item): void
     {
         if (is_null($item)) {
             return;

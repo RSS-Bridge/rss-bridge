@@ -183,7 +183,7 @@ class Drive2ruBridge extends BridgeAbstract
         return $content . '<br><a href="' . $url . '#comments">Перейти к комментариям</a>';
     }
 
-    private function addReadMoreLink($content, $url)
+    private function addReadMoreLink($content, $url): string
     {
         if (!is_null($content)) {
             return preg_replace('!\s+!', ' ', str_replace('Читать дальше', '', $content->plaintext)) .

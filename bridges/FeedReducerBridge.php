@@ -57,7 +57,7 @@ class FeedReducerBridge extends FeedExpander
         return $filteredItems;
     }
 
-    public function getName()
+    public function getName(): string
     {
         $trimmedPercentage = preg_replace('/[^0-9]/', '', $this->getInput('percentage') ?? '');
         return parent::getName() . ' [' . $trimmedPercentage . '%]';

@@ -1144,7 +1144,7 @@ class BookMyShowBridge extends BridgeAbstract
      * @param  array $event
      * @see https://gist.github.com/captn3m0/6dbd539ca67579d22d6f90fab710ccd2 Sample JSON data for various events
      */
-    private function generateEventHtml(array $event, $category): string
+    private function generateEventHtml(array $event, string $category): string
     {
         $html = $this->getDatesHtml($event['arrDates']);
         switch ($category) {
@@ -1334,7 +1334,7 @@ EOT;
         ];
     }
 
-    private function generateEventData($event, $category)
+    private function generateEventData($event, $category): ?array
     {
         if ($category == self::MOVIES) {
             return $this->generateMoviesData($event);
@@ -1346,7 +1346,7 @@ EOT;
     /**
      * Takes an event data as array and returns data for RSS Post
      */
-    private function generateGenericEventData(array $event, $category): ?array
+    private function generateGenericEventData(array $event, string $category): ?array
     {
         $datetime = $event['Event_dtmCreated'];
         if (empty($datetime)) {

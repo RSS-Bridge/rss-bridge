@@ -220,7 +220,7 @@ function parse_mime_type($url)
 /**
  * https://stackoverflow.com/a/2510459
  */
-function format_bytes(int $bytes, $precision = 2)
+function format_bytes(int $bytes, $precision = 2): string
 {
     $units = ['B', 'KB', 'MB', 'GB', 'TB'];
 
@@ -251,17 +251,17 @@ final class ClientException extends \Exception
 {
 }
 
-function throwClientException(string $message = '')
+function throwClientException(string $message = ''): void
 {
     throw new ClientException($message, 400);
 }
 
-function throwServerException(string $message = '')
+function throwServerException(string $message = ''): void
 {
     throw new \Exception($message, 500);
 }
 
-function throwRateLimitException(string $message = '')
+function throwRateLimitException(string $message = ''): void
 {
     throw new RateLimitException($message);
 }
@@ -269,7 +269,7 @@ function throwRateLimitException(string $message = '')
 /**
  * @deprecated Use throwClientException() instead
  */
-function returnClientError(string $message = '')
+function returnClientError(string $message = ''): void
 {
     throw new \Exception($message);
 }
@@ -277,7 +277,7 @@ function returnClientError(string $message = '')
 /**
  * @deprecated Use throwServerException() instead
  */
-function returnServerError(string $message = '')
+function returnServerError(string $message = ''): void
 {
     throw new \Exception($message);
 }

@@ -189,7 +189,7 @@ class OpenCVEBridge extends BridgeAbstract
         usort($this->items, fn(array $a, array $b) => $b['timestamp'] - $a['timestamp']);
     }
 
-    private function getTitle($titlePrefix, $cveItem): string
+    private function getTitle(string $titlePrefix, $cveItem): string
     {
         $summary = $cveItem->description;
         $limit = $this->getInput('limit');
@@ -199,7 +199,7 @@ class OpenCVEBridge extends BridgeAbstract
         return $titlePrefix . $cveItem->cve_id . '. ' . $summary;
     }
 
-    private function fetchContents($cveItem, $titlePrefix, $instance, string $authHeader): array
+    private function fetchContents($cveItem, string $titlePrefix, $instance, string $authHeader): array
     {
         $url = $instance . '/api/cve/' . $cveItem->cve_id;
 
@@ -244,7 +244,7 @@ class OpenCVEBridge extends BridgeAbstract
         return [$result, $title];
     }
 
-    private function getTitleFromDatum($datum, $titlePrefix): string
+    private function getTitleFromDatum($datum, string $titlePrefix): string
     {
         $title = $titlePrefix;
         if (isset($datum->metrics->cvssV4_0->data->score)) {

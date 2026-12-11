@@ -45,7 +45,7 @@ class NACSouthGermanyMediaLibraryBridge extends BridgeAbstract
         return '';
     }
 
-    private static function collectDataForSWR1($parent, array $item)
+    private static function collectDataForSWR1($parent, array $item): array
     {
         # Find link
         $sourceURI = $parent->find('a', 1)->href;
@@ -64,7 +64,7 @@ class NACSouthGermanyMediaLibraryBridge extends BridgeAbstract
         return $item;
     }
 
-    private static function collectDataForBayern2($parent, array $item)
+    private static function collectDataForBayern2($parent, array $item): array
     {
         # Find link
         $relativeURICode = $parent->find('a', 0)->onclick;
@@ -82,7 +82,7 @@ class NACSouthGermanyMediaLibraryBridge extends BridgeAbstract
         return $item;
     }
 
-    private function collectDataInList(\simple_html_dom $page, $customizeItemCall): void
+    private function collectDataInList(\simple_html_dom $page, array $customizeItemCall): void
     {
         foreach ($page->find('div.flex-columns.entry') as $parent) {
             # Find title

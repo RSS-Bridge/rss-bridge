@@ -183,7 +183,7 @@ class Vk2Bridge extends BridgeAbstract
         return $ret;
     }
 
-    protected function getImageURLWithLargestWidth($items)
+    protected function getImageURLWithLargestWidth(array $items)
     {
         usort($items, fn(array $a, array $b) => $b['width'] - $a['width']);
         return $items[0]['url'];
@@ -287,7 +287,7 @@ class Vk2Bridge extends BridgeAbstract
         $this->pageName = $this->ownerNames[$ownerId];
     }
 
-    protected function getTitle($content)
+    protected function getTitle($content): string
     {
         $content = explode('<br>', $content)[0];
         $content = strip_tags($content);

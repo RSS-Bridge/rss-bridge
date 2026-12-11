@@ -5,7 +5,7 @@
  * @param string|object $html Webpage HTML. Supports HTML objects or string objects.
  * @return array Entry generated from Metadata: 'title', 'author', 'timestamp', etc.
  */
-function html_find_seo_metadata($html)
+function html_find_seo_metadata($html): array
 {
     if (is_string($html)) {
         $html = getSimpleHTMLDOM($html);

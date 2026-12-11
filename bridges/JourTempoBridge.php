@@ -66,7 +66,7 @@ class JourTempoBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return self::PAGES[$this->getInput('signal') ?? 'ejp'] ?? self::URI;
     }

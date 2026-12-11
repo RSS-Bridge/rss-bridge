@@ -136,7 +136,7 @@ class PixivBridge extends BridgeAbstract
         return $uri;
     }
 
-    private function getDataFromJSON($json, $json_key)
+    private function getDataFromJSON($json, string $json_key)
     {
         $key = $json_key;
         if (
@@ -157,7 +157,7 @@ class PixivBridge extends BridgeAbstract
             if ($this->getOption('cookie') !== null) {
                 switch ($json_key) {
                     case 'illust':
-                        $json = array_reduce($json, function ($acc, $i) {
+                        $json = array_reduce($json, function ($acc, array $i) {
                             if ($i['illustType'] === 0) {
                                 $acc[] = $i;
                             }
@@ -165,7 +165,7 @@ class PixivBridge extends BridgeAbstract
                         }, []);
                         break;
                     case 'manga':
-                        $json = array_reduce($json, function ($acc, $i) {
+                        $json = array_reduce($json, function ($acc, array $i) {
                             if ($i['illustType'] === 1) {
                                 $acc[] = $i;
                             }return $acc;

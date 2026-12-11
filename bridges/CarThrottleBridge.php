@@ -58,7 +58,7 @@ class CarThrottleBridge extends BridgeAbstract
         }
     }
 
-    private function getArticles($category): void
+    private function getArticles(string $category): void
     {
         $categoryPage = getSimpleHTMLDOMCached(self::URI . $category);
 
