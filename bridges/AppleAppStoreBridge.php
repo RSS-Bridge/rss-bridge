@@ -148,7 +148,7 @@ class AppleAppStoreBridge extends BridgeAbstract
         try {
             $json = Json::decode($serializedServerData);
         } catch (\Exception $e) {
-            throw new \Exception(sprintf('Failed to parse serialized server data: %s', $e->getMessage()));
+            throw new \Exception(sprintf('Failed to parse serialized server data: %s', $e->getMessage()), $e->getCode(), $e);
         }
 
         if (!isset($json['data']) || empty($json['data'])) {

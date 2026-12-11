@@ -37,7 +37,7 @@ class GettrBridge extends BridgeAbstract
             $json = getContents($api);
         } catch (HttpException $e) {
             if ($e->getCode() === 400 && str_contains($e->response->getBody(), 'E_USER_NOTFOUND')) {
-                throw new \Exception('User not found: ' . $user);
+                throw new \Exception('User not found: ' . $user, $e->getCode(), $e);
             }
             throw $e;
         }
