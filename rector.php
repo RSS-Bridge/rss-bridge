@@ -2,13 +2,18 @@
 
 declare(strict_types=1);
 
+use Rector\CodeQuality\Rector\FunctionLike\SimplifyUselessVariableRector;
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\Array_\RemoveDuplicatedArrayKeyRector;
 use Rector\DeadCode\Rector\Assign\RemoveDoubleAssignRector;
 use Rector\DeadCode\Rector\Assign\RemoveUnusedVariableAssignRector;
+use Rector\DeadCode\Rector\Block\ReplaceBlockToItsStmtsRector;
 use Rector\DeadCode\Rector\Class_\RemoveParentDelegatingClassMethodRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodParameterRector;
+use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodRector;
+use Rector\DeadCode\Rector\ClassMethod\RemoveUselessReturnTagRector;
 use Rector\DeadCode\Rector\Concat\RemoveConcatAutocastRector;
+use Rector\DeadCode\Rector\Expression\SimplifyMirrorAssignRector;
 use Rector\DeadCode\Rector\Foreach_\RemoveUnusedForeachKeyRector;
 use Rector\DeadCode\Rector\If_\RemoveAlwaysTrueIfConditionRector;
 use Rector\DeadCode\Rector\If_\RemoveOverriddenAssignBeforeIfElseRector;
@@ -71,6 +76,7 @@ return RectorConfig::configure()
         ],
         // keep assigns that carry a comment
         RemoveUnusedVariableAssignRector::class => [
+            __DIR__ . '/bridges/AuctionetBridge.php',
             __DIR__ . '/bridges/TwitterV2Bridge.php',
             __DIR__ . '/lib/TwitterClient.php',
         ],
@@ -84,6 +90,21 @@ return RectorConfig::configure()
         ],
         RemoveOverriddenAssignBeforeIfElseRector::class => [
             __DIR__ . '/bridges/ReutersBridge.php',
+        ],
+        // keep the commented code
+        ReplaceBlockToItsStmtsRector::class => [
+            __DIR__ . '/bridges/AuctionetBridge.php',
+        ],
+        SimplifyMirrorAssignRector::class => [
+            __DIR__ . '/bridges/KernelBugTrackerBridge.php',
+        ],
+        // handled in own pull-requests
+        RemoveUnusedPrivateMethodRector::class,
+        RemoveUselessReturnTagRector::class,
+        SimplifyUselessVariableRector::class => [
+            __DIR__ . '/bridges/MarktplaatsBridge.php',
+            __DIR__ . '/bridges/ReporterreBridge.php',
+            __DIR__ . '/lib/TwitterClient.php',
         ],
         ReturnTypeFromReturnDirectArrayRector::class => [
             __DIR__ . '/lib',
