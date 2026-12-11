@@ -88,7 +88,7 @@ class NasestrechaBridge extends BridgeAbstract
      * We don't know the timezone, so just assume +00:00 (or whatever
      * DateTime chooses)
      */
-    private function fixDate($date)
+    private function fixDate(string $date)
     {
         $df = $this->parseDateTimeFromString($date);
 

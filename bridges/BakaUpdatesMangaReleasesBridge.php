@@ -61,7 +61,7 @@ class BakaUpdatesMangaReleasesBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    private function getSanitizedHash($string): string
+    private function getSanitizedHash(string $string): string
     {
         return hash('sha1', preg_replace('/[^a-zA-Z0-9\-\.]/', '', ucwords(strtolower($string))));
     }

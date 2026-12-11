@@ -49,7 +49,7 @@ class InternationalInstituteForStrategicStudiesBridge extends BridgeAbstract
         }
     }
 
-    private function getContents($uri): array
+    private function getContents(string $uri): array
     {
         $html = getSimpleHTMLDOMCached($uri);
         $body = $html->find('body', 0);

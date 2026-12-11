@@ -78,7 +78,7 @@ class Drive2ruBridge extends BridgeAbstract
 
     private $title;
 
-    private function getUserContent($url): void
+    private function getUserContent(string $url): void
     {
         $html = getSimpleHTMLDOM($url);
         $this->title = $html->find('title', 0)->innertext;

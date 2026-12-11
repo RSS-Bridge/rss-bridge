@@ -192,7 +192,7 @@ HEREDOC;
         }
     }
 
-    private function getCookiesHeaderValue($url)
+    private function getCookiesHeaderValue(string $url)
     {
         $response = getContents($url, [], [], true);
         $setCookieHeaders = $response->getHeader('set-cookie', true);

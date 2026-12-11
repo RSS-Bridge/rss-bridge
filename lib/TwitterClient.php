@@ -26,7 +26,7 @@ class TwitterClient
         $oauth_token,
         $oauth_token_secret,
         $method = 'GET',
-        $url = '',
+        string $url = '',
         $body = '',
         $timestamp = null,
         $oauth_nonce = null

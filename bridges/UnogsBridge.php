@@ -88,7 +88,7 @@ class UnogsBridge extends BridgeAbstract
         return $feedName;
     }
 
-    private function getJSON($url)
+    private function getJSON(string $url)
     {
         $header = [
             'Referer: https://unogs.com/',

@@ -34,7 +34,7 @@ class NACSouthGermanyMediaLibraryBridge extends BridgeAbstract
         return 'https://nak-sued.de/static/themes/sued/images/logo.png';
     }
 
-    private static function parseTimestamp($title): string
+    private static function parseTimestamp(string $title): string
     {
         if (preg_match('/([0-9]+)\.\s*([^\s]+)\s*([0-9]+)/', $title, $matches)) {
             $day = $matches[1];
@@ -109,7 +109,7 @@ class NACSouthGermanyMediaLibraryBridge extends BridgeAbstract
      * Collect the current broadcasts plus the most recent yearly archive.
      * Crawling every yearly archive page triggers the site's rate limit (HTTP 429).
      */
-    private function collectDataFromCurrentAndLastYear($rootURI, $customizeItemCall): void
+    private function collectDataFromCurrentAndLastYear(string $rootURI, $customizeItemCall): void
     {
         $rootPage = getSimpleHTMLDOM($rootURI);
         $this->collectDataInList($rootPage, $customizeItemCall);

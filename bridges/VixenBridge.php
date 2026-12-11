@@ -89,7 +89,7 @@ class VixenBridge extends BridgeAbstract
         return $param ? "$param Bridge" : self::NAME;
     }
 
-    private static function makeLink($URI, $text): string
+    private static function makeLink(string $URI, $text): string
     {
         return "<a href=\"$URI\">$text</a>";
     }
