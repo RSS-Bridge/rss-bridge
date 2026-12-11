@@ -24,7 +24,7 @@ class MicrosoftOfficeUpdatesBridge extends BridgeAbstract
         ],
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://learn.microsoft.com/favicon.ico';
     }

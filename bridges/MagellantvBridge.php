@@ -33,7 +33,7 @@ class MagellantvBridge extends BridgeAbstract
         ]
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.magellantv.com/favicon-32x32.png';
     }

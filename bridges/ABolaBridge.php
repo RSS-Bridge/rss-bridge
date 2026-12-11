@@ -44,7 +44,7 @@ class ABolaBridge extends BridgeAbstract
         ]
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://abola.pt/img/icons/favicon-96x96.png';
     }

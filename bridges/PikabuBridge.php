@@ -140,7 +140,7 @@ class PikabuBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://cs.pikabu.ru/assets/images/apple-touch-icon-152x152.png';
     }

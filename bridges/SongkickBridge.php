@@ -34,7 +34,7 @@ class SongkickBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://assets.sk-static.com/images/nw/furniture/songkick-logo.svg';
     }

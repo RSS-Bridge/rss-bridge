@@ -17,7 +17,7 @@ class DemosBerlinBridge extends BridgeAbstract
         ]
     ]];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.berlin.de/i9f/r1/images/favicon/favicon.ico';
     }

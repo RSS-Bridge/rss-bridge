@@ -26,7 +26,7 @@ class EDDHPiRepsBridge extends BridgeAbstract
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://eddh.de/favicon.ico';
     }

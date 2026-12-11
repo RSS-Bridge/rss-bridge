@@ -29,7 +29,7 @@ class NACSouthGermanyMediaLibraryBridge extends BridgeAbstract
         'Dezember' => 12,
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://nak-sued.de/static/themes/sued/images/logo.png';
     }

@@ -11,7 +11,7 @@ class RainbowSixSiegeBridge extends BridgeAbstract
     // API key to call Ubisoft API, extracted from the React frontend
     const NIMBUS_API_KEY = '3b5a8be6dde511ec9d640242ac120002';
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://static-dm.akamaized.net/siege/prod/favicon.ico';
     }

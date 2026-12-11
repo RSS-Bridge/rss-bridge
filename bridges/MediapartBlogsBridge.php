@@ -18,7 +18,7 @@ class MediapartBlogsBridge extends BridgeAbstract
         ]
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://static.mediapart.fr/favicon/favicon-club.ico?v=2';
     }

@@ -204,7 +204,7 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www3.nhk.or.jp/nhkworld/common/site_images/nw_webapp.ico';
     }

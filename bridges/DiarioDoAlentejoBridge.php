@@ -23,7 +23,7 @@ class DiarioDoAlentejoBridge extends BridgeAbstract
         'novembro',
         'dezembro'];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.diariodoalentejo.pt/images/favicon/apple-touch-icon.png';
     }

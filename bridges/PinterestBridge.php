@@ -22,7 +22,7 @@ class PinterestBridge extends FeedExpander
         ]
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://s.pinimg.com/webapp/style/images/favicon-9f8f9adf.png';
     }

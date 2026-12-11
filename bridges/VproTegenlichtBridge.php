@@ -8,7 +8,7 @@ class VproTegenlichtBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 900; // 15 minutes
     const DESCRIPTION = 'RSS feed for the VPRO tegenlicht website';
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.vpro.nl/.resources/vpro/favicons/vpro/favicon.ico';
     }

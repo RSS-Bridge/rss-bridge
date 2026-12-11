@@ -90,7 +90,7 @@ class UrlebirdBridge extends BridgeAbstract
         return $this->title ?: parent::getName();
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://urlebird.com/favicon.ico';
     }

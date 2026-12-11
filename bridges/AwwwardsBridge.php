@@ -38,7 +38,7 @@ class AwwwardsBridge extends BridgeAbstract
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.awwwards.com/favicon.ico';
     }

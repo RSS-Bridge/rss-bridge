@@ -76,7 +76,7 @@ class KleinanzeigenBridge extends BridgeAbstract
         ],
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.kleinanzeigen.de/favicon.ico';
     }

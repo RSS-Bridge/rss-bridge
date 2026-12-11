@@ -96,7 +96,7 @@ class PillowfortBridge extends BridgeAbstract
         return $this -> getInput('username');
     }
 
-    protected function genAvatarText($author, $avatar_url, $title)
+    protected function genAvatarText($author, $avatar_url, $title): string
     {
         $noava = $this -> getInput('noava');
 

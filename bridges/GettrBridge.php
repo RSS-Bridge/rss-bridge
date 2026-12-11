@@ -123,7 +123,7 @@ HTML;
         return $content;
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://gettr.com/favicon.ico';
     }

@@ -91,7 +91,7 @@ class FanaticalBridge extends BridgeAbstract
         return $uri;
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://cdn.fanatical.com/production/icons/fanatical-icon-android-chrome-192x192.png';
     }

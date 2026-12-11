@@ -42,7 +42,7 @@ class DailymotionBridge extends BridgeAbstract
     private $apiUrl = 'https://api.dailymotion.com';
     private $apiFields = 'created_time,description,id,owner.screenname,tags,thumbnail_url,title,url';
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://static1.dmcdn.net/neon-user-ssr/prod/favicons/apple-icon-60x60.831b96ed0a8eca7f6539.png';
     }

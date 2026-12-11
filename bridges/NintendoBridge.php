@@ -469,7 +469,7 @@ class NintendoBridge extends XPathAbstract
         return $this->currentCategory;
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.nintendo.com/eu/media/images/01_website_elements/icons/favicon.ico';
     }

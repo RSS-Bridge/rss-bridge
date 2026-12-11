@@ -62,7 +62,7 @@ class DevToBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://practicaldev-herokuapp-com.freetls.fastly.net/assets/
 apple-icon-5c6fa9f2bce280428589c6195b7f1924206a53b782b371cfe2d02da932c8c173.png';

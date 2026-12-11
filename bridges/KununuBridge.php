@@ -67,7 +67,7 @@ class KununuBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.kununu.com/favicon-196x196.png';
     }

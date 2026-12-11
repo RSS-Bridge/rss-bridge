@@ -331,7 +331,7 @@ class RedditBridge extends BridgeAbstract
         ];
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.redditstatic.com/desktop2x/img/favicon/favicon-96x96.png';
     }

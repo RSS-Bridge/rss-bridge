@@ -362,7 +362,7 @@ class SpotifyBridge extends BridgeAbstract
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.scdn.co/i/_global/favicon.png';
     }

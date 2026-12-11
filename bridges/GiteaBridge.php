@@ -80,7 +80,7 @@ class GiteaBridge extends BridgeAbstract
 
     private $title = '';
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://gitea.io/images/gitea.png';
     }

@@ -30,7 +30,7 @@ class CorreioDaFeiraBridge extends BridgeAbstract
         ]
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.correiodafeira.pt/wp-content/uploads/base_reporter-200x200.jpg';
     }

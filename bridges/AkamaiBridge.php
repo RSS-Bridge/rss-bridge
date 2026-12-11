@@ -65,7 +65,7 @@ class AkamaiBridge extends FeedExpander
         return $item;
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.akamai.com/site/favicon/android-chrome-192x192.png';
     }

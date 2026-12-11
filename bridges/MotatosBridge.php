@@ -55,7 +55,7 @@ class MotatosBridge extends BridgeAbstract
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.motatos.de/favicon.ico';
     }

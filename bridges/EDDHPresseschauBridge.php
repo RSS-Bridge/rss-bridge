@@ -18,7 +18,7 @@ class EDDHPresseschauBridge extends XPathAbstract
     //const XPATH_EXPRESSION_ITEM_ENCLOSURES = './';
     //const XPATH_EXPRESSION_ITEM_CATEGORIES = './/';
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://eddh.de/favicon.ico';
     }

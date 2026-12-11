@@ -161,7 +161,7 @@ class NPRBridge extends FeedExpander
         ]
     ]];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://media.npr.org/chrome/favicon/favicon.ico';
     }

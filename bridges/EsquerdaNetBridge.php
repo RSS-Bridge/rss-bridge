@@ -64,7 +64,7 @@ class EsquerdaNetBridge extends FeedExpander
         return self::URI . '/rss/' . $type;
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.esquerda.net/sites/default/files/favicon_0.ico';
     }
