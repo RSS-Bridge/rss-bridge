@@ -47,7 +47,7 @@ class EBayBridge extends BridgeAbstract
         }
         $urlQueries = explode('&', parse_url($url, PHP_URL_QUERY));
 
-        $searchQuery = array_reduce($urlQueries, function (?array $q, $p) {
+        $searchQuery = array_reduce($urlQueries, function (?array $q, $p): ?array {
             if (preg_match('/^_nkw=(.+)$/i', $p, $matches)) {
                 $q[] = str_replace('+', ' ', urldecode($matches[1]));
             }
