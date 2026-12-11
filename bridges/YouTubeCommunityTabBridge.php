@@ -171,7 +171,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
     /**
      * Check if channel has a posts tab
      */
-    private function hasPostsTab($json)
+    private function hasPostsTab($json): bool
     {
         foreach ($json->contents->twoColumnBrowseResultsRenderer->tabs as $tab) {
             if (

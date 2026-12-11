@@ -1377,7 +1377,7 @@ EOT;
      * Check if this is an online event. We can't rely on
      * EventIsWebView, since that is set to Y for everything
      */
-    private function isEventOnline($event)
+    private function isEventOnline($event): bool
     {
         if (isset($event['arrVenues']) && count($event['arrVenues']) === 1) {
             if (preg_match('/(Online|Zoom)/i', $event['arrVenues'][0]['VenueName'])) {

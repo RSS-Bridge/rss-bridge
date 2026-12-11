@@ -794,7 +794,7 @@ EOD;
     /**
      * Checks if the reported skimfeed version is compatible
      */
-    private function isCompatible($html)
+    private function isCompatible($html): bool
     {
         $title = $html->find('title', 0);
 
