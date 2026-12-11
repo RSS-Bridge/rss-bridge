@@ -122,12 +122,11 @@ class GBAtempBridge extends BridgeAbstract
 
     private function findItemDate($item)
     {
-        $time = 0;
         $dateField = $item->find('time', 0);
         if (is_object($dateField)) {
-            $time = strtotime($dateField->datetime);
+            return strtotime($dateField->datetime);
         }
-        return $time;
+        return 0;
     }
 
     private function findItemImage($item, $selector)
