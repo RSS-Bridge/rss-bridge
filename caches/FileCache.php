@@ -117,7 +117,7 @@ class FileCache implements CacheInterface
         return $this->config['path'] . hash('md5', $key) . '.cache';
     }
 
-    public function getConfig()
+    public function getConfig(): array
     {
         return $this->config;
     }
