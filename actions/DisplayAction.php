@@ -160,8 +160,8 @@ class DisplayAction implements ActionInterface
 
         $content = render_template(__DIR__ . '/../templates/bridge-error.html.php', [
             'error' => render_template(__DIR__ . '/../templates/exception.html.php', ['e' => $e]),
-            'searchUrl' => self::createGithubSearchUrl($bridge),
-            'issueUrl' => self::createGithubIssueUrl($bridge, $e),
+            'searchUrl' => $this->createGithubSearchUrl($bridge),
+            'issueUrl' => $this->createGithubIssueUrl($bridge, $e),
             'maintainer' => $bridge->getMaintainer(),
         ]);
         $item['content'] = $content;
@@ -190,7 +190,7 @@ class DisplayAction implements ActionInterface
         return $report['count'];
     }
 
-    private static function createGithubIssueUrl(BridgeAbstract $bridge, \Throwable $e): string
+    private function createGithubIssueUrl(BridgeAbstract $bridge, \Throwable $e): string
     {
         $maintainer = $bridge->getMaintainer();
         if (str_contains($maintainer, ',')) {
@@ -220,7 +220,7 @@ class DisplayAction implements ActionInterface
         return 'https://github.com/RSS-Bridge/rss-bridge/issues/new?' . http_build_query($query);
     }
 
-    private static function createGithubSearchUrl($bridge): string
+    private function createGithubSearchUrl($bridge): string
     {
         return sprintf(
             'https://github.com/RSS-Bridge/rss-bridge/issues?q=%s',
