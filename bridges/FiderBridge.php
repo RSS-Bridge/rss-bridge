@@ -121,9 +121,7 @@ class FiderBridge extends BridgeAbstract
             $this->items[] = $item;
         }
 
-        usort($this->items, function ($a, $b) {
-            return $b['timestamp'] <=> $a['timestamp'];
-        });
+        usort($this->items, fn($a, $b): int => $b['timestamp'] <=> $a['timestamp']);
 
         if ($this->getInput('limit') ?? 0 > 0) {
             $this->items = array_slice($this->items, 0, $this->getInput('limit'));

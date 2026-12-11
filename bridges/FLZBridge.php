@@ -104,7 +104,7 @@ class FLZBridge extends BridgeAbstract
                 }
             }
         }
-        usort($items, fn($a, $b) => ($b['timestamp'] ?? 0) <=> ($a['timestamp'] ?? 0));
+        usort($items, fn($a, $b): int => ($b['timestamp'] ?? 0) <=> ($a['timestamp'] ?? 0));
         $limit = (int)$this->getInput('limit');
 
         foreach (array_slice($items, 0, $limit > 0 ? $limit : 50) as $item) {
@@ -130,8 +130,8 @@ class FLZBridge extends BridgeAbstract
 
     public function getName()
     {
-        $fields = array_filter(array_keys(self::PARAMETERS[self::CONTEXT]), fn($field) => preg_match('~^[rg]_~', $field) && $this->getInput($field));
-        $names = array_merge(array_map(fn($field) => $this->label($field), $fields), $this->individualPlaces());
+        $fields = array_filter(array_keys(self::PARAMETERS[self::CONTEXT]), fn($field): bool => preg_match('~^[rg]_~', $field) && $this->getInput($field));
+        $names = array_merge(array_map(fn($field): string => $this->label($field), $fields), $this->individualPlaces());
         return $names ? self::NAME . ': ' . implode(' · ', $names) : parent::getName();
     }
 
@@ -230,7 +230,7 @@ class FLZBridge extends BridgeAbstract
                 'content' => $this->withImage($image, $teaser === '' ? '' : '<p>' . e($teaser) . '</p>'),
                 'enclosures' => $image === '' ? null : [$image],
                 'timestamp' => $entry['timestamp'] ?: null,
-            ], fn($value) => $value !== null);
+            ], fn($value): bool => $value !== null);
         }
         return $items;
     }
@@ -242,7 +242,7 @@ class FLZBridge extends BridgeAbstract
      */
     private function collectAds(array $adFeedItems): array
     {
-        $ads = array_filter((array)$this->loadCacheValue('ads'), fn($seen) => $seen > time() - 30 * 86400);
+        $ads = array_filter((array)$this->loadCacheValue('ads'), fn($seen): bool => $seen > time() - 30 * 86400);
         // New articles only come with refreshed feeds; otherwise the overview pages can wait.
         foreach ($this->feedRequests ? [self::URI, self::URI . 'orte'] : [] as $url) {
             try {
@@ -407,7 +407,7 @@ class FLZBridge extends BridgeAbstract
                 $cookies[trim($name)] = $value;
             }
         }
-        return implode('; ', array_map(fn($name, $value) => $name . '=' . $value, array_keys($cookies), $cookies));
+        return implode('; ', array_map(fn($name, $value): string => $name . '=' . $value, array_keys($cookies), $cookies));
     }
 
     private function fetch(string $url): string

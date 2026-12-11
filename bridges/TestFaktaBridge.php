@@ -33,9 +33,7 @@ class TestFaktaBridge extends BridgeAbstract
         // Replace Swedish month names with English
         $dateString = preg_replace_callback(
             '/\b(' . implode('|', array_keys($months)) . ')\b/',
-            function ($matches) use ($months) {
-                return $months[$matches[0]];
-            },
+            fn($matches) => $months[$matches[0]],
             $dateString
         );
 

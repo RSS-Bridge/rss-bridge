@@ -56,18 +56,14 @@ class NovayaGazetaEuropeBridge extends BridgeAbstract
                     'uri' => self::URI . '/articles/' . $block->slug,
                     'block' => $block,
                     'title' => $title,
-                    'author' => join(', ', array_map(function ($author) {
-                        return $author->name;
-                    }, $block->authors)),
+                    'author' => join(', ', array_map(fn($author) => $author->name, $block->authors)),
                     'timestamp' => $block->date / 1000,
                     'categories' => $block->tags
                 ];
                 $this->items[] = $item;
             }
         }
-        usort($this->items, function ($item1, $item2) {
-            return $item2['timestamp'] <=> $item1['timestamp'];
-        });
+        usort($this->items, fn($item1, $item2): int => $item2['timestamp'] <=> $item1['timestamp']);
         if ($this->getInput('limit') !== null) {
             $this->items = array_slice($this->items, 0, $this->getInput('limit'));
         }

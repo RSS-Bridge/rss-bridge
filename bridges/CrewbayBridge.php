@@ -194,9 +194,7 @@ class CrewbayBridge extends BridgeAbstract
 
             $tags = $htmlDetail->find('li.viewer-tags--tag');
             foreach ($tags as $tag) {
-                if (!isset($item['categories'])) {
-                    $item['categories'] = [];
-                }
+                $item['categories'] ??= [];
                 $text = trim($tag->plaintext);
                 if (!in_array($text, $item['categories'])) {
                     $item['categories'][] = $text;

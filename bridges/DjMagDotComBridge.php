@@ -86,7 +86,7 @@ class DjMagDotComBridge extends BridgeAbstract
         $uri = self::URI . $firstNewsItemHtml->find('h1 > a', 0)->href;
         $image = rtrim(self::URI, '/') . $firstNewsItemHtml->find('.teaser-media source', 0)->srcset;
 
-        list($timestamp, $content, $author) = $this->fetchArticleDetails($uri, $image, $title);
+        [$timestamp, $content, $author] = $this->fetchArticleDetails($uri, $image, $title);
 
         $this->items[] = [
             'title' => $title,
@@ -110,7 +110,7 @@ class DjMagDotComBridge extends BridgeAbstract
             $uri = self::URI . $newsItem->find('a', 0)->href;
             $image = rtrim(self::URI, '/') . $newsItem->find('source', 0)->srcset;
 
-            list($timestamp, $content, $author) = $this->fetchArticleDetails($uri, $image, $title);
+            [$timestamp, $content, $author] = $this->fetchArticleDetails($uri, $image, $title);
 
             $this->items[] = [
                 'title' => $title,

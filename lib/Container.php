@@ -18,9 +18,7 @@ class Container implements \ArrayAccess
         if (!isset($this->values[$offset])) {
             throw new \Exception(sprintf('Unknown container key: "%s"', $offset));
         }
-        if (!isset($this->resolved[$offset])) {
-            $this->resolved[$offset] = $this->values[$offset]($this);
-        }
+        $this->resolved[$offset] ??= $this->values[$offset]($this);
         return $this->resolved[$offset];
     }
 

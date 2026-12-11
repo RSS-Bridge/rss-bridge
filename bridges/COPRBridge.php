@@ -87,9 +87,7 @@ class COPRBridge extends BridgeAbstract
             $this->items[] = $item;
         }
 
-        usort($this->items, function ($a, $b) {
-            return strtotime($b['timestamp']) <=> strtotime($a['timestamp']);
-        });
+        usort($this->items, fn($a, $b): int => strtotime($b['timestamp']) <=> strtotime($a['timestamp']));
     }
 
     public function getName()

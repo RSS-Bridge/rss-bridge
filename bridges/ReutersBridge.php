@@ -175,9 +175,7 @@ class ReutersBridge extends BridgeAbstract
         }
         $this->feedName = $section_name . ' | Reuters';
 
-        usort($stories, function ($story1, $story2) {
-            return $story2['published_time'] <=> $story1['published_time'];
-        });
+        usort($stories, fn($story1, $story2): int => $story2['published_time'] <=> $story1['published_time']);
 
         $stories = array_slice($stories, 0, 20);
 
@@ -248,12 +246,10 @@ class ReutersBridge extends BridgeAbstract
          */
         $reuters_allowed_wireitems = array_filter(
             $data,
-            function ($wireitem) {
-                return in_array(
-                    $wireitem['wireitem_type'],
-                    self::ALLOWED_WIREITEM_TYPES
-                );
-            }
+            fn($wireitem): bool => in_array(
+                $wireitem['wireitem_type'],
+                self::ALLOWED_WIREITEM_TYPES
+            )
         );
 
         /*
@@ -261,20 +257,18 @@ class ReutersBridge extends BridgeAbstract
         */
         $reuters_wireitem_templates = array_reduce(
             $reuters_allowed_wireitems,
-            function (array $carry, array $wireitem) {
+            function (array $carry, array $wireitem): array {
                 $wireitem_templates = $wireitem['templates'];
                 return array_merge(
                     $carry,
                     array_filter(
                         $wireitem_templates,
-                        function (
+                        fn(
                             array $template_data
-                        ) {
-                            return in_array(
-                                $template_data['type'],
-                                self::ALLOWED_TEMPLATE_TYPES
-                            );
-                        }
+                        ): bool => in_array(
+                            $template_data['type'],
+                            self::ALLOWED_TEMPLATE_TYPES
+                        )
                     )
                 );
             },

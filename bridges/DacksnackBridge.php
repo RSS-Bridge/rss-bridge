@@ -31,7 +31,7 @@ class DacksnackBridge extends BridgeAbstract
         ];
 
         // Split the date string into parts
-        list($day, $monthName, $year) = explode(' ', $dateString);
+        [$day, $monthName, $year] = explode(' ', $dateString);
 
         // Convert month name to month number
         $month = $monthNames[$monthName];

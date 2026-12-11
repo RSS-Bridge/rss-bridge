@@ -179,13 +179,9 @@ final class FrontpageAction implements ActionInterface
         $form .= '<div class="parameters">' . "\n";
 
         foreach ($parameters as $id => $parameter) {
-            if (!isset($parameter['exampleValue'])) {
-                $parameter['exampleValue'] = '';
-            }
+            $parameter['exampleValue'] ??= '';
 
-            if (!isset($parameter['defaultValue'])) {
-                $parameter['defaultValue'] = '';
-            }
+            $parameter['defaultValue'] ??= '';
 
             $idArg = 'arg-' . urlencode($bridgeClassName) . '-' . urlencode($contextName) . '-' . urlencode($id);
 

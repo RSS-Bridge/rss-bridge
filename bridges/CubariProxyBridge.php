@@ -82,7 +82,7 @@ class CubariProxyBridge extends BridgeAbstract
             if (isset($element['folder'])) {
                 $folder = $element['folder'];
                 $prefix = str_replace('/read/manga/', '/media/manga/', $this->getinput('series')) . "/chapters/$folder/$group/";
-                $pages = array_map(fn($item) => $prefix . $item, $pages);
+                $pages = array_map(fn($item): string => $prefix . $item, $pages);
                 $item['uid'] = $prefix;
             }
 

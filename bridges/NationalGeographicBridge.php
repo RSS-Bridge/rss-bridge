@@ -190,15 +190,13 @@ class NationalGeographicBridge extends BridgeAbstract
 
         $article_data = array_reduce(
             $article_module,
-            function (array $carry, array $item) {
+            function (array $carry, array $item): array {
                 $module = $item['mods'];
                 return array_merge(
                     $carry,
                     array_filter(
                         $module,
-                        function ($data) {
-                            return $data['id'] == 'natgeo-template1-frame-1-module-1';
-                        }
+                        fn($data): bool => $data['id'] == 'natgeo-template1-frame-1-module-1'
                     )
                 );
             },

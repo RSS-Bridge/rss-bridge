@@ -65,7 +65,7 @@ final class CurlHttpClient implements HttpClient
     public function request(string $url, array $config = []): Response
     {
         // Remove null values
-        $config = array_filter($config, fn ($value) => $value !== null);
+        $config = array_filter($config, fn ($value): bool => $value !== null);
 
         $ch = curl_init($url);
 
@@ -130,7 +130,7 @@ final class CurlHttpClient implements HttpClient
             curl_setopt($ch, CURLOPT_MAXFILESIZE, $config['max_filesize']);
             curl_setopt($ch, CURLOPT_NOPROGRESS, false);
             // This progress function will monitor responses who omit the Content-Length header
-            curl_setopt($ch, CURLOPT_PROGRESSFUNCTION, function ($ch, $downloadSize, $downloaded, $uploadSize, $uploaded) use ($config) {
+            curl_setopt($ch, CURLOPT_PROGRESSFUNCTION, function ($ch, $downloadSize, $downloaded, $uploadSize, $uploaded) use ($config): int {
                 if ($downloaded > $config['max_filesize']) {
                     // Return a non-zero value to abort the transfer
                     return -1;
@@ -154,7 +154,7 @@ final class CurlHttpClient implements HttpClient
 
         $responseStatusLines = [];
         $responseHeaders = [];
-        curl_setopt($ch, CURLOPT_HEADERFUNCTION, function ($ch, $rawHeader) use (&$responseHeaders, &$responseStatusLines) {
+        curl_setopt($ch, CURLOPT_HEADERFUNCTION, function ($ch, $rawHeader) use (&$responseHeaders, &$responseStatusLines): int {
             $len = strlen($rawHeader);
             if ($rawHeader === "\r\n") {
                 return $len;
@@ -169,9 +169,7 @@ final class CurlHttpClient implements HttpClient
             }
             $name = mb_strtolower(trim($header[0]));
             $value = trim(implode(':', array_slice($header, 1)));
-            if (!isset($responseHeaders[$name])) {
-                $responseHeaders[$name] = [];
-            }
+            $responseHeaders[$name] ??= [];
             $responseHeaders[$name][] = $value;
             return $len;
         });
@@ -324,9 +322,7 @@ final class Response
 
         foreach ($headers as $name => $value) {
             $name = mb_strtolower($name);
-            if (!isset($this->headers[$name])) {
-                $this->headers[$name] = [];
-            }
+            $this->headers[$name] ??= [];
             if (is_string($value)) {
                 $this->headers[$name][] = $value;
             }

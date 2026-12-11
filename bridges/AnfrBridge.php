@@ -244,7 +244,7 @@ class AnfrBridge extends BridgeAbstract
             );
         }
 
-        usort($frequenciesByStation, static fn ($a, $b) => $b['lastUpdate'] <=> $a['lastUpdate']);
+        usort($frequenciesByStation, static fn ($a, $b): int => $b['lastUpdate'] <=> $a['lastUpdate']);
 
         foreach ($frequenciesByStation as $station) {
             $title = sprintf(
@@ -255,7 +255,7 @@ class AnfrBridge extends BridgeAbstract
                 $station['address']['postCode']
             );
 
-            $array_reduce = array_reduce($station['frequencies'], static function ($carry, $frequency) {
+            $array_reduce = array_reduce($station['frequencies'], static function ($carry, $frequency): string {
                 return sprintf('%s<li>%s : %s</li>', $carry, $frequency['frequency'], $frequency['status']);
             }, '');
 

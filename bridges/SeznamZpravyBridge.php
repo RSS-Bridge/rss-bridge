@@ -23,10 +23,7 @@ class SeznamZpravyBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (isset($this->feedName)) {
-            return $this->feedName;
-        }
-        return parent::getName();
+        return $this->feedName ?? parent::getName();
     }
 
     public function collectData()
@@ -77,9 +74,7 @@ class SeznamZpravyBridge extends BridgeAbstract
 
                     // If the article has an image, put that image at the start
                     $contentInitialValue = isset($articleImageElem) ? $articleImageElem->outertext : '';
-                    $contentText = array_reduce($contentParagraphs, function ($s, $elem) {
-                        return $s . $elem->innertext;
-                    }, $contentInitialValue);
+                    $contentText = array_reduce($contentParagraphs, fn($s, $elem): string => $s . $elem->innertext, $contentInitialValue);
 
                     // Article categories
                     $breadcrumbsElem = $articleContentHTML->find($selectors['breadcrumbs'], 0)

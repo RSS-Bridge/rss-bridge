@@ -303,9 +303,7 @@ class RedditBridge extends BridgeAbstract
             }
         }
         // Sort the order to put the latest posts first, even for mixed subreddits
-        usort($this->items, function ($a, $b) {
-            return $b['timestamp'] <=> $a['timestamp'];
-        });
+        usort($this->items, fn($a, $b): int => $b['timestamp'] <=> $a['timestamp']);
     }
 
     private static function createSearchParameters($search, $flareInput, $subreddit, bool $user, $section, $time, $queriedContext): array
@@ -408,13 +406,11 @@ class RedditBridge extends BridgeAbstract
 
     private function getRedditClient(): RedditClient
     {
-        if ($this->redditClient === null) {
-            $this->redditClient = new RedditClient(
-                $this->cache,
-                $this->getOption('app_id'),
-                $this->getOption('app_secret')
-            );
-        }
+        $this->redditClient ??= new RedditClient(
+            $this->cache,
+            $this->getOption('app_id'),
+            $this->getOption('app_secret')
+        );
         return $this->redditClient;
     }
 }

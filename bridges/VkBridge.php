@@ -416,9 +416,7 @@ class VkBridge extends BridgeAbstract
                 $this->items[] = $pinned_post_item;
             } elseif ($last_post_id < $pinned_post_item['post_id']) {
                 $this->items[] = $pinned_post_item;
-                usort($this->items, function ($item1, $item2) {
-                    return $item2['post_id'] - $item1['post_id'];
-                });
+                usort($this->items, fn($item1, $item2) => $item2['post_id'] - $item1['post_id']);
             }
         }
     }

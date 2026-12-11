@@ -63,9 +63,9 @@ class FFXIVLodestoneNewsBridge extends BridgeAbstract
                 'uri' => $article->url,
                 'title' => $article->title,
                 'timestamp' => $article->time,
-                'content' => isset($article->description) ? $article->description : '',
+                'content' => $article->description ?? '',
                 'enclosures' => isset($article->image) ? [$article->image] : [],
-                'categories' => [ucfirst(isset($article->category) ? $article->category : $this->getInput('category'))],
+                'categories' => [ucfirst($article->category ?? $this->getInput('category'))],
                 'uid' => $article->id,
             ];
         }

@@ -287,9 +287,7 @@ abstract class BridgeAbstract
                 $contextName = 'global';
             }
         }
-        if (!isset($contextName)) {
-            $contextName = $this->queriedContext;
-        }
+        $contextName ??= $this->queriedContext;
 
         $needle = $this->inputs[$this->queriedContext][$input]['value'];
         foreach ($contexts[$contextName][$input]['values'] as $first_level_key => $first_level_value) {

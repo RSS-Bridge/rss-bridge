@@ -86,7 +86,7 @@ class ManyVidsBridge extends BridgeAbstract
 
             $this->items[] = [
                 'title' => $title->innertext,
-                'uri' => isset($itemUri) ? $itemUri : null,
+                'uri' => $itemUri ?? null,
                 'content' => $content,
             ];
         }

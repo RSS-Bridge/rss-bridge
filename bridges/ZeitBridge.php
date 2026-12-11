@@ -113,9 +113,7 @@ class ZeitBridge extends FeedExpander
         // authors
         $authors = $article->find('*[itemtype*="schema.org/Person"]') ?? $article->find('.metadata__source');
         if ($authors) {
-            $item['author'] = implode(', ', array_map(function ($e) {
-                return trim($e->plaintext);
-            }, $authors));
+            $item['author'] = implode(', ', array_map(fn($e): string => trim($e->plaintext), $authors));
         }
 
         $item['content'] = '';

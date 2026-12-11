@@ -16,10 +16,8 @@ class ParameterValidator
                     continue;
                 }
                 $registered = true;
-                if (!isset($contextParameters[$name]['type'])) {
-                    // Default type is text
-                    $contextParameters[$name]['type'] = 'text';
-                }
+                // Default type is text
+                $contextParameters[$name]['type'] ??= 'text';
 
                 switch ($contextParameters[$name]['type']) {
                     case 'number':

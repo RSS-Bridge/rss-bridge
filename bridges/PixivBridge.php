@@ -201,18 +201,14 @@ class PixivBridge extends BridgeAbstract
         $proxy_url = $proxy_url ? rtrim($proxy_url, '/') : null;
 
         $content = $this->collectWorksArray();
-        $content = array_filter($content, function ($v, $k) {
-            return !array_key_exists('isAdContainer', $v);
-        }, ARRAY_FILTER_USE_BOTH);
+        $content = array_filter($content, fn($v, $k): bool => !array_key_exists('isAdContainer', $v), ARRAY_FILTER_USE_BOTH);
 
         // Sort by updateDate to get newest works
-        usort($content, function ($a, $b) {
-            return $b['updateDate'] <=> $a['updateDate'];
-        });
+        usort($content, fn($a, $b): int => $b['updateDate'] <=> $a['updateDate']);
 
         //exclude AI generated works if unchecked.
         if ($this->getInput('ai') !== true) {
-            $content = array_filter($content, function ($v) {
+            $content = array_filter($content, function ($v): bool {
                 $isAI = $v['aiType'] === 2;
                 return !$isAI;
             });
@@ -220,7 +216,7 @@ class PixivBridge extends BridgeAbstract
 
         //exclude R-18 works if unchecked.
         if ($this->getInput('mature') !== true) {
-            $content = array_filter($content, function ($v) {
+            $content = array_filter($content, function ($v): bool {
                 $isMature = $v['xRestrict'] > 0;
                 return !$isMature;
             });

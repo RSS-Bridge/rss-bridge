@@ -104,7 +104,7 @@ GQL;
                 'variables' => array_filter([
                     'first'    => $limit,
                     'category' => $category ?: null,
-                ], fn($v) => $v !== null),
+                ], fn($v): bool => $v !== null),
             ]),
         ];
 
@@ -120,9 +120,7 @@ GQL;
         foreach ($edges as $edge) {
             $node = $edge['node'];
 
-            $authors = array_map(function ($a) {
-                return $a['name_ru'] !== '' ? $a['name_ru'] : $a['name_en'];
-            }, $node['authors'] ?? []);
+            $authors = array_map(fn($a) => $a['name_ru'] !== '' ? $a['name_ru'] : $a['name_en'], $node['authors'] ?? []);
 
             $categories = array_map(fn($c) => $c['title'], $node['categories'] ?? []);
             $tags = array_map(fn($t) => $t['title'], $node['tags'] ?? []);

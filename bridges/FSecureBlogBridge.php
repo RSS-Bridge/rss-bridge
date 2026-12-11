@@ -114,9 +114,7 @@ class FSecureBlogBridge extends BridgeAbstract
         $img = $html->find('meta[property=og:image]', 0);
         $rssItem['enclosures'] = $img ? [$img->content] : [];
         $rssItem['author'] = trim($html->find('.c-blog-author__text a', 0)->plaintext);
-        $rssItem['categories'] = array_map(function ($link) {
-            return trim($link->plaintext);
-        }, $html->find('.b-single-header__categories .c-category-list a'));
+        $rssItem['categories'] = array_map(fn($link): string => trim($link->plaintext), $html->find('.b-single-header__categories .c-category-list a'));
         $rssItem['content'] = trim($html->find('article', 0)->innertext);
 
         $this->items[] = $rssItem;

@@ -124,9 +124,7 @@ class SpotifyBridge extends BridgeAbstract
             $entries = $this->getEntriesFromQuery();
         }
 
-        usort($entries, function ($entry1, $entry2) {
-            return $this->getDate($entry2) <=> $this->getDate($entry1);
-        });
+        usort($entries, fn($entry1, $entry2): int => $this->getDate($entry2) <=> $this->getDate($entry1));
 
         foreach ($entries as $entry) {
             if (! isset($entry['type'])) {

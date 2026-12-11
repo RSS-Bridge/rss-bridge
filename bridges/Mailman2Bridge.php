@@ -55,9 +55,7 @@ class Mailman2Bridge extends BridgeAbstract
             // Fetch urls to mails
             $parent = pathinfo($archive['bydate'], PATHINFO_DIRNAME) . '/';
             $html = defaultLinkTo(getSimpleHTMLDOMCached($archive['bydate'], 1800), $parent);
-            $links = array_map(function ($val) {
-                return $val->getAttribute('href');
-            }, $html->find('ul', 1)->find('li a[href$=".html"]'));
+            $links = array_map(fn($val) => $val->getAttribute('href'), $html->find('ul', 1)->find('li a[href$=".html"]'));
             $mailUrls = array_reverse($links);
 
             // Parse mbox
@@ -85,7 +83,7 @@ class Mailman2Bridge extends BridgeAbstract
             }
         }
 
-        $pluck = function ($header, $mail) {
+        $pluck = function ($header, $mail): ?string {
             // Not necessary to escape the header here
             $pattern = sprintf('/(?<=%s:).*$/m', $header);
             if (preg_match($pattern, $mail, $m)) {
@@ -120,13 +118,11 @@ class Mailman2Bridge extends BridgeAbstract
             '/(\w+) <(.*) at (.*)>/' => '<a href="mailto:$2@$3">$1</a>', // emails
             '/(\*|\*\*|__)(.*?)\1/' => '<strong>\2</strong>', // bold
             // blockquotes
-            '/(.*)\s+((?:^>.*+\n)+)/m' => function ($regs) {
-                return sprintf(
-                    '<details><summary>%s</summary><blockquote style="font-style:italic;">%s</blockquote></details>',
-                    $regs[1],
-                    preg_replace('/^>/m', '', $regs[2])
-                );
-            },
+            '/(.*)\s+((?:^>.*+\n)+)/m' => fn($regs): string => sprintf(
+                '<details><summary>%s</summary><blockquote style="font-style:italic;">%s</blockquote></details>',
+                $regs[1],
+                preg_replace('/^>/m', '', $regs[2])
+            ),
         ];
 
         $text = "\n" . $text . "\n";

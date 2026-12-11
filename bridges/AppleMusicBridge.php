@@ -79,9 +79,7 @@ class AppleMusicBridge extends BridgeAbstract
 
     private function getArtist($json)
     {
-        $nameArray = array_filter($json, function ($obj) {
-            return $obj->wrapperType == 'artist';
-        });
+        $nameArray = array_filter($json, fn($obj): bool => $obj->wrapperType == 'artist');
 
         if (count($nameArray) === 1) {
             return $nameArray[0];
@@ -92,11 +90,7 @@ class AppleMusicBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (isset($this->title)) {
-            return $this->title;
-        }
-
-        return parent::getName();
+        return $this->title ?? parent::getName();
     }
 
     public function getIcon()
