@@ -47,7 +47,7 @@ class MagellantvBridge extends BridgeAbstract
         $article_tags_list = $article->find('div.articleCategory_article-category-tag__uEAXz > a');
         $tags = [];
         foreach ($article_tags_list as $tag) {
-            array_push($tags, $tag->plaintext);
+            $tags[] = $tag->plaintext;
         }
 
         return $tags;

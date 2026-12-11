@@ -78,7 +78,7 @@ class InternationalInstituteForStrategicStudiesBridge extends BridgeAbstract
                     if ($item->Url != null) {
                         $match = preg_match('/\\"(.*)\\"/', $item->Url, $matches);
                         if ($match > 0) {
-                            array_push($enclosures, self::URI . $matches[1]);
+                            $enclosures[] = self::URI . $matches[1];
                         }
                     }
                 }

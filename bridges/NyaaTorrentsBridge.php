@@ -79,7 +79,7 @@ class NyaaTorrentsBridge extends BridgeAbstract
                 // can't put raw magnet link in enclosure, this gives information on
                 // magnet contents and works a way to sent magnet value
                 $magnet = 'https://torrent.parts/#' . html_entity_decode($magnet);
-                array_push($item['enclosures'], $magnet);
+                $item['enclosures'][] = $magnet;
             }
             $this->items[] = $item;
             if (count($this->items) >= 10) {

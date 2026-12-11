@@ -97,7 +97,7 @@ class CarThrottleBridge extends BridgeAbstract
 
             $item['content'] = $summary . $articleImage . $article;
 
-            array_push($this->items, $item);
+            $this->items[] = $item;
         }
     }
 

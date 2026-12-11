@@ -102,12 +102,12 @@ class ScientificAmericanBridge extends FeedExpander
                 $a = $article->find('a[class^="articleLink"]', 0);
                 $link = 'https://scientificamerican.com' . $a->getAttribute('href');
                 $title = $a->find('h2[class^="articleTitle"]', 0);
-                array_push($items, [
+                $items[] = [
                     'uri' => $link,
                     'title' => $title->plaintext,
                     'uid' => $link,
                     'content' => ''
-                ]);
+                ];
             }
         }
 
