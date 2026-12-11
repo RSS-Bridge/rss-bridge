@@ -78,12 +78,10 @@ class FunkBridge extends BridgeAbstract
 
     public function getName()
     {
-        switch ($this->queriedContext) {
-            case 'Channel':
-                if (!empty($this->getInput('channel'))) {
-                    return $this->getInput('channel');
-                }
-                break;
+        if ($this->queriedContext == 'Channel') {
+            if (!empty($this->getInput('channel'))) {
+                return $this->getInput('channel');
+            }
         }
         return parent::getName();
     }
