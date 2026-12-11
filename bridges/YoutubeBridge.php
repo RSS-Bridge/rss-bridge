@@ -206,7 +206,7 @@ class YoutubeBridge extends BridgeAbstract
                 }
             }
             $this->feedName = 'Playlist: ' . str_replace(' - YouTube', '', $html->find('title', 0)->plaintext);
-            usort($this->items, function ($item1, $item2) {
+            usort($this->items, function (array $item1, array $item2) {
                 if (!is_int($item1['timestamp']) && !is_int($item2['timestamp'])) {
                     $item1['timestamp'] = strtotime($item1['timestamp']);
                     $item2['timestamp'] = strtotime($item2['timestamp']);

@@ -101,6 +101,6 @@ HTML
             $this->getGiphyItems($result->data);
         }
 
-        usort($this->items, fn($a, $b): bool => $a['timestamp'] < $b['timestamp']);
+        usort($this->items, fn(array $a, array $b): bool => $a['timestamp'] < $b['timestamp']);
     }
 }

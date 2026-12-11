@@ -104,7 +104,7 @@ class FLZBridge extends BridgeAbstract
                 }
             }
         }
-        usort($items, fn($a, $b): int => ($b['timestamp'] ?? 0) <=> ($a['timestamp'] ?? 0));
+        usort($items, fn(array $a, array $b): int => ($b['timestamp'] ?? 0) <=> ($a['timestamp'] ?? 0));
         $limit = (int)$this->getInput('limit');
 
         foreach (array_slice($items, 0, $limit > 0 ? $limit : 50) as $item) {

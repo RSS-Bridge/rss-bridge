@@ -174,7 +174,7 @@ class ReutersBridge extends BridgeAbstract
         }
         $this->feedName = $section_name . ' | Reuters';
 
-        usort($stories, fn($story1, $story2): int => $story2['published_time'] <=> $story1['published_time']);
+        usort($stories, fn(array $story1, array $story2): int => $story2['published_time'] <=> $story1['published_time']);
 
         $stories = array_slice($stories, 0, 20);
 
@@ -245,7 +245,7 @@ class ReutersBridge extends BridgeAbstract
          */
         $reuters_allowed_wireitems = array_filter(
             $data,
-            fn($wireitem): bool => in_array(
+            fn(array $wireitem): bool => in_array(
                 $wireitem['wireitem_type'],
                 self::ALLOWED_WIREITEM_TYPES
             )

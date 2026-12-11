@@ -166,7 +166,7 @@ class AssociatedPressNewsBridge extends BridgeAbstract
             }
         }
 
-        usort($this->items, fn($a, $b): int => ($b['timestamp'] ?? 0) <=> ($a['timestamp'] ?? 0));
+        usort($this->items, fn(array $a, array $b): int => ($b['timestamp'] ?? 0) <=> ($a['timestamp'] ?? 0));
 
         $limit = (int) $this->getInput('limit');
         if ($limit > 0) {

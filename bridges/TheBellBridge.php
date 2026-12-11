@@ -120,10 +120,10 @@ GQL;
         foreach ($edges as $edge) {
             $node = $edge['node'];
 
-            $authors = array_map(fn($a) => $a['name_ru'] !== '' ? $a['name_ru'] : $a['name_en'], $node['authors'] ?? []);
+            $authors = array_map(fn(array $a) => $a['name_ru'] !== '' ? $a['name_ru'] : $a['name_en'], $node['authors'] ?? []);
 
-            $categories = array_map(fn($c) => $c['title'], $node['categories'] ?? []);
-            $tags = array_map(fn($t) => $t['title'], $node['tags'] ?? []);
+            $categories = array_map(fn(array $c) => $c['title'], $node['categories'] ?? []);
+            $tags = array_map(fn(array $t) => $t['title'], $node['tags'] ?? []);
 
             $this->items[] = [
                 'uid'        => (string) $node['id'],

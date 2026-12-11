@@ -20,7 +20,7 @@ class UnraidCommunityApplicationsBridge extends BridgeAbstract
 
     private function sortApps(): void
     {
-        usort($this->apps, fn($app1, $app2): int => $app1['FirstSeen'] < $app2['FirstSeen'] ? 1 : -1);
+        usort($this->apps, fn(array $app1, array $app2): int => $app1['FirstSeen'] < $app2['FirstSeen'] ? 1 : -1);
     }
 
     public function collectData(): void
