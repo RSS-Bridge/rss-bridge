@@ -460,7 +460,7 @@ class NintendoBridge extends XPathAbstract
     private string $lastId = '';
     private ?string $currentCategory = '';
 
-    private function getCurrentCategory()
+    private function getCurrentCategory(): ?string
     {
         if (empty($this->currentCategory)) {
             $category = $this->getInput('category');
