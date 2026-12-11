@@ -114,7 +114,6 @@ Returns feeds for bug comments';
                 return parent::getURI()
                 . '/show_bug.cgi?id='
                 . $this->getInput('id');
-                break;
             default:
                 return parent::getURI();
         }
@@ -130,7 +129,6 @@ Returns feeds for bug comments';
                 . $this->bugdesc
                 . ' - '
                 . parent::getName();
-                break;
             default:
                 return parent::getName();
         }

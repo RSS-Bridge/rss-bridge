@@ -329,7 +329,6 @@ class ReutersBridge extends BridgeAbstract
                 $query = array_merge($base_query, $query);
                 $json_query = json_encode($query);
                 return $base_url . 'article-by-id-or-url-v1?query=' . $json_query;
-                break;
             case 'section':
                 if ($this->useWireAPI) {
                     if (strpos($endpoint, 'chan:') !== false) {
@@ -354,7 +353,6 @@ class ReutersBridge extends BridgeAbstract
 
                 $json_query = json_encode($query);
                 return $base_url . 'articles-by-section-alias-or-id-v1?query=' . $json_query;
-                break;
         }
         throwServerException('unsupported endpoint');
     }

@@ -43,8 +43,6 @@ class DacksnackBridge extends BridgeAbstract
         $dateValue = new DateTime($formattedDate);
         $dateValue->setTime(0, 0); // Set time to 00:00
         return $dateValue->getTimestamp();
-
-        return $dateValue ? $dateValue->getTimestamp() : false;
     }
 
     public function collectData()

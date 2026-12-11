@@ -140,14 +140,11 @@ class DailymotionBridge extends BridgeAbstract
             case 'By username':
                 return $this->apiUrl . '/user/' . $this->getInput('u')
                     . '/videos?fields=' . urlencode($this->apiFields) . '&availability=1&sort=recent&limit=5';
-                break;
             case 'By playlist id':
                 return $this->apiUrl . '/playlist/' . $this->getInput('p')
                     . '/videos?fields=' . urlencode($this->apiFields) . '&limit=5';
-                break;
             case 'From search results':
                 return $this->apiUrl . '/videos?search=' . $this->getInput('s') . '&fields=' . urlencode($this->apiFields) . '&limit=5';
-                break;
         }
     }
 }

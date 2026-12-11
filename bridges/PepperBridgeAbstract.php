@@ -9,13 +9,10 @@ class PepperBridgeAbstract extends BridgeAbstract
         switch ($this->queriedContext) {
             case $this->i8n('context-keyword'):
                 return $this->collectDataKeywords();
-                break;
             case $this->i8n('context-group'):
                 return $this->collectDataGroup();
-                break;
             case $this->i8n('context-talk'):
                 return $this->collectDataTalk();
-                break;
         }
     }
 
@@ -459,13 +456,10 @@ HEREDOC;
         switch ($this->queriedContext) {
             case $this->i8n('context-keyword'):
                 return $this->i8n('bridge-name') . ' - ' . $this->i8n('title-keyword') . ' : ' . $this->getInput('q');
-                break;
             case $this->i8n('context-group'):
                 return $this->i8n('bridge-name') . ' - ' . $this->i8n('title-group') . ' : ' . $this->getGroupTitle();
-                break;
             case $this->i8n('context-talk'):
                 return $this->i8n('bridge-name') . ' - ' . $this->i8n('title-talk') . ' : ' . $this->getTalkTitle();
-                break;
             default: // Return default value
                 return static::NAME;
         }
@@ -480,13 +474,10 @@ HEREDOC;
         switch ($this->queriedContext) {
             case $this->i8n('context-keyword'):
                 return $this->getSearchURI();
-                break;
             case $this->i8n('context-group'):
                 return $this->getGroupURI();
-                break;
             case $this->i8n('context-talk'):
                 return $this->getTalkURI();
-                break;
             default: // Return default value
                 return static::URI;
         }
