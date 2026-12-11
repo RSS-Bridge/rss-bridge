@@ -53,7 +53,10 @@ class ScientificAmericanBridge extends FeedExpander
         }
     }
 
-    private function collectFeed()
+    /**
+     * @return mixed[]
+     */
+    private function collectFeed(): array
     {
         $this->collectExpandableDatas(self::FEED);
         $items = $this->items;
@@ -61,7 +64,10 @@ class ScientificAmericanBridge extends FeedExpander
         return $items;
     }
 
-    private function collectIssues()
+    /**
+     * @return mixed[]
+     */
+    private function collectIssues(): array
     {
         $html = getSimpleHTMLDOMCached(self::ISSUES);
         $content = $html->getElementById('app');
@@ -84,7 +90,7 @@ class ScientificAmericanBridge extends FeedExpander
         return $items;
     }
 
-    private function parseIssue($issue_link)
+    private function parseIssue($issue_link): array
     {
         $items = [];
         $html = getSimpleHTMLDOMCached($issue_link);

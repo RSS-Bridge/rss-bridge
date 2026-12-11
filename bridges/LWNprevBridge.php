@@ -198,7 +198,10 @@ EOD;
         return $prefix;
     }
 
-    private function getAnnouncements(&$html)
+    /**
+     * @return mixed[][]
+     */
+    private function getAnnouncements(&$html): array
     {
         $items = [];
         $cats = ['','',''];

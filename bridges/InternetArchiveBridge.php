@@ -267,7 +267,7 @@ EOD;
         return $item;
     }
 
-    private function processPosts($html)
+    private function processPosts($html): array
     {
         $items = [];
 

@@ -38,7 +38,10 @@ class MagellantvBridge extends BridgeAbstract
         return 'https://www.magellantv.com/favicon-32x32.png';
     }
 
-    private function retrieveTags($article)
+    /**
+     * @return mixed[]
+     */
+    private function retrieveTags($article): array
     {
         // Retrieve all tags from an article and store in array
         $article_tags_list = $article->find('div.articleCategory_article-category-tag__uEAXz > a');

@@ -166,7 +166,10 @@ class SpotifyBridge extends BridgeAbstract
         }
     }
 
-    private function getEntriesFromQuery()
+    /**
+     * @return mixed[]
+     */
+    private function getEntriesFromQuery(): array
     {
         $entries = [];
 
@@ -205,7 +208,10 @@ class SpotifyBridge extends BridgeAbstract
         return $entries;
     }
 
-    private function getEntriesFromURIs()
+    /**
+     * @return mixed[]
+     */
+    private function getEntriesFromURIs(): array
     {
         $entries = [];
         $uris = explode(',', $this->getInput('spotifyuri'));
