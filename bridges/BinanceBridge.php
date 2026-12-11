@@ -27,7 +27,7 @@ class BinanceBridge extends BridgeAbstract
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://bin.bnbstatic.com/static/images/common/favicon.ico';
     }

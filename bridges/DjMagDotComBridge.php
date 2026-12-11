@@ -19,7 +19,7 @@ class DjMagDotComBridge extends BridgeAbstract
         ]
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://djmag.com/sites/default/files/favicons/favicon-32x32.png?v=2024';
     }

@@ -63,7 +63,7 @@ class HonkaiImpactSeaBridge extends BridgeAbstract
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://honkaiimpact3.hoyoverse.com/favicon.ico';
     }

@@ -41,7 +41,7 @@ class FFXIVLodestoneNewsBridge extends BridgeAbstract
         ]
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://lds-img.finalfantasyxiv.com/pc/global/images/favicon.ico?1720069015';
     }

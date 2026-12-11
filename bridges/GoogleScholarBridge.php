@@ -97,8 +97,7 @@ class GoogleScholarBridge extends BridgeAbstract
         ],
     ];
 
-
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://scholar.google.com/favicon.ico';
     }

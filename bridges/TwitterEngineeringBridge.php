@@ -57,7 +57,7 @@ class TwitterEngineeringBridge extends FeedExpander
         return $categories;
     }
 
-    public function getName()
+    public function getName(): string
     {
         // Else the original feed returns "English (US)" as the title
         return 'Twitter Engineering Blog';

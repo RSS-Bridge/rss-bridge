@@ -311,7 +311,7 @@ EOD;
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://image.flaschenpost.de/CI/fp-favicon.png';
     }

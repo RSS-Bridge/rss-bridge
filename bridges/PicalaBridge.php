@@ -31,7 +31,7 @@ class PicalaBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://picala-static.s3.amazonaws.com/static/img/favicon/favicon-32x32.png';
     }

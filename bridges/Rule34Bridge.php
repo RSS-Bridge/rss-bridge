@@ -8,7 +8,7 @@ class Rule34Bridge extends GelbooruBridge
     const VIEW_URI = 'https://rule34.xxx/';         // Main site
     const DESCRIPTION = 'Returns images from given page';
 
-    protected function getItemFromElement($element)
+    protected function getItemFromElement($element): array
     {
         $pageUrl = self::VIEW_URI . 'index.php?page=post&s=view&id=' . $element->id;
         $fullImageUrl = $element->file_url ?? '';

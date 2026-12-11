@@ -45,7 +45,7 @@ class JornalNBridge extends BridgeAbstract
         'dezembro' => '12',
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.jornaln.pt/wp-content/uploads/2023/01/cropped-NovoLogoJornal_Instagram-192x192.png';
     }

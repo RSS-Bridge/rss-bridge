@@ -30,7 +30,7 @@ class WallpaperflareBridge extends XPathAbstract
         return 'https://www.wallpaperflare.com/search?wallpaper=' . $this->getInput('search');
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.google.com/s2/favicons?domain=wallpaperflare.com/';
     }

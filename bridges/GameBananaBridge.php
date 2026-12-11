@@ -23,7 +23,7 @@ class GameBananaBridge extends BridgeAbstract
         ]
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://images.gamebanana.com/static/img/favicon/favicon.ico';
     }

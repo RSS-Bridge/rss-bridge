@@ -114,7 +114,7 @@ class COPRBridge extends BridgeAbstract
         return self::URI;
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://copr.fedorainfracloud.org/static/favicon.ico';
     }

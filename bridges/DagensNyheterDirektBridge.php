@@ -9,7 +9,7 @@ class DagensNyheterDirektBridge extends BridgeAbstract
     const MAINTAINER    = 'ajain-93';
     const LIMIT         = 20;
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://cdn.dn-static.se/images/favicon__c2dd3284b46ffdf4d520536e526065fa8.svg';
     }

@@ -94,7 +94,7 @@ class NvidiaDriverBridge extends FeedExpander
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.nvidia.com/favicon.ico';
     }

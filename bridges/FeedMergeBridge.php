@@ -104,7 +104,7 @@ class FeedMergeBridge extends FeedExpander
         $this->items = array_slice($this->items, 0, $limit);
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://cdn.jsdelivr.net/npm/famfamfam-silk@1.0.0/dist/png/folder_feed.png';
     }

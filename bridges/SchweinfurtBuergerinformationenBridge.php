@@ -21,7 +21,7 @@ class SchweinfurtBuergerinformationenBridge extends BridgeAbstract
         ]
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.schweinfurt.de/__/images/favicon.ico';
     }

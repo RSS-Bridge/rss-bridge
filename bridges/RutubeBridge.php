@@ -48,7 +48,7 @@ class RutubeBridge extends BridgeAbstract
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://static.rutube.ru/static/favicon.ico';
     }

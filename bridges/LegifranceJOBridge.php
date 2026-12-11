@@ -71,7 +71,7 @@ class LegifranceJOBridge extends BridgeAbstract
         return $item;
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.legifrance.gouv.fr/img/favicon.ico';
     }

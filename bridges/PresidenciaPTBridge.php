@@ -45,7 +45,7 @@ class PresidenciaPTBridge extends BridgeAbstract
         'novembro',
         'dezembro'];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.presidencia.pt/Theme/favicon/apple-touch-icon.png';
     }

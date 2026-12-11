@@ -109,7 +109,7 @@ class GogsBridge extends BridgeAbstract
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://gogs.io/img/favicon.ico';
     }

@@ -72,7 +72,7 @@ class FunkBridge extends BridgeAbstract
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.funk.net/img/favicons/favicon-192x192.png';
     }

@@ -24,7 +24,7 @@ class AirBreizhBridge extends BridgeAbstract
         ]
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.airbreizh.asso.fr/voy_content/uploads/2017/11/favicon.png';
     }

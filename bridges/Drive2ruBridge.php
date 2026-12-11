@@ -223,7 +223,7 @@ class Drive2ruBridge extends BridgeAbstract
         return $this->title ?: parent::getName();
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.drive2.ru/favicon.ico';
     }

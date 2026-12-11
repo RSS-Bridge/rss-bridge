@@ -46,7 +46,7 @@ class IdealoBridge extends BridgeAbstract
         CURLOPT_ACCEPT_ENCODING => 'gzip, deflate, br'
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://cdn.idealo.com/storage/ids-assets/ico/favicon.ico';
     }

@@ -36,7 +36,7 @@ class N26Bridge extends BridgeAbstract
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://n26.com/favicon.ico';
     }

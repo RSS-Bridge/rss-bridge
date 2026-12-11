@@ -25,7 +25,7 @@ class VideoCardzBridge extends BridgeAbstract
         ]
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://videocardz.com/favicon-32x32.png?x66580';
     }

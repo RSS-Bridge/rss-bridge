@@ -99,7 +99,7 @@ class BandcampBridge extends BridgeAbstract
 
     private $feedName;
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://s4.bcbits.com/img/bc_favicon.ico';
     }

@@ -91,7 +91,7 @@ class BlizzardNewsBridge extends BridgeAbstract
         return htmlspecialchars($content, ENT_XML1);
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return <<<icon
 https://dfbmfbnnydoln.cloudfront.net/production/images/favicons/favicon.ba01bb119359d74970b02902472fd82e96b5aba7.ico

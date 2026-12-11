@@ -76,7 +76,7 @@ class DiceBridge extends BridgeAbstract
         ],
     ]];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://assets.dice.com/techpro/img/favicons/favicon.ico';
     }

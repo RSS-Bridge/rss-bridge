@@ -14,7 +14,7 @@ class JapanExpoBridge extends BridgeAbstract
         ]
     ]];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://s.japan-expo.com/katana/images/JES073/favicons/paris.png';
     }

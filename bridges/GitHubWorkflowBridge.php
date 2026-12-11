@@ -179,7 +179,7 @@ class GithubWorkflowBridge extends BridgeAbstract
         return self::URI;
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://github.githubassets.com/favicons/favicon.svg';
     }

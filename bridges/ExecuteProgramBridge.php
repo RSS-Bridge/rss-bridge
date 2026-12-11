@@ -29,7 +29,7 @@ class ExecuteProgramBridge extends BridgeAbstract
         usort($this->items, fn($a, $b): bool => $a['timestamp'] < $b['timestamp']);
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.executeprogram.com/favicon.ico';
     }

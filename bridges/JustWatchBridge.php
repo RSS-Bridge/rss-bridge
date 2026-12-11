@@ -218,7 +218,7 @@ class JustWatchBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.justwatch.com/appassets/favicon.ico';
     }
