@@ -56,7 +56,7 @@ TMPL;
     private function generateItemFromRow(simple_html_dom_node $row)
     {
         // The row must have 5 columns. There are monthly header rows, which are ignored here.
-        if (count($row->children) != 5) {
+        if (count($row->children) !== 5) {
             return null;
         }
 

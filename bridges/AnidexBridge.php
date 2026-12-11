@@ -114,7 +114,7 @@ class AnidexBridge extends BridgeAbstract
         $search_url = self::ALTERNATE_URI . '?s=upload_timestamp&o=desc';
         foreach (['id', 'lang_id', 'group_id'] as $param_name) {
             $param = $this->getInput($param_name);
-            if (!empty($param) && intval($param) != 0 && ctype_digit(str_replace(',', '', $param))) {
+            if (!empty($param) && intval($param) !== 0 && ctype_digit(str_replace(',', '', $param))) {
                 $search_url .= '&' . $param_name . '=' . $param;
             }
         }
@@ -130,7 +130,7 @@ class AnidexBridge extends BridgeAbstract
         }
         $opt = [];
         $h = $this->getInput('h');
-        if (!empty($h) && intval($h) != 0 && ctype_digit($h)) {
+        if (!empty($h) && intval($h) !== 0 && ctype_digit($h)) {
             $opt[CURLOPT_COOKIE] = 'anidex_h_toggle=' . $h;
         }
 

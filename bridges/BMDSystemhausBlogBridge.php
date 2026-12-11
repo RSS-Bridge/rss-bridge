@@ -159,7 +159,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
             $lang = $path[1];
 
             // validate data
-            if ($this->getURIbyCountry($lang) == '') {
+            if ($this->getURIbyCountry($lang) === '') {
                 $lang = '';
             }
         }
@@ -179,7 +179,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
                         }
 
                         // validate data
-                        if ($this->getURIbyCountry($lang) == '') {
+                        if ($this->getURIbyCountry($lang) === '') {
                             $lang = '';
                         }
 
@@ -192,7 +192,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
         }
 
         // if no URL found by language, use AT as default
-        if ($this->getURIbyCountry($lang) == '') {
+        if ($this->getURIbyCountry($lang) === '') {
             $lang = 'at';
         }
 
@@ -207,7 +207,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
     {
         $country = $this->getInput('country') ?? '';
         $lURI = $this->getURIbyCountry($country);
-        return $lURI != '' ? $lURI : parent::getURI();
+        return $lURI !== '' ? $lURI : parent::getURI();
     }
 
     //-----------------------------------------------------

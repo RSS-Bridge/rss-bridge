@@ -412,7 +412,7 @@ class VkBridge extends BridgeAbstract
         }
 
         if (!is_null($pinned_post_item)) {
-            if (count($this->items) == 0) {
+            if (count($this->items) === 0) {
                 $this->items[] = $pinned_post_item;
             } elseif ($last_post_id < $pinned_post_item['post_id']) {
                 $this->items[] = $pinned_post_item;
@@ -425,7 +425,7 @@ class VkBridge extends BridgeAbstract
     {
         $onclick = $a->getAttribute('onclick');
         preg_match('/return showPhoto\(.+?({.*})/', $onclick, $preg_match_result);
-        if (count($preg_match_result) == 0) {
+        if (count($preg_match_result) === 0) {
             return;
         }
 
@@ -463,7 +463,7 @@ class VkBridge extends BridgeAbstract
         $content = explode('<br>', $content)[0];
         $content = strip_tags($content);
         preg_match('/^[:\,"\w\ \p{L}\(\)\?#«»\-\–\—||&\.%\\₽\/+\;\!]+/mu', htmlspecialchars_decode($content), $result);
-        if (count($result) == 0) {
+        if (count($result) === 0) {
             return 'untitled';
         }
         return $result[0];

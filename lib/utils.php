@@ -187,7 +187,7 @@ function parse_mime_type($url)
                         continue;
                     }
                     $parts = preg_split('/\s+/', $line);
-                    if (count($parts) == 1) {
+                    if (count($parts) === 1) {
                         continue;
                     }
                     $type = array_shift($parts);

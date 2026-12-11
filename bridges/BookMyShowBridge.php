@@ -1130,7 +1130,7 @@ class BookMyShowBridge extends BridgeAbstract
         $tz = new DateTimeZone(self::TIMEZONE);
         $firstDate = DateTime::createFromFormat('Ymd', $dates[0]['ShowDateCode'], $tz)
             ->format('D, d M Y');
-        if (count($dates) == 1) {
+        if (count($dates) === 1) {
             return "<p>Date: $firstDate</p>";
         }
         $lastDateIndex = count($dates) - 1;

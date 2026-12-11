@@ -159,7 +159,7 @@ class TldrTechBridge extends BridgeAbstract
             }
         }
         foreach ($content->find('section') as $section) {
-            if (count($section->children()) == 0) {
+            if (count($section->children()) === 0) {
                 $content->removeChild($section);
             }
         }

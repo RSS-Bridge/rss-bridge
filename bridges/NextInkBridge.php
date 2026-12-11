@@ -131,10 +131,10 @@ class NextInkBridge extends FeedExpander
             ] as $param_name => $selector
         ) {
             $param_val = intval($this->getInput($param_name));
-            if ($param_val != 0) {
+            if ($param_val !== 0) {
                 $element_present = is_object($html->find($selector, 0));
-                $element_wanted = ($param_val == 2);
-                if ($element_present != $element_wanted) {
+                $element_wanted = ($param_val === 2);
+                if ($element_present !== $element_wanted) {
                     return null; //Filter article
                 }
             }

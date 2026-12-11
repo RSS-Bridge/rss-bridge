@@ -453,7 +453,7 @@ class ReutersBridge extends BridgeAbstract
             //Formatting author's name.
             $name = $data['name'];
             $counter++;
-            if ($counter == count($authors)) {
+            if ($counter === count($authors)) {
                 $author .= $name;
             } else {
                 $author .= $name . ', ';

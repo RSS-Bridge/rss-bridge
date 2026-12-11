@@ -57,7 +57,7 @@ class YeggiBridge extends BridgeAbstract
             $item = [];
             $title = $result->find('.item_3_B_2', 0)->plaintext;
             $explodeTitle = explode('&nbsp;  ', $title);
-            if (count($explodeTitle) == 2) {
+            if (count($explodeTitle) === 2) {
                 $item['title'] = $explodeTitle[1];
             } else {
                 $item['title'] = $explodeTitle[0];

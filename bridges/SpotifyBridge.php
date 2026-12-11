@@ -310,9 +310,9 @@ class SpotifyBridge extends BridgeAbstract
 
         $date = $entry[$type];
 
-        if (strlen($date) == 4) {
+        if (strlen($date) === 4) {
             $date .= '-01-01';
-        } elseif (strlen($date) == 7) {
+        } elseif (strlen($date) === 7) {
             $date .= '-01';
         }
 

@@ -257,7 +257,7 @@ HTML,
             }
 
             // If no content type is selected, this bridge does nothing, so we return an error
-            if (count($types) == 0) {
+            if (count($types) === 0) {
                 throwClientException('You must select at least one of the content type : Post, Stories or Tags !');
             }
             $typesText = $types[0] ?? '';
