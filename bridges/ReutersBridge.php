@@ -314,7 +314,6 @@ class ReutersBridge extends BridgeAbstract
                 $base_query = [
                     'website' => 'reuters',
                 ];
-                $query = [];
 
                 if ($is_article_uid) {
                     $query = [

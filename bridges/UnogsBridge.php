@@ -103,7 +103,6 @@ class UnogsBridge extends BridgeAbstract
     {
         $url = self::URI . '/api/title/bgimages?netflixid=' . $nfid;
         $json = $this->getJSON($url);
-        $image_wrapper = '';
         if (isset($json['bo1280x448'])) {
             $image_wrapper = 'bo1280x448';
         } else {

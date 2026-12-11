@@ -112,7 +112,6 @@ class TwitterClient
 
         $entries = null;
         foreach ($instructions as $instruction) {
-            $instructionType = '';
             if (isset($instruction->type)) {
                 $instructionType = $instruction->type;
             } else {
@@ -131,8 +130,6 @@ class TwitterClient
         $tweets = [];
         $userIds = [];
         foreach ($entries as $entry) {
-            $entryType = '';
-
             if (isset($entry->content->entryType)) {
                 $entryType = $entry->content->entryType;
             } else {
