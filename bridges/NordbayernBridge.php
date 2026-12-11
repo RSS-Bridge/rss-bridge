@@ -245,7 +245,7 @@ class NordbayernBridge extends BridgeAbstract
         return null;
     }
 
-    private function isInsideSection($article, $section): bool
+    private function isInsideSection($article, ?\simple_html_dom_node $section): bool
     {
         if ($section === null) {
             return false;
@@ -260,7 +260,7 @@ class NordbayernBridge extends BridgeAbstract
         return false;
     }
 
-    private function handleNewsblock($listSite): void
+    private function handleNewsblock(\simple_html_dom $listSite): void
     {
         $main = $listSite->find('main', 0);
         $meistgelesenSection = $this->findMostReadSection($main);

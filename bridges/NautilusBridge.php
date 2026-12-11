@@ -121,7 +121,7 @@ class NautilusBridge extends FeedExpander
         return $item;
     }
 
-    private function extractNextData($dom): ?array
+    private function extractNextData(\simple_html_dom $dom): ?array
     {
         $script = $dom->find('script#__NEXT_DATA__', 0);
         if (!$script) {

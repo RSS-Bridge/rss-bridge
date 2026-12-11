@@ -239,7 +239,7 @@ class DeveloppezDotComBridge extends FeedExpander
      * Since Developpez.com only provides a short abstract of the article, we
      * use the url to retrieve the complete article and return it as the content
      */
-    private function extractFullText($articleHTMLContent): ?string
+    private function extractFullText(\simple_html_dom $articleHTMLContent): ?string
     {
         // All blog entry contains a div with the class 'content'. This div
         // contains the complete blog article. But the RSS can also return
@@ -360,7 +360,7 @@ class DeveloppezDotComBridge extends FeedExpander
     /**
      * Retrieve all video url in the article
      */
-    private function getAllVideoUrl($item): array
+    private function getAllVideoUrl(\simple_html_dom $item): array
     {
         // Array of video url
         $url = [];

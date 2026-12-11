@@ -83,7 +83,7 @@ class NACSouthGermanyMediaLibraryBridge extends BridgeAbstract
         return $item;
     }
 
-    private function collectDataInList($page, $customizeItemCall): void
+    private function collectDataInList(\simple_html_dom $page, $customizeItemCall): void
     {
         foreach ($page->find('div.flex-columns.entry') as $parent) {
             # Find title

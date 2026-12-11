@@ -229,7 +229,7 @@ class AssociatedPressNewsBridge extends BridgeAbstract
         }
     }
 
-    private function buildCarouselHtml($html): string
+    private function buildCarouselHtml(\simple_html_dom $html): string
     {
         $carouselSlides = $html->find('div.Carousel-slides', 0);
         $slides = $carouselSlides ? $carouselSlides->find('div[class="CarouselSlide-media imageSlide"]') : [];

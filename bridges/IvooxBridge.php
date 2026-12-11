@@ -42,7 +42,7 @@ class IvooxBridge extends BridgeAbstract
         $this->items[] = $item;
     }
 
-    private function ivBridgeParseHtmlListing($html): void
+    private function ivBridgeParseHtmlListing(\simple_html_dom $html): void
     {
         $limit = 4;
         $count = 0;

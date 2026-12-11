@@ -62,7 +62,7 @@ class LfcPlBridge extends BridgeAbstract
         }
     }
 
-    private function getContent($article): string
+    private function getContent(\simple_html_dom $article): string
     {
         $content = $article->find('.news-body', 0)->innertext;
         $commentsHtml = $article->find('#comments', 0);
@@ -87,7 +87,7 @@ class LfcPlBridge extends BridgeAbstract
         return $content . '<br /> <br />' . $comments;
     }
 
-    private function getImage($article): ?string
+    private function getImage(\simple_html_dom $article): ?string
     {
         $imgElement = $article->find('#news .img', 0);
         if ($imgElement) {
