@@ -180,7 +180,7 @@ class NextInkBridge extends FeedExpander
             // Content
             $item['content'] = $article_content->outertext;
         } else {
-            $item['content'] = $item['content'] . '<p><em>Failed to retrieve full article content</em></p>';
+            $item['content'] .= '<p><em>Failed to retrieve full article content</em></p>';
         }
 
         return $item;

@@ -22,7 +22,7 @@ class VarietyBridge extends FeedExpander
             $script_tag->remove();
         }
         $article = $articlePage->find('div.c-featured-media', 0);
-        $article = $article . $articlePage->find('.c-content', 0);
+        $article .= $articlePage->find('.c-content', 0);
 
         $item['content'] = $article;
 

@@ -138,7 +138,7 @@ class GBAtempBridge extends BridgeAbstract
             $img = substr($img, 0, $paramPos);
         }
         if (!str_ends_with($img, '.png') && !str_ends_with($img, '.jpg')) {
-            $img = $img . '#.image';
+            $img .= '#.image';
         }
         return urljoin(self::URI, $img);
     }

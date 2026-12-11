@@ -233,10 +233,10 @@ EOD
 
                 // Set params to filter out replies and/or retweets
                 if ($hideReplies) {
-                    $params['query'] = $params['query'] . ' -is:reply';
+                    $params['query'] .= ' -is:reply';
                 }
                 if ($hideRetweets) {
-                    $params['query'] = $params['query'] . ' -is:retweet';
+                    $params['query'] .= ' -is:retweet';
                 }
 
                 $data = $this->makeApiCall('/tweets/search/recent', $authHeaders, $params);

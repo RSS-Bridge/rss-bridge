@@ -28,7 +28,7 @@ class TheYeteeBridge extends BridgeAbstract
             $content = '<p>' . $title . ' by ' . $author . '</p>';
             $photos = $element->find('a.img');
             foreach ($photos as $photo) {
-                $content = $content . "<br /><img src='$photo->href' />";
+                $content .= "<br /><img src='$photo->href' />";
                 $item['enclosures'][] = $photo->src;
             }
             $item['content'] = $content;

@@ -142,7 +142,7 @@ class GoogleScholarBridge extends BridgeAbstract
                         }
                     }
 
-                    $content = $content . $articleAbstract;
+                    $content .= $articleAbstract;
 
                     $item = [];
 

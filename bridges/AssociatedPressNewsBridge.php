@@ -215,7 +215,7 @@ class AssociatedPressNewsBridge extends BridgeAbstract
                         $child->outertext = '';
                     }
                 }
-                $item['content'] = $item['content'] . $body->innertext;
+                $item['content'] .= $body->innertext;
             }
         }
 

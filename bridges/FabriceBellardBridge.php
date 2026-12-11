@@ -25,7 +25,7 @@ class FabriceBellardBridge extends BridgeAbstract
 
             /* try to make sure the link is valid */
             if ($link_uri[-1] !== '/' && strpos($link_uri, '/') === false) {
-                $link_uri = $link_uri . '/';
+                $link_uri .= '/';
             }
 
             $item['title'] = strip_tags($obj->innertext);
