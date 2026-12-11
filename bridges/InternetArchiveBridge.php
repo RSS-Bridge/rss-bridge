@@ -239,7 +239,7 @@ EOD;
         return $item;
     }
 
-    private function processHiddenDetails($html, $detailsDivNumber, array $item)
+    private function processHiddenDetails($html, int $detailsDivNumber, array $item)
     {
         $description = '';
 

@@ -135,7 +135,7 @@ class KleinanzeigenBridge extends BridgeAbstract
         }
     }
 
-    private function collectSearchPage($html, $page): bool
+    private function collectSearchPage($html, int $page): bool
     {
         $currentPage = $html->find('.pagination-current, #pagination-container .cursor-default', 0);
         // A single page of results has no pagination controls.

@@ -327,7 +327,7 @@ class BandcampBridge extends BridgeAbstract
         return json_encode($requestJson);
     }
 
-    private function getImageUrl($id, $size): string
+    private function getImageUrl($id, int $size): string
     {
         return self::IMGURI . 'img/a' . $id . '_' . $size . '.jpg';
     }
