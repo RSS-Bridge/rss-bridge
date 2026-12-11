@@ -654,22 +654,4 @@ class SkimfeedBridge extends BridgeAbstract
             return urldecode($value);
         }
     }
-
-    /**
-     * Checks if the reported skimfeed version is compatible
-     */
-    private function isCompatible($html): bool
-    {
-        $title = $html->find('title', 0);
-
-        if (!$title) {
-            return false;
-        }
-
-        if ($title->plaintext === 'Skimfeed V5.5 - Tech News') {
-            return true;
-        }
-
-        return false;
-    }
 }

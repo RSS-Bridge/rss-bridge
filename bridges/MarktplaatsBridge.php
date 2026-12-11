@@ -192,47 +192,6 @@ class MarktplaatsBridge extends BridgeAbstract
     }
 
     /**
-     * Method can be used to scrape the subcategories from marktplaats
-     */
-    private static function scrapeSubCategories(): array
-    {
-        $main = [];
-        $main['Select a category'] = '';
-        $marktplaatsHTML = file_get_html('https://www.marktplaats.nl');
-        foreach ($marktplaatsHTML->find('select[id=categoryId] option') as $opt) {
-            if (!str_contains($opt->innertext, 'categorie')) {
-                $main[$opt->innertext] = $opt->value;
-                $ids[] = $opt->value;
-            }
-        }
-
-        $result = [];
-        foreach ($ids as $id) {
-            $url = 'https://www.marktplaats.nl/lrp/api/search?l1CategoryId=' . $id;
-            $jsonstring = getContents($url);
-            $jsondata = json_decode((string)$jsonstring);
-            if (isset($jsondata->searchCategoryOptions)) {
-                $categories = $jsondata->searchCategoryOptions;
-                if (isset($jsondata->categoriesById->$id)) {
-                    $maincategory = $jsondata->categoriesById->$id;
-                    $array = [];
-                    foreach ($categories as $categorie) {
-                        $array[$categorie->fullName] = $categorie->id;
-                    }
-                    $result[$maincategory->fullName] = $array;
-                }
-            } else {
-                print($jsonstring);
-            }
-        }
-        $combinedResult = [
-            'main' => $main,
-            'sub' => $result
-        ];
-        return $combinedResult;
-    }
-
-    /**
      * Helper method to construct the array that could be used for categories
      *
      * @return void
