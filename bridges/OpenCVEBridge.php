@@ -571,7 +571,7 @@ class OpenCVEBridge extends BridgeAbstract
                 if (!array_key_exists($vendor, $vendor_data)) {
                     $vendor_data[$vendor] = [];
                 }
-                array_push($vendor_data[$vendor], $product);
+                $vendor_data[$vendor][] = $product;
             }
         }
 

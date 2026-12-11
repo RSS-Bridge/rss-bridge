@@ -56,117 +56,93 @@ class FlaschenpostBridge extends BridgeAbstract
     {
         $categories = [];
         if ($this->getInput('water')) {
-            array_push(
-                $categories,
-                'wasser/spritzig',
-                'wasser/medium',
-                'wasser/still',
-                'wasser/aromatisiert',
-                'wasser/heilwasser',
-                'wasser/bio-wasser',
-                'wasser/gourmet'
-            );
+            $categories[] = 'wasser/spritzig';
+            $categories[] = 'wasser/medium';
+            $categories[] = 'wasser/still';
+            $categories[] = 'wasser/aromatisiert';
+            $categories[] = 'wasser/heilwasser';
+            $categories[] = 'wasser/bio-wasser';
+            $categories[] = 'wasser/gourmet';
         }
         if ($this->getInput('beer')) {
-            array_push(
-                $categories,
-                'bier/alkoholfrei',
-                'bier/biermischgetraenke',
-                'bier/craft-beer',
-                'bier/export-lager-maerzen',
-                'bier/helles',
-                'bier/internationale-biere',
-                'bier/koelsch',
-                'bier/land-kellerbier',
-                'bier/malzbier',
-                'bier/pils',
-                'bier/radler',
-                'bier/spezialitaeten',
-                'bier/weizen-weissbier'
-            );
+            $categories[] = 'bier/alkoholfrei';
+            $categories[] = 'bier/biermischgetraenke';
+            $categories[] = 'bier/craft-beer';
+            $categories[] = 'bier/export-lager-maerzen';
+            $categories[] = 'bier/helles';
+            $categories[] = 'bier/internationale-biere';
+            $categories[] = 'bier/koelsch';
+            $categories[] = 'bier/land-kellerbier';
+            $categories[] = 'bier/malzbier';
+            $categories[] = 'bier/pils';
+            $categories[] = 'bier/radler';
+            $categories[] = 'bier/spezialitaeten';
+            $categories[] = 'bier/weizen-weissbier';
         }
         if ($this->getInput('lemonade')) {
-            array_push(
-                $categories,
-                'limonade/cola',
-                'limonade/orangenlimonade',
-                'limonade/zitronenlimonade',
-                'limonade/cola-mix',
-                'limonade/teegetraenke',
-                'limonade/fassbrause',
-                'limonade/mate',
-                'limonade/bio',
-                'limonade/zum-mixen',
-                'limonade/sonstige-limos'
-            );
+            $categories[] = 'limonade/cola';
+            $categories[] = 'limonade/orangenlimonade';
+            $categories[] = 'limonade/zitronenlimonade';
+            $categories[] = 'limonade/cola-mix';
+            $categories[] = 'limonade/teegetraenke';
+            $categories[] = 'limonade/fassbrause';
+            $categories[] = 'limonade/mate';
+            $categories[] = 'limonade/bio';
+            $categories[] = 'limonade/zum-mixen';
+            $categories[] = 'limonade/sonstige-limos';
         }
         if ($this->getInput('juice')) {
-            array_push(
-                $categories,
-                'saft-und-schorle/apfelsaft',
-                'saft-und-schorle/apfelschorle',
-                'saft-und-schorle/orangensaft',
-                'saft-und-schorle/multivitaminsaft',
-                'saft-und-schorle/maracujasaft',
-                'saft-und-schorle/traubensaft',
-                'saft-und-schorle/johannisbeersaft',
-                'saft-und-schorle/rhabarbersaft',
-                'saft-und-schorle/rhabarberschorle',
-                'saft-und-schorle/kirschsaft',
-                'saft-und-schorle/sonstige-saefte',
-                'saft-und-schorle/sonstige-schorlen'
-            );
+            $categories[] = 'saft-und-schorle/apfelsaft';
+            $categories[] = 'saft-und-schorle/apfelschorle';
+            $categories[] = 'saft-und-schorle/orangensaft';
+            $categories[] = 'saft-und-schorle/multivitaminsaft';
+            $categories[] = 'saft-und-schorle/maracujasaft';
+            $categories[] = 'saft-und-schorle/traubensaft';
+            $categories[] = 'saft-und-schorle/johannisbeersaft';
+            $categories[] = 'saft-und-schorle/rhabarbersaft';
+            $categories[] = 'saft-und-schorle/rhabarberschorle';
+            $categories[] = 'saft-und-schorle/kirschsaft';
+            $categories[] = 'saft-und-schorle/sonstige-saefte';
+            $categories[] = 'saft-und-schorle/sonstige-schorlen';
         }
         if ($this->getInput('wine')) {
-            array_push(
-                $categories,
-                'wein-und-mehr/weisswein',
-                'wein-und-mehr/rotwein',
-                'wein-und-mehr/rose',
-                'wein-und-mehr/bio-wein',
-                'wein-und-mehr/sonstige-weine',
-                'wein-und-mehr/sekt-mehr',
-                'wein-und-mehr/probierpakete',
-                'wein-und-mehr/gluehwein'
-            );
+            $categories[] = 'wein-und-mehr/weisswein';
+            $categories[] = 'wein-und-mehr/rotwein';
+            $categories[] = 'wein-und-mehr/rose';
+            $categories[] = 'wein-und-mehr/bio-wein';
+            $categories[] = 'wein-und-mehr/sonstige-weine';
+            $categories[] = 'wein-und-mehr/sekt-mehr';
+            $categories[] = 'wein-und-mehr/probierpakete';
+            $categories[] = 'wein-und-mehr/gluehwein';
         }
         if ($this->getInput('liquor')) {
-            array_push(
-                $categories,
-                'spirituosen/wodka',
-                'spirituosen/gin',
-                'spirituosen/whisky',
-                'spirituosen/rum',
-                'spirituosen/weitere-spirituosen',
-                'spirituosen/kraeuterlikoer',
-                'spirituosen/weitere-likoere',
-                'spirituosen/aperitif'
-            );
+            $categories[] = 'spirituosen/wodka';
+            $categories[] = 'spirituosen/gin';
+            $categories[] = 'spirituosen/whisky';
+            $categories[] = 'spirituosen/rum';
+            $categories[] = 'spirituosen/weitere-spirituosen';
+            $categories[] = 'spirituosen/kraeuterlikoer';
+            $categories[] = 'spirituosen/weitere-likoere';
+            $categories[] = 'spirituosen/aperitif';
         }
         if ($this->getInput('food')) {
-            array_push(
-                $categories,
-                'lebensmittel/veggie-vegan',
-                'lebensmittel/kaffee-tee',
-                'lebensmittel/milch-alternativen',
-                'lebensmittel/tiefkuehltruhe',
-                'lebensmittel/nuesse-trockenobst',
-                'lebensmittel/suesses-salziges',
-                'lebensmittel/nudeln-reis-getreide',
-                'lebensmittel/fertiges-konserven',
-                'lebensmittel/sossen-oele-gewuerze'
-            );
+            $categories[] = 'lebensmittel/veggie-vegan';
+            $categories[] = 'lebensmittel/kaffee-tee';
+            $categories[] = 'lebensmittel/milch-alternativen';
+            $categories[] = 'lebensmittel/tiefkuehltruhe';
+            $categories[] = 'lebensmittel/nuesse-trockenobst';
+            $categories[] = 'lebensmittel/suesses-salziges';
+            $categories[] = 'lebensmittel/nudeln-reis-getreide';
+            $categories[] = 'lebensmittel/fertiges-konserven';
+            $categories[] = 'lebensmittel/sossen-oele-gewuerze';
         }
         if ($this->getInput('household')) {
-            array_push(
-                $categories,
-                'haushalt/hygieneartikel',
-                'haushalt/gesundheit-verhuetung',
-                'haushalt/kueche',
-                'haushalt/haushaltsartikel',
-                'haushalt/spuelen-reinigen',
-                'haushalt/waschen'
-            );
+            $categories[] = 'haushalt/hygieneartikel';
+            $categories[] = 'haushalt/gesundheit-verhuetung';
+            $categories[] = 'haushalt/kueche';
+            $categories[] = 'haushalt/haushaltsartikel';
+            $categories[] = 'haushalt/spuelen-reinigen';
+            $categories[] = 'haushalt/waschen';
         }
 
         foreach ($categories as $category) {

@@ -62,16 +62,16 @@ class YorushikaBridge extends BridgeAbstract
 
         $categories = [];
         if ($this->queriedContext == 'All categories') {
-            array_push($categories, 'all');
+            $categories[] = 'all';
         } else if ($this->queriedContext == 'Only selected categories') {
             if ($this->getInput('yorushika')) {
-                array_push($categories, 'ヨルシカ');
+                $categories[] = 'ヨルシカ';
             }
             if ($this->getInput('suis')) {
-                array_push($categories, 'suis');
+                $categories[] = 'suis';
             }
             if ($this->getInput('n-buna')) {
-                array_push($categories, 'n-buna');
+                $categories[] = 'n-buna';
             }
         }
 
