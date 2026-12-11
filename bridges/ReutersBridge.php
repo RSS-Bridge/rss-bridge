@@ -443,7 +443,6 @@ class ReutersBridge extends BridgeAbstract
             // Add more image to article.
             $image_url = $image['url'];
             $image_caption = $image['caption'] ?? $image['alt_text'] ?? $image['subtitle'] ?? '';
-            $image_alt_text = '';
             $image_alt_text = $image['alt_text'] ?? $image_caption;
             $img = "<img src=\"$image_url\" alt=\"$image_alt_text\">";
             $img_caption = "<figcaption style=\"text-align: center;\"><i>$image_caption</i></figcaption>";

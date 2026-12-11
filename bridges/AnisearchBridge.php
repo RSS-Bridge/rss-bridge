@@ -31,7 +31,6 @@ class AnisearchBridge extends BridgeAbstract
     public function collectData()
     {
         $baseurl = 'https://www.anisearch.de/';
-        $trailers = false;
         $trailers = $this->getInput('trailers');
         $limit = 10;
         if ($trailers) {
