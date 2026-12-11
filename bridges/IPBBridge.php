@@ -84,19 +84,19 @@ class IPBBridge extends FeedExpander
         }
     }
 
-    private function isForum($html)
+    private function isForum(\simple_html_dom $html)
     {
         return !is_null($html->find('div[data-controller*=forums.front.forum.forumPage]', 0))
         || !is_null($html->find(static::FORUM_TYPE_TABLE_FILTER, 0));
     }
 
-    private function isTopic($html)
+    private function isTopic(\simple_html_dom $html)
     {
         return !is_null($html->find('div[data-controller*=core.front.core.commentFeed]', 0))
         || !is_null($html->find(static::TOPIC_TYPE_DIV, 0));
     }
 
-    private function collectForum($html): void
+    private function collectForum(\simple_html_dom $html): void
     {
         // There are multiple forum designs in use (depends on version?)
         // 1 - Uses an ordered list (based on https://invisioncommunity.com/forums)
@@ -149,7 +149,7 @@ class IPBBridge extends FeedExpander
         }
     }
 
-    private function collectTopic($html, $limit): void
+    private function collectTopic(\simple_html_dom $html, $limit): void
     {
         // There are multiple topic designs in use (depends on version?)
         // 1 - Uses articles (based on https://invisioncommunity.com/forums)

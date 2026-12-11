@@ -97,7 +97,7 @@ class FuturaSciencesBridge extends FeedExpander
         return $item;
     }
 
-    private function extractArticleContent($article): string
+    private function extractArticleContent(\simple_html_dom $article): string
     {
         $contents = $article->find('div.article-text', 0);
 
@@ -158,7 +158,7 @@ class FuturaSciencesBridge extends FeedExpander
     }
 
     // Extracts the author from an article or element
-    private function extractAuthor($article): string
+    private function extractAuthor(\simple_html_dom $article): string
     {
         $article_author = $article->find('h3.epsilon', 0);
         if ($article_author) {

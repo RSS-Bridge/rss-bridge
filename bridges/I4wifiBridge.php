@@ -113,7 +113,7 @@ class I4wifiBridge extends BridgeAbstract
      *
      * @param object $html The HTML object.
      */
-    private function collectNews($html): void
+    private function collectNews(\simple_html_dom $html): void
     {
         $articles = $html->find('.timeline-item.timeline-item-right')
             or throwServerException('No articles found! Layout might have changed!');

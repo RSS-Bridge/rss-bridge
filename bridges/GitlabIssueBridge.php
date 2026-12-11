@@ -220,7 +220,7 @@ class GitlabIssueBridge extends BridgeAbstract
         return $html;
     }
 
-    private function parseAuthor($description_html)
+    private function parseAuthor(\simple_html_dom $description_html)
     {
         $description_html = $this->fixImgSrc($description_html);
 

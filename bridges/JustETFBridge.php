@@ -164,7 +164,7 @@ class JustETFBridge extends BridgeAbstract
 
     #region News
 
-    private function collectNews($html): void
+    private function collectNews(\simple_html_dom $html): void
     {
         $articles = $html->find('div.newsTopArticle')
             or throwServerException('No articles found! Layout might have changed!');
@@ -275,7 +275,7 @@ class JustETFBridge extends BridgeAbstract
 
     #region Profile
 
-    private function collectProfile($html): void
+    private function collectProfile(\simple_html_dom $html): void
     {
         $item = [];
 

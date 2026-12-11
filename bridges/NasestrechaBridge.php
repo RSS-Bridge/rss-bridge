@@ -113,7 +113,7 @@ class NasestrechaBridge extends BridgeAbstract
      *
      * @param object $html The HTML object.
      */
-    private function collectNews($html): void
+    private function collectNews(\simple_html_dom $html): void
     {
         // Check if page contains articles
         $articles = $html->find('.post')
