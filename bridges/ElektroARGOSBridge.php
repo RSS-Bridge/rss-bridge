@@ -152,7 +152,6 @@ class ElektroARGOSBridge extends BridgeAbstract
      * Collects uri, timestamp, title, content and images in the product offers from the HTML and transforms to rss.
      *
      * @param object $html The HTML object.
-     * @return void
      */
     private function collectNews($html): void
     {
@@ -181,7 +180,6 @@ class ElektroARGOSBridge extends BridgeAbstract
      * Collects uri, timestamp, title, content and images in the promotional letter from the HTML and transforms to rss.
      *
      * @param object $html The HTML object.
-     * @return void
      */
     private function collectEvents($html): void
     {
@@ -217,7 +215,6 @@ class ElektroARGOSBridge extends BridgeAbstract
      * Collects uri, timestamp, title, content and images in the promotional letter from the HTML and transforms to rss.
      *
      * @param object $html The HTML object.
-     * @return void
      */
     private function collectTopic($html): void
     {

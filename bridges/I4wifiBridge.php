@@ -121,7 +121,6 @@ class I4wifiBridge extends BridgeAbstract
      * Collects uri, timestamp, title, content and images in the news articles from the HTML and transforms to rss.
      *
      * @param object $html The HTML object.
-     * @return void
      */
     private function collectNews($html): void
     {

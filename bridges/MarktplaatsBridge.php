@@ -234,8 +234,6 @@ class MarktplaatsBridge extends BridgeAbstract
 
     /**
      * Helper method to construct the array that could be used for categories
-     *
-     * @return void
      */
     private static function printArrayAsCode($array, $indent = 0): void
     {
