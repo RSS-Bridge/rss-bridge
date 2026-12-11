@@ -37,9 +37,7 @@ class SteamCommunityBridge extends BridgeAbstract
 
     protected function getMainPage()
     {
-        $html = getSimpleHTMLDOM($this->getURI());
-
-        return $html;
+        return getSimpleHTMLDOM($this->getURI());
     }
 
     public function getName()

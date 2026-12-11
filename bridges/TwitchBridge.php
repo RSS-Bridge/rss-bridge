@@ -234,8 +234,7 @@ EOD;
             CURLOPT_POSTFIELDS => json_encode($request),
         ];
         $json = getContents('https://gql.twitch.tv/gql', $headers, $opts);
-        $result = Json::decode($json, false);
-        return $result;
+        return Json::decode($json, false);
     }
 
     public function getName()

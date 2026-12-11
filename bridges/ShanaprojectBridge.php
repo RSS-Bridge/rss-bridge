@@ -95,9 +95,7 @@ class ShanaprojectBridge extends BridgeAbstract
 
         $this->uri = $season->href;
 
-        $html = defaultLinkTo($html, $season->href);
-
-        return $html;
+        return defaultLinkTo($html, $season->href);
     }
 
     // Extracts the anime title
@@ -147,9 +145,8 @@ class ShanaprojectBridge extends BridgeAbstract
             or throwServerException('Could not find anime episode information!');
 
         $retVal = preg_replace('/\r|\n/', ' ', $episode->plaintext);
-        $retVal = preg_replace('/\s+/', ' ', $retVal);
 
-        return $retVal;
+        return preg_replace('/\s+/', ' ', $retVal);
     }
 
     // Extracts the background image

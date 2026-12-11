@@ -34,9 +34,8 @@ class ShadertoyBridge extends BridgeAbstract
         // find URLs and turn then into hyperlinks
         $pattern = '/(http|https|ftp|ftps)\:\/\/[a-zA-Z0-9\-\.]+\.[a-zA-Z]{2,3}(\/\S*)?/';
         $replace = '<a href="$0">$0</a>';
-        $content = preg_replace($pattern, $replace, $content);
 
-        return $content;
+        return preg_replace($pattern, $replace, $content);
     }
 
     public function collectData(): void

@@ -630,9 +630,7 @@ class BlueskyBridge extends BridgeAbstract
         $uri = 'https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=' . urlencode($did) . '&filter=' . urlencode($filter) . '&limit=30';
 
         $this->logger->debug($uri);
-
-        $response = json_decode(getContents($uri), true);
-        return $response;
+        return json_decode(getContents($uri), true);
     }
 
     //Embed for generated feeds and lists

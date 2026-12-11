@@ -76,14 +76,13 @@ class PickyWallpapersBridge extends BridgeAbstract
     {
         if (!is_null($this->getInput('s')) && !is_null($this->getInput('r')) && !is_null($this->getInput('c'))) {
             $subcategory = $this->getInput('s');
-            $link = self::URI
+
+            return self::URI
             . $this->getInput('r')
             . '/'
             . $this->getInput('c')
             . '/'
             . $subcategory;
-
-            return $link;
         }
 
         return parent::getURI();

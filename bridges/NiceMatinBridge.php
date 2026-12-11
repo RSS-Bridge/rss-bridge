@@ -31,7 +31,6 @@ class NiceMatinBridge extends FeedExpander
         }
 
         $text = preg_replace('#<script(.*?)>(.*?)</script>#is', '', $content->innertext);
-        $text = strip_tags($text, '<p><a><img>');
-        return $text;
+        return strip_tags($text, '<p><a><img>');
     }
 }

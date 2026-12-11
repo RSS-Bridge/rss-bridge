@@ -282,8 +282,6 @@ class BAEBridge extends BridgeAbstract
             'Ǜ' => 'U', 'ǜ' => 'u',
         ];
 
-        $string = strtr($string, $chars);
-
-        return $string;
+        return strtr($string, $chars);
     }
 }

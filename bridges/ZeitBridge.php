@@ -75,9 +75,8 @@ class ZeitBridge extends FeedExpander
         }
 
         $article = defaultLinkTo($article, $item['uri']);
-        $item = $this->parseArticle($item, $article);
 
-        return $item;
+        return $this->parseArticle($item, $article);
     }
 
     private function parseArticle($item, $article)

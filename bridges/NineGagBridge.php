@@ -311,13 +311,12 @@ class NineGagBridge extends BridgeAbstract
         }
 
         $content = join('</div><div>', $contents);
-        $content = sprintf(
+
+        return sprintf(
             '<%1$s>%2$s</%1$s>',
             'div',
             $content
         );
-
-        return $content;
     }
 
     protected static function getRichText($text = '')

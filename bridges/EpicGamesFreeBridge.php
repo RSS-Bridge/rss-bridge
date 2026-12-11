@@ -80,7 +80,6 @@ class EpicGamesFreeBridge extends BridgeAbstract
 
     public function getURI()
     {
-        $uri = parent::getURI() . $this->getInput('locale') . '/free-games';
-        return $uri;
+        return parent::getURI() . $this->getInput('locale') . '/free-games';
     }
 }

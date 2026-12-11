@@ -198,8 +198,6 @@ class AtomFormat extends FormatAbstract
                 $thumbnail->setAttribute('url', $item->thumbnail);
             }
         }
-
-        $xml = $document->saveXML();
-        return $xml;
+        return $document->saveXML();
     }
 }

@@ -223,10 +223,8 @@ HTML;
 HTML;
         }
 
-        $html = <<<HTML
+        return <<<HTML
 			<ul>{$list}</ul>
 HTML;
-
-        return $html;
     }
 }

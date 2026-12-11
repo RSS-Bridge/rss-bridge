@@ -846,9 +846,8 @@ class FurAffinityBridge extends BridgeAbstract
             $html = getSimpleHTMLDOM($url, $header);
         }
         $this->saveLoggedInUser($html);
-        $html = defaultLinkTo($html, $url);
 
-        return $html;
+        return defaultLinkTo($html, $url);
     }
 
     private function saveLoggedInUser($html): void

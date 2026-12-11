@@ -114,8 +114,6 @@ class KemonoBridge extends BridgeAbstract
     {
         $service = $this->getInput('service');
         $user = $this->getInput('user');
-
-        $uri = $this->baseURI() . $service . '/user/' . $user;
-        return $uri;
+        return $this->baseURI() . $service . '/user/' . $user;
     }
 }

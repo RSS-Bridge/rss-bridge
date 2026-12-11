@@ -60,10 +60,9 @@ class NationalGeographicBridge extends BridgeAbstract
     private function getAPIURL($id)
     {
         $context = preg_replace('/\s*/m', '', self::CONTEXT);
-        $url = 'https://www.nationalgeographic.com/proxy/hub?context='
+        return 'https://www.nationalgeographic.com/proxy/hub?context='
                         . $context . '&id=' . $id
                         . '&moduleType=InfiniteFeedModule&_xhr=pageContent';
-        return $url;
     }
 
     public function collectData()
@@ -246,13 +245,12 @@ class NationalGeographicBridge extends BridgeAbstract
 
         $image_caption = $caption . ' ' . $image_credit
                     . '. Notes: Some image may have copyrighted on it.';
-        $wrapper = <<<EOD
+        return <<<EOD
 <figure>
 <img src="{$image_src}" alt="{$image_alt}">
 <figcaption>$image_caption</figcaption>
 </figure>
 EOD;
-        return $wrapper;
     }
 
     private function getFullArticle($uri): array

@@ -123,8 +123,7 @@ class NurembergerNachrichtenBridge extends BridgeAbstract
         }
         $teaser = $teaser->plaintext;
         $teaser = preg_replace('/[ ]{2,}/', ' ', $teaser);
-        $teaser = '<p class="article__teaser">' . $teaser . '</p>';
-        return $teaser;
+        return '<p class="article__teaser">' . $teaser . '</p>';
     }
 
     private function getUseFullContent($rawContent)

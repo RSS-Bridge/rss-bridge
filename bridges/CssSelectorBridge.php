@@ -154,8 +154,7 @@ class CssSelectorBridge extends BridgeAbstract
         if (is_string($page)) {
             $page = getSimpleHTMLDOMCached($page);
         }
-        $title = html_entity_decode($page->find('title', 0)->plaintext);
-        return $title;
+        return html_entity_decode($page->find('title', 0)->plaintext);
     }
 
     /**

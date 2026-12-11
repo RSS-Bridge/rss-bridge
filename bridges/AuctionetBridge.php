@@ -298,9 +298,8 @@ class AuctionetBridge extends BridgeAbstract
         $title_start = strpos($data, $title_elem);
         $title_end = strpos($data, '</title>', $title_start);
         $title_length = $title_end - $title_start + strlen($title_elem);
-        $title = substr($data, $title_start + strlen($title_elem), $title_length);
 
-        return $title;
+        return substr($data, $title_start + strlen($title_elem), $title_length);
     }
 
     /**

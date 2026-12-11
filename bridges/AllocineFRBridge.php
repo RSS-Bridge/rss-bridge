@@ -68,8 +68,7 @@ class AllocineFRBridge extends BridgeAbstract
     {
         $html = getSimpleHTMLDOMCached(static::URI . $category, 86400);
         $seasonLink = $html->find('section[class=section-wrap section]', 0)->find('div[class=cf]', 0)->find('a', 0);
-        $URI = $seasonLink->href;
-        return $URI;
+        return $seasonLink->href;
     }
 
     public function getName()

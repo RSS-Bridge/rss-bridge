@@ -63,7 +63,7 @@ class InstituteForTheStudyOfWarBridge extends BridgeAbstract
             $script->parent->removeChild($script);
         }
 
-        $item = [
+        return [
             'uri' => $uri,
             'title' => $title,
             'uid' => $uri,
@@ -71,7 +71,5 @@ class InstituteForTheStudyOfWarBridge extends BridgeAbstract
             'categories' => $tags,
             'content' => $content->innertext
         ];
-
-        return $item;
     }
 }

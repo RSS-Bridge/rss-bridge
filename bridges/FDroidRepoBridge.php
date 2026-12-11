@@ -62,8 +62,7 @@ class FDroidRepoBridge extends BridgeAbstract
     {
         $url = $this->getURI();
         $json = getContents($url . '/index-v1.json');
-        $data = Json::decode($json);
-        return $data;
+        return Json::decode($json);
     }
 
     private function getAllUpdates(): void

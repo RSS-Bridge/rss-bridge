@@ -491,8 +491,7 @@ class YoutubeBridge extends BridgeAbstract
             $this->logger->debug('Could not find ytInitialData');
             return null;
         }
-        $data = json_decode($matches[1]);
-        return $data;
+        return json_decode($matches[1]);
     }
 
     private function fetchItemsFromFromJsonData($jsonData): void
