@@ -337,7 +337,7 @@ class PatreonBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $params = [];
 

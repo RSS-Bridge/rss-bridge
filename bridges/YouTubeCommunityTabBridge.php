@@ -34,7 +34,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
     private $urlRegex = '/youtube\.com\/(channel|user|c)\/([\w]+)\/posts/';
     private $jsonRegex = '/var ytInitialData = ([^<]*);<\/script>/';
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $params = [];
 

@@ -60,7 +60,7 @@ class Vk2Bridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         if (preg_match($this->urlRegex, $url, $matches)) {
             return ['u' => $matches[1]];

@@ -129,7 +129,7 @@ class ShanaprojectBridge extends BridgeAbstract
     }
 
     // Extracts the anime studio name (author)
-    private function extractAnimeAuthor($anime)
+    private function extractAnimeAuthor($anime): ?string
     {
         $author = $anime->find('span.header_info_block', 2);
 

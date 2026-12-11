@@ -1346,7 +1346,7 @@ EOT;
     /**
      * Takes an event data as array and returns data for RSS Post
      */
-    private function generateGenericEventData($event, $category)
+    private function generateGenericEventData($event, $category): ?array
     {
         $datetime = $event['Event_dtmCreated'];
         if (empty($datetime)) {

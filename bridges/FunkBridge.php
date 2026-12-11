@@ -59,7 +59,7 @@ class FunkBridge extends BridgeAbstract
         return $item;
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $regex = '/^https?:\/\/(?:www\.)?funk\.net\/channel\/([^\/]+).*$/';
         if (preg_match($regex, $url, $urlMatches) > 0) {

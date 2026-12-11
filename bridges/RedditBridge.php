@@ -372,7 +372,7 @@ class RedditBridge extends BridgeAbstract
         HTML;
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         try {
             $urlObject = Url::fromString($url);

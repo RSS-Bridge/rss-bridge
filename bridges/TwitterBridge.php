@@ -123,7 +123,7 @@ EOD
 
     private ?string $feedIconUrl = null;
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $params = [];
 

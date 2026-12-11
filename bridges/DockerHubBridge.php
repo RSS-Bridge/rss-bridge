@@ -49,7 +49,7 @@ class DockerHubBridge extends BridgeAbstract
     private $imageUrlRegex = '/hub\.docker\.com\/r\/([\w]+)\/([\w-]+)\/?/';
     private $officialImageUrlRegex = '/hub\.docker\.com\/_\/([\w-]+)\/?/';
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $params = [];
 

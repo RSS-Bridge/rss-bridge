@@ -176,7 +176,7 @@ class DeveloppezDotComBridge extends FeedExpander
      * Parse the content of every RSS item. And will try to get the full article
      * pointed by the item URL intead of the default abstract.
      */
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): ?array
     {
         if (count($this->items) >= $this->getInput('limit')) {
             return null;
@@ -239,7 +239,7 @@ class DeveloppezDotComBridge extends FeedExpander
      * Since Developpez.com only provides a short abstract of the article, we
      * use the url to retrieve the complete article and return it as the content
      */
-    private function extractFullText($articleHTMLContent)
+    private function extractFullText($articleHTMLContent): ?string
     {
         // All blog entry contains a div with the class 'content'. This div
         // contains the complete blog article. But the RSS can also return
@@ -384,7 +384,7 @@ class DeveloppezDotComBridge extends FeedExpander
      * Retrieve URL video. We have to check for the src of an iframe
      * Work for Youtube. Will have to test for other video platform
      */
-    private function getVideoUrl($p)
+    private function getVideoUrl($p): ?string
     {
         $divVideo = $p->find('div.video-container', 0);
         if (empty($divVideo)) {

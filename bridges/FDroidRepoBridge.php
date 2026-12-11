@@ -185,7 +185,7 @@ EOD;
         }
     }
 
-    private function createAnchor($url)
+    private function createAnchor($url): ?string
     {
         if (empty($url)) {
             return null;

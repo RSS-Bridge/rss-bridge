@@ -13,7 +13,7 @@ class NasaApodBridge extends FeedExpander
         $this->collectExpandableDatas('https://science.nasa.gov/feed/apod-basic/', 3);
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): ?array
     {
         if (!isset($item['apod'])) {
             return null;

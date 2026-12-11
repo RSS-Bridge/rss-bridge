@@ -138,7 +138,7 @@ GQL;
         }
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         if (preg_match('/^https?:\/\/thebell\.io\/category\/([\w-]+)/i', $url, $m)) {
             return ['category' => $m[1]];
