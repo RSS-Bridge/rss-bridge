@@ -74,8 +74,6 @@ class KununuBridge extends BridgeAbstract
 
     public function collectData()
     {
-        $full = $this->getInput('full');
-
         // Load page
         $json = json_decode(getContents($this->getAPI()), true);
         $this->companyName = $json['common']['name'];

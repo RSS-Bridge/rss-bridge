@@ -130,12 +130,5 @@ HTML;
 
     private function processMetadata(stdClass $post): void
     {
-        // Unused metadata, maybe used later
-        $textLanguage = $post->txt_lang ?? 'en';
-        $replies = $post->cm ?? 0;
-        $likes = $post->lkbpst ?? 0;
-        $reposts = $post->shbpst ?? 0;
-        // I think a visibility of "p" means that it's public
-        $visibility = $post->vis ?? 'p';
     }
 }

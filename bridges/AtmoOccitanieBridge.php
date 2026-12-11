@@ -43,7 +43,6 @@ class AtmoOccitanieBridge extends BridgeAbstract
         }
 
         $lastRecommendationsDom = $recommendationsDom->find('.col-md-6', -1);
-        $informationHeaderMessage = $lastRecommendationsDom->find('.heading', 0)->innertext;
         $indice = $lastRecommendationsDom->find('.current-indice .indice div', 0)->innertext;
         $informationDescriptionMessage = $this->cleanText(
             $lastRecommendationsDom->find('.current-indice .description p', 0)->innertext

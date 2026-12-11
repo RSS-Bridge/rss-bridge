@@ -225,8 +225,6 @@ EOD
     {
         // $data will contain an array of all found tweets (unfiltered)
         $data = null;
-        // Contains user data (when in by username context)
-        $user = null;
         // Array of all found tweets
         $tweets = [];
 

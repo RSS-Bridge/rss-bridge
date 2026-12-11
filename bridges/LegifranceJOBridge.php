@@ -18,10 +18,7 @@ class LegifranceJOBridge extends BridgeAbstract
     {
         $html = getSimpleHTMLDOM(self::URI);
 
-        $title = $html->find('h2.titleJO', 0);
-
         //$this->author = trim($title->plaintext);
-        $uri1 = $html->find('h2.titleELI', 0);
         //$uri = $uri1->plaintext;
         //$this->uri = trim(substr($uri, strpos($uri, 'https')));
         $this->timestamp = strtotime(substr($this->uri, strpos($this->uri, 'eli/jo/') + strlen('eli/jo/'), -5));

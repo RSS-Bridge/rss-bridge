@@ -132,7 +132,6 @@ class NationalGeographicBridge extends BridgeAbstract
 
     private function addStory($story): void
     {
-        $title = 'Unknown title';
         $content = '';
         $story_type = '';
         $uri = '';
@@ -146,7 +145,6 @@ class NationalGeographicBridge extends BridgeAbstract
         if (isset($story['description'])) {
             $content = '<p>' . $story['description'] . '</p>';
         }
-        $title = $story['title'];
         $item['uri'] = $uri;
         $item['title'] = $story['title'];
 

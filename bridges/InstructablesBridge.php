@@ -237,9 +237,6 @@ class InstructablesBridge extends BridgeAbstract
 
     public function collectData()
     {
-        $category = $this->getInput('category');
-        $filter = $this->getInput('filter');
-
         $api = 'https://www.instructables.com/api_proxy/search/collections/projects/documents/search';
         //$sortBy = 'views:desc';
         $sortBy = 'publishDate:desc';
