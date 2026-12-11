@@ -50,12 +50,12 @@ class IGNBridge extends FeedExpander
         $article = $articlePage->find('section.article-page', 0);
         // add in verdicts in articles, reviews etc
         foreach ($articlePage->find('div.article-section') as $element) {
-            $article = $article . $element;
+            $article .= $element;
         }
 
         // For Wikis and HowTos
         foreach ($articlePage->find('.wiki-page') as $wikiContents) {
-            $article = $article . $wikiContents;
+            $article .= $wikiContents;
         }
 
         // Add content to feed

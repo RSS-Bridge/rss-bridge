@@ -312,7 +312,7 @@ class RedditBridge extends BridgeAbstract
 
         if ($search) {
             $keywords = str_replace([',', ' '], ' ', $search);
-            $keywords = $keywords . ' ';
+            $keywords .= ' ';
         }
 
         if ($flareInput && $queriedContext == 'single') {

@@ -23,7 +23,7 @@ class FreeCodeCampBridge extends FeedExpander
 
         // the actual article
         foreach ($dom->find('.post-full-content') as $element) {
-            $article = $article . $element;
+            $article .= $element;
         }
         $item['content'] = $article;
         return $item;

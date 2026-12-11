@@ -63,7 +63,7 @@ class TheGuardianBridge extends FeedExpander
         $article = $articlePage->find('figure', 0);
         // content__article-body has the actual article
         foreach ($articlePage->find('#maincontent') as $element) {
-            $article = $article . $element;
+            $article .= $element;
         }
 
         // --- Fixing ugly elements ---

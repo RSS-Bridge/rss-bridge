@@ -62,7 +62,7 @@ class LWNprevBridge extends BridgeAbstract
 <html><head><title>LWN</title></head><body>{$content}</body></html>
 EOD;
             } else {
-                $content = $content . '</body></html>';
+                $content .= '</body></html>';
             }
 
             libxml_use_internal_errors(true);

@@ -94,7 +94,7 @@ class FlashbackBridge extends BridgeAbstract
             $page = self::URI . '/find_threads_by_tag.php?tag=' . $this->getInput('a');
         } elseif ($this->getInput('t')) {
             $page = self::URI . '/t' . $this->getInput('t');
-            $page = $page . 's'; // last-page
+            $page .= 's'; // last-page
         } elseif ($this->getInput('u')) {
             $page = self::URI . '/find_posts_by_user.php?userid=' . $this->getInput('u');
         } elseif ($this->getInput('s')) {

@@ -198,7 +198,7 @@ class EconomistBridge extends FeedExpander
                 }
             }
             if ($g_artboard != null) {
-                $g_artboard->style = $g_artboard->style . 'position: relative;';
+                $g_artboard->style .= 'position: relative;';
                 $img = $g_artboard->find('img', 0);
                 if ($img != null) {
                     $img->style = 'top: 0; display: block; width: 100% !important;';
@@ -206,7 +206,7 @@ class EconomistBridge extends FeedExpander
                         if ($div->style == null) {
                             $div->style = 'position: absolute;';
                         } else {
-                            $div->style = $div->style . 'position: absolute';
+                            $div->style .= 'position: absolute';
                         }
                     }
                 }
