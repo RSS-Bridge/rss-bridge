@@ -169,9 +169,7 @@ final class CurlHttpClient implements HttpClient
             }
             $name = mb_strtolower(trim($header[0]));
             $value = trim(implode(':', array_slice($header, 1)));
-            if (!isset($responseHeaders[$name])) {
-                $responseHeaders[$name] = [];
-            }
+            $responseHeaders[$name] ??= [];
             $responseHeaders[$name][] = $value;
             return $len;
         });
@@ -324,9 +322,7 @@ final class Response
 
         foreach ($headers as $name => $value) {
             $name = mb_strtolower($name);
-            if (!isset($this->headers[$name])) {
-                $this->headers[$name] = [];
-            }
+            $this->headers[$name] ??= [];
             if (is_string($value)) {
                 $this->headers[$name][] = $value;
             }

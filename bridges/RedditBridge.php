@@ -406,13 +406,11 @@ class RedditBridge extends BridgeAbstract
 
     private function getRedditClient(): RedditClient
     {
-        if ($this->redditClient === null) {
-            $this->redditClient = new RedditClient(
-                $this->cache,
-                $this->getOption('app_id'),
-                $this->getOption('app_secret')
-            );
-        }
+        $this->redditClient ??= new RedditClient(
+            $this->cache,
+            $this->getOption('app_id'),
+            $this->getOption('app_secret')
+        );
         return $this->redditClient;
     }
 }
