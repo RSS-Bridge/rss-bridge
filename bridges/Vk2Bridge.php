@@ -120,7 +120,7 @@ class Vk2Bridge extends BridgeAbstract
                     $artist = e($attachment['audio']['artist']);
                     $title = e($attachment['audio']['title']);
                     $ret .= "<p>Audio: {$artist} - {$title}</p>";
-                } elseif ($attachment['type'] == 'doc' and $attachment['doc']['ext'] != 'gif') {
+                } elseif ($attachment['type'] == 'doc' && $attachment['doc']['ext'] != 'gif') {
                     // any doc apart of gif
                     $doc_url = e($attachment['doc']['url']);
                     $title = e($attachment['doc']['title']);
@@ -135,7 +135,7 @@ class Vk2Bridge extends BridgeAbstract
                     $photo = e($this->getImageURLWithLargestWidth($attachment['photo']['sizes']));
                     $text = e($attachment['photo']['text']);
                     $ret .= "<p><img src='{$photo}' alt='{$text}'></p>";
-                } elseif ($attachment['type'] == 'doc' and $attachment['doc']['ext'] == 'gif') {
+                } elseif ($attachment['type'] == 'doc' && $attachment['doc']['ext'] == 'gif') {
                     // GIF docs
                     $url = e($attachment['doc']['url']);
                     $ret .= "<p><img src='{$url}'></p>";

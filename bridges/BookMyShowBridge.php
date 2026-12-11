@@ -1110,7 +1110,7 @@ class BookMyShowBridge extends BridgeAbstract
 
         foreach ($data as $event) {
             $item = $this->generateEventData($event, $category);
-            if ($item and $this->matchesFilters($event)) {
+            if ($item && $this->matchesFilters($event)) {
                 $this->items[] = $item;
             }
         }
@@ -1408,7 +1408,7 @@ EOT;
      */
     private function matchesFilters($event)
     {
-        return $this->matchesLanguage() and $this->matchesOnline($event);
+        return $this->matchesLanguage() && $this->matchesOnline($event);
     }
 
     /**
@@ -1418,7 +1418,7 @@ EOT;
     {
         $city = $this->getInput('city');
         $category = $this->getInput('category');
-        if (!is_null($city) and !is_null($category)) {
+        if (!is_null($city) && !is_null($category)) {
             $categoryName = self::CATEGORIES[$category];
             $cityNames = array_flip(self::CITIES);
             $cityName = $cityNames[$city];

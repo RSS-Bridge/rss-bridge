@@ -131,8 +131,7 @@ class MangaDexBridge extends BridgeAbstract
 
         switch ($this->queriedContext) {
             case 'Title Chapters':
-                preg_match(self::TITLE_REGEX, $this->getInput('url'), $matches)
-                or throwClientException('Invalid URL Parameter');
+                preg_match(self::TITLE_REGEX, $this->getInput('url'), $matches) || throwClientException('Invalid URL Parameter');
                 $this->feedURI = self::URI . 'title/' . $matches['uuid'];
                 $params['order[readableAt]'] = 'desc';
                 if (!$this->getInput('external')) {

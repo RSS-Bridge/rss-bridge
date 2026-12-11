@@ -113,7 +113,7 @@ class AmazonPriceTrackerBridge extends BridgeAbstract
     {
         $json = json_decode(html_entity_decode($attribute), true);
 
-        if ($json and count($json) > 0) {
+        if ($json && count($json) > 0) {
             return array_keys($json)[0];
         }
         return null;
