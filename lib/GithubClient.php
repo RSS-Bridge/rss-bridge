@@ -63,8 +63,8 @@ class GithubClient
     {
         $cacheKey = 'github_rate_limit';
         if ($this->cache->get($cacheKey)) {
-            $this->logger->info(sprintf('github: Internal github rate limit'));
-            throwRateLimitException(sprintf('Internal github rate limit'));
+            $this->logger->info('github: Internal github rate limit');
+            throwRateLimitException('Internal github rate limit');
         }
 
         $this->logger->info(sprintf('github: github_client->fetch(%s)', $url));
@@ -86,9 +86,9 @@ class GithubClient
             $this->logger->info(sprintf('github: limit=%s, remaining=%s, used=%s, reset=%s', $limit, $remaining, $used, $reset));
         } catch (HttpException $e) {
             if (in_array($e->getCode(), [403, 429])) {
-                $this->logger->info(sprintf('github: REAL github rate limit'));
+                $this->logger->info('github: REAL github rate limit');
                 $this->cache->set($cacheKey, true, 60 * 60);
-                throwRateLimitException(sprintf('REAL github rate limit'));
+                throwRateLimitException('REAL github rate limit');
             }
             throw $e;
         }
