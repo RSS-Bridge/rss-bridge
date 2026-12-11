@@ -29,13 +29,13 @@ class RedditClient
 
     private function searchUnauthenticated(array $parameters): Response
     {
-        $url = $this->createSearchUrl(self::LEGACY_API_URI, $parameters);
+        $url = self::createSearchUrl(self::LEGACY_API_URI, $parameters);
         return getContents($url, ['User-Agent: ' . self::USER_AGENT], [], true);
     }
 
     private function searchAuthenticated(array $parameters): Response
     {
-        $url = $this->createSearchUrl(self::OAUTH_API_URI, $parameters);
+        $url = self::createSearchUrl(self::OAUTH_API_URI, $parameters);
         try {
             return $this->requestAuthenticated($url);
         } catch (HttpException $e) {
@@ -87,7 +87,7 @@ class RedditClient
         return $token;
     }
 
-    private function createSearchUrl(string $apiUri, array $parameters): string
+    private static function createSearchUrl(string $apiUri, array $parameters): string
     {
         return $apiUri . '/search.json?' . http_build_query($parameters);
     }
