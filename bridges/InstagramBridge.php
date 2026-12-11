@@ -271,12 +271,11 @@ class InstagramBridge extends BridgeAbstract
 
     protected function getTextContent($media)
     {
-        $textContent = '(no text)';
         //Process the first element, that isn't in the node graph
         if (count($media->edge_media_to_caption->edges) > 0) {
-            $textContent = trim($media->edge_media_to_caption->edges[0]->node->text);
+            return trim($media->edge_media_to_caption->edges[0]->node->text);
         }
-        return $textContent;
+        return '(no text)';
     }
 
     protected function getInstagramJSON($uri)
