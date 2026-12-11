@@ -202,7 +202,7 @@ class FlaschenpostBridge extends BridgeAbstract
         if ($this->getInput('household')) {
             $categories[] = 'Haushalt';
         }
-        if (empty($categories)) {
+        if ($categories === []) {
             return $this::NAME;
         }
         return $this::NAME . ' – ' . implode(', ', $categories);

@@ -211,7 +211,7 @@ class AppleAppStoreBridge extends BridgeAbstract
             }
         }
 
-        if (empty($version_history)) {
+        if ($version_history === []) {
             $this->debugLog('No version history found');
         }
 

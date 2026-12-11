@@ -200,7 +200,7 @@ class DeveloppezDotComBridge extends FeedExpander
 
         // Now we will attach video url in item
         $videosUrl = $this->getAllVideoUrl($articleHTMLContent);
-        if (!empty($videosUrl)) {
+        if ($videosUrl !== []) {
             $item['enclosures'] = array_merge($item['enclosures'], $videosUrl);
         }
 
