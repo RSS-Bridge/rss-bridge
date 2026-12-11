@@ -287,13 +287,13 @@ EOD
         }
 
         // Extract Media data into array
-        $includesMedia = isset($data->includes->media) ? $data->includes->media : null;
+        $includesMedia = $data->includes->media ?? null;
 
         // Extract additional Users data into array
-        $includesUsers = isset($data->includes->users) ? $data->includes->users : null;
+        $includesUsers = $data->includes->users ?? null;
 
         // Extract additional Tweets data into array
-        $includesTweets = isset($data->includes->tweets) ? $data->includes->tweets : null;
+        $includesTweets = $data->includes->tweets ?? null;
 
         // Extract main Tweets data into array
         $tweets = $data->data;
@@ -312,7 +312,7 @@ EOD
 
             // Set default params for API query
             $params = [
-                'ids'           => join(',', $includesTweetsIds),
+                'ids'           => implode(',', $includesTweetsIds),
                 'tweet.fields'  => 'entities,attachments',
                 'expansions'    => 'author_id,attachments.media_keys',
                 'media.fields'  => 'type,url,preview_image_url',
@@ -324,11 +324,11 @@ EOD
 
             // Extract retweets Media data into array
             $retweetedMedia
-            = isset($retweetedData->includes->media) ? $retweetedData->includes->media : null;
+            = $retweetedData->includes->media ?? null;
 
             // Extract retweets additional Users data into array
             $retweetedUsers
-            = isset($retweetedData->includes->users) ? $retweetedData->includes->users : null;
+            = $retweetedData->includes->users ?? null;
         }
 
         // Create output array with all required elements for each tweet

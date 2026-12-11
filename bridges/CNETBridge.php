@@ -49,7 +49,7 @@ class CNETBridge extends SitemapBridge
             $links = array_slice($links, 0, $limit);
         }
 
-        if (empty($links)) {
+        if ($links === []) {
             throwClientException('Failed to retrieve article list');
         }
 

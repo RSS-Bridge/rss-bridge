@@ -106,7 +106,7 @@ class AtmoOccitanieBridge extends BridgeAbstract
         $todayPollenDom = $html->find('#resume-pollen .pollen-avertissement', 0);
         if ($todayPollenDom) {
             $parts[] = $this->cleanText($todayPollenDom->innertext);
-        } elseif ($cityPollen) {
+        } elseif ($cityPollen !== []) {
             $todayIndex = count($cityPollen) >= 2 ? count($cityPollen) - 2 : count($cityPollen) - 1;
             $label = $pollenLegend[(string) $cityPollen[$todayIndex]['pollen']] ?? null;
             $parts[] = $label ? "Aujourd'hui, le niveau de pollens est : $label." : "Aujourd'hui, le niveau de pollens est inconnu pour le moment.";

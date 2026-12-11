@@ -242,7 +242,7 @@ class CssSelectorBridge extends BridgeAbstract
             $link_to_item[$link->href] = $item;
         }
 
-        if (empty($link_to_item)) {
+        if ($link_to_item === []) {
             throwClientException('The provided URL selector matches some elements, but they do not contain links.');
         }
 

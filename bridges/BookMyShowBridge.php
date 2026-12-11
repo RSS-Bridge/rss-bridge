@@ -1256,7 +1256,7 @@ EOT;
         foreach ($headers as $header) {
             $items[$header] = array_unique($items[$header]);
 
-            if ($header == 'EventLanguage') {
+            if ($header === 'EventLanguage') {
                 $this->languages = $items[$header];
             }
         }
@@ -1265,7 +1265,7 @@ EOT;
 
         // Generate a list for first kind of entries
         foreach ($headers as $header) {
-            $html .= self::INNER_MOVIE_HEADERS[$header] . ': ' . join(', ', $items[$header]) . '<br>';
+            $html .= self::INNER_MOVIE_HEADERS[$header] . ': ' . implode(', ', $items[$header]) . '<br>';
         }
 
         // Put a yes for the boolean entries

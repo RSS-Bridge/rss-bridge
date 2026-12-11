@@ -39,7 +39,7 @@ class EDDHPiRepsBridge extends BridgeAbstract
             $text = trim($node->outertext());
             if ($node->tag == 'br') {
                 $texts[$i++] = "\n";
-            } elseif (($node->tag == 'text') && ($text != '')) {
+            } elseif (($node->tag == 'text') && ($text !== '')) {
                 $text = iconv('Windows-1252', 'UTF-8', $text);
                 $text = str_replace('&nbsp;', '', $text);
                 $texts[$i++] = $text;

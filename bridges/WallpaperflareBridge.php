@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 class WallpaperflareBridge extends XPathAbstract
 {
     const NAME = 'Wallpaperflare';

@@ -165,7 +165,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
         }
 
         // if no country available, find language by browser
-        if ($lang == '') {
+        if ($lang === '') {
             $srvLanguages = explode(';', $_SERVER['HTTP_ACCEPT_LANGUAGE']);
             if (count($srvLanguages) > 0) {
                 $languages = explode(',', $srvLanguages[0]);
@@ -183,7 +183,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
                             $lang = '';
                         }
 
-                        if ($lang != '') {
+                        if ($lang !== '') {
                             break;
                         }
                     }

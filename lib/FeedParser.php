@@ -22,7 +22,7 @@ final class FeedParser
         $xmlErrors = libxml_get_errors();
         libxml_use_internal_errors(false);
         if ($xml === false) {
-            if ($xmlErrors) {
+            if ($xmlErrors !== []) {
                 $firstXmlErrorMessage = $xmlErrors[0]->message;
             }
             throw new \Exception(sprintf('Unable to parse xml: %s', $firstXmlErrorMessage ?? ''));

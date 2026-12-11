@@ -56,7 +56,7 @@ class HumbleBundleBridge extends BridgeAbstract
                 if ($detail === null) {
                     try {
                         $detail = $this->bundleDetail($this->readRows($uri));
-                        if ($detail) {
+                        if ($detail !== []) {
                             $this->saveCacheValue($uri, $detail, $this->getCacheTimeout());
                         }
                     } catch (\Exception $e) {

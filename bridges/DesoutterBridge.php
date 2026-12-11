@@ -144,7 +144,7 @@ class DesoutterBridge extends BridgeAbstract
 
     public function getName()
     {
-        return isset($this->title) ? $this->title . ' - ' . parent::getName() : parent::getName();
+        return $this->title !== null ? $this->title . ' - ' . parent::getName() : parent::getName();
     }
 
     public function collectData(): void

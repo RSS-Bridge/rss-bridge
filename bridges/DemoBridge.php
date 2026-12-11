@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 class DemoBridge extends BridgeAbstract
 {
     const MAINTAINER = 'teromene';

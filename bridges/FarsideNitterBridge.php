@@ -59,9 +59,8 @@ class FarsideNitterBridge extends FeedExpander
         } catch (\Exception $e) {
             if ($attempt >= self::MAX_RETRIES) {
                 throw $e;
-            } else {
-                $this->getRSS($attempt++);
             }
+            $this->getRSS($attempt++);
         }
     }
 

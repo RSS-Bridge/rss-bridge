@@ -148,8 +148,8 @@ abstract class BridgeAbstract
 
         $parameters = $this->getParameters();
 
-        if (!$parameters) {
-            if ($input) {
+        if ($parameters === []) {
+            if ($input !== []) {
                 throwClientException('Unexpected parameters');
             }
             return;

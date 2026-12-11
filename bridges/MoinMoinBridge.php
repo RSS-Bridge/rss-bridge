@@ -261,7 +261,6 @@ class MoinMoinBridge extends BridgeAbstract
         if (is_null($pageinfo)) {
             return null;
         }
-        $timestamp = $pageinfo->innertext;
         $matches = [];
         preg_match('/.+?(?=\().+?(?=\d)([0-9\-\s\:]+)/m', $pageinfo, $matches);
         return strtotime($matches[1]);

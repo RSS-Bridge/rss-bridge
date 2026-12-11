@@ -61,11 +61,7 @@ class PriviblurBridge extends BridgeAbstract
 
     public function getName()
     {
-        $name = parent::getName();
-        if (isset($this->title)) {
-            $name = $this->title;
-        }
-        return $name;
+        return $this->title ?? parent::getName();
     }
 
     public function getURI()

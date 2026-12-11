@@ -63,7 +63,7 @@ class CacheFactory
                 if (!$file) {
                     throw new \Exception(sprintf('Configuration for %s missing.', 'SQLiteCache'));
                 }
-                if (dirname($file) == '.') {
+                if (dirname($file) === '.') {
                     $file = PATH_CACHE . $file;
                 } elseif (!is_dir(dirname($file))) {
                     throw new \Exception(sprintf('Invalid configuration for %s', 'SQLiteCache'));

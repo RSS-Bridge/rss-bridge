@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 // This bridge depends on Releases3DSBridge
 if (!class_exists('Releases3DSBridge')) {
     include(__DIR__ . '/Releases3DSBridge.php');

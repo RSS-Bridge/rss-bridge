@@ -100,8 +100,8 @@ class PillowfortBridge extends BridgeAbstract
 
         if ($noava) {
             return '';
-        } else {
-            return <<<EOD
+        }
+        return <<<EOD
 <a href="{self::URI}/posts/{$author}">
 <img
 	style="align:top; width:75px; border:1px solid black;"
@@ -110,7 +110,6 @@ class PillowfortBridge extends BridgeAbstract
 	title="{$title}" />
 </a>
 EOD;
-        }
     }
 
     protected function genImagesText($media)
