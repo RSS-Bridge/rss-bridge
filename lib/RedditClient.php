@@ -65,7 +65,7 @@ class RedditClient
 
         $headers = [
             'User-Agent: ' . self::USER_AGENT,
-            'Authorization: Basic ' . base64_encode((string) $this->appId . ':' . (string) $this->appSecret),
+            'Authorization: Basic ' . base64_encode($this->appId . ':' . $this->appSecret),
         ];
         $data = [
             'grant_type' => 'client_credentials',
