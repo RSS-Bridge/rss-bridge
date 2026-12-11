@@ -228,9 +228,8 @@ class FlaschenpostBridge extends BridgeAbstract
         }
         if (empty($categories)) {
             return $this::NAME;
-        } else {
-            return $this::NAME . ' – ' . implode(', ', $categories);
         }
+        return $this::NAME . ' – ' . implode(', ', $categories);
     }
 
     private function jsToJson(string $js): string

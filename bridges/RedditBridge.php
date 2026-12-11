@@ -340,11 +340,11 @@ class RedditBridge extends BridgeAbstract
     {
         if ($this->queriedContext == 'single') {
             return 'Reddit r/' . $this->getInput('r');
-        } elseif ($this->queriedContext == 'user') {
-            return 'Reddit u/' . $this->getInput('u');
-        } else {
-            return self::NAME;
         }
+        if ($this->queriedContext == 'user') {
+            return 'Reddit u/' . $this->getInput('u');
+        }
+        return self::NAME;
     }
 
     private function urlEncodePathParts($link)
@@ -394,14 +394,14 @@ class RedditBridge extends BridgeAbstract
                 'context' => 'single',
                 'r' => $pathSegments[2],
             ];
-        } elseif ($pathSegments[1] == 'user') {
+        }
+        if ($pathSegments[1] == 'user') {
             return [
                 'context' => 'user',
                 'u' => $pathSegments[2],
             ];
-        } else {
-            return null;
         }
+        return null;
     }
 
     private function getRedditClient(): RedditClient

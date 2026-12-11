@@ -60,9 +60,11 @@ class CeskaTelevizeBridge extends BridgeAbstract
     {
         if (strpos($string, 'dnes') !== false) {
             return strtotime('today');
-        } elseif (strpos($string, 'včera') !== false) {
+        }
+        if (strpos($string, 'včera') !== false) {
             return strtotime('yesterday');
-        } elseif (!preg_match('/(\d+).(\d+).((\d+))?/', $string, $match)) {
+        }
+        if (!preg_match('/(\d+).(\d+).((\d+))?/', $string, $match)) {
             throwServerException('Could not get date from Česká televize string');
         }
 

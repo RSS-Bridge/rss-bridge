@@ -454,9 +454,8 @@ class VkBridge extends BridgeAbstract
 
         if ($original) {
             return "<a href='$original'><img src='$thumb'></a>";
-        } else {
-            return backgroundToImg($a);
         }
+        return backgroundToImg($a);
     }
 
     private function getTitle($content)
@@ -475,33 +474,32 @@ class VkBridge extends BridgeAbstract
         $accurateDateElement = $post->find('span.rel_date', 0);
         if ($accurateDateElement) {
             return $accurateDateElement->getAttribute('time');
-        } else {
-            $strdate = $post->find('time.PostHeaderSubtitle__item', 0)->plaintext ?? null;
-            if (!$strdate) {
-                return 0;
+        }
+        $strdate = $post->find('time.PostHeaderSubtitle__item', 0)->plaintext ?? null;
+        if (!$strdate) {
+            return 0;
+        }
+        $strdate = preg_replace('/[\x00-\x1F\x7F-\xFF]/', ' ', $strdate);
+
+        $date = date_parse($strdate);
+        if (!$date['year']) {
+            if (strstr($strdate, 'today') !== false) {
+                $strdate = date('d-m-Y') . ' ' . $strdate;
+            } elseif (strstr($strdate, 'yesterday ') !== false) {
+                $time = time() - 60 * 60 * 24;
+                $strdate = date('d-m-Y', $time) . ' ' . $strdate;
+            } elseif ($date['month'] && intval(date('m')) < $date['month']) {
+                $strdate = $strdate . ' ' . (date('Y') - 1);
+            } else {
+                $strdate = $strdate . ' ' . date('Y');
             }
-            $strdate = preg_replace('/[\x00-\x1F\x7F-\xFF]/', ' ', $strdate);
 
             $date = date_parse($strdate);
-            if (!$date['year']) {
-                if (strstr($strdate, 'today') !== false) {
-                    $strdate = date('d-m-Y') . ' ' . $strdate;
-                } elseif (strstr($strdate, 'yesterday ') !== false) {
-                    $time = time() - 60 * 60 * 24;
-                    $strdate = date('d-m-Y', $time) . ' ' . $strdate;
-                } elseif ($date['month'] && intval(date('m')) < $date['month']) {
-                    $strdate = $strdate . ' ' . (date('Y') - 1);
-                } else {
-                    $strdate = $strdate . ' ' . date('Y');
-                }
-
-                $date = date_parse($strdate);
-            } elseif ($date['hour'] === false) {
-                $date['hour'] = $date['minute'] = '00';
-            }
-            return strtotime($date['day'] . '-' . $date['month'] . '-' . $date['year'] . ' ' .
-                $date['hour'] . ':' . $date['minute']) - $this->tz;
+        } elseif ($date['hour'] === false) {
+            $date['hour'] = $date['minute'] = '00';
         }
+        return strtotime($date['day'] . '-' . $date['month'] . '-' . $date['year'] . ' ' .
+            $date['hour'] . ':' . $date['minute']) - $this->tz;
     }
 
     private function getContents()

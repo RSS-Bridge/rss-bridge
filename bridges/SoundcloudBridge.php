@@ -120,9 +120,8 @@ HTML;
 
         if (!$clientID) {
             return $this->refreshClientID();
-        } else {
-            return $clientID;
         }
+        return $clientID;
     }
 
     private function refreshClientID()

@@ -65,16 +65,20 @@ class FlashbackBridge extends BridgeAbstract
         if ($this->getInput('c')) {
             $category = $this->getInput('c');
             return 'Category ' . $category . ' - Flashback';
-        } elseif ($this->getInput('a')) {
+        }
+        if ($this->getInput('a')) {
             $tag = $this->getInput('a');
             return 'Tag: ' . $tag . ' - Flashback';
-        } elseif ($this->getInput('t')) {
+        }
+        if ($this->getInput('t')) {
             $thread = $this->getInput('t');
             return 'Thread ' . $thread . ' - Flashback';
-        } elseif ($this->getInput('u')) {
+        }
+        if ($this->getInput('u')) {
             $user = $this->getInput('u');
             return 'User ' . $user . ' - Flashback';
-        } elseif ($this->getInput('s')) {
+        }
+        if ($this->getInput('s')) {
             $search = $this->getInput('s');
             return 'Search: ' . $search . ' - Flashback';
         }

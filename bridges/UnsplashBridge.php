@@ -112,8 +112,7 @@ class UnsplashBridge extends BridgeAbstract
         $filteredUser = $this->getInput('u') ?? '';
         if (strlen($filteredUser) > 0) {
             return $filteredUser . ' - ' . self::NAME;
-        } else {
-            return self::NAME;
         }
+        return self::NAME;
     }
 }

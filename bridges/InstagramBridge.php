@@ -304,25 +304,24 @@ class InstagramBridge extends BridgeAbstract
                 $data = $this->getInstagramJSONFallback();
             }
             return json_decode($data);
-        } elseif (!is_null($this->getInput('h'))) {
+        }
+        if (!is_null($this->getInput('h'))) {
             $data = $this->getContents(self::URI .
                     'graphql/query/?query_hash=' .
                      self::TAG_QUERY_HASH .
                      '&variables={"tag_name"%3A"' .
                     $this->getInput('h') .
                     '"%2C"first"%3A10}');
-
             return json_decode($data);
-        } else {
-            $html = getContents($uri);
-            $scriptRegex = '/window\._sharedData = (.*);<\/script>/';
-
-            $ret = preg_match($scriptRegex, $html, $matches, PREG_OFFSET_CAPTURE);
-            if ($ret) {
-                return json_decode($matches[1][0]);
-            }
-            return null;
         }
+        $html = getContents($uri);
+        $scriptRegex = '/window\._sharedData = (.*);<\/script>/';
+
+        $ret = preg_match($scriptRegex, $html, $matches, PREG_OFFSET_CAPTURE);
+        if ($ret) {
+            return json_decode($matches[1][0]);
+        }
+        return null;
     }
 
     protected function getInstagramJSONFallback()
@@ -365,9 +364,11 @@ class InstagramBridge extends BridgeAbstract
     {
         if (!is_null($this->getInput('u'))) {
             return self::URI . urlencode($this->getInput('u')) . '/';
-        } elseif (!is_null($this->getInput('h'))) {
+        }
+        if (!is_null($this->getInput('h'))) {
             return self::URI . 'explore/tags/' . urlencode($this->getInput('h'));
-        } elseif (!is_null($this->getInput('l'))) {
+        }
+        if (!is_null($this->getInput('l'))) {
             return self::URI . 'explore/locations/' . urlencode($this->getInput('l'));
         }
         return parent::getURI();

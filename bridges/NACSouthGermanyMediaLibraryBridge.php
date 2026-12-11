@@ -41,9 +41,8 @@ class NACSouthGermanyMediaLibraryBridge extends BridgeAbstract
             $month = self::MONTHS[$matches[2]];
             $year = $matches[3];
             return $year . '-' . $month . '-' . $day;
-        } else {
-            return '';
         }
+        return '';
     }
 
     private static function collectDataForSWR1($parent, $item)

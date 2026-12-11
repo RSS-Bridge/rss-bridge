@@ -67,9 +67,8 @@ class FunkBridge extends BridgeAbstract
                 'context' => 'Channel',
                 'channel' => $urlMatches[1]
             ];
-        } else {
-            return null;
         }
+        return null;
     }
 
     public function getIcon(): string

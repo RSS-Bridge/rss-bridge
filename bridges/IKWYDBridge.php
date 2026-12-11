@@ -49,18 +49,16 @@ class IKWYDBridge extends BridgeAbstract
     {
         if ($this->name) {
             return $this->name;
-        } else {
-            return self::NAME;
         }
+        return self::NAME;
     }
 
     public function getURI()
     {
         if ($this->uri) {
             return $this->uri;
-        } else {
-            return self::URI;
         }
+        return self::URI;
     }
 
     public function collectData(): void

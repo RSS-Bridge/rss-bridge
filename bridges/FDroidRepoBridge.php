@@ -162,9 +162,8 @@ EOD;
         $url = rtrim($this->getInput('url'), '/');
         if (strstr($url, '?', true)) {
             return strstr($url, '?', true);
-        } else {
-            return $url;
         }
+        return $url;
     }
 
     public function getName()

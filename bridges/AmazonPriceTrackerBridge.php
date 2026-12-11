@@ -85,9 +85,8 @@ class AmazonPriceTrackerBridge extends BridgeAbstract
 
         if (!$titleTag) {
             return $this->getDefaultTitle();
-        } else {
-            return trim(html_entity_decode($titleTag->innertext, ENT_QUOTES));
         }
+        return trim(html_entity_decode($titleTag->innertext, ENT_QUOTES));
     }
 
     /**
@@ -106,9 +105,8 @@ class AmazonPriceTrackerBridge extends BridgeAbstract
     {
         if (isset($this->title)) {
             return $this->title;
-        } else {
-            return parent::getName();
         }
+        return parent::getName();
     }
 
     private function parseDynamicImage($attribute)

@@ -129,7 +129,8 @@ abstract class BridgeAbstract
 
             if (isset($optionValue['required']) && $optionValue['required'] === true) {
                 throw new ClientException(sprintf('Missing configuration option: %s', $optionName));
-            } elseif (isset($optionValue['defaultValue'])) {
+            }
+            if (isset($optionValue['defaultValue'])) {
                 $this->configuration[$optionName] = $optionValue['defaultValue'];
             }
         }
@@ -293,7 +294,8 @@ abstract class BridgeAbstract
         foreach ($contexts[$contextName][$input]['values'] as $first_level_key => $first_level_value) {
             if (!is_array($first_level_value) && $needle === (string)$first_level_value) {
                 return $first_level_key;
-            } elseif (is_array($first_level_value)) {
+            }
+            if (is_array($first_level_value)) {
                 foreach ($first_level_value as $second_level_key => $second_level_value) {
                     if ($needle === (string)$second_level_value) {
                         return $second_level_key;

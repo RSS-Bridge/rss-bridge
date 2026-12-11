@@ -39,13 +39,14 @@ class RutubeBridge extends BridgeAbstract
     {
         if ($this->getInput('c')) {
             return self::URI . '/channel/' . strval($this->getInput('c')) . '/videos/';
-        } elseif ($this->getInput('p')) {
-            return self::URI . '/plst/' . strval($this->getInput('p')) . '/';
-        } elseif ($this->getInput('s')) {
-            return self::URI . '/search/?suggest=1&query=' . strval($this->getInput('s'));
-        } else {
-            return parent::getURI();
         }
+        if ($this->getInput('p')) {
+            return self::URI . '/plst/' . strval($this->getInput('p')) . '/';
+        }
+        if ($this->getInput('s')) {
+            return self::URI . '/search/?suggest=1&query=' . strval($this->getInput('s'));
+        }
+        return parent::getURI();
     }
 
     public function getIcon(): string
@@ -57,9 +58,8 @@ class RutubeBridge extends BridgeAbstract
     {
         if (is_null($this->title)) {
             return parent::getName();
-        } else {
-            return $this->title . ' - ' . parent::getName();
         }
+        return $this->title . ' - ' . parent::getName();
     }
 
     private function getJSONData($html)

@@ -479,9 +479,8 @@ class NintendoBridge extends XPathAbstract
         $category = $this->getInput('category');
         if ('all' === $category) {
             return self::URI;
-        } else {
-            return $this->getSourceUrl();
         }
+        return $this->getSourceUrl();
     }
 
     protected function provideFeedTitle(\DOMXPath $xpath)

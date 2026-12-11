@@ -105,20 +105,20 @@ function frame_to_call_point(array $frame): string
             $frame['type'],
             $frame['function'],
         );
-    } elseif ($frame['function']) {
+    }
+    if ($frame['function']) {
         return sprintf(
             '%s(%s): %s()',
             $frame['file'],
             $frame['line'],
             $frame['function'],
         );
-    } else {
-        return sprintf(
-            '%s(%s)',
-            $frame['file'],
-            $frame['line'],
-        );
     }
+    return sprintf(
+        '%s(%s)',
+        $frame['file'],
+        $frame['line'],
+    );
 }
 
 /**

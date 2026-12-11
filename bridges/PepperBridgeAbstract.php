@@ -211,9 +211,8 @@ HEREDOC;
             $price = $jsonDealData['props']['thread']['price'];
                 return '<div>' . $this->i8n('price') . ' : '
                 . $price . ' ' . $this->i8n('currency') . '</div>';
-        } else {
-            return '';
         }
+        return '';
     }
 
     /**
@@ -316,9 +315,8 @@ HEREDOC;
                 return '<div>' . $this->i8n('shipping') . ' : '
                     . $price . ' ' . $this->i8n('currency')
                     . '</div>';
-        } else {
-            return '';
         }
+        return '';
     }
 
     /**
@@ -350,9 +348,8 @@ HEREDOC;
             $path = $this->i8n('uri-merchant') . $jsonData['props']['thread']['merchant']['merchantId'];
             $text = $jsonData['props']['thread']['merchant']['merchantName'];
             return '<div>' . $this->i8n('origin') . ' : <a href="' . static::URI . $path . '">' . $text . '</a></div>';
-        } else {
-            return '';
         }
+        return '';
     }
 
     /**
@@ -375,9 +372,8 @@ HEREDOC;
                 . '</span>&nbsp; -'
                 . $percentage
                 . ' %</div>';
-        } else {
-            return '';
         }
+        return '';
     }
 
     /**
@@ -508,8 +504,7 @@ HEREDOC;
     {
         if (array_key_exists($key, $this->lang)) {
             return $this->lang[$key];
-        } else {
-            return null;
         }
+        return null;
     }
 }
