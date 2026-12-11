@@ -524,7 +524,7 @@ class NintendoBridge extends XPathAbstract
         return 'string("' . $categoryName . '")';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $category = $this->getCurrentCategory();
         if ('all' === $category) {

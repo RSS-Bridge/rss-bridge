@@ -78,7 +78,7 @@ class GlassdoorBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->getURI();
         $html = getSimpleHTMLDOM($url);

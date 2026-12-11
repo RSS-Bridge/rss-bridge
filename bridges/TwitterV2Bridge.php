@@ -153,7 +153,7 @@ EOD
         return 'Twitter ' . $specific . $this->getInput($param);
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         // $data will contain an array of all found tweets
         $data = null;

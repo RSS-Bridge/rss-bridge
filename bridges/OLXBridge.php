@@ -79,7 +79,7 @@ EOF;
         return parent::getName();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
         $html = defaultLinkTo($html, $this->getHostname());

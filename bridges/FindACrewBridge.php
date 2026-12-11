@@ -33,7 +33,7 @@ class FindACrewBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->getURI();
 

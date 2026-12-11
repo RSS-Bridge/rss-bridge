@@ -50,7 +50,7 @@ class PresidenciaPTBridge extends BridgeAbstract
         return 'https://www.presidencia.pt/Theme/favicon/apple-touch-icon.png';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $contexts = $this->getParameters();
 

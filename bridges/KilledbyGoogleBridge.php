@@ -10,7 +10,7 @@ class KilledbyGoogleBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 3600;
 
-    public function collectData()
+    public function collectData(): void
     {
         $json = getContents(self::URI . '/api/graveyard');
 

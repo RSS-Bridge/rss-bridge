@@ -76,7 +76,7 @@ class MotatosBridge extends BridgeAbstract
         }
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         // motatos uses this api to dynamically load more items on page scroll
         $json = getContents($this->getApiUrl() . '?t_client=0&user={%22uid%22:%220%22,%22sid%22:%220%22}');

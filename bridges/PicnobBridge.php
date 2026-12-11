@@ -42,7 +42,7 @@ class PicnobBridge extends BridgeAbstract
                 return parent::getURI();
         }
 
-        public function collectData()
+        public function collectData(): void
         {
             $html = getSimpleHTMLDOM($this->getURI());
             foreach ($html->find('.items') as $part) {

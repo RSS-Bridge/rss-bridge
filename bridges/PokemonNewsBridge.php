@@ -9,7 +9,7 @@ final class PokemonNewsBridge extends BridgeAbstract
     const DESCRIPTION = 'Fetches the latest news from pokemon.com';
     const MAINTAINER = 'dvikan';
 
-    public function collectData()
+    public function collectData(): void
     {
         // todo: parse json api instead: https://www.pokemon.com/api/1/us/news/get-news.json
         $url = 'https://www.pokemon.com/us/pokemon-news';

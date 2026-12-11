@@ -9,7 +9,7 @@ class GoAccessBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 21600; //6h
     const DESCRIPTION = 'GoAccess releases.';
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
 

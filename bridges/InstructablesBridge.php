@@ -235,7 +235,7 @@ class InstructablesBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $api = 'https://www.instructables.com/api_proxy/search/collections/projects/documents/search';
         //$sortBy = 'views:desc';

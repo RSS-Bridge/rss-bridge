@@ -72,7 +72,7 @@ class XenForoBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->threadurl = filter_var(
             $this->getInput('url'),

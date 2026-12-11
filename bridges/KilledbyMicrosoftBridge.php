@@ -7,7 +7,7 @@ class KilledbyMicrosoftBridge extends BridgeAbstract
     const DESCRIPTION = 'Lists recently discontinued Microsoft products';
     const MAINTAINER = 'tillcash';
 
-    public function collectData()
+    public function collectData(): void
     {
         // Fetch JSON data
         $json = getContents('https://killedbymicrosoft.info/graveyard.json');

@@ -7,7 +7,7 @@ class Rue89Bridge extends BridgeAbstract
     const URI = 'https://www.nouvelobs.com/rue89/';
     const DESCRIPTION = 'Returns the newest posts from Rue89';
 
-    public function collectData()
+    public function collectData(): void
     {
         $jsonArticles = getContents('https://appdata.nouvelobs.com/rue89/feed.json');
         $articles = json_decode($jsonArticles)->items;

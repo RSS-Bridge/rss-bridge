@@ -26,7 +26,7 @@ class I4wifiBridge extends BridgeAbstract
      * extraction to the appropriate method (currently only `collectNews`).
      */
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOMCached($this->getURI(), 86400);
 
@@ -123,7 +123,7 @@ class I4wifiBridge extends BridgeAbstract
      * @param object $html The HTML object.
      * @return void
      */
-    private function collectNews($html)
+    private function collectNews($html): void
     {
         $articles = $html->find('.timeline-item.timeline-item-right')
             or throwServerException('No articles found! Layout might have changed!');

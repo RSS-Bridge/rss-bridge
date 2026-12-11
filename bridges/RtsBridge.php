@@ -28,7 +28,7 @@ class RtsBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         switch ($this->queriedContext) {
             case 'ID de l\'émission':

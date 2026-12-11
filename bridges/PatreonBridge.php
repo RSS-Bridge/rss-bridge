@@ -17,7 +17,7 @@ class PatreonBridge extends BridgeAbstract
         ]
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = $this->getCreatorPage();
         $regex = '#/api/campaigns/([0-9]+)#';

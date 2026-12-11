@@ -17,7 +17,7 @@ class PicartoBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $channel = $this->getInput('channel');
         $data = json_decode(getContents('https://api.picarto.tv/api/v1/channel/name/' . $channel), true);

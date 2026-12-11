@@ -10,7 +10,7 @@ class SkyArteBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 60 * 60 * 6; // 6 hours
     const MAX_ARTICLES  = 5;
 
-    public function collectData()
+    public function collectData(): void
     {
         $urls = get_sitemap('https://arte.sky.it/sitemap-mostre-eventi.xml');
 

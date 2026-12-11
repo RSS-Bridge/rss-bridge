@@ -8,7 +8,7 @@ use PHPUnit\Framework\TestCase;
 
 class YoutubeTest extends TestCase
 {
-    public function testHandleYoutubeIframe()
+    public function testHandleYoutubeIframe(): void
     {
         $config = [
             'youtube' => [
@@ -36,7 +36,7 @@ class YoutubeTest extends TestCase
         $this->assertSame($expected, handleYoutube('https://www.youtube.com/watch?v=GLrfqtf4txw'));
     }
 
-    public function testHandleYoutubeNotIframe()
+    public function testHandleYoutubeNotIframe(): void
     {
         $config = [
             'youtube' => [

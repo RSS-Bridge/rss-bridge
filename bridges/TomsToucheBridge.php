@@ -8,7 +8,7 @@ class TomsToucheBridge extends BridgeAbstract
     const MAINTAINER = 'latz';
     const CACHE_TIMEOUT = 3600; // 1h
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = 'https://taz.de/';
         $html = getSimpleHTMLDOM($url); // Docs: https://simplehtmldom.sourceforge.io/docs/1.9/index.html

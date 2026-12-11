@@ -59,7 +59,7 @@ class NpciBridge extends BridgeAbstract
         return $product ? sprintf('%s/what-we-do/%s/%s', self::URI, $product, self::URL_SUFFIX[$product]) : self::URI;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOMCached($this->getURI());
         $year = date('Y');

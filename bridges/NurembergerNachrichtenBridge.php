@@ -38,7 +38,7 @@ class NurembergerNachrichtenBridge extends BridgeAbstract
         ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $region = $this->getInput('region');
         if (!in_array($region, ['erlangen', 'fuerth', 'nuernberg'], true)) {

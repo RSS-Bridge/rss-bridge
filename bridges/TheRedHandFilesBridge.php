@@ -8,7 +8,7 @@ class TheRedHandFilesBridge extends BridgeAbstract
     const MAINTAINER = 'somini';
     /* The feed was available here: 'https://www.theredhandfiles.com/feed/'; */
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
 

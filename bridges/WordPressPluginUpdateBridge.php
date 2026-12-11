@@ -19,7 +19,7 @@ final class WordPressPluginUpdateBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $input = trim($this->getInput('pluginUrl'));
         if (preg_match('#https://wordpress\.org/plugins/([\w-]+)#', $input, $m)) {

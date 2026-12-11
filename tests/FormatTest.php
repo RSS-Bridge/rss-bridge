@@ -8,7 +8,7 @@ use PHPUnit\Framework\TestCase;
 
 class FormatTest extends TestCase
 {
-    public function testBridge()
+    public function testBridge(): void
     {
         $sut = new \MrssFormat();
 
@@ -65,7 +65,7 @@ class TestFormat extends \FormatAbstract
 
 class TestBridge extends \BridgeAbstract
 {
-    public function collectData()
+    public function collectData(): void
     {
         $this->items[] = ['title' => 'kek'];
     }

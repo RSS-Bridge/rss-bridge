@@ -95,7 +95,7 @@ class SpotifyBridge extends BridgeAbstract
     private $name = '';
     private $token = '';
 
-    public function collectData()
+    public function collectData(): void
     {
         /**
          * https://developer.spotify.com/documentation/web-api/concepts/rate-limits

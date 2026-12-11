@@ -67,7 +67,7 @@ class VkVideoBridge extends BridgeAbstract
         return parent::detectParameters($url);
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = $this->fetchHtml($this->getURI());
 

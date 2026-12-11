@@ -68,7 +68,7 @@ class RoosterTeethBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         if ($this->getInput('channel') !== 'all') {
             $uri = self::API

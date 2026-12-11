@@ -26,7 +26,7 @@ class SchweinfurtBuergerinformationenBridge extends BridgeAbstract
         return 'https://www.schweinfurt.de/__/images/favicon.ico';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         // Get number of pages to retrieve. One page is the minimum.
         $pages = $this->getInput('pages');

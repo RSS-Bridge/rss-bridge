@@ -43,7 +43,7 @@ class FiderBridge extends BridgeAbstract
         return $this->posturi ?? parent::getURI();
     }
 
-    protected function setTitle($title)
+    protected function setTitle($title): void
     {
         $html = getSimpleHTMLDOMCached($this->instance);
         $name = $html->find('title', 0)->innertext;
@@ -89,7 +89,7 @@ class FiderBridge extends BridgeAbstract
         return $item;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         // collect first post
         $this->instance = rtrim($this->getInput('instance'), '/');

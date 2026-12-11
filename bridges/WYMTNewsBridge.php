@@ -7,7 +7,7 @@ class WYMTNewsBridge extends BridgeAbstract
     const DESCRIPTION = 'Returns the recent articles published on WYMT Mountain News (Hazard KY)';
     const MAINTAINER = 'mattconnell';
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
         $html = defaultLinkTo($html, self::URI);

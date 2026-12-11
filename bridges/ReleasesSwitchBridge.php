@@ -11,7 +11,7 @@ class ReleasesSwitchBridge extends Releases3DSBridge
     const URI = 'http://nswdb.com/';
     const DESCRIPTION = 'Returns the newest scene releases for Nintendo Switch.';
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectDataUrl(self::URI . 'xml.php');
     }

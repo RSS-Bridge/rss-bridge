@@ -84,7 +84,7 @@ class YGGTorrentBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $catInfo = explode('.', $this->getInput('cat'));
         $category = $catInfo[0];

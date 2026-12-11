@@ -10,7 +10,7 @@ class TheFarSideBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 3600; // 1 hour
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
 

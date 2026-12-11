@@ -9,7 +9,7 @@ class FreeCodeCampBridge extends FeedExpander
     const DESCRIPTION = 'RSS feed for FreeCodeCamp';
     // Freecodecamp removed their old full content rss feed and replaced it with one liner content.
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas('https://www.freecodecamp.org/news/rss/', 15);
     }

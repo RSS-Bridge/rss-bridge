@@ -9,7 +9,7 @@ class LinuxBlogBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 60 * 60 * 6; // 6 hours
     const MAX_ARTICLES = 5;
 
-    public function collectData()
+    public function collectData(): void
     {
         $count = 0;
         $dom = getSimpleHTMLDOM(self::URI);

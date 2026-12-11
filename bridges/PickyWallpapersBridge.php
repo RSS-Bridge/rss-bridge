@@ -30,7 +30,7 @@ class PickyWallpapersBridge extends BridgeAbstract
         ]
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $lastpage = 1;
         $num = 0;

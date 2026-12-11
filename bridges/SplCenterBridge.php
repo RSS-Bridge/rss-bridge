@@ -21,7 +21,7 @@ class SplCenterBridge extends FeedExpander
 
     const CACHE_TIMEOUT = 3600; // 1 hour
 
-    public function collectData()
+    public function collectData(): void
     {
         $dom = getSimpleHTMLDOM($this->getURI());
         foreach ($dom->find('ul.wp-block-post-template li') as $li) {

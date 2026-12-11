@@ -86,7 +86,7 @@ class WikipediaBridge extends BridgeAbstract
         return $name;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         switch ($this->getInput('subject')) {
             case 'dyk':

@@ -17,7 +17,7 @@ class ScarletComicBridge extends FeedExpander
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = self::URI . '/scarlet/feed';
         $limit = min(5, $this->getInput('limit'));

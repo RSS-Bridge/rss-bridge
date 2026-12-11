@@ -128,7 +128,7 @@ class IdealoBridge extends BridgeAbstract
         }
         return $trend;
     }
-    public function collectData()
+    public function collectData(): void
     {
         $link = $this->getInput('Link');
         $html = getSimpleHTMLDOM($link, $this->headers, $this->options);

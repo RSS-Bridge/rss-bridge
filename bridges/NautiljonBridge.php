@@ -34,7 +34,7 @@ class NautiljonBridge extends BridgeAbstract
         }
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = sprintf('https://www.nautiljon.com/%s/', $this->getInput('type'));
         $dom = getSimpleHTMLDOM($url);

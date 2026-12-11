@@ -47,7 +47,7 @@ class WeLiveSecurityBridge extends FeedExpander
         return $item;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $feed = static::URI . 'feed/';
         $limit = $this->getInput('limit') ?? 10;

@@ -28,7 +28,7 @@ class Mailman2Bridge extends BridgeAbstract
         ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $mails = [];
         $url = $this->getInput('url');

@@ -33,7 +33,7 @@ class FSecureBlogBridge extends BridgeAbstract
         return self::URI . "/$lang";
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->items = [];
         $this->seen = [];

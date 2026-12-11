@@ -32,7 +32,7 @@ class SensCritiqueBridge extends BridgeAbstract
         ]
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         foreach (self::PARAMETERS[$this->queriedContext] as $category => $properties) {
             if ($this->getInput($category)) {

@@ -45,7 +45,7 @@ class FeedMergeBridge extends FeedExpander
     /**
      * TODO: Consider a strategy which produces a shorter feed url
      */
-    public function collectData()
+    public function collectData(): void
     {
         $limit = (int)($this->getInput('limit') ?: 99);
         $excludeHost = $this->getInput('dedup_exclude_host');

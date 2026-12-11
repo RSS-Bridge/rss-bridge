@@ -30,7 +30,7 @@ class RumbleBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $account = $this->getInput('account');
         $type = $this->getInput('type');

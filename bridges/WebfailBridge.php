@@ -44,7 +44,7 @@ class WebfailBridge extends BridgeAbstract
         return 'https://' . $this->getInput('language') . '.webfail.com';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI() . $this->getInput('type'));
 

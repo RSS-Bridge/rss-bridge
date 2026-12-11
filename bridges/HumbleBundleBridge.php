@@ -20,7 +20,7 @@ class HumbleBundleBridge extends BridgeAbstract
             ]
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $rows = $this->readRows($this->getURI());
         $recognized = false;

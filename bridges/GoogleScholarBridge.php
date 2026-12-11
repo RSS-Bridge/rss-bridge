@@ -102,7 +102,7 @@ class GoogleScholarBridge extends BridgeAbstract
         return 'https://scholar.google.com/favicon.ico';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         switch ($this->queriedContext) {
             case 'user':

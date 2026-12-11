@@ -7,7 +7,7 @@ class FabriceBellardBridge extends BridgeAbstract
     const DESCRIPTION = "Fabrice Bellard's Home Page";
     const MAINTAINER = 'somini';
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
 

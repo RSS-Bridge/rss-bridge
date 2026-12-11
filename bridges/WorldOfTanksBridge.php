@@ -25,7 +25,7 @@ class WorldOfTanksBridge extends FeedExpander
 
     const POSSIBLE_ARTICLES = ['article', 'rich-article'];
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas(sprintf('https://worldoftanks.eu/%s/rss/news/', $this->getInput('lang')));
     }

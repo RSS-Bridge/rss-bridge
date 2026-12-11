@@ -15,7 +15,7 @@ class ItchioBridge extends BridgeAbstract
     ]];
     const CACHE_TIMEOUT = 21600; // 6 hours
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->getInput('url');
         $html = getSimpleHTMLDOM($url);

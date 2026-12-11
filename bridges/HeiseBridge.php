@@ -102,7 +102,7 @@ class HeiseBridge extends FeedExpander
     ]];
     const LIMIT = 5;
 
-    public function setInput(array $input)
+    public function setInput(array $input): void
     {
         // Reject discontinued feeds before validation can fall back to the default category.
         $discontinuedFeeds = [
@@ -150,7 +150,7 @@ class HeiseBridge extends FeedExpander
         parent::setInput($input);
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas(
             $this->getInput('category'),

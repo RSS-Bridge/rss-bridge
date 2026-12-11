@@ -17,7 +17,7 @@ class KoFiBridge extends BridgeAbstract
         ]
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $limit = 0;
         $html = getSimpleHTMLDOM(self::FEED_URI . $this->getPageId());

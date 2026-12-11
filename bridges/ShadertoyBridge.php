@@ -39,7 +39,7 @@ class ShadertoyBridge extends BridgeAbstract
         return $content;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $category = $this->getInput('category');
 

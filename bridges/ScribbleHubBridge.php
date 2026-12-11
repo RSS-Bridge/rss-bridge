@@ -34,7 +34,7 @@ class ScribbleHubBridge extends FeedExpander
     ];
 
     const FEEDURI = 'https://rssscribblehub.com/rssfeed.php?type=author&uid=';
-    public function collectData()
+    public function collectData(): void
     {
         if ($this->queriedContext === 'Author') {
             $this->collectExpandableDatas(self::FEEDURI . $this->getInput('uid'));

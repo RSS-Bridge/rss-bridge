@@ -67,7 +67,7 @@ class InternetArchiveBridge extends BridgeAbstract
         return null;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
 

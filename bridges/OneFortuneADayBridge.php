@@ -52,7 +52,7 @@ class OneFortuneADayBridge extends BridgeAbstract
         return self::DESCRIPTION . '<br/>Set a lucky number to get your personal quotes, like ' . mt_rand();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $time = gmmktime((int)$this->getInput('time'), 0, 0);
         if ($time > time()) {

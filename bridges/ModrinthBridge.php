@@ -75,7 +75,7 @@ class ModrinthBridge extends BridgeAbstract
         return $name;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $apiUrl = 'https://api.modrinth.com/v2/project';
         $projectName = $this->getInput('name');

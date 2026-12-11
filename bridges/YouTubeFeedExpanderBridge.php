@@ -38,7 +38,7 @@ class YouTubeFeedExpanderBridge extends FeedExpander
         ]
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = 'https://www.youtube.com/feeds/videos.xml?channel_id=' . $this->getInput('channel');
         $this->collectExpandableDatas($url);

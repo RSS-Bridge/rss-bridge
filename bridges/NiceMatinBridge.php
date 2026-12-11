@@ -7,7 +7,7 @@ class NiceMatinBridge extends FeedExpander
     const URI = 'https://www.nicematin.com/';
     const DESCRIPTION = 'Returns the 10 newest posts from NiceMatin (full text)';
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas(self::URI . 'derniere-minute/rss', 10);
     }

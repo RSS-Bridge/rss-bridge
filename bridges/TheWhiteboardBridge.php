@@ -7,7 +7,7 @@ class TheWhiteboardBridge extends BridgeAbstract
     const DESCRIPTION = 'Get the latest comic from The Whiteboard';
     const MAINTAINER = 'CyberJacob';
 
-    public function collectData()
+    public function collectData(): void
     {
         $item = [];
 

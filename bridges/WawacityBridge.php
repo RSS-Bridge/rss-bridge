@@ -85,7 +85,7 @@ class WawacityBridge extends BridgeAbstract
 
     private string $baseUri;
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->baseUri = $this->resolveBaseUri();
 

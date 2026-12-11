@@ -6,7 +6,7 @@ use PHPUnit\Framework\TestCase;
 
 class BridgeFactoryTest extends TestCase
 {
-    public function testNormalizeBridgeName()
+    public function testNormalizeBridgeName(): void
     {
         $this->assertSame('TwitterBridge', \BridgeFactory::normalizeBridgeName('TwitterBridge'));
         $this->assertSame('TwitterBridge', \BridgeFactory::normalizeBridgeName('TwitterBridge.php'));

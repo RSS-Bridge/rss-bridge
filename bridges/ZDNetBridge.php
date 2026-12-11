@@ -161,7 +161,7 @@ class ZDNetBridge extends FeedExpander
         'limit' => self::LIMIT,
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $baseUri = static::URI;
         $feed = $this->getInput('feed');

@@ -13,7 +13,7 @@ class VproTegenlichtBridge extends BridgeAbstract
         return 'https://www.vpro.nl/.resources/vpro/favicons/vpro/favicon.ico';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = sprintf('https://www.vpro.nl/programmas/tegenlicht/lees/artikelen.html');
         $dom = getSimpleHTMLDOM($url);

@@ -20,7 +20,7 @@ class WordPressBridge extends FeedExpander
         ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $limit = $this->getInput('limit') ?? 10;
         if ($this->getInput('url') && substr($this->getInput('url'), 0, strlen('http')) !== 'http') {

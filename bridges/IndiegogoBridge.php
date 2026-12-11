@@ -79,7 +79,7 @@ class IndiegogoBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 21600; // 6 hours
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = 'https://www.indiegogo.com/private_api/discover';
         $data_array = $this->getCategories();

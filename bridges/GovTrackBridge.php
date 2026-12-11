@@ -24,7 +24,7 @@ class GovTrackBridge extends FeedExpander
         'limit' => self::LIMIT
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $limit = $this->getInput('limit') ?? 15;
         if ($this->getInput('feed') == 'posts') {

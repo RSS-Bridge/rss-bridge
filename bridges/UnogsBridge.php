@@ -139,7 +139,7 @@ EOD;
         $this->items[] = $item;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $feed = $this->getInput('feed');
         $country_code = '';

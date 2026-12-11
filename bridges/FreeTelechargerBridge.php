@@ -23,7 +23,7 @@ class FreeTelechargerBridge extends BridgeAbstract
     private string $showTitle = '';
     private string $showTechDetails = '';
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::ALTERNATEURI . $this->getInput('url'));
 

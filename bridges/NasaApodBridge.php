@@ -8,7 +8,7 @@ class NasaApodBridge extends FeedExpander
     const CACHE_TIMEOUT = 43200; // 12h
     const DESCRIPTION = 'Returns the 3 latest NASA APOD pictures and explanations';
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas('https://science.nasa.gov/feed/apod-basic/', 3);
     }

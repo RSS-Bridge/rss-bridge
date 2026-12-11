@@ -51,7 +51,7 @@ class TestFaktaBridge extends BridgeAbstract
         return $dateValue ? $dateValue->getTimestamp() : false;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $NEWSURL = self::URI . '/sv';
         $html = getSimpleHTMLDOMCached($NEWSURL, 18000);

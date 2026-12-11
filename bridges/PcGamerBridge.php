@@ -14,7 +14,7 @@ class PcGamerBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOMCached($this->getURI(), 300);
         $stories = $html->find('a.article-link');

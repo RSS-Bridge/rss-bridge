@@ -8,7 +8,7 @@ class TheDriveBridge extends FeedExpander
     const MAINTAINER = 't0stiman';
     const DONATION_URI = 'https://ko-fi.com/tostiman';
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas('https://www.thedrive.com/feed', 20);
     }

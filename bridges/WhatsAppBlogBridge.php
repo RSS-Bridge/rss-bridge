@@ -19,7 +19,7 @@ class WhatsAppBlogBridge extends BridgeAbstract
     ]];
     const CACHE_TIMEOUT = 3600; // 1h
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOMCached('https://blog.whatsapp.com/?lang=' . $this->getInput('language'));
 

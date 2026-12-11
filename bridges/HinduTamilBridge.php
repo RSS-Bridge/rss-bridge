@@ -52,7 +52,7 @@ class HinduTamilBridge extends FeedExpander
         return self::NAME . ($topic ? ' - ' . $topic : '');
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $limit = min(100, $this->getInput('limit'));
         $url = self::FEED_BASE_URL . $this->getInput('topic');

@@ -28,7 +28,7 @@ class GizmodoBridge extends FeedExpander
         return $item;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas(self::URI . '/rss', 20);
     }

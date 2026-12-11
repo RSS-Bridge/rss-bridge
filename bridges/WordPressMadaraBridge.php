@@ -37,7 +37,7 @@ The default URI shows the Madara demo page.';
         return $this->getInput('url') ?? self::URI;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = $this->queryAjaxChapters();
 
@@ -80,7 +80,7 @@ The default URI shows the Madara demo page.';
         }
     }
 
-    protected function parseVolumes($volumes)
+    protected function parseVolumes($volumes): void
     {
         foreach ($volumes->children(-1) as $volume) {
             $volume_name = trim($volume->find('a.has-child', 0)->plaintext);
@@ -88,7 +88,7 @@ The default URI shows the Madara demo page.';
         }
     }
 
-    protected function parseChapterList($chapters, $volume)
+    protected function parseChapterList($chapters, $volume): void
     {
         $mangaInfo = $this->getMangaInfo($this->getInput('url'));
         foreach ($chapters->find('li.wp-manga-chapter') as $chap) {

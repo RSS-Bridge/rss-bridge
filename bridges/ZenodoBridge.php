@@ -8,7 +8,7 @@ class ZenodoBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 10;
     const DESCRIPTION = 'Returns the newest content of Zenodo';
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
 

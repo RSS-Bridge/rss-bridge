@@ -8,7 +8,7 @@ class RoadAndTrackBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 86400; // 24h
     const DESCRIPTION = 'Returns the latest news from Road & Track.';
 
-    public function collectData()
+    public function collectData(): void
     {
         $page = getSimpleHTMLDOM(self::URI);
 

@@ -35,7 +35,7 @@ class FallGuysBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $newsData = self::requestJsonData(self::getURI(), false);
 

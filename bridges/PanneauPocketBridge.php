@@ -26,7 +26,7 @@ class PanneauPocketBridge extends BridgeAbstract
         return $this->cityName !== '' ? $this->cityName : self::NAME;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $citySlug = $this->getInput('city');
         $cityUrl = self::URI . '/ville/' . $citySlug;

@@ -60,7 +60,7 @@ class TriabolosNewsBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $dom = getSimpleHTMLDOMCached($this->getURI(), self::CACHE_TIMEOUT);
         foreach ($dom->find('.blog-listing .blog-item') as $li) {

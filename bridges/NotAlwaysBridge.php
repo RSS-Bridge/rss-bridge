@@ -33,7 +33,7 @@ class NotAlwaysBridge extends BridgeAbstract
         return self::URI . 'favicon_nar.png';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
         foreach ($html->find('.post') as $post) {

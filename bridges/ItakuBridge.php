@@ -185,7 +185,7 @@ class ItakuBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         if ($this->queriedContext === 'Image Search') {
             $opt = [

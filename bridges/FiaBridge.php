@@ -8,7 +8,7 @@ class FiaBridge extends BridgeAbstract
     const PARAMETERS = [];
     const CACHE_TIMEOUT = 900;
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = 'https://www.fia.com/documents/championships/fia-formula-one-world-championship-14/';
         $html = getSimpleHTMLDOM($url);

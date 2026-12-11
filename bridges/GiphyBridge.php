@@ -40,7 +40,7 @@ class GiphyBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    protected function getGiphyItems($entries)
+    protected function getGiphyItems($entries): void
     {
         foreach ($entries as $entry) {
             $createdAt = new \DateTime($entry->import_datetime);
@@ -64,7 +64,7 @@ HTML
         }
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         /**
          * This uses Giphy's own undocumented public prod api key,

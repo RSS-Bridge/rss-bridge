@@ -17,7 +17,7 @@ class HackerNewsUserThreadsBridge extends BridgeAbstract
         ]
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = 'https://news.ycombinator.com/threads?id=' . $this->getInput('user');
         $html = getSimpleHTMLDOM($url);

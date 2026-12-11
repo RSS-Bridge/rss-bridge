@@ -64,7 +64,7 @@ class LeagueOfLegendsNewsBridge extends BridgeAbstract
 
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $siteUrl = $this->getSiteUrl();
         $html = getSimpleHTMLDOM($siteUrl);

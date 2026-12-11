@@ -63,7 +63,7 @@ class VkBridge extends BridgeAbstract
         return null;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         return;
         $text_html = $this->getContents();
@@ -537,7 +537,7 @@ class VkBridge extends BridgeAbstract
         throwServerException('Too many redirects, while retreving content from VK');
     }
 
-    protected function appendVideo($video_title, $video_link, $previewImg, &$content_suffix)
+    protected function appendVideo($video_title, $video_link, $previewImg, &$content_suffix): void
     {
         if (!$video_title) {
             $video_title = '(empty)';

@@ -67,7 +67,7 @@ class ThreadsBridge extends BridgeAbstract
         return $found;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOMCached($this->getURI(), static::CACHE_TIMEOUT);
 

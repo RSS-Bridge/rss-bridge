@@ -15,7 +15,7 @@ class FeedParserTest extends TestCase
         $this->sut = new \FeedParser();
     }
 
-    public function testRss1()
+    public function testRss1(): void
     {
         $xml = <<<XML
         <?xml version="1.0" encoding="utf-8"?> 
@@ -57,7 +57,7 @@ class FeedParserTest extends TestCase
         $this->assertSame([], $item['categories']);
     }
 
-    public function testRss2()
+    public function testRss2(): void
     {
         $xml = <<<XML
         <?xml version="1.0"?>
@@ -99,7 +99,7 @@ class FeedParserTest extends TestCase
         $this->assertSame(['https://example.com/1.png'], $item['enclosures']);
     }
 
-    public function testAtom()
+    public function testAtom(): void
     {
         $xml = <<<XML
         <?xml version="1.0" encoding="UTF-8"?>
@@ -135,7 +135,7 @@ class FeedParserTest extends TestCase
         $this->assertSame('html', $item['content']);
     }
 
-    public function testAppleItunesModule()
+    public function testAppleItunesModule(): void
     {
         $xml = <<<XML
         <?xml version="1.0" encoding="UTF-8"?>
@@ -176,7 +176,7 @@ class FeedParserTest extends TestCase
         $this->assertSame(['duration' => '30:05'], $feed['items'][0]['itunes']);
     }
 
-    public function testYoutubeMediaModule()
+    public function testYoutubeMediaModule(): void
     {
         $xml = <<<XML
         <?xml version="1.0" encoding="UTF-8"?>

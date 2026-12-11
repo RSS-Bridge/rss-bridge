@@ -24,7 +24,7 @@ class SamMobileUpdateBridge extends BridgeAbstract
     ];
     const CACHE_TIMEOUT = 7200; // 2h
 
-    public function collectData()
+    public function collectData(): void
     {
         $model = $this->getInput('model');
         $country = $this->getInput('country');

@@ -355,7 +355,7 @@ class LeBonCoinBridge extends BridgeAbstract
         ];
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = 'https://api.leboncoin.fr/api/adfinder/v1/search';
         $data = $this->buildRequestJson();

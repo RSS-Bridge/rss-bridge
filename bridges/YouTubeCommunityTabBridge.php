@@ -55,7 +55,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
         return null;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         if (is_null($this->getInput('username')) === false) {
             try {

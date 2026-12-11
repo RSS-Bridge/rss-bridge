@@ -35,7 +35,7 @@ class MallTvBridge extends BridgeAbstract
         return strtotime($match[1]);
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->getInput('url');
 

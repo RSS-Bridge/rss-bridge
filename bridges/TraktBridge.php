@@ -31,7 +31,7 @@ class TraktBridge extends BridgeAbstract
         return null;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $username = $this->getInput('username');
         $dom = getSimpleHTMLDOMCached(self::URI . '/users/' . $username . '/history');

@@ -189,7 +189,7 @@ class Vk2Bridge extends BridgeAbstract
         return $items[0]['url'];
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         if ($this->cache->get($this->rateLimitCacheKey)) {
             throwRateLimitException();
@@ -245,7 +245,7 @@ class Vk2Bridge extends BridgeAbstract
         $this->generateFeed($r);
     }
 
-    protected function generateFeed($r)
+    protected function generateFeed($r): void
     {
         $ownerId = 0;
 

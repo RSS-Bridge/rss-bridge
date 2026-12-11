@@ -26,7 +26,7 @@ class WorldbankBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $apiUrl = 'https://search.worldbank.org/api/v2/news?format=json&rows='
             . min(100, $this->getInput('limit'))

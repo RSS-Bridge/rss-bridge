@@ -6,7 +6,7 @@ class RibatejanaBridge extends BarraqueiroBridgeAbstract
     const URI = 'https://ribatejana.pt/';
     const DESCRIPTION = 'Ribatejana - Informação ao Público';
 
-    public function collectData()
+    public function collectData(): void
     {
         parent::collectDataBarraqueiro(self::URI, self::URI . '/ribatejana/Ribatejana');
     }

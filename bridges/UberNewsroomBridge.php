@@ -127,7 +127,7 @@ class UberNewsroomBridge extends BridgeAbstract
 
     private $regionName = '';
 
-    public function collectData()
+    public function collectData(): void
     {
         $json = getContents(self::URI_API_DATA . $this->getInput('region'));
         $data = json_decode($json);

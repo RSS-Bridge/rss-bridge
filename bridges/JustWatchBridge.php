@@ -153,7 +153,7 @@ class JustWatchBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $basehtml = getSimpleHTMLDOM($this->getURI());
         $basehtml = defaultLinkTo($basehtml, self::URI);

@@ -19,7 +19,7 @@ final class ParlerBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $user = trim($this->getInput('user'));
         if (preg_match('#^https?://parler\.com/(\w+)#i', $user, $m)) {

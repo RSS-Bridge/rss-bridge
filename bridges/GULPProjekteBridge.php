@@ -30,7 +30,7 @@ class GULPProjekteBridge extends WebDriverAbstract
      * @throws Facebook\WebDriver\Exception\NoSuchElementException
      * @throws Facebook\WebDriver\Exception\TimeoutException
      */
-    protected function clickAwayCookieBanner()
+    protected function clickAwayCookieBanner(): void
     {
         $this->getDriver()->wait()->until(WebDriverExpectedCondition::visibilityOfElementLocated(WebDriverBy::id('onetrust-reject-all-handler')));
         $buttonRejectCookies = $this->getDriver()->findElement(WebDriverBy::id('onetrust-reject-all-handler'));
@@ -42,7 +42,7 @@ class GULPProjekteBridge extends WebDriverAbstract
      * @throws Facebook\WebDriver\Exception\NoSuchElementException
      * @throws Facebook\WebDriver\Exception\TimeoutException
      */
-    protected function clickNextPage()
+    protected function clickNextPage(): void
     {
         $nextPage = $this->getDriver()->findElement(WebDriverBy::xpath('//app-linkable-paginator//li[@id="next-page"]/a'));
         $href = $nextPage->getAttribute('href');
@@ -118,7 +118,7 @@ class GULPProjekteBridge extends WebDriverAbstract
      * @throws Facebook\WebDriver\Exception\NoSuchElementException
      * @throws Facebook\WebDriver\Exception\TimeoutException
      */
-    public function collectData()
+    public function collectData(): void
     {
         parent::collectData();
 

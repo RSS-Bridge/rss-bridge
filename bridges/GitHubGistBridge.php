@@ -39,7 +39,7 @@ class GitHubGistBridge extends BridgeAbstract
         return $this->filename ? $this->filename . ' - ' . static::NAME : static::NAME;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(
             $this->getURI(),

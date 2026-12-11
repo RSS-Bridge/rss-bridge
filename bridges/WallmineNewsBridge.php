@@ -10,7 +10,7 @@ class WallmineNewsBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 900; // 15 mins
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI() . '/news/');
 

@@ -13,7 +13,7 @@ final class UsenixBridge extends BridgeAbstract
         ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         if ($this->queriedContext === 'USENIX ;login:') {
             $this->collectLoginOnlineItems();

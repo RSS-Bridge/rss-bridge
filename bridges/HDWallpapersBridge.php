@@ -25,7 +25,7 @@ class HDWallpapersBridge extends BridgeAbstract
         ]
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $category = $this->getInput('c');
         if (strrpos($category, 'wallpapers') !== strlen($category) - strlen('wallpapers')) {

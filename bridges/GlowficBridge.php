@@ -25,7 +25,7 @@ class GlowficBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->getAPIURI();
 

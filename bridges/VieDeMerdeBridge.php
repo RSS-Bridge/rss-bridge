@@ -16,7 +16,7 @@ class VieDeMerdeBridge extends BridgeAbstract
             ]
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $limit = $this->getInput('item_limit');
 

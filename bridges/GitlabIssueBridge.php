@@ -100,7 +100,7 @@ class GitlabIssueBridge extends BridgeAbstract
         return 'https://' . $this->getInput('h') . '/favicon.ico';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         switch ($this->queriedContext) {
             case 'Issue comments':

@@ -80,7 +80,7 @@ class BugzillaBridge extends BridgeAbstract
         }
     }
 
-    protected function getTitle($url)
+    protected function getTitle($url): void
     {
         // Only request the summary for a faster request
         $json = self::getJSON($url . '?include_fields=summary');
@@ -90,7 +90,7 @@ class BugzillaBridge extends BridgeAbstract
                      substr($this->instance, 8);
     }
 
-    protected function collectComments($url)
+    protected function collectComments($url): void
     {
         $json = self::getJSON($url);
 
@@ -123,7 +123,7 @@ class BugzillaBridge extends BridgeAbstract
         }
     }
 
-    protected function collectUpdates($url)
+    protected function collectUpdates($url): void
     {
         $json = self::getJSON($url);
 

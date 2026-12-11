@@ -7,7 +7,7 @@ class TheHackerNewsBridge extends BridgeAbstract
     const URI = 'https://thehackernews.com/';
     const DESCRIPTION = 'Cyber Security, Hacking, Technology News.';
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
         $html = convertLazyLoading($html);

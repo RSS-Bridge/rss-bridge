@@ -101,7 +101,7 @@ class ThePirateBayBridge extends BridgeAbstract
         '699' => 'Other',
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $keywords = explode(';', $this->getInput('q'));
 

@@ -8,7 +8,7 @@ class VarietyBridge extends FeedExpander
     const CACHE_TIMEOUT = 3600;
     const DESCRIPTION = 'RSS feed for Variety';
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas('https://feeds.feedburner.com/variety/headlines', 15);
     }

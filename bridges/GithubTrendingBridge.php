@@ -593,7 +593,7 @@ class GithubTrendingBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->constructUrl();
         $html = getSimpleHTMLDOM($url);

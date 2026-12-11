@@ -21,7 +21,7 @@ class FeedReducerBridge extends FeedExpander
     ]];
     const CACHE_TIMEOUT = 3600;
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->getInput('url');
         if (preg_match('#^http(s?)://#i', $url)) {

@@ -36,7 +36,7 @@ class YandexZenBridge extends BridgeAbstract
     private $channelRealName;  # as shown in the webpage, not in the URL
 
 
-    public function collectData()
+    public function collectData(): void
     {
         $channelURL = $this->getInput('channelURL');
 

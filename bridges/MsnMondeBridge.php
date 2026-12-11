@@ -20,7 +20,7 @@ class MsnMondeBridge extends FeedExpander
         return self::URI;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas(self::FEED_URL, 10);
     }

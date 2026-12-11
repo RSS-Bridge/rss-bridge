@@ -17,7 +17,7 @@ class ViadeoCompanyBridge extends BridgeAbstract
         ]
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         // Redirects to https://emploi.lefigaro.fr/recherche/entreprises
         $url = sprintf('%sfr/company/%s', self::URI, $this->getInput('c'));

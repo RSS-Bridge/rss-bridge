@@ -28,7 +28,7 @@ class TebeoBridge extends FeedExpander
         return self::URI . 'images/header_logo.png';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = self::URI . '/le-replay/' . $this->getInput('cat');
         $html = getSimpleHTMLDOM($url);

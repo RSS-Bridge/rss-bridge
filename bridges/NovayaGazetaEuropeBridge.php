@@ -30,7 +30,7 @@ class NovayaGazetaEuropeBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = 'https://novayagazeta.eu/api/v1/get/main';
         if ($this->getInput('language') != 'ru') {

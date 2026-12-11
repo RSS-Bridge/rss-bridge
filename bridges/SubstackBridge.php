@@ -26,7 +26,7 @@ class SubstackBridge extends FeedExpander
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $headers = [];
         if ($this->getOption('sid')) {

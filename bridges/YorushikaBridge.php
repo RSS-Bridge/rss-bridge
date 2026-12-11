@@ -39,7 +39,7 @@ class YorushikaBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         switch ($this->getInput('lang')) {
             case 'en':

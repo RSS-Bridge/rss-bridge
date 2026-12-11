@@ -8,7 +8,7 @@ use PHPUnit\Framework\TestCase;
 
 class YouTubeFeedExpanderBridgeTest extends TestCase
 {
-    public function testParseItem()
+    public function testParseItem(): void
     {
         $bridge = new \YouTubeFeedExpanderBridge(new \ArrayCache(), new \NullLogger());
         $bridge->setInput(['channel' => 'UCtest']);
@@ -31,7 +31,7 @@ class YouTubeFeedExpanderBridgeTest extends TestCase
         $this->assertArrayNotHasKey('media', $result);
     }
 
-    public function testHideShorts()
+    public function testHideShorts(): void
     {
         $bridge = new \YouTubeFeedExpanderBridge(new \ArrayCache(), new \NullLogger());
         $bridge->setInput(['channel' => 'UCtest', 'hideshorts' => 'on']);
@@ -56,7 +56,7 @@ class YouTubeFeedExpanderBridgeTest extends TestCase
         $this->assertNotNull($method->invoke($bridge, $regularItem));
     }
 
-    public function testEmbedUrl()
+    public function testEmbedUrl(): void
     {
         $method = new \ReflectionMethod(\YouTubeFeedExpanderBridge::class, 'parseItem');
         $method->setAccessible(true);
@@ -79,7 +79,7 @@ class YouTubeFeedExpanderBridgeTest extends TestCase
         $this->assertSame('https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ', $result['uri']);
     }
 
-    public function testGetIconFallback()
+    public function testGetIconFallback(): void
     {
         $bridge = new \YouTubeFeedExpanderBridge(new \ArrayCache(), new \NullLogger());
         $this->assertSame('https://www.youtube.com/favicon.ico', $bridge->getIcon());

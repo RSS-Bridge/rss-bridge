@@ -9,7 +9,7 @@ class RainLoopBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 21600; //6h
     const DESCRIPTION = 'RainLoop\'s changelog';
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
 

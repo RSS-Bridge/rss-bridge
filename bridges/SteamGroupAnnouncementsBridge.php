@@ -17,7 +17,7 @@ class SteamGroupAnnouncementsBridge extends FeedExpander
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $uri = self::URI . 'groups/' . $this->getInput('g') . '/rss';
         $this->collectExpandableDatas($uri, 10);

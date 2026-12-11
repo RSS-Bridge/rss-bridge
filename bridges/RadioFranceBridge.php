@@ -52,7 +52,7 @@ class RadioFranceBridge extends BridgeAbstract
         return $this->getDomain() . '/' . $this->getInput('page');
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
 

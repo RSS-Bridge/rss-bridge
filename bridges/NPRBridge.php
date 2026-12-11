@@ -166,7 +166,7 @@ class NPRBridge extends FeedExpander
         return 'https://media.npr.org/chrome/favicon/favicon.ico';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = 'https://feeds.npr.org/' . $this->getInput('section') . '/rss.xml';
         $this->collectExpandableDatas($url, 10);

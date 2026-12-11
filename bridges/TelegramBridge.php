@@ -43,7 +43,7 @@ class TelegramBridge extends BridgeAbstract
 
     private const BACKGROUND_IMAGE_REGEX = "/background-image:url\('(.*)'\)/";
 
-    public function collectData()
+    public function collectData(): void
     {
         $pages = 0;
         $url = 'https://t.me/s/' . $this->normalizeUsername();

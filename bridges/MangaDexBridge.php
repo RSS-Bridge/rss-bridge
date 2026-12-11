@@ -192,7 +192,7 @@ class MangaDexBridge extends BridgeAbstract
         }
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $api_uri = $this->getAPI();
         $header = array_merge(self::HEADERS, [
@@ -215,7 +215,7 @@ class MangaDexBridge extends BridgeAbstract
         }
     }
 
-    protected function getChapters($content)
+    protected function getChapters($content): void
     {
         foreach ($content as $chapter) {
             $item = [];

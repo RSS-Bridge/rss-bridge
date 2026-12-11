@@ -21,7 +21,7 @@ class PlantUMLReleasesBridge extends BridgeAbstract
         return self::URI;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = defaultLinkTo(getSimpleHTMLDOM($this->getURI()), self::URI);
 

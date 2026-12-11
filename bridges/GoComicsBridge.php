@@ -30,7 +30,7 @@ class GoComicsBridge extends BridgeAbstract
         ]
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $link = $this->getURI();
         $header = [

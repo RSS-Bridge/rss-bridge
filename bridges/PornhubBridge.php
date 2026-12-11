@@ -50,7 +50,7 @@ class PornhubBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $uri = 'https://www.pornhub.com/' . $this->getInput('type') . '/';
         switch ($this->getInput('type')) {   // select proper permalink format per user type...

@@ -15,7 +15,7 @@ class GrandComicsDatabaseBridge extends BridgeAbstract
         ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = self::URI . 'series/' . $this->getInput('series') . '/details/timeline/';
         $html = getSimpleHTMLDOM($url);

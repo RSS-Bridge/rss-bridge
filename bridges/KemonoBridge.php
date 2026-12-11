@@ -63,7 +63,7 @@ class KemonoBridge extends BridgeAbstract
         return Json::decode($api_response);
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $user = '/user/' . $this->getInput('user');
         $profile = $this->getJson("$user/profile");

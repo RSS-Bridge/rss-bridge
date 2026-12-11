@@ -11,7 +11,7 @@ class HytaleBridge extends BridgeAbstract
     const _DESCRIPTION_ELEMENT = 'span.line-clamp-4';
     const _AUTHOR_ELEMENT = 'span.text-right';
 
-    public function collectData()
+    public function collectData(): void
     {
         $siteDOM = getSimpleHTMLDOM(self::URI);
         $articlesContainer = $siteDOM->find('div.' . self::_CLASS_WITH_ARTICLES, 0);

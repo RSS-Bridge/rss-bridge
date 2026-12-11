@@ -19,7 +19,7 @@ class QwenBlogBridge extends FeedExpander
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas(self::URI . 'index.xml', $this->getInput('limit'));
     }

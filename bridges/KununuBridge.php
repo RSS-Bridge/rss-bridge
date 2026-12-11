@@ -72,7 +72,7 @@ class KununuBridge extends BridgeAbstract
         return 'https://www.kununu.com/favicon-196x196.png';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         // Load page
         $json = json_decode(getContents($this->getAPI()), true);

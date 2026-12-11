@@ -130,7 +130,7 @@ class NineGagBridge extends BridgeAbstract
 
     protected $p;
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = sprintf(
             '%sv1/group-posts/group/%s/type/%s?',

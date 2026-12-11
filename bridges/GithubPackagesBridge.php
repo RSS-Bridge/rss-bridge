@@ -65,7 +65,7 @@ class GithubPackagesBridge extends BridgeAbstract
         return $this->getUri();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         /*
           Use helper function defaultLinkTo to replace all relative URLs to absolute URLs.

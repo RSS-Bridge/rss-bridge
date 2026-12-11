@@ -8,7 +8,7 @@ class N26Bridge extends BridgeAbstract
     const CACHE_TIMEOUT = 1800;
     const DESCRIPTION = 'Returns recent blog posts from N26.';
 
-    public function collectData()
+    public function collectData(): void
     {
         $limit = 5;
         $url = 'https://n26.com/en-eu/blog/all';

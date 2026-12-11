@@ -22,7 +22,7 @@ class ProjectMuseBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $journalId = $this->getInput('journal');
         $url = self::URI . '/journal/' . $journalId;

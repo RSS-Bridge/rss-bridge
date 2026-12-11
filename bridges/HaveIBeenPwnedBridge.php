@@ -36,7 +36,7 @@ class HaveIBeenPwnedBridge extends BridgeAbstract
 
     private $breaches = [];
 
-    public function collectData()
+    public function collectData(): void
     {
         $data = json_decode(getContents(self::API_URI . '/breaches'), true);
 

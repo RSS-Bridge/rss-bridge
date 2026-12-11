@@ -45,7 +45,7 @@ class TwitchBridge extends BridgeAbstract
         'premiere_upload' => 'PREMIERE_UPLOAD'
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $query = <<<'EOD'
 query VODList($channel: String!, $types: [BroadcastType!]) {

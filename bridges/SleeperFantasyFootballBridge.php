@@ -10,7 +10,7 @@ class SleeperFantasyFootballBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 3600; // 1 hour
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOMCached(self::URI, self::CACHE_TIMEOUT);
         foreach ($html->find('div.content > div.latest-topics > a') as $a) {

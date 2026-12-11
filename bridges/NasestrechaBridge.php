@@ -26,7 +26,7 @@ class NasestrechaBridge extends BridgeAbstract
      * resolves relative links within the content, and then delegates the data
      * extraction to the appropriate method (currently only `collectNews`).
      */
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
 
@@ -123,7 +123,7 @@ class NasestrechaBridge extends BridgeAbstract
      * @param object $html The HTML object.
      * @return void
      */
-    private function collectNews($html)
+    private function collectNews($html): void
     {
         // Check if page contains articles
         $articles = $html->find('.post')

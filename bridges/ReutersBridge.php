@@ -143,7 +143,7 @@ class ReutersBridge extends BridgeAbstract
         'wire'
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $endpoint = $this->getSectionEndpoint();
         $url = $this->getAPIURL($endpoint, 'section');

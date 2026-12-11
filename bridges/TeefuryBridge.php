@@ -10,7 +10,7 @@ class TeefuryBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 60 * 60 * 3; // 3 hours
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
         $html = defaultLinkTo($html, self::URI);

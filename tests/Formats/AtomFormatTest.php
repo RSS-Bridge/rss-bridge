@@ -19,7 +19,7 @@ class AtomFormatTest extends BaseFormatTest
      * @dataProvider sampleProvider
      * @runInSeparateProcess
      */
-    public function testOutput(string $name, string $path)
+    public function testOutput(string $name, string $path): void
     {
         $data = $this->formatData('Atom', $this->loadSample($path));
         $this->assertNotFalse(simplexml_load_string($data));

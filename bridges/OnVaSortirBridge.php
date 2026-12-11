@@ -117,7 +117,7 @@ class OnVaSortirBridge extends FeedExpander
             ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = 'https://' . $this->getInput('city') . '.onvasortir.com/rss.php';
         $this->collectExpandableDatas($url);

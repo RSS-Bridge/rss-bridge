@@ -53,7 +53,7 @@ class TheBellBridge extends BridgeAbstract
         return self::NAME;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $limit = (int) $this->getInput('limit');
 

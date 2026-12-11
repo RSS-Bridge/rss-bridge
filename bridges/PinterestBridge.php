@@ -27,7 +27,7 @@ class PinterestBridge extends FeedExpander
         return 'https://s.pinimg.com/webapp/style/images/favicon-9f8f9adf.png';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas($this->getURI() . '.rss');
         $this->fixLowRes();

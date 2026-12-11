@@ -8,7 +8,7 @@ class GatesNotesBridge extends BridgeAbstract
     const DESCRIPTION = 'Returns the newest articles.';
     const CACHE_TIMEOUT = 21600; // 6h
 
-    public function collectData()
+    public function collectData(): void
     {
         $params = [
             'validYearsString' => 'all',

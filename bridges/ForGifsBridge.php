@@ -7,7 +7,7 @@ class ForGifsBridge extends FeedExpander
     const URI = 'https://forgifs.com';
     const DESCRIPTION = 'Returns the forgifs feed with actual gifs instead of images';
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas('https://forgifs.com/gallery/srss/7');
     }

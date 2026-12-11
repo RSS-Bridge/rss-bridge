@@ -20,7 +20,7 @@ class OllamaBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI . '/blog/');
         $limit = $this->getInput('limit');

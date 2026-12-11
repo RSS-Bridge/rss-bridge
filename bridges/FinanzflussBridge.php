@@ -9,7 +9,7 @@ class FinanzflussBridge extends BridgeAbstract
     const DESCRIPTION = 'Feed for finanzfluss';
     const LIMIT = 10;
 
-    public function collectData()
+    public function collectData(): void
     {
         $baseurl = 'https://www.finanzfluss.de';
         $dom = getSimpleHTMLDOM('https://www.finanzfluss.de/blog');

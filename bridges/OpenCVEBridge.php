@@ -112,7 +112,7 @@ class OpenCVEBridge extends BridgeAbstract
         }
     </style>';
 
-    public function collectData()
+    public function collectData(): void
     {
         $creds = $this->getInput('login') . ':' . $this->getInput('password');
         $authHeader = 'Authorization: Basic ' . base64_encode($creds);

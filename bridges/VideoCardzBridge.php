@@ -40,7 +40,7 @@ class VideoCardzBridge extends BridgeAbstract
         return self::URI . $this->getInput('feed');
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = sprintf('https://videocardz.com/%s', $this->getInput('feed'));
         $dom = getSimpleHTMLDOM($url);

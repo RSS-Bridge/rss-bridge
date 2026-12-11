@@ -17,7 +17,7 @@ class OglafBridge extends FeedExpander
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = self::URI . 'feeds/rss/';
         $limit = min(20, $this->getInput('limit'));

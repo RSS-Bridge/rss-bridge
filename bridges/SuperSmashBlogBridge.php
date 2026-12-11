@@ -8,7 +8,7 @@ class SuperSmashBlogBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 7200; // 2h
     const DESCRIPTION = 'Latest articles from the Super Smash Blog blog';
 
-    public function collectData()
+    public function collectData(): void
     {
         $dlUrl = 'https://www.smashbros.com/data/bs/en_US/json/en_US.json';
 

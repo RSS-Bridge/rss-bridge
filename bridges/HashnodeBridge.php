@@ -9,7 +9,7 @@ class HashnodeBridge extends BridgeAbstract
     const DESCRIPTION = 'See trending or latest posts in Hashnode community.';
     const LATEST_POSTS = 'https://hashnode.com/api/stories/recent?page=';
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->items = [];
         for ($i = 0; $i < 5; $i++) {

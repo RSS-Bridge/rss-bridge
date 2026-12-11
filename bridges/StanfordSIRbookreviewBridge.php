@@ -19,7 +19,7 @@ class StanfordSIRbookreviewBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         switch ($this->getInput('style')) {
             case 'reviews':

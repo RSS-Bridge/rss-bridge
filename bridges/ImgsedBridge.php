@@ -43,7 +43,7 @@ class ImgsedBridge extends BridgeAbstract
         'https://www.imgsed.com/instagram/' => ['context' => 'Username', 'u' => 'instagram', 'post' => 'on', 'story' => 'on', 'tagged' => 'on'],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $username = $this->getInput('u');
         try {

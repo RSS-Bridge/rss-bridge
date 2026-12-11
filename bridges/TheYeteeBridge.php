@@ -8,7 +8,7 @@ class TheYeteeBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 14400; // 4 h
     const DESCRIPTION = 'Fetch daily shirts from The Yetee';
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
 

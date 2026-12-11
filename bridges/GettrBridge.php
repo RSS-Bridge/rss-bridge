@@ -25,7 +25,7 @@ class GettrBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $user = $this->getInput('user');
         $api = sprintf(

@@ -12,7 +12,7 @@ class InternationalInstituteForStrategicStudiesBridge extends BridgeAbstract
     const TEMPLATE_ID = ['BlogArticlePage', 'BlogPage'];
     const COMPONENT_ID = '9b0c6919-c78b-4910-9be9-d73e6ee40e50';
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = 'https://www.iiss.org/api/filteredlist/filter';
         $opts = [

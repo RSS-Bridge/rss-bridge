@@ -54,7 +54,7 @@ class PicalaBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $fullhtml = getSimpleHTMLDOM($this->getURI());
         foreach ($fullhtml->find('.list-container-category a') as $article) {

@@ -20,7 +20,7 @@ class LfcPlBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $dom = getSimpleHTMLDOM(self::URI . '/Archiwum/' . date('Y') . date('m'));
 

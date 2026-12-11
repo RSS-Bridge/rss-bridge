@@ -30,7 +30,7 @@ class SamsungMobileChangelogBridge extends BridgeAbstract
     const STR_SECURITY_PATCH_LEVEL = 'Security patch level';
 
 
-    public function collectData()
+    public function collectData(): void
     {
         $URL = $this->getURI();
 

@@ -61,7 +61,7 @@ class NextInkBridge extends FeedExpander
         'limit' => self::LIMIT,
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $limit = $this->getInput('limit') ?? 10;
 
@@ -86,7 +86,7 @@ class NextInkBridge extends FeedExpander
         }
     }
 
-    protected function collectArticlesFromHtmlListing($url, $limit)
+    protected function collectArticlesFromHtmlListing($url, $limit): void
     {
         $html = getSimpleHTMLDOM($url);
         $html = convertLazyLoading($html);
