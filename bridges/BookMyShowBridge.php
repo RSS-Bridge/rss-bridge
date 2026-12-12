@@ -1141,7 +1141,6 @@ class BookMyShowBridge extends BridgeAbstract
 
     /**
      * Given an event array, generates corresponding HTML entry
-     * @param  array $event
      * @see https://gist.github.com/captn3m0/6dbd539ca67579d22d6f90fab710ccd2 Sample JSON data for various events
      */
     private function generateEventHtml(array $event, string $category): string
