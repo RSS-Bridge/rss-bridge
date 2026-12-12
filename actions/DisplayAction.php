@@ -50,17 +50,13 @@ class DisplayAction implements ActionInterface
         $cacheKey = 'http_' . json_encode($request->toArray());
 
         $bridge = $this->bridgeFactory->create($bridgeClassName);
-
+        $timeout = Configuration::getConfig('cache', 'custom_timeout') ? $request->get('_cache_timeout') : null;
+        $customTimeout = $timeout !== null ? (int) $timeout : null;
+        $bridge->setCustomCacheTimeout($customTimeout);
         $response = $this->createResponse($request, $bridge, $format);
 
         if ($response->getCode() === 200) {
-            $ttl = $request->get('_cache_timeout');
-            if (Configuration::getConfig('cache', 'custom_timeout') && isset($ttl)) {
-                $ttl = (int) $ttl;
-            } else {
-                $ttl = $bridge->getCacheTimeout();
-            }
-            $this->cache->set($cacheKey, $response, $ttl);
+            $this->cache->set($cacheKey, $response, $customTimeout ?? $bridge->getCacheTimeout());
         }
 
         return $response;

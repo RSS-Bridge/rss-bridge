@@ -152,7 +152,7 @@ class CssSelectorBridge extends BridgeAbstract
     protected function getPageTitle($page)
     {
         if (is_string($page)) {
-            $page = getSimpleHTMLDOMCached($page);
+            $page = $this->getCachedPage($page);
         }
         return html_entity_decode($page->find('title', 0)->plaintext);
     }
@@ -274,7 +274,7 @@ class CssSelectorBridge extends BridgeAbstract
             throwClientException('Please specify a content selector');
         }
 
-        $entry_html = getSimpleHTMLDOMCached($entry_url);
+        $entry_html = $this->getCachedPage($entry_url);
         $item = html_find_seo_metadata($entry_html);
 
         if (empty($item['uri'])) {
@@ -304,5 +304,25 @@ class CssSelectorBridge extends BridgeAbstract
         }
 
         return $item;
+    }
+
+    private function getCachedPage(string $url): \simple_html_dom
+    {
+        $timeout = $this->customCacheTimeout;
+        if ($timeout === null) {
+            return getSimpleHTMLDOMCached($url);
+        }
+        if ($timeout <= 0) {
+            return getSimpleHTMLDOM($url);
+        }
+
+        // Keep pages with different lifetimes from sharing a cache entry.
+        $key = sprintf('page_%d_%s', $timeout, $url);
+        $html = $this->loadCacheValue($key);
+        if ($html === null) {
+            $html = getContents($url);
+            $this->saveCacheValue($key, $html, $timeout);
+        }
+        return str_get_html($html);
     }
 }
