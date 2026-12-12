@@ -26,6 +26,7 @@ use Rector\TypeDeclaration\Rector\ClassMethod\AddParamFromDimFetchKeyUseRector;
 use Rector\TypeDeclaration\Rector\ClassLike\AddVoidReturnTypeWhereNoReturnRector;
 use Rector\TypeDeclaration\Rector\Class_\ReturnTypeFromStrictTernaryRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromReturnDirectArrayRector;
+use Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromStrictNativeCallRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromStrictNewArrayRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\StrictArrayParamDimFetchRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\StringReturnTypeFromStrictStringReturnsRector;
@@ -61,6 +62,7 @@ return RectorConfig::configure()
 
         // base classes custom bridges and formats extend
         AddVoidReturnTypeWhereNoReturnRector::class => [__DIR__ . '/lib', ...$baseBridges],
+        ReturnTypeFromStrictNativeCallRector::class => $baseBridges,
         ReturnTypeFromStrictNewArrayRector::class => $baseBridges,
         ReturnTypeFromStrictTernaryRector::class => $baseBridges,
         StringReturnTypeFromStrictStringReturnsRector::class => $baseBridges,
