@@ -87,8 +87,6 @@ class SamsungMobileChangelogBridge extends BridgeAbstract
             }
             $item['content'] .= $element;
             $this->items[] = $item;
-            // break;
-            continue;
         }
     }
 
