@@ -35,7 +35,7 @@ class SteamCommunityBridge extends BridgeAbstract
         return self::URI . '/favicon.ico';
     }
 
-    protected function getMainPage()
+    protected function getMainPage(): \simple_html_dom
     {
         return getSimpleHTMLDOM($this->getURI());
     }
