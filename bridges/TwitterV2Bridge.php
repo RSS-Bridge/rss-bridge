@@ -592,7 +592,7 @@ EXTERNAL;
      * @param $tweetText string current Tweet text
      * @return string modified tweet text
      */
-    private function replaceTweetURLs($tweetObject, string $tweetText)
+    private function replaceTweetURLs($tweetObject, string $tweetText): ?string
     {
         $foundUrls = false;
         // Rewrite URL links, based on URL list in tweet object
