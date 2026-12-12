@@ -291,7 +291,7 @@ class OpenCVEBridge extends BridgeAbstract
         return '<div class="labels-row">' . $cvss4 . $cvss31 . $cvss3 . $cvss2 . '</div>';
     }
 
-    private function formatCVSSLabel($score, $version, $critical_thr, $high_thr, $medium_thr)
+    private function formatCVSSLabel($score, $version, $critical_thr, $high_thr, $medium_thr): string
     {
         $text = 'n/a';
         $class = 'cvss-na-color';
@@ -312,8 +312,7 @@ class OpenCVEBridge extends BridgeAbstract
             }
             $text = sprintf('[%s] %.1f', $importance, $score);
         }
-        $item = "<div>CVSS {$version}: </div><div class=\"label {$class}\">{$text}</div>";
-        return $item;
+        return "<div>CVSS {$version}: </div><div class=\"label {$class}\">{$text}</div>";
     }
 
     private function getLinks($id): string
@@ -367,7 +366,7 @@ class OpenCVEBridge extends BridgeAbstract
         $data->integrityImpact = $readableNames['I'][$vectorComponents['I']] ?? 'Unknown';
         $data->availabilityImpact = $readableNames['A'][$vectorComponents['A']] ?? 'Unknown';
 
-        $html = '<div class="cvss-table">
+        return '<div class="cvss-table">
               <h3>CVSS v3 details</h3>
               <table>
                 <tr>
@@ -388,8 +387,6 @@ class OpenCVEBridge extends BridgeAbstract
                 </tr>
               </table>
             </div>';
-
-        return $html;
     }
 
     private function cvssV2VectorToTable($cvssVector)
@@ -449,7 +446,7 @@ class OpenCVEBridge extends BridgeAbstract
         $v2->impactScore = $impact;
         $v2->exploitabilityScore = $exploitability;
 
-        $html = '<div class="cvss-table">
+        return '<div class="cvss-table">
               <h3>CVSS v2 details</h3>
               <table>
                 <tr>
@@ -470,8 +467,6 @@ class OpenCVEBridge extends BridgeAbstract
                 </tr>
               </table>
             </div>';
-
-        return $html;
     }
 
     private function cvssV4VectorToTable($cvssVector)
@@ -517,7 +512,7 @@ class OpenCVEBridge extends BridgeAbstract
         $data->integrityImpactS = $readableNames['SI'][$vectorComponents['SI']] ?? 'Unknown';
         $data->availabilityImpactS = $readableNames['SA'][$vectorComponents['SA']] ?? 'Unknown';
 
-        $html = '<div class="cvss-table">
+        return '<div class="cvss-table">
               <h3>CVSS v4.0 details</h3>
               <table>
                 <tr>
@@ -546,8 +541,6 @@ class OpenCVEBridge extends BridgeAbstract
                 </tr>
               </table>
             </div>';
-
-        return $html;
     }
 
 

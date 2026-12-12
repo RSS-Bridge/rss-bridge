@@ -15,7 +15,7 @@ class VproTegenlichtBridge extends BridgeAbstract
 
     public function collectData(): void
     {
-        $url = sprintf('https://www.vpro.nl/programmas/tegenlicht/lees/artikelen.html');
+        $url = 'https://www.vpro.nl/programmas/tegenlicht/lees/artikelen.html';
         $dom = getSimpleHTMLDOM($url);
         $dom = $dom->find('ul#browsable-news-overview', 0);
         $dom = defaultLinkTo($dom, $this->getURI());

@@ -266,8 +266,6 @@ EOL,
             $uri = urldecode($uri);
         }
 
-        $uri = str_replace('|', '%7C', $uri);
-
-        return $uri;
+        return str_replace('|', '%7C', $uri);
     }
 }

@@ -2,21 +2,17 @@
 
 declare(strict_types=1);
 
+use Rector\CodeQuality\Rector\FunctionLike\SimplifyUselessVariableRector;
 use Rector\Config\RectorConfig;
-use Rector\DeadCode\Rector\Array_\RemoveDuplicatedArrayKeyRector;
 use Rector\DeadCode\Rector\Assign\RemoveDoubleAssignRector;
 use Rector\DeadCode\Rector\Assign\RemoveUnusedVariableAssignRector;
-use Rector\DeadCode\Rector\Class_\RemoveParentDelegatingClassMethodRector;
+use Rector\DeadCode\Rector\Block\ReplaceBlockToItsStmtsRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodParameterRector;
-use Rector\DeadCode\Rector\Concat\RemoveConcatAutocastRector;
-use Rector\DeadCode\Rector\Foreach_\RemoveUnusedForeachKeyRector;
-use Rector\DeadCode\Rector\If_\RemoveAlwaysTrueIfConditionRector;
+use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodRector;
+use Rector\DeadCode\Rector\ClassMethod\RemoveUselessReturnTagRector;
+use Rector\DeadCode\Rector\Expression\SimplifyMirrorAssignRector;
 use Rector\DeadCode\Rector\If_\RemoveOverriddenAssignBeforeIfElseRector;
-use Rector\DeadCode\Rector\Plus\RemoveDeadZeroAndOneOperationRector;
-use Rector\DeadCode\Rector\Property\RemoveUnusedPrivatePropertyRector;
-use Rector\DeadCode\Rector\PropertyProperty\RemoveNullPropertyInitializationRector;
 use Rector\DeadCode\Rector\Stmt\RemoveUnreachableStatementRector;
-use Rector\DeadCode\Rector\Switch_\RemoveDuplicatedCaseInSwitchRector;
 use Rector\Php56\Rector\FuncCall\PowToExpRector;
 use Rector\Php70\Rector\StmtsAwareInterface\IfIssetToCoalescingRector;
 use Rector\Php70\Rector\Ternary\TernaryToNullCoalescingRector;
@@ -71,6 +67,7 @@ return RectorConfig::configure()
         ],
         // keep assigns that carry a comment
         RemoveUnusedVariableAssignRector::class => [
+            __DIR__ . '/bridges/AuctionetBridge.php',
             __DIR__ . '/bridges/TwitterV2Bridge.php',
             __DIR__ . '/lib/TwitterClient.php',
         ],
@@ -85,10 +82,26 @@ return RectorConfig::configure()
         RemoveOverriddenAssignBeforeIfElseRector::class => [
             __DIR__ . '/bridges/ReutersBridge.php',
         ],
+        // keep the commented code
+        ReplaceBlockToItsStmtsRector::class => [
+            __DIR__ . '/bridges/AuctionetBridge.php',
+        ],
+        SimplifyMirrorAssignRector::class => [
+            __DIR__ . '/bridges/KernelBugTrackerBridge.php',
+        ],
+        // handled in own pull-requests
+        RemoveUnusedPrivateMethodRector::class,
+        RemoveUselessReturnTagRector::class,
+        SimplifyUselessVariableRector::class => [
+            __DIR__ . '/bridges/MarktplaatsBridge.php',
+            __DIR__ . '/bridges/ReporterreBridge.php',
+            __DIR__ . '/lib/TwitterClient.php',
+        ],
         ReturnTypeFromReturnDirectArrayRector::class => [
             __DIR__ . '/lib',
         ],
     ])
+    ->withPreparedSets(deadCode: true)
     ->withBootstrapFiles([__DIR__ . '/lib/bootstrap.php'])
     ->withRules([
         // types
@@ -112,20 +125,4 @@ return RectorConfig::configure()
         IfIssetToCoalescingRector::class,
         ListToArrayDestructRector::class,
         PowToExpRector::class,
-
-        // dead code
-        RemoveUnusedForeachKeyRector::class,
-        RemoveUnusedVariableAssignRector::class,
-        RemoveDuplicatedCaseInSwitchRector::class,
-        RemoveAlwaysTrueIfConditionRector::class,
-        RemoveUnreachableStatementRector::class,
-        RemoveNullPropertyInitializationRector::class,
-        RemoveDoubleAssignRector::class,
-        RemoveOverriddenAssignBeforeIfElseRector::class,
-        RemoveUnusedPrivateMethodParameterRector::class,
-        RemoveDeadZeroAndOneOperationRector::class,
-        RemoveParentDelegatingClassMethodRector::class,
-        RemoveUnusedPrivatePropertyRector::class,
-        RemoveDuplicatedArrayKeyRector::class,
-        RemoveConcatAutocastRector::class,
     ]);

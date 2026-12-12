@@ -103,8 +103,6 @@ class GatesNotesBridge extends BridgeAbstract
         }
         $article_body = sanitize($article_body->innertext);
 
-        $content = $top_description . ($hero_image ?? '') . $article_body;
-
-        return $content;
+        return $top_description . ($hero_image ?? '') . $article_body;
     }
 }

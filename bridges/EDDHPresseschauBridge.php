@@ -26,8 +26,7 @@ class EDDHPresseschauBridge extends XPathAbstract
     protected function formatItemAuthor($value)
     {
         $parts = explode('(', $value);
-        $author = trim($parts[0]);
-        return $author;
+        return trim($parts[0]);
     }
 
     protected function formatItemTimestamp($value)

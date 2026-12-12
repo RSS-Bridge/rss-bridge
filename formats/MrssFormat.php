@@ -190,8 +190,6 @@ class MrssFormat extends FormatAbstract
                 $entryCategory->appendChild($document->createTextNode($category));
             }
         }
-
-        $xml = $document->saveXML();
-        return $xml;
+        return $document->saveXML();
     }
 }

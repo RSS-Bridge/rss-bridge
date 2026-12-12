@@ -222,7 +222,6 @@ class HumbleBundleBridge extends BridgeAbstract
 
     public function getURI()
     {
-        $uri = parent::getURI() . $this->getInput('type');
-        return $uri;
+        return parent::getURI() . $this->getInput('type');
     }
 }

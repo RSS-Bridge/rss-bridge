@@ -110,8 +110,7 @@ class UnogsBridge extends BridgeAbstract
         }
         end($json[$image_wrapper]);
         $position = key($json[$image_wrapper]);
-        $image_link = $json[$image_wrapper][$position]['url'];
-        return $image_link;
+        return $json[$image_wrapper][$position]['url'];
     }
 
     private function handleData($data): void

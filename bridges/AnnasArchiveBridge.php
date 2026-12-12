@@ -263,7 +263,6 @@ class AnnasArchiveBridge extends BridgeAbstract
             'src' => $this->getInput('src'),
             'content' => $this->getInput('content'),
         ]);
-        $url = parent::getURI() . 'search?sort=newest&' . http_build_query($params);
-        return $url;
+        return parent::getURI() . 'search?sort=newest&' . http_build_query($params);
     }
 }

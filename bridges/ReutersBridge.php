@@ -416,15 +416,13 @@ class ReutersBridge extends BridgeAbstract
             }
             $published_at = $rawData['result']['published_time'];
         }
-
-        $content_detail = [
+        return [
             'content' => $this->handleArticleContent($article_content),
             'author' => $this->handleAuthorName($authorlist),
             'category' => $category,
             'images' => $this->handleImage($image_list),
             'published_at' => $published_at
         ];
-        return $content_detail;
     }
 
     private function handleImage($images)

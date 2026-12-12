@@ -120,9 +120,8 @@ class TagesspiegelBridge extends FeedExpander
         $item['enclosures'] = [];
 
         $article = getSimpleHTMLDOM($item['uri']);
-        $item = $this->parseArticle($item, $article);
 
-        return $item;
+        return $this->parseArticle($item, $article);
     }
 
     private function parseArticle($item, $article)

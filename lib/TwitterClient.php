@@ -258,9 +258,7 @@ class TwitterClient
             }
         }
 
-        $data = $this->extractTweetAndUsersFromGraphQL($timeline);
-
-        return $data;
+        return $this->extractTweetAndUsersFromGraphQL($timeline);
     }
 
     private function fetchGuestToken(): void
@@ -341,8 +339,7 @@ class TwitterClient
             urlencode(json_encode($features))
         );
         $oauth = $this->getOauthAuthorization($this->oauth_token, $this->oauth_token_secret, 'GET', $url);
-        $response = Json::decode(getContents($url, $this->createHttpHeaders($oauth)), false);
-        return $response;
+        return Json::decode(getContents($url, $this->createHttpHeaders($oauth)), false);
     }
 
     private function fetchTimelineUsingSearch($screenName)
@@ -363,8 +360,7 @@ class TwitterClient
              http_build_query($queryParam)
          );
         $oauth = $this->getOauthAuthorization($this->oauth_token, $this->oauth_token_secret, 'GET', $url);
-        $response = Json::decode(getContents($url, $this->createHttpHeaders($oauth)), false);
-        return $response;
+        return Json::decode(getContents($url, $this->createHttpHeaders($oauth)), false);
     }
 
     private function fetchListInfoBySlug($screenName, $listSlug)
@@ -493,8 +489,7 @@ class TwitterClient
             urlencode(json_encode($features))
         );
         $oauth = $this->getOauthAuthorization($this->oauth_token, $this->oauth_token_secret, 'GET', $url);
-        $response = Json::decode(getContents($url, $this->createHttpHeaders($oauth)), false);
-        return $response;
+        return Json::decode(getContents($url, $this->createHttpHeaders($oauth)), false);
     }
 
     private function createHttpHeaders($oauth = null): array

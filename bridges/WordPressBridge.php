@@ -114,8 +114,7 @@ class WordPressBridge extends FeedExpander
     {
         $content = stripWithDelimiters($content, '<script', '</script>');
         $content = preg_replace('/<div class="wpa".*/', '', $content);
-        $content = preg_replace('/<form.*\/form>/', '', $content);
-        return $content;
+        return preg_replace('/<form.*\/form>/', '', $content);
     }
 
     public function getURI()

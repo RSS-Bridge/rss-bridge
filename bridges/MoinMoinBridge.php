@@ -340,7 +340,6 @@ class MoinMoinBridge extends BridgeAbstract
     /* This function is based on CNETBridge */
     private function cleanArticle($article_html)
     {
-        $article_html = $this->stripWithDelimiters($article_html, '<script', '</script>');
-        return $article_html;
+        return $this->stripWithDelimiters($article_html, '<script', '</script>');
     }
 }

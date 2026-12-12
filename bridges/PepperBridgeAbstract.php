@@ -254,8 +254,7 @@ HEREDOC;
      */
     private function getTitle($jsonDealData)
     {
-        $title = $jsonDealData['props']['thread']['title'];
-        return $title;
+        return $jsonDealData['props']['thread']['title'];
     }
 
     /**
@@ -304,10 +303,8 @@ HEREDOC;
      */
     private function getHTMLTitle($jsonDealData)
     {
-        $html = '<h2><a href="' . $this->getDealURI($jsonDealData) . '">'
+        return '<h2><a href="' . $this->getDealURI($jsonDealData) . '">'
                 . $this->getTitle($jsonDealData) . '</a></h2>';
-
-        return $html;
     }
 
     /**
@@ -318,8 +315,7 @@ HEREDOC;
     {
         $dealSlug = $jsonDealData['props']['thread']['titleSlug'];
         $dealId = $jsonDealData['props']['thread']['threadId'];
-        $uri = $this->i8n('bridge-uri') . $this->i8n('uri-deal') . $dealSlug . '-' . $dealId;
-        return $uri;
+        return $this->i8n('bridge-uri') . $this->i8n('uri-deal') . $dealSlug . '-' . $dealId;
     }
 
     /**
@@ -355,8 +351,7 @@ HEREDOC;
      */
     private function getDealJsonData($deal)
     {
-        $data = Json::decode($deal->find('div[class=js-vue3]', 0)->getAttribute('data-vue3'));
-        return $data;
+        return Json::decode($deal->find('div[class=js-vue3]', 0)->getAttribute('data-vue3'));
     }
 
     /**
@@ -494,7 +489,7 @@ HEREDOC;
         $hide_local = $this->getInput('hide_local');
         $priceFrom = $this->getInput('priceFrom');
         $priceTo = $this->getInput('priceTo');
-        $url = $this->i8n('bridge-uri')
+        return $this->i8n('bridge-uri')
             . 'search?q='
             . urlencode($q)
             . '&hide_expired=' . $hide_expired
@@ -507,7 +502,6 @@ HEREDOC;
              * time_frame : Search will not be on a limited timeframe
              */
             . '&search_fields[]=1&search_fields[]=2&search_fields[]=3&sort_by=new&time_frame=0';
-        return $url;
     }
 
     /**
@@ -526,10 +520,8 @@ HEREDOC;
         } else if ($order == $this->i8n('context-new')) {
             $sortBy = 'new';
         }
-
-        $url = $this->i8n('bridge-uri')
+        return $this->i8n('bridge-uri')
             . $this->i8n('uri-group') . $group . '?sortBy=' . $sortBy . '&groups=' . $subgroups;
-        return $url;
     }
 
     /**
@@ -538,8 +530,7 @@ HEREDOC;
      */
     private function getTalkURI()
     {
-        $url = $this->getInput('url');
-        return $url;
+        return $this->getInput('url');
     }
 
     /**

@@ -284,9 +284,7 @@ class PatreonBridge extends BridgeAbstract
             ])
         ];
 
-        $data = json_decode(getContents($url, $header, $opts));
-
-        return $data;
+        return json_decode(getContents($url, $header, $opts));
     }
 
     public function getName()

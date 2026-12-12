@@ -359,9 +359,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
         if (is_null($article_content)) {
             throwClientException('Could not get article content at URL: ' . $entry_url);
         }
-
-        $article_content = defaultLinkTo($article_content, $entry_url);
-        return $article_content;
+        return defaultLinkTo($article_content, $entry_url);
     }
 
     protected function parseTimeStrAsTimestamp($timeStr, $format)

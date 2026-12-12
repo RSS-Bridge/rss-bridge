@@ -35,7 +35,8 @@ final class FrontpageAction implements ActionInterface
             }
         }
 
-        $response = new Response(render(__DIR__ . '/../templates/frontpage.html.php', [
+        // TODO: The rendered template could be cached, but beware config changes that changes the html
+        return new Response(render(__DIR__ . '/../templates/frontpage.html.php', [
             'messages'          => $messages,
             'admin_email'       => Configuration::getConfig('admin', 'email'),
             'admin_telegram'    => Configuration::getConfig('admin', 'telegram'),
@@ -43,9 +44,6 @@ final class FrontpageAction implements ActionInterface
             'active_bridges'    => $activeBridges,
             'total_bridges'     => count($bridgeClassNames),
         ]));
-
-        // TODO: The rendered template could be cached, but beware config changes that changes the html
-        return $response;
     }
 
     public static function render(

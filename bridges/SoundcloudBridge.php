@@ -53,7 +53,7 @@ class SoundCloudBridge extends BridgeAbstract
         $hasTrackObject = ['all', 'reposts', 'likes'];
 
         foreach ($apiItems->collection as $apiItem) {
-            if (in_array($this->getInput('t'), $hasTrackObject) === true) {
+            if (in_array($this->getInput('t'), $hasTrackObject)) {
                 $apiItem = $apiItem->playlist ?? $apiItem->track;
             }
 
@@ -203,7 +203,7 @@ HTML;
         }
     }
 
-    private function getTrackList($tracks)
+    private function getTrackList($tracks): string
     {
         $trackids = '';
 
@@ -223,10 +223,8 @@ HTML;
 HTML;
         }
 
-        $html = <<<HTML
+        return <<<HTML
 			<ul>{$list}</ul>
 HTML;
-
-        return $html;
     }
 }

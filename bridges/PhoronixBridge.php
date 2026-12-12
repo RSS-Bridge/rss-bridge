@@ -64,7 +64,6 @@ but some RSS readers don\'t support this. "img" tag are supported by most browse
                 $object->outertext = '<object data="' . $objectSrc . '" type="image/svg+xml"></object>';
             }
         }
-        $content = stripWithDelimiters($content, '<script', '</script>');
-        return $content;
+        return stripWithDelimiters($content, '<script', '</script>');
     }
 }

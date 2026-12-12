@@ -34,7 +34,6 @@ class OpenwrtSecurityBridge extends BridgeAbstract
 
     private function getDate($href)
     {
-        $date = substr($href, -12);
-        return $date;
+        return substr($href, -12);
     }
 }

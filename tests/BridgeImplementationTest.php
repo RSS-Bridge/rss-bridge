@@ -113,7 +113,7 @@ class BridgeImplementationTest extends TestCase
                 if (isset($options['required'])) {
                     $this->assertIsBool($options['required'], $field . ': invalid required');
 
-                    if ($options['required'] === true && isset($options['type'])) {
+                    if ($options['required'] && isset($options['type'])) {
                         switch ($options['type']) {
                             case 'list':
                             case 'checkbox':

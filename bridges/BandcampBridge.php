@@ -337,8 +337,7 @@ class BandcampBridge extends BridgeAbstract
         $url = self::URI . 'api/' . $endpoint . '?' . http_build_query($query_data);
         // todo: 429 Too Many Requests happens a lot
         $response = getContents($url);
-        $data = json_decode($response);
-        return $data;
+        return json_decode($response);
     }
 
     public function getURI()

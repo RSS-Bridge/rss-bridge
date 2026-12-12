@@ -675,8 +675,7 @@ class ItakuBridge extends BridgeAbstract
             } else {
                 $html = getSimpleHTMLDOM($url);
             }
-            $html = defaultLinkTo($html, $url);
-            return $html;
+            return defaultLinkTo($html, $url);
         }
     }
 
