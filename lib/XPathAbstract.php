@@ -439,7 +439,7 @@ abstract class XPathAbstract extends BridgeAbstract
                 $typedResult = @$xpath->evaluate($expression, $entry);
                 if (
                     $typedResult === false || ($typedResult instanceof \DOMNodeList && count($typedResult) === 0)
-                    || (is_string($typedResult) && (string) trim($typedResult) === '')
+                    || (is_string($typedResult) && trim($typedResult) === '')
                 ) {
                     continue;
                 }

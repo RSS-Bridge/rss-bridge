@@ -103,7 +103,7 @@ class BlueskyBridge extends BridgeAbstract
             //link embed preview
             $host = parse_url($externalUri)['host'];
             $thumbDesc = $thumb ? ('<img src="https://cdn.bsky.app/img/feed_thumbnail/plain/' . $did . '/' . $thumb['ref']['$link'] . '@jpeg"/>') : '';
-            $externalDescription = (string) $externalDescription !== '' ? "<figcaption>($host) $externalDescription</figcaption>" : '';
+            $externalDescription = $externalDescription !== '' ? "<figcaption>($host) $externalDescription</figcaption>" : '';
             $description .= '<br><blockquote><b><a href="' . $externalUri . '">' . $externalTitle . '</a></b>';
             $description .= '<figure>' . $thumbDesc . $externalDescription . '</figure></blockquote>';
         }
