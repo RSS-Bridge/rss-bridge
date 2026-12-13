@@ -664,9 +664,8 @@ class TrelloBridge extends BridgeAbstract
                 'context' => $context,
                 $matches[2] => $matches[3]
             ];
-        } else {
-            return null;
         }
+        return null;
     }
 
     public function getURI()

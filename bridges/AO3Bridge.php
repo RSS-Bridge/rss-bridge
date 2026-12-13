@@ -263,7 +263,7 @@ class AO3Bridge extends BridgeAbstract
     public function getName()
     {
         $name = parent::getName() . " $this->queriedContext";
-        if (isset($this->title)) {
+        if ($this->title !== null) {
             $name .= " - $this->title";
         }
         return $name;

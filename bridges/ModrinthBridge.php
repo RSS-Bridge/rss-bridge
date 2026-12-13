@@ -59,11 +59,10 @@ class ModrinthBridge extends BridgeAbstract
     {
         $name = $this->getInput('name');
         $category = $this->getInput('category');
-        $uri = self::URI . $category . '/' . $name . '/versions';
         if (empty($name)) {
-            $uri = parent::getURI();
+            return parent::getURI();
         }
-        return $uri;
+        return self::URI . $category . '/' . $name . '/versions';
     }
 
     public function getName()
@@ -121,6 +120,6 @@ class ModrinthBridge extends BridgeAbstract
             return null;
         }
         $items = array_filter(array_map('trim', explode(',', $input)));
-        return $items ? json_encode($items) : null; // return nothing if string is empty
+        return $items !== [] ? json_encode($items) : null; // return nothing if string is empty
     }
 }

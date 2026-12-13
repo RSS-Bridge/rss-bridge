@@ -128,7 +128,7 @@ class EdfPricesBridge extends BridgeAbstract
         }
 
         $tableDom = $this->findPriceTableAfter($html, $headingDom);
-        if (!$tableDom) {
+        if (!$tableDom instanceof \simple_html_dom_node) {
             throwServerException(
                 sprintf(
                     'Impossible de trouver le tableau de tarifs pour "%s" sur la page EDF. Le site a probablement encore changé de structure.',

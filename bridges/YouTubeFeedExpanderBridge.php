@@ -47,7 +47,7 @@ class YouTubeFeedExpanderBridge extends FeedExpander
     protected function parseItem(array $item)
     {
         if ($this->getInput('hideshorts') && str_contains($item['uri'], '/shorts/')) {
-            return;
+            return null;
         }
 
         $id = $item['yt']['videoId'];

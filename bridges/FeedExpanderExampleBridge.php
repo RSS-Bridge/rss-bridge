@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 class FeedExpanderExampleBridge extends FeedExpander
 {
     const MAINTAINER = 'logmanoriginal';

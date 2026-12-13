@@ -110,9 +110,8 @@ class DonnonsBridge extends BridgeAbstract
 
         if ($haveQueryParams) {
             return $uri . '&page=' . $page;
-        } else {
-            return $uri . '?page=' . $page;
         }
+        return $uri . '?page=' . $page;
     }
 
     public function getURI()

@@ -33,9 +33,8 @@ class MangaReaderBridge extends BridgeAbstract
     {
         if (empty($this->feedName)) {
             return parent::getName();
-        } else {
-            return $this->feedName;
         }
+        return $this->feedName;
     }
 
     public function collectData(): void

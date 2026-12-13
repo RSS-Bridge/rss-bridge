@@ -206,7 +206,7 @@ class MastodonBridge extends BridgeAbstract
                 && preg_match('/^image\//', $mediaType, $match)
                 && preg_match('/^http(s|):\/\//', $attachment['url'], $match)
             ) {
-                $item['content'] = $item['content'] . '<br /><img ';
+                $item['content'] .= '<br /><img ';
                 if (isset($attachment['name'])) {
                     $item['content'] .= sprintf('alt="%s" ', $attachment['name']);
                 }

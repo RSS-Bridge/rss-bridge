@@ -162,5 +162,6 @@ class AutoJMBridge extends BridgeAbstract
 
             return $params;
         }
+        return null;
     }
 }

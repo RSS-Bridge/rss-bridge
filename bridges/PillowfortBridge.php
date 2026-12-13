@@ -71,9 +71,8 @@ class PillowfortBridge extends BridgeAbstract
         $name = $this -> getUsername();
         if ($name != '') {
             return $name . ' - ' . self::NAME;
-        } else {
-            return parent::getName();
         }
+        return parent::getName();
     }
 
     public function getURI()
@@ -81,9 +80,8 @@ class PillowfortBridge extends BridgeAbstract
         $name = $this -> getUsername();
         if ($name != '') {
             return self::URI . '/' . $name;
-        } else {
-            return parent::getURI();
         }
+        return parent::getURI();
     }
 
     protected function getJSONURI()
@@ -102,8 +100,8 @@ class PillowfortBridge extends BridgeAbstract
 
         if ($noava) {
             return '';
-        } else {
-            return <<<EOD
+        }
+        return <<<EOD
 <a href="{self::URI}/posts/{$author}">
 <img
 	style="align:top; width:75px; border:1px solid black;"
@@ -112,7 +110,6 @@ class PillowfortBridge extends BridgeAbstract
 	title="{$title}" />
 </a>
 EOD;
-        }
     }
 
     protected function genImagesText($media)

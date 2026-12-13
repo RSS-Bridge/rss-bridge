@@ -96,7 +96,7 @@ class FallGuysBridge extends BridgeAbstract
                         $mediaOptions = $contentItem->embeddedVideo->mediaOptions;
                         $mainContentOptions = $contentItem->embeddedVideo->mainContentOptions;
 
-                        if (count($mediaOptions) == count($mainContentOptions)) {
+                        if (count($mediaOptions) === count($mainContentOptions)) {
                             for ($i = 0; $i < count($mediaOptions); $i++) {
                                 if (property_exists($mediaOptions[$i], 'youtubeVideo')) {
                                     $videoID = $mediaOptions[$i]->youtubeVideo->contentId;

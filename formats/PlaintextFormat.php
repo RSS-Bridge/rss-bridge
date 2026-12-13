@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 class PlaintextFormat extends FormatAbstract
 {
     const MIME_TYPE = 'text/plain';

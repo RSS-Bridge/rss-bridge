@@ -186,12 +186,10 @@ class PixivBridge extends BridgeAbstract
                 $current = $this->getDataFromJSON($content, $json_key);
                 $total = array_merge($total, $current);
             }
-            $content = $total;
-        } else {
-            $json_key = self::JSON_KEY_MAP[$this->queriedContext][$this->getInput('mode')];
-            $content = $this->getDataFromJSON($content, $json_key);
+            return $total;
         }
-        return $content;
+        $json_key = self::JSON_KEY_MAP[$this->queriedContext][$this->getInput('mode')];
+        return $this->getDataFromJSON($content, $json_key);
     }
 
     public function collectData(): void
@@ -273,7 +271,7 @@ class PixivBridge extends BridgeAbstract
         $proxy = $this->getOption('proxy_url');
         if ($proxy) {
             if (
-                !(strlen($proxy) > 0 && preg_match('/https?:\/\/.*/', $proxy))
+                (string) $proxy === '' || !preg_match('/https?:\/\/.*/', $proxy)
             ) {
                 throwServerException('Invalid proxy_url value set. The proxy must include the HTTP/S at the beginning of the url.');
             }

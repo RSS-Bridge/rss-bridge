@@ -274,14 +274,14 @@ class SpotifyBridge extends BridgeAbstract
 
     private function getTrackData($track): array
     {
-        $item = [];
-        $item['title'] = $track['track']['name'];
-        $item['uri'] = $track['track']['external_urls']['spotify'];
-        $item['timestamp'] = $this->getDate($track);
-        $item['author'] = $track['track']['artists'][0]['name'];
-        $item['categories'] = ['track'];
-        $item['content'] = '<img style="width: 256px" src="' . $track['track']['album']['images'][0]['url'] . '">';
-        return $item;
+        return [
+            'title' => $track['track']['name'],
+            'uri' => $track['track']['external_urls']['spotify'],
+            'timestamp' => $this->getDate($track),
+            'author' => $track['track']['artists'][0]['name'],
+            'categories' => ['track'],
+            'content' => '<img style="width: 256px" src="' . $track['track']['album']['images'][0]['url'] . '">',
+        ];
     }
 
     private function getEpisodeData($episode): array
@@ -310,9 +310,9 @@ class SpotifyBridge extends BridgeAbstract
 
         $date = $entry[$type];
 
-        if (strlen($date) == 4) {
+        if (strlen($date) === 4) {
             $date .= '-01-01';
-        } elseif (strlen($date) == 7) {
+        } elseif (strlen($date) === 7) {
             $date .= '-01';
         }
 

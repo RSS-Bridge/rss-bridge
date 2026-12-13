@@ -34,7 +34,7 @@ class OvertakeBridge extends FeedExpander
 
         $item['categories'] = [];
         foreach ($articlePage->find('a.tagItem') as $tag) {
-            array_push($item['categories'], $tag->innertext);
+            $item['categories'][] = $tag->innertext;
         }
 
         return $item;

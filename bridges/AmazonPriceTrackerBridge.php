@@ -85,9 +85,8 @@ class AmazonPriceTrackerBridge extends BridgeAbstract
 
         if (!$titleTag) {
             return $this->getDefaultTitle();
-        } else {
-            return trim(html_entity_decode($titleTag->innertext, ENT_QUOTES));
         }
+        return trim(html_entity_decode($titleTag->innertext, ENT_QUOTES));
     }
 
     /**
@@ -104,20 +103,17 @@ class AmazonPriceTrackerBridge extends BridgeAbstract
      */
     public function getName()
     {
-        if (isset($this->title)) {
-            return $this->title;
-        } else {
-            return parent::getName();
-        }
+        return $this->title ?? parent::getName();
     }
 
     private function parseDynamicImage($attribute)
     {
         $json = json_decode(html_entity_decode($attribute), true);
 
-        if ($json and count($json) > 0) {
+        if ($json && count($json) > 0) {
             return array_keys($json)[0];
         }
+        return null;
     }
 
     /**

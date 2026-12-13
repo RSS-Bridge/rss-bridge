@@ -49,9 +49,8 @@ EOF;
             $uri .= (parse_url($uri, PHP_URL_QUERY) ? '&' : '?') . 'search%5Border%5D=created_at:desc';
 
             return $uri;
-        } else {
-            return parent::getURI();
         }
+        return parent::getURI();
     }
 
     public function getName()
@@ -188,9 +187,9 @@ EOF;
                 $category = $parameter->find('a', 0)->plaintext ?? false;
 
                 if ($category = empty($category) ? false : trim($category)) {
-                    if ($category == 'Tak') {
+                    if ($category === 'Tak') {
                         $category = $parameter->find('span', 0)->plaintext ?? '';
-                    } elseif ($category == 'Nie') {
+                    } elseif ($category === 'Nie') {
                         continue;
                     }
 

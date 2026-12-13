@@ -41,7 +41,7 @@ class InternationalInstituteForStrategicStudiesBridge extends BridgeAbstract
                 'uri' => self::URI . $record->Link,
                 'title' => $record->Heading,
                 'categories' => [$record->Topic],
-                'author' => join(', ', array_map(fn($author) => $author->Name, $record->Authors)),
+                'author' => implode(', ', array_map(fn($author) => $author->Name, $record->Authors)),
                 'timestamp' => DateTime::createFromFormat('jS F Y', $record->Date)->format('U'),
                 'content' => $content,
                 'enclosures' => $enclosures
@@ -78,7 +78,7 @@ class InternationalInstituteForStrategicStudiesBridge extends BridgeAbstract
                     if ($item->Url != null) {
                         $match = preg_match('/\\"(.*)\\"/', $item->Url, $matches);
                         if ($match > 0) {
-                            array_push($enclosures, self::URI . $matches[1]);
+                            $enclosures[] = self::URI . $matches[1];
                         }
                     }
                 }

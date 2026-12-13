@@ -132,7 +132,7 @@ class FLZBridge extends BridgeAbstract
     {
         $fields = array_filter(array_keys(self::PARAMETERS[self::CONTEXT]), fn($field): bool => preg_match('~^[rg]_~', $field) && $this->getInput($field));
         $names = array_merge(array_map(fn($field): string => $this->label($field), $fields), $this->individualPlaces());
-        return $names ? self::NAME . ': ' . implode(' · ', $names) : parent::getName();
+        return $names !== [] ? self::NAME . ': ' . implode(' · ', $names) : parent::getName();
     }
 
     // Feeds to show as path => category. Without a selection all sections are used.
@@ -198,7 +198,7 @@ class FLZBridge extends BridgeAbstract
     private function interval(array $items): float
     {
         $times = array_filter(array_column($items, 'timestamp'));
-        $gap = $times ? (time() - min($times)) / count($times) : INF;
+        $gap = $times !== [] ? (time() - min($times)) / count($times) : INF;
         return min(3 * 3600, max(1800, $gap / 8));
     }
 

@@ -29,7 +29,7 @@ class EliteDangerousGalnetBridge extends BridgeAbstract
         $language = $this->getInput('language');
         $url = 'https://cms.zaonce.net/';
         $url = $url . $language . '/jsonapi/node/galnet_article';
-        $url = $url . '?&sort=-published_at&page[offset]=0&page[limit]=12';
+        $url .= '?&sort=-published_at&page[offset]=0&page[limit]=12';
 
         $html = getSimpleHTMLDOM($url);
         $json = json_decode($html);
@@ -38,7 +38,7 @@ class EliteDangerousGalnetBridge extends BridgeAbstract
             $item = [];
 
             $uri = 'https://www.elitedangerous.com/news/galnet/';
-            $uri = $uri . $element->attributes->field_slug;
+            $uri .= $element->attributes->field_slug;
             $item['uri'] = $uri;
 
             $item['title'] = $element->attributes->title;

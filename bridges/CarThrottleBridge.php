@@ -69,7 +69,7 @@ class CarThrottleBridge extends BridgeAbstract
             $titleElement = $post->find('a.title')[0];
             $post_uri = self::URI . $titleElement->getAttribute('href');
 
-            if ($post_uri == '') {
+            if ($post_uri === '') {
                 continue;
             }
 
@@ -97,7 +97,7 @@ class CarThrottleBridge extends BridgeAbstract
 
             $item['content'] = $summary . $articleImage . $article;
 
-            array_push($this->items, $item);
+            $this->items[] = $item;
         }
     }
 

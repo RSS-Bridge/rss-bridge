@@ -116,9 +116,8 @@ class SitemapBridge extends CssSelectorBridge
                 if (!empty($sitemap->find('urlset, sitemap'))) {
                     $url = urljoin($url, '/sitemap.xml');
                     return $sitemap;
-                } else {
-                    throwClientException('Failed to locate Sitemap from /robots.txt or /sitemap.xml. Try setting it manually.');
                 }
+                throwClientException('Failed to locate Sitemap from /robots.txt or /sitemap.xml. Try setting it manually.');
             }
             $url = $matches[1];
         }

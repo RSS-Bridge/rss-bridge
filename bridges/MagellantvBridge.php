@@ -47,7 +47,7 @@ class MagellantvBridge extends BridgeAbstract
         $article_tags_list = $article->find('div.articleCategory_article-category-tag__uEAXz > a');
         $tags = [];
         foreach ($article_tags_list as $tag) {
-            array_push($tags, $tag->plaintext);
+            $tags[] = $tag->plaintext;
         }
 
         return $tags;
@@ -66,7 +66,7 @@ class MagellantvBridge extends BridgeAbstract
 
         // Check whether items exists
         $article_list = $dom->find('div.articlePreview_preview-card__mLMOm');
-        if (count($article_list) == 0) {
+        if (count($article_list) === 0) {
             throw new Exception(sprintf('Unable to find css selector on `%s`', $url));
         }
 

@@ -98,7 +98,7 @@ class Mailman2Bridge extends BridgeAbstract
             $item['title'] = $pluck('Subject', $mail['content']);
             $item['author'] = preg_replace('/\sat\s/', '@', $pluck('From', $mail['content']));
             $item['timestamp'] = $pluck('Date', $mail['content']);
-            $item['content'] = nl2br(self::render($mail['content']));
+            $item['content'] = nl2br($this->render($mail['content']));
             $this->items[] = $item;
         }
     }
@@ -108,7 +108,7 @@ class Mailman2Bridge extends BridgeAbstract
      *
      * Based on https://gist.github.com/jbroadway/2836900
      */
-    private static function render($text)
+    private function render($text)
     {
         $rules = [
             '/[\s\S]*?^Message-ID:[\s\S]*?>\n\n/m' => '', // Metadata

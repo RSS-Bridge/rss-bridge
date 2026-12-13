@@ -7,10 +7,10 @@ final class Json
     {
         $flags = JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES;
         if (!$asciiSafe) {
-            $flags = $flags | JSON_UNESCAPED_UNICODE;
+            $flags |= JSON_UNESCAPED_UNICODE;
         }
         if ($pretty) {
-            $flags = $flags | JSON_PRETTY_PRINT;
+            $flags |= JSON_PRETTY_PRINT;
         }
         return \json_encode($value, $flags);
     }
@@ -105,20 +105,20 @@ function frame_to_call_point(array $frame): string
             $frame['type'],
             $frame['function'],
         );
-    } elseif ($frame['function']) {
+    }
+    if ($frame['function']) {
         return sprintf(
             '%s(%s): %s()',
             $frame['file'],
             $frame['line'],
             $frame['function'],
         );
-    } else {
-        return sprintf(
-            '%s(%s)',
-            $frame['file'],
-            $frame['line'],
-        );
     }
+    return sprintf(
+        '%s(%s)',
+        $frame['file'],
+        $frame['line'],
+    );
 }
 
 /**
@@ -187,7 +187,7 @@ function parse_mime_type($url)
                         continue;
                     }
                     $parts = preg_split('/\s+/', $line);
-                    if (count($parts) == 1) {
+                    if (count($parts) === 1) {
                         continue;
                     }
                     $type = array_shift($parts);

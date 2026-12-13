@@ -28,7 +28,7 @@ abstract class FeedExpander extends BridgeAbstract
             $this->feed = $feedParser->parseFeed($xmlString);
         } catch (\Exception $e) {
             // FeedMergeBridge relies on this string
-            throw new \Exception(sprintf('Failed to parse xml from %s: %s', $url, create_sane_exception_message($e)));
+            throw new \Exception(sprintf('Failed to parse xml from %s: %s', $url, create_sane_exception_message($e)), $e->getCode(), $e);
         }
 
         $items = array_slice($this->feed['items'], 0, $maxItems);

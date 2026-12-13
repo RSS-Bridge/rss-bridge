@@ -122,12 +122,11 @@ class GBAtempBridge extends BridgeAbstract
 
     private function findItemDate($item)
     {
-        $time = 0;
         $dateField = $item->find('time', 0);
         if (is_object($dateField)) {
-            $time = strtotime($dateField->datetime);
+            return strtotime($dateField->datetime);
         }
-        return $time;
+        return 0;
     }
 
     private function findItemImage($item, $selector)
@@ -138,7 +137,7 @@ class GBAtempBridge extends BridgeAbstract
             $img = substr($img, 0, $paramPos);
         }
         if (!str_ends_with($img, '.png') && !str_ends_with($img, '.jpg')) {
-            $img = $img . '#.image';
+            $img .= '#.image';
         }
         return urljoin(self::URI, $img);
     }

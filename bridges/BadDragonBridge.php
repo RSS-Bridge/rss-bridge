@@ -153,8 +153,12 @@ class BadDragonBridge extends BridgeAbstract
             if (isset($urlParams['skus'])) {
                 $skus = [];
                 foreach ($urlParams['skus'] as $sku) {
-                    is_string($sku) && $skus[] = $sku;
-                    is_array($sku) && $skus[] = $sku[0];
+                    if (is_string($sku)) {
+                        $skus[] = $sku;
+                    }
+                    if (is_array($sku)) {
+                        $skus[] = $sku[0];
+                    }
                 }
                 $params['skus'] = implode(',', $skus);
             }
@@ -178,21 +182,32 @@ class BadDragonBridge extends BridgeAbstract
             $this->setParam($urlParams, $params, 'firmnessValues', 'split');
 
             if (isset($urlParams['price'])) {
-                isset($urlParams['price']['max'])
-                    && $params['maxprice'] = $urlParams['price']['max'];
-                isset($urlParams['price']['min'])
-                    && $params['minprice'] = $urlParams['price']['min'];
+                if (isset($urlParams['price']['max'])) {
+                    $params['maxprice'] = $urlParams['price']['max'];
+                }
+                if (isset($urlParams['price']['min'])) {
+                    $params['minprice'] = $urlParams['price']['min'];
+                }
             }
 
-            isset($urlParams['cumtube'])
+            if (
+                isset($urlParams['cumtube'])
                 && $urlParams['cumtube'] === '1'
-                && $params['cumtube'] = 'on';
-            isset($urlParams['suctionCup'])
+            ) {
+                $params['cumtube'] = 'on';
+            }
+            if (
+                isset($urlParams['suctionCup'])
                 && $urlParams['suctionCup'] === '1'
-                && $params['suctionCup'] = 'on';
-            isset($urlParams['noAccessories'])
+            ) {
+                $params['suctionCup'] = 'on';
+            }
+            if (
+                isset($urlParams['noAccessories'])
                 && $urlParams['noAccessories'] === '1'
-                && $params['noAccessories'] = 'on';
+            ) {
+                $params['noAccessories'] = 'on';
+            }
             $params['context'] = 'Clearance';
 
             return $params;

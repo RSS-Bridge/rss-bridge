@@ -73,6 +73,7 @@ class GQMagazineBridge extends BridgeAbstract
                 }
             }
         }
+        return null;
     }
 
     public function collectData(): void

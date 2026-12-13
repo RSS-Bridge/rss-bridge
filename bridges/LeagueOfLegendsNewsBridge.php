@@ -98,7 +98,8 @@ class LeagueOfLegendsNewsBridge extends BridgeAbstract
 
         if ($onlyPatchNotes) {
             return $url . '/tags/patch-notes';
-        } else if ($category === 'all') {
+        }
+        if ($category === 'all') {
             return $url;
         }
 

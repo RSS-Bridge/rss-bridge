@@ -45,11 +45,9 @@ class CraigslistBridge extends BridgeAbstract
     public function detectParameters($url)
     {
         if (preg_match(self::URL_REGEX, $url, $matches)) {
-            $params = [];
-            $params['region'] = $matches['region'];
-            $params['search'] = $matches['search'];
-            return $params;
+            return ['region' => $matches['region'], 'search' => $matches['search']];
         }
+        return null;
     }
 
     public function getURI()
@@ -120,7 +118,7 @@ class CraigslistBridge extends BridgeAbstract
                         foreach ($item->item->image as $imageUrl) {
                             $productImages[] = $imageUrl;
                         }
-                        if (!empty($productImages)) {
+                        if ($productImages !== []) {
                             $images[$item->position] = $productImages;
                         }
                     }

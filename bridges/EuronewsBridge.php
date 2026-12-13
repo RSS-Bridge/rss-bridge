@@ -128,7 +128,7 @@ class EuronewsBridge extends BridgeAbstract
             // content, but once in a blue moon the root is the second
             // div
             if (
-                (count($article_content->children()) == 2)
+                (count($article_content->children()) === 2)
                 && ($article_content->children(1)->tag == 'div')
             ) {
                 $article_content = $article_content->children(1);

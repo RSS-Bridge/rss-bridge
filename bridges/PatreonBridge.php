@@ -252,6 +252,7 @@ class PatreonBridge extends BridgeAbstract
                 return $include;
             }
         }
+        return null;
     }
 
     private function apiGet($endpoint, $query_data = [])
@@ -294,9 +295,8 @@ class PatreonBridge extends BridgeAbstract
             if ($html) {
                 preg_match('#"name": "(.*)"#', $html->save(), $matches);
                 return 'Patreon posts from ' . stripcslashes($matches[1]);
-            } else {
-                return $this->getInput('creator') . 'posts from Patreon';
             }
+            return $this->getInput('creator') . 'posts from Patreon';
         }
 
         return parent::getName();
@@ -324,6 +324,7 @@ class PatreonBridge extends BridgeAbstract
             }
         }
         throwServerException('Too many redirects for ' . $this->getURI());
+        return null;
     }
 
     public function getURI()

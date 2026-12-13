@@ -188,9 +188,8 @@ class Drive2ruBridge extends BridgeAbstract
         if (!is_null($content)) {
             return preg_replace('!\s+!', ' ', str_replace('Читать дальше', '', $content->plaintext)) .
                 '<br><a href="' . $url . '">Читать далее</a>';
-        } else {
-            return '';
         }
+        return '';
     }
 
     public function collectData(): void

@@ -28,41 +28,39 @@ class AllSidesBridge extends BridgeAbstract
 
     public function collectData(): void
     {
-        switch ($this->queriedContext) {
-            case 'Headline Roundups':
-                $index = getSimpleHTMLDOM(self::ROUNDUPS_URI);
-                defaultLinkTo($index, self::ROUNDUPS_URI);
-                $entries = $index->find('table.views-table > tbody > tr');
+        if ($this->queriedContext == 'Headline Roundups') {
+            $index = getSimpleHTMLDOM(self::ROUNDUPS_URI);
+            defaultLinkTo($index, self::ROUNDUPS_URI);
+            $entries = $index->find('table.views-table > tbody > tr');
 
-                $limit = (int) $this->getInput('limit');
-                $fetch = (bool) $this->getInput('fetch');
+            $limit = (int) $this->getInput('limit');
+            $fetch = (bool) $this->getInput('fetch');
 
-                if ($limit > 0 && $fetch) {
-                    $entries = array_slice($entries, 0, $limit);
-                }
+            if ($limit > 0 && $fetch) {
+                $entries = array_slice($entries, 0, $limit);
+            }
 
-                foreach ($entries as $entry) {
-                    $item = [
-                        'title' => $entry->find('.views-field-name', 0)->text(),
-                        'uri' => $entry->find('a', 0)->href,
-                        'timestamp' => $entry->find('.date-display-single', 0)->content,
-                        'author' => 'AllSides Staff',
-                    ];
+            foreach ($entries as $entry) {
+                $item = [
+                    'title' => $entry->find('.views-field-name', 0)->text(),
+                    'uri' => $entry->find('a', 0)->href,
+                    'timestamp' => $entry->find('.date-display-single', 0)->content,
+                    'author' => 'AllSides Staff',
+                ];
 
-                    if ($fetch) {
-                        $article = getSimpleHTMLDOMCached($item['uri']);
-                        defaultLinkTo($article, $item['uri']);
+                if ($fetch) {
+                    $article = getSimpleHTMLDOMCached($item['uri']);
+                    defaultLinkTo($article, $item['uri']);
 
-                        $item['content'] = $article->find('.story-id-page-description', 0);
+                    $item['content'] = $article->find('.story-id-page-description', 0);
 
-                        foreach ($article->find('.page-tags a') as $tag) {
-                            $item['categories'][] = $tag->text();
-                        }
+                    foreach ($article->find('.page-tags a') as $tag) {
+                        $item['categories'][] = $tag->text();
                     }
-
-                    $this->items[] = $item;
                 }
-                break;
+
+                $this->items[] = $item;
+            }
         }
     }
 
@@ -76,9 +74,8 @@ class AllSidesBridge extends BridgeAbstract
 
     public function getURI()
     {
-        switch ($this->queriedContext) {
-            case 'Headline Roundups':
-                return self::ROUNDUPS_URI;
+        if ($this->queriedContext == 'Headline Roundups') {
+            return self::ROUNDUPS_URI;
         }
         return self::URI;
     }

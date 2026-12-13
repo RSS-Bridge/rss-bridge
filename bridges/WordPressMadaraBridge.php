@@ -75,9 +75,8 @@ The default URI shows the Madara demo page.';
         $new = $this->queryAjaxChaptersNew();
         if ($new->find('.wp-manga-chapter')) {
             return $new;
-        } else {
-            return $this->queryAjaxChaptersOld();
         }
+        return $this->queryAjaxChaptersOld();
     }
 
     protected function parseVolumes($volumes): void

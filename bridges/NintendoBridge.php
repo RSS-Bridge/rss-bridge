@@ -479,9 +479,8 @@ class NintendoBridge extends XPathAbstract
         $category = $this->getInput('category');
         if ('all' === $category) {
             return self::URI;
-        } else {
-            return $this->getSourceUrl();
         }
+        return $this->getSourceUrl();
     }
 
     protected function provideFeedTitle(\DOMXPath $xpath)
@@ -512,7 +511,7 @@ class NintendoBridge extends XPathAbstract
         $language = $this->getLanguage();
         return str_replace(
             ['{{id_here}}', '{{label_here}}'],
-            [$this->lastId, static::GAME_COUNTRY_DATE_SUBSTRING_PART[$category][$language]],
+            [$this->lastId, self::GAME_COUNTRY_DATE_SUBSTRING_PART[$category][$language]],
             static::XPATH_EXPRESSION_ITEM_TIMESTAMP
         );
     }

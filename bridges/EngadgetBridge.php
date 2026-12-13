@@ -27,7 +27,7 @@ class EngadgetBridge extends FeedExpander
         $article = $dom->find('figure', 0);
         // .article-text has the actual article
         foreach ($dom->find('.article-text') as $element) {
-            $article = $article . $element;
+            $article .= $element;
         }
         $item['content'] = $article ?? '';
         return $item;

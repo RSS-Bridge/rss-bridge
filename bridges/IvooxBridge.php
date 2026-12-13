@@ -57,13 +57,13 @@ class IvooxBridge extends BridgeAbstract
             if ($count < $limit) {
                 foreach ($flipper->find('div.header-modulo') as $element) {
                     foreach ($element->find('a') as $link) {
-                        if ($linkcount == 0) {
+                        if ($linkcount === 0) {
                             $episode_link = $link->href;
                             $episode_title = $link->title;
-                        } elseif ($linkcount == 1) {
+                        } elseif ($linkcount === 1) {
                             $author_link = $link->href;
                             $author_name = $link->title;
-                        } elseif ($linkcount == 2) {
+                        } elseif ($linkcount === 2) {
                             $podcast_link = $link->href;
                             $podcast_name = $link->title;
                         }

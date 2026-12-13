@@ -75,7 +75,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
             // find article image
             $imageTag = '';
             $image = $element->find('div.mediaelement.mediaelement-image img', 0);
-            if ((!is_null($image)) and ($image->src != '')) {
+            if (!is_null($image) && $image->src != '') {
                 $item['enclosures'] = [$image->src];
                 $imageTag = '<img src="' . $image->src . '"/>';
             }
@@ -132,7 +132,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
             }
 
             // add item
-            if (($item['title'] != '') and ($item['content'] != '') and ($item['uri'] != '')) {
+            if ($item['title'] != '' && $item['content'] != '' && $item['uri'] != '') {
                 $this->items[] = $item;
             }
         }
@@ -159,13 +159,13 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
             $lang = $path[1];
 
             // validate data
-            if ($this->getURIbyCountry($lang) == '') {
+            if ($this->getURIbyCountry($lang) === '') {
                 $lang = '';
             }
         }
 
         // if no country available, find language by browser
-        if ($lang == '') {
+        if ($lang === '') {
             $srvLanguages = explode(';', $_SERVER['HTTP_ACCEPT_LANGUAGE']);
             if (count($srvLanguages) > 0) {
                 $languages = explode(',', $srvLanguages[0]);
@@ -179,11 +179,11 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
                         }
 
                         // validate data
-                        if ($this->getURIbyCountry($lang) == '') {
+                        if ($this->getURIbyCountry($lang) === '') {
                             $lang = '';
                         }
 
-                        if ($lang != '') {
+                        if ($lang !== '') {
                             break;
                         }
                     }
@@ -192,7 +192,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
         }
 
         // if no URL found by language, use AT as default
-        if ($this->getURIbyCountry($lang) == '') {
+        if ($this->getURIbyCountry($lang) === '') {
             $lang = 'at';
         }
 
@@ -207,7 +207,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
     {
         $country = $this->getInput('country') ?? '';
         $lURI = $this->getURIbyCountry($country);
-        return $lURI != '' ? $lURI : parent::getURI();
+        return $lURI !== '' ? $lURI : parent::getURI();
     }
 
     //-----------------------------------------------------
@@ -219,7 +219,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
     //-----------------------------------------------------
     private function getMetaItemPropContent($elem, $key)
     {
-        if (($key != '') and (!is_null($elem))) {
+        if ($key != '' && !is_null($elem)) {
             $metaElem = $elem->find('meta[itemprop=' . $key . ']', 0);
             if (!is_null($metaElem)) {
                 return $metaElem->getAttribute('content');

@@ -107,6 +107,7 @@ class ElloBridge extends BridgeAbstract
                 return $user->username;
             }
         }
+        return null;
     }
 
     private function getAPIKey()

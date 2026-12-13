@@ -86,7 +86,7 @@ class FicbookBridge extends BridgeAbstract
 
         $html = defaultLinkTo($html, self::URI);
 
-        if ($this->queriedContext == 'Fiction Updates' or $this->queriedContext == 'Fiction Comments') {
+        if ($this->queriedContext == 'Fiction Updates' || $this->queriedContext == 'Fiction Comments') {
             $this->titleName = $html->find('.fanfic-main-info > h1', 0)->innertext;
         }
 
@@ -98,6 +98,7 @@ class FicbookBridge extends BridgeAbstract
             case 'Fiction Comments':
                 return $this->collectCommentsData($html);
         }
+        return null;
     }
 
     private function collectSiteNews($html): void
