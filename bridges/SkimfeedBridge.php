@@ -450,7 +450,7 @@ class SkimfeedBridge extends BridgeAbstract
 
     public function detectParameters($url): ?array
     {
-        if (0 !== strpos($url, static::URI)) {
+        if (0 !== strpos($url, (string) static::URI)) {
             return null;
         }
 
