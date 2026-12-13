@@ -42,7 +42,7 @@ class CraigslistBridge extends BridgeAbstract
 
     const URL_REGEX = '/^https:\/\/(?<region>\w+).craigslist.org\/search\/(?<search>.+)/';
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         if (preg_match(self::URL_REGEX, $url, $matches)) {
             return ['region' => $matches['region'], 'search' => $matches['search']];
@@ -100,7 +100,7 @@ class CraigslistBridge extends BridgeAbstract
         }
     }
 
-    private function getQueryResultsImages($html): array
+    private function getQueryResultsImages(\simple_html_dom $html): array
     {
         $images = [];
 

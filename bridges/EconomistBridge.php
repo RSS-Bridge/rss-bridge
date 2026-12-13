@@ -103,7 +103,7 @@ class EconomistBridge extends FeedExpander
         $this->collectExpandableDatas($url, $limit);
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $headers = [];
         if ($this->getOption('cookie')) {
@@ -139,7 +139,7 @@ class EconomistBridge extends FeedExpander
         return $item;
     }
 
-    private function processContent($html, $elem): array
+    private function processContent(\simple_html_dom $html, $elem): array
     {
         // Remove extra styles
         $styles = $elem->find('style');

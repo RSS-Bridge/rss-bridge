@@ -313,7 +313,7 @@ abstract class XPathAbstract extends BridgeAbstract
      *
      * @return bool|string
      */
-    private function getParam($name)
+    private function getParam(string $name)
     {
         switch ($name) {
             case 'url':

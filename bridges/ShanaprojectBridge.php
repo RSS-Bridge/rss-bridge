@@ -99,7 +99,7 @@ class ShanaprojectBridge extends BridgeAbstract
     }
 
     // Extracts the anime title
-    private function extractAnimeTitle($anime)
+    private function extractAnimeTitle($anime): string
     {
         $title = $anime->find('a', 0)
             or throwServerException('Could not find anime title!');
@@ -127,7 +127,7 @@ class ShanaprojectBridge extends BridgeAbstract
     }
 
     // Extracts the anime studio name (author)
-    private function extractAnimeAuthor($anime)
+    private function extractAnimeAuthor($anime): ?string
     {
         $author = $anime->find('span.header_info_block', 2);
 
@@ -150,7 +150,7 @@ class ShanaprojectBridge extends BridgeAbstract
     }
 
     // Extracts the background image
-    private function extractAnimeBackgroundImage($anime)
+    private function extractAnimeBackgroundImage($anime): ?string
     {
         // Getting the picture is a little bit tricky as it is part of the style.
         // Luckily the style is part of the parent div :)
@@ -164,7 +164,7 @@ class ShanaprojectBridge extends BridgeAbstract
     }
 
     // Builds an URI to search for a specific anime (subber is left empty)
-    private function buildAnimeSearchUri($anime)
+    private function buildAnimeSearchUri($anime): string
     {
         return self::URI
         . '/search/?title='
@@ -173,7 +173,7 @@ class ShanaprojectBridge extends BridgeAbstract
     }
 
     // Builds the content string for a given anime
-    private function buildAnimeContent($anime)
+    private function buildAnimeContent($anime): string
     {
         // We'll use a template string to place our contents
         return '<a href="'

@@ -70,7 +70,7 @@ class UnogsBridge extends BridgeAbstract
         ]
     ];
 
-    public function getName()
+    public function getName(): string
     {
         $feedName = '';
         if ($this->queriedContext == 'Global') {
@@ -88,7 +88,7 @@ class UnogsBridge extends BridgeAbstract
         return $feedName;
     }
 
-    private function getJSON($url)
+    private function getJSON(string $url)
     {
         $header = [
             'Referer: https://unogs.com/',
@@ -113,7 +113,7 @@ class UnogsBridge extends BridgeAbstract
         return $json[$image_wrapper][$position]['url'];
     }
 
-    private function handleData($data): void
+    private function handleData(array $data): void
     {
         $item = [];
         $item['title'] = $data['title'] . ' - ' . $data['year'];

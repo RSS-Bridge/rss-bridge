@@ -49,7 +49,7 @@ class ScientificAmericanBridge extends FeedExpander
         }
 
         if ($this->getInput('addContents') == 1) {
-            usort($this->items, fn($item1, $item2) => $item2['timestamp'] - $item1['timestamp']);
+            usort($this->items, fn(array $item1, array $item2) => $item2['timestamp'] - $item1['timestamp']);
         }
     }
 
@@ -90,7 +90,7 @@ class ScientificAmericanBridge extends FeedExpander
         return $items;
     }
 
-    private function parseIssue($issue_link): array
+    private function parseIssue(string $issue_link): array
     {
         $items = [];
         $html = getSimpleHTMLDOMCached($issue_link);
@@ -114,7 +114,7 @@ class ScientificAmericanBridge extends FeedExpander
         return $items;
     }
 
-    private function updateItem($item)
+    private function updateItem(array $item): array
     {
         $html = getSimpleHTMLDOMCached($item['uri']);
         $article = $html->find('#app', 0)->find('article', 0);

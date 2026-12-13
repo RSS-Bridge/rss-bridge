@@ -91,7 +91,7 @@ class ModifyBridge extends FeedExpander
         $this->collectExpandableDatas($this->getURI());
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         // Title
         $pattern = $this->buildPattern($this->getInput('title_pattern'));
@@ -148,7 +148,7 @@ class ModifyBridge extends FeedExpander
         return $item;
     }
 
-    private function buildPattern($pattern)
+    private function buildPattern($pattern): string
     {
         if (! str_contains($pattern, '#')) {
             $delimiter = '#';

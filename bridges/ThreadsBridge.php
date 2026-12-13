@@ -32,7 +32,7 @@ class ThreadsBridge extends BridgeAbstract
         return $this->feedName;
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         // By username
         $regex = '/^(https?:\/\/)?(www\.)?threads\.com\/(@)?([^\/?\n]+)/';
@@ -44,14 +44,14 @@ class ThreadsBridge extends BridgeAbstract
         return null;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return self::URI . '@' . $this->getInput('u');
     }
 
     // https://stackoverflow.com/a/3975706/421140
     // Found this in FlaschenpostBridge, modified to return an array and take an object.
-    private function recursiveFind($haystack, $needle): array
+    private function recursiveFind($haystack, string $needle): array
     {
         $found = [];
         $iterator = new \RecursiveArrayIterator($haystack);

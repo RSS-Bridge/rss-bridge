@@ -61,7 +61,7 @@ class BlizzardNewsBridge extends BridgeAbstract
     {
         $locale = $this->getInput('locale');
         $baseUrl = 'https://news.blizzard.com/' . $locale . self::API_PATH;
-        return $baseUrl .= implode('&', array_map(fn($id): string => 'feedCxpProductIds[]=' . $id, self::PRODUCT_IDS));
+        return $baseUrl .= implode('&', array_map(fn(string $id): string => 'feedCxpProductIds[]=' . $id, self::PRODUCT_IDS));
     }
 
     public function collectData(): void
@@ -86,7 +86,7 @@ class BlizzardNewsBridge extends BridgeAbstract
         }
     }
 
-    private function filterChars($content)
+    private function filterChars($content): string
     {
         return htmlspecialchars($content, ENT_XML1);
     }

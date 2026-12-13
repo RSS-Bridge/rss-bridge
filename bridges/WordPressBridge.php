@@ -34,7 +34,7 @@ class WordPressBridge extends FeedExpander
         }
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $dom = getSimpleHTMLDOMCached($item['uri']);
 
@@ -110,7 +110,7 @@ class WordPressBridge extends FeedExpander
         return $item;
     }
 
-    private function cleanContent($content)
+    private function cleanContent($content): ?string
     {
         $content = stripWithDelimiters($content, '<script', '</script>');
         $content = preg_replace('/<div class="wpa".*/', '', $content);

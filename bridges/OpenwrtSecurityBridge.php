@@ -32,7 +32,7 @@ class OpenwrtSecurityBridge extends BridgeAbstract
         }
     }
 
-    private function getDate($href)
+    private function getDate($href): string
     {
         return substr($href, -12);
     }

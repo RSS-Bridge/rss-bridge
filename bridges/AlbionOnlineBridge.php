@@ -67,7 +67,7 @@ class AlbionOnlineBridge extends BridgeAbstract
         }
     }
 
-    private function getFullChangelog($url)
+    private function getFullChangelog(string $url)
     {
         $html = getSimpleHTMLDOMCached($url);
         $html = defaultLinkTo($html, self::URI);

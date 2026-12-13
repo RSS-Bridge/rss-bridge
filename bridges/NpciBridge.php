@@ -45,7 +45,7 @@ class NpciBridge extends BridgeAbstract
         ]
     ]];
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('product')) {
             return 'NPCI Circulars: ' . $this->getKey('product');
@@ -53,7 +53,7 @@ class NpciBridge extends BridgeAbstract
         return 'NPCI Circulars';
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $product = $this->getInput('product');
         return $product ? sprintf('%s/what-we-do/%s/%s', self::URI, $product, self::URL_SUFFIX[$product]) : self::URI;

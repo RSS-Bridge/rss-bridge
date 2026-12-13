@@ -31,7 +31,7 @@ class EsquerdaNetBridge extends FeedExpander
         parent::collectExpandableDatas($this->getURI());
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $html = getSimpleHTMLDOMCached($item['uri']);
         $content = $html->find('div#content div.content', 0);
@@ -58,7 +58,7 @@ class EsquerdaNetBridge extends FeedExpander
         return $item;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $type = $this->getInput('feed');
         return self::URI . '/rss/' . $type;

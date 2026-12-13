@@ -40,7 +40,7 @@ class GoogleGroupsBridge extends XPathAbstract
     const XPATH_EXPRESSION_ITEM_CATEGORIES = '';
     const SETTING_FIX_ENCODING = true;
 
-    protected function getSourceUrl()
+    protected function getSourceUrl(): string
     {
         $source = self::URI;
 
@@ -58,7 +58,7 @@ class GoogleGroupsBridge extends XPathAbstract
 
     const URL_REGEX = '#^https://groups.google.com(?:/a/(?<account>\S+))?(?:/g/(?<group>\S+))#';
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $params = [];
         if (preg_match(self::URL_REGEX, $url, $matches)) {

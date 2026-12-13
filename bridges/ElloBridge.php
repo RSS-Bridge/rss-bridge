@@ -67,7 +67,7 @@ class ElloBridge extends BridgeAbstract
         return '';
     }
 
-    private function getPostContent($path)
+    private function getPostContent($path): string
     {
         $content = '';
         foreach ($path as $summaryElement) {

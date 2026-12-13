@@ -47,7 +47,7 @@ class RadioFranceBridge extends BridgeAbstract
         return $domain;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return $this->getDomain() . '/' . $this->getInput('page');
     }
@@ -122,10 +122,10 @@ class RadioFranceBridge extends BridgeAbstract
         }
     }
 
-    private function readAuthorsNamesFrom($persons_array)
+    private function readAuthorsNamesFrom($persons_array): string
     {
         $persons_names = array_map(fn($person_element) => $person_element->name, $persons_array);
-        return array_reduce($persons_names, function ($a, $b): string {
+        return array_reduce($persons_names, function (string $a, $b): string {
             if (!empty($a)) {
                 $a .= ', ';
             }
@@ -169,7 +169,7 @@ class RadioFranceBridge extends BridgeAbstract
         }
     }
 
-    private function convertJsonChildrenToHTML($children)
+    private function convertJsonChildrenToHTML($children): string
     {
         $converted = array_map([$this, 'convertJsonElementToHTML'], $children);
         return array_reduce($converted, fn($a, $b): string => $a . $b, '');

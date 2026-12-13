@@ -34,7 +34,7 @@ class NACSouthGermanyMediaLibraryBridge extends BridgeAbstract
         return 'https://nak-sued.de/static/themes/sued/images/logo.png';
     }
 
-    private function parseTimestamp($title)
+    private function parseTimestamp(string $title): string
     {
         if (preg_match('/([0-9]+)\.\s*([^\s]+)\s*([0-9]+)/', $title, $matches)) {
             $day = $matches[1];
@@ -45,7 +45,7 @@ class NACSouthGermanyMediaLibraryBridge extends BridgeAbstract
         return '';
     }
 
-    private static function collectDataForSWR1($parent, $item)
+    private static function collectDataForSWR1($parent, array $item): array
     {
         # Find link
         $sourceURI = $parent->find('a', 1)->href;
@@ -64,7 +64,7 @@ class NACSouthGermanyMediaLibraryBridge extends BridgeAbstract
         return $item;
     }
 
-    private static function collectDataForBayern2($parent, $item)
+    private static function collectDataForBayern2($parent, array $item): array
     {
         # Find link
         $relativeURICode = $parent->find('a', 0)->onclick;
@@ -82,7 +82,7 @@ class NACSouthGermanyMediaLibraryBridge extends BridgeAbstract
         return $item;
     }
 
-    private function collectDataInList($page, $customizeItemCall): void
+    private function collectDataInList(\simple_html_dom $page, array $customizeItemCall): void
     {
         foreach ($page->find('div.flex-columns.entry') as $parent) {
             # Find title
@@ -108,7 +108,7 @@ class NACSouthGermanyMediaLibraryBridge extends BridgeAbstract
      * Collect the current broadcasts plus the most recent yearly archive.
      * Crawling every yearly archive page triggers the site's rate limit (HTTP 429).
      */
-    private function collectDataFromCurrentAndLastYear($rootURI, $customizeItemCall): void
+    private function collectDataFromCurrentAndLastYear(string $rootURI, array $customizeItemCall): void
     {
         $rootPage = getSimpleHTMLDOM($rootURI);
         $this->collectDataInList($rootPage, $customizeItemCall);
@@ -138,6 +138,6 @@ class NACSouthGermanyMediaLibraryBridge extends BridgeAbstract
         $this->collectDataFromCurrentAndLastYear(self::SWR1_ROOT_URI, [$this, 'collectDataForSWR1']);
 
         # Sort items by decreasing timestamp
-        usort($this->items, fn($a, $b): int => strtotime($b['timestamp']) <=> strtotime($a['timestamp']));
+        usort($this->items, fn(array $a, array $b): int => strtotime($b['timestamp']) <=> strtotime($a['timestamp']));
     }
 }

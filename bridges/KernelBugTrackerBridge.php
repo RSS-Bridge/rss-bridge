@@ -40,7 +40,7 @@ Returns feeds for bug comments';
     private $bugid = '';
     private $bugdesc = '';
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::URI . '/images/favicon.ico';
     }

@@ -28,7 +28,7 @@ class NotAlwaysBridge extends BridgeAbstract
                 ]
         ]];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::URI . 'favicon_nar.png';
     }

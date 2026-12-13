@@ -36,12 +36,12 @@ final class GabBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         return 'Gab - ' . $this->getUsername();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return 'https://gab.com/' . $this->getUsername();
     }

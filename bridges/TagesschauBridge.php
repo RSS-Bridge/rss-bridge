@@ -67,7 +67,7 @@ class TagesschauBridge extends FeedExpander
         $this->collectExpandableDatas($url);
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): ?array
     {
         $uid = hash('sha256', $item['uri']);
         foreach ($this->items as $existing) {

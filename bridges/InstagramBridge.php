@@ -269,7 +269,7 @@ class InstagramBridge extends BridgeAbstract
         return [$content, [$videoUrl]];
     }
 
-    protected function getTextContent($media)
+    protected function getTextContent($media): string
     {
         //Process the first element, that isn't in the node graph
         if (count($media->edge_media_to_caption->edges) > 0) {
@@ -373,7 +373,7 @@ class InstagramBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $params = [];
 

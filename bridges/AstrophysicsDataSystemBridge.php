@@ -15,7 +15,7 @@ class AstrophysicsDataSystemBridge extends BridgeAbstract
             ]
         ]];
 
-    private $feedTitle;
+    private ?string $feedTitle = null;
 
     public function getName()
     {

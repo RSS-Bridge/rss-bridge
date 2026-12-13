@@ -63,7 +63,7 @@ final class BridgeFactory
         return $this->bridgeClassNames[$index];
     }
 
-    public static function normalizeBridgeName(string $name)
+    public static function normalizeBridgeName(string $name): string
     {
         if (preg_match('/(.+)(?:\.php)/', $name, $matches)) {
             $name = $matches[1];

@@ -140,8 +140,8 @@ class WikipediaBridge extends BridgeAbstract
     private function addTodaysFeaturedArticleGeneric(
         $element,
         $fullArticle,
-        $anchorText = '...',
-        $anchorFallbackIndex = 0
+        string $anchorText = '...',
+        int $anchorFallbackIndex = 0
     ): void {
         // Clean the bottom of the featured article
         if ($element->find('ul', -1)) {

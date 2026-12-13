@@ -17,12 +17,12 @@ class ExplosmBridge extends BridgeAbstract
         ]
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::URI . '/favicon-32x32.png';
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return self::URI;
     }

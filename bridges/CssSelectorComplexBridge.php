@@ -124,7 +124,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
         ]
     ];
 
-    private $feedName = '';
+    private string $feedName = '';
 
     public function getURI()
     {
@@ -143,7 +143,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    protected function getHeaders()
+    protected function getHeaders(): array
     {
         $headers = [];
         $cookie = $this->getInput('cookie');
@@ -180,7 +180,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
         $this->feedName = $this->getTitle($html, $title_cleanup);
         $entry_elements = $this->htmlFindEntryElements($html, $entry_element_selector, $url_selector, $url_pattern, $limit);
 
-        if (empty($entry_elements)) {
+        if ($entry_elements === []) {
             return;
         }
 
@@ -240,7 +240,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
      * @param string $title_cleanup optional string to remove from webpage title, e.g. " | BlogName"
      * @return string Webpage title
      */
-    protected function getTitle($page, $title_cleanup)
+    protected function getTitle($page, $title_cleanup): string
     {
         if (is_string($page)) {
             $page = getSimpleHTMLDOMCached($page, 86400, $this->getHeaders());
@@ -297,7 +297,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
      * @param int $limit Optional maximum amount of URLs to return
      * @return array of items { <uri> => <html-element> }
      */
-    protected function htmlFindEntryElements($page, $entry_selector, $url_selector, $url_pattern = '', $limit = 0)
+    protected function htmlFindEntryElements($page, $entry_selector, $url_selector, $url_pattern = '', $limit = 0): array
     {
         if (is_string($page)) {
             $page = getSimpleHTMLDOM($page, $this->getHeaders());
@@ -408,7 +408,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
         $content_cleanup = null,
         $title_default = null,
         $remove_styling = false
-    ) {
+    ): array {
         $article_content = convertLazyLoading($entry_html);
 
         $article_title = '';

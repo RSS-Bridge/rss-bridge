@@ -64,7 +64,7 @@ class AllSidesBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->queriedContext) {
             return self::NAME . " - {$this->queriedContext}";
@@ -72,7 +72,7 @@ class AllSidesBridge extends BridgeAbstract
         return self::NAME;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->queriedContext == 'Headline Roundups') {
             return self::ROUNDUPS_URI;

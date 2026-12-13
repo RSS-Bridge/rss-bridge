@@ -115,7 +115,10 @@ class TagesspiegelBridge extends FeedExpander
         $this->collectExpandableDatas($url, $limit);
     }
 
-    protected function parseItem(array $item)
+    /**
+     * @return mixed[]
+     */
+    protected function parseItem(array $item): array
     {
         $item['enclosures'] = [];
 
@@ -124,7 +127,7 @@ class TagesspiegelBridge extends FeedExpander
         return $this->parseArticle($item, $article);
     }
 
-    private function parseArticle($item, $article)
+    private function parseArticle(array $item, \simple_html_dom $article): array
     {
         $item['categories'] = [];
 

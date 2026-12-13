@@ -29,7 +29,7 @@ class StockFilingsBridge extends FeedExpander
     /**
      * Generates search URL
      */
-    private function getSearchUrl()
+    private function getSearchUrl(): string
     {
         return self::SEARCH_URL . $this->getInput('ticker');
     }
@@ -37,7 +37,7 @@ class StockFilingsBridge extends FeedExpander
     /**
      * Returns the Company Name
      */
-    private function getRssFeed($html)
+    private function getRssFeed(\simple_html_dom $html)
     {
         $links = $html->find('#contentDiv a');
 
@@ -61,7 +61,7 @@ class StockFilingsBridge extends FeedExpander
      * Return \simple_html_dom object
      * for the entire html of the product page
      */
-    private function getHtml()
+    private function getHtml(): \simple_html_dom
     {
         $uri = $this->getSearchUrl();
 

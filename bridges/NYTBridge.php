@@ -14,7 +14,7 @@ class NYTBridge extends FeedExpander
         $this->collectExpandableDatas($url, 40);
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $article = '';
 

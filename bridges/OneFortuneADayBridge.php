@@ -47,7 +47,7 @@ class OneFortuneADayBridge extends BridgeAbstract
     const LIMIT_ITEMS = 7;
     const DAY_SECS = 86400;
 
-    public function getDescription()
+    public function getDescription(): string
     {
         return self::DESCRIPTION . '<br/>Set a lucky number to get your personal quotes, like ' . mt_rand();
     }
@@ -74,7 +74,7 @@ class OneFortuneADayBridge extends BridgeAbstract
         }
     }
 
-    private function getQuote($seed)
+    private function getQuote(string $seed): string
     {
         $quotes = explode(
             '//',

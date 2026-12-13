@@ -30,7 +30,7 @@ class WorldOfTanksBridge extends FeedExpander
         $this->collectExpandableDatas(sprintf('https://worldoftanks.eu/%s/rss/news/', $this->getInput('lang')));
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $item['content'] = $this->loadFullArticle($item['uri']);
         return $item;

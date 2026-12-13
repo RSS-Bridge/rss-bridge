@@ -80,7 +80,7 @@ class EZTVBridge extends BridgeAbstract
                 $this->items[] = $this->getItemFromTorrent($torrent);
             }
         }
-        usort($this->items, fn($torrent1, $torrent2): int => $torrent2['timestamp'] <=> $torrent1['timestamp']);
+        usort($this->items, fn(array $torrent1, array $torrent2): int => $torrent2['timestamp'] <=> $torrent1['timestamp']);
     }
 
     protected function getEztvUri()
@@ -102,7 +102,7 @@ class EZTVBridge extends BridgeAbstract
         throw new Exception('No valid EZTV URI available');
     }
 
-    protected function getItemFromTorrent($torrent)
+    protected function getItemFromTorrent($torrent): array
     {
         $episode_url = $torrent->episode_url ?? null;
         $torrent_url = $torrent->torrent_url ?? null;

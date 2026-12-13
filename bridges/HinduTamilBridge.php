@@ -46,7 +46,7 @@ class HinduTamilBridge extends FeedExpander
         ],
     ];
 
-    public function getName()
+    public function getName(): string
     {
         $topic = $this->getKey('topic');
         return self::NAME . ($topic ? ' - ' . $topic : '');
@@ -83,13 +83,13 @@ class HinduTamilBridge extends FeedExpander
         return $content->innertext;
     }
 
-    private function getTimestamp($dom): ?string
+    private function getTimestamp(\simple_html_dom $dom): ?string
     {
         $date = $dom->find('meta[property="article:published_time"]', 0);
         return $date ? $date->getAttribute('content') : null;
     }
 
-    private function getImage($dom): string
+    private function getImage(\simple_html_dom $dom): string
     {
         $image = $dom->find('meta[property="og:image"]', 0);
         return $image ? sprintf('<p><img src="%s"></p>', $image->getAttribute('content')) : '';

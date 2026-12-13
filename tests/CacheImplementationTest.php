@@ -7,7 +7,7 @@ use PHPUnit\Framework\TestCase;
 
 class CacheImplementationTest extends TestCase
 {
-    public function getCacheClassNames()
+    public function getCacheClassNames(): array
     {
         $caches = [];
         foreach (glob(PATH_LIB_CACHES . '*.php') as $path) {

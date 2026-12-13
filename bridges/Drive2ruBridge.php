@@ -78,7 +78,7 @@ class Drive2ruBridge extends BridgeAbstract
 
     private $title;
 
-    private function getUserContent($url): void
+    private function getUserContent(string $url): void
     {
         $html = getSimpleHTMLDOM($url);
         $this->title = $html->find('title', 0)->innertext;
@@ -178,12 +178,12 @@ class Drive2ruBridge extends BridgeAbstract
         return $content;
     }
 
-    private function addCommentsLink($content, $url)
+    private function addCommentsLink($content, $url): string
     {
         return $content . '<br><a href="' . $url . '#comments">Перейти к комментариям</a>';
     }
 
-    private function addReadMoreLink($content, $url)
+    private function addReadMoreLink($content, $url): string
     {
         if (!is_null($content)) {
             return preg_replace('!\s+!', ' ', str_replace('Читать дальше', '', $content->plaintext)) .

@@ -7,12 +7,12 @@ class DacksnackBridge extends BridgeAbstract
     const DESCRIPTION = 'Latest news by the magazine Däcksnack';
     const MAINTAINER = 'ajain-93';
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::URI . '/upload/favicon/2591047722.png';
     }
 
-    private function parseSwedishDates($dateString)
+    private function parseSwedishDates(string $dateString): int
     {
         // Mapping of Swedish month names to English month names
         $monthNames = [

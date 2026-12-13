@@ -35,12 +35,12 @@ class CorreioDaFeiraBridge extends BridgeAbstract
         return 'https://www.correiodafeira.pt/wp-content/uploads/base_reporter-200x200.jpg';
     }
 
-    public function getName()
+    public function getName(): string
     {
         return !is_null($this->getKey('feed')) ? self::NAME . ' | ' . $this->getKey('feed') : self::NAME;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return self::URI . $this->getInput('feed');
     }

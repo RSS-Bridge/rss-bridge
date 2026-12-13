@@ -7,7 +7,7 @@ class KoreusBridge extends FeedExpander
     const URI = 'https://www.koreus.com/';
     const DESCRIPTION = 'Returns the newest posts from Koreus (full text)';
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $html = getSimpleHTMLDOMCached($item['uri']);
         $text = $html->find('p.itemText', 0)->innertext;

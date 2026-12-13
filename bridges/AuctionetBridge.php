@@ -261,7 +261,7 @@ class AuctionetBridge extends BridgeAbstract
 
     /* HELPERS */
 
-    private function getUrl($page)
+    private function getUrl(int $page): string
     {
         $category = $this->getInput('category');
         $language = $this->getInput('language');
@@ -292,7 +292,7 @@ class AuctionetBridge extends BridgeAbstract
         return $url;
     }
 
-    private function getDocumentTitle($data)
+    private function getDocumentTitle($data): string
     {
         $title_elem = '<title>';
         $title_start = strpos($data, $title_elem);

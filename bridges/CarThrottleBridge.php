@@ -44,21 +44,21 @@ class CarThrottleBridge extends BridgeAbstract
         $this->handleCategory('gaming');
     }
 
-    private function handleCategory($category): void
+    private function handleCategory(string $category): void
     {
         if ($this->getInput($category)) {
             $this->getArticles($category);
         }
     }
 
-    private function handleCategory2($categoryParameter, $categoryURLname): void
+    private function handleCategory2(string $categoryParameter, string $categoryURLname): void
     {
         if ($this->getInput($categoryParameter)) {
             $this->getArticles($categoryURLname);
         }
     }
 
-    private function getArticles($category): void
+    private function getArticles(string $category): void
     {
         $categoryPage = getSimpleHTMLDOMCached(self::URI . $category);
 
@@ -101,7 +101,7 @@ class CarThrottleBridge extends BridgeAbstract
         }
     }
 
-    private function parseAuthor($articlePage)
+    private function parseAuthor(\simple_html_dom $articlePage)
     {
         $authorDivs = $articlePage->find('div address');
         if (!$authorDivs) {

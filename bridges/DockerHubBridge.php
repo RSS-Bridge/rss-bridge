@@ -45,11 +45,11 @@ class DockerHubBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 3600; // 1 hour
 
-    private $apiURL = 'https://hub.docker.com/v2/repositories/';
-    private $imageUrlRegex = '/hub\.docker\.com\/r\/([\w]+)\/([\w-]+)\/?/';
-    private $officialImageUrlRegex = '/hub\.docker\.com\/_\/([\w-]+)\/?/';
+    private string $apiURL = 'https://hub.docker.com/v2/repositories/';
+    private string $imageUrlRegex = '/hub\.docker\.com\/r\/([\w]+)\/([\w-]+)\/?/';
+    private string $officialImageUrlRegex = '/hub\.docker\.com\/_\/([\w-]+)\/?/';
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $params = [];
 
@@ -143,7 +143,7 @@ EOD;
         return $this->getInput('user') . '/' . $this->getInput('repo');
     }
 
-    private function getApiUrl()
+    private function getApiUrl(): string
     {
         $url = '';
 
@@ -162,7 +162,7 @@ EOD;
         return $url;
     }
 
-    private function getLayerUrl($name, $digest)
+    private function getLayerUrl($name, $digest): string
     {
         if ($this->queriedContext === 'Official Image') {
             return self::URI . '/layers/' . $this->getRepo() . '/library/' .
@@ -172,7 +172,7 @@ EOD;
         return self::URI . '/layers/' . $this->getRepo() . '/' . $name . '/images/' . $digest;
     }
 
-    private function getTagUrl($name)
+    private function getTagUrl($name): string
     {
         $url = '';
 
@@ -220,7 +220,7 @@ EOD;
 EOD;
     }
 
-    private function getShortDigestId($digest)
+    private function getShortDigestId($digest): string
     {
         $parts = explode(':', $digest);
         return substr($parts[1], 0, 12);

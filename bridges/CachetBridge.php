@@ -23,7 +23,7 @@ class CachetBridge extends BridgeAbstract
     ];
     const CACHE_TIMEOUT = 300;
 
-    private $componentCache = [];
+    private array $componentCache = [];
 
     public function getURI()
     {
@@ -34,9 +34,8 @@ class CachetBridge extends BridgeAbstract
      * Validates the ping request to the cache API
      *
      * @param string $ping
-     * @return boolean
      */
-    private function validatePing($ping)
+    private function validatePing($ping): bool
     {
         $ping = json_decode($ping);
         if ($ping === null) {

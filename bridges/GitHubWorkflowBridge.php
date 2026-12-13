@@ -139,7 +139,7 @@ class GithubWorkflowBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('user') && $this->getInput('repo')) {
             if ($this->getInput('workflow')) {
@@ -159,7 +159,7 @@ class GithubWorkflowBridge extends BridgeAbstract
         return self::NAME;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('user') && $this->getInput('repo')) {
             if ($this->getInput('workflow')) {

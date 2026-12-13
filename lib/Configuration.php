@@ -9,7 +9,7 @@ final class Configuration
 {
     private const VERSION = '2025-08-05';
 
-    private static $config = [];
+    private static array $config = [];
 
     private function __construct()
     {
@@ -171,7 +171,7 @@ final class Configuration
         self::$config[strtolower($section)][strtolower($key)] = $value;
     }
 
-    public static function getVersion()
+    public static function getVersion(): string
     {
         $headFile = __DIR__ . '/../.git/HEAD';
 
@@ -189,7 +189,7 @@ final class Configuration
         return self::VERSION;
     }
 
-    private static function throwConfigError($section, $key, $message = '')
+    private static function throwConfigError(string $section, string $key, string $message = '')
     {
         http_response_code(500);
         print ("Config [$section] => [$key] is invalid. $message");

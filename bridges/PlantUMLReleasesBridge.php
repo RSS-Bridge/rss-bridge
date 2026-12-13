@@ -16,7 +16,7 @@ class PlantUMLReleasesBridge extends BridgeAbstract
     const DESCRIPTION = 'PlantUML releases bridge, showing for each release the changelog';
     const ITEM_LIMIT = 10;
 
-    public function getURI()
+    public function getURI(): string
     {
         return self::URI;
     }

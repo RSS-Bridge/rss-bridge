@@ -107,7 +107,7 @@ final class Url
         return $clone;
     }
 
-    public function withPort(int $port)
+    public function withPort(int $port): self
     {
         $clone = clone $this;
         $clone->port = $port;
@@ -139,7 +139,7 @@ final class Url
         return $this->__toString();
     }
 
-    public function __toString()
+    public function __toString(): string
     {
         if (in_array($this->port, [80, 443])) {
             $port = '';

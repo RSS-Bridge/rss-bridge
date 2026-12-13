@@ -38,9 +38,9 @@ class KemonoBridge extends BridgeAbstract
         'limit' => self::LIMIT,
     ]];
 
-    private $author;
+    private ?string $author = null;
 
-    private function isCoomer()
+    private function isCoomer(): bool
     {
         $haystack = $this->getInput('service') ?? '';
         return str_contains($haystack, 'fans');
@@ -110,7 +110,7 @@ class KemonoBridge extends BridgeAbstract
         return $name;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $service = $this->getInput('service');
         $user = $this->getInput('user');

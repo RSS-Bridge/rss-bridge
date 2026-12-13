@@ -48,7 +48,7 @@ class ASRockNewsBridge extends BridgeAbstract
         }
     }
 
-    private function extractDate($text)
+    private function extractDate($text): string
     {
         $dateRegex = '/^([0-9]{4}\/[0-9]{1,2}\/[0-9]{1,2})/';
 

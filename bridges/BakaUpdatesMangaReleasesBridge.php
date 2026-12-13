@@ -28,7 +28,7 @@ class BakaUpdatesMangaReleasesBridge extends BridgeAbstract
     const LIMIT_ITEMS = 10;
     const RELEASES_URL = 'https://www.mangaupdates.com/releases.html';
 
-    private $feedName = '';
+    private string $feedName = '';
 
     public function collectData(): void
     {
@@ -39,7 +39,7 @@ class BakaUpdatesMangaReleasesBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this -> queriedContext == 'By series') {
             $series_id = $this->getInput('series_id');
@@ -61,17 +61,17 @@ class BakaUpdatesMangaReleasesBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    private function getSanitizedHash($string)
+    private function getSanitizedHash(string $string): string
     {
         return hash('sha1', preg_replace('/[^a-zA-Z0-9\-\.]/', '', ucwords(strtolower($string))));
     }
 
-    private function filterText($text)
+    private function filterText($text): string
     {
         return rtrim($text, '* ');
     }
 
-    private function filterHTML($text)
+    private function filterHTML($text): string
     {
         return $this->filterText(html_entity_decode($text));
     }

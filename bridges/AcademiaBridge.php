@@ -90,7 +90,7 @@ class AcademiaBridge extends BridgeAbstract
         }
     }
 
-    private function extractSummaries($dom): array
+    private function extractSummaries(\simple_html_dom $dom): array
     {
         $summaryByUrl = [];
 

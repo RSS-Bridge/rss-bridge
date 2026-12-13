@@ -104,7 +104,7 @@ class BAEBridge extends BridgeAbstract
         return $uri;
     }
 
-    private function removeAccents($string)
+    private function removeAccents(string $string): string
     {
         $chars = [
             // Decompositions for Latin-1 Supplement

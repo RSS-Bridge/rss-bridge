@@ -20,7 +20,7 @@ class BruegelBridge extends BridgeAbstract
         ]
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::URI . '/themes/custom/bruegel/assets/favicon/android-icon-72x72.png';
     }
@@ -50,7 +50,7 @@ class BruegelBridge extends BridgeAbstract
         }
     }
 
-    private function getAuthor($article)
+    private function getAuthor($article): string
     {
         $authorsElements = $article->find('.c-list-item__authors a');
 

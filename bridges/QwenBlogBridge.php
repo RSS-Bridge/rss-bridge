@@ -24,7 +24,7 @@ class QwenBlogBridge extends FeedExpander
         $this->collectExpandableDatas(self::URI . 'index.xml', $this->getInput('limit'));
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $dom = getSimpleHTMLDOM($item['uri']);
         $content = $dom->find('div.post-content', 0);

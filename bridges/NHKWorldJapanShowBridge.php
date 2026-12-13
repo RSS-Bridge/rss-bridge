@@ -178,7 +178,7 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
         'ar','fa','ur'
     ];
 
-    public function getURI()
+    public function getURI(): string
     {
         if (($this->getInput('show')) && ($this->getInput('language'))) {
             return self::URI . '/nhkworld/' . $this->getInput('language') . '/shows/' . $this->getInput('show') . '/';
@@ -286,7 +286,7 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
         }
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $params = [];
         $regex = '/^(https?:\/\/)?(www3\.)?nhk\.or\.jp\/nhkworld\/(?<language>[a-z]{2})\/shows\/(?<show>[a-zA-Z0-9_-]+)\/?$/';

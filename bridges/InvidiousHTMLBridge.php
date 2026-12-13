@@ -38,7 +38,7 @@ class InvidiousHTMLBridge extends BridgeAbstract
         ]
     ]];
 
-    private $video_info = [];
+    private array $video_info = [];
 
     public function collectData(): void
     {
@@ -49,7 +49,7 @@ class InvidiousHTMLBridge extends BridgeAbstract
         }
     }
 
-    private function collectFeedData($feed_type): void
+    private function collectFeedData(string $feed_type): void
     {
         $max_releases = $this->getInput('max_releases');
 
@@ -66,7 +66,7 @@ class InvidiousHTMLBridge extends BridgeAbstract
         }
     }
 
-    private function getFeedType($feed_type)
+    private function getFeedType(string $feed_type): \simple_html_dom
     {
         $url = 'https://' . $this->getInput('invidious') . '/channel/' . $this->getInput('channel') . '/' . $feed_type;
         return getSimpleHTMLDOMCached($url);
@@ -122,25 +122,25 @@ class InvidiousHTMLBridge extends BridgeAbstract
         return $document_wrapper->innertext;
     }
 
-    private function findVideoThumbnailURI($yt_item)
+    private function findVideoThumbnailURI($yt_item): string
     {
         $img = $yt_item->getElementByTagName('img');
         return 'https://' . $this->getInput('invidious') . $img->src;
     }
 
-    private function findVideoChannelName($html)
+    private function findVideoChannelName(\simple_html_dom $html)
     {
         $span = $html->find('span.channel-name', 0);
         return $span->innertext;
     }
 
-    private function findVideoUploadDate($yt_item)
+    private function findVideoUploadDate($yt_item): string
     {
         $p = $yt_item->find('p.video-data', 0);
         return $this->parseRelativeTime($p->innertext);
     }
 
-    private function parseRelativeTime($relativeTime)
+    private function parseRelativeTime($relativeTime): string
     {
         $now = new DateTime();
         $relativeTime = trim($relativeTime);

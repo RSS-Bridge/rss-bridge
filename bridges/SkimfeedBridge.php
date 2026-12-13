@@ -448,7 +448,7 @@ class SkimfeedBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         if (0 !== strpos($url, static::URI)) {
             return null;
@@ -558,7 +558,7 @@ class SkimfeedBridge extends BridgeAbstract
         }
     }
 
-    private function extractFeed($html, $author): void
+    private function extractFeed(\simple_html_dom $html, string $author): void
     {
         $articles = $html->find('li')
             or throwServerException('Could not find articles!');
@@ -596,7 +596,7 @@ class SkimfeedBridge extends BridgeAbstract
         }
     }
 
-    private function extractHotTopics($html): void
+    private function extractHotTopics(\simple_html_dom $html): void
     {
         $topics = $html->find('#popbox ul li')
             or throwServerException('Could not find topics!');
@@ -620,7 +620,7 @@ class SkimfeedBridge extends BridgeAbstract
         }
     }
 
-    private function extractCustomFeed($html): void
+    private function extractCustomFeed(\simple_html_dom $html): void
     {
         $boxes = $html->find('#boxx .boxes')
             or throwServerException('Could not find boxes!');
@@ -638,7 +638,7 @@ class SkimfeedBridge extends BridgeAbstract
         }
     }
 
-    private function getTarget($anchor)
+    private function getTarget($anchor): ?string
     {
         // Anchors are linked to Skimfeed, luckily the target URI is encoded
         // in that URI via '&u=<URI>':

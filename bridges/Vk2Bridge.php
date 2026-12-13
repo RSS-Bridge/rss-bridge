@@ -39,8 +39,8 @@ class Vk2Bridge extends BridgeAbstract
 
     protected $ownerNames = [];
     protected $pageName;
-    private $urlRegex = '/vk\.com\/([\w.]+)/';
-    private $rateLimitCacheKey = 'vk2_rate_limit';
+    private string $urlRegex = '/vk\.com\/([\w.]+)/';
+    private string $rateLimitCacheKey = 'vk2_rate_limit';
 
     public function getURI()
     {
@@ -60,7 +60,7 @@ class Vk2Bridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         if (preg_match($this->urlRegex, $url, $matches)) {
             return ['u' => $matches[1]];
@@ -69,7 +69,7 @@ class Vk2Bridge extends BridgeAbstract
         return null;
     }
 
-    protected function getPostURI($post)
+    protected function getPostURI(array $post): string
     {
         $r = 'https://vk.com/wall' . $post['owner_id'] . '_';
         if (isset($post['reply_post_id'])) {
@@ -82,7 +82,7 @@ class Vk2Bridge extends BridgeAbstract
 
     // This function is based on SlackCoyote's vkfeed2rss
     // https://github.com/em92/vkfeed2rss
-    protected function generateContentFromPost($post)
+    protected function generateContentFromPost(array $post)
     {
         // it's what we will return
         $ret = $post['text'];
@@ -183,9 +183,9 @@ class Vk2Bridge extends BridgeAbstract
         return $ret;
     }
 
-    protected function getImageURLWithLargestWidth($items)
+    protected function getImageURLWithLargestWidth(array $items)
     {
-        usort($items, fn($a, $b) => $b['width'] - $a['width']);
+        usort($items, fn(array $a, array $b) => $b['width'] - $a['width']);
         return $items[0]['url'];
     }
 
@@ -245,7 +245,7 @@ class Vk2Bridge extends BridgeAbstract
         $this->generateFeed($r);
     }
 
-    protected function generateFeed($r): void
+    protected function generateFeed(array $r): void
     {
         $ownerId = 0;
 
@@ -287,7 +287,7 @@ class Vk2Bridge extends BridgeAbstract
         $this->pageName = $this->ownerNames[$ownerId];
     }
 
-    protected function getTitle($content)
+    protected function getTitle($content): string
     {
         $content = explode('<br>', $content)[0];
         $content = strip_tags($content);

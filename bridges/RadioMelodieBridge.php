@@ -7,7 +7,7 @@ class RadioMelodieBridge extends BridgeAbstract
     const DESCRIPTION = 'Retourne les actualités publiées par Radio Melodie';
     const MAINTAINER = 'sysadminstory';
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::URI . '/img/favicon.png';
     }
@@ -100,7 +100,7 @@ class RadioMelodieBridge extends BridgeAbstract
     /*
      * Function to rewrite image URL to use the real Image URL and not the resized one (which is very slow)
      */
-    private function rewriteImage($url)
+    private function rewriteImage($url): string
     {
         $parts = explode('?', $url);
         parse_str(html_entity_decode($parts[1]), $params);
@@ -110,7 +110,7 @@ class RadioMelodieBridge extends BridgeAbstract
     /*
      * Function to rewrite Audio Players to use the <audio> tag and not the javascript audio player
      */
-    private function rewriteAudioPlayers($html): void
+    private function rewriteAudioPlayers(\simple_html_dom $html): void
     {
         // Find all audio Players
         $audioPlayers = $html->find('div[class=audioPlayer]');
@@ -135,7 +135,7 @@ class RadioMelodieBridge extends BridgeAbstract
     /*
      * Function to parse the article date
      */
-    private function parseDate($date_fr)
+    private function parseDate(string $date_fr)
     {
         // French date texts
         $search_fr = [

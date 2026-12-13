@@ -245,7 +245,7 @@ class PatreonBridge extends BridgeAbstract
      * (e.g. an audio object), and an optional relationships object that links to more "included"
      * objects. (e.g. a poll object with related poll_choice(s))
      */
-    private function findInclude($data, $type, $id)
+    private function findInclude($data, string $type, $id)
     {
         foreach ($data->included as $include) {
             if ($include->type === $type && $include->id === $id) {
@@ -255,7 +255,7 @@ class PatreonBridge extends BridgeAbstract
         return null;
     }
 
-    private function apiGet($endpoint, $query_data = [])
+    private function apiGet(string $endpoint, array $query_data = [])
     {
         $query_data['json-api-version'] = 1.0;
         $query_data['json-api-use-default-includes'] = 0;
@@ -292,7 +292,7 @@ class PatreonBridge extends BridgeAbstract
     {
         if (!is_null($this->getInput('creator'))) {
             $html = $this->getCreatorPage();
-            if ($html) {
+            if ($html instanceof \simple_html_dom) {
                 preg_match('#"name": "(.*)"#', $html->save(), $matches);
                 return 'Patreon posts from ' . stripcslashes($matches[1]);
             }
@@ -306,7 +306,7 @@ class PatreonBridge extends BridgeAbstract
      * Patreon redirects creator pages (e.g. /name to /cw/Name) and redirects
      * are not followed by default, so follow them here, staying on patreon.com.
      */
-    private function getCreatorPage()
+    private function getCreatorPage(): ?\simple_html_dom
     {
         $url = $this->getURI();
         for ($i = 0; $i < 5; $i++) {
@@ -336,7 +336,7 @@ class PatreonBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $params = [];
 

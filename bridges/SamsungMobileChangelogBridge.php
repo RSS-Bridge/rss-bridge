@@ -22,7 +22,7 @@ class SamsungMobileChangelogBridge extends BridgeAbstract
             ],
         ]
     ];
-    private $device_name = '';
+    private string $device_name = '';
 
     const STR_BUILD_NUMBER = 'Build Number';
     const STR_ANDROID_VERSION = 'Android version';
@@ -91,12 +91,12 @@ class SamsungMobileChangelogBridge extends BridgeAbstract
     }
 
 
-    private function getBaseURL()
+    private function getBaseURL(): string
     {
         return self::URI . $this->getInput('device') . '/' . $this->getInput('region') . '/';
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('device')) {
             return $this->getBaseURL() . 'doc.html';
@@ -104,7 +104,7 @@ class SamsungMobileChangelogBridge extends BridgeAbstract
         return self::URI;
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->device_name) {
             return htmlspecialchars_decode($this->device_name) . ' - Changelog';

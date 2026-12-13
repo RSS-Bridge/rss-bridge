@@ -143,7 +143,7 @@ class DisplayAction implements ActionInterface
         return new Response($body, 200, $headers);
     }
 
-    private function createFeedItemFromException($e, BridgeAbstract $bridge): array
+    private function createFeedItemFromException(\Throwable $e, BridgeAbstract $bridge): array
     {
         $item = [];
 
@@ -220,7 +220,7 @@ class DisplayAction implements ActionInterface
         return 'https://github.com/RSS-Bridge/rss-bridge/issues/new?' . http_build_query($query);
     }
 
-    private static function createGithubSearchUrl($bridge): string
+    private static function createGithubSearchUrl(BridgeAbstract $bridge): string
     {
         return sprintf(
             'https://github.com/RSS-Bridge/rss-bridge/issues?q=%s',

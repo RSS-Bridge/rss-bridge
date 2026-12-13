@@ -34,7 +34,7 @@ class HaveIBeenPwnedBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 3600;
 
-    private $breaches = [];
+    private array $breaches = [];
 
     public function collectData(): void
     {
@@ -96,7 +96,7 @@ EOD;
     /**
      * Extract data breach type(s)
      */
-    private function breachType($breach)
+    private function breachType(array $breach): string
     {
         $content = '';
 

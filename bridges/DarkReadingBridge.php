@@ -46,7 +46,7 @@ class DarkReadingBridge extends FeedExpander
         $this->collectExpandableDatas($feed_url, $limit);
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $article = getSimpleHTMLDOMCached($item['uri']);
         $item['content'] = $this->extractArticleContent($article);
@@ -59,7 +59,7 @@ class DarkReadingBridge extends FeedExpander
         return $item;
     }
 
-    private function extractArticleContent($article)
+    private function extractArticleContent(\simple_html_dom $article)
     {
         $content = $article->find('div.ContentModule-Wrapper', 0)->innertext;
 

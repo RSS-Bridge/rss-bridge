@@ -57,7 +57,7 @@ class AssociatedPressNewsBridge extends BridgeAbstract
     const GRAPHQL_ENDPOINT = 'https://apnews.com/graphql/delivery/ap/v1';
     const PERSISTED_QUERY_HASH = '3bc305abbf62e9e632403a74cc86dc1cba51156d2313f09b3779efec51fc3acb';
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $path = parse_url($url, PHP_URL_PATH) ?: '/';
 
@@ -166,7 +166,7 @@ class AssociatedPressNewsBridge extends BridgeAbstract
             }
         }
 
-        usort($this->items, fn($a, $b): int => ($b['timestamp'] ?? 0) <=> ($a['timestamp'] ?? 0));
+        usort($this->items, fn(array $a, array $b): int => ($b['timestamp'] ?? 0) <=> ($a['timestamp'] ?? 0));
 
         $limit = (int) $this->getInput('limit');
         if ($limit > 0) {
@@ -229,7 +229,7 @@ class AssociatedPressNewsBridge extends BridgeAbstract
         }
     }
 
-    private function buildCarouselHtml($html): string
+    private function buildCarouselHtml(\simple_html_dom $html): string
     {
         $carouselSlides = $html->find('div.Carousel-slides', 0);
         $slides = $carouselSlides ? $carouselSlides->find('div[class="CarouselSlide-media imageSlide"]') : [];

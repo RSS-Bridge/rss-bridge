@@ -113,7 +113,7 @@ class DoujinStyleBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $url = self::URI;
 

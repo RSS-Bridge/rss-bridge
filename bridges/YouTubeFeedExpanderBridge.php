@@ -44,7 +44,7 @@ class YouTubeFeedExpanderBridge extends FeedExpander
         $this->collectExpandableDatas($url);
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): ?array
     {
         if ($this->getInput('hideshorts') && str_contains($item['uri'], '/shorts/')) {
             return null;

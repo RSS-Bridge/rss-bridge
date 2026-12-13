@@ -83,7 +83,7 @@ class FindACrewBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $uri = parent::getURI();
         // Those params must be in the URL

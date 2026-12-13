@@ -59,7 +59,7 @@ class AmazonPriceTrackerBridge extends BridgeAbstract
     /**
      * Generates domain name given a amazon TLD
      */
-    private function getDomainName()
+    private function getDomainName(): string
     {
         return 'https://www.amazon.' . $this->getInput('tld');
     }
@@ -79,7 +79,7 @@ class AmazonPriceTrackerBridge extends BridgeAbstract
      * Scrapes the product title from the html page
      * returns the default title if scraping fails
      */
-    private function getTitle($html)
+    private function getTitle(\simple_html_dom $html): string
     {
         $titleTag = $html->find('#productTitle', 0);
 
@@ -92,7 +92,7 @@ class AmazonPriceTrackerBridge extends BridgeAbstract
     /**
      * Title used by the feed if none could be found
      */
-    private function getDefaultTitle()
+    private function getDefaultTitle(): string
     {
         return 'Amazon.' . $this->getInput('tld') . ': ' . $this->getInput('asin');
     }
@@ -119,7 +119,7 @@ class AmazonPriceTrackerBridge extends BridgeAbstract
     /**
      * Returns a generated image tag for the product
      */
-    private function getImage($html): string
+    private function getImage(\simple_html_dom $html): string
     {
         $image = 'https://placekitten.com/200/300';
         $imageSrc = $html->find('#main-image-container img', 0);
@@ -138,14 +138,14 @@ EOT;
      * Return \simple_html_dom object
      * for the entire html of the product page
      */
-    private function getHtml()
+    private function getHtml(): \simple_html_dom
     {
         $uri = $this->getURI();
 
         return getSimpleHTMLDOM($uri);
     }
 
-    private function scrapePriceTwister($html)
+    private function scrapePriceTwister(\simple_html_dom $html): ?array
     {
         $json = $html->find('.twister-plus-buying-options-price-data', 0);
         if ($json == null) {
@@ -166,7 +166,7 @@ EOT;
         return null;
     }
 
-    private function scrapePriceGeneric($html): array
+    private function scrapePriceGeneric(\simple_html_dom $html): array
     {
         $default = [
             'price'         => null,

@@ -21,10 +21,10 @@ class IKWYDBridge extends BridgeAbstract
             ]
         ]
     ];
-    private $name;
-    private $uri;
+    private ?string $name = null;
+    private ?string $uri = null;
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $params = [];
 
@@ -45,7 +45,7 @@ class IKWYDBridge extends BridgeAbstract
         return null;
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->name) {
             return $this->name;
@@ -53,7 +53,7 @@ class IKWYDBridge extends BridgeAbstract
         return self::NAME;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->uri) {
             return $this->uri;

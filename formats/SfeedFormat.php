@@ -29,7 +29,7 @@ class SfeedFormat extends FormatAbstract
         return $text;
     }
 
-    private function escape(string $str)
+    private function escape(string $str): string
     {
         $str = str_replace('\\', '\\\\', $str);
         $str = str_replace("\n", '\\n', $str);
@@ -44,7 +44,7 @@ class SfeedFormat extends FormatAbstract
         return '';
     }
 
-    private function getCategories(array $cats)
+    private function getCategories(array $cats): string
     {
         $toReturn = '';
         $i = 1;

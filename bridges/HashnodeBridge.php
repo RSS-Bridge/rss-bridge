@@ -41,7 +41,7 @@ class HashnodeBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         return self::NAME . ': Recent posts';
     }

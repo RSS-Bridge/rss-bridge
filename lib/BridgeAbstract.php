@@ -179,7 +179,7 @@ abstract class BridgeAbstract
         $this->setInputWithContext($input, $this->queriedContext);
     }
 
-    private function setInputWithContext(array $input, $queriedContext): void
+    private function setInputWithContext(array $input, ?string $queriedContext): void
     {
         $parameters = $this->getParameters();
 

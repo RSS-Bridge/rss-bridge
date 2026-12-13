@@ -35,10 +35,10 @@ class TelegramBridge extends BridgeAbstract
     ];
 
     const CACHE_TIMEOUT = 60 * 60; // 1h
-    private $feedName = '';
+    private string $feedName = '';
     private $feedIcon = '';
 
-    private $enclosures = [];
+    private array $enclosures = [];
     private $itemTitle = '';
 
     private const BACKGROUND_IMAGE_REGEX = "/background-image:url\('(.*)'\)/";
@@ -115,7 +115,7 @@ class TelegramBridge extends BridgeAbstract
         $this->items = array_reverse($this->items);
     }
 
-    private function processContent($messageDiv)
+    private function processContent($messageDiv): string
     {
         $message = '';
 
@@ -342,7 +342,7 @@ EOD;
 EOD;
     }
 
-    private function processPhoto($messageDiv)
+    private function processPhoto($messageDiv): string
     {
         if (!$this->itemTitle) {
             $this->itemTitle = '@' . $this->normalizeUsername() . ' posted a photo';
@@ -383,7 +383,7 @@ EOD;
 EOD;
     }
 
-    private function processAttachment($messageDiv)
+    private function processAttachment($messageDiv): string
     {
         $attachments = 'File attachments:<br>';
 
@@ -427,14 +427,14 @@ EOD;
         return $text;
     }
 
-    private function normalizeUsername()
+    private function normalizeUsername(): string
     {
         $username = trim($this->getInput('username'));
 
         return ltrim($username, '@');
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $detectParamsRegex = '/^https?:\/\/(?:(?:t|telegram)\.me\/(?:s\/)?([\w]+)|([\w]+)\.t\.me\/?)$/';
         $params = [];

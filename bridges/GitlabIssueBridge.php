@@ -73,7 +73,7 @@ class GitlabIssueBridge extends BridgeAbstract
         return $name;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $host = $this->getInput('h') ?? 'gitlab.com';
         $uri = 'https://' . $host . '/' . $this->getInput('u') . '/'
@@ -95,7 +95,7 @@ class GitlabIssueBridge extends BridgeAbstract
         return $uri;
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://' . $this->getInput('h') . '/favicon.ico';
     }
@@ -220,7 +220,7 @@ class GitlabIssueBridge extends BridgeAbstract
         return $html;
     }
 
-    private function parseAuthor($description_html)
+    private function parseAuthor(\simple_html_dom $description_html)
     {
         $description_html = $this->fixImgSrc($description_html);
 

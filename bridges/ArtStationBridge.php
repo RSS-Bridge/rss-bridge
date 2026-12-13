@@ -23,7 +23,7 @@ class ArtStationBridge extends BridgeAbstract
         return 'https://www.artstation.com/assets/favicon-58653022bc38c1905ac7aa1b10bffa6b.ico';
     }
 
-    public function getName()
+    public function getName(): string
     {
         return self::NAME . ': ' . $this->getInput('q');
     }

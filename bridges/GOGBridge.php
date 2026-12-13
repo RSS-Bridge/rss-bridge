@@ -34,7 +34,7 @@ class GOGBridge extends BridgeAbstract
         }
     }
 
-    private function buildGameContentPage($game)
+    private function buildGameContentPage($game): string
     {
         $gameDescriptionText = getContents('https://api.gog.com/products/' . $game->id . '?expand=description');
 

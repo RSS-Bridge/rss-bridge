@@ -42,7 +42,7 @@ class OllamaBridge extends BridgeAbstract
         }
     }
 
-    private function parsePage($uri)
+    private function parsePage(string $uri)
     {
         $html = getSimpleHTMLDOMCached(
             $uri,
