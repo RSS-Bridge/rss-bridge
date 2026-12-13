@@ -60,7 +60,7 @@ class PillowfortBridge extends BridgeAbstract
             $item = $this->getItemFromPost($post);
 
             //empty when 'noreblogs' is checked and current post is a reblog.
-            if (!empty($item)) {
+            if ($item !== []) {
                 $this->items[] = $item;
             }
         }

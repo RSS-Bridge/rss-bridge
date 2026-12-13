@@ -180,7 +180,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
         $this->feedName = $this->getTitle($html, $title_cleanup);
         $entry_elements = $this->htmlFindEntryElements($html, $entry_element_selector, $url_selector, $url_pattern, $limit);
 
-        if (empty($entry_elements)) {
+        if ($entry_elements === []) {
             return;
         }
 
