@@ -167,7 +167,7 @@ class YoutubeBridge extends BridgeAbstract
             } else {
                 // Fetch the xml feed
                 $html = $this->fetchFeed($url_feed);
-                if (!$html) {
+                if (!$html instanceof \simple_html_dom) {
                     return;
                 }
                 $this->extractItemsFromXmlFeed($html);
@@ -201,7 +201,7 @@ class YoutubeBridge extends BridgeAbstract
                 $this->fetchItemsFromFromJsonData($jsonData);
             } else {
                 $xml = $this->fetchFeed($url_feed);
-                if ($xml) {
+                if ($xml instanceof \simple_html_dom) {
                     $this->extractItemsFromXmlFeed($xml);
                 }
             }
@@ -512,13 +512,13 @@ class YoutubeBridge extends BridgeAbstract
             } elseif (isset($item->richItemRenderer->content->lockupViewModel)) {
                 // Newer YouTube layout: richItemRenderer can wrap a lockupViewModel rather than a videoRenderer.
                 $wrapper = $this->wrapLockupViewModel($item->richItemRenderer->content->lockupViewModel);
-                if ($wrapper === null) {
+                if (!$wrapper instanceof \stdClass) {
                     continue;
                 }
             } elseif (isset($item->lockupViewModel)) {
                 // Newer YouTube layout: lockupViewModel can also be a direct child of itemSectionRenderer->contents.
                 $wrapper = $this->wrapLockupViewModel($item->lockupViewModel);
-                if ($wrapper === null) {
+                if (!$wrapper instanceof \stdClass) {
                     continue;
                 }
             } else {

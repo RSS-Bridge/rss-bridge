@@ -230,7 +230,7 @@ EOD;
             while (!$contentEnd) {
                 $node = $node->nextSibling;
                 if (
-                    !$node || (
+                    !$node instanceof \DOMNode || (
                         $node->nodeType !== XML_TEXT_NODE && (
                             !is_null($node->attributes) &&
                             !is_null($class = $node->attributes->getNamedItem('class')) &&

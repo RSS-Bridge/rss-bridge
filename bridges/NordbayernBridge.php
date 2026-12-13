@@ -246,7 +246,7 @@ class NordbayernBridge extends BridgeAbstract
 
     private function isInsideSection($article, ?\simple_html_dom_node $section): bool
     {
-        if ($section === null) {
+        if (!$section instanceof \simple_html_dom_node) {
             return false;
         }
         $ancestor = $article->parent;
