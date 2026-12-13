@@ -283,8 +283,7 @@ class RedditBridge extends BridgeAbstract
                         $item['content'] = $this->createVideoContent($data->media->reddit_video);
                     } else {
                         // Higher index -> Higher resolution
-                        end($data->preview->images[0]->resolutions);
-                        $index = key($data->preview->images[0]->resolutions);
+                        $index = array_key_last($data->preview->images[0]->resolutions);
                         $item['content'] = $this->createFigureLink($data->url, $data->preview->images[0]->resolutions[$index]->url, 'Video');
                     }
                 } elseif (isset($data->media) && $data->media->type == 'youtube.com') {

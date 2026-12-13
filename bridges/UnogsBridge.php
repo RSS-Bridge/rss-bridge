@@ -108,8 +108,7 @@ class UnogsBridge extends BridgeAbstract
         } else {
             $image_wrapper = 'bo665x375';
         }
-        end($json[$image_wrapper]);
-        $position = key($json[$image_wrapper]);
+        $position = array_key_last($json[$image_wrapper]);
         return $json[$image_wrapper][$position]['url'];
     }
 
