@@ -128,6 +128,7 @@ return RectorConfig::configure()
         LocallyCalledStaticMethodToNonStaticRector::class,
     ])
     ->withPreparedSets(deadCode: true, codeQuality: true, typeDeclarations: true)
+    ->withComposerBased(phpunit: true)
     ->withBootstrapFiles([__DIR__ . '/lib/bootstrap.php'])
     ->withRules([
 
