@@ -306,7 +306,7 @@ class PatreonBridge extends BridgeAbstract
      * Patreon redirects creator pages (e.g. /name to /cw/Name) and redirects
      * are not followed by default, so follow them here, staying on patreon.com.
      */
-    private function getCreatorPage()
+    private function getCreatorPage(): ?\simple_html_dom
     {
         $url = $this->getURI();
         for ($i = 0; $i < 5; $i++) {

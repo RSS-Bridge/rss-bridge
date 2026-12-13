@@ -64,7 +64,7 @@ class FarsideNitterBridge extends FeedExpander
         }
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): ?array
     {
         if ($this->getInput('noreply') && substr($item['title'], 0, 5) == 'R to ') {
             return null;

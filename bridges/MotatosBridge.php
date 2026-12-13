@@ -60,7 +60,7 @@ class MotatosBridge extends BridgeAbstract
         return 'https://www.motatos.de/favicon.ico';
     }
 
-    private function getApiUrl()
+    private function getApiUrl(): ?string
     {
         switch ($this->getInput('region')) {
             case 'at':

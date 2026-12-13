@@ -638,7 +638,7 @@ class SkimfeedBridge extends BridgeAbstract
         }
     }
 
-    private function getTarget($anchor)
+    private function getTarget($anchor): ?string
     {
         // Anchors are linked to Skimfeed, luckily the target URI is encoded
         // in that URI via '&u=<URI>':

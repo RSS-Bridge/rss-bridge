@@ -150,7 +150,7 @@ class ShanaprojectBridge extends BridgeAbstract
     }
 
     // Extracts the background image
-    private function extractAnimeBackgroundImage($anime)
+    private function extractAnimeBackgroundImage($anime): ?string
     {
         // Getting the picture is a little bit tricky as it is part of the style.
         // Luckily the style is part of the parent div :)

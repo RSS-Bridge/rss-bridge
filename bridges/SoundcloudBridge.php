@@ -124,7 +124,7 @@ HTML;
         return $clientID;
     }
 
-    private function refreshClientID()
+    private function refreshClientID(): ?string
     {
         $playerHTML = getContents($this->playerUrl);
 

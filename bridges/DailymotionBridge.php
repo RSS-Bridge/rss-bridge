@@ -134,7 +134,7 @@ class DailymotionBridge extends BridgeAbstract
         return $apiData['name'];
     }
 
-    private function getApiUrl()
+    private function getApiUrl(): ?string
     {
         switch ($this->queriedContext) {
             case 'By username':
