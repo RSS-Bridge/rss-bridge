@@ -11,7 +11,6 @@ use Rector\DeadCode\Rector\Assign\RemoveUnusedVariableAssignRector;
 use Rector\DeadCode\Rector\Block\ReplaceBlockToItsStmtsRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodParameterRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodRector;
-use Rector\DeadCode\Rector\ClassMethod\RemoveUselessReturnTagRector;
 use Rector\DeadCode\Rector\Expression\SimplifyMirrorAssignRector;
 use Rector\DeadCode\Rector\If_\RemoveOverriddenAssignBeforeIfElseRector;
 use Rector\DeadCode\Rector\Stmt\RemoveUnreachableStatementRector;
@@ -111,8 +110,6 @@ return RectorConfig::configure()
             __DIR__ . '/bridges/TwitterBridge.php',
             __DIR__ . '/bridges/TwitterV2Bridge.php',
         ],
-        // handled in own pull-requests
-        RemoveUselessReturnTagRector::class,
         SimplifyUselessVariableRector::class => [
             __DIR__ . '/bridges/MarktplaatsBridge.php',
             __DIR__ . '/bridges/ReporterreBridge.php',
