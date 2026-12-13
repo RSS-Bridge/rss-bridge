@@ -8,12 +8,12 @@ class Releases3DSBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 10800; // 3h
     const DESCRIPTION = 'Returns the newest scene releases for Nintendo 3DS.';
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectDataUrl(self::URI . 'xml.php');
     }
 
-    protected function collectDataUrl($dataUrl)
+    protected function collectDataUrl($dataUrl): void
     {
         $xml = getContents($dataUrl);
         $limit = 0;

@@ -28,7 +28,7 @@ class MoebooruBridge extends BridgeAbstract
         . urlencode($this->getInput('t'));
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getFullURI());
 

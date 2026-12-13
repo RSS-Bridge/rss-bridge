@@ -62,7 +62,7 @@ class DanbooruBridge extends BridgeAbstract
         return $item;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOMCached($this->getFullURI());
 
