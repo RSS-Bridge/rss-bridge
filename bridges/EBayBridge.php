@@ -130,7 +130,7 @@ class EBayBridge extends BridgeAbstract
             ];
 
             foreach ($propertyMappings as $k => $v) {
-                $$k = $find($v);
+                ${$k} = $find($v);
             }
 
             // When an additional price detail or discount is defined, create the 'discountLine'.
