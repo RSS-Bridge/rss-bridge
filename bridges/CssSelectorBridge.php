@@ -149,7 +149,7 @@ class CssSelectorBridge extends BridgeAbstract
      * @param string|object $page URL or DOM to retrieve title from
      * @return string Webpage title
      */
-    protected function getPageTitle($page)
+    protected function getPageTitle($page): string
     {
         if (is_string($page)) {
             $page = getSimpleHTMLDOMCached($page);
