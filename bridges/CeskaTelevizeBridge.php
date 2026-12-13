@@ -64,7 +64,7 @@ class CeskaTelevizeBridge extends BridgeAbstract
         }
     }
 
-    private function getFeedName($html): string
+    private function getFeedName(\simple_html_dom $html): string
     {
         $heading = $html->find('h1', 0);
         if ($heading !== null) {
@@ -88,8 +88,8 @@ class CeskaTelevizeBridge extends BridgeAbstract
 
     private function getBroadcastDate($element): ?string
     {
-        $span = $element->find('div[class^=playTime-] span', 0)
-            ?? $element->find('[data-testid=episode-item-broadcast] span', 0);
+        $span = $element->find('div[class^=playTime-] span', 0);
+        $span ??= $element->find('[data-testid=episode-item-broadcast] span', 0);
 
         return $span === null ? null : preg_replace('/[^0-9.]/', '', $span->plaintext);
     }
@@ -107,7 +107,7 @@ class CeskaTelevizeBridge extends BridgeAbstract
         return $urls[0] ?? null;
     }
 
-    private function getUploadTimeFromString($string)
+    private function getUploadTimeFromString(string $string)
     {
         if (strpos($string, 'dnes') !== false) {
             return strtotime('today');
