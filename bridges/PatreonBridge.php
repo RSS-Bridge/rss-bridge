@@ -292,7 +292,7 @@ class PatreonBridge extends BridgeAbstract
     {
         if (!is_null($this->getInput('creator'))) {
             $html = $this->getCreatorPage();
-            if ($html) {
+            if ($html instanceof \simple_html_dom) {
                 preg_match('#"name": "(.*)"#', $html->save(), $matches);
                 return 'Patreon posts from ' . stripcslashes($matches[1]);
             }
