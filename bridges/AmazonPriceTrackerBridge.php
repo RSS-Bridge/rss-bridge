@@ -149,24 +149,6 @@ EOT;
         return getSimpleHTMLDOM($uri);
     }
 
-    private function scrapePriceFromMetrics($html)
-    {
-        $asinData = $html->find('#cerberus-data-metrics', 0);
-
-        // <div id="cerberus-data-metrics" style="display: none;"
-        //  data-asin="B00WTHJ5SU" data-asin-price="14.99" data-asin-shipping="0"
-        //  data-asin-currency-code="USD" data-substitute-count="-1" ... />
-        if ($asinData) {
-            return [
-                'price'     => $asinData->getAttribute('data-asin-price'),
-                'currency'  => $asinData->getAttribute('data-asin-currency-code'),
-                'shipping'  => $asinData->getAttribute('data-asin-shipping')
-            ];
-        }
-
-        return false;
-    }
-
     private function scrapePriceTwister($html)
     {
         $json = $html->find('.twister-plus-buying-options-price-data', 0);

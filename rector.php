@@ -89,8 +89,13 @@ return RectorConfig::configure()
         SimplifyMirrorAssignRector::class => [
             __DIR__ . '/bridges/KernelBugTrackerBridge.php',
         ],
+        // used as 'ClassName' callable, see https://github.com/rectorphp/rector-src/pull/9222
+        RemoveUnusedPrivateMethodRector::class => [
+            __DIR__ . '/bridges/MixCloudBridge.php',
+            __DIR__ . '/bridges/TwitterBridge.php',
+            __DIR__ . '/bridges/TwitterV2Bridge.php',
+        ],
         // handled in own pull-requests
-        RemoveUnusedPrivateMethodRector::class,
         RemoveUselessReturnTagRector::class,
         SimplifyUselessVariableRector::class => [
             __DIR__ . '/bridges/MarktplaatsBridge.php',

@@ -174,11 +174,6 @@ class TwitterClient
         ];
     }
 
-    private function extractTweetFromSearch($searchResult)
-    {
-        return $searchResult->statuses;
-    }
-
     public function fetchUserTweets(string $screenName): \stdClass
     {
         $this->fetchGuestToken();
@@ -340,17 +335,6 @@ class TwitterClient
         );
         $oauth = $this->getOauthAuthorization($this->oauth_token, $this->oauth_token_secret, 'GET', $url);
         return Json::decode(getContents($url, $this->createHttpHeaders($oauth)), false);
-    }
-
-    private function fetchTimelineUsingSearch($screenName)
-    {
-        $params = [
-            'q' => 'from:' . $screenName,
-            'modules' => 'status',
-            'result_type' => 'recent'
-        ];
-        $response = $this->search($params);
-        return $response;
     }
 
     public function search($queryParam)
