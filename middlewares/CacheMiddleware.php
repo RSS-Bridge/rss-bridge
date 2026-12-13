@@ -54,7 +54,7 @@ class CacheMiddleware implements Middleware
         }
 
         // For 1% of requests, prune cache
-        if (rand(1, 100) === 1) {
+        if (random_int(1, 100) === 1) {
             // This might be resource intensive!
             $this->cache->prune();
         }
