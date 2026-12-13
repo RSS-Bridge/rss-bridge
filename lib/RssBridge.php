@@ -14,7 +14,7 @@ final class RssBridge
     {
         $action = $request->get('action', 'Frontpage');
         $actionName = strtolower($action) . 'Action';
-        $actionName = implode(array_map('ucfirst', explode('-', $actionName)));
+        $actionName = implode('', array_map('ucfirst', explode('-', $actionName)));
         $filePath = __DIR__ . '/../actions/' . $actionName . '.php';
         if (!file_exists($filePath)) {
             return new Response(render(__DIR__ . '/../templates/error.html.php', ['message' => 'Invalid action']), 400);

@@ -102,7 +102,7 @@ class SubitoBridge extends BridgeAbstract
             $item['content'] .= $post->geo->town->value . ' (' . $post->geo->city->shortName . ')<br><br>';
 
             sort($features_html);
-            $item['content'] .= implode($features_html);
+            $item['content'] .= implode('', $features_html);
 
             $item['content'] .= '<br>';
 
