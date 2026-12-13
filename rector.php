@@ -15,6 +15,7 @@ use Rector\DeadCode\Rector\ClassMethod\RemoveUselessReturnTagRector;
 use Rector\DeadCode\Rector\Expression\SimplifyMirrorAssignRector;
 use Rector\DeadCode\Rector\If_\RemoveOverriddenAssignBeforeIfElseRector;
 use Rector\DeadCode\Rector\Stmt\RemoveUnreachableStatementRector;
+use Rector\Php73\Rector\String_\SensitiveHereNowDocRector;
 use Rector\Php74\Rector\Closure\ClosureToArrowFunctionRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\AddParamFromDimFetchKeyUseRector;
 use Rector\TypeDeclaration\Rector\ClassLike\AddVoidReturnTypeWhereNoReturnRector;
@@ -121,6 +122,8 @@ return RectorConfig::configure()
         ],
         LocallyCalledStaticMethodToNonStaticRector::class,
         ClosureToArrowFunctionRector::class,
+        // keep heredoc labels as they are
+        SensitiveHereNowDocRector::class,
     ])
     ->withPreparedSets(deadCode: true, codeQuality: true, typeDeclarations: true)
     ->withBootstrapFiles([__DIR__ . '/lib/bootstrap.php'])
