@@ -15,7 +15,7 @@ final class Configuration
     {
     }
 
-    public static function loadConfiguration(array $customConfig = [], array $env = [])
+    public static function loadConfiguration(array $customConfig = [], array $env = []): void
     {
         if (!file_exists(__DIR__ . '/../config.default.ini.php')) {
             throw new \Exception('The default configuration file is missing');

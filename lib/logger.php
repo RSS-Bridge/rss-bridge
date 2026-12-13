@@ -41,12 +41,12 @@ final class SimpleLogger implements Logger
         $this->handlers = $handlers;
     }
 
-    public function addHandler(callable $fn)
+    public function addHandler(callable $fn): void
     {
         $this->handlers[] = $fn;
     }
 
-    public function debug(string $message, array $context = [])
+    public function debug(string $message, array $context = []): void
     {
         $this->log(self::DEBUG, $message, $context);
     }
@@ -111,7 +111,7 @@ final class StreamHandler
         $this->level = $level;
     }
 
-    public function __invoke(array $record)
+    public function __invoke(array $record): void
     {
         if ($record['level'] < $this->level) {
             return;
@@ -158,7 +158,7 @@ final class ErrorLogHandler
         $this->level = $level;
     }
 
-    public function __invoke(array $record)
+    public function __invoke(array $record): void
     {
         if ($record['level'] < $this->level) {
             return;
@@ -199,7 +199,7 @@ final class ErrorLogHandler
 
 final class NullLogger implements Logger
 {
-    public function debug(string $message, array $context = [])
+    public function debug(string $message, array $context = []): void
     {
     }
 

@@ -394,7 +394,7 @@ abstract class XPathAbstract extends BridgeAbstract
         return @$xpath->query($this->getParam('item'));
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->feedUri = $this->getParam('url');
 

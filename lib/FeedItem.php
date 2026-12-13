@@ -25,7 +25,7 @@ class FeedItem
     {
     }
 
-    public function __set(string $name, $value)
+    public function __set(string $name, $value): void
     {
         switch ($name) {
             case 'uri':
@@ -89,7 +89,7 @@ class FeedItem
         return $this->uri;
     }
 
-    public function setURI($uri)
+    public function setURI($uri): void
     {
         $this->uri = null;
 
@@ -116,7 +116,7 @@ class FeedItem
         return $this->title;
     }
 
-    public function setTitle($title)
+    public function setTitle($title): void
     {
         $this->title = null;
         if (is_string($title)) {
@@ -129,7 +129,7 @@ class FeedItem
         return $this->timestamp;
     }
 
-    public function setTimestamp($datetime)
+    public function setTimestamp($datetime): void
     {
         $this->timestamp = null;
         if (is_numeric($datetime)) {
@@ -147,7 +147,7 @@ class FeedItem
         return $this->author;
     }
 
-    public function setAuthor($author)
+    public function setAuthor($author): void
     {
         $this->author = null;
         if (is_string($author)) {
@@ -163,7 +163,7 @@ class FeedItem
     /**
      * @param string|array|\simple_html_dom|\simple_html_dom_node $content The item content
      */
-    public function setContent($content)
+    public function setContent($content): void
     {
         $this->content = null;
 
@@ -184,7 +184,7 @@ class FeedItem
         return $this->enclosures;
     }
 
-    public function setEnclosures($enclosures)
+    public function setEnclosures($enclosures): void
     {
         $this->enclosures = [];
 
@@ -209,7 +209,7 @@ class FeedItem
         return $this->categories;
     }
 
-    public function setCategories($categories)
+    public function setCategories($categories): void
     {
         $this->categories = [];
 
@@ -242,7 +242,7 @@ class FeedItem
         }
     }
 
-    public function addMisc($name, $value)
+    public function addMisc($name, $value): void
     {
         $this->misc[$name] = $value;
     }
