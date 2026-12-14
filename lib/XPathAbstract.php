@@ -574,7 +574,7 @@ abstract class XPathAbstract extends BridgeAbstract
      * @param string $value
      * @return array
      */
-    protected function formatItemEnclosures($value)
+    protected function formatItemEnclosures($value): array
     {
         return [$this->cleanMediaUrl($value)];
     }

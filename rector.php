@@ -19,7 +19,6 @@ use Rector\Php74\Rector\Closure\ClosureToArrowFunctionRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\AddParamFromDimFetchKeyUseRector;
 use Rector\TypeDeclaration\Rector\ClassLike\AddVoidReturnTypeWhereNoReturnRector;
 use Rector\TypeDeclaration\Rector\Class_\ReturnTypeFromStrictTernaryRector;
-use Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromReturnDirectArrayRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromStrictNativeCallRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromStrictNewArrayRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\StrictArrayParamDimFetchRector;
@@ -113,9 +112,6 @@ return RectorConfig::configure()
         // appends with [] and reads the array in a heredoc
         InlineArrayReturnAssignRector::class => [
             __DIR__ . '/bridges/InternetArchiveBridge.php',
-        ],
-        ReturnTypeFromReturnDirectArrayRector::class => [
-            __DIR__ . '/lib',
         ],
         LocallyCalledStaticMethodToNonStaticRector::class,
         ClosureToArrowFunctionRector::class,
