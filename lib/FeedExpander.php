@@ -7,7 +7,7 @@ abstract class FeedExpander extends BridgeAbstract
 {
     private array $feed;
 
-    public function collectExpandableDatas(string $url, $maxItems = -1, $headers = [])
+    public function collectExpandableDatas(string $url, $maxItems = -1, $headers = []): void
     {
         if (!$url) {
             throw new \Exception('There is no $url for this RSS expander');

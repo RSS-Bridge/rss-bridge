@@ -15,7 +15,7 @@ final class Configuration
     {
     }
 
-    public static function loadConfiguration(array $customConfig = [], array $env = [])
+    public static function loadConfiguration(array $customConfig = [], array $env = []): void
     {
         if (!file_exists(__DIR__ . '/../config.default.ini.php')) {
             throw new \Exception('The default configuration file is missing');
@@ -189,7 +189,7 @@ final class Configuration
         return self::VERSION;
     }
 
-    private static function throwConfigError(string $section, string $key, string $message = '')
+    private static function throwConfigError(string $section, string $key, string $message = ''): void
     {
         http_response_code(500);
         print ("Config [$section] => [$key] is invalid. $message");

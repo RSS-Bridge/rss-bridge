@@ -90,7 +90,7 @@ class GelbooruBridge extends BridgeAbstract
         return $item;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->getFullURI();
         $content = getContents($url);

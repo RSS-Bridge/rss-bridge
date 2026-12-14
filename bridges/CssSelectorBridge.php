@@ -85,7 +85,7 @@ class CssSelectorBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->homepageUrl = $this->getInput('home_page');
         $url_selector = $this->getInput('url_selector');

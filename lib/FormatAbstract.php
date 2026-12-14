@@ -13,7 +13,7 @@ abstract class FormatAbstract
 
     abstract public function render(): string;
 
-    public function setFeed(array $feed)
+    public function setFeed(array $feed): void
     {
         $default = [
             'name'          => '',
@@ -49,7 +49,7 @@ abstract class FormatAbstract
         return static::MIME_TYPE;
     }
 
-    public function setLastModified(int $lastModified)
+    public function setLastModified(int $lastModified): void
     {
         $this->lastModified = $lastModified;
     }

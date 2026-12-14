@@ -67,7 +67,7 @@ class SitemapBridge extends CssSelectorBridge
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->homepageUrl = $this->getInput('home_page');
         $url_pattern = $this->getInput('url_pattern');

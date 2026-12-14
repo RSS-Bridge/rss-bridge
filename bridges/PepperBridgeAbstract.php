@@ -20,7 +20,7 @@ class PepperBridgeAbstract extends BridgeAbstract
     /**
      * Get the Deal data from the choosen group in the choosed order
      */
-    protected function collectDataGroup()
+    protected function collectDataGroup(): void
     {
         $url = $this->getGroupURI();
         $this->collectDeals($url);
@@ -29,7 +29,7 @@ class PepperBridgeAbstract extends BridgeAbstract
     /**
      * Get the Deal data from the choosen keywords and parameters
      */
-    protected function collectDataKeywords()
+    protected function collectDataKeywords(): void
     {
         /* Even if the original website uses POST with the search page, GET works too */
         $url = $this->getSearchURI();
@@ -39,7 +39,7 @@ class PepperBridgeAbstract extends BridgeAbstract
     /**
      * Get the Deal data using the given URL
      */
-    protected function collectDeals($url)
+    protected function collectDeals($url): void
     {
         $html = getSimpleHTMLDOM($url);
         $list = $html->find('article[id][class*=thread--deal]]');
@@ -97,7 +97,7 @@ class PepperBridgeAbstract extends BridgeAbstract
     /**
      * Get the Talk lastest comments
      */
-    protected function collectDataTalk()
+    protected function collectDataTalk(): void
     {
         $threadURL = $this->getInput('url');
         $onlyWithUrl = $this->getInput('only_with_url');

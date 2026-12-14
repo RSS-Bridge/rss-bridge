@@ -17,7 +17,6 @@ use Rector\DeadCode\Rector\Stmt\RemoveUnreachableStatementRector;
 use Rector\Php73\Rector\String_\SensitiveHereNowDocRector;
 use Rector\Php74\Rector\Closure\ClosureToArrowFunctionRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\AddParamFromDimFetchKeyUseRector;
-use Rector\TypeDeclaration\Rector\ClassLike\AddVoidReturnTypeWhereNoReturnRector;
 use Rector\TypeDeclaration\Rector\Class_\ReturnTypeFromStrictTernaryRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromStrictNativeCallRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromStrictNewArrayRector;
@@ -54,7 +53,6 @@ return RectorConfig::configure()
         __DIR__ . '/lib/simplehtmldom',
 
         // base classes custom bridges and formats extend
-        AddVoidReturnTypeWhereNoReturnRector::class => [__DIR__ . '/lib', ...$baseBridges],
         ReturnTypeFromStrictNativeCallRector::class => $baseBridges,
         ReturnTypeFromStrictNewArrayRector::class => $baseBridges,
         ReturnTypeFromStrictTernaryRector::class => $baseBridges,
