@@ -47,14 +47,14 @@ class CacheMiddleware implements Middleware
             // Do nothing because DisplayAction has already cached this on $cacheKey
         } elseif (in_array($response->getCode(), [400, 403, 404, 429, 500, 503])) {
             // Cache these responses for about ~10 mins on average
-            $this->cache->set($cacheKey, $response, 60 * 5 + rand(1, 60 * 10));
+            $this->cache->set($cacheKey, $response, 60 * 5 + random_int(1, 60 * 10));
         } else {
             // Should never happen
             $this->cache->set($cacheKey, $response, 60 * 5);
         }
 
         // For 1% of requests, prune cache
-        if (rand(1, 100) === 1) {
+        if (random_int(1, 100) === 1) {
             // This might be resource intensive!
             $this->cache->prune();
         }

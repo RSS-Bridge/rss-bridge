@@ -17,7 +17,7 @@ final class Url
     private string $host;
     private int $port;
     private string $path;
-    private ?string $queryString;
+    private ?string $queryString = null;
 
     private function __construct()
     {

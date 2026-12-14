@@ -299,7 +299,7 @@ class MoinMoinBridge extends BridgeAbstract
      */
     private function followAnchor($anchor): ?\simple_html_dom
     {
-        if (strrpos($anchor, $this->findDomain($this->getInput('source')) === false)) {
+        if (strrpos($anchor, (string) ($this->findDomain($this->getInput('source')) === false))) {
             return null;
         }
 

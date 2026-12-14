@@ -241,7 +241,7 @@ class HeiseBridge extends FeedExpander
             $ytResult = handleYoutube($ytvideo->innertext);
             if ($ytResult) {
                 //check if video is in header or article for correct positioning
-                if (strpos($header->innertext, $ytvideo)) {
+                if (strpos($header->innertext, (string) $ytvideo)) {
                     $item['content'] .= $ytResult;
                 } else {
                     $ytvideo->innertext .= $ytResult;
