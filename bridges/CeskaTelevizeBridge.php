@@ -22,21 +22,15 @@ class CeskaTelevizeBridge extends BridgeAbstract
     {
         $url = $this->getInput('url');
 
-        $validUrl = '/^(https:\/\/www\.ceskatelevize\.cz\/porady\/\d+-[a-z0-9-]+\/)(bonus\/)?$/';
-        if (!preg_match($validUrl, $url, $match)) {
+        $validUrl = '/^https:\/\/www\.ceskatelevize\.cz\/porady\/\d+-[a-z0-9-]+\/$/';
+        if (!preg_match($validUrl, $url)) {
             throwServerException('Invalid url');
         }
 
-        $category = rtrim($match[2] ?? '', '/') ?: 'nove';
-        $fixedUrl = "{$match[1]}dily/{$category}/";
+        $html = getSimpleHTMLDOM($url);
 
-        $html = getSimpleHTMLDOM($fixedUrl);
-
-        $this->feedUri = $fixedUrl;
+        $this->feedUri = $url;
         $this->feedName = $this->getFeedName($html);
-        if ($category !== 'nove') {
-            $this->feedName .= " ({$category})";
-        }
 
         foreach ($html->find('#episodeListSection a[data-testid=card]') as $element) {
             // The accessibility variant shares title and date with the regular episode
