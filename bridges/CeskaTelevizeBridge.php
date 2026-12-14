@@ -22,41 +22,86 @@ class CeskaTelevizeBridge extends BridgeAbstract
     {
         $url = $this->getInput('url');
 
-        $validUrl = '/^(https:\/\/www\.ceskatelevize\.cz\/porady\/\d+-[a-z0-9-]+\/)(bonus\/)?$/';
-        if (!preg_match($validUrl, $url, $match)) {
+        $validUrl = '/^https:\/\/www\.ceskatelevize\.cz\/porady\/\d+-[a-z0-9-]+\/$/';
+        if (!preg_match($validUrl, $url)) {
             throwServerException('Invalid url');
         }
 
-        $category = $match[4] ?? 'nove';
-        $fixedUrl = "{$match[1]}dily/{$category}/";
+        $html = getSimpleHTMLDOM($url);
 
-        $html = getSimpleHTMLDOM($fixedUrl);
-
-        $this->feedUri = $fixedUrl;
-        $this->feedName = str_replace('Přehled dílů — ', '', $this->fixChars($html->find('title', 0)->plaintext));
-        if ($category !== 'nove') {
-            $this->feedName .= " ({$category})";
-        }
+        $this->feedUri = $url;
+        $this->feedName = $this->getFeedName($html);
 
         foreach ($html->find('#episodeListSection a[data-testid=card]') as $element) {
-            $itemContent = $element->find('p[class^=content-]', 0);
-            $itemDate = $element->find('div[class^=playTime-] span, [data-testid=episode-item-broadcast] span', 0);
+            // The accessibility variant shares title and date with the regular episode
+            if (str_contains($element->plaintext, 'Znakový jazyk')) {
+                continue;
+            }
 
-            // Remove special characters and whitespace
-            $cleanDate = preg_replace('/[^0-9.]/', '', $itemDate->plaintext);
+            $cleanDate = $this->getBroadcastDate($element);
+            $imageUrl = $this->getImageUrl($element);
+            $description = $this->getEpisodeDescription($element);
+
+            $content = $description ?? '';
+            if ($imageUrl !== null) {
+                $content = '<img src="' . $imageUrl . '" /><br />' . $content;
+            }
 
             $item = [
                 'title'     => $this->fixChars($element->find('h3', 0)->plaintext),
                 'uri'       => self::URI . $element->getAttribute('href'),
-                'content'   => '<img src="' . $element->find('img', 0)->getAttribute('srcset') . '" /><br />' . $this->fixChars($itemContent->plaintext),
-                'timestamp' => $this->getUploadTimeFromString($cleanDate),
+                'content'   => $content,
+                'timestamp' => $cleanDate === null ? null : $this->getUploadTimeFromString($cleanDate),
             ];
 
             $this->items[] = $item;
         }
     }
 
-    private function getUploadTimeFromString($string)
+    private function getFeedName(\simple_html_dom $html): string
+    {
+        $heading = $html->find('h1', 0);
+        if ($heading !== null) {
+            return $this->fixChars($heading->plaintext);
+        }
+
+        $title = $html->find('title', 0);
+        if ($title === null) {
+            return parent::getName();
+        }
+
+        return $this->fixChars(str_replace('Přehled dílů — ', '', $title->plaintext));
+    }
+
+    private function getEpisodeDescription($element): ?string
+    {
+        $paragraph = $element->find('p[class^=content-]', 0) ?? $element->find('p', -1);
+
+        return $paragraph === null ? null : $this->fixChars($paragraph->plaintext);
+    }
+
+    private function getBroadcastDate($element): ?string
+    {
+        $span = $element->find('div[class^=playTime-] span', 0);
+        $span ??= $element->find('[data-testid=episode-item-broadcast] span', 0);
+
+        return $span === null ? null : preg_replace('/[^0-9.]/', '', $span->plaintext);
+    }
+
+    private function getImageUrl($element): ?string
+    {
+        $image = $element->find('img', 0);
+        if ($image === null) {
+            return null;
+        }
+
+        $srcset = $image->getAttribute('srcset') ?: $image->getAttribute('src');
+        $urls = preg_split('/[\s,]+/', (string) $srcset, -1, PREG_SPLIT_NO_EMPTY);
+
+        return $urls[0] ?? null;
+    }
+
+    private function getUploadTimeFromString(string $string)
     {
         if (strpos($string, 'dnes') !== false) {
             return strtotime('today');
