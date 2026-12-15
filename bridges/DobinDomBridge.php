@@ -153,6 +153,9 @@ class DobinDomBridge extends BridgeAbstract
         return $data['content'] ?? null;
     }
 
+    /**
+     * @return array<int, string>
+     */
     private function authHeaders(string $token): array
     {
         return [

@@ -49,6 +49,9 @@ class InternationalInstituteForStrategicStudiesBridge extends BridgeAbstract
         }
     }
 
+    /**
+     * @return array<int, list<string>|string>
+     */
     private function getContents(string $uri): array
     {
         $html = getSimpleHTMLDOMCached($uri);

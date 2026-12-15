@@ -47,6 +47,9 @@ final class UsenixBridge extends BridgeAbstract
         }
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function getItemContent(string $uri): array
     {
         $html = getSimpleHTMLDOMCached($uri);

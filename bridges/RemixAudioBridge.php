@@ -82,6 +82,9 @@ class RemixAudioBridge extends BridgeAbstract
         return parent::getURI();
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function getUser(\simple_html_dom $html): array
     {
         return [

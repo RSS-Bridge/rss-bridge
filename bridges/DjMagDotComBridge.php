@@ -55,6 +55,9 @@ class DjMagDotComBridge extends BridgeAbstract
         return null;
     }
 
+    /**
+     * @return array<int, int|string|null>
+     */
     private function fetchArticleDetails(string $uri, string $image, string $title): array
     {
         $itemHtml = getSimpleHTMLDOM($uri);

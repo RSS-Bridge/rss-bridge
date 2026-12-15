@@ -97,6 +97,7 @@ class GithubClient
 
     /**
      * @param array<string, mixed> $issue
+     * @return array<string, mixed>
      */
     private function map(array $issue): array
     {

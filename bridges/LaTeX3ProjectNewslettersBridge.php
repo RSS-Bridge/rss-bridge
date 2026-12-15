@@ -19,6 +19,9 @@ class LaTeX3ProjectNewslettersBridge extends BridgeAbstract
         }
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function collectArticle($element): array
     {
         return [

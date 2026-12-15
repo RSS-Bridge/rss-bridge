@@ -41,6 +41,9 @@ class InstituteForTheStudyOfWarBridge extends BridgeAbstract
         }
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function processEntry($entry): array
     {
         $h3 = $entry->find('h3.research-card-title', 0);

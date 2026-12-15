@@ -49,6 +49,9 @@ abstract class BridgeAbstract
 
     abstract public function collectData();
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getFeed(): array
     {
         return [
