@@ -205,7 +205,7 @@ class CssSelectorBridge extends BridgeAbstract
      * @param string $content_cleanup Optional selector for removing elements, e.g. "div.ads, div.comments"
      * @return array of items {'uri': entry_url, 'title': entry_title, ['content': when present in DOM] }
      */
-    protected function htmlFindEntries($page, $url_selector, $url_pattern = '', $limit = 0, $content_cleanup = null)
+    protected function htmlFindEntries($page, $url_selector, $url_pattern = '', $limit = 0, $content_cleanup = null): array
     {
         if (is_string($page)) {
             $page = getSimpleHTMLDOM($page);
