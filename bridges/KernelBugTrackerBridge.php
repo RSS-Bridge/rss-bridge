@@ -100,9 +100,6 @@ Returns feeds for bug comments';
             // Fix line breaks (they use LF)
             $item['content'] = str_replace("\n", '<br>', $item['content']);
 
-            // Fix relative URIs
-            $item['content'] = $item['content'];
-
             $this->items[] = $item;
         }
     }

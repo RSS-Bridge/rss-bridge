@@ -10,7 +10,6 @@ use Rector\DeadCode\Rector\Assign\RemoveDoubleAssignRector;
 use Rector\DeadCode\Rector\Assign\RemoveUnusedVariableAssignRector;
 use Rector\DeadCode\Rector\Block\ReplaceBlockToItsStmtsRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodParameterRector;
-use Rector\DeadCode\Rector\Expression\SimplifyMirrorAssignRector;
 use Rector\DeadCode\Rector\If_\RemoveOverriddenAssignBeforeIfElseRector;
 use Rector\DeadCode\Rector\Stmt\RemoveUnreachableStatementRector;
 use Rector\Php73\Rector\String_\SensitiveHereNowDocRector;
@@ -74,9 +73,6 @@ return RectorConfig::configure()
         // keep the commented code
         ReplaceBlockToItsStmtsRector::class => [
             __DIR__ . '/bridges/AuctionetBridge.php',
-        ],
-        SimplifyMirrorAssignRector::class => [
-            __DIR__ . '/bridges/KernelBugTrackerBridge.php',
         ],
         SimplifyUselessVariableRector::class => [
             __DIR__ . '/bridges/MarktplaatsBridge.php',
