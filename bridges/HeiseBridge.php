@@ -266,7 +266,7 @@ class HeiseBridge extends FeedExpander
             $parsedUrl = parse_url($url);
             $baseUrl = $parsedUrl['scheme'] . '://' . $parsedUrl['host'];
             if (isset($parsedUrl['port'])) {
-                $baseUrl .= ':' . $pasedurl['port'];
+                $baseUrl .= ':' . $parsedUrl['port'];
             }
             $post->innertext = <<<EOD
 <blockquote class='mastodon-embed' data-embed-url='$url/embed'

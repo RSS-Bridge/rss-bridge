@@ -60,6 +60,7 @@ class TestFormat extends \FormatAbstract
 {
     public function render(): string
     {
+        return '';
     }
 }
 
