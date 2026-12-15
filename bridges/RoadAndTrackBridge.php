@@ -23,6 +23,9 @@ class RoadAndTrackBridge extends BridgeAbstract
         }
     }
 
+    /**
+     * @return string[]
+     */
     private function fixImages($content): array
     {
         $enclosures = [];
