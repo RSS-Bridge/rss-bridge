@@ -6,17 +6,19 @@ class PepperBridgeAbstract extends BridgeAbstract
 
     public $lang = [];
 
-    public function collectData()
+    public function collectData(): void
     {
         switch ($this->queriedContext) {
             case $this->i8n('context-keyword'):
-                return $this->collectDataKeywords();
+                $this->collectDataKeywords();
+                break;
             case $this->i8n('context-group'):
-                return $this->collectDataGroup();
+                $this->collectDataGroup();
+                break;
             case $this->i8n('context-talk'):
-                return $this->collectDataTalk();
+                $this->collectDataTalk();
+                break;
         }
-        return null;
     }
 
     /**

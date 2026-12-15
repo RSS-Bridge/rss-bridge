@@ -65,18 +65,19 @@ class NationalGeographicBridge extends BridgeAbstract
                         . '&moduleType=InfiniteFeedModule&_xhr=pageContent';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->topicName = $this->getTopicName($this->getInput(self::PARAMETER_TOPIC));
         switch ($this->topicName) {
             case self::TOPIC_MAGAZINE:
-                return $this->collectMagazine();
+                $this->collectMagazine();
+                break;
             case self::TOPIC_LATEST_STORIES:
-                return $this->collectLatestStories();
+                $this->collectLatestStories();
+                break;
             default:
                 throwServerException('Unknown topic: "' . $this->topicName . '"');
         }
-        return null;
     }
 
     public function getName()

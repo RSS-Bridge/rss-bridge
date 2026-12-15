@@ -78,7 +78,7 @@ class FicbookBridge extends BridgeAbstract
         }
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $header = ['Accept-Language: en-US'];
 
@@ -92,13 +92,15 @@ class FicbookBridge extends BridgeAbstract
 
         switch ($this->queriedContext) {
             case 'Site News':
-                return $this->collectSiteNews($html);
+                $this->collectSiteNews($html);
+                break;
             case 'Fiction Updates':
-                return $this->collectUpdatesData($html);
+                $this->collectUpdatesData($html);
+                break;
             case 'Fiction Comments':
-                return $this->collectCommentsData($html);
+                $this->collectCommentsData($html);
+                break;
         }
-        return null;
     }
 
     private function collectSiteNews($html): void
