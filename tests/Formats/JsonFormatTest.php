@@ -11,8 +11,6 @@ namespace RssBridge\Tests\Formats;
 
 require_once __DIR__ . '/BaseFormatTest.php';
 
-use PHPUnit\Framework\TestCase;
-
 final class JsonFormatTest extends BaseFormatTest
 {
     private const PATH_EXPECTED = self::PATH_SAMPLES . 'expectedJsonFormat/';
