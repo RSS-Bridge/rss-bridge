@@ -84,7 +84,7 @@ class SitemapBridge extends CssSelectorBridge
         $sitemap_xml = $this->getSitemapXml($sitemap_url, !empty($site_map));
         $links = $this->sitemapXmlToList($sitemap_xml, $url_pattern, empty($limit) ? 10 : $limit);
 
-        if (empty($links) && empty($this->sitemapXmlToList($sitemap_xml))) {
+        if ($links === [] && empty($this->sitemapXmlToList($sitemap_xml))) {
             throwClientException('Could not retrieve URLs with Timestamps from Sitemap: ' . $sitemap_url);
         }
 
@@ -132,7 +132,7 @@ class SitemapBridge extends CssSelectorBridge
      * @param bool $keep_date TRUE to keep dates (url => date array instead of url array)
      * @return array Array of URLs
      */
-    protected function sitemapXmlToList($sitemap, $url_pattern = '', $limit = 0, $keep_date = false)
+    protected function sitemapXmlToList($sitemap, $url_pattern = '', $limit = 0, $keep_date = false): array
     {
         $links = [];
 

@@ -206,7 +206,7 @@ HEREDOC;
      * Get the Price from a Deal if it exists
      * @return string String of the deal price
      */
-    private function getPrice(array $jsonDealData)
+    private function getPrice(array $jsonDealData): string
     {
         if ($jsonDealData['props']['thread']['discountType'] == null) {
             $price = $jsonDealData['props']['thread']['price'];
@@ -265,7 +265,7 @@ HEREDOC;
      * Get the Title from a Group if it exists
      * @return string String of the Talk title
      */
-    private function getGroupTitle()
+    private function getGroupTitle(): string
     {
         $cacheKey = $this->getInput('group') . 'TITLE';
         $title = $this->loadCacheValue($cacheKey);
@@ -287,7 +287,7 @@ HEREDOC;
      * Get the HTML Title code from an item
      * @return string String of the deal title
      */
-    private function getHTMLTitle($jsonDealData)
+    private function getHTMLTitle($jsonDealData): string
     {
         return '<h2><a href="' . $this->getDealURI($jsonDealData) . '">'
                 . $this->getTitle($jsonDealData) . '</a></h2>';
@@ -297,7 +297,7 @@ HEREDOC;
      * Get the URI from a Deal if it exists
      * @return string String of the deal URI
      */
-    private function getDealURI(array $jsonDealData)
+    private function getDealURI(array $jsonDealData): string
     {
         $dealSlug = $jsonDealData['props']['thread']['titleSlug'];
         $dealId = $jsonDealData['props']['thread']['threadId'];
@@ -308,7 +308,7 @@ HEREDOC;
      * Get the Shipping costs from a Deal if it exists
      * @return string String of the deal shipping Cost
      */
-    private function getShippingCost(array $jsonDealData)
+    private function getShippingCost(array $jsonDealData): string
     {
         $isFree = $jsonDealData['props']['thread']['shipping']['isFree'];
         $price = $jsonDealData['props']['thread']['shipping']['price'];
@@ -324,7 +324,7 @@ HEREDOC;
      * Get the temperature from a Deal if it exists
      * @return string String of the deal temperature
      */
-    private function getTemperature(array $data)
+    private function getTemperature(array $data): string
     {
         return $data['props']['thread']['temperature'] . '°';
     }
@@ -343,7 +343,7 @@ HEREDOC;
      * Get the source of a Deal if it exists
      * @return string String of the deal source
      */
-    private function getSource(array $jsonData)
+    private function getSource(array $jsonData): string
     {
         if ($jsonData['props']['thread']['merchant'] != null) {
             $path = $this->i8n('uri-merchant') . $jsonData['props']['thread']['merchant']['merchantId'];
@@ -357,7 +357,7 @@ HEREDOC;
      * Get the original Price and discout from a Deal if it exists
      * @return string String of the deal original price and discount
      */
-    private function getDiscount(array $jsonDealData)
+    private function getDiscount(array $jsonDealData): string
     {
         $oldPrice = $jsonDealData['props']['thread']['nextBestPrice'];
         $newPrice = $jsonDealData['props']['thread']['price'];
@@ -381,7 +381,7 @@ HEREDOC;
      * Get the Deal location if it exists
      * @return string String of the deal location
      */
-    private function getDealLocation(array $jsonDealData)
+    private function getDealLocation(array $jsonDealData): string
     {
         if ($jsonDealData['props']['thread']['isLocal']) {
             return '<div>' . $this->i8n('deal-type') . ' : ' . $this->i8n('localdeal') . '</div>';
@@ -393,7 +393,7 @@ HEREDOC;
      * Get the Picture URL from a Deal if it exists
      * @return string String of the deal Picture URL
      */
-    private function getImage($deal)
+    private function getImage($deal): string
     {
         // Get thread Image JSON content
         $content = Json::decode($deal->find('div[class=js-vue3]', 0)->getAttribute('data-vue3'));
@@ -443,7 +443,7 @@ HEREDOC;
      * Returns the RSS Feed URI for a keyword Feed
      * @return string the RSS feed URI
      */
-    private function getSearchURI()
+    private function getSearchURI(): string
     {
         $q = $this->getInput('q');
         $hide_expired = $this->getInput('hide_expired');
@@ -469,7 +469,7 @@ HEREDOC;
      * Returns the RSS Feed URI for a group Feed
      * @return string the RSS feed URI
      */
-    private function getGroupURI()
+    private function getGroupURI(): string
     {
         $group = $this->getInput('group');
         $order = $this->getInput('order');

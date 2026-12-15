@@ -42,7 +42,7 @@ class GelbooruBridge extends BridgeAbstract
         0 => []
     ];
 
-    protected function getFullURI()
+    protected function getFullURI(): string
     {
         return $this->getURI()
         . 'index.php?&page=dapi&s=post&q=index&json=1&pid=' . $this->getInput('p')
@@ -56,13 +56,13 @@ class GelbooruBridge extends BridgeAbstract
     This function is superfluous for GelbooruBridge, but useful
     for Bridges that inherit from it
     */
-    protected function buildThumbnailURI($element)
+    protected function buildThumbnailURI($element): string
     {
         return $this->getURI() . 'thumbnails/' . $element->directory
         . '/thumbnail_' . $element->md5 . '.jpg';
     }
 
-    protected function getItemFromElement($element)
+    protected function getItemFromElement($element): array
     {
         $item = [];
         $item['uri'] = $this->getURI() . 'index.php?page=post&s=view&id='

@@ -28,7 +28,7 @@ class DanbooruBridge extends BridgeAbstract
     const IDATTRIBUTE = 'data-id';
     const TAGATTRIBUTE = 'alt';
 
-    protected function getFullURI()
+    protected function getFullURI(): string
     {
         return $this->getURI()
         . 'posts?&page=' . $this->getInput('p')
@@ -40,7 +40,7 @@ class DanbooruBridge extends BridgeAbstract
         return $element->find('img', 0)->getAttribute(static::TAGATTRIBUTE);
     }
 
-    protected function getItemFromElement($element)
+    protected function getItemFromElement($element): array
     {
         // Fix links
         defaultLinkTo($element, $this->getURI());

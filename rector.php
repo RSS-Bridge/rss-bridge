@@ -22,24 +22,7 @@ use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertSameTrueFalseToAssertTrue
 use Rector\PHPUnit\CodeQuality\Rector\StmtsAwareInterface\DeclareStrictTypesTestsRector;
 use Rector\Privatization\Rector\Class_\FinalizeTestCaseClassRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\AddParamFromDimFetchKeyUseRector;
-use Rector\TypeDeclaration\Rector\Class_\ReturnTypeFromStrictTernaryRector;
-use Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromStrictNativeCallRector;
-use Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromStrictNewArrayRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\StrictArrayParamDimFetchRector;
-use Rector\TypeDeclaration\Rector\ClassMethod\StringReturnTypeFromStrictStringReturnsRector;
-
-// base bridges other bridges extend
-$baseBridges = [
-    __DIR__ . '/bridges/BarraqueiroBridgeAbstract.php',
-    __DIR__ . '/bridges/CssSelectorBridge.php',
-    __DIR__ . '/bridges/DanbooruBridge.php',
-    __DIR__ . '/bridges/GelbooruBridge.php',
-    __DIR__ . '/bridges/MoebooruBridge.php',
-    __DIR__ . '/bridges/PepperBridgeAbstract.php',
-    __DIR__ . '/bridges/Releases3DSBridge.php',
-    __DIR__ . '/bridges/Shimmie2Bridge.php',
-    __DIR__ . '/bridges/SitemapBridge.php',
-];
 
 return RectorConfig::configure()
     ->withPaths([
@@ -57,11 +40,6 @@ return RectorConfig::configure()
         __DIR__ . '/lib/php-urljoin',
         __DIR__ . '/lib/simplehtmldom',
 
-        // base classes custom bridges and formats extend
-        ReturnTypeFromStrictNativeCallRector::class => $baseBridges,
-        ReturnTypeFromStrictNewArrayRector::class => $baseBridges,
-        ReturnTypeFromStrictTernaryRector::class => $baseBridges,
-        StringReturnTypeFromStrictStringReturnsRector::class => $baseBridges,
         // read as a string with $category[0]
         AddParamFromDimFetchKeyUseRector::class => [
             __DIR__ . '/bridges/ThePirateBayBridge.php',

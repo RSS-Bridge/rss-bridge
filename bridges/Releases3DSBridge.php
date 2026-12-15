@@ -91,7 +91,7 @@ class Releases3DSBridge extends BridgeAbstract
         }
     }
 
-    private function typeToString($type)
+    private function typeToString($type): string
     {
         switch ($type) {
             case 1:
@@ -103,7 +103,7 @@ class Releases3DSBridge extends BridgeAbstract
         }
     }
 
-    private function cardToString($card)
+    private function cardToString($card): string
     {
         switch ($card) {
             case 1:
