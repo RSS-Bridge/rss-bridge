@@ -69,6 +69,9 @@ class AO3Bridge extends BridgeAbstract
     ];
     private $title;
 
+    /**
+     * @param string[] $headers
+     */
     private function getContentsWithFallback($url, array $headers)
     {
         $mirrors = [

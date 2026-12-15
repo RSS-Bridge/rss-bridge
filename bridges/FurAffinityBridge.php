@@ -816,6 +816,9 @@ class FurAffinityBridge extends BridgeAbstract
         }
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     private function postFASimpleHTMLDOM(array $data)
     {
         $opts = [

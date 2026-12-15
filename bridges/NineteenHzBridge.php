@@ -183,6 +183,9 @@ class NineteenHzBridge extends BridgeAbstract
         }
     }
 
+    /**
+     * @param string[] $fields
+     */
     private function matchesLocation(array $fields, string $filter): bool
     {
         if ($filter === '') {

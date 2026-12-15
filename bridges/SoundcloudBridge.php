@@ -187,6 +187,9 @@ HTML;
         return $this->getApi($endpoint, $parameters);
     }
 
+    /**
+     * @param array<int|string> $parameters
+     */
     private function getApi(string $endpoint, array $parameters)
     {
         $parameters['client_id'] = $this->getClientID();

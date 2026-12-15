@@ -219,6 +219,8 @@ EOD;
      *
      * Official instructions for obtaining your own client ID can be found here:
      * https://dev.twitch.tv/docs/v5/#getting-a-client-id
+     *
+     * @param array<string, mixed> $variables
      */
     private function apiRequest(string $query, array $variables)
     {
