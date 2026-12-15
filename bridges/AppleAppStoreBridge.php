@@ -98,6 +98,9 @@ class AppleAppStoreBridge extends BridgeAbstract
         return $this->makeHtmlUrl();
     }
 
+    /**
+     * @return array<int, string>
+     */
     private function getHtmlRequestHeaders(): array
     {
         return [
