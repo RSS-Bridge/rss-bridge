@@ -10,7 +10,6 @@ use Rector\DeadCode\Rector\Assign\RemoveDoubleAssignRector;
 use Rector\DeadCode\Rector\Assign\RemoveUnusedVariableAssignRector;
 use Rector\DeadCode\Rector\Block\ReplaceBlockToItsStmtsRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodParameterRector;
-use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodRector;
 use Rector\DeadCode\Rector\Expression\SimplifyMirrorAssignRector;
 use Rector\DeadCode\Rector\If_\RemoveOverriddenAssignBeforeIfElseRector;
 use Rector\DeadCode\Rector\Stmt\RemoveUnreachableStatementRector;
@@ -78,12 +77,6 @@ return RectorConfig::configure()
         ],
         SimplifyMirrorAssignRector::class => [
             __DIR__ . '/bridges/KernelBugTrackerBridge.php',
-        ],
-        // used as 'ClassName' callable, see https://github.com/rectorphp/rector-src/pull/9222
-        RemoveUnusedPrivateMethodRector::class => [
-            __DIR__ . '/bridges/MixCloudBridge.php',
-            __DIR__ . '/bridges/TwitterBridge.php',
-            __DIR__ . '/bridges/TwitterV2Bridge.php',
         ],
         SimplifyUselessVariableRector::class => [
             __DIR__ . '/bridges/MarktplaatsBridge.php',

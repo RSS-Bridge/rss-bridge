@@ -577,7 +577,7 @@ EOD;
             $this->items[] = $item;
         }
 
-        usort($this->items, ['TwitterBridge', 'compareTweetId']);
+        usort($this->items, [self::class, 'compareTweetId']);
     }
 
     public function getIcon()
