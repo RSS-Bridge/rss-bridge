@@ -132,7 +132,7 @@ class SitemapBridge extends CssSelectorBridge
      * @param bool $keep_date TRUE to keep dates (url => date array instead of url array)
      * @return array Array of URLs
      */
-    protected function sitemapXmlToList($sitemap, $url_pattern = '', $limit = 0, $keep_date = false)
+    protected function sitemapXmlToList($sitemap, $url_pattern = '', $limit = 0, $keep_date = false): array
     {
         $links = [];
 

@@ -62,7 +62,7 @@ class GelbooruBridge extends BridgeAbstract
         . '/thumbnail_' . $element->md5 . '.jpg';
     }
 
-    protected function getItemFromElement($element)
+    protected function getItemFromElement($element): array
     {
         $item = [];
         $item['uri'] = $this->getURI() . 'index.php?page=post&s=view&id='

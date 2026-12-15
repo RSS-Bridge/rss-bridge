@@ -268,7 +268,7 @@ class CssSelectorBridge extends BridgeAbstract
      * @param string $title_default Optional title to use when could not extract title reliably
      * @return array Entry data: uri, title, content
      */
-    protected function expandEntryWithSelector($entry_url, $content_selector, $content_cleanup = null, $title_cleanup = null, $title_default = null)
+    protected function expandEntryWithSelector($entry_url, $content_selector, $content_cleanup = null, $title_cleanup = null, $title_default = null): array
     {
         if (empty($content_selector)) {
             throwClientException('Please specify a content selector');

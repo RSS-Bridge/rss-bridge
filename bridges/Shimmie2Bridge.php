@@ -18,7 +18,7 @@ class Shimmie2Bridge extends DanbooruBridge
         . $this->getInput('p');
     }
 
-    protected function getItemFromElement($element)
+    protected function getItemFromElement($element): array
     {
         $item = [];
         $item['uri'] = $this->getURI() . $element->href;
