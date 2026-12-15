@@ -251,16 +251,25 @@ final class ClientException extends \Exception
 {
 }
 
+/**
+ * @return never
+ */
 function throwClientException(string $message = ''): void
 {
     throw new ClientException($message, 400);
 }
 
+/**
+ * @return never
+ */
 function throwServerException(string $message = ''): void
 {
     throw new \Exception($message, 500);
 }
 
+/**
+ * @return never
+ */
 function throwRateLimitException(string $message = ''): void
 {
     throw new RateLimitException($message);

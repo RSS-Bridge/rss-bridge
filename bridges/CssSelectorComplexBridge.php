@@ -362,7 +362,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
         return defaultLinkTo($article_content, $entry_url);
     }
 
-    protected function parseTimeStrAsTimestamp($timeStr, $format)
+    protected function parseTimeStrAsTimestamp($timeStr, $format): int
     {
         $date = date_parse_from_format($format, $timeStr);
         if ($date['error_count'] != 0) {
