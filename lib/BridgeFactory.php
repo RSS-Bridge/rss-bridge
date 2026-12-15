@@ -9,6 +9,10 @@ final class BridgeFactory
      * @var string[]
      */
     private array $bridgeClassNames = [];
+
+    /**
+     * @var string[]
+     */
     private array $enabledBridges = [];
     private array $missingEnabledBridges = [];
 
