@@ -696,6 +696,9 @@ class ItakuBridge extends BridgeAbstract
         return defaultLinkTo($html, $url);
     }
 
+    /**
+     * @param array<string, mixed> $item
+     */
     private function addItem(array $item): void
     {
         if (is_null($item)) {
