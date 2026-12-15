@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace RssBridge\Tests;
 
 use PHPUnit\Framework\TestCase;
