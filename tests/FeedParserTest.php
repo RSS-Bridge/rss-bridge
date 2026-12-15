@@ -48,7 +48,7 @@ final class FeedParserTest extends TestCase
 
         $this->assertSame('hello feed', $feed['title']);
         $this->assertSame('http://meerkat.oreillynet.com', $feed['uri']);
-        $this->assertSame(null, $feed['icon']);
+        $this->assertNull($feed['icon']);
 
         $item = $feed['items'][0];
         $this->assertSame('XML: A Disruptive Technology', $item['title']);
