@@ -7,7 +7,7 @@ namespace RssBridge\Tests;
 use Ipv4Address;
 use PHPUnit\Framework\TestCase;
 
-class Ipv4AddressTest extends TestCase
+final class Ipv4AddressTest extends TestCase
 {
     public function test(): void
     {

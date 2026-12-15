@@ -1,8 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 use PHPUnit\Framework\TestCase;
 
-class FormatImplementationTest extends TestCase
+final class FormatImplementationTest extends TestCase
 {
     private ?string $class = null;
     private ?object $obj = null;
@@ -13,7 +15,7 @@ class FormatImplementationTest extends TestCase
     public function testClassName($path): void
     {
         $this->setFormat($path);
-        $this->assertTrue($this->class === ucfirst($this->class), 'class name must start with uppercase character');
+        $this->assertSame(ucfirst($this->class), $this->class, 'class name must start with uppercase character');
         $this->assertEquals(0, substr_count($this->class, ' '), 'class name must not contain spaces');
         $this->assertStringEndsWith('Format', $this->class, 'class name must end with "Format"');
     }

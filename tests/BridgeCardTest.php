@@ -7,7 +7,7 @@ namespace RssBridge\Tests;
 use FrontpageAction;
 use PHPUnit\Framework\TestCase;
 
-class BridgeCardTest extends TestCase
+final class BridgeCardTest extends TestCase
 {
     public function test(): void
     {

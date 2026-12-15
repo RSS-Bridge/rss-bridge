@@ -1,10 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace RssBridge\Tests;
 
 use PHPUnit\Framework\TestCase;
 
-class BridgeFactoryTest extends TestCase
+final class BridgeFactoryTest extends TestCase
 {
     public function testNormalizeBridgeName(): void
     {

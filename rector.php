@@ -16,6 +16,11 @@ use Rector\DeadCode\Rector\If_\RemoveOverriddenAssignBeforeIfElseRector;
 use Rector\DeadCode\Rector\Stmt\RemoveUnreachableStatementRector;
 use Rector\Php73\Rector\String_\SensitiveHereNowDocRector;
 use Rector\Php74\Rector\Closure\ClosureToArrowFunctionRector;
+use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertComparisonToSpecificMethodRector;
+use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertSameBoolNullToSpecificMethodRector;
+use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertSameTrueFalseToAssertTrueFalseRector;
+use Rector\PHPUnit\CodeQuality\Rector\StmtsAwareInterface\DeclareStrictTypesTestsRector;
+use Rector\Privatization\Rector\Class_\FinalizeTestCaseClassRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\AddParamFromDimFetchKeyUseRector;
 use Rector\TypeDeclaration\Rector\Class_\ReturnTypeFromStrictTernaryRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromStrictNativeCallRector;
@@ -117,6 +122,14 @@ return RectorConfig::configure()
         SensitiveHereNowDocRector::class,
     ])
     ->withPreparedSets(deadCode: true, codeQuality: true, typeDeclarations: true)
+    ->withRules([
+        // tests
+        AssertComparisonToSpecificMethodRector::class,
+        AssertSameBoolNullToSpecificMethodRector::class,
+        AssertSameTrueFalseToAssertTrueFalseRector::class,
+        DeclareStrictTypesTestsRector::class,
+        FinalizeTestCaseClassRector::class,
+    ])
     ->withComposerBased(phpunit: true)
     ->withBootstrapFiles([__DIR__ . '/lib/bootstrap.php'])
     ->withPhpSets();

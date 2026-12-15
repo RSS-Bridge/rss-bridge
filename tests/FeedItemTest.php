@@ -6,7 +6,7 @@ namespace RssBridge\Tests;
 
 use PHPUnit\Framework\TestCase;
 
-class FeedItemTest extends TestCase
+final class FeedItemTest extends TestCase
 {
     public function test(): void
     {

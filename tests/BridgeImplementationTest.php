@@ -1,12 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace RssBridge\Tests;
 
 use BridgeAbstract;
 use FeedExpander;
 use PHPUnit\Framework\TestCase;
 
-class BridgeImplementationTest extends TestCase
+final class BridgeImplementationTest extends TestCase
 {
     private string $className;
     private BridgeAbstract $bridge;
@@ -17,7 +19,7 @@ class BridgeImplementationTest extends TestCase
     public function testClassName($path): void
     {
         $this->setBridge($path);
-        $this->assertTrue($this->className === ucfirst($this->className), 'class name must start with uppercase character');
+        $this->assertSame(ucfirst($this->className), $this->className, 'class name must start with uppercase character');
         $this->assertEquals(0, substr_count($this->className, ' '), 'class name must not contain spaces');
         $this->assertStringEndsWith('Bridge', $this->className, 'class name must end with "Bridge"');
     }

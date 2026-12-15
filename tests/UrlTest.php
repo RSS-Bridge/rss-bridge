@@ -7,7 +7,7 @@ namespace RssBridge\Tests;
 use PHPUnit\Framework\TestCase;
 use Url;
 
-class UrlTest extends TestCase
+final class UrlTest extends TestCase
 {
     public function testBasicUsage(): void
     {
