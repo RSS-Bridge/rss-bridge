@@ -205,6 +205,7 @@ HEREDOC;
     /**
      * Get the Price from a Deal if it exists
      * @return string String of the deal price
+     * @param array<string, mixed> $jsonDealData
      */
     private function getPrice(array $jsonDealData): string
     {
@@ -219,6 +220,7 @@ HEREDOC;
     /**
      * Get the Publish Date from a Deal if it exists
      * @return integer Timestamp of the published date of the deal
+     * @param array<string, mixed> $jsonDealData
      */
     private function getPublishedDate(array $jsonDealData)
     {
@@ -228,6 +230,7 @@ HEREDOC;
     /**
      * Get the Deal Author from a Deal if it exists
      * @return String Author of the deal
+     * @param array<string, mixed> $jsonDealData
      */
     private function getDealAuthor(array $jsonDealData)
     {
@@ -237,6 +240,7 @@ HEREDOC;
     /**
      * Get the Title from a Deal if it exists
      * @return string String of the deal title
+     * @param array<string, mixed> $jsonDealData
      */
     private function getTitle(array $jsonDealData)
     {
@@ -296,6 +300,7 @@ HEREDOC;
     /**
      * Get the URI from a Deal if it exists
      * @return string String of the deal URI
+     * @param array<string, mixed> $jsonDealData
      */
     private function getDealURI(array $jsonDealData): string
     {
@@ -307,6 +312,7 @@ HEREDOC;
     /**
      * Get the Shipping costs from a Deal if it exists
      * @return string String of the deal shipping Cost
+     * @param array<string, mixed> $jsonDealData
      */
     private function getShippingCost(array $jsonDealData): string
     {
@@ -323,6 +329,7 @@ HEREDOC;
     /**
      * Get the temperature from a Deal if it exists
      * @return string String of the deal temperature
+     * @param array<string, mixed> $data
      */
     private function getTemperature(array $data): string
     {
@@ -342,6 +349,7 @@ HEREDOC;
     /**
      * Get the source of a Deal if it exists
      * @return string String of the deal source
+     * @param array<string, mixed> $jsonData
      */
     private function getSource(array $jsonData): string
     {
@@ -356,6 +364,7 @@ HEREDOC;
     /**
      * Get the original Price and discout from a Deal if it exists
      * @return string String of the deal original price and discount
+     * @param array<string, mixed> $jsonDealData
      */
     private function getDiscount(array $jsonDealData): string
     {
@@ -380,6 +389,7 @@ HEREDOC;
     /**
      * Get the Deal location if it exists
      * @return string String of the deal location
+     * @param array<string, mixed> $jsonDealData
      */
     private function getDealLocation(array $jsonDealData): string
     {

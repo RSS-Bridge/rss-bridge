@@ -36,6 +36,9 @@ class SfeedFormat extends FormatAbstract
         return str_replace("\t", '\\t', $str);
     }
 
+    /**
+     * @param array<int, mixed> $enclosures
+     */
     private function getFirstEnclosure(array $enclosures)
     {
         if (count($enclosures) >= 1) {

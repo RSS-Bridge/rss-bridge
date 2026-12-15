@@ -85,6 +85,9 @@ class VkVideoBridge extends BridgeAbstract
         }
     }
 
+    /**
+     * @param array<string, mixed> $gallery
+     */
     private function collectChannelItems(array $gallery): array
     {
         $items = [];
@@ -101,6 +104,9 @@ class VkVideoBridge extends BridgeAbstract
         return $items;
     }
 
+    /**
+     * @param array<string, mixed> $gallery
+     */
     private function collectPlaylistItems(array $gallery, string $html): array
     {
         preg_match_all('#<a[^>]*href="([^"]+)"[^>]*data-video-thumb="true"#', $html, $matches);
@@ -121,6 +127,9 @@ class VkVideoBridge extends BridgeAbstract
         return array_values($items);
     }
 
+    /**
+     * @param array<string, mixed> $video
+     */
     private function buildItem(array $video, string $uri): array
     {
         $title = html_entity_decode($video['name'] ?? 'Untitled');
@@ -183,6 +192,9 @@ class VkVideoBridge extends BridgeAbstract
         return sprintf('%d:%02d', $minutes, $seconds);
     }
 
+    /**
+     * @param array<string, mixed> $video
+     */
     private function extractViewCount(array $video): ?int
     {
         $statistics = $video['interactionStatistic'] ?? [];

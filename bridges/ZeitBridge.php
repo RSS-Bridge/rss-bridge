@@ -82,6 +82,9 @@ class ZeitBridge extends FeedExpander
         return $this->parseArticle($item, $article);
     }
 
+    /**
+     * @param array<string, mixed> $item
+     */
     private function parseArticle(array $item, $article): array
     {
         $article = $article->find('main', 0);

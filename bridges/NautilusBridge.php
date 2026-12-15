@@ -137,6 +137,9 @@ class NautilusBridge extends FeedExpander
         return is_array($decoded) ? $decoded : null;
     }
 
+    /**
+     * @param array<string, mixed> $next_data
+     */
     private function parseNextDataContent(array $next_data): string
     {
         $page_props = $next_data['props']['pageProps'] ?? [];

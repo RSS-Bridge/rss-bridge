@@ -115,6 +115,9 @@ class UnogsBridge extends BridgeAbstract
         return $json[$image_wrapper][$position]['url'];
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     private function handleData(array $data): void
     {
         $item = [];

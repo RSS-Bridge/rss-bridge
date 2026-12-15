@@ -145,6 +145,9 @@ class AtmoNouvelleAquitaineBridge extends BridgeAbstract
         return implode(' ', $parts);
     }
 
+    /**
+     * @param array<string, mixed> $legend
+     */
     private function formatPollenDay(string $when, string $verb, ?array $dayData, array $legend, array $taxons): string
     {
         $code = $dayData ? (string) $dayData['indice_pollen'] : null;

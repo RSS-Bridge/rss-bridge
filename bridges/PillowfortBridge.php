@@ -166,6 +166,9 @@ EOD;
         return $text;
     }
 
+    /**
+     * @param array<string, mixed> $post
+     */
     protected function getItemFromPost(array $post): array
     {
         //check if its a reblog.

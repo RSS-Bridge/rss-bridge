@@ -235,6 +235,9 @@ final class FrontpageAction implements ActionInterface
         return $form . "</form>\n\n";
     }
 
+    /**
+     * @param array<string, mixed> $parameter
+     */
     public static function getTextInput(array $parameter, string $id, string $name): string
     {
         $pattern = $parameter['pattern'] ?? null;
@@ -253,6 +256,9 @@ final class FrontpageAction implements ActionInterface
         ]);
     }
 
+    /**
+     * @param array<string, mixed> $parameter
+     */
     public static function getNumberInput(array $parameter, string $id, string $name): string
     {
         $pattern = $parameter['pattern'] ?? null;
@@ -271,6 +277,9 @@ final class FrontpageAction implements ActionInterface
         ]);
     }
 
+    /**
+     * @param array<string, mixed> $parameter
+     */
     public static function getCheckboxInput(array $parameter, string $id, string $name): string
     {
         return html_input([
@@ -281,6 +290,9 @@ final class FrontpageAction implements ActionInterface
         ]);
     }
 
+    /**
+     * @param array<string, mixed> $parameter
+     */
     public static function getListInput(array $parameter, string $id, string $name): string
     {
         $list = sprintf('<select id="%s" name="%s">', $id, $name) . "\n";

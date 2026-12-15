@@ -29,7 +29,7 @@ function get_sitemap(string $url): array
  * Fetch data from an http url
  *
  * @param array $httpHeaders E.g. ['Content-type: text/plain']
- * @param array $curlOptions Associative array e.g. [CURLOPT_MAXREDIRS => 3]
+ * @param array<int, mixed> $curlOptions Associative array e.g. [CURLOPT_MAXREDIRS => 3]
  * @param bool $returnFull Whether to return Response object
  * @return string|Response
  */

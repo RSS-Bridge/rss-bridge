@@ -56,6 +56,9 @@ class SteamAppNewsBridge extends BridgeAbstract
         }
     }
 
+    /**
+     * @param array<string, mixed> $json_item
+     */
     private function collectArticle(array $json_item): array
     {
         $item = [];

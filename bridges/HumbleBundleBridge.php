@@ -156,6 +156,9 @@ class HumbleBundleBridge extends BridgeAbstract
         return $matches;
     }
 
+    /**
+     * @param array<string, mixed> $rows
+     */
     private function description($text, array $rows): string
     {
         if (is_string($text) && preg_match('/^\$([a-f0-9]+)$/D', $text, $m)) {

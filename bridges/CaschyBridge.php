@@ -50,6 +50,9 @@ class CaschyBridge extends FeedExpander
         return $item;
     }
 
+    /**
+     * @param array<string, mixed> $item
+     */
     private function addArticleToItem(array $item, $article): array
     {
         // remove unwanted stuff

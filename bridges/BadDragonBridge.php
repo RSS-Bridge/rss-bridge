@@ -125,6 +125,7 @@ class BadDragonBridge extends BridgeAbstract
      * )
      *
      * @param string[] $outArr
+     * @param array<string, mixed> $inArr
      */
     private function setParam(array $inArr, array &$outArr, string $param, string $strFrom, $strTo = null): void
     {

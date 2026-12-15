@@ -289,6 +289,9 @@ class PixivBridge extends BridgeAbstract
         }
     }
 
+    /**
+     * @param array<string, mixed> $headers
+     */
     private function checkCookie(array $headers): void
     {
         if (array_key_exists('set-cookie', $headers)) {
@@ -318,6 +321,9 @@ class PixivBridge extends BridgeAbstract
     }
 
     //Cache getContents by default
+    /**
+     * @param array<int, mixed> $curlOptions
+     */
     private function getData(string $url, bool $cache = true, bool $getJSON = false, array $httpHeaders = [], array $curlOptions = [])
     {
         $cookie_str = $this->getCookie();

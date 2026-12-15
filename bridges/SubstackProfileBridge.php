@@ -34,6 +34,9 @@ class SubstackProfileBridge extends BridgeAbstract
         }
     }
 
+    /**
+     * @param array<string, mixed> $element
+     */
     private function processAttachment(array $element): array
     {
         $item = [];
@@ -110,6 +113,9 @@ class SubstackProfileBridge extends BridgeAbstract
         return $block->innertext();
     }
 
+    /**
+     * @param array<string, mixed> $attachment
+     */
     private function quoteAttachment(array $attachment)
     {
         $html = new simple_html_dom();
@@ -126,6 +132,9 @@ class SubstackProfileBridge extends BridgeAbstract
         return $body->innertext();
     }
 
+    /**
+     * @param array<string, mixed> $json
+     */
     private function processBodyJson(array $json)
     {
         $html = new simple_html_dom();

@@ -238,6 +238,9 @@ class NineGagBridge extends BridgeAbstract
         return $this->p;
     }
 
+    /**
+     * @param array<string, mixed> $post
+     */
     protected static function getContent(array $post): string
     {
         if ($post['type'] === 'Animated') {
@@ -251,6 +254,9 @@ class NineGagBridge extends BridgeAbstract
         return $content;
     }
 
+    /**
+     * @param array<string, mixed> $post
+     */
     protected static function getPhoto(array $post): string
     {
         $image = $post['images']['image460'];
@@ -270,6 +276,9 @@ class NineGagBridge extends BridgeAbstract
         return $photo;
     }
 
+    /**
+     * @param array<string, mixed> $post
+     */
     protected static function getAnimated(array $post): string
     {
         $poster = $post['images']['image460']['url'];
@@ -296,6 +305,9 @@ class NineGagBridge extends BridgeAbstract
         return $video;
     }
 
+    /**
+     * @param array<string, mixed> $post
+     */
     protected static function getArticle(array $post): string
     {
         $blocks = $post['article']['blocks'];
@@ -338,6 +350,9 @@ class NineGagBridge extends BridgeAbstract
         );
     }
 
+    /**
+     * @param array<string, mixed> $post
+     */
     protected static function getCategories(array $post)
     {
         $params = self::PARAMETERS;
