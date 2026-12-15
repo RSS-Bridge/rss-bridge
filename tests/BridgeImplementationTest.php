@@ -3,7 +3,6 @@
 namespace RssBridge\Tests;
 
 use BridgeAbstract;
-use FeedExpander;
 use PHPUnit\Framework\TestCase;
 
 class BridgeImplementationTest extends TestCase
