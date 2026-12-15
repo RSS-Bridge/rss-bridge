@@ -42,7 +42,7 @@ class GelbooruBridge extends BridgeAbstract
         0 => []
     ];
 
-    protected function getFullURI()
+    protected function getFullURI(): string
     {
         return $this->getURI()
         . 'index.php?&page=dapi&s=post&q=index&json=1&pid=' . $this->getInput('p')

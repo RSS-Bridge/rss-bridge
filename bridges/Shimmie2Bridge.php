@@ -9,7 +9,7 @@ class Shimmie2Bridge extends DanbooruBridge
     const PATHTODATA = '.shm-thumb-link';
     const IDATTRIBUTE = 'data-post-id';
 
-    protected function getFullURI()
+    protected function getFullURI(): string
     {
         return $this->getURI()
         . 'post/list/'

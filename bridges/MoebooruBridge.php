@@ -19,7 +19,7 @@ class MoebooruBridge extends BridgeAbstract
         ]
     ]];
 
-    protected function getFullURI()
+    protected function getFullURI(): string
     {
         return $this->getURI()
         . 'post?page='
