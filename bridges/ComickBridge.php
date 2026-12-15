@@ -107,6 +107,9 @@ class ComickBridge extends BridgeAbstract
 
     private $title;
 
+    /**
+     * @return array<string, mixed>
+     */
     private function getComick(string $url)
     {
         $API = 'https://api.comick.fun';

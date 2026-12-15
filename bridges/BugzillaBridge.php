@@ -185,6 +185,9 @@ class BugzillaBridge extends BridgeAbstract
         return $username;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     protected static function getJSON($url)
     {
         $headers = [

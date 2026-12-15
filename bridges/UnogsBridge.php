@@ -88,6 +88,9 @@ class UnogsBridge extends BridgeAbstract
         return $feedName;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function getJSON(string $url)
     {
         $header = [

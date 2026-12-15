@@ -187,6 +187,9 @@ class FlickrBridge extends BridgeAbstract
         }
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function extractJsonModel(\simple_html_dom $html)
     {
         // Find SCRIPT containing JSON data
