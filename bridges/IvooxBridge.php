@@ -105,8 +105,8 @@ class IvooxBridge extends BridgeAbstract
 
         $url_feed = '';
         if ($this->getInput('s')) { /* Search  modes */
-            $this->request = str_replace(' ', '-', $this->getInput('s'));
-            $url_feed = self::URI . urlencode($this->request) . '_sb_f_1.html?o=uploaddate';
+            $request = str_replace(' ', '-', $this->getInput('s'));
+            $url_feed = self::URI . urlencode($request) . '_sb_f_1.html?o=uploaddate';
         } else {
             throwClientException('Not valid mode at IvooxBridge');
         }

@@ -4,6 +4,8 @@ class PepperBridgeAbstract extends BridgeAbstract
 {
     const CACHE_TIMEOUT = 3600;
 
+    public $lang = [];
+
     public function collectData()
     {
         switch ($this->queriedContext) {

@@ -18,6 +18,9 @@ class StreamCzBridge extends BridgeAbstract
         ]
     ];
 
+    private ?string $feedUri = null;
+    private ?string $feedName = null;
+
     public function collectData(): void
     {
         $url = $this->getInput('url');

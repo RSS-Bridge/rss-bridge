@@ -14,6 +14,9 @@ class StravaBridge extends BridgeAbstract
         ],
     ];
 
+    private ?string $feedName = null;
+    private ?string $iconURL = null;
+
     public function detectParameters($url): ?array
     {
         if (preg_match('/strava\.com\/athletes\/([\d]+)/', $url, $matches) > 0) {

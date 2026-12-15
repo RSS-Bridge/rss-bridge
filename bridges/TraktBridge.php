@@ -21,6 +21,9 @@ class TraktBridge extends BridgeAbstract
         ],
     ];
 
+    private ?string $feedName = null;
+    private ?string $iconURL = null;
+
     public function detectParameters($url): ?array
     {
         if (preg_match('/trakt\.tv\/users\/(.*?)\//', $url, $matches) > 0) {
