@@ -84,7 +84,7 @@ return RectorConfig::configure()
         DeclareStrictTypesTestsRector::class,
         FinalizeTestCaseClassRector::class,
     ])
-    ->withComposerBased(phpunit: true)
+    ->withComposerBased()
     ->withImportNames(importNames: false, importDocBlockNames: false, importShortClasses: false, removeUnusedImports: true)
     ->withBootstrapFiles([__DIR__ . '/lib/bootstrap.php'])
     ->withRules([
