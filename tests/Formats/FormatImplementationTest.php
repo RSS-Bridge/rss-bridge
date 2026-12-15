@@ -2,7 +2,7 @@
 
 use PHPUnit\Framework\TestCase;
 
-class FormatImplementationTest extends TestCase
+final class FormatImplementationTest extends TestCase
 {
     private ?string $class = null;
     private ?object $obj = null;

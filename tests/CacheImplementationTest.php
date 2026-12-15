@@ -5,7 +5,7 @@ namespace RssBridge\Tests;
 use CacheInterface;
 use PHPUnit\Framework\TestCase;
 
-class CacheImplementationTest extends TestCase
+final class CacheImplementationTest extends TestCase
 {
     public function getCacheClassNames(): array
     {

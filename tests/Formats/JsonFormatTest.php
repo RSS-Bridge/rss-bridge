@@ -13,7 +13,7 @@ require_once __DIR__ . '/BaseFormatTest.php';
 
 use PHPUnit\Framework\TestCase;
 
-class JsonFormatTest extends BaseFormatTest
+final class JsonFormatTest extends BaseFormatTest
 {
     private const PATH_EXPECTED = self::PATH_SAMPLES . 'expectedJsonFormat/';
 

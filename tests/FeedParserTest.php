@@ -6,7 +6,7 @@ namespace RssBridge\Tests;
 
 use PHPUnit\Framework\TestCase;
 
-class FeedParserTest extends TestCase
+final class FeedParserTest extends TestCase
 {
     private \FeedParser $sut;
 

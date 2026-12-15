@@ -6,7 +6,7 @@ use BridgeAbstract;
 use FeedExpander;
 use PHPUnit\Framework\TestCase;
 
-class BridgeImplementationTest extends TestCase
+final class BridgeImplementationTest extends TestCase
 {
     private string $className;
     private BridgeAbstract $bridge;

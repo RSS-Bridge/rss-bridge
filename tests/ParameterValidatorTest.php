@@ -6,7 +6,7 @@ namespace RssBridge\Tests;
 
 use PHPUnit\Framework\TestCase;
 
-class ParameterValidatorTest extends TestCase
+final class ParameterValidatorTest extends TestCase
 {
     public function test1(): void
     {

@@ -6,7 +6,7 @@ use PHPUnit\Framework\TestCase;
 
 // phpcs:ignoreFile
 
-class YoutubeTest extends TestCase
+final class YoutubeTest extends TestCase
 {
     public function testHandleYoutubeIframe(): void
     {

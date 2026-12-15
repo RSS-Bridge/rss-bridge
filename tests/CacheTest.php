@@ -4,7 +4,7 @@ namespace RssBridge\Tests;
 
 use PHPUnit\Framework\TestCase;
 
-class CacheTest extends TestCase
+final class CacheTest extends TestCase
 {
     public function testConfig(): void
     {

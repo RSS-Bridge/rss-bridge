@@ -13,7 +13,7 @@ require_once __DIR__ . '/BaseFormatTest.php';
 
 use PHPUnit\Framework\TestCase;
 
-class AtomFormatTest extends BaseFormatTest
+final class AtomFormatTest extends BaseFormatTest
 {
     private const PATH_EXPECTED = self::PATH_SAMPLES . 'expectedAtomFormat/';
 

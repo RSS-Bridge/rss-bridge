@@ -6,7 +6,7 @@ namespace RssBridge\Tests;
 
 use PHPUnit\Framework\TestCase;
 
-class YouTubeFeedExpanderBridgeTest extends TestCase
+final class YouTubeFeedExpanderBridgeTest extends TestCase
 {
     public function testParseItem(): void
     {
