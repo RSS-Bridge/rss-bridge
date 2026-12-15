@@ -28,6 +28,8 @@ class StanfordSIRbookreviewBridge extends BridgeAbstract
             case 'excerpts':
                 $url = self::URI . 'excerpts';
                 break;
+            default:
+                throwServerException('Unknown style: ' . $this->getInput('style'));
         }
 
         $html = getSimpleHTMLDOM($url);

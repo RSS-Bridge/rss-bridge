@@ -631,7 +631,7 @@ EXTERNAL;
      */
     private function getTweetUser($tweetObject, $retweetedUsers, $includesUsers)
     {
-        $originalUser = new stdClass(); // make the linters stop complaining
+        $matchedUser = new stdClass();
         if (isset($retweetedUsers)) {
             foreach ($retweetedUsers as $retweetedUser) {
                 if ($retweetedUser->id === $tweetObject->author_id) {

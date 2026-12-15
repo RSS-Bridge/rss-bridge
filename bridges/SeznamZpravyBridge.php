@@ -119,6 +119,5 @@ class SeznamZpravyBridge extends BridgeAbstract
                 }
                 break;
         }
-        $this->items[] = $item;
     }
 }

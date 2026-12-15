@@ -122,7 +122,7 @@ class IdealoBridge extends BridgeAbstract
             $trend = '&#x2197;';
         } else if ($NewPrice == $OldPrice) {
             $trend = '&#x27A1;';
-        } else if ($NewPrice < $OldPrice) {
+        } else {
             $trend = '&#x2198;';
         }
         return $trend;
@@ -153,6 +153,9 @@ class IdealoBridge extends BridgeAbstract
         $ActualUsedPrice = $html->find('div[id=oopStage-conditionButton-used]', 0);
         // Get the first item of the offers list to have an option if there is no New/Used Button available
         $altPrice = $html->find('.productOffers-listItemOfferPrice', 0);
+
+        $PriceNew = null;
+        $PriceUsed = null;
 
         if ($ActualNewPrice) {
             $PriceNew = $ActualNewPrice->find('strong', 0)->plaintext;

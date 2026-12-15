@@ -94,7 +94,7 @@ class DiscogsBridge extends BridgeAbstract
                 . $this->getInput('artistid')
                 . '/releases?sort=year&sort_order=desc';
                 $data = getContents($url, $headers);
-            } elseif (!empty($this->getInput('labelid'))) {
+            } else {
                 $url = 'https://api.discogs.com/labels/'
                 . $this->getInput('labelid')
                 . '/releases?sort=year&sort_order=desc';
@@ -134,7 +134,7 @@ class DiscogsBridge extends BridgeAbstract
                 . '/wants?sort=added&sort_order=desc';
                 $data = getContents($url, $headers);
                 $jsonData = json_decode($data, true)['wants'];
-            } elseif (!empty($this->getInput('username_folder'))) {
+            } else {
                 $url = 'https://api.discogs.com/users/'
                 . $this->getInput('username_folder')
                 . '/collection/folders/'

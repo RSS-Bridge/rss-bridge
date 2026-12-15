@@ -177,6 +177,8 @@ class RedditBridge extends BridgeAbstract
                 $user = true;
                 $comments = $this->getInput('comments');
                 break;
+            default:
+                throwServerException('Unknown context: ' . $this->queriedContext);
         }
 
         $search = $this->getInput('search');

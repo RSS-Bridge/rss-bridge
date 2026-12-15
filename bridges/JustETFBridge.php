@@ -134,6 +134,8 @@ class JustETFBridge extends BridgeAbstract
             case 'it':
                 $df = date_create_from_format('d/m/y', $date);
                 break;
+            default:
+                throwServerException('Unknown language: ' . $this->getInput('lang'));
         }
 
         date_time_set($df, 0, 0);

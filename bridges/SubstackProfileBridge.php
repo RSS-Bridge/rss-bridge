@@ -131,9 +131,7 @@ class SubstackProfileBridge extends BridgeAbstract
         $html = new simple_html_dom();
         $body = $html->createElement('div');
         foreach ($json['content'] as $block) {
-            if (isset($block['content'])) {
-                $content = $this->processBodyJson($block);
-            }
+            $content = isset($block['content']) ? $this->processBodyJson($block) : $html->createElement('div');
             switch ($block['type']) {
                 case 'blockquote':
                     $content->tag = 'blockquote';

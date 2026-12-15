@@ -109,6 +109,8 @@ class Arte7Bridge extends BridgeAbstract
                 $collectionId = $this->getInput('col');
                 $category = null;
                 break;
+            default:
+                throwServerException('Unknown context: ' . $this->queriedContext);
         }
 
         $lang = $this->getInput('lang');

@@ -317,9 +317,7 @@ class XenForoBridge extends BridgeAbstract
         // A navigation bar becomes available if the number of posts grows too
         // high. When this happens we need to load further pages (from last backwards)
         if (($pageNav = $html->find('div.pageNav', 0))) {
-            foreach ($pageNav->find('li') as $nav) {
-                $lastpage = $nav->plaintext;
-            }
+            $lastpage = $pageNav->find('li', -1)->plaintext;
 
             // Manually extract baseurl and inject sentinel
             $baseurl = $pageNav->find('li > a', -1)->href;
@@ -424,6 +422,9 @@ class XenForoBridge extends BridgeAbstract
 
                 $df = date_create_from_format('d M Y \u\m H:i \U\h\r', $date);
                 break;
+
+            default:
+                throwServerException('Unknown language: ' . $lang);
         }
 
         return date_format($df, 'U');

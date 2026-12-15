@@ -47,6 +47,7 @@ class SamsungMobileChangelogBridge extends BridgeAbstract
         // Debug::log('Device: ' . $device);
 
         $reachedStart = false;
+        $item = [];
         foreach ($container->children() as $element) {
             if ($element->tag == 'hr') {
                 $reachedStart = true;

@@ -312,6 +312,9 @@ class ItakuBridge extends BridgeAbstract
                                 $item = $this->getPost($id, $record['content_object']['content_object']);
                                 $item['title'] = "{$record['owner_username']} shared: {$item['title']}";
                                 break;
+
+                            default:
+                                continue 3;
                         };
                         break;
                     case 'galleryimage':
@@ -325,6 +328,9 @@ class ItakuBridge extends BridgeAbstract
                     case 'post':
                         $item = $this->getPost($record['content_object']['id'], $record['content_object']);
                         break;
+
+                    default:
+                        continue 2;
                 }
 
                 $this->addItem($item);

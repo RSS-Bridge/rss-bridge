@@ -84,6 +84,7 @@ class TwitterClient
 
     private function extractTweetAndUsersFromGraphQL($timeline): object
     {
+        $instructions = null;
         if (isset($timeline->data->user)) {
             $result = $timeline->data->user->result;
             $instructions = $result->timeline_v2->timeline->instructions;
