@@ -111,6 +111,9 @@ final class StreamHandler
         $this->level = $level;
     }
 
+    /**
+     * @param array<string, mixed> $record
+     */
     public function __invoke(array $record): void
     {
         if ($record['level'] < $this->level) {
@@ -158,6 +161,9 @@ final class ErrorLogHandler
         $this->level = $level;
     }
 
+    /**
+     * @param array<string, mixed> $record
+     */
     public function __invoke(array $record): void
     {
         if ($record['level'] < $this->level) {

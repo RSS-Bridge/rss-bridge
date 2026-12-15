@@ -217,6 +217,9 @@ class TwitterClient
         ];
     }
 
+    /**
+     * @param array<string, mixed> $query
+     */
     public function fetchListTweets(array $query, $operation = ''): object
     {
         $id = '';

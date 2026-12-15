@@ -136,6 +136,9 @@ abstract class BridgeAbstract
         }
     }
 
+    /**
+     * @param array<string, mixed> $input
+     */
     public function setInput(array $input): void
     {
         // This is the submitted context
@@ -179,6 +182,9 @@ abstract class BridgeAbstract
         $this->setInputWithContext($input, $this->queriedContext);
     }
 
+    /**
+     * @param array<string, mixed> $input
+     */
     private function setInputWithContext(array $input, ?string $queriedContext): void
     {
         $parameters = $this->getParameters();

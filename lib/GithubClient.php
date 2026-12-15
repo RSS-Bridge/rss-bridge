@@ -95,6 +95,9 @@ class GithubClient
         return Json::decode($response->getBody());
     }
 
+    /**
+     * @param array<string, mixed> $issue
+     */
     private function map(array $issue): array
     {
         return [
