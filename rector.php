@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use Rector\CodeQuality\Rector\ClassMethod\InlineArrayReturnAssignRector;
 use Rector\CodeQuality\Rector\ClassMethod\LocallyCalledStaticMethodToNonStaticRector;
-use Rector\CodeQuality\Rector\FunctionLike\SimplifyUselessVariableRector;
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\Assign\RemoveDoubleAssignRector;
 use Rector\DeadCode\Rector\Assign\RemoveUnusedVariableAssignRector;
@@ -68,11 +67,6 @@ return RectorConfig::configure()
         ],
         RemoveOverriddenAssignBeforeIfElseRector::class => [
             __DIR__ . '/bridges/ReutersBridge.php',
-        ],
-        SimplifyUselessVariableRector::class => [
-            __DIR__ . '/bridges/MarktplaatsBridge.php',
-            __DIR__ . '/bridges/ReporterreBridge.php',
-            __DIR__ . '/lib/TwitterClient.php',
         ],
         // appends with [] and reads the array in a heredoc
         InlineArrayReturnAssignRector::class => [
