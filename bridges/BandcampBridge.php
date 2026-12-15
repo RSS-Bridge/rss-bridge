@@ -209,7 +209,7 @@ class BandcampBridge extends BridgeAbstract
         }
     }
 
-    /*
+    /**
      * Builds a feed item from one entry of the discover_web API's "results" array.
      * Each $entry is a release object with the fields:
      *   item_url       string   public URL of the album/track
@@ -218,6 +218,8 @@ class BandcampBridge extends BridgeAbstract
      *   album_artist   ?string  artist name; null when it equals the band itself
      *   primary_image  ?object  cover art; ->image_id (int) builds the art URL
      *   result_type    string   'a' = album, 't' = track
+     *
+     * @return array<string, mixed>
      */
     private function buildTagItem($entry): array
     {
@@ -332,6 +334,9 @@ class BandcampBridge extends BridgeAbstract
         return self::IMGURI . 'img/a' . $id . '_' . $size . '.jpg';
     }
 
+    /**
+     * @param array<string, mixed> $query_data
+     */
     private function apiGet(string $endpoint, array $query_data)
     {
         $url = self::URI . 'api/' . $endpoint . '?' . http_build_query($query_data);

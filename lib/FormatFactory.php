@@ -2,6 +2,9 @@
 
 class FormatFactory
 {
+    /**
+     * @var string[]
+     */
     private array $formatNames = [];
 
     public function __construct()
@@ -28,6 +31,9 @@ class FormatFactory
         return new $className();
     }
 
+    /**
+     * @return string[]
+     */
     public function getFormatNames(): array
     {
         return $this->formatNames;

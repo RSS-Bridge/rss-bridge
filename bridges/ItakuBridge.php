@@ -342,6 +342,9 @@ class ItakuBridge extends BridgeAbstract
         return self::URI;
     }
 
+    /**
+     * @param array<string, mixed> $opt
+     */
     private function getImagesSearch(array $opt)
     {
         $url = self::URI . "/api/galleries/images/?by_following=false&date_range={$opt['range']}&ordering={$opt['order']}&is_video={$opt['video_only']}";
@@ -376,6 +379,9 @@ class ItakuBridge extends BridgeAbstract
     }
 
 
+    /**
+     * @param array<string, mixed> $opt
+     */
     private function getPostsSearch(array $opt)
     {
         $url = self::URI . "/api/posts/?by_following=false&date_range={$opt['range']}&ordering={$opt['order']}";
@@ -409,6 +415,9 @@ class ItakuBridge extends BridgeAbstract
         return $this->getData($url, false, true);
     }
 
+    /**
+     * @param array<string, mixed> $opt
+     */
     private function getFeedData(array $opt, $ownerID = null)
     {
         $url = self::URI . "/api/feed/?date_range={$opt['range']}&ordering={$opt['order']}&page=1&page_size=30&format=json";
@@ -443,6 +452,9 @@ class ItakuBridge extends BridgeAbstract
         return $data['owner'];
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function getPost($id, ?array $metadata = null): array
     {
         if (isset($metadata) && count($metadata['gallery_images']) < $metadata['num_images']) {
@@ -515,6 +527,9 @@ class ItakuBridge extends BridgeAbstract
         ];
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function getCommission($id, ?array $metadata = null): array
     {
         $url = self::URI . '/api/commissions/' . $id . '/?format=json';
@@ -587,6 +602,9 @@ class ItakuBridge extends BridgeAbstract
         ];
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function getImage($id /* array $metadata = null */): array //$metadata disabled due to no essential information available in ./api/feed/ or ./api/galleries/images/ results.
     {
         $uri = self::URI . '/images/' . $id;

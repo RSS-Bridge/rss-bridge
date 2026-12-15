@@ -45,6 +45,9 @@ class NACSouthGermanyMediaLibraryBridge extends BridgeAbstract
         return '';
     }
 
+    /**
+     * @param array<string, mixed> $item
+     */
     private static function collectDataForSWR1($parent, array $item): array
     {
         # Find link
@@ -64,6 +67,9 @@ class NACSouthGermanyMediaLibraryBridge extends BridgeAbstract
         return $item;
     }
 
+    /**
+     * @param array<string, mixed> $item
+     */
     private static function collectDataForBayern2($parent, array $item): array
     {
         # Find link
@@ -82,6 +88,9 @@ class NACSouthGermanyMediaLibraryBridge extends BridgeAbstract
         return $item;
     }
 
+    /**
+     * @param array<int, object|string> $customizeItemCall
+     */
     private function collectDataInList(\simple_html_dom $page, array $customizeItemCall): void
     {
         foreach ($page->find('div.flex-columns.entry') as $parent) {
@@ -107,6 +116,8 @@ class NACSouthGermanyMediaLibraryBridge extends BridgeAbstract
     /**
      * Collect the current broadcasts plus the most recent yearly archive.
      * Crawling every yearly archive page triggers the site's rate limit (HTTP 429).
+     *
+     * @param array<int, object|string> $customizeItemCall
      */
     private function collectDataFromCurrentAndLastYear(string $rootURI, array $customizeItemCall): void
     {

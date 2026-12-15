@@ -1142,6 +1142,7 @@ class BookMyShowBridge extends BridgeAbstract
     /**
      * Given an event array, generates corresponding HTML entry
      * @see https://gist.github.com/captn3m0/6dbd539ca67579d22d6f90fab710ccd2 Sample JSON data for various events
+     * @param array<string, mixed> $event
      */
     private function generateEventHtml(array $event, string $category): string
     {
@@ -1210,6 +1211,9 @@ EOT;
         return "<table>$table</table>";
     }
 
+    /**
+     * @param array<string, mixed> $event
+     */
     private function generateStandardHtml(array $event): string
     {
         $table = $this->generateEventDetailsTable($event);
@@ -1277,6 +1281,9 @@ EOT;
         return $html;
     }
 
+    /**
+     * @param array<string, mixed> $eventGroup
+     */
     private function generateMovieHtml(array $eventGroup): string
     {
         $data = $eventGroup['ChildEvents'][0];
@@ -1303,12 +1310,18 @@ EOT;
 
     /**
      * Generates a canonical movie URL
+     *
+     * @param array<string, mixed> $eventGroup
      */
     private function generateMovieUrl(array $eventGroup): string
     {
         return self::URI . '/movies/' . $eventGroup['EventURLTitle'] . '/' . $eventGroup['EventCode'];
     }
 
+    /**
+     * @param array<string, mixed> $eventGroup
+     * @return array<string, mixed>
+     */
     private function generateMoviesData(array $eventGroup): array
     {
         // Additional data picked up from the first Child Event
@@ -1344,6 +1357,8 @@ EOT;
 
     /**
      * Takes an event data as array and returns data for RSS Post
+     *
+     * @param array<string, mixed> $event
      */
     private function generateGenericEventData(array $event, string $category): ?array
     {
@@ -1373,6 +1388,8 @@ EOT;
     /**
      * Check if this is an online event. We can't rely on
      * EventIsWebView, since that is set to Y for everything
+     *
+     * @param array<string, mixed> $event
      */
     private function isEventOnline(array $event): bool
     {
@@ -1435,7 +1452,7 @@ EOT;
     /**
      * Returns
      * @param  string $city City Code
-     * @return array list of headers
+     * @return array<int, string> list of headers
      */
     private function makeHeaders($city): array
     {

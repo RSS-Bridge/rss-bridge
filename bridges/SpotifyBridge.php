@@ -257,6 +257,9 @@ class SpotifyBridge extends BridgeAbstract
         return $entries;
     }
 
+    /**
+     * @param array<string, mixed> $album
+     */
     private function getAlbumData(array $album): array
     {
         $item = [];
@@ -272,6 +275,10 @@ class SpotifyBridge extends BridgeAbstract
         return $item;
     }
 
+    /**
+     * @param array<string, mixed> $track
+     * @return array<string, mixed>
+     */
     private function getTrackData(array $track): array
     {
         return [
@@ -284,6 +291,9 @@ class SpotifyBridge extends BridgeAbstract
         ];
     }
 
+    /**
+     * @param array<string, mixed> $episode
+     */
     private function getEpisodeData(array $episode): array
     {
         $item = [];
@@ -300,6 +310,9 @@ class SpotifyBridge extends BridgeAbstract
         return $item;
     }
 
+    /**
+     * @param array<string, mixed> $entry
+     */
     private function getDate(array $entry): int
     {
         if (isset($entry['type'])) {

@@ -28,6 +28,10 @@ interface Logger
 final class SimpleLogger implements Logger
 {
     private string $name;
+
+    /**
+     * @var callable[]
+     */
     private array $handlers;
 
     /**
@@ -66,6 +70,9 @@ final class SimpleLogger implements Logger
         $this->log(self::ERROR, $message, $context);
     }
 
+    /**
+     * @param array<string, mixed> $context
+     */
     private function log(int $level, string $message, array $context = []): void
     {
         if (isset($context['e'])) {
