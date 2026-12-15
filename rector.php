@@ -118,5 +118,6 @@ return RectorConfig::configure()
     ])
     ->withPreparedSets(deadCode: true, codeQuality: true, typeDeclarations: true)
     ->withComposerBased(phpunit: true)
+    ->withImportNames(importNames: false, importDocBlockNames: false, importShortClasses: false, removeUnusedImports: true)
     ->withBootstrapFiles([__DIR__ . '/lib/bootstrap.php'])
     ->withPhpSets();
