@@ -15,7 +15,6 @@ use Rector\DeadCode\Rector\Expression\SimplifyMirrorAssignRector;
 use Rector\DeadCode\Rector\If_\RemoveOverriddenAssignBeforeIfElseRector;
 use Rector\DeadCode\Rector\Stmt\RemoveUnreachableStatementRector;
 use Rector\Php73\Rector\String_\SensitiveHereNowDocRector;
-use Rector\Php74\Rector\Closure\ClosureToArrowFunctionRector;
 use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertComparisonToSpecificMethodRector;
 use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertSameBoolNullToSpecificMethodRector;
 use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertSameTrueFalseToAssertTrueFalseRector;
@@ -95,7 +94,6 @@ return RectorConfig::configure()
             __DIR__ . '/bridges/InternetArchiveBridge.php',
         ],
         LocallyCalledStaticMethodToNonStaticRector::class,
-        ClosureToArrowFunctionRector::class,
         // keep heredoc labels as they are
         SensitiveHereNowDocRector::class,
     ])
