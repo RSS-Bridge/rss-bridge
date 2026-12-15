@@ -75,7 +75,7 @@ return RectorConfig::configure()
         // keep heredoc labels as they are
         SensitiveHereNowDocRector::class,
     ])
-    ->withPreparedSets(deadCode: true, codeQuality: true, typeDeclarations: true)
+    ->withPreparedSets(deadCode: true, codeQuality: true, typeDeclarations: true, privatization: true)
     ->withRules([
         // tests
         AssertComparisonToSpecificMethodRector::class,
