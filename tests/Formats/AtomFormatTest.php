@@ -11,7 +11,7 @@ namespace RssBridge\Tests\Formats;
 
 require_once __DIR__ . '/BaseFormatTest.php';
 
-class AtomFormatTest extends BaseFormatTest
+final class AtomFormatTest extends BaseFormatTest
 {
     private const PATH_EXPECTED = self::PATH_SAMPLES . 'expectedAtomFormat/';
 
