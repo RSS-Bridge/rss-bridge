@@ -478,7 +478,8 @@ class SkimfeedBridge extends BridgeAbstract
 
                 $title = array_search(
                     $channel,
-                    static::PARAMETERS[self::CONTEXT_NEWS_BOX]['box_channel']['values']
+                    static::PARAMETERS[self::CONTEXT_NEWS_BOX]['box_channel']['values'],
+                    true
                 );
 
                 return $title . ' - ' . static::NAME;
@@ -495,7 +496,7 @@ class SkimfeedBridge extends BridgeAbstract
                     $titles = array_merge($titles, $ch);
                 }
 
-                $title = array_search($channel, $titles);
+                $title = array_search($channel, $titles, true);
 
                 return $title . ' - ' . static::NAME;
 
@@ -520,7 +521,8 @@ class SkimfeedBridge extends BridgeAbstract
             case self::CONTEXT_NEWS_BOX:
                 $author = array_search(
                     $this->getInput('box_channel'),
-                    static::PARAMETERS[self::CONTEXT_NEWS_BOX]['box_channel']['values']
+                    static::PARAMETERS[self::CONTEXT_NEWS_BOX]['box_channel']['values'],
+                    true
                 );
 
                 $author = '<a href="'
@@ -546,7 +548,7 @@ class SkimfeedBridge extends BridgeAbstract
                 $author = '<a href="'
                 . $this->getURI()
                 . '">'
-                . array_search($this->getInput('tech_channel'), $authors)
+                . array_search($this->getInput('tech_channel'), $authors, true)
                 . '</a>';
 
                 $this->extractFeed($html, $author);

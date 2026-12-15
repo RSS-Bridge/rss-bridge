@@ -80,7 +80,7 @@ class DiarioDeNoticiasBridge extends BridgeAbstract
             }
             preg_match('|edicao-do-dia\\/(?P<day>\d\d)-(?P<monpt>\w\w\w)-(?P<year>\d\d\d\d)|', $link->href, $d);
             if ($d) {
-                $item['timestamp'] = sprintf('%s-%s-%s', $d['year'], array_search($d['monpt'], self::MONPT) + 1, $d['day']);
+                $item['timestamp'] = sprintf('%s-%s-%s', $d['year'], array_search($d['monpt'], self::MONPT, true) + 1, $d['day']);
             }
 
             $this->items[] = $item;
