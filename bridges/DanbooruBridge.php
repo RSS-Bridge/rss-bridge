@@ -28,7 +28,7 @@ class DanbooruBridge extends BridgeAbstract
     const IDATTRIBUTE = 'data-id';
     const TAGATTRIBUTE = 'alt';
 
-    protected function getFullURI()
+    protected function getFullURI(): string
     {
         return $this->getURI()
         . 'posts?&page=' . $this->getInput('p')

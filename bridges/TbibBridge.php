@@ -7,7 +7,7 @@ class TbibBridge extends GelbooruBridge
     const URI = 'https://tbib.org/';
     const DESCRIPTION = 'Returns images from given page';
 
-    protected function buildThumbnailURI($element)
+    protected function buildThumbnailURI($element): string
     {
         $regex = '/\.\w+$/';
         return $this->getURI() . 'thumbnails/' . $element->directory

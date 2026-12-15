@@ -56,7 +56,7 @@ class GelbooruBridge extends BridgeAbstract
     This function is superfluous for GelbooruBridge, but useful
     for Bridges that inherit from it
     */
-    protected function buildThumbnailURI($element)
+    protected function buildThumbnailURI($element): string
     {
         return $this->getURI() . 'thumbnails/' . $element->directory
         . '/thumbnail_' . $element->md5 . '.jpg';
