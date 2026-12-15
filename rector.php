@@ -131,5 +131,6 @@ return RectorConfig::configure()
         FinalizeTestCaseClassRector::class,
     ])
     ->withComposerBased(phpunit: true)
+    ->withImportNames(importNames: false, importDocBlockNames: false, importShortClasses: false, removeUnusedImports: true)
     ->withBootstrapFiles([__DIR__ . '/lib/bootstrap.php'])
     ->withPhpSets();

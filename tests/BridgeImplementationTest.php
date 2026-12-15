@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace RssBridge\Tests;
 
 use BridgeAbstract;
-use FeedExpander;
 use PHPUnit\Framework\TestCase;
 
 final class BridgeImplementationTest extends TestCase
