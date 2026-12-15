@@ -8,7 +8,6 @@ use Rector\CodeQuality\Rector\FunctionLike\SimplifyUselessVariableRector;
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\Assign\RemoveDoubleAssignRector;
 use Rector\DeadCode\Rector\Assign\RemoveUnusedVariableAssignRector;
-use Rector\DeadCode\Rector\Block\ReplaceBlockToItsStmtsRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodParameterRector;
 use Rector\DeadCode\Rector\If_\RemoveOverriddenAssignBeforeIfElseRector;
 use Rector\DeadCode\Rector\Stmt\RemoveUnreachableStatementRector;
@@ -69,10 +68,6 @@ return RectorConfig::configure()
         ],
         RemoveOverriddenAssignBeforeIfElseRector::class => [
             __DIR__ . '/bridges/ReutersBridge.php',
-        ],
-        // keep the commented code
-        ReplaceBlockToItsStmtsRector::class => [
-            __DIR__ . '/bridges/AuctionetBridge.php',
         ],
         SimplifyUselessVariableRector::class => [
             __DIR__ . '/bridges/MarktplaatsBridge.php',

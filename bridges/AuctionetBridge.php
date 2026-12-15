@@ -234,14 +234,12 @@ class AuctionetBridge extends BridgeAbstract
         // of missing auctions between feed refreshes
 
         // Fetch first page and use that to get title
-        {
-            $url = $this->getUrl(1);
-            $data = getContents($url);
+        $url = $this->getUrl(1);
+        $data = getContents($url);
 
-            $title = $this->getDocumentTitle($data);
+        $title = $this->getDocumentTitle($data);
 
-            $this->items = array_merge($this->items, $this->parsePageData($data));
-        }
+        $this->items = array_merge($this->items, $this->parsePageData($data));
 
         // Fetch remaining pages
         for ($page = 2; $page <= 10; $page++) {
