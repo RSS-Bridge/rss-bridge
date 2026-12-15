@@ -41,6 +41,9 @@ class InternetArchiveBridge extends BridgeAbstract
         ],
     ];
 
+    /**
+     * @var string[]
+     */
     private array $skipClasses = [
         'item-ia mobile-header hidden-tiles',
         'item-ia account-ia'
