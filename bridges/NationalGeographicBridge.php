@@ -91,7 +91,7 @@ class NationalGeographicBridge extends BridgeAbstract
 
     private function getTopicName($topic)
     {
-        return array_search($topic, static::PARAMETERS[self::CONTEXT_BY_TOPIC][self::PARAMETER_TOPIC]['values']);
+        return array_search($topic, static::PARAMETERS[self::CONTEXT_BY_TOPIC][self::PARAMETER_TOPIC]['values'], true);
     }
 
     private function collectMagazine(): void

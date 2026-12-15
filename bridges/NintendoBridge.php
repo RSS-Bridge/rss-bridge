@@ -486,7 +486,7 @@ class NintendoBridge extends XPathAbstract
     protected function provideFeedTitle(\DOMXPath $xpath): string
     {
         $category = $this->getInput('category');
-        $categoryName = array_search($category, self::PARAMETERS['']['category']['values']);
+        $categoryName = array_search($category, self::PARAMETERS['']['category']['values'], true);
         return 'all' === $category ? self::NAME : $categoryName . ' Software-Updates';
     }
 
@@ -519,7 +519,7 @@ class NintendoBridge extends XPathAbstract
     protected function getExpressionItemCategories(): string
     {
         $category = $this->getCurrentCategory();
-        $categoryName = array_search($category, self::PARAMETERS['']['category']['values']);
+        $categoryName = array_search($category, self::PARAMETERS['']['category']['values'], true);
         return 'string("' . $categoryName . '")';
     }
 
@@ -550,7 +550,7 @@ class NintendoBridge extends XPathAbstract
         $value = preg_replace('~ [(\[].*~s', '', $value);
         if ('all' === $this->getInput('category')) {
             $category = $this->getCurrentCategory();
-            $categoryName = array_search($category, self::PARAMETERS['']['category']['values']);
+            $categoryName = array_search($category, self::PARAMETERS['']['category']['values'], true);
             return $categoryName . ' ' . $value;
         }
         return $value;

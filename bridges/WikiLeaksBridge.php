@@ -63,13 +63,15 @@ class WikiLeaksBridge extends BridgeAbstract
         if (!is_null($this->getInput('category'))) {
             $category = array_search(
                 $this->getInput('category'),
-                static::PARAMETERS[0]['category']['values']
+                static::PARAMETERS[0]['category']['values'],
+                true
             );
 
             if ($category === false) {
                 $category = array_search(
                     $this->getInput('category'),
-                    static::PARAMETERS[0]['category']['values']['Leaks']
+                    static::PARAMETERS[0]['category']['values']['Leaks'],
+                    true
                 );
             }
 

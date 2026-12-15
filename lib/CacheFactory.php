@@ -29,7 +29,7 @@ class CacheFactory
             $name = $matches[1];
         }
 
-        $index = array_search(strtolower($name), array_map('strtolower', $cacheNames));
+        $index = array_search(strtolower($name), array_map('strtolower', $cacheNames), true);
         if ($index === false) {
             throw new \InvalidArgumentException(sprintf('Invalid cache name: "%s"', $name));
         }

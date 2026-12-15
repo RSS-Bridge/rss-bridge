@@ -174,7 +174,7 @@ class BakaUpdatesMangaReleasesBridge extends BridgeAbstract
         foreach ($rows as $cols) {
             //check if current manga is in user's list.
             $id = $this -> findId($cols[0]);
-            if (!array_search($id, $list)) {
+            if (!array_search($id, $list, true)) {
                 continue;
             }
 

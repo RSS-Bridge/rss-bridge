@@ -136,7 +136,7 @@ class BlueskyBridge extends BridgeAbstract
         $handle_match = preg_match('/(?:[a-zA-Z]*\.)+([a-zA-Z](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)/', $user_id, $handle_res); //gets the TLD in $handle_match[1]
         $did_match = preg_match('/did:plc:[a-z2-7]{24}/', $user_id); //https://github.com/did-method-plc/did-method-plc#identifier-syntax
         $exclude = ['alt', 'arpa', 'example', 'internal', 'invalid', 'local', 'localhost', 'onion']; //https://en.wikipedia.org/wiki/Top-level_domain#Reserved_domains
-        if ($handle_match == true && array_search($handle_res[1], $exclude) == false) {
+        if ($handle_match == true && array_search($handle_res[1], $exclude, true) == false) {
             //valid bsky handle
             $did = $this->resolveHandle($user_id);
         } elseif ($did_match == true) {

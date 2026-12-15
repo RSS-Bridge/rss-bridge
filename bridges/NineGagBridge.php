@@ -352,7 +352,7 @@ class NineGagBridge extends BridgeAbstract
         }
 
         foreach ($postSections as $key => $section) {
-            $postSections[$key] = array_search($section, $sections);
+            $postSections[$key] = array_search($section, $sections, true);
         }
 
         return $postSections;

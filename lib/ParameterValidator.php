@@ -112,7 +112,7 @@ class ParameterValidator
                 return null;
             case 1:
                 // Found unique match
-                return array_search(true, $queriedContexts);
+                return array_search(true, $queriedContexts, true);
             default:
                 return false;
         }

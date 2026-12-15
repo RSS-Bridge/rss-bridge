@@ -59,7 +59,7 @@ final class BridgeFactory
         if (! in_array($nameLoweredCase, $namesLoweredCase)) {
             return null;
         }
-        $index = array_search($nameLoweredCase, $namesLoweredCase);
+        $index = array_search($nameLoweredCase, $namesLoweredCase, true);
         return $this->bridgeClassNames[$index];
     }
 

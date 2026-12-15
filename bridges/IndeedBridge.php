@@ -210,7 +210,7 @@ class IndeedBridge extends BridgeAbstract
             return null;
         }
 
-        $language = array_search('https://' . $url_components['host'] . '/', self::SITES);
+        $language = array_search('https://' . $url_components['host'] . '/', self::SITES, true);
         if ($language === false) {
             return null;
         }
