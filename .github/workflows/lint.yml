@@ -53,6 +53,18 @@ jobs:
       - run: composer install
       - run: vendor/bin/rector --dry-run --ansi
 
+  phpstan:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+      - run: composer install
+      - run: vendor/bin/phpstan analyse --ansi --memory-limit=2G
+
   executable_php_files_check:
     runs-on: ubuntu-24.04-arm
     steps:
