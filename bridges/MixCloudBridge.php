@@ -59,6 +59,6 @@ class MixCloudBridge extends BridgeAbstract
         }
 
         // Sort items by date
-        usort($this->items, ['MixCloudBridge', 'compareDate']);
+        usort($this->items, [self::class, 'compareDate']);
     }
 }

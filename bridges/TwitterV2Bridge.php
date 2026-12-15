@@ -565,7 +565,7 @@ EXTERNAL;
         }
 
         // Sort all tweets in array by date
-        usort($this->items, ['TwitterV2Bridge', 'compareTweetDate']);
+        usort($this->items, [self::class, 'compareTweetDate']);
     }
 
     private static function compareTweetDate(array $tweet1, array $tweet2): int

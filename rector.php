@@ -4,18 +4,13 @@ declare(strict_types=1);
 
 use Rector\CodeQuality\Rector\ClassMethod\InlineArrayReturnAssignRector;
 use Rector\CodeQuality\Rector\ClassMethod\LocallyCalledStaticMethodToNonStaticRector;
-use Rector\CodeQuality\Rector\FunctionLike\SimplifyUselessVariableRector;
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\Assign\RemoveDoubleAssignRector;
 use Rector\DeadCode\Rector\Assign\RemoveUnusedVariableAssignRector;
-use Rector\DeadCode\Rector\Block\ReplaceBlockToItsStmtsRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodParameterRector;
-use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodRector;
-use Rector\DeadCode\Rector\Expression\SimplifyMirrorAssignRector;
 use Rector\DeadCode\Rector\If_\RemoveOverriddenAssignBeforeIfElseRector;
 use Rector\DeadCode\Rector\Stmt\RemoveUnreachableStatementRector;
 use Rector\Php73\Rector\String_\SensitiveHereNowDocRector;
-use Rector\Php74\Rector\Closure\ClosureToArrowFunctionRector;
 use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertComparisonToSpecificMethodRector;
 use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertSameBoolNullToSpecificMethodRector;
 use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertSameTrueFalseToAssertTrueFalseRector;
@@ -72,34 +67,15 @@ return RectorConfig::configure()
         RemoveOverriddenAssignBeforeIfElseRector::class => [
             __DIR__ . '/bridges/ReutersBridge.php',
         ],
-        // keep the commented code
-        ReplaceBlockToItsStmtsRector::class => [
-            __DIR__ . '/bridges/AuctionetBridge.php',
-        ],
-        SimplifyMirrorAssignRector::class => [
-            __DIR__ . '/bridges/KernelBugTrackerBridge.php',
-        ],
-        // used as 'ClassName' callable, see https://github.com/rectorphp/rector-src/pull/9222
-        RemoveUnusedPrivateMethodRector::class => [
-            __DIR__ . '/bridges/MixCloudBridge.php',
-            __DIR__ . '/bridges/TwitterBridge.php',
-            __DIR__ . '/bridges/TwitterV2Bridge.php',
-        ],
-        SimplifyUselessVariableRector::class => [
-            __DIR__ . '/bridges/MarktplaatsBridge.php',
-            __DIR__ . '/bridges/ReporterreBridge.php',
-            __DIR__ . '/lib/TwitterClient.php',
-        ],
         // appends with [] and reads the array in a heredoc
         InlineArrayReturnAssignRector::class => [
             __DIR__ . '/bridges/InternetArchiveBridge.php',
         ],
         LocallyCalledStaticMethodToNonStaticRector::class,
-        ClosureToArrowFunctionRector::class,
         // keep heredoc labels as they are
         SensitiveHereNowDocRector::class,
     ])
-    ->withPreparedSets(deadCode: true, codeQuality: true, typeDeclarations: true)
+    ->withPreparedSets(deadCode: true, codeQuality: true, typeDeclarations: true, privatization: true)
     ->withRules([
         // tests
         AssertComparisonToSpecificMethodRector::class,
