@@ -328,13 +328,13 @@ EOD;
             if ($json[$i] == '"' && ($i > 0 ? $json[$i - 1] : '') !== '\\') {
                 $q = !$q;
             }
-            if (!$q && in_array($json[$i], [' ', "\r", "\n", "\t"])) {
+            if (!$q && in_array($json[$i], [' ', "\r", "\n", "\t"], true)) {
                 continue;
             }
-            if (in_array($json[$i], ['{', '[']) && !$q) {
+            if (in_array($json[$i], ['{', '['], true) && !$q) {
                 $l++;
             }
-            if (in_array($json[$i], ['}', ']']) && !$q) {
+            if (in_array($json[$i], ['}', ']'], true) && !$q) {
                 $l--;
             }
             if (!isset($objects[$c]) || !($objects[$c] .= $json[$i])) {

@@ -164,7 +164,7 @@ class PikabuBridge extends BridgeAbstract
 
     public function detectParameters($url): ?array
     {
-        if (!in_array(parse_url($url, PHP_URL_HOST), ['pikabu.ru', 'www.pikabu.ru', 'm.pikabu.ru'])) {
+        if (!in_array(parse_url($url, PHP_URL_HOST), ['pikabu.ru', 'www.pikabu.ru', 'm.pikabu.ru'], true)) {
             return null;
         }
         $path = rtrim(rawurldecode(parse_url($url, PHP_URL_PATH) ?? ''), '/');

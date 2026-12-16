@@ -234,7 +234,7 @@ EOD;
                         $node->nodeType !== XML_TEXT_NODE && (
                             !is_null($node->attributes) &&
                             !is_null($class = $node->attributes->getNamedItem('class')) &&
-                            in_array($class->nodeValue, ['Cat1HL','Cat2HL','Cat3HL'])
+                            in_array($class->nodeValue, ['Cat1HL','Cat2HL','Cat3HL'], true)
                         )
                     )
                 ) {

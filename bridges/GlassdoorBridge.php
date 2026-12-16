@@ -188,7 +188,7 @@ class GlassdoorBridge extends BridgeAbstract
             'en'    => 'Reviews'
         ];
 
-        if (!in_array($parts[1], $allowed_strings)) {
+        if (!in_array($parts[1], $allowed_strings, true)) {
             throwClientException('Please specify a URL pointing to the companies review page!');
         }
 

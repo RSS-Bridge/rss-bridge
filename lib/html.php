@@ -127,11 +127,11 @@ function html_tag(
     $s = "<$name";
 
     foreach ($attributes as $k => $v) {
-        if (in_array($k, $strings)) {
+        if (in_array($k, $strings, true)) {
             if ($v) {
                 $s .= sprintf(' %s="%s"', $k, e($v));
             }
-        } elseif (in_array($k, $booleans)) {
+        } elseif (in_array($k, $booleans, true)) {
             if ($v === true) {
                 $s .= sprintf(' %s', $k);
             }

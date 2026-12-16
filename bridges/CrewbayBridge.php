@@ -169,7 +169,7 @@ class CrewbayBridge extends BridgeAbstract
             foreach ($sections as $section) {
                 if ($section->find('.viewer-section-title', 0)) {
                     $class = str_replace('viewer-', '', explode(' ', $section->getAttribute('class'))[0]);
-                    if (!in_array($class, ['apply', 'photos', 'reviews', 'contact', 'experience', 'qa'])) {
+                    if (!in_array($class, ['apply', 'photos', 'reviews', 'contact', 'experience', 'qa'], true)) {
                         // Basic sections
                         $content .= $section->find('.viewer-section-title h3', 0)->outertext;
                         $content .= $section->find('.viewer-section-content', 0)->innertext;
@@ -196,7 +196,7 @@ class CrewbayBridge extends BridgeAbstract
             foreach ($tags as $tag) {
                 $item['categories'] ??= [];
                 $text = trim($tag->plaintext);
-                if (!in_array($text, $item['categories'])) {
+                if (!in_array($text, $item['categories'], true)) {
                     $item['categories'][] = $text;
                 }
             }

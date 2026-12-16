@@ -193,7 +193,7 @@ final class FeedParser
         }
 
         foreach ($namespaces as $namespaceName => $namespaceUrl) {
-            if (in_array($namespaceName, ['', 'content'])) {
+            if (in_array($namespaceName, ['', 'content'], true)) {
                 continue;
             }
             $item[$namespaceName] = $this->parseModule($feedItem, $namespaceName, $namespaceUrl);
