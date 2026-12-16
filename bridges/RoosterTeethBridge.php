@@ -117,6 +117,9 @@ class RoosterTeethBridge extends BridgeAbstract
         }
     }
 
+    /**
+     * @param array<string, mixed> $value
+     */
     protected function getItemContent(array $value): string
     {
         $content = nl2br($value['attributes']['description']);

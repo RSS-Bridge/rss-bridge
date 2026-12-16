@@ -4,7 +4,15 @@ final class BridgeFactory
 {
     private CacheInterface $cache;
     private Logger $logger;
+
+    /**
+     * @var string[]
+     */
     private array $bridgeClassNames = [];
+
+    /**
+     * @var string[]
+     */
     private array $enabledBridges = [];
     private array $missingEnabledBridges = [];
 
@@ -74,6 +82,9 @@ final class BridgeFactory
         return $name;
     }
 
+    /**
+     * @return string[]
+     */
     public function getBridgeClassNames(): array
     {
         return $this->bridgeClassNames;

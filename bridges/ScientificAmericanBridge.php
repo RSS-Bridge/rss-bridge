@@ -114,6 +114,9 @@ class ScientificAmericanBridge extends FeedExpander
         return $items;
     }
 
+    /**
+     * @param array<string, mixed> $item
+     */
     private function updateItem(array $item): array
     {
         $html = getSimpleHTMLDOMCached($item['uri']);

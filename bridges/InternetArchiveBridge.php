@@ -41,6 +41,9 @@ class InternetArchiveBridge extends BridgeAbstract
         ],
     ];
 
+    /**
+     * @var string[]
+     */
     private array $skipClasses = [
         'item-ia mobile-header hidden-tiles',
         'item-ia account-ia'
@@ -239,6 +242,9 @@ EOD;
         return $item;
     }
 
+    /**
+     * @param array<string, mixed> $item
+     */
     private function processHiddenDetails($html, int $detailsDivNumber, array $item): array
     {
         $description = '';

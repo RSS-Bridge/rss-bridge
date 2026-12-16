@@ -12,6 +12,9 @@ class SQLiteCache implements CacheInterface
     private array $config;
     private \SQLite3 $db;
 
+    /**
+     * @param array<string, mixed> $config
+     */
     public function __construct(
         Logger $logger,
         array $config

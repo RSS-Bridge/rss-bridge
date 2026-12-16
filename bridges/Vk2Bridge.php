@@ -69,6 +69,9 @@ class Vk2Bridge extends BridgeAbstract
         return null;
     }
 
+    /**
+     * @param array<string, mixed> $post
+     */
     protected function getPostURI(array $post): string
     {
         $r = 'https://vk.com/wall' . $post['owner_id'] . '_';
@@ -82,6 +85,9 @@ class Vk2Bridge extends BridgeAbstract
 
     // This function is based on SlackCoyote's vkfeed2rss
     // https://github.com/em92/vkfeed2rss
+    /**
+     * @param array<string, mixed> $post
+     */
     protected function generateContentFromPost(array $post)
     {
         // it's what we will return
@@ -183,6 +189,9 @@ class Vk2Bridge extends BridgeAbstract
         return $ret;
     }
 
+    /**
+     * @param array<array<string, mixed>> $items
+     */
     protected function getImageURLWithLargestWidth(array $items)
     {
         usort($items, fn(array $a, array $b) => $b['width'] - $a['width']);
@@ -245,6 +254,9 @@ class Vk2Bridge extends BridgeAbstract
         $this->generateFeed($r);
     }
 
+    /**
+     * @param array<string, mixed> $r
+     */
     protected function generateFeed(array $r): void
     {
         $ownerId = 0;
@@ -298,6 +310,9 @@ class Vk2Bridge extends BridgeAbstract
         return $result[0];
     }
 
+    /**
+     * @param array<string, mixed> $params
+     */
     protected function api($method, array $params, $expected_error_codes = [])
     {
         $access_token = $this->getOption('access_token');

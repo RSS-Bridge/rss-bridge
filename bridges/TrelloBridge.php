@@ -551,6 +551,9 @@ class TrelloBridge extends BridgeAbstract
     private $feedName = '';
     private $feedURI = '';
 
+    /**
+     * @param array<string, string> $params
+     */
     private function queryAPI(string $path, array $params = [])
     {
         $url = 'https://trello.com/1/' . $path . '?' . http_build_query($params);

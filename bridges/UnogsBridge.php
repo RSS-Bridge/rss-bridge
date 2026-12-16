@@ -88,6 +88,9 @@ class UnogsBridge extends BridgeAbstract
         return $feedName;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function getJSON(string $url)
     {
         $header = [
@@ -112,6 +115,9 @@ class UnogsBridge extends BridgeAbstract
         return $json[$image_wrapper][$position]['url'];
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     private function handleData(array $data): void
     {
         $item = [];

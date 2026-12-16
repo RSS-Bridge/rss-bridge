@@ -143,6 +143,9 @@ class CssSelectorComplexBridge extends BridgeAbstract
         return parent::getName();
     }
 
+    /**
+     * @return string[]
+     */
     protected function getHeaders(): array
     {
         $headers = [];

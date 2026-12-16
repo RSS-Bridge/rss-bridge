@@ -56,6 +56,9 @@ class ParameterValidator
         return $errors;
     }
 
+    /**
+     * @param array<int|string, mixed> $parameters
+     */
     public function getQueriedContext(array $input, array $parameters)
     {
         $queriedContexts = [];

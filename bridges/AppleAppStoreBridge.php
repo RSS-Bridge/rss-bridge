@@ -98,6 +98,9 @@ class AppleAppStoreBridge extends BridgeAbstract
         return $this->makeHtmlUrl();
     }
 
+    /**
+     * @return array<int, string>
+     */
     private function getHtmlRequestHeaders(): array
     {
         return [
@@ -159,6 +162,9 @@ class AppleAppStoreBridge extends BridgeAbstract
         return $json['data'][0]['data'] ?? $json['data'][0];
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     private function extractAppDetails(array $data): array
     {
         if (isset($data['lockup'])) {
@@ -188,6 +194,9 @@ class AppleAppStoreBridge extends BridgeAbstract
         return [$this->name, 'Unknown Developer'];
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     private function getVersionHistory(array $data): array
     {
         $this->debugLog('Extracting version history from serialized server data');

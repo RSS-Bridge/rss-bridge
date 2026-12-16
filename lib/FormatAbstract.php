@@ -7,6 +7,10 @@ abstract class FormatAbstract
     const MIME_TYPE = 'text/plain';
 
     protected array $feed = [];
+
+    /**
+     * @var FeedItem[]
+     */
     protected array $items = [];
 
     protected int $lastModified;

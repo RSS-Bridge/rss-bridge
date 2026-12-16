@@ -130,6 +130,9 @@ class NationalGeographicBridge extends BridgeAbstract
         }
     }
 
+    /**
+     * @param array<string, mixed> $story
+     */
     private function addStory(array $story): void
     {
         $content = '';
@@ -204,6 +207,9 @@ class NationalGeographicBridge extends BridgeAbstract
         return $article_data[0];
     }
 
+    /**
+     * @param array<string, mixed> $image_module
+     */
     private function handleImages(array $image_module, $image_type): string
     {
         $image_alt = '';
@@ -254,6 +260,9 @@ class NationalGeographicBridge extends BridgeAbstract
 EOD;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function getFullArticle($uri): array
     {
         $html = getContents($uri);

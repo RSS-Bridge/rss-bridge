@@ -178,6 +178,9 @@ class AssociatedPressNewsBridge extends BridgeAbstract
         }
     }
 
+    /**
+     * @param array<string, mixed> $item
+     */
     private function collectPageData(array &$item): void
     {
         $imageUrl = $item['_imageUrl'];

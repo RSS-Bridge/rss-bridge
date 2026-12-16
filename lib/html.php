@@ -2,6 +2,8 @@
 
 /**
  * Render template using base.html.php as base
+ *
+ * @param array<string, mixed> $context
  */
 function render(string $template, array $context = []): string
 {
@@ -33,6 +35,8 @@ function render(string $template, array $context = []): string
  * Render php template with context
  *
  * DO NOT PASS USER INPUT IN $template OR $context (keys!)
+ *
+ * @param array<string, mixed> $context
  */
 function render_template(string $template, array $context = []): string
 {

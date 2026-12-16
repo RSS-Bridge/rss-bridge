@@ -62,6 +62,9 @@ class SkyArteBridge extends BridgeAbstract
         return is_array($decoded) ? $decoded : null;
     }
 
+    /**
+     * @param array<string, mixed> $json
+     */
     private function parseEventData(array $json): array
     {
         $props = $json['props']['pageProps']['data'] ?? [];

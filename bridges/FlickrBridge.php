@@ -187,6 +187,9 @@ class FlickrBridge extends BridgeAbstract
         }
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function extractJsonModel(\simple_html_dom $html)
     {
         // Find SCRIPT containing JSON data
@@ -204,6 +207,9 @@ class FlickrBridge extends BridgeAbstract
         return json_decode($model_text, true);
     }
 
+    /**
+     * @param array<string, mixed> $json
+     */
     private function getPhotoModels(array $json, string $filter): array
     {
         // The JSON model contains a "legend" array, where each element contains
@@ -226,6 +232,10 @@ class FlickrBridge extends BridgeAbstract
         return $photo_models;
     }
 
+    /**
+     * @param array<string, mixed> $model
+     * @return array<int, mixed>
+     */
     private function extractEnclosures(array $model): array
     {
         $areas = [];
@@ -238,6 +248,9 @@ class FlickrBridge extends BridgeAbstract
         return [$this->fixURL(max($areas))];
     }
 
+    /**
+     * @param array<string, mixed> $model
+     */
     private function extractContentImage(array $model)
     {
         $areas = [];

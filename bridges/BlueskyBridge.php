@@ -87,6 +87,9 @@ class BlueskyBridge extends BridgeAbstract
         return parent::getDescription();
     }
 
+    /**
+     * @param array<string, mixed> $external
+     */
     private function parseExternal(array $external, $did): string
     {
         $description = '';
@@ -110,6 +113,9 @@ class BlueskyBridge extends BridgeAbstract
         return $description;
     }
 
+    /**
+     * @param array<string, mixed> $record
+     */
     private function textToDescription(array $record)
     {
         if (isset($record['value'])) {
@@ -492,6 +498,9 @@ class BlueskyBridge extends BridgeAbstract
         }
     }
 
+    /**
+     * @param array<string, mixed> $video
+     */
     private function getPostVideoDescription(array $video, $authorDID): string
     {
         //https://video.bsky.app/watch/$did/$cid/thumbnail.jpg
@@ -502,6 +511,9 @@ class BlueskyBridge extends BridgeAbstract
         return "<figure><video loop $thumbnail preload=\"none\" controls src=\"$videoURL\" type=\"$videoMime\"/></figure>";
     }
 
+    /**
+     * @param array<string, mixed> $image
+     */
     private function getPostImageDescription(array $image): string
     {
         $thumbnailUrl = $image['thumb'] ?? $image['thumbnail'];
@@ -510,6 +522,9 @@ class BlueskyBridge extends BridgeAbstract
         return "<figure><a href=\"$fullsizeUrl\"><img src=\"$thumbnailUrl\"></a>$alt</figure>";
     }
 
+    /**
+     * @param array<string, mixed> $postRecord
+     */
     private function getPostDescription(
         string $postDisplayName,
         string $postAuthorHandle,
@@ -536,6 +551,9 @@ class BlueskyBridge extends BridgeAbstract
     }
 
     //used if handle verification fails, fallsback to displayName or DID depending on context.
+    /**
+     * @param array<string, mixed> $author
+     */
     private function fallbackAuthor(array $author, string $reason)
     {
         if ($author['handle'] === 'handle.invalid') {
@@ -550,6 +568,9 @@ class BlueskyBridge extends BridgeAbstract
         return $author['handle'];
     }
 
+    /**
+     * @param array<string, mixed> $post
+     */
     private function generateVerboseTitle(array $post): string
     {
         //use "Post by A, replying to B, quoting C" instead of post contents
@@ -623,6 +644,9 @@ class BlueskyBridge extends BridgeAbstract
         return $response;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function getAuthorFeed($did, $filter)
     {
         $uri = 'https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=' . urlencode($did) . '&filter=' . urlencode($filter) . '&limit=30';
@@ -632,6 +656,9 @@ class BlueskyBridge extends BridgeAbstract
     }
 
     //Embed for generated feeds and lists
+    /**
+     * @param array<string, mixed> $record
+     */
     private function getListFeedDescription(array $record): string
     {
         $feedViewAvatar = isset($record['avatar']) ? '<img src="' . preg_replace('/\/img\/avatar\//', '/img/avatar_thumbnail/', $record['avatar']) . '">' : '';
@@ -665,6 +692,9 @@ Bluesky {$typeDesc} by <b>{$authorDisplayName}</b> <i>@{$authorHandle}</i>
 END;
     }
 
+    /**
+     * @param array<string, mixed> $record
+     */
     private function getStarterPackDescription(array $record): string
     {
         if (!isset($record['record'])) {

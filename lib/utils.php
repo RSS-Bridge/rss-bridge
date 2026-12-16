@@ -94,6 +94,9 @@ function trace_to_call_points(array $trace): array
     return array_map(fn($frame): string => frame_to_call_point($frame), $trace);
 }
 
+/**
+ * @param array<string, mixed> $frame
+ */
 function frame_to_call_point(array $frame): string
 {
     if ($frame['class']) {

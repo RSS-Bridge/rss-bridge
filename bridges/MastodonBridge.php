@@ -89,6 +89,9 @@ class MastodonBridge extends BridgeAbstract
         }
     }
 
+    /**
+     * @param array<string, mixed> $content
+     */
     protected function parseStatus(array $content): ?array
     {
         $item = [];
@@ -162,6 +165,9 @@ class MastodonBridge extends BridgeAbstract
         return $item;
     }
 
+    /**
+     * @param array<string, mixed> $item
+     */
     protected function parseObject($object, array $item): array
     {
         // If object is a link to another object, fetch it

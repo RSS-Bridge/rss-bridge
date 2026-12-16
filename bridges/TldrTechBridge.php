@@ -106,6 +106,9 @@ class TldrTechBridge extends BridgeAbstract
         }
     }
 
+    /**
+     * @return array<int, mixed>
+     */
     private function extractContent(Url $url): array
     {
         $html = getSimpleHTMLDOMCached($url);

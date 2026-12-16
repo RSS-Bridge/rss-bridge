@@ -148,6 +148,9 @@ class YGGTorrentBridge extends BridgeAbstract
         return implode('/', $url);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function collectTorrentData(string $url): array
     {
         $page = defaultLinkTo(getSimpleHTMLDOMCached($url), self::URI);

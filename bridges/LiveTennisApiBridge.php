@@ -151,6 +151,8 @@ class LiveTennisApiBridge extends BridgeAbstract
      * The api's own player filter takes numeric player ids, not names, and resolving a
      * name to an id would cost a second request out of a 100 a day budget. So the name
      * is matched here, against the two player names only and not the whole title.
+     *
+     * @param array<string, mixed> $row
      */
     private function namesContain(array $row, bool $isFixture, string $needle): bool
     {
@@ -193,6 +195,7 @@ class LiveTennisApiBridge extends BridgeAbstract
 
     /**
      * @return array<int, mixed> the rows of a list response
+     * @param array<string, int|string> $query
      */
     private function fetchList(string $path, array $query, string $apiKey): array
     {
@@ -268,6 +271,9 @@ class LiveTennisApiBridge extends BridgeAbstract
         return new \Exception(sprintf('The Live Tennis API request failed with status %s.%s', $code, $suffix));
     }
 
+    /**
+     * @param array<string, mixed> $match
+     */
     private function matchToItem(array $match): ?array
     {
         $id = $match['id'] ?? null;
@@ -305,6 +311,9 @@ class LiveTennisApiBridge extends BridgeAbstract
         ];
     }
 
+    /**
+     * @param array<string, mixed> $fixture
+     */
     private function fixtureToItem(array $fixture): ?array
     {
         $id = $fixture['id'] ?? null;
@@ -362,6 +371,7 @@ class LiveTennisApiBridge extends BridgeAbstract
 
     /**
      * @param array|null $score the score object, which is null on a match with no score yet
+     * @param array<string, mixed> $match
      */
     private function matchContent(array $match, ?array $score, string $p1, string $p2, string $status, string $gamesText): string
     {
@@ -505,6 +515,8 @@ class LiveTennisApiBridge extends BridgeAbstract
     /**
      * In-game points, player-major. Entries can be null on a completed match, so both
      * sides must be strings before anything is shown.
+     *
+     * @param array<string, mixed> $score
      */
     private function formatPoints(array $score): string
     {
@@ -520,6 +532,9 @@ class LiveTennisApiBridge extends BridgeAbstract
         return $a . '-' . $b;
     }
 
+    /**
+     * @param array<string, mixed> $match
+     */
     private function statusLabel(array $match, string $p1, string $p2): string
     {
         $status = $this->text($match['status'] ?? null);
@@ -571,6 +586,7 @@ class LiveTennisApiBridge extends BridgeAbstract
 
     /**
      * @return string the best instant available for this row, or the empty string
+     * @param array<string, mixed> $match
      */
     private function matchTimestamp(array $match, ?array $score): string
     {
@@ -589,6 +605,7 @@ class LiveTennisApiBridge extends BridgeAbstract
 
     /**
      * @return array<int, string>
+     * @param array<string, mixed> $match
      */
     private function categories(array $match): array
     {

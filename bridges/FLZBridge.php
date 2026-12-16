@@ -168,6 +168,8 @@ class FLZBridge extends BridgeAbstract
      * Feeds are cached and fetched again after an eighth of the average gap between their
      * articles, within 30 minutes and 3 hours, the most overdue first. Most place feeds
      * get an article a week or less.
+     *
+     * @param array<int|string> $paths
      */
     private function refreshFeeds(array $paths): array
     {
@@ -268,6 +270,8 @@ class FLZBridge extends BridgeAbstract
      * Full text from the article page, cached for three days. A teaser gets a notice with
      * the reason and is tried again after an hour. Returns null for an article that has to
      * wait for the next refresh, so that it does not show up as a teaser first.
+     *
+     * @param array<string, mixed> $item
      */
     private function fullContent(array $item): ?string
     {
@@ -381,6 +385,10 @@ class FLZBridge extends BridgeAbstract
     }
 
     // Since #5130 getContents() throws on redirects; the login needs their cookies.
+    /**
+     * @param string[] $headers
+     * @param array<bool|string> $curlOptions
+     */
     private function fetchWithoutRedirect(string $url, array $headers, array $curlOptions = []): Response
     {
         try {

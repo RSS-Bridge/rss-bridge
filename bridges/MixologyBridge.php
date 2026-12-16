@@ -51,6 +51,9 @@ class MixologyBridge extends BridgeAbstract
         return $result;
     }
 
+    /**
+     * @param array<string, mixed> $item
+     */
     protected function parseItem(array $item): array
     {
         $article = getSimpleHTMLDOMCached($item['uri']);

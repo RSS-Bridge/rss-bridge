@@ -568,6 +568,10 @@ EXTERNAL;
         usort($this->items, [self::class, 'compareTweetDate']);
     }
 
+    /**
+     * @param array<string, mixed> $tweet1
+     * @param array<string, mixed> $tweet2
+     */
     private static function compareTweetDate(array $tweet1, array $tweet2): int
     {
         return (strtotime($tweet1['timestamp']) < strtotime($tweet2['timestamp']) ? 1 : -1);
@@ -578,6 +582,8 @@ EXTERNAL;
      * @param $api string API entry point
      * @param $params array additional URI parmaeters
      * @return object json data
+     * @param string[] $authHeaders
+     * @param array<string, mixed> $params
      */
     private function makeApiCall(string $api, array $authHeaders, array $params)
     {

@@ -44,6 +44,10 @@ class FunkBridge extends BridgeAbstract
         }
     }
 
+    /**
+     * @param array<string, mixed> $element
+     * @return array<string, mixed>
+     */
     private function collectArticle(array $element): array
     {
         return [

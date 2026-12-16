@@ -106,7 +106,7 @@ class BadDragonBridge extends BridgeAbstract
         ]
     ];
 
-    /*
+    /**
      * This sets index $strFrom (or $strTo if set) in $outArr to 'on' if
      * $inArr[$param] contains $strFrom.
      * It is used for translating BD's shop filter URLs into something we can use.
@@ -123,7 +123,10 @@ class BadDragonBridge extends BridgeAbstract
      *     [ready_made] => on
      *     [flop] => on
      * )
-     * */
+     *
+     * @param string[] $outArr
+     * @param array<string, mixed> $inArr
+     */
     private function setParam(array $inArr, array &$outArr, string $param, string $strFrom, $strTo = null): void
     {
         if (isset($inArr[$param]) && in_array($strFrom, $inArr[$param])) {

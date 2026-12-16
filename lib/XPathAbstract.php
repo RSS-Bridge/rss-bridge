@@ -572,6 +572,7 @@ abstract class XPathAbstract extends BridgeAbstract
      * Can be easily overwritten for in case the values need to be transformed into something
      * else.
      * @param string $value
+     * @return array<int, string|null>
      */
     protected function formatItemEnclosures($value): array
     {

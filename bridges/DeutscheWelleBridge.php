@@ -130,6 +130,9 @@ class DeutscheWelleBridge extends FeedExpander
     }
 
     // https://www.php.net/manual/en/function.parse-url.php#106731
+    /**
+     * @param array<string, mixed> $parsed_url
+     */
     private function unparseUrl(array $parsed_url): string
     {
         $scheme = isset($parsed_url['scheme']) ? $parsed_url['scheme'] . '://' : '';

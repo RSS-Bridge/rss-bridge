@@ -67,6 +67,9 @@ class FoxNewsTaxonomyBridge extends FeedExpander
         $this->items = $filteredItems;
     }
 
+    /**
+     * @return string[]
+     */
     private function parseInputList(?string $input): array
     {
         if (empty(trim($input ?? ''))) {
