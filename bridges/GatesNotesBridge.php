@@ -55,12 +55,6 @@ class GatesNotesBridge extends BridgeAbstract
             'User-Agent: Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
         ];
         $article_html = getSimpleHTMLDOMCached($articleUri, 86400, $headers);
-
-        $content = '';
-        if (!$article_html) {
-            $content .= '<p><em>Could not request ' . $this->getName() . ': ' . $articleUri . '</em></p>';
-            return $content;
-        }
         $article_html = defaultLinkTo($article_html, $this->getURI());
 
         $top_description = '<p>' . $article_html->find('div.article_top_description', 0)->innertext . '</p>';

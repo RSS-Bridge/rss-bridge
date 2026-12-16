@@ -150,7 +150,7 @@ class ShanaprojectBridge extends BridgeAbstract
     }
 
     // Extracts the background image
-    private function extractAnimeBackgroundImage($anime): ?string
+    private function extractAnimeBackgroundImage($anime): string
     {
         // Getting the picture is a little bit tricky as it is part of the style.
         // Luckily the style is part of the parent div :)
@@ -160,7 +160,6 @@ class ShanaprojectBridge extends BridgeAbstract
         }
 
         throwServerException('Could not extract background image!');
-        return null;
     }
 
     // Builds an URI to search for a specific anime (subber is left empty)

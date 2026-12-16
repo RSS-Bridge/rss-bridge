@@ -506,7 +506,7 @@ class BlueskyBridge extends BridgeAbstract
         //https://video.bsky.app/watch/$did/$cid/thumbnail.jpg
         $videoCID = $video['ref']['$link'];
         $videoMime = $video['mimeType'];
-        $thumbnail = "poster=\"https://video.bsky.app/watch/$authorDID/$videoCID/thumbnail.jpg\"" ?? '';
+        $thumbnail = "poster=\"https://video.bsky.app/watch/$authorDID/$videoCID/thumbnail.jpg\"";
         $videoURL = "https://bsky.social/xrpc/com.atproto.sync.getBlob?did=$authorDID&cid=$videoCID";
         return "<figure><video loop $thumbnail preload=\"none\" controls src=\"$videoURL\" type=\"$videoMime\"/></figure>";
     }
@@ -638,7 +638,7 @@ class BlueskyBridge extends BridgeAbstract
     {
         $uri = 'https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=' . urlencode($did);
         $response = $this->cache->get($uri) ?? json_decode(getContents($uri), true);
-        if ($response['did'] === $did ?? false) {
+        if (($response['did'] ?? null) === $did) {
             $this->cache->set($uri, $response);
         }
         return $response;

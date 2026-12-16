@@ -295,11 +295,8 @@ class PatreonBridge extends BridgeAbstract
     {
         if (!is_null($this->getInput('creator'))) {
             $html = $this->getCreatorPage();
-            if ($html instanceof \simple_html_dom) {
-                preg_match('#"name": "(.*)"#', $html->save(), $matches);
-                return 'Patreon posts from ' . stripcslashes($matches[1]);
-            }
-            return $this->getInput('creator') . 'posts from Patreon';
+            preg_match('#"name": "(.*)"#', $html->save(), $matches);
+            return 'Patreon posts from ' . stripcslashes($matches[1]);
         }
 
         return parent::getName();
@@ -309,7 +306,7 @@ class PatreonBridge extends BridgeAbstract
      * Patreon redirects creator pages (e.g. /name to /cw/Name) and redirects
      * are not followed by default, so follow them here, staying on patreon.com.
      */
-    private function getCreatorPage(): ?\simple_html_dom
+    private function getCreatorPage(): \simple_html_dom
     {
         $url = $this->getURI();
         for ($i = 0; $i < 5; $i++) {
@@ -327,7 +324,6 @@ class PatreonBridge extends BridgeAbstract
             }
         }
         throwServerException('Too many redirects for ' . $this->getURI());
-        return null;
     }
 
     public function getURI()

@@ -80,9 +80,6 @@ class GBAtempBridge extends BridgeAbstract
     private function fetchPostContent($uri): string
     {
         $html = getSimpleHTMLDOMCached($uri);
-        if (!$html) {
-            return 'Could not request GBAtemp: ' . $uri;
-        }
         $var = $html->find('#review_main', 0);
         if (!$var) {
             $var = $html->find('div.message-userContent article.message-body', 0);

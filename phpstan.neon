@@ -1,5 +1,5 @@
 parameters:
-    level: 3
+    level: 4
 
     paths:
         - actions
@@ -25,3 +25,14 @@ parameters:
     ignoreErrors:
         # php-webdriver/webdriver is an optional dependency
         - '#Facebook\\WebDriver#'
+        # temporarily disabled code
+        -
+            identifiers:
+                - deadCode.unreachable
+                - method.unused
+            paths:
+                - bridges/ReutersBridge.php
+                - bridges/VkBridge.php
+        -
+            identifier: property.onlyRead
+            path: bridges/LegifranceJOBridge.php

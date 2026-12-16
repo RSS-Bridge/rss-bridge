@@ -177,10 +177,6 @@ class ZDNetBridge extends FeedExpander
     protected function parseItem(array $item): array
     {
         $article = getSimpleHTMLDOMCached($item['uri']);
-        if (!$article) {
-            $this->logger->info('Unable to parse the dom from ' . $item['uri']);
-            return $item;
-        }
 
         $articleTag = $article->find('article', 0) ?? $article->find('.c-articleContent', 0);
         if (!$articleTag) {

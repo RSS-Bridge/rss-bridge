@@ -61,9 +61,6 @@ class RobinhoodSnacksBridge extends BridgeAbstract
     private function getArticleContent($uri)
     {
         $article_html = getSimpleHTMLDOMCached($uri, self::CACHE_TIMEOUT, self::FAKE_HEADERS);
-        if (!$article_html) {
-            return '';
-        }
 
         $content = $article_html->find('#__next > div > div > div > span', 0);
         $content->removeChild($content->find('div', 0));

@@ -202,10 +202,6 @@ class WikipediaBridge extends BridgeAbstract
     {
         $content_html = getSimpleHTMLDOMCached($uri);
 
-        if (!$content_html) {
-            throwServerException('Could not load site: ' . $uri . '!');
-        }
-
         $content = $content_html->find('#mw-content-text', 0);
 
         if (!$content) {

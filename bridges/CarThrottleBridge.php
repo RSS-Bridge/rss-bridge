@@ -69,10 +69,6 @@ class CarThrottleBridge extends BridgeAbstract
             $titleElement = $post->find('a.title')[0];
             $post_uri = self::URI . $titleElement->getAttribute('href');
 
-            if ($post_uri === '') {
-                continue;
-            }
-
             $item['uri'] = $post_uri;
             $item['title'] = $titleElement->innertext;
 

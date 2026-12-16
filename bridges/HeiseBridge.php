@@ -194,10 +194,8 @@ class HeiseBridge extends FeedExpander
             'cookie: ssohls=' . $sessioncookie
         ]);
 
-        if ($article) {
-            $article = defaultLinkTo($article, $item['uri']);
-            $item = $this->addArticleToItem($item, $article);
-        }
+        $article = defaultLinkTo($article, $item['uri']);
+        $item = $this->addArticleToItem($item, $article);
 
         $article->clear();
 

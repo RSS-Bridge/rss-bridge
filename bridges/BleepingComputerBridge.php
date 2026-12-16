@@ -16,10 +16,6 @@ class BleepingComputerBridge extends FeedExpander
     protected function parseItem(array $item): array
     {
         $article_html = getSimpleHTMLDOMCached($item['uri']);
-        if (!$article_html) {
-            $item['content'] .= '<p><em>Could not request ' . $this->getName() . ': ' . $item['uri'] . '</em></p>';
-            return $item;
-        }
 
         $article_content = $article_html->find('div.articleBody', 0)->innertext;
         $article_content = stripRecursiveHTMLSection($article_content, 'div', '<div class="cz-related-article-wrapp');

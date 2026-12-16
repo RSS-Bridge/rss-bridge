@@ -124,7 +124,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
             $categories = array_map('trim', $categories);
 
             // remove empty entries
-            $categories = array_filter($categories, fn(string $value): bool => !is_null($value) && $value !== '');
+            $categories = array_filter($categories, fn(string $value): bool => $value !== '');
 
             // set categories
             if (count($categories) > 0) {
@@ -167,26 +167,22 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
         // if no country available, find language by browser
         if ($lang === '') {
             $srvLanguages = explode(';', $_SERVER['HTTP_ACCEPT_LANGUAGE']);
-            if (count($srvLanguages) > 0) {
-                $languages = explode(',', $srvLanguages[0]);
-                if (count($languages) > 0) {
-                    for ($i = 0; $i < count($languages); $i++) {
-                        $langDetails = explode('-', $languages[$i]);
-                        if (count($langDetails) > 1) {
-                            $lang = $langDetails[1];
-                        } else {
-                            $lang = substr($srvLanguages[0], 0, 2);
-                        }
+            $languages = explode(',', $srvLanguages[0]);
+            for ($i = 0; $i < count($languages); $i++) {
+                $langDetails = explode('-', $languages[$i]);
+                if (count($langDetails) > 1) {
+                    $lang = $langDetails[1];
+                } else {
+                    $lang = substr($srvLanguages[0], 0, 2);
+                }
 
-                        // validate data
-                        if ($this->getURIbyCountry($lang) === '') {
-                            $lang = '';
-                        }
+                // validate data
+                if ($this->getURIbyCountry($lang) === '') {
+                    $lang = '';
+                }
 
-                        if ($lang !== '') {
-                            break;
-                        }
-                    }
+                if ($lang !== '') {
+                    break;
                 }
             }
         }

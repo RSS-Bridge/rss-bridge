@@ -210,7 +210,7 @@ final class FeedParser
             // Let's use guid as uri if it's a permalink
             if (isset($feedItem->guid)) {
                 foreach ($feedItem->guid->attributes() as $attribute => $value) {
-                    if ($attribute === 'isPermaLink' && ($value === 'true' || (filter_var($feedItem->guid, FILTER_VALIDATE_URL)))) {
+                    if ($attribute === 'isPermaLink' && ((string) $value === 'true' || filter_var((string) $feedItem->guid, FILTER_VALIDATE_URL))) {
                         $item['uri'] = (string) $feedItem->guid;
                         break;
                     }

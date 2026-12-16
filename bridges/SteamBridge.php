@@ -60,7 +60,7 @@ class SteamBridge extends BridgeAbstract
                     continue;
                 }
 
-                if (isset($element->free) && $element->free = 1) {
+                if (isset($element->free) && $element->free == 1) {
                     $appIsFree = 1;
                 }
             }

@@ -48,7 +48,7 @@ class TestFaktaBridge extends BridgeAbstract
             return $dateValue->getTimestamp();
         }
 
-        return $dateValue ? $dateValue->getTimestamp() : false;
+        return false;
     }
 
     public function collectData(): void

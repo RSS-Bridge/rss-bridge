@@ -59,10 +59,6 @@ class InvestorsObserverBridge extends BridgeAbstract
     {
         $html = getSimpleHTMLDOMCached($url);
 
-        if (!$html) {
-            return 'Unable to fetch article content';
-        }
-
         $article = $html->find('article', 0);
 
         if (!$article) {

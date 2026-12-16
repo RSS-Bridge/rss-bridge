@@ -120,7 +120,7 @@ class AnidexBridge extends BridgeAbstract
         }
         foreach (['r', 'b', 'a'] as $param_name) {
             $param = $this->getInput($param_name);
-            if (!empty($param) && boolval($param)) {
+            if (!empty($param)) {
                 $search_url .= '&' . $param_name . '=1';
             }
         }
@@ -171,45 +171,44 @@ class AnidexBridge extends BridgeAbstract
                 $item_fetch_uri = self::ALTERNATE_URI . 'torrent/' . $torrent_id;
 
                 //Retrieve full description from torrent page (cached for 24 hours: 86400 seconds)
-                if ($item_html = getSimpleHTMLDOMCached($item_fetch_uri, 86400, $headers, $opt)) {
-                    //Retrieve data from page contents
-                    $item_title = str_replace(' (Torrent) - AniDex ', '', $item_html->find('title', 0)->plaintext);
-                    $item_desc = $item_html->find('div.panel-body', 0);
-                    $item_author = trim($item_html->find('span.fa-user', 0)->parent()->plaintext);
-                    $item_date = strtotime(trim($item_html->find('span.fa-clock', 0)->parent()->plaintext));
-                    $item_image = $this->getURI() . 'images/user_logos/default.png';
+                $item_html = getSimpleHTMLDOMCached($item_fetch_uri, 86400, $headers, $opt);
+                //Retrieve data from page contents
+                $item_title = str_replace(' (Torrent) - AniDex ', '', $item_html->find('title', 0)->plaintext);
+                $item_desc = $item_html->find('div.panel-body', 0);
+                $item_author = trim($item_html->find('span.fa-user', 0)->parent()->plaintext);
+                $item_date = strtotime(trim($item_html->find('span.fa-clock', 0)->parent()->plaintext));
+                $item_image = $this->getURI() . 'images/user_logos/default.png';
 
-                    //Check for description-less torrent andn optionally extract image
-                    $desc_title_found = false;
-                    foreach ($item_html->find('h3.panel-title') as $h3) {
-                        if (strpos($h3, 'Description') !== false) {
-                            $desc_title_found = true;
+                //Check for description-less torrent andn optionally extract image
+                $desc_title_found = false;
+                foreach ($item_html->find('h3.panel-title') as $h3) {
+                    if (strpos($h3, 'Description') !== false) {
+                        $desc_title_found = true;
+                        break;
+                    }
+                }
+                if ($desc_title_found) {
+                    //Retrieve image for thumbnail or generic logo fallback
+                    foreach ($item_desc->find('img') as $img) {
+                        if (strpos($img->src, 'prez') === false) {
+                            $item_image = $img->src;
                             break;
                         }
                     }
-                    if ($desc_title_found) {
-                        //Retrieve image for thumbnail or generic logo fallback
-                        foreach ($item_desc->find('img') as $img) {
-                            if (strpos($img->src, 'prez') === false) {
-                                $item_image = $img->src;
-                                break;
-                            }
-                        }
-                        $item_desc = trim($item_desc->innertext);
-                    } else {
-                        $item_desc = '<em>No description.</em>';
-                    }
-
-                    //Build and add final item
-                    $item = [];
-                    $item['uri'] = $item_browse_uri;
-                    $item['title'] = $item_title;
-                    $item['author'] = $item_author;
-                    $item['timestamp'] = $item_date;
-                    $item['enclosures'] = [$item_image];
-                    $item['content'] = $item_desc;
-                    $this->items[] = $item;
+                    $item_desc = trim($item_desc->innertext);
+                } else {
+                    $item_desc = '<em>No description.</em>';
                 }
+
+                //Build and add final item
+                $item = [];
+                $item['uri'] = $item_browse_uri;
+                $item['title'] = $item_title;
+                $item['author'] = $item_author;
+                $item['timestamp'] = $item_date;
+                $item['enclosures'] = [$item_image];
+                $item['content'] = $item_desc;
+                $this->items[] = $item;
             }
             $element = null;
         }

@@ -21,9 +21,6 @@ class NiceMatinBridge extends FeedExpander
     private function extractContent($url): string
     {
         $html = getSimpleHTMLDOMCached($url);
-        if (!$html) {
-            return 'Could not acquire content from url: ' . $url . '!';
-        }
 
         $content = $html->find('article', 0);
         if (!$content) {

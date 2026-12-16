@@ -65,9 +65,6 @@ class BundBridge extends BridgeAbstract
 
             $url = urljoin(self::URI, $anchor->href);
             $articleHtml = getSimpleHTMLDOMCached($url, 86400, $headers);
-            if (!$articleHtml) {
-                continue;
-            }
 
             $ogTitle = $articleHtml->find('meta[property="og:title"]', 0);
             $ogImage = $articleHtml->find('meta[property="og:image"]', 0);

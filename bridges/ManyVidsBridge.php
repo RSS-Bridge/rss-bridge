@@ -78,7 +78,7 @@ class ManyVidsBridge extends BridgeAbstract
 
             if ($price && $discountedPrice) {
                 $contentSegments[] = sprintf('<s>%s</s> <strong>%s</strong>', $price->innertext, $discountedPrice->innertext);
-            } elseif ($price && !$discountedPrice) {
+            } elseif ($price) {
                 $contentSegments[] = sprintf('<strong>%s</strong>', $price->innertext);
             }
 

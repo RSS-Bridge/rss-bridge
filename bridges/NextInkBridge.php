@@ -115,12 +115,6 @@ class NextInkBridge extends FeedExpander
         $html = getSimpleHTMLDOMCached($item['uri']);
         $html = convertLazyLoading($html);
 
-        if (!is_object($html)) {
-            $item['content'] = $item['content']
-                . '<p><em>Failed to request Next.ink: ' . $item['uri'] . '</em></p>';
-            return $item;
-        }
-
         // Filter premium and brief articles?
         $paywall_selector = 'div#paywall';
         $brief_selector = 'div.brief-article';

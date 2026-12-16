@@ -163,7 +163,7 @@ class MoinMoinBridge extends BridgeAbstract
      * [1] The section title
      * [2] The section content
      */
-    private function splitSections(\simple_html_dom $html): ?array
+    private function splitSections(\simple_html_dom $html): array
     {
         $content = $html->find('div#page', 0)->innertext
             or throwServerException('Unable to find <div id="page"/>!');
@@ -299,14 +299,11 @@ class MoinMoinBridge extends BridgeAbstract
      */
     private function followAnchor($anchor): ?\simple_html_dom
     {
-        if (strrpos($anchor, (string) ($this->findDomain($this->getInput('source')) === false))) {
+        if (strpos($anchor, $this->findDomain($this->getInput('source'))) === false) {
             return null;
         }
 
         $html = getSimpleHTMLDOMCached($anchor);
-        if (!$html) { // Cannot load article
-            return null;
-        }
 
         return $this->fixAnchors($html, $anchor);
     }

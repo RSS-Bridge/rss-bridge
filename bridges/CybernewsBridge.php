@@ -24,7 +24,7 @@ class CybernewsBridge extends BridgeAbstract
             }
 
             $pathParts = explode('/', trim(parse_url($url, PHP_URL_PATH), '/'));
-            $category  = isset($pathParts[0]) && $pathParts[0] !== '' ? $pathParts[0] : '';
+            $category  = $pathParts[0];
 
             // Skip non-English versions
             // if (in_array($category, ['nl', 'de', 'es', 'it'], true)) {
@@ -62,9 +62,6 @@ class CybernewsBridge extends BridgeAbstract
     private function fetchFullArticle(string $url): string
     {
         $html = getSimpleHTMLDOMCached($url);
-        if (!$html) {
-            return 'Unable to fetch article content';
-        }
 
         $article = $html->find('article', 0);
         if (!$article) {

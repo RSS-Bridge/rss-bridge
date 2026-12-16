@@ -430,7 +430,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
         }
 
         $categories = [];
-        if (!is_null($category_selector && $category_selector != '')) {
+        if (!is_null($category_selector) && $category_selector != '') {
             $category_elements = $entry_html->find($category_selector);
             foreach ($category_elements as $category_element) {
                 $categories[] = trim($category_element->innertext);

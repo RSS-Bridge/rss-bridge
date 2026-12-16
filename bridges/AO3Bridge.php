@@ -102,11 +102,7 @@ class AO3Bridge extends BridgeAbstract
             }
         }
 
-        if ($lastException) {
-            throw $lastException;
-        }
-
-        throw new \Exception('Failed to fetch URL');
+        throw $lastException;
     }
 
     public function collectData(): void

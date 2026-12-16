@@ -294,7 +294,7 @@ class ReutersBridge extends BridgeAbstract
     * @param boolean $is_article_uid {true|false} - A boolean flag to determined if using UID instead of url to fetch.
     * @return string A completed API URL to fetch data
     */
-    private function getAPIURL($endpoint, string $fetch_type, $is_article_uid = false): ?string
+    private function getAPIURL($endpoint, string $fetch_type, $is_article_uid = false): string
     {
         $base_url = self::URI . '/pf/api/v3/content/fetch/';
         $wire_url = 'https://wireapi.reuters.com/v8';
@@ -347,7 +347,6 @@ class ReutersBridge extends BridgeAbstract
                 return $base_url . 'articles-by-section-alias-or-id-v1?query=' . $json_query;
         }
         throwServerException('unsupported endpoint');
-        return null;
     }
 
     private function addStories($title, $content, $timestamp, $author, $url, $category): void

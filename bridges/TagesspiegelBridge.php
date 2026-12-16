@@ -201,10 +201,8 @@ class TagesspiegelBridge extends FeedExpander
                     $srcsets = explode(',', $img->attr['srcset']);
                     foreach ($srcsets as &$srcset) {
                         $parts = explode(' ', trim($srcset));
-                        if (count($parts) > 0) {
-                            if (str_starts_with($parts[0], '/')) {
-                                $parts[0] = urljoin(self::URI, $parts[0]);
-                            }
+                        if (str_starts_with($parts[0], '/')) {
+                            $parts[0] = urljoin(self::URI, $parts[0]);
                         }
                         $srcset = implode(' ', $parts);
                     }

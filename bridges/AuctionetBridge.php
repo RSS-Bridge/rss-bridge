@@ -225,7 +225,7 @@ class AuctionetBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 3600; // 1 hour
 
-    private $title;
+    private ?string $title = null;
 
     public function collectData(): void
     {
@@ -237,7 +237,7 @@ class AuctionetBridge extends BridgeAbstract
         $url = $this->getUrl(1);
         $data = getContents($url);
 
-        $title = $this->getDocumentTitle($data);
+        $this->title = $this->getDocumentTitle($data);
 
         $this->items = array_merge($this->items, $this->parsePageData($data));
 
@@ -283,11 +283,7 @@ class AuctionetBridge extends BridgeAbstract
             $query['country_code'] = $country;
         }
 
-        if (count($query) > 0) {
-            $url = $url . '?' . http_build_query($query);
-        }
-
-        return $url;
+        return $url . '?' . http_build_query($query);
     }
 
     private function getDocumentTitle($data): string
@@ -295,7 +291,7 @@ class AuctionetBridge extends BridgeAbstract
         $title_elem = '<title>';
         $title_start = strpos($data, $title_elem);
         $title_end = strpos($data, '</title>', $title_start);
-        $title_length = $title_end - $title_start + strlen($title_elem);
+        $title_length = $title_end - $title_start - strlen($title_elem);
 
         return substr($data, $title_start + strlen($title_elem), $title_length);
     }

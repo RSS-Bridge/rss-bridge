@@ -32,9 +32,6 @@ class HashnodeBridge extends BridgeAbstract
                     } else {
                         $item['uri'] = sprintf('https://hashnode.com/post/%s', $post['slug']);
                     }
-                    if (!isset($item['uri'])) {
-                        continue;
-                    }
                     $this->items[] = $item;
                 }
             }

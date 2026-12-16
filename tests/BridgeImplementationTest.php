@@ -170,7 +170,6 @@ final class BridgeImplementationTest extends TestCase
         $this->assertNotEmpty($value, '$class->getDescription()');
 
         $value = $this->bridge->getMaintainer();
-        $this->assertIsString($value, '$class->getMaintainer()');
         $this->assertNotEmpty($value, '$class->getMaintainer()');
 
         $value = $this->bridge->getName();

@@ -79,7 +79,7 @@ function getContents(
     }
     $cacheKey = implode('_', ['server',  $url, $requestBodyHash]);
 
-    /** @var Response $cachedResponse */
+    /** @var Response|null $cachedResponse */
     $cachedResponse = $cache->get($cacheKey);
     if ($cachedResponse) {
         $lastModified = $cachedResponse->getHeader('last-modified');
