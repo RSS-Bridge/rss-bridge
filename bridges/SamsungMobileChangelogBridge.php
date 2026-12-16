@@ -34,14 +34,12 @@ class SamsungMobileChangelogBridge extends BridgeAbstract
     {
         $URL = $this->getURI();
 
-        $html = getSimpleHTMLDOMCached($URL)
-            or throwServerException('Could not request changelog page: ' . $URL);
+        $html = getSimpleHTMLDOMCached($URL);
 
         // Iterate through language options, and find the English version
         $url_language = $this->getBaseURL() . $html->find('option[value=EN]', 0)->plaintext;
 
-        $html = getSimpleHTMLDOMCached($url_language)
-            or throwServerException('Could not request changelog: ' . $url_language);
+        $html = getSimpleHTMLDOMCached($url_language);
         $container = $html->find('div.container', 0);
         $this->device_name = trim($html->find('h1', 0)->plaintext);
         // Debug::log('Device: ' . $device);

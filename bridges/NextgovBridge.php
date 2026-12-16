@@ -59,10 +59,6 @@ class NextgovBridge extends FeedExpander
     {
         $article = getSimpleHTMLDOMCached($url);
 
-        if (!is_object($article)) {
-            return 'Could not request Nextgov: ' . $url;
-        }
-
         $contents = $article->find('div.wysiwyg', 0);
         $contents = $contents->innertext;
         $contents = stripWithDelimiters($contents, '<div class="ad-container">', '</div>');

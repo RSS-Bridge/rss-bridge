@@ -70,9 +70,6 @@ class ARDAudiothekBridge extends BridgeAbstract
         date_default_timezone_set('Europe/Berlin');
 
         $pathComponents = explode('/', $path);
-        if ($pathComponents === []) {
-            throwClientException('Path may not be empty');
-        }
         if (count($pathComponents) < 2) {
             $showID = $pathComponents[0];
         } else {

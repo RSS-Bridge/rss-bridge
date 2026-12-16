@@ -25,9 +25,6 @@ class GoogleSearchBridge extends BridgeAbstract
     {
         // todo: wrap this in try..catch because 429 too many requests happens a lot
         $dom = getSimpleHTMLDOM($this->getURI(), ['Accept-language: en-US']);
-        if (!$dom) {
-            throwServerException('No results for this query.');
-        }
         $result = $dom->find('div[id=res]', 0);
 
         if (!$result) {

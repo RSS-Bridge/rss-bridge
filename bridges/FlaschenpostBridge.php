@@ -337,9 +337,7 @@ EOD;
             if (in_array($json[$i], ['}', ']'], true) && !$q) {
                 $l--;
             }
-            if (!isset($objects[$c]) || !($objects[$c] .= $json[$i])) {
-                $objects[$c] = $json[$i];
-            }
+            $objects[$c] = ($objects[$c] ?? '') . $json[$i];
             $c += ($l === 0);
         }
         return $objects ?? [];

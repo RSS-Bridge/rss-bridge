@@ -15,10 +15,6 @@ class WeLiveSecurityBridge extends FeedExpander
     protected function parseItem(array $item): array
     {
         $html = getSimpleHTMLDOMCached($item['uri']);
-        if (!$html) {
-            $item['content'] .= '<br /><p><em>Could not request ' . $this->getName() . ': ' . $item['uri'] . '</em></p>';
-            return $item;
-        }
 
         $html = $html->find('.article-page', 0);
         $content_html = $html->find('.article-body', 0);

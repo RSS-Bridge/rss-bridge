@@ -190,22 +190,4 @@ class MarktplaatsBridge extends BridgeAbstract
         }
         return parent::getName();
     }
-
-    /**
-     * Helper method to construct the array that could be used for categories
-     */
-    private static function printArrayAsCode(array $array, $indent = 0): void
-    {
-        foreach ($array as $key => $value) {
-            if (is_array($value)) {
-                echo str_repeat('    ', $indent) . "'$key' => [" . PHP_EOL;
-                self::printArrayAsCode($value, $indent + 1);
-                echo str_repeat('    ', $indent) . '],' . PHP_EOL;
-            } else {
-                $value = str_replace("'", '\\\'', $value);
-                $key = str_replace("'", '\\\'', $key);
-                echo str_repeat('    ', $indent) . "'$key' => '$value'," . PHP_EOL;
-            }
-        }
-    }
 }

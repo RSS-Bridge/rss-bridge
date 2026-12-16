@@ -71,16 +71,14 @@ class NyaaTorrentsBridge extends BridgeAbstract
             $item['uri'] = str_replace('/download/', '/view/', $item['uri']);
             $item['id'] = str_replace('https://nyaa.si/view/', '', $item['uri']);
             $dom = getSimpleHTMLDOMCached($item['uri']);
-            if ($dom) {
-                $description = $dom->find('#torrent-description', 0)->innertext ?? '';
-                $item['content'] = markdownToHtml(html_entity_decode($description));
+            $description = $dom->find('#torrent-description', 0)->innertext ?? '';
+            $item['content'] = markdownToHtml(html_entity_decode($description));
 
-                $magnet = $dom->find('div.panel-footer.clearfix > a', 1)->href;
-                // can't put raw magnet link in enclosure, this gives information on
-                // magnet contents and works a way to sent magnet value
-                $magnet = 'https://torrent.parts/#' . html_entity_decode($magnet);
-                $item['enclosures'][] = $magnet;
-            }
+            $magnet = $dom->find('div.panel-footer.clearfix > a', 1)->href;
+            // can't put raw magnet link in enclosure, this gives information on
+            // magnet contents and works a way to sent magnet value
+            $magnet = 'https://torrent.parts/#' . html_entity_decode($magnet);
+            $item['enclosures'][] = $magnet;
             $this->items[] = $item;
             if (count($this->items) >= 10) {
                 break;

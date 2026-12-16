@@ -260,7 +260,7 @@ HTML,
             if (count($types) === 0) {
                 throwClientException('You must select at least one of the content type : Post, Stories or Tags !');
             }
-            $typesText = $types[0] ?? '';
+            $typesText = $types[0];
 
             if (count($types) > 1) {
                 for ($i = 1; $i < count($types) - 1; $i++) {

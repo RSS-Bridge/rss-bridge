@@ -58,9 +58,7 @@ class AlfaBankByBridge extends BridgeAbstract
 
                 if ($fullContent) {
                     $itemHtml = getSimpleHTMLDOM($itemUrl);
-                    if ($itemHtml) {
-                        $item['content'] = $itemHtml->find('div.now-p__content-text', 0)->innertext;
-                    }
+                    $item['content'] = $itemHtml->find('div.now-p__content-text', 0)->innertext;
                 }
 
                 $this->items[] = $item;

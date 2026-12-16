@@ -99,9 +99,6 @@ class TagesschauBridge extends FeedExpander
             }
             return $item;
         }
-        if (!$article) {
-            return $item;
-        }
 
         $content = $article->find('article', 0);
         if (!$content) {

@@ -40,9 +40,6 @@ class BAEBridge extends BridgeAbstract
             $detail = $annonce->find('a', 0);
 
             $htmlDetail = getSimpleHTMLDOMCached(parent::getURI() . $detail->href);
-            if (!$htmlDetail) {
-                continue;
-            }
 
             $item = [];
 

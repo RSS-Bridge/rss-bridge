@@ -17,10 +17,6 @@ class TwitterEngineeringBridge extends FeedExpander
     protected function parseItem(array $item): array
     {
         $dom = getSimpleHTMLDOMCached($item['uri']);
-        if (!$dom) {
-            $item['content'] .= '<p><em>Could not request ' . $this->getName() . ': ' . $item['uri'] . '</em></p>';
-            return $item;
-        }
         $dom = defaultLinkTo($dom, $this->getURI());
 
         $article_body = $dom->find('div.column.column-6', 0);

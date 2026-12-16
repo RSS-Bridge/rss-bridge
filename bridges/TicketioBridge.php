@@ -23,10 +23,6 @@ class TicketioBridge extends BridgeAbstract
     {
         $html = getSimpleHTMLDOM($this->getInput('Link'));
 
-        if (!$html) {
-            throwServerException('Could not retrieve website content.');
-        }
-
         // Find all event rows
         $eventRows = $html->find('tr.container');
 

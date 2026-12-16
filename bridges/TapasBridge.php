@@ -56,7 +56,6 @@ class TapasBridge extends FeedExpander
         $item['content'] ??= '';
         if ($this->getInput('extend_content')) {
             $html = getSimpleHTMLDOM($item['uri']);
-            $item['content'] ??= '';
 
             if ($html->find('article.main__body', 0)) {
                 foreach ($html->find('article', 0)->find('img') as $line) {

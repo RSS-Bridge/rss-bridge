@@ -458,7 +458,7 @@ class NintendoBridge extends XPathAbstract
     ];
 
     private string $lastId = '';
-    private ?string $currentCategory = '';
+    private string $currentCategory = '';
 
     private function getCurrentCategory(): string
     {

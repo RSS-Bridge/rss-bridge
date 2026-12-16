@@ -35,10 +35,6 @@ class AkamaiBridge extends FeedExpander
         $page = getSimpleHTMLDOMCached($item['uri'], self::CACHE_TIMEOUT, self::HEADERS);
         $page = defaultLinkTo($page, $item['uri']);
 
-        if (!$page) {
-            return $item;
-        }
-
         $article = $page->find('section.main-content', 0);
         if (!$article) {
             return $item;

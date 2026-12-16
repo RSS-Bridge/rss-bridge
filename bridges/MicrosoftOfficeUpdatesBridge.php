@@ -41,9 +41,6 @@ class MicrosoftOfficeUpdatesBridge extends BridgeAbstract
         $url = self::URI . $path;
 
         $dom = getSimpleHTMLDOMCached($url, self::CACHE_TIMEOUT);
-        if (!$dom) {
-            throwServerException('Invalid or empty content received');
-        }
 
         $dom = defaultLinkTo($dom, self::URI);
         $versions = $dom->find('h2[id^="version-"]');

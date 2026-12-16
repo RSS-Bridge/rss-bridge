@@ -91,10 +91,6 @@ class CastorusBridge extends BridgeAbstract
 
         $html = getSimpleHTMLDOM(self::URI);
 
-        if (!$html) {
-            throwServerException('Could not load data from ' . self::URI . '!');
-        }
-
         $activities = $html->find('div#activite > li');
 
         if (!$activities) {

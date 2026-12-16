@@ -41,13 +41,9 @@ class IPBBridge extends FeedExpander
     public function collectData(): void
     {
         // The URI cannot be the mainpage (or anything related)
-        switch (parse_url($this->getInput('uri'), PHP_URL_PATH)) {
-            case null:
-            case '/index.php':
-                throwClientException('Provided URI is invalid!');
-                break;
-            default:
-                break;
+        $path = parse_url($this->getInput('uri'), PHP_URL_PATH);
+        if (!$path || $path === '/index.php') {
+            throwClientException('Provided URI is invalid!');
         }
 
         // Sanitize the URI (because else it won't work)
@@ -80,7 +76,6 @@ class IPBBridge extends FeedExpander
                 break;
             default:
                 throwClientException('Unknown type!');
-                break;
         }
     }
 
@@ -111,7 +106,6 @@ class IPBBridge extends FeedExpander
                 break;
             default:
                 throwClientException('Unknown forum format!');
-                break;
         }
     }
 
@@ -164,7 +158,6 @@ class IPBBridge extends FeedExpander
                 break;
             default:
                 throwClientException('Unknown topic format!');
-                break;
         }
     }
 

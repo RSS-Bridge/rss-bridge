@@ -70,21 +70,19 @@ class PaulGrahamBridge extends BridgeAbstract
             ];
 
             $essayHtml = getSimpleHTMLDOMCached($essay['url']);
-            if ($essayHtml) {
-                $essayTables = $essayHtml->find('body table');
-                if (isset($essayTables[0])) {
-                    $essayTds = $essayTables[0]->find('td');
-                    if (isset($essayTds[2])) {
-                        $mainContent = $essayTds[2]->innertext;
-                        $mainDom = str_get_html($mainContent);
+            $essayTables = $essayHtml->find('body table');
+            if (isset($essayTables[0])) {
+                $essayTds = $essayTables[0]->find('td');
+                if (isset($essayTds[2])) {
+                    $mainContent = $essayTds[2]->innertext;
+                    $mainDom = str_get_html($mainContent);
 
-                        // Strip unwanted layout elements
-                        foreach ($mainDom->find('map, img, script') as $el) {
-                            $el->outertext = '';
-                        }
-
-                        $item['content'] = $mainDom->save();
+                    // Strip unwanted layout elements
+                    foreach ($mainDom->find('map, img, script') as $el) {
+                        $el->outertext = '';
                     }
+
+                    $item['content'] = $mainDom->save();
                 }
             }
 

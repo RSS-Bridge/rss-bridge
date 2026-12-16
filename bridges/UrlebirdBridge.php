@@ -32,7 +32,6 @@ class UrlebirdBridge extends BridgeAbstract
                 break;
             default:
                 throwServerException('Please, enter valid username or hashtag!');
-                break;
         }
 
         $html = getSimpleHTMLDOM($url);

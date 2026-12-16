@@ -48,9 +48,6 @@ class SkyArteBridge extends BridgeAbstract
     private function getJson(string $url): ?array
     {
         $html = getSimpleHTMLDOMCached($url, 259200); // 3 days cache
-        if (!$html) {
-            return null;
-        }
 
         $script = $html->find('script#__NEXT_DATA__', 0);
         if (!$script) {

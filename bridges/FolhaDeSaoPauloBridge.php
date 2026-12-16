@@ -33,17 +33,15 @@ class FolhaDeSaoPauloBridge extends FeedExpander
     {
         if ($this->getInput('deep_crawl')) {
             $articleHTMLContent = getSimpleHTMLDOMCached($item['uri']);
-            if ($articleHTMLContent) {
-                foreach ($articleHTMLContent->find('div.c-news__body .is-hidden') as $toRemove) {
-                    $toRemove->innertext = '';
-                }
-                $item_content = $articleHTMLContent->find('div.c-news__body', 0);
-                if ($item_content) {
-                    $text = $item_content->innertext;
-                    $text = strip_tags($text, '<p><b><a><blockquote><figure><figcaption><img><strong><em><ul><li>');
-                    $item['content'] = $text;
-                    $item['uri'] = explode('*', $item['uri'])[1];
-                }
+            foreach ($articleHTMLContent->find('div.c-news__body .is-hidden') as $toRemove) {
+                $toRemove->innertext = '';
+            }
+            $item_content = $articleHTMLContent->find('div.c-news__body', 0);
+            if ($item_content) {
+                $text = $item_content->innertext;
+                $text = strip_tags($text, '<p><b><a><blockquote><figure><figcaption><img><strong><em><ul><li>');
+                $item['content'] = $text;
+                $item['uri'] = explode('*', $item['uri'])[1];
             }
         } else {
             $item['uri'] = explode('*', $item['uri'])[1];

@@ -287,19 +287,6 @@ EOD
                 throwServerException('Invalid query context !');
         }
 
-        if (!$data) {
-            switch ($this->queriedContext) {
-                case 'By keyword or hashtag':
-                    throwServerException('twitter: No results for this query.');
-                    // fall-through
-                case 'By username':
-                    throwServerException("Requested username can't be found.");
-                    // fall-through
-                case 'By list':
-                    throwServerException("Requested username or list can't be found");
-            }
-        }
-
         $hidePictures = $this->getInput('nopic');
 
         $hidePinned = $this->getInput('nopinned');
