@@ -102,10 +102,10 @@ class EuronewsBridge extends BridgeAbstract
             foreach ($json['@graph'] as $item) {
                 if ($item['@type'] == 'NewsArticle') {
                     if (array_key_exists('author', $item)) {
-                        if (is_array($item['author'])) {
-                            $author = implode(', ', array_map(fn(array $e) => $e['name'], $item['author']));
-                        } elseif (array_key_exists('name', $item['author'])) {
+                        if (isset($item['author']['name'])) {
                             $author = $item['author']['name'];
+                        } elseif (is_array($item['author'])) {
+                            $author = implode(', ', array_map(fn(array $e) => $e['name'], $item['author']));
                         }
                     }
                     if (array_key_exists('image', $item)) {

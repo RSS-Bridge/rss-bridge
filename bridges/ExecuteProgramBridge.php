@@ -26,7 +26,7 @@ class ExecuteProgramBridge extends BridgeAbstract
             $this->items[] = $item;
         }
 
-        usort($this->items, fn(array $a, array $b): bool => $a['timestamp'] < $b['timestamp']);
+        usort($this->items, fn(array $a, array $b): int => $b['timestamp'] <=> $a['timestamp']);
     }
 
     public function getIcon(): string
