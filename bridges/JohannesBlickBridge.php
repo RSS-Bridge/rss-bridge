@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 class JohannesBlickBridge extends BridgeAbstract
 {
     const NAME        = 'Johannes Blick';
