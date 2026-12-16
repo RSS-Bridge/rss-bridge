@@ -24,7 +24,7 @@ final class CacheImplementationTest extends TestCase
     public function testClassName($path): void
     {
         $this->assertSame(ucfirst($path), $path, 'class name must start with uppercase character');
-        $this->assertEquals(0, substr_count($path, ' '), 'class name must not contain spaces');
+        $this->assertSame(0, substr_count($path, ' '), 'class name must not contain spaces');
         $this->assertStringEndsWith('Cache', $path, 'class name must end with "Cache"');
     }
 
