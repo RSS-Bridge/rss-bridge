@@ -8,7 +8,7 @@ use PHPUnit\Framework\TestCase;
 
 final class UtilsTest extends TestCase
 {
-    public function setUp(): void
+    protected function setUp(): void
     {
         \Configuration::loadConfiguration();
     }
