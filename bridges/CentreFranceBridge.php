@@ -17,10 +17,10 @@ class CentreFranceBridge extends BridgeAbstract
                     'Le Populaire du Centre' => 'lepopulaire.fr',
                     'La République du Centre' => 'larep.fr',
                     'Le Berry Républicain' => 'leberry.fr',
-                    'L\'Yonne Républicaine' => 'lyonne.fr',
-                    'L\'Écho Républicain' => 'lechorepublicain.fr',
+                    "L'Yonne Républicaine" => 'lyonne.fr',
+                    "L'Écho Républicain" => 'lechorepublicain.fr',
                     'Le Journal du Centre' => 'lejdc.fr',
-                    'L\'Éveil de la Haute-Loire' => 'leveil.fr',
+                    "L'Éveil de la Haute-Loire" => 'leveil.fr',
                     'Le Pays' => 'le-pays.fr'
                 ]
             ],

@@ -60,7 +60,7 @@ class COPRBridge extends BridgeAbstract
                 'canceled',
             ];
             // Side note: `needle` and `haystack` are just perfect input names lmao
-            if (!in_array($status, $valid_statuses)) {
+            if (!in_array($status, $valid_statuses, true)) {
                 continue;
             }
 

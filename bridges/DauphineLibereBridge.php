@@ -10,7 +10,7 @@ class DauphineLibereBridge extends FeedExpander
 
     const PARAMETERS = [ [
         'u' => [
-            'name' => 'Catégorie de l\'article',
+            'name' => "Catégorie de l'article",
             'type' => 'list',
             'values' => [
                 'À la une' => '',

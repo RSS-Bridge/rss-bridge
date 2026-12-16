@@ -217,7 +217,7 @@ class FlaschenpostBridge extends BridgeAbstract
         // add double quotes to all keys
         $js = preg_replace('/(?<=[,{])(\w+)(?=:)/', '"$1"', $js);
         // replace all single quotes with double quotes at all values
-        $js = str_replace('\'', '"', $js);
+        $js = str_replace("'", '"', $js);
         // sometimes, there are more than one JSON blocks; we're interested in the first one
         $js = $this->splitJsonObjects($js)[0];
         return $js;
@@ -233,7 +233,7 @@ class FlaschenpostBridge extends BridgeAbstract
 
         // only discounted products
         if ($regularPrice != $discountPrice) {
-            $name = str_replace('"', '\'', $product->name);
+            $name = str_replace('"', "'", $product->name);
             $imageUrl = 'https://image.flaschenpost.de/cdn-cgi/image/width=120,height=120,q=50/articles/small/'
                 . $article->articleId . '.png';
             $pricePerUnit = str_replace(['(', ')'], '', $article->pricePerUnit);
@@ -328,13 +328,13 @@ EOD;
             if ($json[$i] == '"' && ($i > 0 ? $json[$i - 1] : '') !== '\\') {
                 $q = !$q;
             }
-            if (!$q && in_array($json[$i], [' ', "\r", "\n", "\t"])) {
+            if (!$q && in_array($json[$i], [' ', "\r", "\n", "\t"], true)) {
                 continue;
             }
-            if (in_array($json[$i], ['{', '[']) && !$q) {
+            if (in_array($json[$i], ['{', '['], true) && !$q) {
                 $l++;
             }
-            if (in_array($json[$i], ['}', ']']) && !$q) {
+            if (in_array($json[$i], ['}', ']'], true) && !$q) {
                 $l--;
             }
             if (!isset($objects[$c]) || !($objects[$c] .= $json[$i])) {

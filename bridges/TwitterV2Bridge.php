@@ -192,7 +192,7 @@ EOD
                 . $this->getInput('u'), $authHeaders, $params);
 
                 if (isset($user->errors)) {
-                    throwServerException('Requested username can\'t be found.');
+                    throwServerException("Requested username can't be found.");
                 }
 
                 // Set default params

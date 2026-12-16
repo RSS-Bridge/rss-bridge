@@ -89,7 +89,7 @@ class ShanaprojectBridge extends BridgeAbstract
         $html = defaultLinkTo($html, self::URI . '/seasons');
 
         $season = $html->find('div.follows_menu > a', 1)
-            or throwServerException('Could not find \'Season Anime List\'!');
+            or throwServerException("Could not find 'Season Anime List'!");
 
         $html = getSimpleHTMLDOM($season->href);
 

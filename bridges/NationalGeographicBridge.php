@@ -245,7 +245,7 @@ class NationalGeographicBridge extends BridgeAbstract
             case 'video':
                 $image_credit = ($image_module['credit'] ?? '');
                 $description = ($image_module['description'] ?? '');
-                $caption = $description . ' Video can be watched on the article\'s page';
+                $caption = $description . " Video can be watched on the article's page";
                 $image = $image_module['image'];
                 $image_alt = $image['altText'];
                 $image_src = $image['src'];

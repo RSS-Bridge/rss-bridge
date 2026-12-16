@@ -12,7 +12,7 @@ class AutoJMBridge extends BridgeAbstract
                 'name' => 'URL de la page de recherche',
                 'type' => 'text',
                 'required' => true,
-                'title' => 'URL d\'une recherche avec filtre de véhicules sans le http://www.autojm.fr/',
+                'title' => "URL d'une recherche avec filtre de véhicules sans le http://www.autojm.fr/",
                 'exampleValue' => 'recherche?brands[]=PEUGEOT&ranges[]=PEUGEOT 308'
             ],
         ]

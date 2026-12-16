@@ -57,7 +57,7 @@ class KoFiBridge extends BridgeAbstract
     {
         foreach ($html->find('script[type="text/javascript"]') as $script) {
             if (!empty($script->innertext)) {
-                if (strpos($script->innertext, 'shadowDom.innerHTML += \'') !== false) {
+                if (strpos($script->innertext, "shadowDom.innerHTML += '") !== false) {
                     preg_match_all('/d\N+/i', $script->innertext, $aMatches);
                     if ($aMatches[0] === []) {
                         continue;

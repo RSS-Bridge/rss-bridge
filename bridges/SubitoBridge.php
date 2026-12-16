@@ -13,7 +13,7 @@ class SubitoBridge extends BridgeAbstract
     const PARAMETERS = [[
         'url' => [
             'name' => 'Search URL',
-            'title' => 'The URL from your browser\'s address bar after searching and filtering',
+            'title' => "The URL from your browser's address bar after searching and filtering",
             'exampleValue' => 'https://www.subito.it/annunci-lombardia/vendita/elettronica/milano/milano/?q=iphone',
             'required' => true
         ],

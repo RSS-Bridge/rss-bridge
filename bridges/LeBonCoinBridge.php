@@ -35,7 +35,7 @@ class LeBonCoinBridge extends BridgeAbstract
                     'Pays de la Loire' => '18',
                     'Picardie' => '19',
                     'Poitou Charentes' => '20',
-                    'Provence Alpes Côte d\'Azur' => '21',
+                    "Provence Alpes Côte d'Azur" => '21',
                     'Rhône-Alpes' => '22',
                     'Guadeloupe' => '23',
                     'Martinique' => '24',
@@ -69,8 +69,8 @@ class LeBonCoinBridge extends BridgeAbstract
                     'Corrèze' => '19',
                     'Corse-du-Sud' => '2A',
                     'Haute-Corse' => '2B',
-                    'Côte-d\'Or' => '21',
-                    'Côtes-d\'Armor' => '22',
+                    "Côte-d'Or" => '21',
+                    "Côtes-d'Armor" => '22',
                     'Creuse' => '23',
                     'Dordogne' => '24',
                     'Doubs' => '25',
@@ -143,7 +143,7 @@ class LeBonCoinBridge extends BridgeAbstract
                     'Hauts-de-Seine' => '92',
                     'Seine-Saint-Denis' => '93',
                     'Val-de-Marne' => '94',
-                    'Val-d\'Oise' => '95'
+                    "Val-d'Oise" => '95'
                 ]
             ],
             'cities' => [
@@ -157,7 +157,7 @@ class LeBonCoinBridge extends BridgeAbstract
                     'Toutes catégories' => '',
                     'EMPLOI' => [
                         'Emploi et recrutement' => '71',
-                        'Offres d\'emploi et jobs' => '33'
+                        "Offres d'emploi et jobs" => '33'
                     ],
                     'VÉHICULES' => [
                         'Tous' => '1',
@@ -181,7 +181,7 @@ class LeBonCoinBridge extends BridgeAbstract
                     'VACANCES' => [
                         'Tous' => '66',
                         'Locations & Gîtes' => '12',
-                        'Chambres d\'hôtes' => '67',
+                        "Chambres d'hôtes" => '67',
                         'Campings' => '68',
                         'Hôtels' => '69',
                         'Hébergements insolites' => '70'

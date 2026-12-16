@@ -26,7 +26,7 @@ class NautiljonBridge extends BridgeAbstract
         preg_match('#^(.*)</a>(.*)<a(.*)$#', $fright, $matches);
         if ($matches) {
             $frenchFormat = trim($matches[2]);
-            $englishFormat = str_replace(['aujourd\'hui', 'hier', 'à', 'le', '-'], ['today', 'yesterday', '', '', ''], $frenchFormat);
+            $englishFormat = str_replace(["aujourd'hui", 'hier', 'à', 'le', '-'], ['today', 'yesterday', '', '', ''], $frenchFormat);
             $englishFormat = preg_replace('#([0-9]{2})/([0-9]{2})/([0-9]{4})#', '$2/$1/$3', $englishFormat);
             return strtotime($englishFormat);
         }

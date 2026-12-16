@@ -16,7 +16,7 @@ final class FormatImplementationTest extends TestCase
     {
         $this->setFormat($path);
         $this->assertSame(ucfirst($this->class), $this->class, 'class name must start with uppercase character');
-        $this->assertEquals(0, substr_count($this->class, ' '), 'class name must not contain spaces');
+        $this->assertSame(0, substr_count($this->class, ' '), 'class name must not contain spaces');
         $this->assertStringEndsWith('Format', $this->class, 'class name must end with "Format"');
     }
 
@@ -41,7 +41,7 @@ final class FormatImplementationTest extends TestCase
     private function setFormat($path): void
     {
         $this->class = basename($path, '.php');
-        $this->assertTrue(class_exists($this->class), 'class ' . $this->class . ' doesn\'t exist');
+        $this->assertTrue(class_exists($this->class), 'class ' . $this->class . " doesn't exist");
         $this->obj = new $this->class();
     }
 }

@@ -46,7 +46,7 @@ class ShadertoyBridge extends BridgeAbstract
             $url = static::URI . '/playlist/week';
             $contents = getContents($url);
             $shaderids = extractFromDelimiters($contents, 'var gShaderIDs = ', ';');
-            $shaderids = str_replace('\'', '"', $shaderids);
+            $shaderids = str_replace("'", '"', $shaderids);
 
             $url = static::URI . '/shadertoy';
             $data = 's=' . rawurlencode('{ "shaders": ' . $shaderids . ' }') . '&nt=0&nl=0&np=0';

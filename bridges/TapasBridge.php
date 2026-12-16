@@ -10,7 +10,7 @@ class TapasBridge extends FeedExpander
     const PARAMETERS    = [
         [
             'title' => [
-                'name' => 'URL\'s title / ID',
+                'name' => "URL's title / ID",
                 'type' => 'text',
                 'required' => true,
                 'title' => 'Insert title from URL (tapas.io/series/THIS_TITLE/info) or title ID',

@@ -51,7 +51,7 @@ class MrssFormat extends FormatAbstract
         $title = $feedArray['name'];
 
         foreach ($feedArray as $feedKey => $feedValue) {
-            if (in_array($feedKey, ['atom', 'donationUri'])) {
+            if (in_array($feedKey, ['atom', 'donationUri'], true)) {
                 continue;
             }
             if ($feedKey === 'name') {

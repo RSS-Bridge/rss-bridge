@@ -19,7 +19,7 @@ final class BridgeImplementationTest extends TestCase
     {
         $this->setBridge($path);
         $this->assertSame(ucfirst($this->className), $this->className, 'class name must start with uppercase character');
-        $this->assertEquals(0, substr_count($this->className, ' '), 'class name must not contain spaces');
+        $this->assertSame(0, substr_count($this->className, ' '), 'class name must not contain spaces');
         $this->assertStringEndsWith('Bridge', $this->className, 'class name must end with "Bridge"');
     }
 
@@ -135,18 +135,18 @@ final class BridgeImplementationTest extends TestCase
 
                 if (isset($options['pattern'])) {
                     $this->assertIsString($options['pattern'], $field . ': invalid pattern');
-                    $this->assertNotEquals('', $options['pattern'], $field . ': empty pattern');
+                    $this->assertNotSame('', $options['pattern'], $field . ': empty pattern');
                 }
 
                 if (isset($options['exampleValue'])) {
                     if (is_string($options['exampleValue'])) {
-                        $this->assertNotEquals('', $options['exampleValue'], $field . ': empty exampleValue');
+                        $this->assertNotSame('', $options['exampleValue'], $field . ': empty exampleValue');
                     }
                 }
 
                 if (isset($options['defaultValue'])) {
                     if (is_string($options['defaultValue'])) {
-                        $this->assertNotEquals('', $options['defaultValue'], $field . ': empty defaultValue');
+                        $this->assertNotSame('', $options['defaultValue'], $field . ': empty defaultValue');
                     }
                 }
             }
@@ -208,7 +208,7 @@ final class BridgeImplementationTest extends TestCase
     private function setBridge($path): void
     {
         $this->className = '\\' . basename($path, '.php');
-        $this->assertTrue(class_exists($this->className), 'class ' . $this->className . ' doesn\'t exist');
+        $this->assertTrue(class_exists($this->className), 'class ' . $this->className . " doesn't exist");
         $this->bridge = new $this->className(
             new \NullCache(),
             new \NullLogger(),

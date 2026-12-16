@@ -670,14 +670,14 @@ class FurAffinityBridge extends BridgeAbstract
                 return $this->getInput('username-favorites');
             case 'Gallery Folder':
                 return $this->getInput('username-folder')
-                . '\'s Folder '
+                . "'s Folder "
                 . $this->getInput('folder-id');
             default:
                 $name = parent::getName();
                 if ($this->getOption('aCookie') !== null) {
                     $username = $this->loadCacheValue('username');
                     if ($username) {
-                        $name = $username . '\'s ' . parent::getName();
+                        $name = $username . "'s " . parent::getName();
                     }
                 }
                 return $name;

@@ -5,7 +5,7 @@ class UnogsBridge extends BridgeAbstract
     const MAINTAINER = 'csisoap';
     const NAME = 'uNoGS';
     const URI = 'https://unogs.com';
-    const DESCRIPTION = 'Return what\'s new or removal on Netflix';
+    const DESCRIPTION = "Return what's new or removal on Netflix";
 
     const PARAMETERS = [
         'global' => [
@@ -14,7 +14,7 @@ class UnogsBridge extends BridgeAbstract
                 'type' => 'list',
                 'title' => 'Choose whether you want latest movies or removal on Netflix',
                 'values' => [
-                    'What\'s New' => 'new last 7 days',
+                    "What's New" => 'new last 7 days',
                     'Expiring' => 'expiring'
                 ]
             ],
@@ -81,7 +81,7 @@ class UnogsBridge extends BridgeAbstract
         if ($this->getInput('feed') == 'expiring') {
             $feedName .= 'Expiring title';
         } elseif ($this->getInput('feed') == 'new last 7 days') {
-            $feedName .= 'What\'s New';
+            $feedName .= "What's New";
         } else {
             $feedName = self::NAME;
         }

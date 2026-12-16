@@ -89,7 +89,7 @@ class GULPProjekteBridge extends WebDriverAbstract
         $dateArray = explode(' ', $dateTime->format('Y m d H i s'));
         $quantityStr = explode(' ', $timeAgo)[1];
         // convert possible word into a number
-        if (in_array($quantityStr, ['einem', 'einer', 'einigen'])) {
+        if (in_array($quantityStr, ['einem', 'einer', 'einigen'], true)) {
             $quantity = 1;
         } else {
             $quantity = intval($quantityStr);

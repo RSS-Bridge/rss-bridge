@@ -53,7 +53,7 @@ class GGDealsBridge extends BridgeAbstract
         'lowest' => [
             'name' => 'Only return lowest prices',
             'type' => 'checkbox',
-            'title' => 'Check to only show a price if it\'s the new lowest',
+            'title' => "Check to only show a price if it's the new lowest",
             'defaultValue' => 'checked'
         ],
     ]];

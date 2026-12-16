@@ -117,7 +117,7 @@ class DRKBlutspendeBridge extends FeedExpander
             HTML;
         }
 
-        $majorOffers = array_filter($offers, fn($title): bool => !in_array($title, self::OFFER_LOW_PRIORITIES), ARRAY_FILTER_USE_KEY);
+        $majorOffers = array_filter($offers, fn($title): bool => !in_array($title, self::OFFER_LOW_PRIORITIES, true), ARRAY_FILTER_USE_KEY);
         foreach ($majorOffers as $offerTitle => [$offerText, $offerImages]) {
             $itemContent .= <<<HTML
             <div>
@@ -155,7 +155,7 @@ class DRKBlutspendeBridge extends FeedExpander
             HTML;
         }
 
-        $minorOffers = array_filter($offers, fn($title): bool => in_array($title, self::OFFER_LOW_PRIORITIES), ARRAY_FILTER_USE_KEY);
+        $minorOffers = array_filter($offers, fn($title): bool => in_array($title, self::OFFER_LOW_PRIORITIES, true), ARRAY_FILTER_USE_KEY);
         foreach ($minorOffers as $offerTitle => [$offerText]) {
             $itemContent .= <<<HTML
             <div>

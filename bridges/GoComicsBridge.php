@@ -18,9 +18,9 @@ class GoComicsBridge extends BridgeAbstract
             'required' => true
         ],
         'date-in-title' => [
-            'name' => 'Add date and full name to each day\'s title',
+            'name' => "Add date and full name to each day's title",
             'type' => 'checkbox',
-            'title' => 'Adds the date and the full name into the title of each day\'s comic',
+            'title' => "Adds the date and the full name into the title of each day's comic",
         ],
         'limit' => [
             'name' => 'Limit',

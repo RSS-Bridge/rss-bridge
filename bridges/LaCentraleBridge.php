@@ -321,7 +321,7 @@ class LaCentraleBridge extends BridgeAbstract
                 'Nouvelle-Aquitaine' => 'FR-PAC',
                 'Occitanie' => 'FR-PDL',
                 'Pays de la Loire' => 'FR-OCC',
-                'Provence-Alpes-Côte d\'Azur' => 'FR-NAQ'
+                "Provence-Alpes-Côte d'Azur" => 'FR-NAQ'
             ]
         ],
         'mileagemin' => [

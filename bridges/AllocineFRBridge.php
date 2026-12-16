@@ -11,7 +11,7 @@ class AllocineFRBridge extends BridgeAbstract
         'category' => [
             'name' => 'Emission',
             'type' => 'list',
-            'title' => 'Sélectionner l\'emission',
+            'title' => "Sélectionner l'emission",
             'values' => [
                 'Faux Raccord' => 'faux-raccord',
                 'Fanzone' => 'fanzone',
@@ -19,7 +19,7 @@ class AllocineFRBridge extends BridgeAbstract
                 'Pour la faire courte' => 'pour-la-faire-courte',
                 'Home Cinéma' => 'home-cinema',
                 'PILS - Par Ici Les Sorties' => 'pils-par-ici-les-sorties',
-                'AlloCiné : l\'émission, sur LeStream' => 'allocine-lemission-sur-lestream',
+                "AlloCiné : l'émission, sur LeStream" => 'allocine-lemission-sur-lestream',
                 'Give Me Five' => 'give-me-five',
                 'Aviez-vous remarqué ?' => 'aviez-vous-remarque',
                 'Et paf, il est mort' => 'et-paf-il-est-mort',

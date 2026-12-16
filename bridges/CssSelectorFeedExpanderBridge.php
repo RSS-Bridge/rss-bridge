@@ -28,7 +28,7 @@ class CssSelectorFeedExpanderBridge extends CssSelectorBridge
                 'exampleValue' => 'div.ads, div.comments',
             ],
             'dont_expand_metadata' => [
-                'name' => '[Optional] Don\'t expand metadata',
+                'name' => "[Optional] Don't expand metadata",
                 'title' => "This bridge will attempt to fill missing fields using metadata from the webpage.\nCheck to disable.",
                 'type' => 'checkbox',
             ],

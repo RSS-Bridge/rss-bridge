@@ -22,7 +22,7 @@ class PicnobBridge extends BridgeAbstract
                         'h' => [
                                 'name' => 'hashtag',
                                 'type' => 'text',
-                                'title' => 'Instagram hastag you want to follow, without the \'#\'',
+                                'title' => "Instagram hastag you want to follow, without the '#'",
                                 'exampleValue' => 'beautifulday',
                                 'required' => true,
                         ],

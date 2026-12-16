@@ -92,7 +92,7 @@ final class Url
 
     public function withScheme(string $scheme): self
     {
-        if (!in_array($scheme, ['http', 'https'])) {
+        if (!in_array($scheme, ['http', 'https'], true)) {
             throw new UrlException(sprintf('Invalid scheme %s', $scheme));
         }
         $clone = clone $this;
@@ -141,7 +141,7 @@ final class Url
 
     public function __toString(): string
     {
-        if (in_array($this->port, [80, 443])) {
+        if (in_array($this->port, [80, 443], true)) {
             $port = '';
         } else {
             $port = ':' . $this->port;

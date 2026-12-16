@@ -16,12 +16,12 @@ class FurAffinityUserBridge extends BridgeAbstract
                 'exampleValue' => 'armundy',
             ],
             'aCookie' => [
-                'name' => 'Login cookie \'a\'',
+                'name' => "Login cookie 'a'",
                 'type' => 'text',
                 'required' => true
             ],
             'bCookie' => [
-                'name' => 'Login cookie \'b\'',
+                'name' => "Login cookie 'b'",
                 'type' => 'text',
                 'required' => true
             ]

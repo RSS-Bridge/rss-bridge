@@ -27,7 +27,7 @@ final class YouTubeFeedExpanderBridgeTest extends TestCase
         $this->assertSame(['https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg'], $result['enclosures']);
         $this->assertSame('https://www.youtube.com/watch?v=dQw4w9WgXcQ#comments', $result['comments']);
         $this->assertSame('yt:video:dQw4w9WgXcQ', $result['uid']);
-        $this->assertStringContainsString('line1<br>line2', $result['content']);
+        $this->assertStringContainsString('line1<br>line2', (string) $result['content']);
         $this->assertArrayNotHasKey('media', $result);
     }
 

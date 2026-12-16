@@ -21,7 +21,7 @@ class FuturaSciencesBridge extends FeedExpander
                 ],
                 'Les flux Services' => [
                     'Les cartes virtuelles de Futura-Sciences' => 'services/cartes-virtuelles',
-                    'Les fonds d\'écran de Futura-Sciences' => 'services/fonds-ecran'
+                    "Les fonds d'écran de Futura-Sciences" => 'services/fonds-ecran'
                 ],
                 'Les flux Santé' => [
                     'Les dernières actualités de Futura-Santé' => 'sante/actualites',

@@ -10,7 +10,7 @@ final class FeedParserTest extends TestCase
 {
     private \FeedParser $sut;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         $this->sut = new \FeedParser();
     }
