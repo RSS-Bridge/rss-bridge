@@ -82,7 +82,7 @@ Il faut alors saisir :
             'only_with_url' => [
                 'name' => 'Exclure les commentaires sans URL',
                 'type' => 'checkbox',
-                'title' => 'Exclure les commentaires ne contenant pas d\'URL dans le flux',
+                'title' => "Exclure les commentaires ne contenant pas d'URL dans le flux",
                 'defaultValue' => false,
                 ]
 
@@ -102,7 +102,7 @@ Il faut alors saisir :
         'uri-merchant' => 'search/bons-plans?merchant-id=',
         'image-host' => 'https://static-pepper.dealabs.com/',
         'request-error' => 'Impossible de joindre Dealabs',
-        'thread-error' => 'Impossible de déterminer l\'ID de la discussion. Vérifiez l\'URL que vous avez entré',
+        'thread-error' => "Impossible de déterminer l'ID de la discussion. Vérifiez l'URL que vous avez entré",
         'currency' => '€',
         'price' => 'Prix',
         'shipping' => 'Livraison',

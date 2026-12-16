@@ -172,7 +172,7 @@ class IPBBridge extends FeedExpander
     {
         // Make sure the callback is valid!
         if (!method_exists($this, $callback)) {
-            throwServerException('Unknown function (\'' . $callback . '\')!');
+            throwServerException("Unknown function ('" . $callback . "')!");
         }
 
         $next = null; // Holds the URI of the next page

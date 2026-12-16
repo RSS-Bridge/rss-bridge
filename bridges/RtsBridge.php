@@ -8,7 +8,7 @@ class RtsBridge extends BridgeAbstract
     const DESCRIPTION = 'Returns newest videos from RTS';
 
     const PARAMETERS = [
-        'ID de l\'émission' => [
+        "ID de l'émission" => [
             'idShow' => [
                 'name' => 'Show id',
                 'required' => true,
@@ -31,7 +31,7 @@ class RtsBridge extends BridgeAbstract
     public function collectData(): void
     {
         switch ($this->queriedContext) {
-            case 'ID de l\'émission':
+            case "ID de l'émission":
                 $showId = $this->getInput('idShow');
 
                 $url = 'https://www.rts.ch/play/v3/api/rts/production/videos-by-show-id?showId='

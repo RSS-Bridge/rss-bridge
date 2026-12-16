@@ -279,7 +279,7 @@ class NintendoBridge extends XPathAbstract
         'tlozss' => [
             'de' => 'eröffentlicht am ',
             'es' => 'isponible desde el ',
-            'it' => 'ubblicata l\'',
+            'it' => "ubblicata l'",
             'nl' => 'itgebracht op ',
             'pt' => 'ançada a ',
             'en' => 'eleased ',

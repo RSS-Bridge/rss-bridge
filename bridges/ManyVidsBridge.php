@@ -26,7 +26,7 @@ class ManyVidsBridge extends BridgeAbstract
     {
         $profile = $this->getInput('profile');
         if (!$profile) {
-            throw new \Exception('No value for \'profile\' was provided.');
+            throw new \Exception("No value for 'profile' was provided.");
         }
 
         if (preg_match('#^(\d+/.*)$#', $profile, $m)) {

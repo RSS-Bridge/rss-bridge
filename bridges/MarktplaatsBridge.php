@@ -202,8 +202,8 @@ class MarktplaatsBridge extends BridgeAbstract
                 self::printArrayAsCode($value, $indent + 1);
                 echo str_repeat('    ', $indent) . '],' . PHP_EOL;
             } else {
-                $value = str_replace('\'', '\\\'', $value);
-                $key = str_replace('\'', '\\\'', $key);
+                $value = str_replace("'", '\\\'', $value);
+                $key = str_replace("'", '\\\'', $key);
                 echo str_repeat('    ', $indent) . "'$key' => '$value'," . PHP_EOL;
             }
         }

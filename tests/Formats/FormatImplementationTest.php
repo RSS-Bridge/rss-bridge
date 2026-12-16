@@ -41,7 +41,7 @@ final class FormatImplementationTest extends TestCase
     private function setFormat($path): void
     {
         $this->class = basename($path, '.php');
-        $this->assertTrue(class_exists($this->class), 'class ' . $this->class . ' doesn\'t exist');
+        $this->assertTrue(class_exists($this->class), 'class ' . $this->class . " doesn't exist");
         $this->obj = new $this->class();
     }
 }

@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 use Rector\CodeQuality\Rector\ClassMethod\InlineArrayReturnAssignRector;
 use Rector\CodeQuality\Rector\ClassMethod\LocallyCalledStaticMethodToNonStaticRector;
+use Rector\CodingStyle\Rector\Catch_\CatchExceptionNameMatchingTypeRector;
+use Rector\CodingStyle\Rector\ClassLike\NewlineBetweenClassLikeStmtsRector;
+use Rector\CodingStyle\Rector\ClassMethod\NewlineBeforeNewAssignSetRector;
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\Assign\RemoveDoubleAssignRector;
 use Rector\DeadCode\Rector\Assign\RemoveUnusedVariableAssignRector;
@@ -69,13 +72,16 @@ return RectorConfig::configure()
         LocallyCalledStaticMethodToNonStaticRector::class,
         // keep heredoc labels as they are
         SensitiveHereNowDocRector::class,
+        // keep empty lines and exception variable names as they are
+        NewlineBetweenClassLikeStmtsRector::class,
+        NewlineBeforeNewAssignSetRector::class,
+        CatchExceptionNameMatchingTypeRector::class,
     ])
-    ->withPreparedSets(deadCode: true, codeQuality: true, typeDeclarations: true, typeDeclarationDocblocks: true, privatization: true, phpunitCodeQuality: true)
+    ->withPreparedSets(deadCode: true, codeQuality: true, codingStyle: true, typeDeclarations: true, typeDeclarationDocblocks: true, privatization: true, phpunitCodeQuality: true)
     ->withComposerBased()
     ->withImportNames(importShortClasses: false)
     ->withBootstrapFiles([__DIR__ . '/lib/bootstrap.php'])
     ->withRules([
         \Rector\PHPUnit\PHPUnit100\Rector\Class_\StaticDataProviderClassMethodRector::class,
-        \Rector\CodingStyle\Rector\FuncCall\StrictArraySearchRector::class,
     ])
     ->withPhpSets();

@@ -13,7 +13,7 @@ EOF;
     const PARAMETERS = [[
         'url' => [
             'name' => 'Search URL',
-            'title' => 'Copy the URL from your browser\'s address bar after searching for your items and paste it here',
+            'title' => "Copy the URL from your browser's address bar after searching for your items and paste it here",
             'pattern' => '^(https:\/\/)?(www.)?olx\.(bg|kz|pl|pt|ro|ua|uz).*$',
             'exampleValue' => 'https://www.olx.pl/d/oferty/q-cebula/',
             'required' => true,

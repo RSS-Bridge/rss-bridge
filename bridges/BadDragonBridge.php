@@ -58,8 +58,8 @@ class BadDragonBridge extends BridgeAbstract
                     'Dildos' => 'insertable',
                     'Masturbators' => 'penetrable',
                     'Packers' => 'packer',
-                    'Lil\' Squirts' => 'shooter',
-                    'Lil\' Vibes' => 'vibrator',
+                    "Lil' Squirts" => 'shooter',
+                    "Lil' Vibes" => 'vibrator',
                     'Wearables' => 'wearable'
                 ],
                 'defaultValue' => 'all',

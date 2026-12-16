@@ -35,8 +35,8 @@ class BodaccBridge extends BridgeAbstract
                     'Corrèze' => '19',
                     'Corse-du-Sud' => '2A',
                     'Haute-Corse' => '2B',
-                    'Côte-d\'Or' => '21',
-                    'Côtes-d\'Armor' => '22',
+                    "Côte-d'Or" => '21',
+                    "Côtes-d'Armor" => '22',
                     'Creuse' => '23',
                     'Dordogne' => '24',
                     'Doubs' => '25',
@@ -109,7 +109,7 @@ class BodaccBridge extends BridgeAbstract
                     'Hauts-de-Seine' => '92',
                     'Seine-Saint-Denis' => '93',
                     'Val-de-Marne' => '94',
-                    'Val-d\'Oise' => '95',
+                    "Val-d'Oise" => '95',
                     'Guadeloupe' => '971',
                     'Martinique' => '972',
                     'Guyane' => '973',
@@ -148,7 +148,7 @@ class BodaccBridge extends BridgeAbstract
                 'values' => [
                     'Tous' => null,
                     'Avis initial' => 'annonce',
-                    'Avis d\'annulation' => 'annulation',
+                    "Avis d'annulation" => 'annulation',
                     'Avis rectificatif' => 'rectificatif'
                 ]
             ]

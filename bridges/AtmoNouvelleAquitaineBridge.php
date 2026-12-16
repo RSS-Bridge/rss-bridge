@@ -40,7 +40,7 @@ class AtmoNouvelleAquitaineBridge extends BridgeAbstract
         $today = date('d/m/Y');
 
         $item['title'] = "Bulletin de l'air du $today pour la région Nouvelle Aquitaine.";
-        $item['title'] .= ' Retrouvez plus d\'informations en allant sur atmo-nouvelleaquitaine.org #QualiteAir. ' . $message;
+        $item['title'] .= " Retrouvez plus d'informations en allant sur atmo-nouvelleaquitaine.org #QualiteAir. " . $message;
         $item['author'] = self::MAINTAINER;
         $item['content'] = $message;
         $item['uid'] = hash('sha256', $item['title']);
@@ -55,11 +55,11 @@ class AtmoNouvelleAquitaineBridge extends BridgeAbstract
         $gaugeDom = $html->find('#indice-gauge .c-gauge-title', 0);
         if (!$gaugeDom) {
             throwServerException(
-                'Impossible de trouver l\'indice de qualité de l\'air pour cette ville. Le site a probablement changé de structure.'
+                "Impossible de trouver l'indice de qualité de l'air pour cette ville. Le site a probablement changé de structure."
             );
         }
 
-        $message = 'La qualité de l\'air est ' . $this->cleanText($gaugeDom->innertext) . '.';
+        $message = "La qualité de l'air est " . $this->cleanText($gaugeDom->innertext) . '.';
         $polluantMessage = $this->getMessagePolluant($html);
         if ($polluantMessage !== '') {
             $message .= ' ' . $polluantMessage;
@@ -76,11 +76,11 @@ class AtmoNouvelleAquitaineBridge extends BridgeAbstract
         $gaugeDom = $html->find('#indice-gauge .c-gauge-title', 0);
         if (!$gaugeDom) {
             throwServerException(
-                'Impossible de trouver l\'indice de qualité de l\'air de demain pour cette ville. Le site a probablement changé de structure.'
+                "Impossible de trouver l'indice de qualité de l'air de demain pour cette ville. Le site a probablement changé de structure."
             );
         }
 
-        $message = 'La qualité de l\'air pour demain sera ' . $this->cleanText($gaugeDom->innertext) . '.';
+        $message = "La qualité de l'air pour demain sera " . $this->cleanText($gaugeDom->innertext) . '.';
         $polluantMessage = $this->getMessagePolluant($html);
         if ($polluantMessage !== '') {
             $message .= ' ' . $polluantMessage;
@@ -136,7 +136,7 @@ class AtmoNouvelleAquitaineBridge extends BridgeAbstract
 
         $parts = [];
         if (count($dates) >= 1) {
-            $parts[] = $this->formatPollenDay('Aujourd\'hui', 'est', $indices[$dates[0]] ?? null, $legend, $taxons);
+            $parts[] = $this->formatPollenDay("Aujourd'hui", 'est', $indices[$dates[0]] ?? null, $legend, $taxons);
         }
         if (count($dates) >= 2) {
             $parts[] = $this->formatPollenDay('Demain', 'sera', $indices[$dates[1]] ?? null, $legend, $taxons);

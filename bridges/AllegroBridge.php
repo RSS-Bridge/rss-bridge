@@ -9,7 +9,7 @@ class AllegroBridge extends BridgeAbstract
     const PARAMETERS = [[
         'url' => [
             'name' => 'Search URL',
-            'title' => 'Copy the URL from your browser\'s address bar after searching for your items and paste it here',
+            'title' => "Copy the URL from your browser's address bar after searching for your items and paste it here",
             'exampleValue' => 'https://allegro.pl/kategoria/swieze-warzywa-cebula-318660',
             'required' => true,
         ],

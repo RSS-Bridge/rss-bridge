@@ -14,7 +14,7 @@ class GoodreadsBridge extends BridgeAbstract
     const PARAMETERS = [
         'Books by Author' => [
             'author_url' => [
-                'name' => 'Link to author\'s page on Goodreads',
+                'name' => "Link to author's page on Goodreads",
                 'type' => 'text',
                 'required' => true,
                 'title' => 'Should look somewhat like goodreads.com/author/show/',

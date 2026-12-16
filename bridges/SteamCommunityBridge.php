@@ -86,7 +86,7 @@ class SteamCommunityBridge extends BridgeAbstract
             $author = $card->find('div.apphub_CardContentAuthorName', 0)->innertext;
             $author = strip_tags($author);
 
-            $title = $author . '\'s screenshot';
+            $title = $author . "'s screenshot";
 
             if ($category != 'screenshots') {
                 $title = $htmlCard->find('div.workshopItemTitle', 0)->innertext;

@@ -2,7 +2,7 @@
 
 class FiaBridge extends BridgeAbstract
 {
-    const NAME = 'Federation Internationale de l\'Automobile site feed';
+    const NAME = "Federation Internationale de l'Automobile site feed";
     const URI = 'https://fia.com';
     const DESCRIPTION = 'Get the latest F1 documents from the fia site';
     const PARAMETERS = [];

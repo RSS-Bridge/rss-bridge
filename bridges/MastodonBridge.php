@@ -58,7 +58,7 @@ class MastodonBridge extends BridgeAbstract
             'values' => [
                 'Without Query (Mastodon)' => 'noquery',
                 'With Query (GoToSocial)' => 'query',
-                'Don\'t sign' => 'nosig',
+                "Don't sign" => 'nosig',
             ],
             'defaultValue' => 'noquery'
         ],

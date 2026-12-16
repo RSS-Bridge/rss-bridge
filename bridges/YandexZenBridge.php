@@ -12,7 +12,7 @@ class YandexZenBridge extends BridgeAbstract
                 'name' => 'Channel URL',
                 'type' => 'text',
                 'required' => true,
-                'title' => 'The channel\'s URL',
+                'title' => "The channel's URL",
                 'exampleValue' => 'https://dzen.ru/dream_faity_diy',
             ],
             'limit' => [
@@ -101,6 +101,6 @@ EOT);
         if (is_null($this->channelRealName)) {
             return parent::getName();
         }
-        return $this->channelRealName . '\'s latest zen.yandex posts';
+        return $this->channelRealName . "'s latest zen.yandex posts";
     }
 }

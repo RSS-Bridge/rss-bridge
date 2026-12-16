@@ -34,7 +34,7 @@ class UnraidCommunityApplicationsBridge extends BridgeAbstract
             $item = [];
             $item['title'] = $app['Name'];
             $item['timestamp'] = $app['FirstSeen'];
-            $item['author'] = explode('\'', $app['Repo'])[0];
+            $item['author'] = explode("'", $app['Repo'])[0];
             $item['content'] = '';
 
             if (isset($app['CategoryList'])) {

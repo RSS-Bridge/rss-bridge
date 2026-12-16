@@ -61,7 +61,7 @@ class AtmoOccitanieBridge extends BridgeAbstract
         $item['uri'] = $uri;
         $today = date('d/m/Y');
         $item['title'] = "Bulletin de l'air du $today pour la ville : $city.";
-        $item['title'] .= ' Retrouvez plus d\'informations en allant sur atmo-occitanie.org #QualiteAir. ' . $message;
+        $item['title'] .= " Retrouvez plus d'informations en allant sur atmo-occitanie.org #QualiteAir. " . $message;
         $item['author'] = self::MAINTAINER;
         $item['content'] = $message;
         $item['uid'] = hash('sha256', $item['title']);

@@ -27,7 +27,7 @@ class NiceMatinBridge extends FeedExpander
 
         $content = $html->find('article', 0);
         if (!$content) {
-            return 'Could not find \'section\'!';
+            return "Could not find 'section'!";
         }
 
         $text = preg_replace('#<script(.*?)>(.*?)</script>#is', '', $content->innertext);

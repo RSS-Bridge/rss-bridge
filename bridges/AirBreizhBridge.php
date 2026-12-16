@@ -13,7 +13,7 @@ class AirBreizhBridge extends BridgeAbstract
                 'type' => 'list',
                 'values' => [
                     'Tout' => '',
-                    'Rapport d\'activite' => 'rapport-dactivite',
+                    "Rapport d'activite" => 'rapport-dactivite',
                     'Etude' => 'etudes',
                     'Information' => 'information',
                     'Autres documents' => 'autres-documents',

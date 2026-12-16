@@ -208,7 +208,7 @@ final class BridgeImplementationTest extends TestCase
     private function setBridge($path): void
     {
         $this->className = '\\' . basename($path, '.php');
-        $this->assertTrue(class_exists($this->className), 'class ' . $this->className . ' doesn\'t exist');
+        $this->assertTrue(class_exists($this->className), 'class ' . $this->className . " doesn't exist");
         $this->bridge = new $this->className(
             new \NullCache(),
             new \NullLogger(),

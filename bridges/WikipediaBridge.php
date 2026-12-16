@@ -29,9 +29,9 @@ class WikipediaBridge extends BridgeAbstract
             'name' => 'Subject',
             'type' => 'list',
             'title' => 'What subject are you interested in?',
-            'exampleValue' => 'Today\'s featured article',
+            'exampleValue' => "Today's featured article",
             'values' => [
-                'Today\'s featured article' => 'tfa',
+                "Today's featured article" => 'tfa',
                 'Did you know…' => 'dyk'
             ]
         ],
@@ -68,7 +68,7 @@ class WikipediaBridge extends BridgeAbstract
 
         switch ($subject) {
             case WIKIPEDIA_SUBJECT_TFA:
-                $name = 'Today\'s featured article from '
+                $name = "Today's featured article from "
                 . strtolower($this->getInput('language'))
                 . '.wikipedia.org';
                 break;
@@ -111,7 +111,7 @@ class WikipediaBridge extends BridgeAbstract
         $function = 'getContents' . ucfirst(strtolower($this->getInput('language')));
 
         if (!method_exists($this, $function)) {
-            throwServerException('A function to get the contents for your language is missing (\'' . $function . '\')!');
+            throwServerException("A function to get the contents for your language is missing ('" . $function . "')!");
         }
 
         /*

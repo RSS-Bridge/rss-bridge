@@ -4,7 +4,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
 {
     const NAME = 'YouTube Posts Tab';
     const URI = 'https://www.youtube.com';
-    const DESCRIPTION = 'Returns posts from a channel\'s posts tab';
+    const DESCRIPTION = "Returns posts from a channel's posts tab";
     const MAINTAINER = 'VerifiedJoseph';
     const PARAMETERS = [
         'By channel ID' => [

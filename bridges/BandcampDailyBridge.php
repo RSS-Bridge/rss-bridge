@@ -15,7 +15,7 @@ class BandcampDailyBridge extends BridgeAbstract
                 'values' => [
                     'Best Ambient' => 'best-ambient',
                     'Best Beat Tapes' => 'best-beat-tapes',
-                    'Best Dance 12\'s' => 'best-dance-12s',
+                    "Best Dance 12's" => 'best-dance-12s',
                     'Best Contemporary Classical' => 'best-contemporary-classical',
                     'Best Electronic' => 'best-electronic',
                     'Best Experimental' => 'best-experimental',
