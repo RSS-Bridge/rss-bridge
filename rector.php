@@ -11,11 +11,6 @@ use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodParameterRector;
 use Rector\DeadCode\Rector\If_\RemoveOverriddenAssignBeforeIfElseRector;
 use Rector\DeadCode\Rector\Stmt\RemoveUnreachableStatementRector;
 use Rector\Php73\Rector\String_\SensitiveHereNowDocRector;
-use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertComparisonToSpecificMethodRector;
-use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertSameBoolNullToSpecificMethodRector;
-use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertSameTrueFalseToAssertTrueFalseRector;
-use Rector\PHPUnit\CodeQuality\Rector\StmtsAwareInterface\DeclareStrictTypesTestsRector;
-use Rector\Privatization\Rector\Class_\FinalizeTestCaseClassRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\AddParamFromDimFetchKeyUseRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\StrictArrayParamDimFetchRector;
 
@@ -75,15 +70,7 @@ return RectorConfig::configure()
         // keep heredoc labels as they are
         SensitiveHereNowDocRector::class,
     ])
-    ->withPreparedSets(deadCode: true, codeQuality: true, typeDeclarations: true, typeDeclarationDocblocks: true, privatization: true)
-    ->withRules([
-        // tests
-        AssertComparisonToSpecificMethodRector::class,
-        AssertSameBoolNullToSpecificMethodRector::class,
-        AssertSameTrueFalseToAssertTrueFalseRector::class,
-        DeclareStrictTypesTestsRector::class,
-        FinalizeTestCaseClassRector::class,
-    ])
+    ->withPreparedSets(deadCode: true, codeQuality: true, typeDeclarations: true, typeDeclarationDocblocks: true, privatization: true, phpunitCodeQuality: true)
     ->withComposerBased()
     ->withImportNames(importShortClasses: false)
     ->withBootstrapFiles([__DIR__ . '/lib/bootstrap.php'])
