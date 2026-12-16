@@ -142,7 +142,7 @@ class SitemapBridge extends CssSelectorBridge
                 $url = trim($url[0]->plaintext);
                 if (str_ends_with(strtolower($url), '.xml')) {
                     $nested_sitemap_xml = $this->getSitemapXml($url, true);
-                    $nested_sitemap_links = $this->sitemapXmlToList($nested_sitemap_xml, $url_pattern, null, true);
+                    $nested_sitemap_links = $this->sitemapXmlToList($nested_sitemap_xml, $url_pattern, 0, true);
                     $links = array_merge($links, $nested_sitemap_links);
                 }
             }

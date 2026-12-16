@@ -27,7 +27,7 @@ class AnimeUltimeBridge extends BridgeAbstract
 
         //Build date and filters for making requests
         $thismonth = date('mY') . $typeFilter;
-        $lastmonth = date('mY', mktime(0, 0, 0, date('n') - 1, 1, date('Y'))) . $typeFilter;
+        $lastmonth = date('mY', mktime(0, 0, 0, date('n') - 1, 1, (int) date('Y'))) . $typeFilter;
 
         //Process each HTML page until having 10 releases
         $processedOK = 0;
@@ -43,7 +43,7 @@ class AnimeUltimeBridge extends BridgeAbstract
                 //Retrieve day and build date information
                 $dateString = $daySection->plaintext;
                 $day = intval(substr($dateString, strpos($dateString, ' ') + 1, 2));
-                $item_date = strtotime(str_pad($day, 2, '0', STR_PAD_LEFT)
+                $item_date = strtotime(str_pad((string) $day, 2, '0', STR_PAD_LEFT)
                 . '-'
                 . substr($requestFilter, 0, 2)
                 . '-'

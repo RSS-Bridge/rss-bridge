@@ -99,7 +99,7 @@ class ABolaBridge extends BridgeAbstract
             $day = $date[2];
             $hour = $time[0];
             $minute = $time[1];
-            $timestamp = mktime($hour, $minute, 0, $month, $day, $year);
+            $timestamp = mktime((int) $hour, (int) $minute, 0, (int) $month, (int) $day, (int) $year);
             //Content
             $image = '<img src="' . $image . '" alt="' . $article->find('h4 span', 0)->plaintext . '" />';
             $description = '<p>' . $article->find('.media-texto > span', 0)->plaintext . '</p>';

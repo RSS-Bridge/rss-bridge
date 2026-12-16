@@ -25,8 +25,7 @@ class ForGifsBridge extends FeedExpander
         // Now let's extract that number and do some math
         // Notice: Technically we could also load the content page but that would
         // require unnecessary traffic. As long as it works...
-        $num = substr($img->src, 29, 6);
-        $num -= 1;
+        $num = (string) ((int) substr($img->src, 29, 6) - 1);
         $img->src = substr_replace($img->src, $num, 29, strlen($num));
         $img->width = 'auto';
         $img->height = 'auto';

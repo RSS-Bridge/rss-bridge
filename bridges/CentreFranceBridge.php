@@ -152,10 +152,10 @@ class CentreFranceBridge extends BridgeAbstract
             preg_match('/Publié le (\d{2}) (.+) (\d{4})( à (\d{2})h(\d{2}))?/', strip_tags($articleInformations[$publicationDateIndex]->innertext), $articleDateParts);
             if ($articleDateParts !== [] && array_key_exists($articleDateParts[2], self::$monthNumberByFrenchName)) {
                 $articleDate = new \DateTime('midnight');
-                $articleDate->setDate($articleDateParts[3], self::$monthNumberByFrenchName[$articleDateParts[2]], $articleDateParts[1]);
+                $articleDate->setDate((int) $articleDateParts[3], self::$monthNumberByFrenchName[$articleDateParts[2]], (int) $articleDateParts[1]);
 
                 if (count($articleDateParts) === 7) {
-                    $articleDate->setTime($articleDateParts[5], $articleDateParts[6]);
+                    $articleDate->setTime((int) $articleDateParts[5], (int) $articleDateParts[6]);
                 }
 
                 $item['timestamp'] = $articleDate->getTimestamp();

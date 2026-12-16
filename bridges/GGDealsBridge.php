@@ -107,7 +107,7 @@ class GGDealsBridge extends BridgeAbstract
         $name = parent::getName();
         if ($this->getInput('slug')) {
             $html = getSimpleHTMLDOMCached($this->getURI());
-            $name .= ' - ' . end($html->find('[itemscope] span'))->innertext;
+            $name .= ' - ' . $html->find('[itemscope] span', -1)->innertext;
         }
         return $name;
     }

@@ -148,7 +148,7 @@ class DisplayAction implements ActionInterface
         $item = [];
 
         // Create a unique identifier every 24 hours
-        $uniqueIdentifier = urlencode((int)(time() / 86400));
+        $uniqueIdentifier = urlencode((string) (int)(time() / 86400));
         $title = sprintf('Bridge returned error %s! (%s)', $e->getCode(), $uniqueIdentifier);
 
         $item['title'] = $title;

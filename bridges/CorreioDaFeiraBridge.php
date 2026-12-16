@@ -62,7 +62,7 @@ class CorreioDaFeiraBridge extends BridgeAbstract
             $year = $datetime[2];
             $month = $datetime[1];
             $day = $datetime[0];
-            $timestamp = mktime(0, 0, 0, $month, $day, $year);
+            $timestamp = mktime(0, 0, 0, (int) $month, (int) $day, (int) $year);
             $this->items[] = [
                 'title' => $a->find('h2.entry-title > a', 0)->plaintext,
                 'uri' => $a->find('h2.entry-title > a', 0)->href,

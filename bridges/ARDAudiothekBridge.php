@@ -105,8 +105,8 @@ class ARDAudiothekBridge extends BridgeAbstract
                 $item = [];
                 $item['uri'] = $audio->sharingUrl;
                 $item['title'] = $audio->title;
-                $imageSquare = str_replace(self::IMAGEWIDTHPLACEHOLDER, self::IMAGEWIDTH, $audio->image->url1X1);
-                $image = str_replace(self::IMAGEWIDTHPLACEHOLDER, self::IMAGEWIDTH, $audio->image->url);
+                $imageSquare = str_replace(self::IMAGEWIDTHPLACEHOLDER, (string) self::IMAGEWIDTH, $audio->image->url1X1);
+                $image = str_replace(self::IMAGEWIDTHPLACEHOLDER, (string) self::IMAGEWIDTH, $audio->image->url);
                 $item['enclosures'] = [
                     $audio->audios[0]->url,
                     $imageSquare
@@ -131,7 +131,7 @@ class ARDAudiothekBridge extends BridgeAbstract
         }
         $this->title = $processedJSON->title;
         $this->uri = $processedJSON->sharingUrl;
-        $this->icon = str_replace(self::IMAGEWIDTHPLACEHOLDER, self::IMAGEWIDTH, $processedJSON->image->url1X1);
+        $this->icon = str_replace(self::IMAGEWIDTHPLACEHOLDER, (string) self::IMAGEWIDTH, $processedJSON->image->url1X1);
         // add image file extension to URL so icon is shown in generated RSS feeds, see
         // https://github.com/RSS-Bridge/rss-bridge/blob/4aed05c7b678b5673386d61374bba13637d15487/formats/MrssFormat.php#L76
         $this->icon .= self::IMAGEEXTENSION;
