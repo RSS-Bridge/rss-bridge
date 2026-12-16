@@ -352,7 +352,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
      * Retrieve article element from its URL using content selector and return the DOM element
      * @param string $entry_url URL to retrieve article from
      * @param string $content_selector HTML selector for extracting content, e.g. "article.content"
-     * @return article DOM element
+     * @return simple_html_dom_node article DOM element
      */
     protected function fetchArticleElementFromPage($entry_url, $content_selector)
     {

@@ -103,7 +103,7 @@ class SitemapBridge extends CssSelectorBridge
     /**
      * Retrieve site map from specified URL
      * @param string $url URL pointing to any page of the site, e.g. "https://example.com/blog" OR directly to the site map e.g. "https://example.com/sitemap.xml"
-     * @param string $is_site_map TRUE if the specified URL points directly to the sitemap XML
+     * @param bool $is_site_map TRUE if the specified URL points directly to the sitemap XML
      * @return object Sitemap DOM (from parsed XML)
      */
     protected function getSitemapXml(&$url, $is_site_map = false)

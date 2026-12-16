@@ -511,7 +511,7 @@ HEREDOC;
     /**
      * This is some "localisation" function that returns the needed content using
      * the "$lang" class variable in the local class
-     * @return various the local content needed
+     * @return mixed the local content needed
      */
     protected function i8n($key)
     {
