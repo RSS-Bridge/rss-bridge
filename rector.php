@@ -84,8 +84,8 @@ return RectorConfig::configure()
         DeclareStrictTypesTestsRector::class,
         FinalizeTestCaseClassRector::class,
     ])
-    ->withComposerBased(phpunit: true)
-    ->withImportNames(importNames: false, importDocBlockNames: false, importShortClasses: false, removeUnusedImports: true)
+    ->withComposerBased()
+    ->withImportNames(importShortClasses: false)
     ->withBootstrapFiles([__DIR__ . '/lib/bootstrap.php'])
     ->withRules([
         \Rector\PHPUnit\PHPUnit100\Rector\Class_\StaticDataProviderClassMethodRector::class,
