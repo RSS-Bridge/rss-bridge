@@ -43,9 +43,8 @@ class CaschyBridge extends FeedExpander
         $article = getSimpleHTMLDOMCached($item['uri']);
 
         $article = defaultLinkTo($article, $item['uri']);
-        $item = $this->addArticleToItem($item, $article);
 
-        return $item;
+        return $this->addArticleToItem($item, $article);
     }
 
     /**

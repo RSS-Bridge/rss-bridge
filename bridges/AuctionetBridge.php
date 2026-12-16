@@ -225,7 +225,7 @@ class AuctionetBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 3600; // 1 hour
 
-    private $title;
+    private ?string $title = null;
 
     public function collectData(): void
     {
@@ -283,9 +283,7 @@ class AuctionetBridge extends BridgeAbstract
             $query['country_code'] = $country;
         }
 
-        $url = $url . '?' . http_build_query($query);
-
-        return $url;
+        return $url . '?' . http_build_query($query);
     }
 
     private function getDocumentTitle($data): string
