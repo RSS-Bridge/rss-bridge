@@ -251,7 +251,7 @@ class YoutubeBridge extends BridgeAbstract
 
         $elDatePublished = $html->find('meta[itemprop=datePublished]', 0);
         if (!is_null($elDatePublished)) {
-            $timestamp = strtotime($elDatePublished->getAttribute('content'));
+            $timestamp = strtotime($elDatePublished->getAttribute('content')) ?: null;
         }
 
         $jsonData = $this->extractJsonFromHtml($html);
@@ -286,7 +286,7 @@ class YoutubeBridge extends BridgeAbstract
             // Examples: Oct 22, 2026 | Premiered Oct 22, 2026 | Streamed live on Oct 22, 2026
             $dateText = $videoPrimaryInfo->dateText->simpleText ?? '';
             if (preg_match('/[A-Z][a-z]{2} \d{1,2}, \d{4}/', $dateText, $matches)) {
-                $timestamp = strtotime($matches[0]);
+                $timestamp = strtotime($matches[0]) ?: null;
             }
         }
 

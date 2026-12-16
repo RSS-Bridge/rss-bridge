@@ -964,7 +964,7 @@ you never try.
 QUOTES
         );
 
-        $i = round(fmod(hexdec(hash('crc32', $seed)), count($quotes)), 0);
+        $i = (int) round(fmod(hexdec(hash('crc32', $seed)), count($quotes)), 0);
         return trim(str_replace(["\r\n", "\n", "\r"], ' ', $quotes[$i]));
     }
 }

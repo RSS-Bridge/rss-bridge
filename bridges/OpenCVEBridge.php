@@ -194,7 +194,7 @@ class OpenCVEBridge extends BridgeAbstract
         $summary = $cveItem->description;
         $limit = $this->getInput('limit');
         if ($limit && mb_strlen($summary) > 100) {
-            $summary = mb_substr($summary, 0, $limit) + '...';
+            $summary = mb_substr($summary, 0, $limit) . '...';
         }
         return $titlePrefix . $cveItem->cve_id . '. ' . $summary;
     }
@@ -266,7 +266,7 @@ class OpenCVEBridge extends BridgeAbstract
         $titlePostfix = $datum->description;
         $limit = $this->getInput('limit');
         if ($limit && mb_strlen($titlePostfix) > 100) {
-            $titlePostfix = mb_substr($titlePostfix, 0, $limit) + '...';
+            $titlePostfix = mb_substr($titlePostfix, 0, $limit) . '...';
         }
         $title .= $titlePostfix;
         return $title;
