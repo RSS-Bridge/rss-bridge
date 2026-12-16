@@ -117,7 +117,7 @@ class KleinanzeigenBridge extends BridgeAbstract
                     'keywords' => $this->getInput('query'),
                     'locationStr' => $this->getInput('location'),
                     'locationId' => '',
-                    'radius' => $this->getInput('radius') || '0',
+                    'radius' => $this->getInput('radius') ?: '0',
                     'sortingField' => 'SORTING_DATE',
                     'categoryId' => $categoryId,
                     'pageNum' => $page,

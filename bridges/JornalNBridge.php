@@ -86,7 +86,7 @@ class JornalNBridge extends BridgeAbstract
             $month = (int) $date[1];
             $day = (int) $date[0];
             foreach (self::PT_MONTH_NAMES as $key => $item) {
-                if ($key === strtolower($month)) {
+                if ($key === strtolower(trim($date[1]))) {
                     $month = (int) $item;
                 }
             }

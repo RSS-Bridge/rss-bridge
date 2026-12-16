@@ -86,7 +86,7 @@ class GGDealsBridge extends BridgeAbstract
 
 
                 // First entry for type is always the lowest
-                if (!$low || $item['title'] = $low) {
+                if (!$low || $item['title'] === $low) {
                     $low = $item['title'];
                     $item['title'] .= " ($type low)";
                     $item['categories'][] = 'Low Price';
