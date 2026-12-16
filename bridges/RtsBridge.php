@@ -43,6 +43,8 @@ class RtsBridge extends BridgeAbstract
                 $url = 'https://www.rts.ch/play/v3/api/rts/production/media-section?sectionId='
                 . $sectionId;
                 break;
+            default:
+                throwServerException('Unknown context: ' . $this->queriedContext);
         }
 
         $header = [];

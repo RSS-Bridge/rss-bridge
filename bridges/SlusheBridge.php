@@ -92,6 +92,8 @@ class SlusheBridge extends BridgeAbstract
                 $uri = self::URI . '/search/posts/' . $this->getInput('search_term') .
                     '?s=1';
                 break;
+            default:
+                throwServerException('Unknown context: ' . $this->queriedContext);
         }
 
         $headers = [

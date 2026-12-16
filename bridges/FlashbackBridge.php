@@ -103,6 +103,8 @@ class FlashbackBridge extends BridgeAbstract
             } else {
                 $page = self::URI . '/sok/?query=' . $this->getInput('s') . '&search_post=0&sp=1&so=pd';
             }
+        } else {
+            throwClientException('Missing input');
         }
 
         $html = getSimpleHTMLDOM($page);

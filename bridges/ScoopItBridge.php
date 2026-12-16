@@ -18,7 +18,6 @@ class ScoopItBridge extends BridgeAbstract
 
     public function collectData(): void
     {
-        $this->request = $this->getInput('u');
         $link = self::URI . 'search?q=' . urlencode($this->getInput('u'));
 
         $html = getSimpleHTMLDOM($link);

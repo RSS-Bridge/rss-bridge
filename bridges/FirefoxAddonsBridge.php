@@ -35,6 +35,10 @@ class FirefoxAddonsBridge extends BridgeAbstract
             $item['uri'] = $this->getURI();
             $item['author'] = $author;
 
+            $size = '';
+            $downloadlink = '';
+            $xpiFilename = '';
+
             $releaseDateRegex = '/Released ([\w, ]+) - ([\w. ]+)/';
             if (preg_match($releaseDateRegex, $li->find('div.AddonVersionCard-fileInfo', 0)->plaintext, $match)) {
                 $item['timestamp'] = $match[1];

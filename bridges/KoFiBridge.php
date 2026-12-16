@@ -59,6 +59,9 @@ class KoFiBridge extends BridgeAbstract
             if (!empty($script->innertext)) {
                 if (strpos($script->innertext, 'shadowDom.innerHTML += \'') !== false) {
                     preg_match_all('/d\N+/i', $script->innertext, $aMatches);
+                    if ($aMatches[0] === []) {
+                        continue;
+                    }
                     foreach ($aMatches[0] as $match) {
                         if (strpos($match, 'article-body') !== false) {
                             break;

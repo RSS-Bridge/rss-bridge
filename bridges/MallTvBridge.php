@@ -18,6 +18,9 @@ class MallTvBridge extends BridgeAbstract
         ]
     ];
 
+    private ?string $feedUri = null;
+    private ?string $feedName = null;
+
     private function fixChars($text): string
     {
         return html_entity_decode($text, ENT_QUOTES, 'UTF-8');

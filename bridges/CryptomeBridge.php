@@ -26,9 +26,7 @@ class CryptomeBridge extends BridgeAbstract
         $html = getSimpleHTMLDOM(self::URI);
 
         $number = $this->getInput('n');
-        if (!empty($number)) {
-            $num = min($number, 20);
-        }
+        $num = empty($number) ? 20 : min($number, 20);
         $i = 0;
         foreach ($html->find('pre', 1)->find('b') as $element) {
             foreach ($element->find('a') as $element1) {

@@ -46,6 +46,7 @@ class TelegramBridge extends BridgeAbstract
     public function collectData(): void
     {
         $pages = 0;
+        $channelTitle = '';
         $url = 'https://t.me/s/' . $this->normalizeUsername();
 
         $max_pages = $this->getOption('max_pages');

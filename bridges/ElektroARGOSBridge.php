@@ -75,20 +75,6 @@ class ElektroARGOSBridge extends BridgeAbstract
     }
 
     /**
-     * Returns the keyword URL map for the bridge.
-     *
-     * @return string The Name.
-     */
-    public function getKeywordUrlMap()
-    {
-        // Get the keyword URL map from the class constant
-        $keywordUrlMap = static::KEYWORDURLMAP;
-
-        // returns the keyword URL map
-        return $keywordUrlMap;
-    }
-
-    /**
      * Returns the name for the bridge.
      *
      * @return string The Name.

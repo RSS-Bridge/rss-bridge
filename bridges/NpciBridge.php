@@ -71,6 +71,7 @@ class NpciBridge extends BridgeAbstract
             $link = $element->find('a', 0);
 
             $uri = null;
+            $pdfLink = null;
 
             if ($link) {
                 $pdfLink = $link->getAttribute('href');
@@ -81,7 +82,7 @@ class NpciBridge extends BridgeAbstract
                 'uri' => $uri,
                 'title' => $title,
                 'content' => $title,
-                'uid' => sha1($pdfLink),
+                'uid' => sha1($pdfLink ?? $title),
                 'enclosures' => [
                     $uri
                 ]

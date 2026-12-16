@@ -171,11 +171,11 @@ function getContents(
  * Gets contents from the Internet as simplhtmldom object.
  *
  * @param string $url The URL.
- * @param array $header (optional) A list of cURL header.
+ * @param array|null $header (optional) A list of cURL header.
  * For more information follow the links below.
  * * https://php.net/manual/en/function.curl-setopt.php
  * * https://curl.haxx.se/libcurl/c/CURLOPT_HTTPHEADER.html
- * @param array $opts (optional) A list of cURL options as associative array in
+ * @param array|null $opts (optional) A list of cURL options as associative array in
  * the format `$opts[$option] = $value;`, where `$option` is any `CURLOPT_XXX`
  * option and `$value` the corresponding value.
  *
@@ -225,11 +225,11 @@ function getSimpleHTMLDOM(
  *
  * @param string $url The URL.
  * @param int $ttl Cache duration in seconds.
- * @param array $header (optional) A list of cURL header.
+ * @param array|null $header (optional) A list of cURL header.
  * For more information follow the links below.
  * * https://php.net/manual/en/function.curl-setopt.php
  * * https://curl.haxx.se/libcurl/c/CURLOPT_HTTPHEADER.html
- * @param array $opts (optional) A list of cURL options as associative array in
+ * @param array|null $opts (optional) A list of cURL options as associative array in
  * the format `$opts[$option] = $value;`, where `$option` is any `CURLOPT_XXX`
  * option and `$value` the corresponding value.
  *

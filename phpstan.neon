@@ -1,0 +1,22 @@
+parameters:
+    level: 1
+
+    paths:
+        - actions
+        - bridges
+        - caches
+        - formats
+        - lib
+        - middlewares
+        - tests
+        - index.php
+
+    excludePaths:
+        analyse:
+            - lib/parsedown
+            - lib/php-urljoin
+            - lib/simplehtmldom
+
+    ignoreErrors:
+        # php-webdriver/webdriver is an optional dependency
+        - '#Facebook\\WebDriver#'

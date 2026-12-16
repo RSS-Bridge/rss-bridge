@@ -4,17 +4,21 @@ class PepperBridgeAbstract extends BridgeAbstract
 {
     const CACHE_TIMEOUT = 3600;
 
-    public function collectData()
+    public $lang = [];
+
+    public function collectData(): void
     {
         switch ($this->queriedContext) {
             case $this->i8n('context-keyword'):
-                return $this->collectDataKeywords();
+                $this->collectDataKeywords();
+                break;
             case $this->i8n('context-group'):
-                return $this->collectDataGroup();
+                $this->collectDataGroup();
+                break;
             case $this->i8n('context-talk'):
-                return $this->collectDataTalk();
+                $this->collectDataTalk();
+                break;
         }
-        return null;
     }
 
     /**
@@ -488,7 +492,7 @@ HEREDOC;
         // This permit to keep the existing Feed to work
         if ($order == $this->i8n('context-hot')) {
             $sortBy = 'temp';
-        } else if ($order == $this->i8n('context-new')) {
+        } else {
             $sortBy = 'new';
         }
         return $this->i8n('bridge-uri')

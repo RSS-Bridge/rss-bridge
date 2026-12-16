@@ -7,6 +7,10 @@ class TwitterClient
     private CacheInterface $cache;
     private string $authorization;
     private $data;
+    private string $tw_consumer_key;
+    private string $tw_consumer_secret;
+    private string $oauth_token;
+    private string $oauth_token_secret;
 
     public function __construct(CacheInterface $cache)
     {
@@ -23,8 +27,8 @@ class TwitterClient
     }
 
     private function getOauthAuthorization(
-        $oauth_token,
-        $oauth_token_secret,
+        string $oauth_token,
+        string $oauth_token_secret,
         string $method = 'GET',
         string $url = '',
         $body = '',
@@ -80,6 +84,7 @@ class TwitterClient
 
     private function extractTweetAndUsersFromGraphQL($timeline): object
     {
+        $instructions = null;
         if (isset($timeline->data->user)) {
             $result = $timeline->data->user->result;
             $instructions = $result->timeline_v2->timeline->instructions;

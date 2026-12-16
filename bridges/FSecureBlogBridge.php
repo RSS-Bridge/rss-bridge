@@ -24,6 +24,9 @@ class FSecureBlogBridge extends BridgeAbstract
         ]
     ];
 
+    private array $seen = [];
+    private int $oldest = 0;
+
     public function getURI(): string
     {
         $lang = $this->getInput('language') or 'en';

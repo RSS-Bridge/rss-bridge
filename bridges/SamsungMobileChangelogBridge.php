@@ -39,9 +39,6 @@ class SamsungMobileChangelogBridge extends BridgeAbstract
 
         // Iterate through language options, and find the English version
         $url_language = $this->getBaseURL() . $html->find('option[value=EN]', 0)->plaintext;
-        if (!isset($url_language)) {
-            throwServerException('Unable to find English version');
-        }
 
         $html = getSimpleHTMLDOMCached($url_language)
             or throwServerException('Could not request changelog: ' . $url_language);
@@ -50,6 +47,7 @@ class SamsungMobileChangelogBridge extends BridgeAbstract
         // Debug::log('Device: ' . $device);
 
         $reachedStart = false;
+        $item = [];
         foreach ($container->children() as $element) {
             if ($element->tag == 'hr') {
                 $reachedStart = true;

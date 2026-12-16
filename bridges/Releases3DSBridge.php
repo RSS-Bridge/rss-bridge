@@ -84,7 +84,7 @@ class Releases3DSBridge extends BridgeAbstract
             $item['author'] = $publisher;
             //$item['timestamp'] = $ignDate;
             //$item['enclosures'] = [$ignCoverArt];
-            $item['uri'] = empty($ignLink) ? $searchLinkDuckDuckGo : $ignLink;
+            $item['uri'] = $searchLinkDuckDuckGo;
             $item['content'] = $releaseDescription . $releaseSearchLinks;
             $this->items[] = $item;
             $limit++;

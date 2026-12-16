@@ -40,7 +40,7 @@ class EdfColorDayBridge extends BridgeAbstract
             $item = [];
 
             $text = $key . ' : ' . $this->getDisplayableColor($jsonDecoded['values'][$value]);
-            $item['uri'] = self::URI . $contractUri;
+            $item['uri'] = self::URI;
             $item['title'] = $text;
             $item['author'] = self::MAINTAINER;
             $item['content'] = $text;
