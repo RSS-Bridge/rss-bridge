@@ -215,7 +215,7 @@ class IndeedBridge extends BridgeAbstract
             return null;
         }
 
-        $limit = self::PARAMETERS['global']['limit']['defaultValue'] ?: 20;
+        $limit = self::PARAMETERS['global']['limit']['exampleValue'];
         $company = $path_segments[1];
 
         return [

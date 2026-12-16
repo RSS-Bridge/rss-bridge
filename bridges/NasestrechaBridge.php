@@ -110,8 +110,6 @@ class NasestrechaBridge extends BridgeAbstract
 
     /**
      * Collects uri, timestamp, title, content and images in the news articles from the HTML and transforms to rss.
-     *
-     * @param object $html The HTML object.
      */
     private function collectNews(\simple_html_dom $html): void
     {

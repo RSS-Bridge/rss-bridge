@@ -219,8 +219,8 @@ function break_annoying_html_tags(string $html): string
  * </html>
  * ```
  *
- * @param string $htmlContent The HTML content
- * @return string The HTML content with all ocurrences replaced
+ * @param string|simple_html_dom_node $htmlContent The HTML content
+ * @return simple_html_dom The HTML content with all ocurrences replaced
  */
 function backgroundToImg($htmlContent)
 {
@@ -243,9 +243,10 @@ function backgroundToImg($htmlContent)
  *
  * @link https://github.com/plaidfluff/php-urljoin php-urljoin
  *
- * @param string|object $dom The HTML content. Supports HTML objects or string objects
+ * @template T
+ * @param T $dom The HTML content. Supports HTML objects or string objects
  * @param string $url Fully qualified URL to the page containing relative links
- * @return string|object Content with fixed URLs.
+ * @return (T is string ? string : T) Content with fixed URLs (same type as input).
  */
 function defaultLinkTo($dom, $url)
 {
@@ -355,8 +356,9 @@ function parseSrcsetLargestImageUrl(string $srcset)
  * them back to regular ones such as 'src', making them loadable in RSS readers.
  * It also converts <picture> elements to plain <img> elements.
  *
- * @param string|object $content The HTML content. Supports HTML objects or string objects
- * @return string|object Content with fixed image/frame URLs (same type as input).
+ * @template T
+ * @param T $dom The HTML content. Supports HTML objects or string objects
+ * @return (T is string ? string : T) Content with fixed image/frame URLs (same type as input).
  */
 function convertLazyLoading($dom)
 {

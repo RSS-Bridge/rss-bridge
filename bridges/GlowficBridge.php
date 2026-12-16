@@ -34,7 +34,7 @@ class GlowficBridge extends BridgeAbstract
         $total = $response->getHeader('Total');
         $perPage = $response->getHeader('Per-Page');
 
-        $lastPage = ceil($total / $perPage);
+        $lastPage = ceil((int) $total / (int) $perPage);
 
         if (
             !is_null($this->getInput('start_page')) &&

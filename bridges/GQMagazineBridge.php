@@ -122,7 +122,7 @@ class GQMagazineBridge extends BridgeAbstract
     /**
      * Loads the full article and returns the contents
      * @param $uri The article URI
-     * @return The article content
+     * @return simple_html_dom_node|null The article content
      */
     private function loadFullArticle($uri)
     {
@@ -133,7 +133,7 @@ class GQMagazineBridge extends BridgeAbstract
     /**
      * Replaces all relative URIs with absolute ones
      * @param $element A simplehtmldom element
-     * @return The $element->innertext with all URIs replaced
+     * @return string The $element->innertext with all URIs replaced
      */
     private function replaceUriInHtmlElement($element)
     {

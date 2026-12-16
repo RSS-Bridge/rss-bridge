@@ -265,7 +265,7 @@ abstract class XPathAbstract extends BridgeAbstract
 
     /**
      * XPath expression for extracting an item timestamp from the item context
-     * @return string
+     * @return string|null
      */
     protected function getExpressionItemTimestamp()
     {
@@ -311,7 +311,7 @@ abstract class XPathAbstract extends BridgeAbstract
      * Internal helper method for quickly accessing all the user defined constants
      * in derived classes
      *
-     * @return bool|string
+     * @return bool|string|null
      */
     private function getParam(string $name)
     {
@@ -359,7 +359,7 @@ abstract class XPathAbstract extends BridgeAbstract
     /**
      * Should provide the feeds title
      *
-     * @return string
+     * @return string|null
      */
     protected function provideFeedTitle(\DOMXPath $xpath)
     {
@@ -373,7 +373,7 @@ abstract class XPathAbstract extends BridgeAbstract
     /**
      * Should provide the URL of the feed's favicon
      *
-     * @return string
+     * @return string|null
      */
     protected function provideFeedIcon(\DOMXPath $xpath)
     {
@@ -466,7 +466,7 @@ abstract class XPathAbstract extends BridgeAbstract
     }
 
     /**
-     * @return string|array
+     * @return string|array|int|false|null
      */
     protected function formatParamValue($param, $value)
     {
@@ -607,7 +607,6 @@ abstract class XPathAbstract extends BridgeAbstract
 
     /**
      * @param bool $returnXML
-     * @param bool $escapeHtml
      * @return string
      * @throws Exception
      */

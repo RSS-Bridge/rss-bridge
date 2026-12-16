@@ -23,10 +23,6 @@ class EdfColorDayBridge extends BridgeAbstract
     ];
     const CACHE_TIMEOUT = 7200; // 2h
 
-    /**
-     * @param simple_html_dom $html
-     * @param string $contractUri
-     */
     private function tempo(string $json): void
     {
         $jsonDecoded = Json::decode($json);

@@ -1,5 +1,5 @@
 parameters:
-    level: 1
+    level: 3
 
     paths:
         - actions
@@ -16,6 +16,11 @@ parameters:
             - lib/parsedown
             - lib/php-urljoin
             - lib/simplehtmldom
+
+    # reads tag attributes via __get()
+    universalObjectCratesClasses:
+        - simple_html_dom
+        - simple_html_dom_node
 
     ignoreErrors:
         # php-webdriver/webdriver is an optional dependency

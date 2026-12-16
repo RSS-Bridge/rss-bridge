@@ -123,7 +123,7 @@ class WikipediaBridge extends BridgeAbstract
     /**
     * Replaces all relative URIs with absolute ones
     * @param $element A simplehtmldom element
-    * @return The $element->innertext with all URIs replaced
+    * @return string The $element->innertext with all URIs replaced
     */
     private function replaceUriInHtmlElement($element)
     {

@@ -361,7 +361,7 @@ final class Response
      *
      * This method by default, returns only the last header.
      *
-     * @return string[]|string|null
+     * @return ($all is true ? string[]|null : string|null)
      */
     public function getHeader(string $name, bool $all = false)
     {

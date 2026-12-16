@@ -151,6 +151,7 @@ class NineteenHzBridge extends BridgeAbstract
                     continue;
                 }
                 $links = [];
+                /** @var \DOMElement $anchor */
                 foreach ($xpath->query('.//a[@href]', $row) as $anchor) {
                     $url = urljoin($uri, trim($anchor->getAttribute('href')));
                     if (preg_match('~^https?://~i', $url)) {
