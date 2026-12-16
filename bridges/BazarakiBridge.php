@@ -70,7 +70,6 @@ class BazarakiBridge extends BridgeAbstract
     /**
      * Process the advert content to clean up HTML
      *
-     * @param simple_html_dom $advert The SimpleHTMLDOM object for the advert page
      * @return string Processed HTML content
      */
     private function processAdvertContent(\simple_html_dom $advert): string
