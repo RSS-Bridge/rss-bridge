@@ -105,7 +105,7 @@ class IvooxBridge extends BridgeAbstract
     public function collectData(): void
     {
         // store locale, change to spanish
-        $originalLocales = explode(';', setlocale(LC_ALL, 0));
+        $originalLocales = explode(';', setlocale(LC_ALL, '0'));
         setlocale(LC_ALL, 'es_ES.utf8');
 
         $url_feed = '';

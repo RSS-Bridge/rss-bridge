@@ -66,7 +66,7 @@ class CollegeDeFranceBridge extends BridgeAbstract
                     '!d m Y',
                     trim(str_replace(
                         array_values($months),
-                        array_keys($months),
+                        array_map('strval', array_keys($months)),
                         $element->find('.date', 0)->plaintext
                     )),
                     $timezone

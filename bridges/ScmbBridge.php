@@ -32,7 +32,7 @@ class ScmbBridge extends BridgeAbstract
             [$date, $time] = explode(' ', $str_date);
             [$y, $m, $d] = explode('-', $date);
             [$h, $i] = explode(':', $time);
-            $timestamp = mktime($h, $i, 0, $m, $d, $y);
+            $timestamp = mktime((int) $h, (int) $i, 0, (int) $m, (int) $d, (int) $y);
             $item['timestamp'] = $timestamp;
 
             $item['content'] = $content;

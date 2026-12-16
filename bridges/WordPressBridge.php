@@ -73,7 +73,7 @@ class WordPressBridge extends FeedExpander
 
         // Remove duplicate title from content
         foreach ($article->find('h1') as $title) {
-            if (trim(html_entity_decode($title->plaintext) == $item['title'])) {
+            if (trim(html_entity_decode($title->plaintext)) == $item['title']) {
                 $title->outertext = '';
             }
         }

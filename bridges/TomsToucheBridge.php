@@ -20,7 +20,7 @@ class TomsToucheBridge extends BridgeAbstract
         $item = [];
         $item['title'] = "Toms Touché - $date";
         $item['uri'] = 'https://taz.de/#!tom=tomdestages';
-        $item['timestamp'] = mktime(0, 0, 0, $month, $day, $year);
+        $item['timestamp'] = mktime(0, 0, 0, (int) $month, (int) $day, (int) $year);
         $item['content'] = $image[0] . '</img>'; // This isn't good HTML style, but at least syntactically correct
         $item['uid'] = $image[0]->getAttribute('src');
         $this->items[] = $item;

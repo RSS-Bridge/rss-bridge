@@ -46,8 +46,7 @@ class TheBellBridge extends BridgeAbstract
     {
         $category = $this->getInput('category');
         if ($category) {
-            $labels = array_flip(self::PARAMETERS[0]['category']['values']);
-            $label = $labels[$category] ?? $category;
+            $label = $this->getKey('category') ?? $category;
             return self::NAME . ' - ' . $label;
         }
         return self::NAME;

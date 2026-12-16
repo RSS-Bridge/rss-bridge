@@ -59,7 +59,7 @@ class RtsBridge extends BridgeAbstract
             $item['timestamp'] = strtotime($element['date']);
             $item['title'] = $element['show']['title'] . ' - ' . $element['title'];
 
-            $item['duration'] = round((int)$element['duration'] / 60000);
+            $item['duration'] = (int) round((int)$element['duration'] / 60000);
             $durationInHour = date('g\hi', mktime(0, $item['duration']));
             $durationInMin = date('i\m\i\n', mktime(0, $item['duration']));
             $durationText = $item['duration'] > 60 ? $durationInHour : $durationInMin;

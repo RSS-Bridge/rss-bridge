@@ -111,7 +111,7 @@ class TldrTechBridge extends BridgeAbstract
      */
     private function extractContent(Url $url): array
     {
-        $html = getSimpleHTMLDOMCached($url);
+        $html = getSimpleHTMLDOMCached((string) $url);
         $content = $html->find('div.content-center.mt-5', 0);
         if (!$content) {
             throw new \Exception('Could not find content');

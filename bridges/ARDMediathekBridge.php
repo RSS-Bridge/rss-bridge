@@ -85,7 +85,7 @@ class ARDMediathekBridge extends BridgeAbstract
             $item['title'] = $video->longTitle;
             // in the test, aspect16x9 was the only child of images, not sure whether that is always true
             $item['enclosures'] = [
-                str_replace(self::IMAGEWIDTHPLACEHOLDER, self::IMAGEWIDTH, $video->images->aspect16x9->src)
+                str_replace(self::IMAGEWIDTHPLACEHOLDER, (string) self::IMAGEWIDTH, $video->images->aspect16x9->src)
             ];
             $item['content'] = '<img src="' . $item['enclosures'][0] . '" /><p>';
             $item['timestamp'] = $video->broadcastedOn;
