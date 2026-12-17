@@ -44,7 +44,7 @@ abstract class BaseFormatTestCase extends TestCase
                 $items[] = ($item);
             }
 
-            return (object)[
+            return (object) [
                 'meta' => $data['meta'],
                 'items' => $items,
             ];

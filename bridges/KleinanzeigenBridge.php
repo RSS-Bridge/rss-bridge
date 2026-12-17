@@ -239,7 +239,7 @@ class KleinanzeigenBridge extends BridgeAbstract
         if ($this->getInput('category')) {
             $html = getSimpleHTMLDOM($this->getURI() . '/s-kategorie-baum.html');
             foreach ($html->find('a[data-val]') as $element) {
-                $catId = (int)$element->getAttribute('data-val');
+                $catId = (int) $element->getAttribute('data-val');
                 $catName = $element->plaintext;
                 if (str_contains(strtolower($catName), strtolower($this->getInput('category')))) {
                     return $catId;

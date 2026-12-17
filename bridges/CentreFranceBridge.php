@@ -59,7 +59,7 @@ class CentreFranceBridge extends BridgeAbstract
     public function collectData(): void
     {
         $value = $this->getInput('limit');
-        if (is_numeric($value) && (int)$value >= 0) {
+        if (is_numeric($value) && (int) $value >= 0) {
             $limit = $value;
         } else {
             $limit = static::PARAMETERS['global']['limit']['defaultValue'];

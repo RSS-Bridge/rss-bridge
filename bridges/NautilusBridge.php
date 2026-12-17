@@ -86,7 +86,7 @@ class NautilusBridge extends FeedExpander
         }
         $uri .= 'feed';
 
-        $this->collectExpandableDatas($uri, (int)$this->getInput('limit'));
+        $this->collectExpandableDatas($uri, (int) $this->getInput('limit'));
     }
 
     protected function parseItem(array $item): array

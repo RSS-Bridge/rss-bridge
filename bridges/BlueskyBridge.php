@@ -207,7 +207,7 @@ class BlueskyBridge extends BridgeAbstract
                     $postRecord['embed']['$type'] === 'app.bsky.embed.gallery' || // new in v1.123; hard limit 20 img, vid incl TBD
                     $postRecord['embed']['$type'] === 'app.bsky.embed.images' ||
                     (
-                    $postRecord['embed']['$type'] === 'app.bsky.embed.recordWithMedia' &&
+                        $postRecord['embed']['$type'] === 'app.bsky.embed.recordWithMedia' &&
                     $postRecord['embed']['media']['$type'] === 'app.bsky.embed.images'
                     )
                 ) {
@@ -307,7 +307,7 @@ class BlueskyBridge extends BridgeAbstract
                             $quotedRecord['value']['embed']['$type'] === 'app.bsky.embed.gallery' ||
                             $quotedRecord['value']['embed']['$type'] === 'app.bsky.embed.images' ||
                             (
-                            $quotedRecord['value']['embed']['$type'] === 'app.bsky.embed.recordWithMedia' &&
+                                $quotedRecord['value']['embed']['$type'] === 'app.bsky.embed.recordWithMedia' &&
                             $quotedRecord['value']['embed']['media']['$type'] === 'app.bsky.embed.images'
                             )
                         ) {
@@ -372,7 +372,7 @@ class BlueskyBridge extends BridgeAbstract
                             $replyPostRecord['embed']['$type'] === 'app.bsky.embed.gallery' ||
                             $replyPostRecord['embed']['$type'] === 'app.bsky.embed.images' ||
                             (
-                            $replyPostRecord['embed']['$type'] === 'app.bsky.embed.recordWithMedia' &&
+                                $replyPostRecord['embed']['$type'] === 'app.bsky.embed.recordWithMedia' &&
                             $replyPostRecord['embed']['media']['$type'] === 'app.bsky.embed.images'
                             )
                         ) {
@@ -469,7 +469,7 @@ class BlueskyBridge extends BridgeAbstract
                                     $replyQuotedRecord['value']['embed']['$type'] === 'app.bsky.embed.gallery' ||
                                     $replyQuotedRecord['value']['embed']['$type'] === 'app.bsky.embed.images' ||
                                     (
-                                    $replyQuotedRecord['value']['embed']['$type'] === 'app.bsky.embed.recordWithMedia' &&
+                                        $replyQuotedRecord['value']['embed']['$type'] === 'app.bsky.embed.recordWithMedia' &&
                                     $replyQuotedRecord['value']['embed']['media']['$type'] === 'app.bsky.embed.images'
                                     )
                                 ) {

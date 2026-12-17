@@ -47,7 +47,7 @@ class FindACrewBridge extends BridgeAbstract
             $data['real_LocSrh_Lng'] = $this->getInput('long');
             $data['real_LocSrh_Lat'] = $this->getInput('lat');
             if ($this->getInput('distance')) {
-                $data['LocDis'] = (int)$this->getInput('distance') * 1000;
+                $data['LocDis'] = (int) $this->getInput('distance') * 1000;
             }
         }
 

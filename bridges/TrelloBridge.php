@@ -567,7 +567,7 @@ class TrelloBridge extends BridgeAbstract
         }
 
         $strings = [];
-        $entities = (array)$action->display->entities;
+        $entities = (array) $action->display->entities;
 
         foreach ($entities as $entity_name => $entity) {
             $type = $entity->type;

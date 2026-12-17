@@ -54,7 +54,7 @@ class OneFortuneADayBridge extends BridgeAbstract
 
     public function collectData(): void
     {
-        $time = gmmktime((int)$this->getInput('time'), 0, 0);
+        $time = gmmktime((int) $this->getInput('time'), 0, 0);
         if ($time > time()) {
             $time -= self::DAY_SECS;
         }

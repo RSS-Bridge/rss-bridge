@@ -99,10 +99,10 @@ class PanneauPocketBridge extends BridgeAbstract
 
         [, $day, $month, $year] = $match;
 
-        if (!checkdate((int)$month, (int)$day, (int)$year)) {
+        if (!checkdate((int) $month, (int) $day, (int) $year)) {
             return '';
         }
 
-        return mktime(0, 0, 0, (int)$month, (int)$day, (int)$year);
+        return mktime(0, 0, 0, (int) $month, (int) $day, (int) $year);
     }
 }

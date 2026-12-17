@@ -52,7 +52,6 @@ abstract class FeedExpander extends BridgeAbstract
         return $item;
     }
 
-
     public function getURI()
     {
         return $this->feed['uri'] ?? parent::getURI();

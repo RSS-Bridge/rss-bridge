@@ -78,7 +78,6 @@ class ErowallBridge extends BridgeAbstract
         }
     }
 
-
     private function getPagedURI(int|float $pgnum): string
     {
         return $this->getURI() . "/page/$pgnum";

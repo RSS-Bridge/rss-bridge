@@ -86,7 +86,6 @@ Il faut alors saisir :
                 'defaultValue' => false,
                 ],
 
-
             ],
 
     ];

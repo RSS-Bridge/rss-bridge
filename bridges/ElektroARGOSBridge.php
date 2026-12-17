@@ -235,7 +235,6 @@ class ElektroARGOSBridge extends BridgeAbstract
         return $article->href;
     }
 
-
     /**
      * Extracts the URI of the news article.
      *

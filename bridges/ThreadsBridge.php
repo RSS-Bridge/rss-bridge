@@ -81,7 +81,7 @@ class ThreadsBridge extends BridgeAbstract
                 if (!is_object($post) && !is_array($post)) {
                     continue;
                 }
-                $post = (array)$post;
+                $post = (array) $post;
                 if (!isset($post['code'])) {
                     continue;
                 }

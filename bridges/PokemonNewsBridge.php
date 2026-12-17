@@ -14,7 +14,7 @@ final class PokemonNewsBridge extends BridgeAbstract
         // todo: parse json api instead: https://www.pokemon.com/api/1/us/news/get-news.json
         $url = 'https://www.pokemon.com/us/pokemon-news';
         $dom = getSimpleHTMLDOM($url);
-        $haystack = (string)$dom;
+        $haystack = (string) $dom;
         if (str_contains($haystack, 'Request unsuccessful. Incapsula incident')) {
             throw new \Exception('Blocked by anti-bot');
         }

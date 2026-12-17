@@ -86,7 +86,6 @@ Then enter :
                 ],
             ],
 
-
     ];
 
     public $lang = [

@@ -289,7 +289,7 @@ class DeveloppezDotComBridge extends FeedExpander
         if (!empty($videoUrl)) {
             // If this is a video, we just return a link to the video
             // &#128250; => 🎞️
-            return  '<p>
+            return '<p>
 						<b>&#128250; <a href="' . $videoUrl . '">Voir la vidéo</a></b>
 					</p>';
         }

@@ -36,10 +36,10 @@ final class FeedParser
         if (isset($xml->item[0])) {
             // rss 1.0
             $channel = $xml->channel[0];
-            $feed['title'] = trim((string)$channel->title);
-            $feed['uri'] = trim((string)$channel->link);
+            $feed['title'] = trim((string) $channel->title);
+            $feed['uri'] = trim((string) $channel->link);
             if (isset($channel->image->url)) {
-                $feed['icon'] = trim((string)$channel->image->url);
+                $feed['icon'] = trim((string) $channel->image->url);
             }
             foreach ($xml->item as $item) {
                 $feed['items'][] = $this->parseRss1Item($item);
@@ -47,27 +47,27 @@ final class FeedParser
         } elseif (isset($xml->channel[0])) {
             // rss 2.0
             $channel = $xml->channel[0];
-            $feed['title'] = trim((string)$channel->title);
-            $feed['uri'] = trim((string)$channel->link);
+            $feed['title'] = trim((string) $channel->title);
+            $feed['uri'] = trim((string) $channel->link);
             if (isset($channel->image->url)) {
-                $feed['icon'] = trim((string)$channel->image->url);
+                $feed['icon'] = trim((string) $channel->image->url);
             }
             foreach ($channel->item as $item) {
                 $feed['items'][] = $this->parseRss2Item($item);
             }
         } elseif (isset($xml->entry[0])) {
             // atom 1.0
-            $feed['title'] = (string)$xml->title;
+            $feed['title'] = (string) $xml->title;
             // Find best link (only one, or first of 'alternate')
             if (!isset($xml->link)) {
                 $feed['uri'] = '';
             } elseif (count($xml->link) === 1) {
-                $feed['uri'] = (string)$xml->link[0]['href'];
+                $feed['uri'] = (string) $xml->link[0]['href'];
             } else {
                 $feed['uri'] = '';
                 foreach ($xml->link as $link) {
                     if (strtolower((string) $link['rel']) === 'alternate') {
-                        $feed['uri'] = (string)$link['href'];
+                        $feed['uri'] = (string) $link['href'];
                         break;
                     }
                 }
@@ -105,16 +105,16 @@ final class FeedParser
     {
         $item = $this->parseRss2Item($feedItem);
         if (isset($feedItem->id)) {
-            $item['uri'] = (string)$feedItem->id;
+            $item['uri'] = (string) $feedItem->id;
         }
         if (isset($feedItem->title)) {
-            $item['title'] = trim(html_entity_decode((string)$feedItem->title));
+            $item['title'] = trim(html_entity_decode((string) $feedItem->title));
         }
         if (isset($feedItem->updated)) {
-            $item['timestamp'] = strtotime((string)$feedItem->updated);
+            $item['timestamp'] = strtotime((string) $feedItem->updated);
         }
         if (isset($feedItem->author)) {
-            $item['author'] = (string)$feedItem->author->name;
+            $item['author'] = (string) $feedItem->author->name;
         }
         if (isset($feedItem->content)) {
             $contentChildren = $feedItem->content->children();
@@ -125,20 +125,20 @@ final class FeedParser
                 }
                 $item['content'] = $content;
             } else {
-                $item['content'] = (string)$feedItem->content;
+                $item['content'] = (string) $feedItem->content;
             }
         }
 
         // When "link" field is present, URL is more reliable than "id" field
         if (count($feedItem->link) === 1) {
-            $item['uri'] = (string)$feedItem->link[0]['href'];
+            $item['uri'] = (string) $feedItem->link[0]['href'];
         } else {
             foreach ($feedItem->link as $link) {
                 if (strtolower((string) $link['rel']) === 'alternate') {
-                    $item['uri'] = (string)$link['href'];
+                    $item['uri'] = (string) $link['href'];
                 }
                 if (strtolower((string) $link['rel']) === 'enclosure') {
-                    $item['enclosures'][] = (string)$link['href'];
+                    $item['enclosures'][] = (string) $link['href'];
                 }
             }
         }
@@ -170,13 +170,13 @@ final class FeedParser
 
         if (isset($feedItem->link)) {
             // todo: trim uri
-            $item['uri'] = (string)$feedItem->link;
+            $item['uri'] = (string) $feedItem->link;
         }
         if (isset($feedItem->title)) {
-            $item['title'] = trim(html_entity_decode((string)$feedItem->title));
+            $item['title'] = trim(html_entity_decode((string) $feedItem->title));
         }
         if (isset($feedItem->description)) {
-            $item['content'] = (string)$feedItem->description;
+            $item['content'] = (string) $feedItem->description;
         }
 
         $namespaces = $feedItem->getNamespaces(true);
@@ -247,22 +247,22 @@ final class FeedParser
         ];
         if (isset($feedItem->link)) {
             // todo: trim uri
-            $item['uri'] = (string)$feedItem->link;
+            $item['uri'] = (string) $feedItem->link;
         }
         if (isset($feedItem->title)) {
-            $item['title'] = html_entity_decode((string)$feedItem->title);
+            $item['title'] = html_entity_decode((string) $feedItem->title);
         }
         if (isset($feedItem->description)) {
-            $item['content'] = (string)$feedItem->description;
+            $item['content'] = (string) $feedItem->description;
         }
         $namespaces = $feedItem->getNamespaces(true);
         if (isset($namespaces['dc'])) {
             $dc = $feedItem->children($namespaces['dc']);
             if (isset($dc->date)) {
-                $item['timestamp'] = strtotime((string)$dc->date);
+                $item['timestamp'] = strtotime((string) $dc->date);
             }
             if (isset($dc->creator)) {
-                $item['author'] = (string)$dc->creator;
+                $item['author'] = (string) $dc->creator;
             }
         }
         return $item;

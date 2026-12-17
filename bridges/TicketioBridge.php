@@ -53,7 +53,6 @@ class TicketioBridge extends BridgeAbstract
                 $image = '';
             }
 
-
             // Build title out of Name and Date
             $eventTitle = $eventName . ' - ' . $eventDate;
 

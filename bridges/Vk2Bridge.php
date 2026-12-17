@@ -110,7 +110,6 @@ class Vk2Bridge extends BridgeAbstract
         // find [id1|Pawel Durow] form links
         $ret = preg_replace('/\[(\w+)\|([^\]]+)\]/', "<a href='https://vk.com/$1'>$2</a>", $ret);
 
-
         // attachments
         if (isset($post['attachments'])) {
             // level 1

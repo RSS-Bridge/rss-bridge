@@ -93,8 +93,8 @@ class EconomistBridge extends FeedExpander
                 $category = 'latest';
         }
         // limit the returned articles to 30 at max
-        if ((int)$this->getInput('limit') <= 30) {
-            $limit = (int)$this->getInput('limit');
+        if ((int) $this->getInput('limit') <= 30) {
+            $limit = (int) $this->getInput('limit');
         } else {
             $limit = 30;
         }

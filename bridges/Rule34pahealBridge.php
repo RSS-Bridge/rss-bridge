@@ -13,7 +13,7 @@ class Rule34pahealBridge extends Shimmie2Bridge
     {
         $item = [];
         $item['uri'] = rtrim($this->getURI(), '/') . $element->find('.shm-thumb-link', 0)->href;
-        $item['id'] = (int)preg_replace('/[^0-9]/', '', $element->getAttribute(static::IDATTRIBUTE));
+        $item['id'] = (int) preg_replace('/[^0-9]/', '', $element->getAttribute(static::IDATTRIBUTE));
         $item['timestamp'] = time();
         $thumbnailUri = $element->find('a', 1)->href;
         $item['categories'] = explode(' ', $element->getAttribute('data-tags'));

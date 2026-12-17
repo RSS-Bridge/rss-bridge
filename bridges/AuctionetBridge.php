@@ -256,7 +256,6 @@ class AuctionetBridge extends BridgeAbstract
         return $this->title ?: parent::getName();
     }
 
-
     /* HELPERS */
 
     private function getUrl(int $page): string

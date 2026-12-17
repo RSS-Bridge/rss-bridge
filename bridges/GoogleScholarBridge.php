@@ -165,7 +165,7 @@ class GoogleScholarBridge extends BridgeAbstract
                 $language = $this->getInput('language');
                 $sinceYear = $this->getInput('sinceYear');
                 $untilYear = $this->getInput('untilYear');
-                $minCitations = (int)$this->getInput('minCitations');
+                $minCitations = (int) $this->getInput('minCitations');
                 $includeCitations = $this->getInput('includeCitations');
                 $includePatents = $this->getInput('includePatents');
                 $reviewArticles = $this->getInput('reviewArticles');
@@ -228,7 +228,7 @@ class GoogleScholarBridge extends BridgeAbstract
                                     if (str_contains($anchorTag->plaintext, 'Cited')) {
                                         $parts = explode('Cited by ', $anchorTag->plaintext);
                                         if (isset($parts[1])) {
-                                            $citedBy = (int)$parts[1];
+                                            $citedBy = (int) $parts[1];
                                         }
                                         break;
                                     }

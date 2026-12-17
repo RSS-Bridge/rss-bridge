@@ -46,7 +46,6 @@ class TheGuardianBridge extends FeedExpander
 
         */
 
-
     ]];
 
     public function collectData(): void

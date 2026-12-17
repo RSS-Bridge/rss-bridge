@@ -384,7 +384,6 @@ class ItakuBridge extends BridgeAbstract
         return $this->getData($url, false, true);
     }
 
-
     /**
      * @param array<string, mixed> $opt
      */

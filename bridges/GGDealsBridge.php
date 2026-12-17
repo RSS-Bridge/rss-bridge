@@ -84,7 +84,6 @@ class GGDealsBridge extends BridgeAbstract
                 // Unsure how referral links change—exclude from guid
                 $item['uid'] = implode('', array_diff_key($item, ['url' => '']));
 
-
                 // First entry for type is always the lowest
                 if (!$low || $item['title'] === $low) {
                     $low = $item['title'];

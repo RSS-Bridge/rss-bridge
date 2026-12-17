@@ -29,7 +29,6 @@ class SamsungMobileChangelogBridge extends BridgeAbstract
     const STR_RELEASE_DATE = 'Release Date';
     const STR_SECURITY_PATCH_LEVEL = 'Security patch level';
 
-
     public function collectData(): void
     {
         $URL = $this->getURI();
@@ -85,7 +84,6 @@ class SamsungMobileChangelogBridge extends BridgeAbstract
             $this->items[] = $item;
         }
     }
-
 
     private function getBaseURL(): string
     {

@@ -78,14 +78,14 @@ class KitsuBridge extends BridgeAbstract
 
         foreach ($feedContent['included'] as $included) {
             if ($included['type'] === 'anime') {
-                $animeList[(int)$included['id']] = $included['attributes'];
+                $animeList[(int) $included['id']] = $included['attributes'];
             }
         }
 
         foreach ($feedContent['data'] as $episode) {
             $item = [];
 
-            $item['title'] = $animeList[(int)$episode['relationships']['media']['data']['id']]['canonicalTitle']
+            $item['title'] = $animeList[(int) $episode['relationships']['media']['data']['id']]['canonicalTitle']
              . ': Episode ' . $episode['attributes']['number'];
             $item['content'] = $episode['attributes']['canonicalTitle'];
             if ($episode['attributes']['description']) {
@@ -93,7 +93,7 @@ class KitsuBridge extends BridgeAbstract
                  . $episode['attributes']['description'];
             }
             $item['content'] .= '<br/><br/>Airdate: ' . $episode['attributes']['airdate'];
-            $item['uri'] = 'https://kitsu.io/anime/' . $animeList[(int)$episode['relationships']['media']['data']['id']]['slug']
+            $item['uri'] = 'https://kitsu.io/anime/' . $animeList[(int) $episode['relationships']['media']['data']['id']]['slug']
              . '/episodes/' . $episode['attributes']['number'];
             $item['author'] = $episode['attributes']['canonicalTitle'];
             $item['timestamp'] = strtotime($episode['attributes']['createdAt']);

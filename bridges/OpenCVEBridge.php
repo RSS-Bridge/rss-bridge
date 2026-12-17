@@ -546,10 +546,9 @@ class OpenCVEBridge extends BridgeAbstract
             </div>';
     }
 
-
     private function getVendors($datum): string
     {
-        if (count((array)$datum->vendors) === 0) {
+        if (count((array) $datum->vendors) === 0) {
             return '';
         }
 

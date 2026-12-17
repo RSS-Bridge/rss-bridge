@@ -150,7 +150,6 @@ class ComickBridge extends BridgeAbstract
                 $item['title'] .= ' - ' . $chapter['title'];
             }
 
-
             if ($this->getInput('fetch') != 'n') {
                 $chapter = $this->getComick("chapter/$hid");
                 if (isset($chapter['chapter']['md_images'])) {
