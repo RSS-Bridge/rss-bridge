@@ -130,7 +130,9 @@ class BandcampBridge extends BridgeAbstract
                 $json = json_decode($content);
 
                 if (!isset($json->results) || !is_array($json->results)) {
-                    $this->logger->info('Invalid bandcamp response', ['response' => mb_substr($content, 0, 500)]);
+                    $this->logger->info('Invalid bandcamp response', [
+                        'response' => mb_substr($content, 0, 500),
+                    ]);
                     throwServerException('Invalid response');
                 }
 

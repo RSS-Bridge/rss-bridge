@@ -103,7 +103,9 @@ EOD;
         $user = $data->user;
         if ($user->videos === null) {
             // twitch regularly does this for unknown reasons
-            $this->logger->debug('Twitch returned empty set of videos', ['data' => $data]);
+            $this->logger->debug('Twitch returned empty set of videos', [
+                'data' => $data,
+            ]);
             return;
         }
 

@@ -57,7 +57,9 @@ The default URI shows the Madara demo page.';
     {
         $uri = rtrim($this->getInput('url'), '/') . '/ajax/chapters/';
         $headers = [];
-        $opts = [CURLOPT_POST => 1];
+        $opts = [
+            CURLOPT_POST => 1,
+        ];
         return str_get_html(getContents($uri, $headers, $opts));
     }
 
@@ -66,10 +68,12 @@ The default URI shows the Madara demo page.';
         $mangaInfo = $this->getMangaInfo($this->getInput('url'));
         $uri = rtrim($mangaInfo['root'], '/') . '/wp-admin/admin-ajax.php';
         $headers = [];
-        $opts = [CURLOPT_POSTFIELDS => [
+        $opts = [
+            CURLOPT_POSTFIELDS => [
             'action' => 'manga_get_chapters',
             'manga' => $mangaInfo['id'],
-        ]];
+            ],
+        ];
         return str_get_html(getContents($uri, $headers, $opts));
     }
 

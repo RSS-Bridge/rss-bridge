@@ -28,8 +28,14 @@ class VkVideoBridge extends BridgeAbstract
     ];
 
     const TEST_DETECT_PARAMETERS = [
-        'https://vkvideo.ru/@thoisoi' => ['context' => 'Channel', 'u' => '@thoisoi'],
-        'https://vkvideo.ru/playlist/-142758151_-4' => ['context' => 'Playlist', 'p' => '-142758151_-4'],
+        'https://vkvideo.ru/@thoisoi' => [
+            'context' => 'Channel',
+            'u' => '@thoisoi',
+        ],
+        'https://vkvideo.ru/playlist/-142758151_-4' => [
+            'context' => 'Playlist',
+            'p' => '-142758151_-4',
+        ],
         'https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M' => null,
         'https://vkvideo.ru/playlist/' => null,
     ];
@@ -63,10 +69,16 @@ class VkVideoBridge extends BridgeAbstract
     public function detectParameters($url)
     {
         if (preg_match(self::PLAYLIST_REGEX, $url, $matches)) {
-            return ['context' => 'Playlist', 'p' => $matches[1]];
+            return [
+                'context' => 'Playlist',
+                'p' => $matches[1],
+            ];
         }
         if (preg_match(self::CHANNEL_REGEX, $url, $matches)) {
-            return ['context' => 'Channel', 'u' => $matches[1]];
+            return [
+                'context' => 'Channel',
+                'u' => $matches[1],
+            ];
         }
         return parent::detectParameters($url);
     }
@@ -221,7 +233,9 @@ class VkVideoBridge extends BridgeAbstract
 
     private function fetchHtml(string $url): string
     {
-        $html = getContents($url, [], [CURLOPT_USERAGENT => self::USER_AGENT]);
+        $html = getContents($url, [], [
+            CURLOPT_USERAGENT => self::USER_AGENT,
+        ]);
         if (!preg_match('//u', $html)) {
             $html = iconv('windows-1251', 'UTF-8//IGNORE', $html);
         }

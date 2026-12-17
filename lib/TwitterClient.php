@@ -276,7 +276,9 @@ class TwitterClient
             return;
         }
         $url = 'https://api.twitter.com/1.1/guest/activate.json';
-        $response = getContents($url, $this->createHttpHeaders(), [CURLOPT_POST => true]);
+        $response = getContents($url, $this->createHttpHeaders(), [
+            CURLOPT_POST => true,
+        ]);
         $guest_token = json_decode($response)->guest_token;
         $this->data['guest_token'] = $guest_token;
 

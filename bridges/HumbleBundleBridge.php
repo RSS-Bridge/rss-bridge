@@ -215,7 +215,11 @@ class HumbleBundleBridge extends BridgeAbstract
                     }
                 }
             }
-            return ['content' => $content, 'hasItems' => (bool) $seen, 'timestamp' => $bundle['startDate'] ?? null];
+            return [
+                'content' => $content,
+                'hasItems' => (bool) $seen,
+                'timestamp' => $bundle['startDate'] ?? null,
+            ];
         }
         return [];
     }

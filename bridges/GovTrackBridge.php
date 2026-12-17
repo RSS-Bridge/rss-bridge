@@ -62,10 +62,12 @@ class GovTrackBridge extends FeedExpander
             'referer: ' . parent::getURI(),
         ];
         preg_match('/var selected_feed = "(.*)";/', $html, $preg);
-        $opt = [ CURLOPT_POSTFIELDS => [
+        $opt = [
+            CURLOPT_POSTFIELDS => [
             'count' => $limit,
             'feed' => $preg[1],
-        ]];
+            ],
+        ];
 
         $html = getContents(parent::getURI() . 'events/_load_events', $header, $opt);
         $html = defaultLinkTo(str_get_html($html), parent::getURI());

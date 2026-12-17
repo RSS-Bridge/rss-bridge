@@ -94,7 +94,11 @@ class EuronewsBridge extends BridgeAbstract
             $html = getSimpleHTMLDOMCached($url);
         } catch (Exception $e) {
             // Every once in a while it fails with too many redirects
-            return ['author' => null, 'content' => null, 'enclosures' => null];
+            return [
+                'author' => null,
+                'content' => null,
+                'enclosures' => null,
+            ];
         }
         $data = $html->find('script[type="application/ld+json"]', 0)->innertext;
         $json = json_decode($data, true);

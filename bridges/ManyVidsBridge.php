@@ -45,7 +45,9 @@ class ManyVidsBridge extends BridgeAbstract
 
         $profileUrl = $this->getUri();
         $url = sprintf('%s?sort=newest', $profileUrl);
-        $opt = [CURLOPT_COOKIE => 'sfwtoggle=false'];
+        $opt = [
+            CURLOPT_COOKIE => 'sfwtoggle=false',
+        ];
         $this->htmlDom = getSimpleHTMLDOM($url, [], $opt);
 
         $elements = $this->htmlDom->find('div[class^="ProfileTabGrid_card__"]');

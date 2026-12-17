@@ -42,9 +42,13 @@ class FindACrewBridge extends BridgeAbstract
         $url = $this->getURI();
 
         if ($this->getInput('type') == 'boat') {
-            $data = ['SrhLstBtAction' => 'Create'];
+            $data = [
+                'SrhLstBtAction' => 'Create',
+            ];
         } else {
-            $data = ['SrhLstCwAction' => 'Create'];
+            $data = [
+                'SrhLstCwAction' => 'Create',
+            ];
         }
 
         if ($this->getInput('long') && $this->getInput('lat')) {

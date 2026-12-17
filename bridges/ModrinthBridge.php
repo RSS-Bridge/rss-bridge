@@ -53,7 +53,8 @@ class ModrinthBridge extends BridgeAbstract
                 'False' => 'false',
             ],
             'title' => "Whether to filter for featured or non-featured\nUnset means no filter",
-            'defaultValue', '',
+            'defaultValue',
+            '',
         ],
     ]];
 

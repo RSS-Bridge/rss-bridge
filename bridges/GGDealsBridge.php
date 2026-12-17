@@ -85,7 +85,9 @@ class GGDealsBridge extends BridgeAbstract
                     'uri' => $deal->find('.full-link', 0)->href,
                 ];
                 // Unsure how referral links change—exclude from guid
-                $item['uid'] = implode('', array_diff_key($item, ['url' => '']));
+                $item['uid'] = implode('', array_diff_key($item, [
+                    'url' => '',
+                ]));
 
                 // First entry for type is always the lowest
                 if (!$low || $item['title'] === $low) {

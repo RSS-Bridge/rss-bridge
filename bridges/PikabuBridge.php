@@ -11,20 +11,76 @@ class PikabuBridge extends BridgeAbstract
     const MAINTAINER = 'em92';
 
     const TEST_DETECT_PARAMETERS = [
-        'https://pikabu.ru/tag/IT' => ['context' => 'По тегу', 'tag' => 'IT', 'filter' => 'new'],
-        'https://pikabu.ru/tag/IT/hot' => ['context' => 'По тегу', 'tag' => 'IT', 'filter' => 'new'],
-        'https://pikabu.ru/tag/IT/best' => ['context' => 'По тегу', 'tag' => 'IT', 'filter' => 'best'],
-        'https://pikabu.ru/tag/IT?st=2&r=1' => ['context' => 'По тегу', 'tag' => 'IT', 'filter' => 'best'],
-        'https://m.pikabu.ru/tag/%D0%9A%D0%BE%D1%82/' => ['context' => 'По тегу', 'tag' => 'Кот', 'filter' => 'new'],
-        'https://pikabu.ru/community/debriefing' => ['context' => 'По сообществу', 'community' => 'debriefing', 'filter' => 'new'],
-        'https://pikabu.ru/community/debriefing/hot' => ['context' => 'По сообществу', 'community' => 'debriefing', 'filter' => 'hot'],
-        'https://pikabu.ru/community/debriefing/best' => ['context' => 'По сообществу', 'community' => 'debriefing', 'filter' => 'best'],
-        'https://pikabu.ru/@balisangre' => ['context' => 'По пользователю', 'user' => 'balisangre', 'user_filter' => 'time'],
-        'https://pikabu.ru/@balisangre/rating' => ['context' => 'По пользователю', 'user' => 'balisangre', 'user_filter' => 'rating'],
-        'https://pikabu.ru/@balisangre/mine' => ['context' => 'По пользователю', 'user' => 'balisangre', 'user_filter' => 'mine'],
-        'https://pikabu.ru/themes/animals' => ['context' => 'По теме', 'theme' => 'animals', 'theme_filter' => 'hot'],
-        'https://pikabu.ru/themes/animals?feed=new' => ['context' => 'По теме', 'theme' => 'animals', 'theme_filter' => 'new'],
-        'https://pikabu.ru/themes/animals?feed=best' => ['context' => 'По теме', 'theme' => 'animals', 'theme_filter' => 'best'],
+        'https://pikabu.ru/tag/IT' => [
+            'context' => 'По тегу',
+            'tag' => 'IT',
+            'filter' => 'new',
+        ],
+        'https://pikabu.ru/tag/IT/hot' => [
+            'context' => 'По тегу',
+            'tag' => 'IT',
+            'filter' => 'new',
+        ],
+        'https://pikabu.ru/tag/IT/best' => [
+            'context' => 'По тегу',
+            'tag' => 'IT',
+            'filter' => 'best',
+        ],
+        'https://pikabu.ru/tag/IT?st=2&r=1' => [
+            'context' => 'По тегу',
+            'tag' => 'IT',
+            'filter' => 'best',
+        ],
+        'https://m.pikabu.ru/tag/%D0%9A%D0%BE%D1%82/' => [
+            'context' => 'По тегу',
+            'tag' => 'Кот',
+            'filter' => 'new',
+        ],
+        'https://pikabu.ru/community/debriefing' => [
+            'context' => 'По сообществу',
+            'community' => 'debriefing',
+            'filter' => 'new',
+        ],
+        'https://pikabu.ru/community/debriefing/hot' => [
+            'context' => 'По сообществу',
+            'community' => 'debriefing',
+            'filter' => 'hot',
+        ],
+        'https://pikabu.ru/community/debriefing/best' => [
+            'context' => 'По сообществу',
+            'community' => 'debriefing',
+            'filter' => 'best',
+        ],
+        'https://pikabu.ru/@balisangre' => [
+            'context' => 'По пользователю',
+            'user' => 'balisangre',
+            'user_filter' => 'time',
+        ],
+        'https://pikabu.ru/@balisangre/rating' => [
+            'context' => 'По пользователю',
+            'user' => 'balisangre',
+            'user_filter' => 'rating',
+        ],
+        'https://pikabu.ru/@balisangre/mine' => [
+            'context' => 'По пользователю',
+            'user' => 'balisangre',
+            'user_filter' => 'mine',
+        ],
+        'https://pikabu.ru/themes/animals' => [
+            'context' => 'По теме',
+            'theme' => 'animals',
+            'theme_filter' => 'hot',
+        ],
+        'https://pikabu.ru/themes/animals?feed=new' => [
+            'context' => 'По теме',
+            'theme' => 'animals',
+            'theme_filter' => 'new',
+        ],
+        'https://pikabu.ru/themes/animals?feed=best' => [
+            'context' => 'По теме',
+            'theme' => 'animals',
+            'theme_filter' => 'best',
+        ],
         'https://pikabu.ru/community/debriefing/search' => null,
         'https://pikabu.ru/story/post_123' => null,
         'https://example.com/tag/IT' => null,
@@ -175,46 +231,98 @@ class PikabuBridge extends BridgeAbstract
 
         if (preg_match('#^/tag/([^/]+)$#', $path, $matches)) {
             if (($query['st'] ?? '') == '2') {
-                return ['context' => 'По тегу', 'tag' => $matches[1], 'filter' => 'best'];
+                return [
+                    'context' => 'По тегу',
+                    'tag' => $matches[1],
+                    'filter' => 'best',
+                ];
             }
-            return ['context' => 'По тегу', 'tag' => $matches[1], 'filter' => 'new'];
+            return [
+                'context' => 'По тегу',
+                'tag' => $matches[1],
+                'filter' => 'new',
+            ];
         }
         if (preg_match('#^/tag/([^/]+)/hot$#', $path, $matches)) {
             // tag pages have no separate "hot" order
-            return ['context' => 'По тегу', 'tag' => $matches[1], 'filter' => 'new'];
+            return [
+                'context' => 'По тегу',
+                'tag' => $matches[1],
+                'filter' => 'new',
+            ];
         }
         if (preg_match('#^/tag/([^/]+)/best$#', $path, $matches)) {
-            return ['context' => 'По тегу', 'tag' => $matches[1], 'filter' => 'best'];
+            return [
+                'context' => 'По тегу',
+                'tag' => $matches[1],
+                'filter' => 'best',
+            ];
         }
 
         if (preg_match('#^/community/([^/]+)$#', $path, $matches)) {
-            return ['context' => 'По сообществу', 'community' => $matches[1], 'filter' => 'new'];
+            return [
+                'context' => 'По сообществу',
+                'community' => $matches[1],
+                'filter' => 'new',
+            ];
         }
         if (preg_match('#^/community/([^/]+)/hot$#', $path, $matches)) {
-            return ['context' => 'По сообществу', 'community' => $matches[1], 'filter' => 'hot'];
+            return [
+                'context' => 'По сообществу',
+                'community' => $matches[1],
+                'filter' => 'hot',
+            ];
         }
         if (preg_match('#^/community/([^/]+)/best$#', $path, $matches)) {
-            return ['context' => 'По сообществу', 'community' => $matches[1], 'filter' => 'best'];
+            return [
+                'context' => 'По сообществу',
+                'community' => $matches[1],
+                'filter' => 'best',
+            ];
         }
 
         if (preg_match('#^/@([^/]+)$#', $path, $matches)) {
-            return ['context' => 'По пользователю', 'user' => $matches[1], 'user_filter' => 'time'];
+            return [
+                'context' => 'По пользователю',
+                'user' => $matches[1],
+                'user_filter' => 'time',
+            ];
         }
         if (preg_match('#^/@([^/]+)/rating$#', $path, $matches)) {
-            return ['context' => 'По пользователю', 'user' => $matches[1], 'user_filter' => 'rating'];
+            return [
+                'context' => 'По пользователю',
+                'user' => $matches[1],
+                'user_filter' => 'rating',
+            ];
         }
         if (preg_match('#^/@([^/]+)/mine$#', $path, $matches)) {
-            return ['context' => 'По пользователю', 'user' => $matches[1], 'user_filter' => 'mine'];
+            return [
+                'context' => 'По пользователю',
+                'user' => $matches[1],
+                'user_filter' => 'mine',
+            ];
         }
 
         if (preg_match('#^/themes/([^/]+)$#', $path, $matches)) {
             if (($query['feed'] ?? '') == 'new') {
-                return ['context' => 'По теме', 'theme' => $matches[1], 'theme_filter' => 'new'];
+                return [
+                    'context' => 'По теме',
+                    'theme' => $matches[1],
+                    'theme_filter' => 'new',
+                ];
             }
             if (($query['feed'] ?? '') == 'best') {
-                return ['context' => 'По теме', 'theme' => $matches[1], 'theme_filter' => 'best'];
+                return [
+                    'context' => 'По теме',
+                    'theme' => $matches[1],
+                    'theme_filter' => 'best',
+                ];
             }
-            return ['context' => 'По теме', 'theme' => $matches[1], 'theme_filter' => 'hot'];
+            return [
+                'context' => 'По теме',
+                'theme' => $matches[1],
+                'theme_filter' => 'hot',
+            ];
         }
 
         return null;

@@ -32,13 +32,27 @@ class Vk2Bridge extends BridgeAbstract
     ];
 
     const TEST_DETECT_PARAMETERS = [
-        'https://vk.com/id1' => ['u' => 'id1'],
-        'https://vk.com/groupname' => ['u' => 'groupname'],
-        'https://m.vk.com/groupname' => ['u' => 'groupname'],
-        'https://vk.com/groupname/anythingelse' => ['u' => 'groupname'],
-        'https://vk.com/groupname?w=somethingelse' => ['u' => 'groupname'],
-        'https://vk.com/with_underscore' => ['u' => 'with_underscore'],
-        'https://vk.com/vk.cats' => ['u' => 'vk.cats'],
+        'https://vk.com/id1' => [
+            'u' => 'id1',
+        ],
+        'https://vk.com/groupname' => [
+            'u' => 'groupname',
+        ],
+        'https://m.vk.com/groupname' => [
+            'u' => 'groupname',
+        ],
+        'https://vk.com/groupname/anythingelse' => [
+            'u' => 'groupname',
+        ],
+        'https://vk.com/groupname?w=somethingelse' => [
+            'u' => 'groupname',
+        ],
+        'https://vk.com/with_underscore' => [
+            'u' => 'with_underscore',
+        ],
+        'https://vk.com/vk.cats' => [
+            'u' => 'vk.cats',
+        ],
     ];
 
     protected $ownerNames = [];
@@ -70,7 +84,9 @@ class Vk2Bridge extends BridgeAbstract
     public function detectParameters($url): ?array
     {
         if (preg_match($this->urlRegex, $url, $matches)) {
-            return ['u' => $matches[1]];
+            return [
+                'u' => $matches[1],
+            ];
         }
 
         return null;

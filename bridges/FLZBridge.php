@@ -16,8 +16,12 @@ class FLZBridge extends BridgeAbstract
 
     // Optional FLZ+ subscription, set in config.ini.php: [FLZBridge] username = "…", password = "…"
     const CONFIGURATION = [
-        'username' => ['required' => false],
-        'password' => ['required' => false],
+        'username' => [
+            'required' => false,
+        ],
+        'password' => [
+            'required' => false,
+        ],
     ];
 
     // The context name is part of existing feed URLs and must not change.
@@ -25,20 +29,68 @@ class FLZBridge extends BridgeAbstract
 
     const PARAMETERS = [
         self::CONTEXT => [
-            'r_blaulicht' => ['name' => 'Ressort: Blaulicht', 'type' => 'checkbox'],
-            'r_bayern' => ['name' => 'Ressort: Bayern', 'type' => 'checkbox'],
-            'r_deutschlandunddiewelt' => ['name' => 'Ressort: Deutschland & die Welt', 'type' => 'checkbox'],
-            'r_sportausallerwelt' => ['name' => 'Ressort: Sport aus aller Welt', 'type' => 'checkbox'],
-            'r_wirtschaft' => ['name' => 'Ressort: Wirtschaft', 'type' => 'checkbox'],
-            'r_gastro' => ['name' => 'Ressort: Gastro', 'type' => 'checkbox'],
-            'r_ratgeber' => ['name' => 'Ressort: Ratgeber', 'type' => 'checkbox'],
-            'g_stadt_ansbach' => ['name' => 'Orte: Stadt Ansbach', 'type' => 'checkbox'],
-            'g_lk_ansbach' => ['name' => 'Orte: LK Ansbach', 'type' => 'checkbox', 'title' => '55 Orte'],
-            'g_lk_nea' => ['name' => 'Orte: LK NEA-Bad Windsheim', 'type' => 'checkbox', 'title' => '35 Orte'],
-            'g_umland' => ['name' => 'Orte: Umland', 'type' => 'checkbox', 'title' => '13 Orte, u. a. Erlangen, Fürth, Nürnberg'],
-            'more_places' => ['name' => 'Einzelne Orte', 'title' => 'Kommagetrennt', 'exampleValue' => 'Insingen, Sugenheim'],
-            'filter_ads' => ['name' => 'PR-Veröffentlichungen ausfiltern', 'type' => 'checkbox', 'defaultValue' => 'checked'],
-            'fulltext' => ['name' => 'Volltext statt Teaser', 'type' => 'checkbox', 'title' => 'FLZ+ braucht Zugangsdaten in der Bridge-Konfiguration'],
+            'r_blaulicht' => [
+                'name' => 'Ressort: Blaulicht',
+                'type' => 'checkbox',
+            ],
+            'r_bayern' => [
+                'name' => 'Ressort: Bayern',
+                'type' => 'checkbox',
+            ],
+            'r_deutschlandunddiewelt' => [
+                'name' => 'Ressort: Deutschland & die Welt',
+                'type' => 'checkbox',
+            ],
+            'r_sportausallerwelt' => [
+                'name' => 'Ressort: Sport aus aller Welt',
+                'type' => 'checkbox',
+            ],
+            'r_wirtschaft' => [
+                'name' => 'Ressort: Wirtschaft',
+                'type' => 'checkbox',
+            ],
+            'r_gastro' => [
+                'name' => 'Ressort: Gastro',
+                'type' => 'checkbox',
+            ],
+            'r_ratgeber' => [
+                'name' => 'Ressort: Ratgeber',
+                'type' => 'checkbox',
+            ],
+            'g_stadt_ansbach' => [
+                'name' => 'Orte: Stadt Ansbach',
+                'type' => 'checkbox',
+            ],
+            'g_lk_ansbach' => [
+                'name' => 'Orte: LK Ansbach',
+                'type' => 'checkbox',
+                'title' => '55 Orte',
+            ],
+            'g_lk_nea' => [
+                'name' => 'Orte: LK NEA-Bad Windsheim',
+                'type' => 'checkbox',
+                'title' => '35 Orte',
+            ],
+            'g_umland' => [
+                'name' => 'Orte: Umland',
+                'type' => 'checkbox',
+                'title' => '13 Orte, u. a. Erlangen, Fürth, Nürnberg',
+            ],
+            'more_places' => [
+                'name' => 'Einzelne Orte',
+                'title' => 'Kommagetrennt',
+                'exampleValue' => 'Insingen, Sugenheim',
+            ],
+            'filter_ads' => [
+                'name' => 'PR-Veröffentlichungen ausfiltern',
+                'type' => 'checkbox',
+                'defaultValue' => 'checked',
+            ],
+            'fulltext' => [
+                'name' => 'Volltext statt Teaser',
+                'type' => 'checkbox',
+                'title' => 'FLZ+ braucht Zugangsdaten in der Bridge-Konfiguration',
+            ],
             'limit' => self::LIMIT,
         ],
     ];
@@ -114,7 +166,9 @@ class FLZBridge extends BridgeAbstract
         foreach ($feeds as $path => $label) {
             foreach ($states[$path]['items'] ?? [] as $item) {
                 if (!isset($ads[$item['uid']])) {
-                    $items[$item['uid']] ??= $item + ['categories' => []];
+                    $items[$item['uid']] ??= $item + [
+                        'categories' => [],
+                    ];
                     $items[$item['uid']]['categories'][] = $label;
                 }
             }
@@ -206,7 +260,10 @@ class FLZBridge extends BridgeAbstract
                 $this->postponedFeeds++;
                 continue;
             }
-            $states[$path] = ['fetched' => time(), 'items' => $items];
+            $states[$path] = [
+                'fetched' => time(),
+                'items' => $items,
+            ];
             $this->saveCacheValue('feed_' . md5($path), $states[$path], 3 * 86400);
         }
         return $states;
@@ -330,7 +387,9 @@ class FLZBridge extends BridgeAbstract
     private function teaser(string $key, string $notice, string $content): string
     {
         $teaser = '<p><strong>[FLZ-Bridge] ' . e($notice) . '</strong></p>' . $content;
-        $this->saveCacheValue($key, ['teaser' => $teaser], 3600);
+        $this->saveCacheValue($key, [
+            'teaser' => $teaser,
+        ], 3600);
         return $teaser;
     }
 
@@ -364,12 +423,15 @@ class FLZBridge extends BridgeAbstract
                 'Origin: https://sso.flz.de',
                 'Referer: ' . self::SSO_URI,
                 'Cookie: ' . $jar,
-            ], [CURLOPT_POST => true, CURLOPT_POSTFIELDS => http_build_query([
+            ], [
+                CURLOPT_POST => true,
+                CURLOPT_POSTFIELDS => http_build_query([
                 'username' => $username,
                 'password' => $password,
                 'remember_me' => '1',
                 'logon' => 'Anmeldung',
-            ])]);
+                ]),
+            ]);
             $url = self::SSO_URI;
             for ($hops = 0;; $hops++) {
                 $jar = $this->cookies($response, $jar);
@@ -407,7 +469,9 @@ class FLZBridge extends BridgeAbstract
     private function fetchWithoutRedirect(string $url, array $headers, array $curlOptions = []): Response
     {
         try {
-            return getContents($url, $headers, [CURLOPT_FOLLOWLOCATION => false] + $curlOptions, true);
+            return getContents($url, $headers, [
+                CURLOPT_FOLLOWLOCATION => false,
+            ] + $curlOptions, true);
         } catch (HttpException $e) {
             if ($e->getCode() >= 300 && $e->getCode() < 400 && isset($e->response)) {
                 return $e->response;

@@ -67,7 +67,9 @@ class FallGuysBridge extends BridgeAbstract
             try {
                 $newsItemData = self::requestJsonData($newsItemUrl, true);
             } catch (\Exception $e) {
-                $this->logger->error(sprintf('Failed to request data for news item "%s" (%s)', $newsItemTitle, $newsItemUrl), ['e' => $e]);
+                $this->logger->error(sprintf('Failed to request data for news item "%s" (%s)', $newsItemTitle, $newsItemUrl), [
+                    'e' => $e,
+                ]);
                 $newsItemData = null;
             }
             if (!$newsItemData) {

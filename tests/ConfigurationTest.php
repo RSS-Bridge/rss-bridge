@@ -21,7 +21,11 @@ final class ConfigurationTest extends TestCase
 
     public function testValueFromCustomConfig(): void
     {
-        Configuration::loadConfiguration(['system' => ['timezone' => 'Europe/Berlin']]);
+        Configuration::loadConfiguration([
+            'system' => [
+                'timezone' => 'Europe/Berlin',
+            ],
+        ]);
         $this->assertSame('Europe/Berlin', Configuration::getConfig('system', 'timezone'));
     }
 

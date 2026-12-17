@@ -134,7 +134,9 @@ final readonly class FrontpageAction implements ActionInterface
                 $bridge->getDonationURI()
             );
         } else {
-            $card .= html_tag('p', $bridge->getMaintainer(), ['class' => 'maintainer']) . "\n";
+            $card .= html_tag('p', $bridge->getMaintainer(), [
+                'class' => 'maintainer',
+            ]) . "\n";
         }
         $card .= "</section>\n\n";
 
@@ -179,7 +181,9 @@ final readonly class FrontpageAction implements ActionInterface
 
             $idArg = 'arg-' . urlencode($bridgeClassName) . '-' . urlencode($contextName) . '-' . urlencode($id);
 
-            $form .= html_tag('label', $parameter['name'], ['for' => $idArg]) . "\n";
+            $form .= html_tag('label', $parameter['name'], [
+                'for' => $idArg,
+            ]) . "\n";
 
             if (
                 !isset($parameter['type'])
@@ -216,7 +220,9 @@ final readonly class FrontpageAction implements ActionInterface
             if ($params !== []) {
                 $form .= html_tag('i', 'i', $params) . "\n";
             } else {
-                $form .= html_tag('i', ' ', ['class' => 'no-info']) . "\n";
+                $form .= html_tag('i', ' ', [
+                    'class' => 'no-info',
+                ]) . "\n";
             }
         }
 

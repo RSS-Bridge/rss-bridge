@@ -38,7 +38,9 @@ class PirateCommunityBridge extends BridgeAbstract
             $parsed_url['path'] === '/forum/viewtopic.php'
             && array_key_exists('t', $parsed_query)
         ) {
-            return ['t' => $parsed_query['t']];
+            return [
+                't' => $parsed_query['t'],
+            ];
         }
 
         return null;

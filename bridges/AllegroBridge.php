@@ -77,7 +77,9 @@ class AllegroBridge extends BridgeAbstract
 
     public function collectData(): void
     {
-        $html = getContents($this->getURI(), [], [CURLOPT_COOKIE => $this->getInput('cookie')]);
+        $html = getContents($this->getURI(), [], [
+            CURLOPT_COOKIE => $this->getInput('cookie'),
+        ]);
 
         $storeData = null;
         if (preg_match('/<script[^>]*>\s*(\{\s*?"__listing_StoreState".*\})\s*<\/script>/i', $html, $match)) {

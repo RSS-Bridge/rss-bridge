@@ -22,7 +22,9 @@ class BasicAuthMiddleware implements Middleware
             $html = render(__DIR__ . '/../templates/error.html.php', [
                 'message' => 'Please authenticate in order to access this instance!',
             ]);
-            return new Response($html, 401, ['WWW-Authenticate' => 'Basic realm="RSS-Bridge"']);
+            return new Response($html, 401, [
+                'WWW-Authenticate' => 'Basic realm="RSS-Bridge"',
+            ]);
         }
         if (
             (Configuration::getConfig('authentication', 'username') !== $user)
@@ -31,7 +33,9 @@ class BasicAuthMiddleware implements Middleware
             $html = render(__DIR__ . '/../templates/error.html.php', [
                 'message' => 'Please authenticate in order to access this instance!',
             ]);
-            return new Response($html, 401, ['WWW-Authenticate' => 'Basic realm="RSS-Bridge"']);
+            return new Response($html, 401, [
+                'WWW-Authenticate' => 'Basic realm="RSS-Bridge"',
+            ]);
         }
         return $next($request);
     }

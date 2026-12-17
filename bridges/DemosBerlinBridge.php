@@ -45,7 +45,9 @@ class DemosBerlinBridge extends BridgeAbstract
                 $item['timestamp'] = $entryDay . ' ' . $entry['von'];
                 $item['title'] = $entry['thema'];
                 $location = $entry['strasse_nr'] . ' ' . $entry['plz'];
-                $locationQuery = http_build_query(['query' => $location]);
+                $locationQuery = http_build_query([
+                    'query' => $location,
+                ]);
                 $item['content'] = <<<HTML
                 <h1>{$entry['thema']}</h1>
                 <p>📅 <time datetime="{$item['timestamp']}">{$entry['datum']} {$entry['von']} - {$entry['bis']}</time></p>

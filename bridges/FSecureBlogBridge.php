@@ -109,7 +109,10 @@ class FSecureBlogBridge extends BridgeAbstract
         }
         $html = getSimpleHTMLDOMCached($url);
 
-        $rssItem = [ 'uri' => $url, 'uid' => $url ];
+        $rssItem = [
+            'uri' => $url,
+            'uid' => $url,
+        ];
         $rssItem['title'] = $html->find('meta[property=og:title]', 0)->content;
         $dt = $html->find('meta[property=article:published_time]', 0)->content;
         // Exit if too old

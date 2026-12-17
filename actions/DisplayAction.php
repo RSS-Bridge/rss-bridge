@@ -16,18 +16,26 @@ class DisplayAction implements ActionInterface
         $noproxy = $request->get('_noproxy');
 
         if (!$bridgeName) {
-            return new Response(render(__DIR__ . '/../templates/error.html.php', ['message' => 'Missing bridge name parameter']), 400);
+            return new Response(render(__DIR__ . '/../templates/error.html.php', [
+                'message' => 'Missing bridge name parameter',
+            ]), 400);
         }
         $bridgeClassName = $this->bridgeFactory->createBridgeClassName($bridgeName);
         if (!$bridgeClassName) {
-            return new Response(render(__DIR__ . '/../templates/error.html.php', ['message' => 'Bridge not found']), 404);
+            return new Response(render(__DIR__ . '/../templates/error.html.php', [
+                'message' => 'Bridge not found',
+            ]), 404);
         }
 
         if (!$format) {
-            return new Response(render(__DIR__ . '/../templates/error.html.php', ['message' => 'You must specify a format']), 400);
+            return new Response(render(__DIR__ . '/../templates/error.html.php', [
+                'message' => 'You must specify a format',
+            ]), 400);
         }
         if (!$this->bridgeFactory->isEnabled($bridgeClassName)) {
-            return new Response(render(__DIR__ . '/../templates/error.html.php', ['message' => 'This bridge is not whitelisted']), 400);
+            return new Response(render(__DIR__ . '/../templates/error.html.php', [
+                'message' => 'This bridge is not whitelisted',
+            ]), 400);
         }
 
         // Disable proxy (if enabled and per user's request)
@@ -86,16 +94,22 @@ class DisplayAction implements ActionInterface
                 $this->logger->debug(sprintf('Exception in DisplayAction(%s): %s', $bridge->getShortName(), create_sane_exception_message($e)));
             } elseif ($e instanceof RateLimitException) {
                 $this->logger->debug(sprintf('Exception in DisplayAction(%s): %s', $bridge->getShortName(), create_sane_exception_message($e)));
-                return new Response(render(__DIR__ . '/../templates/exception.html.php', ['e' => $e]), 429);
+                return new Response(render(__DIR__ . '/../templates/exception.html.php', [
+                    'e' => $e,
+                ]), 429);
             } elseif ($e instanceof HttpException) {
                 if (in_array($e->getCode(), [429, 503])) {
                     // Log with debug, immediately reproduce and return
                     $this->logger->debug(sprintf('Exception in DisplayAction(%s): %s', $bridge->getShortName(), create_sane_exception_message($e)));
-                    return new Response(render(__DIR__ . '/../templates/exception.html.php', ['e' => $e]), $e->getCode());
+                    return new Response(render(__DIR__ . '/../templates/exception.html.php', [
+                        'e' => $e,
+                    ]), $e->getCode());
                 }
                 // Some other status code which we let fail normally (but don't log it)
             } else {
-                $this->logger->error(sprintf('Exception in DisplayAction(%s)', $bridge->getShortName()), ['e' => $e]);
+                $this->logger->error(sprintf('Exception in DisplayAction(%s)', $bridge->getShortName()), [
+                    'e' => $e,
+                ]);
             }
             $errorOutput = Configuration::getConfig('error', 'output');
             $reportLimit = Configuration::getConfig('error', 'report_limit');
@@ -109,7 +123,9 @@ class DisplayAction implements ActionInterface
                     // Render the exception as a feed item
                     $items = [$this->createFeedItemFromException($e, $bridge)];
                 } elseif ($errorOutput === 'http') {
-                    return new Response(render(__DIR__ . '/../templates/exception.html.php', ['e' => $e]), 500);
+                    return new Response(render(__DIR__ . '/../templates/exception.html.php', [
+                        'e' => $e,
+                    ]), 500);
                 } elseif ($errorOutput === 'none') {
                     // Do nothing (produces an empty feed)
                 }
@@ -152,7 +168,9 @@ class DisplayAction implements ActionInterface
         $item['uid'] = $bridge->getName() . '_' . $uniqueIdentifier;
 
         $content = render_template(__DIR__ . '/../templates/bridge-error.html.php', [
-            'error' => render_template(__DIR__ . '/../templates/exception.html.php', ['e' => $e]),
+            'error' => render_template(__DIR__ . '/../templates/exception.html.php', [
+                'e' => $e,
+            ]),
             'searchUrl' => self::createGithubSearchUrl($bridge),
             'issueUrl' => self::createGithubIssueUrl($bridge, $e),
             'maintainer' => $bridge->getMaintainer(),

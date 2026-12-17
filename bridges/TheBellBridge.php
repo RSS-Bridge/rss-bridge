@@ -41,7 +41,9 @@ class TheBellBridge extends BridgeAbstract
     ]];
 
     const TEST_DETECT_PARAMETERS = [
-        'https://thebell.io/category/exclusive' => ['category' => 'exclusive'],
+        'https://thebell.io/category/exclusive' => [
+            'category' => 'exclusive',
+        ],
         'https://thebell.io/' => [],
     ];
 
@@ -143,7 +145,9 @@ GQL;
     public function detectParameters($url): ?array
     {
         if (preg_match('/^https?:\/\/thebell\.io\/category\/([\w-]+)/i', $url, $m)) {
-            return ['category' => $m[1]];
+            return [
+                'category' => $m[1],
+            ];
         }
         if (preg_match('/^https?:\/\/thebell\.io(\/|$)/i', $url)) {
             return [];

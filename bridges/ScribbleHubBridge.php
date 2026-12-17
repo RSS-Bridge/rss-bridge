@@ -156,7 +156,9 @@ class ScribbleHubBridge extends FeedExpander
 
     private function collectSeries($url): void
     {
-        $html = getSimpleHTMLDOMCached($url, 86400, [], [CURLOPT_COOKIE => 'toc_show=999']);
+        $html = getSimpleHTMLDOMCached($url, 86400, [], [
+            CURLOPT_COOKIE => 'toc_show=999',
+        ]);
         $author = $html->find('.auth_name_fic', 0)->plaintext;
         $this->title = $html->find('.fic_title', 0)->plaintext;
         $categories = [

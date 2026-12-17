@@ -18,7 +18,8 @@ class CachetBridge extends BridgeAbstract
                 'required' => true,
                 'title' => 'The URL of the Cachet installation',
                 'exampleValue' => 'https://demo.cachethq.io/',
-            ], 'additional_info' => [
+            ],
+            'additional_info' => [
                 'name' => 'Additional Timestamps',
                 'type' => 'checkbox',
                 'title' => 'Whether to include the given timestamps',
