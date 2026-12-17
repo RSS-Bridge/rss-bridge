@@ -3,7 +3,9 @@
 class InstituteForTheStudyOfWarBridge extends BridgeAbstract
 {
     const MAINTAINER = 'sqrtminusone';
+
     const NAME = 'Institute for the Study of War';
+
     const URI = 'https://understandingwar.org';
 
     const CACHE_TIMEOUT = 3600; // 1 hour

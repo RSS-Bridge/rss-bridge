@@ -3,13 +3,19 @@
 class RedditClient
 {
     private const LEGACY_API_URI = 'https://old.reddit.com';
+
     private const OAUTH_API_URI = 'https://oauth.reddit.com';
+
     private const OAUTH_TOKEN_KEY = 'reddit_oauth_token';
+
     private const VERSION = 'v0.0.3';
+
     private const USER_AGENT = 'rss-bridge ' . self::VERSION . ' (https://github.com/RSS-Bridge/rss-bridge)';
 
     private readonly CacheInterface $cache;
+
     private readonly ?string $appId;
+
     private readonly ?string $appSecret;
 
     public function __construct(CacheInterface $cache, ?string $appId = null, ?string $appSecret = null)

@@ -3,11 +3,16 @@
 class GithubTrendingBridge extends BridgeAbstract
 {
     const MAINTAINER = 'liamka';
+
     const NAME = 'Github Trending';
+
     const URI = 'https://github.com/trending';
+
     const URI_ITEM = 'https://github.com';
+
     const CACHE_TIMEOUT = 43200; // 12hr
     const DESCRIPTION = 'See what the GitHub community is most excited repos.';
+
     const PARAMETERS = [
     // If you are changing context and/or parameter names, change them also in getName().
         'By language' => [

@@ -3,8 +3,11 @@
 class WYMTNewsBridge extends BridgeAbstract
 {
     const NAME = 'WYMT Mountain News';
+
     const URI = 'https://www.wymt.com/news/';
+
     const DESCRIPTION = 'Returns the recent articles published on WYMT Mountain News (Hazard KY)';
+
     const MAINTAINER = 'mattconnell';
 
     public function collectData(): void

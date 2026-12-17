@@ -3,10 +3,14 @@
 class GolemBridge extends FeedExpander
 {
     const MAINTAINER = 'Mynacol';
+
     const NAME = 'Golem';
+
     const URI = 'https://www.golem.de/';
+
     const CACHE_TIMEOUT = 1800; // 30min
     const DESCRIPTION = 'Returns the full articles instead of only the intro';
+
     const PARAMETERS = [[
         'category' => [
             'name' => 'Category',
@@ -59,7 +63,9 @@ class GolemBridge extends FeedExpander
             'defaultValue' => '/anzeige-',
         ],
     ]];
+
     const LIMIT = 5;
+
     const HEADERS = ['Cookie: golem_consent20=simple|261101;'];
 
     public function collectData(): void

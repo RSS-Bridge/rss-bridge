@@ -7,9 +7,13 @@
 class GiteaBridge extends BridgeAbstract
 {
     const NAME = 'Gitea';
+
     const URI = 'https://gitea.io';
+
     const DESCRIPTION = 'Returns the latest issues, commits or releases';
+
     const MAINTAINER = 'gileri';
+
     const CACHE_TIMEOUT = 300; // 5 minutes
 
     const PARAMETERS = [

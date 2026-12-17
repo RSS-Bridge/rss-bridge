@@ -3,9 +3,13 @@
 class AllegroBridge extends BridgeAbstract
 {
     const NAME = 'Allegro';
+
     const URI = 'https://www.allegro.pl';
+
     const DESCRIPTION = 'Returns the search results from the Allegro.pl shopping and bidding portal';
+
     const MAINTAINER = 'wrobelda';
+
     const PARAMETERS = [[
         'url' => [
             'name' => 'Search URL',

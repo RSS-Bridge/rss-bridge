@@ -3,9 +3,13 @@
 class CubariBridge extends BridgeAbstract
 {
     const NAME = 'Cubari';
+
     const URI = 'https://cubari.moe';
+
     const DESCRIPTION = 'Parses given cubari-formatted JSON file for updates.';
+
     const MAINTAINER = 'KamaleiZestri';
+
     const PARAMETERS = [[
         'gist' => [
             'name' => 'Gist/Raw Url',

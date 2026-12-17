@@ -3,9 +3,13 @@
 class DribbbleBridge extends BridgeAbstract
 {
     const MAINTAINER = 'quentinus95';
+
     const NAME = 'Dribbble popular shots';
+
     const URI = 'https://dribbble.com';
+
     const CACHE_TIMEOUT = 1800;
+
     const DESCRIPTION = 'Returns the newest popular shots from Dribbble.';
 
     public function getIcon(): string

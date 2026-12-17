@@ -3,11 +3,16 @@
 class KoFiBridge extends BridgeAbstract
 {
     const MAINTAINER = 'walkero';
+
     const NAME = 'Ko-Fi';
+
     const URI = 'https://ko-fi.com';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Returns the newest articles.';
+
     const FEED_URI = 'https://ko-fi.com/Feed/PersonalFeed?pageIndex=0&pageId=';
+
     const PARAMETERS = [[
         'pageId' => [
             'name' => 'Page ID',

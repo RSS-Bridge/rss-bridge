@@ -3,9 +3,13 @@
 class PicartoBridge extends BridgeAbstract
 {
     const NAME = 'Picarto';
+
     const URI = 'https://picarto.tv';
+
     const DESCRIPTION = 'Produces a new feed item each time a channel goes live';
+
     const CACHE_TIMEOUT = 300;
+
     const PARAMETERS = [[
             'channel' => [
                 'name'      => 'Channel name',

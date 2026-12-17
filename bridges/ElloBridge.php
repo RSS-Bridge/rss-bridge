@@ -3,8 +3,11 @@
 class ElloBridge extends BridgeAbstract
 {
     const MAINTAINER = 'teromene';
+
     const NAME = 'Ello';
+
     const URI = 'https://ello.co/';
+
     const CACHE_TIMEOUT = 4800; // 2hours
     const DESCRIPTION = 'Returns the newest posts for Ello';
 

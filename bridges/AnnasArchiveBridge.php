@@ -3,9 +3,13 @@
 class AnnasArchiveBridge extends BridgeAbstract
 {
     const NAME = "Anna's Archive";
+
     const MAINTAINER = 'APT37';
+
     const URI = 'https://annas-archive.gl/';
+
     const DESCRIPTION = "Returns books from Anna's Archive";
+
     const PARAMETERS = [
         [
             'q' => [

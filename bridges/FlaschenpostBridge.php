@@ -3,9 +3,13 @@
 class FlaschenpostBridge extends BridgeAbstract
 {
     const NAME = 'Flaschenpost';
+
     const URI = 'https://www.flaschenpost.de/';
+
     const DESCRIPTION = 'Aktuelle Angebote auf Flaschenpost.de';
+
     const MAINTAINER = 'sal0max';
+
     const CACHE_TIMEOUT = 3600; // 1 hour
     const PARAMETERS = [
         [

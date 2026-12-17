@@ -3,9 +3,13 @@
 class EBayBridge extends BridgeAbstract
 {
     const NAME = 'eBay';
+
     const DESCRIPTION = 'Returns the search results from the eBay auctioning platforms';
+
     const URI = 'https://www.eBay.com';
+
     const MAINTAINER = 'NotsoanoNimus, wrobelda';
+
     const PARAMETERS = [[
         'url' => [
             'name' => 'Search URL',

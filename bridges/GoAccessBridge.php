@@ -3,9 +3,13 @@
 class GoAccessBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Simounet';
+
     const NAME = 'GoAccess';
+
     const URI_BASE = 'https://goaccess.io';
+
     const URI = self::URI_BASE . '/release-notes';
+
     const CACHE_TIMEOUT = 21600; // 6h
     const DESCRIPTION = 'GoAccess releases.';
 

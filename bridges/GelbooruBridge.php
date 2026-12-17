@@ -3,8 +3,11 @@
 class GelbooruBridge extends BridgeAbstract
 {
     const MAINTAINER = 'mitsukarenai';
+
     const NAME = 'Gelbooru';
+
     const URI = 'https://gelbooru.com/';
+
     const DESCRIPTION = 'Returns images from given page';
 
     const PARAMETERS = [

@@ -5,9 +5,13 @@ declare(strict_types=1);
 class YouTubeFeedExpanderBridge extends FeedExpander
 {
     const NAME = 'YouTube Feed Expander';
+
     const MAINTAINER = 'phantop';
+
     const URI = 'https://www.youtube.com/';
+
     const DESCRIPTION = 'Returns the latest videos from a YouTube channel';
+
     const PARAMETERS = [[
         'channel' => [
             'name' => 'Channel ID',

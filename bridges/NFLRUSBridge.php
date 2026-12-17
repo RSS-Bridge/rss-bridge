@@ -3,8 +3,11 @@
 class NFLRUSBridge extends BridgeAbstract
 {
     const NAME = 'NFLRUS';
+
     const URI = 'http://nflrus.ru/';
+
     const DESCRIPTION = 'Returns the recent articles published on nflrus.ru';
+
     const MAINTAINER = 'Maxim Shpak';
 
     public function collectData(): void

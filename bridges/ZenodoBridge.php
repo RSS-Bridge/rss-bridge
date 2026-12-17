@@ -3,9 +3,13 @@
 class ZenodoBridge extends BridgeAbstract
 {
     const MAINTAINER = 'theradialactive';
+
     const NAME = 'Zenodo';
+
     const URI = 'https://zenodo.org';
+
     const CACHE_TIMEOUT = 10;
+
     const DESCRIPTION = 'Returns the newest content of Zenodo';
 
     public function collectData(): void

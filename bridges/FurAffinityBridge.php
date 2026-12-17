@@ -3,10 +3,14 @@
 class FurAffinityBridge extends BridgeAbstract
 {
     const NAME = 'FurAffinity';
+
     const URI = 'https://www.furaffinity.net';
+
     const CACHE_TIMEOUT = 300; // 5min
     const DESCRIPTION = 'Returns posts from various sections of FurAffinity';
+
     const MAINTAINER = 'Roliga, mruac';
+
     const CONFIGURATION = [
         'aCookie' => [
             'required' => false,
@@ -18,6 +22,7 @@ class FurAffinityBridge extends BridgeAbstract
             'defaultValue' => '4ce65691-b50f-4742-a990-bf28d6de16ee',
         ],
     ];
+
     const PARAMETERS = [
         'Search' => [
             'q' => [

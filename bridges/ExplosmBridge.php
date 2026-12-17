@@ -3,9 +3,13 @@
 class ExplosmBridge extends BridgeAbstract
 {
     const NAME = 'Explosm: Cyanide & Happiness';
+
     const URI = 'https://explosm.net';
+
     const DESCRIPTION = 'A Webcomic by Kris Wilson, Rob DenBleyker, and Dave McElfatrick.';
+
     const MAINTAINER = 'sal0max, bockiii';
+
     const CACHE_TIMEOUT = 60 * 60 * 2; // 2 hours
     const PARAMETERS = [[
             'limit' => [

@@ -3,10 +3,14 @@
 class Drive2ruBridge extends BridgeAbstract
 {
     const MAINTAINER = 'dotter-ak';
+
     const NAME = 'Drive2.ru';
+
     const URI = 'https://drive2.ru/';
+
     const DESCRIPTION = 'Лента новостей и тестдрайвов, бортжурналов по выбранной марке или модели
 		(также работает с фильтром по категориям), блогов пользователей и публикаций по темам.';
+
     const PARAMETERS = [
         'Новости и тест-драйвы' => [],
         'Бортжурналы (По модели или марке)' => [

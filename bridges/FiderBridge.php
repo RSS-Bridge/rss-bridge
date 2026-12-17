@@ -3,9 +3,13 @@
 class FiderBridge extends BridgeAbstract
 {
     const NAME = 'Fider';
+
     const URI = 'https://fider.io/';
+
     const DESCRIPTION = 'Bridge for any Fider instance';
+
     const MAINTAINER = 'Oliver Nutter';
+
     const PARAMETERS = [
         'global' => [
             'instance' => [
@@ -30,7 +34,9 @@ class FiderBridge extends BridgeAbstract
     ];
 
     private ?string $instance = null;
+
     private ?string $posturi = null;
+
     private ?string $title = null;
 
     public function getName()

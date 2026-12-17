@@ -5,9 +5,13 @@ declare(strict_types=1);
 class SubitoBridge extends BridgeAbstract
 {
     const NAME = 'Subito';
+
     const URI = 'https://www.subito.it/';
+
     const DESCRIPTION = 'Returns ads from search';
+
     const MAINTAINER = 'bagnacauda';
+
     const CACHE_TIMEOUT = 3600;
 
     const PARAMETERS = [[

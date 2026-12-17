@@ -3,8 +3,11 @@
 class BleepingComputerBridge extends FeedExpander
 {
     const MAINTAINER = 'csisoap';
+
     const NAME = 'Bleeping Computer';
+
     const URI = 'https://www.bleepingcomputer.com/';
+
     const DESCRIPTION = 'Returns the newest articles.';
 
     public function collectData(): void

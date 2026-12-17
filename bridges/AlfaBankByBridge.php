@@ -3,9 +3,13 @@
 class AlfaBankByBridge extends BridgeAbstract
 {
     const MAINTAINER = 'lassana';
+
     const NAME = 'AlfaBank.by Новости';
+
     const URI = 'https://www.alfabank.by';
+
     const DESCRIPTION = 'Уведомления Alfa-Now — новости от Альфа-Банка';
+
     const CACHE_TIMEOUT = 3600; // 1 hour
     const PARAMETERS = [
         'News' => [

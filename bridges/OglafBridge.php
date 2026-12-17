@@ -3,9 +3,13 @@
 class OglafBridge extends FeedExpander
 {
     const NAME = 'Oglaf';
+
     const URI = 'https://www.oglaf.com/';
+
     const DESCRIPTION = 'Fetch the entire comic image';
+
     const MAINTAINER = 'tillcash';
+
     const PARAMETERS = [
         [
             'limit' => [

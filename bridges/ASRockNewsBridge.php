@@ -3,9 +3,13 @@
 class ASRockNewsBridge extends BridgeAbstract
 {
     const NAME = 'ASRock News';
+
     const URI = 'https://www.asrock.com';
+
     const DESCRIPTION = 'Returns latest news articles';
+
     const MAINTAINER = 'VerifiedJoseph';
+
     const PARAMETERS = [];
 
     const CACHE_TIMEOUT = 3600; // 1 hour

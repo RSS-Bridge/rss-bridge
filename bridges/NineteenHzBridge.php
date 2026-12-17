@@ -5,9 +5,13 @@ declare(strict_types=1);
 class NineteenHzBridge extends BridgeAbstract
 {
     const NAME = '19Hz';
+
     const URI = 'https://19hz.info/';
+
     const DESCRIPTION = 'Electronic music events by region and location.';
+
     const MAINTAINER = 'ItzEdInYourBed';
+
     const PARAMETERS = [[
         'listing' => [
             'name' => 'Region and location',

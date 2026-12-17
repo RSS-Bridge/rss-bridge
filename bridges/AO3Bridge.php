@@ -3,10 +3,15 @@
 class AO3Bridge extends BridgeAbstract
 {
     const NAME = 'AO3';
+
     const URI = 'https://archiveofourown.org/';
+
     const CACHE_TIMEOUT = 1800;
+
     const DESCRIPTION = 'Returns works or chapters from Archive of Our Own';
+
     const MAINTAINER = 'Phantop';
+
     const PARAMETERS = [
         'List' => [
             'url' => [
@@ -53,6 +58,7 @@ class AO3Bridge extends BridgeAbstract
             ],
         ],
     ];
+
     // AO3 asked us to identify as a bot rather than imitate a browser (#3188)
     private const HEADERS = [
         'User-Agent: rss-bridge bot (https://github.com/RSS-Bridge/rss-bridge)',
@@ -67,6 +73,7 @@ class AO3Bridge extends BridgeAbstract
         'Upgrade-Insecure-Requests:',
         'Priority:',
     ];
+
     private $title;
 
     /**

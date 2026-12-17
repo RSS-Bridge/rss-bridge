@@ -9,8 +9,11 @@ declare(strict_types=1);
 class DonnonsBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Binnette';
+
     const NAME = 'Donnons.org';
+
     const URI = 'https://donnons.org';
+
     const CACHE_TIMEOUT = 1800; // 30min
     const DESCRIPTION = 'Retourne les dons depuis le site Donnons.org.';
 

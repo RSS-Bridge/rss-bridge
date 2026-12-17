@@ -3,10 +3,15 @@
 class HinduTamilBridge extends FeedExpander
 {
     const NAME = 'HinduTamil';
+
     const URI = 'https://www.hindutamil.in';
+
     const FEED_BASE_URL = 'https://feeds.feedburner.com/Hindu_Tamil_';
+
     const DESCRIPTION = 'Retrieve full articles from hindutamil.in feeds';
+
     const MAINTAINER = 'tillcash';
+
     const PARAMETERS = [
         [
             'topic' => [

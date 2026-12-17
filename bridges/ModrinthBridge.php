@@ -7,8 +7,11 @@ declare(strict_types=1);
 class ModrinthBridge extends BridgeAbstract
 {
     const NAME = 'Modrinth';
+
     const URI = 'https://modrinth.com/';
+
     const DESCRIPTION = 'For new versions of mods, resource packs, etc.';
+
     const MAINTAINER = 'xnand';
 
     const PARAMETERS = [[

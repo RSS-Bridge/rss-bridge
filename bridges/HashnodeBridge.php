@@ -3,10 +3,14 @@
 class HashnodeBridge extends BridgeAbstract
 {
     const MAINTAINER = 'liamka';
+
     const NAME = 'Hashnode';
+
     const URI = 'https://hashnode.com';
+
     const CACHE_TIMEOUT = 3600; // 1hr
     const DESCRIPTION = 'See trending or latest posts in Hashnode community.';
+
     const LATEST_POSTS = 'https://hashnode.com/api/stories/recent?page=';
 
     public function collectData(): void

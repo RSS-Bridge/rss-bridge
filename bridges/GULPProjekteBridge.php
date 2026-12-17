@@ -8,8 +8,11 @@ use Facebook\WebDriver\WebDriverExpectedCondition;
 class GULPProjekteBridge extends WebDriverAbstract
 {
     const NAME = 'GULP Projekte';
+
     const URI = 'https://www.gulp.de/gulp2/g/projekte';
+
     const DESCRIPTION = 'Projektsuche';
+
     const MAINTAINER = 'hleskien';
 
     const MAXITEMS = 60;

@@ -3,9 +3,13 @@
 class NyaaTorrentsBridge extends BridgeAbstract
 {
     const MAINTAINER = 'ORelio & Jisagi';
+
     const NAME = 'NyaaTorrents';
+
     const URI = 'https://nyaa.si/';
+
     const DESCRIPTION = 'Returns the newest torrents, with optional search criteria.';
+
     const PARAMETERS = [
         [
             'f' => [

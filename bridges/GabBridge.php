@@ -3,9 +3,13 @@
 final class GabBridge extends BridgeAbstract
 {
     const NAME = 'Gab';
+
     const URI = 'https://gab.com/';
+
     const DESCRIPTION = 'Gab is an American alt-tech microblogging and social networking service';
+
     const MAINTAINER = 'dvikan';
+
     const PARAMETERS = [
         [
             'username' => [

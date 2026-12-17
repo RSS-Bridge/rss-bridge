@@ -3,9 +3,13 @@
 class GovTrackBridge extends FeedExpander
 {
     const NAME = 'GovTrack';
+
     const MAINTAINER = 'phantop';
+
     const URI = 'https://www.govtrack.us/';
+
     const DESCRIPTION = 'Returns posts and bills from GovTrack.us';
+
     const PARAMETERS = [[
         'feed' => [
             'name' => 'Feed to track',

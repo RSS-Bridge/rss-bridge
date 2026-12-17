@@ -3,9 +3,13 @@
 class AlbionOnlineBridge extends BridgeAbstract
 {
     const NAME = 'Albion Online Changelog';
+
     const MAINTAINER = 'otakuf';
+
     const URI = 'https://albiononline.com';
+
     const DESCRIPTION = 'Returns the changes made to the Albion Online';
+
     const CACHE_TIMEOUT = 3600; // 60min
 
     const PARAMETERS = [ [

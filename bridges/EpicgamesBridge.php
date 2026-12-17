@@ -3,9 +3,13 @@
 class EpicgamesBridge extends BridgeAbstract
 {
     const NAME = 'Epic Games Store News';
+
     const MAINTAINER = 'otakuf';
+
     const URI = 'https://www.epicgames.com';
+
     const DESCRIPTION = 'Returns the latest posts from epicgames.com';
+
     const CACHE_TIMEOUT = 3600; // 60min
 
     const PARAMETERS = [ [

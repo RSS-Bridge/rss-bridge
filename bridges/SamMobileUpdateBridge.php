@@ -5,9 +5,13 @@ declare(strict_types=1);
 class SamMobileUpdateBridge extends BridgeAbstract
 {
     const NAME = 'SamMobile updates';
+
     const URI = 'https://www.sammobile.com/samsung/security/';
+
     const DESCRIPTION = 'Fetches the latest security patches for Samsung devices';
+
     const MAINTAINER = 'floviolleau';
+
     const PARAMETERS = [
         [
             'model' => [
@@ -22,6 +26,7 @@ class SamMobileUpdateBridge extends BridgeAbstract
             ],
         ],
     ];
+
     const CACHE_TIMEOUT = 7200; // 2h
 
     public function collectData(): void

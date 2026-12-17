@@ -3,8 +3,11 @@
 class ForensicArchitectureBridge extends BridgeAbstract
 {
     const NAME = 'Forensic Architecture';
+
     const URI = 'https://forensic-architecture.org/';
+
     const DESCRIPTION = 'Generates content feeds from forensic-architecture.org';
+
     const MAINTAINER = 'tillcash';
 
     public function collectData(): void

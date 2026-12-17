@@ -3,9 +3,13 @@
 class ActivisionResearchBridge extends BridgeAbstract
 {
     const NAME = 'Activision Research Blog';
+
     const URI = 'https://research.activision.com';
+
     const DESCRIPTION = 'Posts from the Activision Research blog';
+
     const MAINTAINER = 'thefranke';
+
     const CACHE_TIMEOUT = 86400; // 24h
 
     public function collectData(): void

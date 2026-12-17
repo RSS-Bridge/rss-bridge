@@ -3,9 +3,13 @@
 class ImgsedBridge extends BridgeAbstract
 {
     const MAINTAINER = 'sysadminstory';
+
     const NAME = 'Imgsed';
+
     const URI = 'https://imgsed.com/';
+
     const INSTAGRAMURI = 'https://www.instagram.com/';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Returns Imgsed (Instagram viewer) content by user';
 
@@ -36,6 +40,7 @@ class ImgsedBridge extends BridgeAbstract
             ],
         ],
     ];
+
     const TEST_DETECT_PARAMETERS = [
         'https://www.instagram.com/instagram/' => ['context' => 'Username', 'u' => 'instagram', 'post' => 'on', 'story' => 'on', 'tagged' => 'on'],
         'https://instagram.com/instagram/' => ['context' => 'Username', 'u' => 'instagram', 'post' => 'on', 'story' => 'on', 'tagged' => 'on'],
@@ -236,6 +241,7 @@ HTML,
     {
         return str_replace(self::URI, self::INSTAGRAMURI, $url);
     }
+
     private function descriptionToTitle($description)
     {
         return strlen($description) > 60 ? mb_substr($description, 0, 57) . '...' : $description;

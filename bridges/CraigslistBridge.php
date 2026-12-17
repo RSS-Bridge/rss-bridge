@@ -3,7 +3,9 @@
 class CraigslistBridge extends BridgeAbstract
 {
     const NAME = 'Craigslist';
+
     const URI = 'https://craigslist.org/';
+
     const DESCRIPTION = 'Returns craigslist search results';
 
     const PARAMETERS = [

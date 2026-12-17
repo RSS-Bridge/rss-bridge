@@ -3,8 +3,11 @@
 class DailymotionBridge extends BridgeAbstract
 {
     const MAINTAINER = 'mitsukarenai';
+
     const NAME = 'Dailymotion';
+
     const URI = 'https://www.dailymotion.com/';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Returns the 5 newest videos by username/playlist or search';
 
@@ -40,6 +43,7 @@ class DailymotionBridge extends BridgeAbstract
     private $feedName = '';
 
     private string $apiUrl = 'https://api.dailymotion.com';
+
     private string $apiFields = 'created_time,description,id,owner.screenname,tags,thumbnail_url,title,url';
 
     public function getIcon(): string

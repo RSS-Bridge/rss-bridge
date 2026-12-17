@@ -3,10 +3,15 @@
 class OpenwrtSecurityBridge extends BridgeAbstract
 {
     const NAME = 'OpenWrt Security Advisories';
+
     const URI = 'https://openwrt.org/advisory/start';
+
     const DESCRIPTION = 'Security Advisories published by openwrt.org';
+
     const MAINTAINER = 'mschwld';
+
     const CACHE_TIMEOUT = 3600;
+
     const WEBROOT = 'https://openwrt.org';
 
     public function collectData(): void

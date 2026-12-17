@@ -5,9 +5,13 @@ declare(strict_types=1);
 class FLZBridge extends BridgeAbstract
 {
     const NAME = 'Fränkische Landeszeitung';
+
     const URI = 'https://www.flz.de/';
+
     const DESCRIPTION = 'Westmittelfranken nach Ressort und Ort, ohne PR-Veröffentlichungen. FLZ+-Volltext mit hinterlegten Zugangsdaten';
+
     const MAINTAINER = 'meyerjom';
+
     const CACHE_TIMEOUT = 1800;
 
     // Optional FLZ+ subscription, set in config.ini.php: [FLZBridge] username = "…", password = "…"
@@ -65,22 +69,33 @@ class FLZBridge extends BridgeAbstract
     ];
 
     const AD_FEED = '/sonderthemen';
+
     // Links start with the title, which may change, and end with the article id.
     const ARTICLE_ID = '~/cnt-id-([\w-]+)~';
+
     const RSS_ENDPOINT = 'https://www.flz.de/api/content/public/rss?path=';
+
     const SSO_URI = 'https://sso.flz.de/auth/authorize?client_id=pscontent-portal&redirect_uri=https://www.flz.de/abo_service';
+
     const LOGON_STATUS_URI = 'https://sso.flz.de/auth/logonstatus';
 
     // The RSS endpoint answers HTTP 429 after about 27 quick requests.
     const MAX_FEED_REQUESTS = 25;
+
     const MAX_ARTICLE_REQUESTS = 10;
 
     private string $cookie = '';
+
     private ?string $loginProblem = null;
+
     private int $feedRequests = 0;
+
     private int $articleRequests = 0;
+
     private bool $throttled = false;
+
     private int $postponedFeeds = 0;
+
     private int $postponedArticles = 0;
 
     public function collectData(): void

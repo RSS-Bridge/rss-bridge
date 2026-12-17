@@ -3,9 +3,13 @@
 class FolhaDeSaoPauloBridge extends FeedExpander
 {
     const MAINTAINER = 'somini';
+
     const NAME = 'Folha de São Paulo';
+
     const URI = 'https://www1.folha.uol.com.br';
+
     const DESCRIPTION = 'Returns the newest posts from Folha de São Paulo (full text)';
+
     const PARAMETERS = [
         [
             'feed' => [

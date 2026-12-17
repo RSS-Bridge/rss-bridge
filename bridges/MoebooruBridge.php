@@ -3,9 +3,12 @@
 class MoebooruBridge extends BridgeAbstract
 {
     const NAME = 'Moebooru';
+
     const URI = 'https://moe.dev.myconan.net/';
+
     const CACHE_TIMEOUT = 1800; // 30min
     const DESCRIPTION = 'Returns images from given page';
+
     const MAINTAINER = 'pmaziere';
 
     const PARAMETERS = [ [

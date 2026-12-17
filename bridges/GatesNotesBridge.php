@@ -3,9 +3,13 @@
 class GatesNotesBridge extends BridgeAbstract
 {
     const MAINTAINER = 'corenting';
+
     const NAME = 'Gates Notes';
+
     const URI = 'https://www.gatesnotes.com';
+
     const DESCRIPTION = 'Returns the newest articles.';
+
     const CACHE_TIMEOUT = 21600; // 6h
 
     public function collectData(): void

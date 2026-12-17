@@ -3,9 +3,13 @@
 class GettrBridge extends BridgeAbstract
 {
     const NAME = 'Gettr.com';
+
     const URI = 'https://gettr.com';
+
     const DESCRIPTION = 'Fetches the latest posts from a GETTR user';
+
     const MAINTAINER = 'dvikan';
+
     const CACHE_TIMEOUT = 60 * 15; // 15m
     const PARAMETERS = [
         [

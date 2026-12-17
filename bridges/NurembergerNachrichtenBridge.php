@@ -3,10 +3,15 @@
 class NurembergerNachrichtenBridge extends BridgeAbstract
 {
     const MAINTAINER = 'schabi.org';
+
     const NAME = 'Nürnberger Nachrichten';
+
     const CACHE_TIMEOUT = 3600;
+
     const URI = 'https://www.nn.de';
+
     const DESCRIPTION = 'Bridge for NurembergerNachrichten news site nn.de';
+
     const PARAMETERS = [ [
         'region' => [
             'name' => 'region',

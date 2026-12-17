@@ -3,11 +3,16 @@
 class StockFilingsBridge extends FeedExpander
 {
     const MAINTAINER = 'captn3m0';
+
     const NAME = 'SEC Stock filings';
+
     const URI = 'https://www.sec.gov/edgar/searchedgar/companysearch.html';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Tracks SEC Filings for a single company';
+
     const SEARCH_URL = 'https://www.sec.gov/cgi-bin/browse-edgar?owner=exclude&action=getcompany&CIK=';
+
     const WEBSITE_ROOT = 'https://www.sec.gov';
 
     const PARAMETERS = [

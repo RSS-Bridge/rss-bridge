@@ -3,9 +3,13 @@
 class BukowskisBridge extends BridgeAbstract
 {
     const NAME = 'Bukowskis';
+
     const URI = 'https://www.bukowskis.com';
+
     const DESCRIPTION = 'Fetches info about auction objects from Bukowskis auction house';
+
     const MAINTAINER = 'Qluxzz';
+
     const PARAMETERS = [[
         'category' => [
             'name' => 'Category',

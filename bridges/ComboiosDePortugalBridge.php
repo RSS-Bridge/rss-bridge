@@ -5,8 +5,11 @@ declare(strict_types=1);
 class ComboiosDePortugalBridge extends BridgeAbstract
 {
     const NAME = 'CP | Avisos';
+
     const URI = 'https://www.cp.pt';
+
     const DESCRIPTION = 'Comboios de Portugal | Avisos';
+
     const MAINTAINER = 'FJSFerreira';
 
     const PARAMETERS = [

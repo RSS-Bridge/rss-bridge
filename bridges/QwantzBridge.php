@@ -3,7 +3,9 @@
 class QwantzBridge extends FeedExpander
 {
     const NAME = 'Dinosaur Comics';
+
     const URI = 'https://qwantz.com/';
+
     const DESCRIPTION = 'Latest comic.';
 
     public function collectData(): void

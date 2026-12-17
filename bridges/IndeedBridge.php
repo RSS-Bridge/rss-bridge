@@ -3,9 +3,13 @@
 class IndeedBridge extends BridgeAbstract
 {
     const NAME = 'Indeed';
+
     const URI = 'https://www.indeed.com/';
+
     const DESCRIPTION = 'Returns reviews and comments for a company of your choice';
+
     const MAINTAINER = 'logmanoriginal';
+
     const CACHE_TIMEOUT = 14400; // 4 hours
 
     const PARAMETERS = [

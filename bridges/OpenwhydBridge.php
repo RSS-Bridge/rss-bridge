@@ -3,8 +3,11 @@
 class OpenwhydBridge extends BridgeAbstract
 {
     const MAINTAINER = 'kranack';
+
     const NAME = 'Openwhyd';
+
     const URI = 'https://openwhyd.org';
+
     const CACHE_TIMEOUT = 600; // 10min
     const DESCRIPTION = 'Returns 10 newest music from user profile';
 

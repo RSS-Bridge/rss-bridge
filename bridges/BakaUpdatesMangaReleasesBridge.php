@@ -3,9 +3,13 @@
 class BakaUpdatesMangaReleasesBridge extends BridgeAbstract
 {
     const NAME = 'Baka Updates Manga Releases';
+
     const URI = 'https://www.mangaupdates.com/';
+
     const DESCRIPTION = 'Get the latest series releases';
+
     const MAINTAINER = 'fulmeek, KamaleiZestri';
+
     const PARAMETERS = [
         'By series' => [
             'series_id' => [
@@ -24,8 +28,11 @@ class BakaUpdatesMangaReleasesBridge extends BridgeAbstract
             ],
         ],
     ];
+
     const LIMIT_COLS = 5;
+
     const LIMIT_ITEMS = 10;
+
     const RELEASES_URL = 'https://www.mangaupdates.com/releases.html';
 
     private string $feedName = '';

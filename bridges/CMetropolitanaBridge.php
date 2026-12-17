@@ -5,8 +5,11 @@ declare(strict_types=1);
 class CMetropolitanaBridge extends BridgeAbstract
 {
     const NAME = 'CMetropolitana';
+
     const URI = 'https://carrismetropolitana.pt';
+
     const DESCRIPTION = 'CMetropolitana | Alertas';
+
     const MAINTAINER = 'FJSFerreira';
 
     public function collectData(): void

@@ -3,9 +3,13 @@
 class BooruprojectBridge extends DanbooruBridge
 {
     const MAINTAINER = 'mitsukarenai';
+
     const NAME = 'Booruproject';
+
     const URI = 'https://booru.org/';
+
     const DESCRIPTION = 'Returns images from given page of booruproject';
+
     const PARAMETERS = [
         'global' => [
             'p' => [
@@ -30,8 +34,11 @@ class BooruprojectBridge extends DanbooruBridge
     ];
 
     const PATHTODATA = '.thumb';
+
     const IDATTRIBUTE = 'id';
+
     const TAGATTRIBUTE = 'title';
+
     const PIDBYPAGE = 20;
 
     protected function getFullURI(): string

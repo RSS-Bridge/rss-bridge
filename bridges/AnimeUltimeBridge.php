@@ -3,10 +3,14 @@
 class AnimeUltimeBridge extends BridgeAbstract
 {
     const MAINTAINER = 'ORelio';
+
     const NAME = 'Anime-Ultime';
+
     const URI = 'http://www.anime-ultime.net/';
+
     const CACHE_TIMEOUT = 10800; // 3h
     const DESCRIPTION = 'Returns the newest releases posted on Anime-Ultime.';
+
     const PARAMETERS = [ [
         'type' => [
         'name' => 'Type',

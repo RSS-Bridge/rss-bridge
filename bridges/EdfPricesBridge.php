@@ -5,10 +5,14 @@ declare(strict_types=1);
 class EdfPricesBridge extends BridgeAbstract
 {
     const NAME = 'EDF tarifs';
+
     // pull info from this site for now because EDF do not provide correct opendata
     const URI = 'https://www.jechange.fr';
+
     const DESCRIPTION = 'Fetches the latest infos of EDF prices';
+
     const MAINTAINER = 'floviolleau';
+
     const PARAMETERS = [
         [
             'contract' => [
@@ -57,6 +61,7 @@ class EdfPricesBridge extends BridgeAbstract
             ],
         ],
     ];
+
     const CACHE_TIMEOUT = 7200; // 2h
 
     // Where to find each contract's pricing table right now. Only this map needs

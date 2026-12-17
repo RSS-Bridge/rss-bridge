@@ -3,8 +3,11 @@
 class CssSelectorComplexBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Lars Stegman';
+
     const NAME = 'CSS Selector Complex';
+
     const URI = 'https://github.com/RSS-Bridge/rss-bridge/';
+
     const DESCRIPTION = <<<EOT
         Convert any site to RSS feed using CSS selectors (Advanced Users). The bridge first selects 
         the element describing the article entries. It then extracts the links to the articles from 
@@ -12,6 +15,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
         the selected elements, or downloads the page for each article and parses those. Parsing the 
         elements or page is done using the provided selectors.
         EOT;
+
     const PARAMETERS = [
         [
             'home_page' => [

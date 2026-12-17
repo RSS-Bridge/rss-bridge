@@ -5,9 +5,13 @@ declare(strict_types=1);
 class DealabsBridge extends PepperBridgeAbstract
 {
     const NAME = 'Dealabs';
+
     const URI = 'https://www.dealabs.com/';
+
     const DESCRIPTION = 'Affiche les Deals de Dealabs';
+
     const MAINTAINER = 'sysadminstory';
+
     const PARAMETERS = [
         'Recherche par Mot(s) clé(s)' => [
             'q' => [

@@ -3,8 +3,11 @@
 class KitsuBridge extends BridgeAbstract
 {
     const NAME = 'Kitsu Episode Updates';
+
     const URI = 'https://kitsu.io';
+
     const DESCRIPTION = 'Lists latest upcoming episodes';
+
     // const PARAMETERS = array();
     const CACHE_TIMEOUT = 3600;
 

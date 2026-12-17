@@ -3,9 +3,13 @@
 class WorldbankBridge extends BridgeAbstract
 {
     const NAME = 'World Bank Group';
+
     const URI = 'https://www.worldbank.org/en/news/all';
+
     const DESCRIPTION = 'Return articles from The World Bank Group All News';
+
     const MAINTAINER = 'tillcash';
+
     const PARAMETERS = [
         [
             'lang' => [

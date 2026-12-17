@@ -8,9 +8,12 @@
 class IvooxBridge extends BridgeAbstract
 {
     const NAME = 'Ivoox';
+
     const URI = 'https://www.ivoox.com/';
+
     const CACHE_TIMEOUT = 10800; // 3h
     const DESCRIPTION = 'Returns the 10 newest episodes by keyword search';
+
     const MAINTAINER = 'xurxof'; // based on YoutubeBridge by mitsukarenai
     const PARAMETERS = [
         'Search result' => [

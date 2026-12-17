@@ -3,8 +3,11 @@
 class FunkBridge extends BridgeAbstract
 {
     const MAINTAINER = 'µKöff';
+
     const NAME = 'Funk';
+
     const URI = 'https://www.funk.net/';
+
     const DESCRIPTION = 'Videos per channel of German public video-on-demand service Funk';
 
     const PARAMETERS = [

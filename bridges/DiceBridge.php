@@ -3,8 +3,11 @@
 class DiceBridge extends BridgeAbstract
 {
     const MAINTAINER = 'rogerdc';
+
     const NAME = 'Dice Unofficial RSS';
+
     const URI = 'https://www.dice.com/';
+
     const DESCRIPTION = 'The Unofficial Dice RSS';
     // const CACHE_TIMEOUT = 86400; // 1 day
 

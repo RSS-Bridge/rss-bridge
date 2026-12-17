@@ -5,8 +5,11 @@ declare(strict_types=1);
 class FeedExpanderExampleBridge extends FeedExpander
 {
     const MAINTAINER = 'logmanoriginal';
+
     const NAME = 'FeedExpander Example';
+
     const URI = 'http://github.com/RSS-Bridge/rss-bridge/';
+
     const DESCRIPTION = 'Example bridge to test FeedExpander';
 
     const PARAMETERS = [

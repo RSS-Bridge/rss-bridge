@@ -3,9 +3,13 @@
 class CubariProxyBridge extends BridgeAbstract
 {
     const NAME = 'Cubari Proxy';
+
     const MAINTAINER = 'phantop';
+
     const URI = 'https://cubari.moe';
+
     const DESCRIPTION = 'Returns chapters from Cubari.';
+
     const PARAMETERS = [[
         'service' => [
             'name' => 'Content service',

@@ -3,9 +3,13 @@
 class CssSelectorFeedExpanderBridge extends CssSelectorBridge
 {
     const MAINTAINER = 'ORelio';
+
     const NAME = 'CSS Selector Feed Expander';
+
     const URI = 'https://github.com/RSS-Bridge/rss-bridge/';
+
     const DESCRIPTION = 'Expand any site RSS feed using CSS selectors (Advanced Users)';
+
     const PARAMETERS = [
         [
             'feed' => [

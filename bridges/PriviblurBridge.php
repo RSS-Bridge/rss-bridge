@@ -3,9 +3,13 @@
 class PriviblurBridge extends BridgeAbstract
 {
     const NAME = 'Priviblur';
+
     const MAINTAINER = 'phantop';
+
     const URI = 'https://github.com/syeopite/priviblur';
+
     const DESCRIPTION = 'Returns Tumblr posts from a Priviblur link';
+
     const PARAMETERS = [
         [
             'url' => [
@@ -17,6 +21,7 @@ class PriviblurBridge extends BridgeAbstract
     ];
 
     private $title;
+
     private string $favicon = 'https://www.tumblr.com/favicon.ico';
 
     public function collectData(): void

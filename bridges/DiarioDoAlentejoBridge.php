@@ -3,9 +3,13 @@
 class DiarioDoAlentejoBridge extends BridgeAbstract
 {
     const MAINTAINER = 'somini';
+
     const NAME = 'Diário do Alentejo';
+
     const URI = 'https://www.diariodoalentejo.pt';
+
     const DESCRIPTION = 'Semanário Regionalista Independente';
+
     const CACHE_TIMEOUT = 28800; // 8h
 
     /* This is used to hack around obtaining a timestamp. It's just a list of Month names in Portuguese ... */

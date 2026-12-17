@@ -3,8 +3,11 @@
 class SummitsOnTheAirBridge extends BridgeAbstract
 {
     const MAINTAINER = 's0lesurviv0r';
+
     const NAME = 'Summits On The Air Spots';
+
     const URI = 'https://api2.sota.org.uk/api/spots/';
+
     const CACHE_TIMEOUT = 60; // 1m
     const DESCRIPTION = 'Summits On The Air Activator Spots';
 

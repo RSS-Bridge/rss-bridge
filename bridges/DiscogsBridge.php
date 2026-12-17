@@ -3,9 +3,13 @@
 class DiscogsBridge extends BridgeAbstract
 {
     const MAINTAINER = 'teromene';
+
     const NAME = 'DiscogsBridge';
+
     const URI = 'https://www.discogs.com/';
+
     const DESCRIPTION = 'Returns releases from discogs';
+
     const PARAMETERS = [
         'Artist Releases' => [
             'artistid' => [
@@ -68,6 +72,7 @@ class DiscogsBridge extends BridgeAbstract
             ],
         ],
     ];
+
     const CONFIGURATION = [
         /**
          * When a personal access token is provided, Discogs' API will

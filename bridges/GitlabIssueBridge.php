@@ -3,8 +3,11 @@
 class GitlabIssueBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Mynacol';
+
     const NAME = 'Gitlab Issue/Merge Request/Epic';
+
     const URI = 'https://gitlab.com/';
+
     const CACHE_TIMEOUT = 1800; // 30min
     const DESCRIPTION = 'Returns  comments of an issue/MR/Epic of a gitlab project';
 

@@ -5,12 +5,17 @@ class BundesbankBridge extends BridgeAbstract
     const PARAM_LANG = 'lang';
 
     const LANG_EN = 'en';
+
     const LANG_DE = 'de';
 
     const NAME = 'Bundesbank';
+
     const URI = 'https://www.bundesbank.de/';
+
     const DESCRIPTION = 'Returns the latest studies of the Bundesbank (Germany)';
+
     const MAINTAINER = 'logmanoriginal';
+
     const CACHE_TIMEOUT = 86400; // 24 hours
 
     const PARAMETERS = [

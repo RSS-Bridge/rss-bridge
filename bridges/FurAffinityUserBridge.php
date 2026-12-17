@@ -3,9 +3,13 @@
 class FurAffinityUserBridge extends BridgeAbstract
 {
     const NAME = 'FurAffinity User Gallery';
+
     const URI = 'https://www.furaffinity.net';
+
     const MAINTAINER = 'CyberJacob';
+
     const DESCRIPTION = 'See https://rss-bridge.github.io/rss-bridge/Bridge_Specific/Furaffinityuser.html for explanation';
+
     const PARAMETERS = [
         [
             'searchUsername' => [

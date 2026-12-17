@@ -3,10 +3,14 @@
 class MozillaSecurityBridge extends BridgeAbstract
 {
     const MAINTAINER = 'm0le.net';
+
     const NAME = 'Mozilla Security Advisories';
+
     const URI = 'https://www.mozilla.org/en-US/security/advisories/';
+
     const CACHE_TIMEOUT = 7200; // 2h
     const DESCRIPTION = 'Mozilla Security Advisories';
+
     const WEBROOT = 'https://www.mozilla.org';
 
     public function collectData(): void

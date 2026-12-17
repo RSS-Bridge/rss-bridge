@@ -3,10 +3,15 @@
 class BodaccBridge extends BridgeAbstract
 {
     const NAME = 'BODACC';
+
     const URI = 'https://bodacc-datadila.opendatasoft.com/';
+
     const DESCRIPTION = 'Fetches announces from the French Government "Bulletin Officiel Des Annonces Civiles et Commerciales".';
+
     const CACHE_TIMEOUT = 86400;
+
     const MAINTAINER = 'quent1';
+
     const PARAMETERS = [
         'Annonces commerciales' => [
             'departement' => [

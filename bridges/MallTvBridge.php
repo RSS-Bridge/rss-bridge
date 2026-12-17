@@ -3,9 +3,13 @@
 class MallTvBridge extends BridgeAbstract
 {
     const NAME = 'MALL.TV';
+
     const URI = 'https://www.mall.tv';
+
     const CACHE_TIMEOUT = 3600;
+
     const DESCRIPTION = 'Return newest videos';
+
     const MAINTAINER = 'kolarcz';
 
     const PARAMETERS = [
@@ -19,6 +23,7 @@ class MallTvBridge extends BridgeAbstract
     ];
 
     private ?string $feedUri = null;
+
     private ?string $feedName = null;
 
     private function fixChars($text): string

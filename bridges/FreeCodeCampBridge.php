@@ -3,9 +3,13 @@
 class FreeCodeCampBridge extends FeedExpander
 {
     const MAINTAINER = 'IceWreck';
+
     const NAME = 'FreeCodecamp';
+
     const URI = 'https://www.freecodecamp.org';
+
     const CACHE_TIMEOUT = 3600;
+
     const DESCRIPTION = 'RSS feed for FreeCodeCamp';
     // Freecodecamp removed their old full content rss feed and replaced it with one liner content.
 

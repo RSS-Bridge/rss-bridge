@@ -3,8 +3,11 @@
 class WorldOfTanksBridge extends FeedExpander
 {
     const MAINTAINER = 'Riduidel';
+
     const NAME = 'World of Tanks';
+
     const URI = 'https://worldoftanks.eu/';
+
     const DESCRIPTION = 'News about the tank slaughter game.';
 
     const PARAMETERS = [ [

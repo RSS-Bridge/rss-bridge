@@ -3,8 +3,11 @@
 class KoreusBridge extends FeedExpander
 {
     const MAINTAINER = 'pit-fgfjiudghdf';
+
     const NAME = 'Koreus';
+
     const URI = 'https://www.koreus.com/';
+
     const DESCRIPTION = 'Returns the newest posts from Koreus (full text)';
 
     protected function parseItem(array $item): array

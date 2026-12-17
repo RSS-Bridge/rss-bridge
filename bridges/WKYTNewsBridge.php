@@ -3,8 +3,11 @@
 class WKYTNewsBridge extends BridgeAbstract
 {
     const NAME = 'WKYT Lexington News';
+
     const URI = 'https://www.wkyt.com/news/';
+
     const DESCRIPTION = 'Returns the recent articles published on WKYT News (Lexington KY)';
+
     const MAINTAINER = 'mattconnell';
 
     public function collectData(): void

@@ -3,10 +3,14 @@
 class CNETFranceBridge extends FeedExpander
 {
     const MAINTAINER = 'leomaradan';
+
     const NAME = 'CNET France';
+
     const URI = 'https://www.cnetfrance.fr/';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'CNET France RSS with filters';
+
     const PARAMETERS = [
         'filters' => [
             'title' => [
@@ -25,6 +29,7 @@ class CNETFranceBridge extends FeedExpander
     ];
 
     private array $bannedTitle = [];
+
     private array $bannedURL = [];
 
     public function collectData(): void

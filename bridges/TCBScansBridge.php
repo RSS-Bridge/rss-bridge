@@ -3,9 +3,13 @@
 class TCBScansBridge extends BridgeAbstract
 {
     const NAME = 'TCB Scans';
+
     const URI = 'https://tcbscans.me/';
+
     const DESCRIPTION = 'Returns the latest chapter from a TCB Scans project';
+
     const MAINTAINER = 'osvfj';
+
     const PARAMETERS = [[
         'manga' => [
             'name' => 'Manga',
@@ -44,6 +48,7 @@ class TCBScansBridge extends BridgeAbstract
             'title' => 'Activate to hide the title of the chapter and just show the number',
         ],
     ]];
+
     const CACHE_TIMEOUT = 60 * 15;
 
     public function collectData(): void

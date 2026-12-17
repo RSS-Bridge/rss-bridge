@@ -3,8 +3,11 @@
 class AstrophysicsDataSystemBridge extends BridgeAbstract
 {
     const NAME = 'SAO/NASA Astrophysics Data System';
+
     const DESCRIPTION = 'Returns the latest publications from a query';
+
     const URI = 'https://ui.adsabs.harvard.edu';
+
     const PARAMETERS = [
         'Publications' => [
             'query' => [

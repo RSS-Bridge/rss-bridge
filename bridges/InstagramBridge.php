@@ -4,7 +4,9 @@ class InstagramBridge extends BridgeAbstract
 {
     // const MAINTAINER = 'pauder';
     const NAME = 'Instagram';
+
     const URI = 'https://www.instagram.com/';
+
     const DESCRIPTION = 'Returns the newest images';
 
     const CONFIGURATION = [
@@ -69,7 +71,9 @@ class InstagramBridge extends BridgeAbstract
     ];
 
     const USER_QUERY_HASH = '58b6785bea111c67129decbe6a448951';
+
     const TAG_QUERY_HASH = '9b498c08113f1e09617a1703c22b2f32';
+
     const SHORTCODE_QUERY_HASH = '865589822932d1b43dfe312121dd353a';
 
     private bool $fallbackMode = false;

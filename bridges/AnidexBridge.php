@@ -3,11 +3,14 @@
 class AnidexBridge extends BridgeAbstract
 {
     const MAINTAINER = 'ORelio';
+
     const NAME = 'Anidex';
+
     const URI = 'http://anidex.info/'; // anidex.info has ddos-guard so we need to use anidex.moe
     const ALTERNATE_URI = 'https://anidex.moe/'; // anidex.moe returns 301 unless Host is set to anidex.info
     const ALTERNATE_HOST = 'anidex.info'; // Correct host for requesting anidex.moe without 301 redirect
     const DESCRIPTION = 'Returns the newest torrents, with optional search criteria.';
+
     const PARAMETERS = [
         [
             'id' => [

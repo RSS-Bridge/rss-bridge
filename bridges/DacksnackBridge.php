@@ -3,8 +3,11 @@
 class DacksnackBridge extends BridgeAbstract
 {
     const NAME = 'Däcksnack';
+
     const URI = 'https://www.tidningendacksnack.se';
+
     const DESCRIPTION = 'Latest news by the magazine Däcksnack';
+
     const MAINTAINER = 'ajain-93';
 
     public function getIcon(): string

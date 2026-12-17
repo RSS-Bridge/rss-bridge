@@ -3,9 +3,13 @@
 class NikonDownloadCenterBridge extends BridgeAbstract
 {
     const NAME = "Nikon Download Center – What's New";
+
     const URI = 'https://downloadcenter.nikonimglib.com/';
+
     const DESCRIPTION = 'Firmware updates and new software from Nikon.';
+
     const MAINTAINER = 'sal0max';
+
     const CACHE_TIMEOUT = 60 * 60 * 2; // 2 hours
 
     public function getURI(): string

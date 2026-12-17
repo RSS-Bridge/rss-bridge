@@ -3,8 +3,11 @@
 class ForGifsBridge extends FeedExpander
 {
     const MAINTAINER = 'logmanoriginal';
+
     const NAME = 'forgifs';
+
     const URI = 'https://forgifs.com';
+
     const DESCRIPTION = 'Returns the forgifs feed with actual gifs instead of images';
 
     public function collectData(): void

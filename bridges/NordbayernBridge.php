@@ -5,10 +5,15 @@ declare(strict_types=1);
 class NordbayernBridge extends BridgeAbstract
 {
     const MAINTAINER = 'schabi.org';
+
     const NAME = 'Nordbayern';
+
     const CACHE_TIMEOUT = 3600;
+
     const URI = 'https://www.nordbayern.de';
+
     const DESCRIPTION = 'Bridge for Bavarian regional news site nordbayern.de';
+
     const PARAMETERS = [
         [
             'region' => [

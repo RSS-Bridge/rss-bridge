@@ -5,9 +5,13 @@ declare(strict_types=1);
 final class UsenixBridge extends BridgeAbstract
 {
     const NAME = 'USENIX';
+
     const URI = 'https://www.usenix.org/publications';
+
     const DESCRIPTION = 'Digital publications from USENIX (usenix.org)';
+
     const MAINTAINER = 'dvikan';
+
     const PARAMETERS = [
         'USENIX ;login:' => [
         ],

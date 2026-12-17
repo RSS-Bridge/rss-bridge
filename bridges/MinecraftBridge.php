@@ -5,9 +5,13 @@ declare(strict_types=1);
 class MinecraftBridge extends BridgeAbstract
 {
     const NAME = 'Minecraft';
+
     const URI = 'https://www.minecraft.net';
+
     const DESCRIPTION = 'Catch up on the latest Minecraft articles';
+
     const MAINTAINER = 'tillcash';
+
     const PARAMETERS = [
         [
             'category' => [
@@ -65,6 +69,7 @@ class MinecraftBridge extends BridgeAbstract
             ];
         }
     }
+
     /**
      * For compatibility for tags from before 2026-02-12
      */

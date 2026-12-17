@@ -3,9 +3,13 @@
 class InternetArchiveBridge extends BridgeAbstract
 {
     const NAME = 'Internet Archive';
+
     const URI = 'https://archive.org';
+
     const DESCRIPTION = 'Returns newest uploads, posts and more from an account';
+
     const MAINTAINER = 'VerifiedJoseph';
+
     const PARAMETERS = [
         'Account' => [
             'username' => [

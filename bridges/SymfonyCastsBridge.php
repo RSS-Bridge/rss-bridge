@@ -3,9 +3,13 @@
 class SymfonyCastsBridge extends BridgeAbstract
 {
     const NAME = 'SymfonyCasts';
+
     const URI = 'https://symfonycasts.com/';
+
     const DESCRIPTION = 'Follow new updates on symfonycasts.com';
+
     const MAINTAINER = 'Park0';
+
     const CACHE_TIMEOUT = 3600;
 
     public function collectData(): void

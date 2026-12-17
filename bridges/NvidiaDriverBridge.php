@@ -3,8 +3,11 @@
 class NvidiaDriverBridge extends FeedExpander
 {
     const NAME = 'NVIDIA Driver Releases';
+
     const URI = 'https://www.nvidia.com/Download/processFind.aspx';
+
     const DESCRIPTION = 'Fetch the latest NVIDIA driver updates';
+
     const MAINTAINER = 'tillcash';
 
     const PARAMETERS = [

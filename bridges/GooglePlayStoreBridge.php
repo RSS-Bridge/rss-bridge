@@ -3,7 +3,9 @@
 class GooglePlayStoreBridge extends BridgeAbstract
 {
     const NAME = 'Google Play Store';
+
     const URI = 'https://play.google.com/store/apps';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Returns the most recent version of an app with its changelog';
 

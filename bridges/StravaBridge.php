@@ -3,8 +3,11 @@
 class StravaBridge extends BridgeAbstract
 {
     const NAME = 'Strava';
+
     const DESCRIPTION = "Returns an athlete's recent activities";
+
     const URI = 'https://www.strava.com';
+
     const PARAMETERS = [
         [
             'athleteID' => [
@@ -15,6 +18,7 @@ class StravaBridge extends BridgeAbstract
     ];
 
     private ?string $feedName = null;
+
     private ?string $iconURL = null;
 
     public function detectParameters($url): ?array

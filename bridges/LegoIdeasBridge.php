@@ -3,9 +3,13 @@
 class LegoIdeasBridge extends BridgeAbstract
 {
     const NAME = 'Lego Ideas';
+
     const URI = 'https://ideas.lego.com/';
+
     const DESCRIPTION = 'Community Supported Lego Builds';
+
     const MAINTAINER = 'sal0max';
+
     const CACHE_TIMEOUT = 60 * 60 * 2; // 2h
     const PARAMETERS = [ [
             'support_value_min' => [

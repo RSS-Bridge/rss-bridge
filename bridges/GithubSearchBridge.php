@@ -3,11 +3,16 @@
 class GithubSearchBridge extends BridgeAbstract
 {
     const MAINTAINER = 'corenting, User123698745';
+
     const NAME = 'Github Repositories Search';
+
     const BASE_URI = 'https://github.com';
+
     const URI = self::BASE_URI . '/search';
+
     const CACHE_TIMEOUT = 600; // 10min
     const DESCRIPTION = 'Returns a specified repositories search (sorted by recently updated)';
+
     const PARAMETERS = [ [
         's' => [
             'type' => 'text',

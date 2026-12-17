@@ -3,9 +3,13 @@
 class FirefoxReleaseNotesBridge extends BridgeAbstract
 {
     const NAME = 'Firefox Release Notes';
+
     const URI = 'https://www.firefox.com/en-US/firefox/';
+
     const DESCRIPTION = 'Retrieve the latest Firefox release notes.';
+
     const MAINTAINER = 'tillcash';
+
     const PARAMETERS = [
         [
             'platform' => [

@@ -3,10 +3,15 @@
 class AsahiShimbunAJWBridge extends BridgeAbstract
 {
     const NAME = 'Asahi Shimbun AJW';
+
     const BASE_URI = 'http://www.asahi.com';
+
     const URI = self::BASE_URI . '/ajw/';
+
     const DESCRIPTION = 'Asahi Shimbun - Asia & Japan Watch';
+
     const MAINTAINER = 'somini';
+
     const PARAMETERS = [
         [
             'section' => [

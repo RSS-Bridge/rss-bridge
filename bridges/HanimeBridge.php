@@ -3,8 +3,11 @@
 class HanimeBridge extends BridgeAbstract
 {
     const NAME = 'Hanime';
+
     const URI = 'https://hanime.tv';
+
     const DESCRIPTION = 'Return recent Hanime.tv hentai video uploads';
+
     const MAINTAINER = 'Miicat_47';
 
     public function collectData(): void

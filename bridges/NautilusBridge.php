@@ -5,8 +5,11 @@ declare(strict_types=1);
 class NautilusBridge extends FeedExpander
 {
     const MAINTAINER = 'sqrtminusone';
+
     const NAME = 'Nautilus';
+
     const URI = 'https://nautil.us/';
+
     const DESCRIPTION = 'Returns the latest articles from Nautilus.';
 
     const PARAMETERS = [

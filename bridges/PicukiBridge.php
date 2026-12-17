@@ -3,8 +3,11 @@
 class PicukiBridge extends BridgeAbstract
 {
     const MAINTAINER = 'marcus-at-localhost';
+
     const NAME = 'Picuki';
+
     const URI = 'https://www.picuki.com/';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Returns Picuki (Instagram viewer) posts by user and by hashtag';
 

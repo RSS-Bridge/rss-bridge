@@ -3,8 +3,11 @@
 class TheRedHandFilesBridge extends BridgeAbstract
 {
     const NAME = 'The Red Hand Files';
+
     const URI = 'https://www.theredhandfiles.com';
+
     const DESCRIPTION = 'The Red Hand Files, a Q&A blog by Nick Cave';
+
     const MAINTAINER = 'somini';
     /* The feed was available here: 'https://www.theredhandfiles.com/feed/'; */
 

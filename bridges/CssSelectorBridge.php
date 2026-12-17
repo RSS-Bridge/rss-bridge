@@ -3,9 +3,13 @@
 class CssSelectorBridge extends BridgeAbstract
 {
     const MAINTAINER = 'ORelio';
+
     const NAME = 'CSS Selector';
+
     const URI = 'https://github.com/RSS-Bridge/rss-bridge/';
+
     const DESCRIPTION = 'Convert any site to RSS feed using CSS selectors (Advanced Users)';
+
     const PARAMETERS = [
         [
             'home_page' => [
@@ -66,6 +70,7 @@ class CssSelectorBridge extends BridgeAbstract
     ];
 
     protected $feedName = '';
+
     protected $homepageUrl = '';
 
     public function getURI()

@@ -10,9 +10,13 @@
 class HaveIBeenPwnedBridge extends BridgeAbstract
 {
     const NAME = 'Have I Been Pwned (HIBP)';
+
     const URI = 'https://haveibeenpwned.com';
+
     const DESCRIPTION = 'Returns list of Pwned websites';
+
     const MAINTAINER = 'VerifiedJoseph';
+
     const PARAMETERS = [[
         'order' => [
             'name' => 'Order by',
@@ -30,6 +34,7 @@ class HaveIBeenPwnedBridge extends BridgeAbstract
             'defaultValue' => 20,
         ],
     ]];
+
     const API_URI = 'https://haveibeenpwned.com/api/v3';
 
     const CACHE_TIMEOUT = 3600;

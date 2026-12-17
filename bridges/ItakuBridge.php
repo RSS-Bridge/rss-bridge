@@ -3,10 +3,14 @@
 class ItakuBridge extends BridgeAbstract
 {
     const NAME = 'Itaku.ee';
+
     const URI = 'https://itaku.ee';
+
     const CACHE_TIMEOUT = 900; // 15mn
     const MAINTAINER = 'mruac';
+
     const DESCRIPTION = 'Bridges for Itaku.ee';
+
     const PARAMETERS = [
         'Image Search' => [
             'text' => [

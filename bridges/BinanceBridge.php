@@ -3,9 +3,13 @@
 class BinanceBridge extends BridgeAbstract
 {
     const NAME = 'Binance Blog';
+
     const URI = 'https://www.binance.com/en/blog';
+
     const DESCRIPTION = 'Subscribe to the Binance blog.';
+
     const MAINTAINER = 'thefranke';
+
     const CACHE_TIMEOUT = 3600; // 1h
 
     public function collectData(): void

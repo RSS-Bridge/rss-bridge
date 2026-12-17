@@ -3,10 +3,15 @@
 class FreeTelechargerBridge extends BridgeAbstract
 {
     const NAME = 'Free-Telecharger';
+
     const URI = 'https://www.free-telecharger.fun/';
+
     const ALTERNATEURI = 'https://www.free-telecharger.com/';
+
     const DESCRIPTION = 'Suivi de série sur Free-Telecharger';
+
     const MAINTAINER = 'sysadminstory';
+
     const PARAMETERS = [
             'Suivi de publication de série' => [
                     'url' => [
@@ -19,8 +24,11 @@ class FreeTelechargerBridge extends BridgeAbstract
                     ],
             ],
     ];
+
     const CACHE_TIMEOUT = 3600;
+
     private string $showTitle = '';
+
     private string $showTechDetails = '';
 
     public function collectData(): void

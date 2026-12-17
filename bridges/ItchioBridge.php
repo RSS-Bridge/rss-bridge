@@ -3,9 +3,13 @@
 class ItchioBridge extends BridgeAbstract
 {
     const NAME = 'itch.io';
+
     const URI = 'https://itch.io';
+
     const DESCRIPTION = 'Fetches the file uploads for a product';
+
     const MAINTAINER = 'jacquesh';
+
     const PARAMETERS = [[
         'url' => [
             'name' => 'Product URL',
@@ -13,6 +17,7 @@ class ItchioBridge extends BridgeAbstract
             'required' => true,
         ],
     ]];
+
     const CACHE_TIMEOUT = 21600; // 6 hours
 
     public function collectData(): void

@@ -3,21 +3,30 @@
 class GenshinImpactBridge extends BridgeAbstract
 {
     const NAME = 'Genshin Impact';
+
     const URI = 'https://genshin.hoyoverse.com/en/news';
+
     const CACHE_TIMEOUT = 18000; // 5h
     const DESCRIPTION = 'Latest news from the Genshin Impact website';
+
     const MAINTAINER = 'Miicat_47';
 
     const API_URL = 'https://sg-public-api-static.hoyoverse.com/content_v2_user/app/a1b1f9d3315447cc/getContentList?iAppId=%u&iChanId=%u&iPageSize=%u&iPage=1&sLangKey=%s';
+
     const API_APP_ID = 32;
 
     const ARTICLE_URL = 'https://genshin.hoyoverse.com/%s/news/detail/%u';
+
     const FAVICON_URL = 'https://genshin.hoyoverse.com/favicon.ico';
 
     const CATEGORY_DEFAULT = 395;
+
     const LANGUAGE_DEFAULT = 'en-us';
+
     const LIMIT_MIN = 1;
+
     const LIMIT_DEFAULT = 5;
+
     const LIMIT_MAX = 100;
 
     const PARAMETERS = [

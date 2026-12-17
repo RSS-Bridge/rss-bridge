@@ -3,10 +3,15 @@
 class NineGagBridge extends BridgeAbstract
 {
     const NAME = '9gag';
+
     const URI = 'https://9gag.com/';
+
     const DESCRIPTION = 'Returns latest quotes from 9gag.';
+
     const MAINTAINER = 'ZeNairolf';
+
     const CACHE_TIMEOUT = 3600;
+
     const PARAMETERS = [
         'Popular' => [
             'd' => [
@@ -126,6 +131,7 @@ class NineGagBridge extends BridgeAbstract
     ];
 
     const MIN_NBR_PAGE = 1;
+
     const MAX_NBR_PAGE = 6;
 
     protected $p;

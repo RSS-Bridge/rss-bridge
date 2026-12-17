@@ -5,8 +5,11 @@ declare(strict_types=1);
 class LiveTennisApiBridge extends BridgeAbstract
 {
     public const NAME = 'Live Tennis API';
+
     public const URI = 'https://livetennisapi.com/';
+
     public const DESCRIPTION = 'Tennis scores, schedule, results and fixtures for ATP, WTA, Challenger and ITF (needs a Live Tennis API key)';
+
     public const MAINTAINER = 'bensynapse';
 
     /**

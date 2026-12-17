@@ -3,12 +3,16 @@
 class DuckDuckGoBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Astalaseven';
+
     const NAME = 'DuckDuckGo';
+
     const URI = 'https://duckduckgo.com/';
+
     const CACHE_TIMEOUT = 21600; // 6h
     const DESCRIPTION = 'Returns results from DuckDuckGo.';
 
     const SORT_DATE = ' sort:date';
+
     const SORT_RELEVANCE = '';
 
     const PARAMETERS = [ [

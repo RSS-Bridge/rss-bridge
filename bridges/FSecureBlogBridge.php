@@ -3,9 +3,13 @@
 class FSecureBlogBridge extends BridgeAbstract
 {
     const NAME = 'F-Secure Blog';
+
     const URI = 'https://blog.f-secure.com';
+
     const DESCRIPTION = 'F-Secure Blog';
+
     const MAINTAINER = 'simon816';
+
     const PARAMETERS = [
         '' => [
             'categories' => [
@@ -25,6 +29,7 @@ class FSecureBlogBridge extends BridgeAbstract
     ];
 
     private array $seen = [];
+
     private int $oldest = 0;
 
     public function getURI(): string

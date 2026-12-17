@@ -3,10 +3,14 @@
 class EliteDangerousGalnetBridge extends BridgeAbstract
 {
     const MAINTAINER = 'corenting';
+
     const NAME = 'Elite: Dangerous Galnet';
+
     const URI = 'https://community.elitedangerous.com/galnet/';
+
     const CACHE_TIMEOUT = 7200; // 2h
     const DESCRIPTION = 'Returns the latest page of news from Galnet';
+
     const PARAMETERS = [
         [
             'language' => [

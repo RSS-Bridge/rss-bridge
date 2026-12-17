@@ -3,14 +3,21 @@
 class DeveloppezDotComBridge extends FeedExpander
 {
     const MAINTAINER = 'Binnette';
+
     const NAME = 'Developpez.com Actus (FR)';
+
     const URI = 'https://www.developpez.com/';
+
     const DOMAIN = '.developpez.com/';
+
     const RSS_URL = 'index/rss';
+
     const CACHE_TIMEOUT = 1800; // 30min
     const DESCRIPTION = 'Returns complete posts from developpez.com';
+
     // Encodings used by Developpez.com in their articles body
     const ENCONDINGS = ['Windows-1252', 'UTF-8'];
+
     const PARAMETERS = [
         [
             'limit' => [

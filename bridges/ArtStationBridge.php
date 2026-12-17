@@ -3,9 +3,13 @@
 class ArtStationBridge extends BridgeAbstract
 {
     const NAME = 'ArtStation';
+
     const URI = 'https://www.artstation.com';
+
     const DESCRIPTION = 'Fetches the latest ten artworks from a search query on ArtStation.';
+
     const MAINTAINER = 'thefranke';
+
     const CACHE_TIMEOUT = 3600; // 1h
 
     const PARAMETERS = [

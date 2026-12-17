@@ -3,7 +3,9 @@
 class ScientificAmericanBridge extends FeedExpander
 {
     const MAINTAINER = 'sqrtminusone';
+
     const NAME = 'Scientific American';
+
     const URI = 'https://www.scientificamerican.com/';
 
     const CACHE_TIMEOUT = 60 * 60; // 1 hour
@@ -25,6 +27,7 @@ class ScientificAmericanBridge extends FeedExpander
     ];
 
     const FEED = 'http://rss.sciam.com/ScientificAmerican-Global';
+
     const ISSUES = 'https://www.scientificamerican.com/archive/issues/';
 
     public function collectData(): void

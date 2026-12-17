@@ -3,9 +3,13 @@
 class OneFortuneADayBridge extends BridgeAbstract
 {
     const NAME = 'One Fortune a Day';
+
     const URI = 'https://github.com/fulmeek';
+
     const DESCRIPTION = 'Get a fortune quote every single day.';
+
     const MAINTAINER = 'fulmeek';
+
     const PARAMETERS = [[
         'time' => [
             'name'      => 'Time in UTC',
@@ -45,6 +49,7 @@ class OneFortuneADayBridge extends BridgeAbstract
     ]];
 
     const LIMIT_ITEMS = 7;
+
     const DAY_SECS = 86400;
 
     public function getDescription(): string

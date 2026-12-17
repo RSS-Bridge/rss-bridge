@@ -3,9 +3,13 @@
 class AssociatedPressNewsBridge extends BridgeAbstract
 {
     const NAME = 'Associated Press News';
+
     const URI = 'https://apnews.com/';
+
     const DESCRIPTION = 'Returns latest articles from categories';
+
     const MAINTAINER = 'anlar';
+
     const PARAMETERS = [
         'Standard Category' => [
             'category' => [
@@ -55,6 +59,7 @@ class AssociatedPressNewsBridge extends BridgeAbstract
     ];
 
     const GRAPHQL_ENDPOINT = 'https://apnews.com/graphql/delivery/ap/v1';
+
     const PERSISTED_QUERY_HASH = '3bc305abbf62e9e632403a74cc86dc1cba51156d2313f09b3779efec51fc3acb';
 
     public function detectParameters($url): ?array

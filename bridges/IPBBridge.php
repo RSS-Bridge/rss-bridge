@@ -3,9 +3,13 @@
 class IPBBridge extends FeedExpander
 {
     const NAME = 'IPB';
+
     const URI = 'https://www.invisionpower.com';
+
     const DESCRIPTION = 'Returns feeds for forums powered by IPB';
+
     const MAINTAINER = 'logmanoriginal';
+
     const PARAMETERS = [
         [
             'uri' => [
@@ -24,13 +28,16 @@ class IPBBridge extends FeedExpander
             ],
         ],
     ];
+
     const CACHE_TIMEOUT = 3600;
 
     // Constants for internal use
     const FORUM_TYPE_LIST_FILTER = '.cForumTopicTable';
+
     const FORUM_TYPE_TABLE_FILTER = '#forum_table';
 
     const TOPIC_TYPE_ARTICLE = 'article';
+
     const TOPIC_TYPE_DIV = 'div.post_block';
 
     public function getURI()

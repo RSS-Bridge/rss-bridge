@@ -5,11 +5,17 @@ declare(strict_types=1);
 class UberEngineeringBridge extends BridgeAbstract
 {
     const NAME = 'Uber Engineering';
+
     const URI = 'https://www.uber.com/us/en/blog/engineering/';
+
     const DESCRIPTION = 'Returns posts from the Uber Engineering blog';
+
     const MAINTAINER = 'salty-flower';
+
     const PARAMETERS = [];
+
     const CACHE_TIMEOUT = 3600;
+
     const ARTICLE_FEED_PATH = '/us/en/blog/engineering/';
 
     public function collectData(): void

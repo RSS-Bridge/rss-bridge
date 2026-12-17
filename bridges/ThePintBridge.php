@@ -5,9 +5,13 @@ declare(strict_types=1);
 class ThePintBridge extends BridgeAbstract
 {
     const NAME = 'The Pint';
+
     const URI = 'https://www.thepint.news/';
+
     const DESCRIPTION = 'The Pint archive posts';
+
     const MAINTAINER = 'jacob';
+
     const CACHE_TIMEOUT = 1800;
 
     const PARAMETERS = [[

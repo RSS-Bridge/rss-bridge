@@ -5,8 +5,11 @@ declare(strict_types=1);
 class GithubWorkflowBridge extends BridgeAbstract
 {
     const NAME = 'GitHub Workflow';
+
     const URI = 'https://github.com/';
+
     const DESCRIPTION = 'Returns the status of the latest workflows for a GitHub repo.';
+
     const MAINTAINER = 'AMA147000';
 
     const PARAMETERS = [

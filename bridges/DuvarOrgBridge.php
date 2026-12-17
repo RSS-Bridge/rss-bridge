@@ -3,9 +3,13 @@
 class DuvarOrgBridge extends BridgeAbstract
 {
     const NAME = 'Duvar.org - Haberler';
+
     const MAINTAINER = 'yourname';
+
     const URI = 'https://duvar.org';
+
     const DESCRIPTION = 'Returns the latest articles from Duvar.org - News from Turkey and the world';
+
     const CACHE_TIMEOUT = 3600; // 60min
 
     const PARAMETERS = [[

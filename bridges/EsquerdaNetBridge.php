@@ -6,9 +6,13 @@
 class EsquerdaNetBridge extends FeedExpander
 {
     const MAINTAINER = 'somini';
+
     const NAME = 'Esquerda.net';
+
     const URI = 'https://www.esquerda.net';
+
     const DESCRIPTION = 'Esquerda.net';
+
     const PARAMETERS = [
         [
             'feed' => [

@@ -3,9 +3,13 @@
 class NintendoBridge extends XPathAbstract
 {
     const NAME = 'Nintendo Software Updates';
+
     const URI = 'https://www.nintendo.com/en-gb/Support/Welcome-to-Nintendo-Support-11593.html';
+
     const DESCRIPTION = self::NAME;
+
     const MAINTAINER = 'Niehztog';
+
     const PARAMETERS = [
         '' => [
             'category' => [
@@ -172,20 +176,27 @@ class NintendoBridge extends XPathAbstract
             'en' => 'Support/Nintendo-Switch/Game-Updates/How-to-Update-Xenoblade-Chronicles-2-1482905.html',
         ],
     ];
+
     const XPATH_EXPRESSION_ITEM = '//div[@class="col-xs-12 content"]/div[starts-with(@id,"v") and @class="collapse"]';
+
     const XPATH_EXPRESSION_ITEM_FIRMWARE = '//div[@id="latest" and @class="collapse" and @rel="1"]';
+
     const XPATH_EXPRESSION_ITEM_TITLE = '(.//h2[1] | .//strong[1])[1]/node()';
+
     const XPATH_EXPRESSION_ITEM_CONTENT = '.';
+
     const XPATH_EXPRESSION_ITEM_URI = '//link[@rel="canonical"]/@href';
 
     // const XPATH_EXPRESSION_ITEM_AUTHOR = '';
     const XPATH_EXPRESSION_ITEM_TIMESTAMP_PART = 'substring-after(//a[@class="collapse_link collapsed" and @data-target="#{{id_here}}"]/text(), "{{label_here}}")';
+
     const XPATH_EXPRESSION_ITEM_TIMESTAMP = 'substring(' . self::XPATH_EXPRESSION_ITEM_TIMESTAMP_PART . ', 1, string-length('
         . self::XPATH_EXPRESSION_ITEM_TIMESTAMP_PART . ') - 1)';
 
     // const XPATH_EXPRESSION_ITEM_ENCLOSURES = '';
     // const XPATH_EXPRESSION_ITEM_CATEGORIES = '';
     const SETTING_FIX_ENCODING = false;
+
     const SETTING_USE_RAW_ITEM_CONTENT = true;
 
     private const GAME_COUNTRY_DATE_SUBSTRING_PART = [
@@ -436,6 +447,7 @@ class NintendoBridge extends XPathAbstract
         'en' => ['01' => 'January', '02' => 'February', '03' => 'March', '04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August',
             '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December'],
     ];
+
     private const COUNTRY_LOCALE = [
         'be/nl' => 'nl-be',
         'be/fr' => 'fr-be',
@@ -458,6 +470,7 @@ class NintendoBridge extends XPathAbstract
     ];
 
     private string $lastId = '';
+
     private string $currentCategory = '';
 
     private function getCurrentCategory(): string

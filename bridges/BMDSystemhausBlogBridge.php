@@ -3,11 +3,16 @@
 class BMDSystemhausBlogBridge extends BridgeAbstract
 {
     const MAINTAINER = 'cn-tools';
+
     const NAME = 'BMD SYSTEMHAUS GesmbH';
+
     const CACHE_TIMEOUT = 21600; // 6h
     const URI = 'https://www.bmd.com';
+
     const DONATION_URI = 'https://paypal.me/cntools';
+
     const DESCRIPTION = 'BMD Systemhaus - We make business easy';
+
     const BMD_FAV_ICON = 'https://www.bmd.com/favicon.ico';
 
     const ITEMSTYLE = [

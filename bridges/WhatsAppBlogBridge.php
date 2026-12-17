@@ -5,9 +5,13 @@ declare(strict_types=1);
 class WhatsAppBlogBridge extends BridgeAbstract
 {
     const NAME = 'WhatsApp Blog';
+
     const URI = 'https://blog.whatsapp.com/';
+
     const DESCRIPTION = 'WhatsApp Blog';
+
     const MAINTAINER = 'latz';
+
     const PARAMETERS = [[
         'language' => [
             'name' => 'Language',
@@ -17,6 +21,7 @@ class WhatsAppBlogBridge extends BridgeAbstract
             'defaultValue' => 'en',
         ],
     ]];
+
     const CACHE_TIMEOUT = 3600; // 1h
 
     public function collectData(): void
