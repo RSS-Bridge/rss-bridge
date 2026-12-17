@@ -9,16 +9,17 @@ declare(strict_types=1);
 
 namespace RssBridge\Tests\Formats;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
+
 require_once __DIR__ . '/BaseFormatTestCase.php';
 
 final class AtomFormatTest extends BaseFormatTestCase
 {
     private const PATH_EXPECTED = self::PATH_SAMPLES . 'expectedAtomFormat/';
 
-    /**
-     * @dataProvider sampleProvider
-     * @runInSeparateProcess
-     */
+    #[DataProvider('sampleProvider')]
+    #[RunInSeparateProcess]
     public function testOutput(string $name, string $path): void
     {
         $data = $this->formatData('Atom', $this->loadSample($path));

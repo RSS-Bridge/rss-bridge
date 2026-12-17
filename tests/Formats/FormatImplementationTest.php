@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 final class FormatImplementationTest extends TestCase
@@ -9,9 +10,7 @@ final class FormatImplementationTest extends TestCase
     private ?string $class = null;
     private ?object $obj = null;
 
-    /**
-     * @dataProvider dataFormatsProvider
-     */
+    #[DataProvider('dataFormatsProvider')]
     public function testClassName($path): void
     {
         $this->setFormat($path);
@@ -20,9 +19,7 @@ final class FormatImplementationTest extends TestCase
         $this->assertStringEndsWith('Format', $this->class, 'class name must end with "Format"');
     }
 
-    /**
-     * @dataProvider dataFormatsProvider
-     */
+    #[DataProvider('dataFormatsProvider')]
     public function testClassType($path): void
     {
         $this->setFormat($path);

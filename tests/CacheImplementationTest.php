@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace RssBridge\Tests;
 
 use CacheInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 final class CacheImplementationTest extends TestCase
@@ -18,9 +19,7 @@ final class CacheImplementationTest extends TestCase
         return $caches;
     }
 
-    /**
-     * @dataProvider getCacheClassNames
-     */
+    #[DataProvider('getCacheClassNames')]
     public function testClassName($path): void
     {
         $this->assertSame(ucfirst($path), $path, 'class name must start with uppercase character');
@@ -28,9 +27,7 @@ final class CacheImplementationTest extends TestCase
         $this->assertStringEndsWith('Cache', $path, 'class name must end with "Cache"');
     }
 
-    /**
-     * @dataProvider getCacheClassNames
-     */
+    #[DataProvider('getCacheClassNames')]
     public function testClassType($path): void
     {
         $this->assertTrue(is_subclass_of($path, CacheInterface::class), 'class must be subclass of CacheInterface');
