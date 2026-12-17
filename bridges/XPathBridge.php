@@ -254,7 +254,6 @@ EOL,
 
     /**
      * Fixes URL encoding issues in input URL's
-     * @return string|string[]
      */
     private function encodeUri($uri): string
     {

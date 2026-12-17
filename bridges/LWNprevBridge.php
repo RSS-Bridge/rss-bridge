@@ -95,7 +95,7 @@ EOD;
         $link = $title->firstChild;
         $this->jumpToNextTag($link);
         $item['uri'] = self::URI;
-        if ($link->nodeName === 'a') {
+        if ($link instanceof \DOMElement && $link->nodeName === 'a') {
             $item['uri'] .= $link->getAttribute('href');
         }
 
@@ -137,7 +137,7 @@ EOD;
 
             $author = $title->nextSibling;
             $this->jumpToNextTag($author);
-            if ($author->getAttribute('class') === 'FeatureByline') {
+            if ($author instanceof \DOMElement && $author->getAttribute('class') === 'FeatureByline') {
                 $item['author'] = $author->getElementsByTagName('b')->item(0)->textContent;
             } else {
                 continue;
