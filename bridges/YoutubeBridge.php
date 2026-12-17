@@ -339,7 +339,7 @@ class YoutubeBridge extends BridgeAbstract
         foreach (array_reverse($commandRuns) as $commandRun) {
             $endPosition = $commandRun->startIndex + $commandRun->length;
             if ($endPosition < $prevStartPosition) {
-                $totalLength += 1;
+                ++$totalLength;
             }
             $totalLength += $commandRun->length;
             $maxPositionByStartIndex[$commandRun->startIndex] = $totalLength;
@@ -408,7 +408,7 @@ class YoutubeBridge extends BridgeAbstract
             // $commandRun->length sometimes incorrectly includes the newline as last char
             $lastChar = mb_substr($descriptionContent, $enhancement['pos'] + $enhancement['len'] - 1, 1);
             if ($lastChar === "\n") {
-                $enhancement['len'] -= 1;
+                --$enhancement['len'];
             }
 
             $commandUrl = parse_url($commandMetadata->url);

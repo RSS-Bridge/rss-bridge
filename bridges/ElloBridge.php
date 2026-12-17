@@ -52,7 +52,7 @@ class ElloBridge extends BridgeAbstract
             $content = $post->body;
 
             $this->items[] = $item;
-            $count += 1;
+            ++$count;
         }
     }
 

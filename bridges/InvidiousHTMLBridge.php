@@ -61,7 +61,7 @@ class InvidiousHTMLBridge extends BridgeAbstract
         foreach ($html->find('.pure-u-md-1-4') as $yt_item) {
             if ($max_releases == null || $i < $max_releases) {
                 $this->collectVideoData($yt_item);
-                $i += 1;
+                ++$i;
             }
         }
     }
