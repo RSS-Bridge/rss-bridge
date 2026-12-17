@@ -49,7 +49,14 @@ class Ipv4Address
 
     public function isPrivate(): bool
     {
-        return filter_var($this->ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE) === false;
+        if (filter_var($this->ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE) === false) {
+            return true;
+        }
+
+        // RFC 6598 shared address space (100.64.0.0/10)
+        $long = ip2long($this->ip);
+
+        return $long !== false && $long >= 0x64400000 && $long <= 0x647FFFFF;
     }
 
     public function isReserved(): bool
