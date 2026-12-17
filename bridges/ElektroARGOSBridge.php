@@ -1,12 +1,10 @@
 <?php
 
 /**
- *
  * this code downloads the HTML page with product news from ARGOS website (https://www.i4wifi.cz), parses it, extracts key information
  *  about each article (title, link, date, description, images), and formats it into a structured form,
  *  likely for further processing, such as creating an RSS feed.
  */
-
 class ElektroARGOSBridge extends BridgeAbstract
 {
     const NAME = 'Elektro ARGOS';

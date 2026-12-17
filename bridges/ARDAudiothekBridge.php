@@ -57,7 +57,6 @@ class ARDAudiothekBridge extends BridgeAbstract
 
     /**
      * Holds the icon of the feed
-     *
      */
     private ?string $icon = null;
 
@@ -141,7 +140,6 @@ class ARDAudiothekBridge extends BridgeAbstract
         date_default_timezone_set($oldTz);
     }
 
-    /** {@inheritdoc} */
     public function getURI()
     {
         if (!empty($this->uri)) {
@@ -150,7 +148,6 @@ class ARDAudiothekBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    /** {@inheritdoc} */
     public function getName()
     {
         if (!empty($this->title)) {
@@ -159,7 +156,6 @@ class ARDAudiothekBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    /** {@inheritdoc} */
     public function getIcon()
     {
         if (!empty($this->icon)) {

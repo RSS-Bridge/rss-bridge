@@ -99,7 +99,6 @@ class ARDMediathekBridge extends BridgeAbstract
         date_default_timezone_set($oldTz);
     }
 
-    /** {@inheritdoc} */
     public function getName()
     {
         if (!empty($this->title)) {

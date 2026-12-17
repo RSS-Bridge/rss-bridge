@@ -4,7 +4,7 @@
  * This bridge currently parses only chapter lists, but it can be further
  * extended to extract a list of manga titles using the implementation in this
  * project as a reference: https://github.com/manga-download/hakuneko
-*/
+ */
 class WordPressMadaraBridge extends BridgeAbstract
 {
     const URI = 'https://live.mangabooth.com/';

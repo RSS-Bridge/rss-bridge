@@ -3,7 +3,6 @@
 /**
  * PlantUML releases bridge showing latest releases content
  * @author nicolas-delsaux
- *
  */
 class PlantUMLReleasesBridge extends BridgeAbstract
 {

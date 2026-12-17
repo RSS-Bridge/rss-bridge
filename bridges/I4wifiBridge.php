@@ -1,10 +1,8 @@
 <?php
 
 /**
- *
  * The website i4wifi.cz is a wholesale distributor specializing in wireless, networking, and photovoltaic equipment, offering products from brands like MikroTik, Ubiquiti, and Hikvision. It provides a wide range of network solutions, technical support, and training services for businesses and professional installers in the Czech Republic and beyond.
  */
-
 class I4wifiBridge extends BridgeAbstract
 {
     const NAME = 'i4wifi';
@@ -25,7 +23,6 @@ class I4wifiBridge extends BridgeAbstract
      * resolves relative links within the content, and then delegates the data
      * extraction to the appropriate method (currently only `collectNews`).
      */
-
     public function collectData(): void
     {
         $html = getSimpleHTMLDOMCached($this->getURI(), 86400);

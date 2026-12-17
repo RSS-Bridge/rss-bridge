@@ -282,9 +282,6 @@ class DeveloppezDotComBridge extends FeedExpander
         return $fullText;
     }
 
-    /**
-     *
-     */
     private function decodeParagraph($p)
     {
         // First we check if this paragraph is a video

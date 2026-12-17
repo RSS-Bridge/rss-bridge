@@ -91,10 +91,10 @@ class UsbekEtRicaBridge extends BridgeAbstract
     }
 
     /**
-    * Loads the full article and returns the contents
-    * @param $uri The article URI
-    * @return string|null The article content
-    */
+     * Loads the full article and returns the contents
+     * @param $uri The article URI
+     * @return string|null The article content
+     */
     private function loadFullArticle($uri): ?string
     {
         $html = getSimpleHTMLDOMCached($uri);
@@ -108,10 +108,10 @@ class UsbekEtRicaBridge extends BridgeAbstract
     }
 
     /**
-    * Replaces all relative URIs with absolute ones
-    * @param $element A simplehtmldom element
-    * @return string The $element->innertext with all URIs replaced
-    */
+     * Replaces all relative URIs with absolute ones
+     * @param $element A simplehtmldom element
+     * @return string The $element->innertext with all URIs replaced
+     */
     private function replaceUriInHtmlElement($element): string
     {
         return str_replace('href="/', 'href="' . $this->getURI() . '/', $element->innertext);

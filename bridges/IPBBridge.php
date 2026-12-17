@@ -261,7 +261,9 @@ class IPBBridge extends FeedExpander
         return null;
     }
 
-    /** Returns all images from the provide HTML DOM */
+    /**
+     * Returns all images from the provide HTML DOM
+     */
     private function findImages($html): array
     {
         $images = [];
@@ -273,7 +275,9 @@ class IPBBridge extends FeedExpander
         return $images;
     }
 
-    /** Sets the maximum width and height for all images */
+    /**
+     * Sets the maximum width and height for all images
+     */
     private function scaleImages($html, $width = 400, $height = 400)
     {
         foreach ($html->find('img') as $img) {
@@ -283,7 +287,9 @@ class IPBBridge extends FeedExpander
         return $html;
     }
 
-    /** Removes all unnecessary tags and adds formatting */
+    /**
+     * Removes all unnecessary tags and adds formatting
+     */
     private function fixContent($html): string
     {
         // Restore quote highlighting

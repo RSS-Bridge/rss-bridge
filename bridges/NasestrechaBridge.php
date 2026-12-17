@@ -1,11 +1,8 @@
 <?php
 
 /**
- *
  * NaseStrecha.cz is a specialized Czech news and advice portal focusing on roofs, construction, and home improvement, offering reliable expert guidance on roofing materials, insulation, and energy-saving techniques nasestrecha.cz . It is run by the team behind the Strechy-Solar-Remeslo trade fair and includes up-to-date news, practical tips, and industry events..
- *
  */
-
 class NasestrechaBridge extends BridgeAbstract
 {
     const NAME = 'Nasestrecha';
