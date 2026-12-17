@@ -14,7 +14,7 @@
  *
  * This class extends {@see BridgeAbstract}, which means it incorporates and
  * extends all of its functionality.
- **/
+ */
 abstract class XPathAbstract extends BridgeAbstract
 {
     /**
