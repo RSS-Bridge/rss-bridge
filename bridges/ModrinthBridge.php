@@ -82,7 +82,7 @@ class ModrinthBridge extends BridgeAbstract
         $queryTable = [
             'loaders' => $this->parseInputList($this->getInput('loaders')),
             'game_versions' => $this->parseInputList($this->getInput('game_versions')),
-            'featured' => ($this->getInput('featured')) ? : null,
+            'featured' => ($this->getInput('featured')) ?: null,
         ];
 
         $query = http_build_query($queryTable);
