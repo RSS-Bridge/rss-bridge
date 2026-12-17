@@ -15,8 +15,7 @@ class I4wifiBridge extends BridgeAbstract
 
     // Only Articles are supported
     const PARAMETERS = [
-        'Product news' => [
-        ],
+        'Product news' => [],
     ];
 
     /**

@@ -44,8 +44,7 @@ final class BridgeCardTest extends TestCase
 
     public function test2(): void
     {
-        $this->assertSame('<input />', html_input([
-        ]));
+        $this->assertSame('<input />', html_input([]));
 
         $this->assertSame('<input type="text" />', html_input([
             'type' => 'text',

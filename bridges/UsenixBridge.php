@@ -13,8 +13,7 @@ final class UsenixBridge extends BridgeAbstract
     const MAINTAINER = 'dvikan';
 
     const PARAMETERS = [
-        'USENIX ;login:' => [
-        ],
+        'USENIX ;login:' => [],
     ];
 
     public function collectData(): void

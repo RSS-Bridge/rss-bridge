@@ -12,8 +12,7 @@ class BadDragonBridge extends BridgeAbstract
     const MAINTAINER = 'Roliga';
 
     const PARAMETERS = [
-        'Sales' => [
-        ],
+        'Sales' => [],
         'Clearance' => [
             'ready_made' => [
                 'name' => 'Ready Made',

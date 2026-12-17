@@ -15,8 +15,7 @@ class NasestrechaBridge extends BridgeAbstract
 
     // Only Articles are supported
     const PARAMETERS = [
-        'Articles, news and reviews from from construction and housing' => [
-        ],
+        'Articles, news and reviews from from construction and housing' => [],
     ];
 
     /**
