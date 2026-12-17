@@ -39,8 +39,6 @@ class FreeTelechargerBridge extends BridgeAbstract
         $this->showTitle = trim($infosBlock->find('div[class=titre1]', 0)->find('font', 0)->plaintext);
         $this->showTechDetails = trim($infosBlock->find('div[align=center]', 0)->find('b', 0)->plaintext);
 
-
-
         // Get Episodes names and links
         $episodes = $linksBlock->find('div[id=link]', 0)->find('font[color=#e93100]');
         $links = $linksBlock->find('div[id=link]', 0)->find('a');

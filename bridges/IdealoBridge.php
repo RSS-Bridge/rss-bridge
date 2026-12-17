@@ -90,7 +90,6 @@ class IdealoBridge extends BridgeAbstract
 
         $title = implode(' ', $titleParts);
 
-
         return $title . ' - ' . $this::NAME;
     }
 
@@ -213,7 +212,6 @@ class IdealoBridge extends BridgeAbstract
             }
 
             $content .= "<img src=$image>";
-
 
             $now = date('d/m/Y H:i');
 

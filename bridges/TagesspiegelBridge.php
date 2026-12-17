@@ -184,7 +184,6 @@ class TagesspiegelBridge extends FeedExpander
         // Reload html, as remove() is buggy
         $article = str_get_html($article->outertext);
 
-
         // Clean article content
         $elements = $article->find('h3, p, figure, blockquote');
         foreach ($elements as $i => $element) {

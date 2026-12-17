@@ -176,7 +176,6 @@ class AO3Bridge extends BridgeAbstract
                 $item['uid'] = $item['uri'];
             }
 
-
             // Fetch workskin of desired chapter(s) in list
             if ($this->getInput('range') && ($limit == 0 || $count++ < $limit)) {
                 $url = $item['uri'];

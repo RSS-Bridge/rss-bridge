@@ -33,7 +33,6 @@ class RadioMelodieBridge extends BridgeAbstract
                 $textDOM->find('div[class=author]', 0)->find('img', 0)
                        ->setAttribute('style', 'width: 60px; margin: 0 15px; display: inline-block; vertical-align: top;');
 
-
                 // Initialise arrays
                 $item = [];
                 $audio = [];

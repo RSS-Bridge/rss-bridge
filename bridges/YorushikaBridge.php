@@ -111,7 +111,6 @@ class YorushikaBridge extends BridgeAbstract
                 $yt_embed->outertext = handleYoutube($yt_embed->outertext);
             }
 
-
             $item['uri'] = $url;
             $item['title'] = $title . ' (' . $art_category . ')';
             $item['content'] = $art_html;

@@ -60,7 +60,6 @@ class TCBScansBridge extends BridgeAbstract
         $item['uri'] = $chapter->href;
         $item['uid'] = $chapter->href;
 
-
         if ($full_chapter) {
             $item['content'] = $this->getFullChapter($item['uri']);
         } else {

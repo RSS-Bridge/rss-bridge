@@ -289,7 +289,6 @@ class CssSelectorComplexBridge extends BridgeAbstract
         return $content;
     }
 
-
     /**
      * Retrieve first N link+element from webpage URL or DOM satisfying the specified criteria
      * @param string|object $page URL or DOM to retrieve feed items from
@@ -346,7 +345,6 @@ class CssSelectorComplexBridge extends BridgeAbstract
 
         return $items;
     }
-
 
     /**
      * Retrieve article element from its URL using content selector and return the DOM element

@@ -28,7 +28,6 @@ class MangaReaderBridge extends BridgeAbstract
 
     protected $feedName = '';
 
-
     public function getName()
     {
         if (empty($this->feedName)) {

@@ -22,7 +22,6 @@ $container[ListAction::class] = fn($c): ListAction => new ListAction($c['bridge_
 
 $container['bridge_factory'] = fn($c): BridgeFactory => new BridgeFactory($c['cache'], $c['logger']);
 
-
 $container['http_client'] = fn(): CurlHttpClient => new CurlHttpClient();
 
 $container['cache_factory'] = fn($c): CacheFactory => new CacheFactory($c['logger']);

@@ -48,7 +48,6 @@ class AlternativesEconomiquesBlogsBridge extends BridgeAbstract
             $url = urljoin($baseUrl, $article->find('a', 0)->href);
             $content = getSimpleHTMLDOM($url)->find('.c-blogs-post__body', 0);
 
-
             $item = [];
             $item['uri'] = $url;
             $item['title'] = trim($titleElement->plaintext);

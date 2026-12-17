@@ -21,7 +21,6 @@ class FanaticalBridge extends BridgeAbstract
         ],
     ]];
 
-
     const IMGURL = 'https://fanatical.imgix.net/product/original/';
     public function collectData(): void
     {

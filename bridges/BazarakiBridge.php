@@ -57,7 +57,6 @@ class BazarakiBridge extends BridgeAbstract
             $time = trim($advert->find('span.date-meta', 0)->plaintext);
             $time = str_replace('Posted: ', '', $time);
 
-
             $item['content'] = $this->processAdvertContent($advert);
             $item['timestamp'] = $this->convertRelativeTime($time);
             $item['author'] = trim($advert->find('div.author-name', 0)->plaintext);

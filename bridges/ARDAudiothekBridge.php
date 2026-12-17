@@ -40,7 +40,6 @@ class ARDAudiothekBridge extends BridgeAbstract
         ],
     ];
 
-
     /**
      * Holds the title of the current show
      *

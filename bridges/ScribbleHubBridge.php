@@ -65,7 +65,6 @@ class ScribbleHubBridge extends FeedExpander
             throw $e;
         }
 
-
         //Retrieve full description from page contents
         $item['content'] = $dom->find('#chp_raw', 0);
 
@@ -96,7 +95,6 @@ class ScribbleHubBridge extends FeedExpander
                 'uri' => $title->href,
                 'uid' => $title->href,
             ];
-
 
             foreach ($element->find('.fic_genre') as $tag) {
                 $item['categories'][] = $tag->plaintext;

@@ -216,7 +216,6 @@ class PatreonBridge extends BridgeAbstract
                 $item['content'] .= '</table></p>';
             }
 
-
             //post attachments
             if (
                 isset($post->relationships->attachments->data) &&

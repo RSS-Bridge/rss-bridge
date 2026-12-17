@@ -175,7 +175,6 @@ HTML,
                 $isMoreContent = (bool) $post->find('svg', 0);
                 $moreContentNote = $isMoreContent ? '<p><i>(multiple images and/or videos)</i></p>' : '';
 
-
                 $this->items[] = [
                     'uri'        => $url,
                     'author'     => $author,
