@@ -249,8 +249,8 @@ class IdealoBridge extends BridgeAbstract
             if ($this->getInput('MaxPriceUsed') == '' && $this->getInput('MaxPriceNew') == '') {
                 // check if a relevant pricechange happened
                 if (
-                    (!$this->getInput('ExcludeNew') && $PriceNew != $OldPriceNew ) ||
-                    (!$this->getInput('ExcludeUsed') && $PriceUsed != $OldPriceUsed )
+                    (!$this->getInput('ExcludeNew') && $PriceNew != $OldPriceNew) ||
+                    (!$this->getInput('ExcludeUsed') && $PriceUsed != $OldPriceUsed)
                 ) {
                     $title = 'Priceupdate! ';
 
