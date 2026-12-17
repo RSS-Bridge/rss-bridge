@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use Rector\CodeQuality\Rector\ClassMethod\InlineArrayReturnAssignRector;
 use Rector\CodeQuality\Rector\ClassMethod\LocallyCalledStaticMethodToNonStaticRector;
 use Rector\CodingStyle\Rector\Catch_\CatchExceptionNameMatchingTypeRector;
 use Rector\CodingStyle\Rector\ClassLike\NewlineBetweenClassLikeStmtsRector;
@@ -10,7 +9,6 @@ use Rector\CodingStyle\Rector\ClassMethod\NewlineBeforeNewAssignSetRector;
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\Assign\RemoveDoubleAssignRector;
 use Rector\DeadCode\Rector\Assign\RemoveUnusedVariableAssignRector;
-use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodParameterRector;
 use Rector\DeadCode\Rector\If_\RemoveOverriddenAssignBeforeIfElseRector;
 use Rector\DeadCode\Rector\Stmt\RemoveUnreachableStatementRector;
 use Rector\Php73\Rector\String_\SensitiveHereNowDocRector;
@@ -53,8 +51,6 @@ return RectorConfig::configure()
         ],
         // keep assigns that carry a comment
         RemoveUnusedVariableAssignRector::class => [
-            __DIR__ . '/bridges/AuctionetBridge.php',
-            __DIR__ . '/bridges/TwitterV2Bridge.php',
             __DIR__ . '/lib/TwitterClient.php',
         ],
         // temporarily disabled code
@@ -62,15 +58,8 @@ return RectorConfig::configure()
             __DIR__ . '/bridges/ReutersBridge.php',
             __DIR__ . '/bridges/VkBridge.php',
         ],
-        RemoveUnusedPrivateMethodParameterRector::class => [
-            __DIR__ . '/bridges/ReutersBridge.php',
-        ],
         RemoveOverriddenAssignBeforeIfElseRector::class => [
             __DIR__ . '/bridges/ReutersBridge.php',
-        ],
-        // appends with [] and reads the array in a heredoc
-        InlineArrayReturnAssignRector::class => [
-            __DIR__ . '/bridges/InternetArchiveBridge.php',
         ],
         // compares numeric strings to integers, match is strict
         ChangeSwitchToMatchRector::class => [
