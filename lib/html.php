@@ -433,7 +433,7 @@ function convertLazyLoading($dom)
  * @return string|bool Extracted string, e.g. `John Doe`, or false if the
  * delimiters were not found.
  */
-function extractFromDelimiters($string, $start, $end)
+function extractFromDelimiters($string, $start, $end): string|false
 {
     if (str_contains($string, $start)) {
         $section_retrieved = substr($string, strpos($string, $start) + strlen($start));
