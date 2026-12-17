@@ -106,9 +106,9 @@ class FilterBridge extends FeedExpander
         }
 
         $filter = $this->getInput('filter');
-        if (! str_contains($filter, '#')) {
+        if (!str_contains($filter, '#')) {
             $delimiter = '#';
-        } elseif (! str_contains($filter, '/')) {
+        } elseif (!str_contains($filter, '/')) {
             $delimiter = '/';
         } else {
             throw new \Exception('Cannot use both / and # inside filter');

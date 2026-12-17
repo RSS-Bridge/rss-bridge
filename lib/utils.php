@@ -180,7 +180,7 @@ function parse_mime_type($url)
         ];
         // if-check to avoid excessive php errors about open_basedir restriction (#4502)
         $open_basedir = ini_get('open_basedir');
-        if (! $open_basedir) {
+        if (!$open_basedir) {
             // '@' is used to mute open_basedir warning, see issue #818
             if (@is_readable('/etc/mime.types')) {
                 $file = fopen('/etc/mime.types', 'r');

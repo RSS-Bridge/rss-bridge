@@ -119,8 +119,8 @@ class KununuBridge extends BridgeAbstract
         $company = str_replace(' ', '-', $company);
         $company = strtolower($company);
 
-        $umlauts = ['/ä/','/ö/','/ü/','/Ä/','/Ö/','/Ü/','/ß/'];
-        $replace = ['ae','oe','ue','Ae','Oe','Ue','ss'];
+        $umlauts = ['/ä/', '/ö/', '/ü/', '/Ä/', '/Ö/', '/Ü/', '/ß/'];
+        $replace = ['ae', 'oe', 'ue', 'Ae', 'Oe', 'Ue', 'ss'];
 
         return preg_replace($umlauts, $replace, $company);
     }

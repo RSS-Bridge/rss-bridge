@@ -6,7 +6,7 @@ class FreeTelechargerBridge extends BridgeAbstract
     const URI = 'https://www.free-telecharger.fun/';
     const ALTERNATEURI = 'https://www.free-telecharger.com/';
     const DESCRIPTION = 'Suivi de série sur Free-Telecharger';
-    const MAINTAINER  = 'sysadminstory';
+    const MAINTAINER = 'sysadminstory';
     const PARAMETERS = [
             'Suivi de publication de série' => [
                     'url' => [

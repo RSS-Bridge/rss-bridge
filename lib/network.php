@@ -26,7 +26,7 @@ class Ipv4Address implements \Stringable
 
     public static function fromString(string $ip): self
     {
-        if (! static::validate($ip)) {
+        if (!static::validate($ip)) {
             throw new Exception('Not a valid ipv4 address: ' . $ip);
         }
 

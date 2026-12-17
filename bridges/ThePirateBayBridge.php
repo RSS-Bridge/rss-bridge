@@ -191,7 +191,7 @@ class ThePirateBayBridge extends BridgeAbstract
         $item['timestamp'] = $torrent->added;
         $item['author'] = $torrent->username;
 
-        $content  = '<b>Type:</b> '
+        $content = '<b>Type:</b> '
             . $this->renderCategory($torrent->category) . '<br>';
         $content .= "<b>Files:</b> {$torrent->num_files}<br>";
         $content .= '<b>Size:</b> ' . $this->renderSize($torrent->size) . '<br><br>';

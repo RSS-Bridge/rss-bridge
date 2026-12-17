@@ -74,7 +74,7 @@ class ScribbleHubBridge extends FeedExpander
 
         //Restore lost categories
         $item_story = html_entity_decode($dom->find('.chp_byauthor > a', 0)->innertext);
-        $item_sid   = $dom->find('#mysid', 0)->value;
+        $item_sid = $dom->find('#mysid', 0)->value;
         $item['categories'] = [$item_story, $item_sid];
 
         return $item;

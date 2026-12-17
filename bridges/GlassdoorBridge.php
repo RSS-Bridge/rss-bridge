@@ -3,7 +3,7 @@
 class GlassdoorBridge extends BridgeAbstract
 {
     // Contexts
-    const CONTEXT_BLOG   = 'Blogs';
+    const CONTEXT_BLOG = 'Blogs';
     const CONTEXT_REVIEW = 'Company Reviews';
     const CONTEXT_GLOBAL = 'global';
 
@@ -14,10 +14,10 @@ class GlassdoorBridge extends BridgeAbstract
     const PARAM_BLOG_TYPE = 'blog_type';
     const PARAM_BLOG_FULL = 'full_article';
 
-    const BLOG_TYPE_HOME             = 'Home';
+    const BLOG_TYPE_HOME = 'Home';
     const BLOG_TYPE_COMPANIES_HIRING = 'Companies Hiring';
-    const BLOG_TYPE_CAREER_ADVICE    = 'Career Advice';
-    const BLOG_TYPE_INTERVIEWS       = 'Interviews';
+    const BLOG_TYPE_CAREER_ADVICE = 'Career Advice';
+    const BLOG_TYPE_INTERVIEWS = 'Interviews';
 
     // Review context parameters
     const PARAM_REVIEW_COMPANY = 'company';

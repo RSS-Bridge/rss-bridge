@@ -2,10 +2,10 @@
 
 class OMonlineBridge extends BridgeAbstract
 {
-    const NAME        = 'OM Online';
-    const URI         = 'https://www.om-online.de';
+    const NAME = 'OM Online';
+    const URI = 'https://www.om-online.de';
     const DESCRIPTION = 'RSS feed for OM Online';
-    const MAINTAINER  = 'jummo4@yahoo.de';
+    const MAINTAINER = 'jummo4@yahoo.de';
     const PARAMETERS = [
     [
         'ort' => [

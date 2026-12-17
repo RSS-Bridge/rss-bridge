@@ -112,7 +112,7 @@ EOD;
                     $node->nodeName === 'h3' || (
                         $node->attributes instanceof \DOMNamedNodeMap &&
                         ($class = $node->attributes->getNamedItem('class')) instanceof \DOMNode &&
-                        in_array($class->nodeValue, ['Cat1HL','Cat2HL'], true)
+                        in_array($class->nodeValue, ['Cat1HL', 'Cat2HL'], true)
                     )
                 )
             ) {
@@ -204,7 +204,7 @@ EOD;
     private function getAnnouncements(\DOMDocument &$html): array
     {
         $items = [];
-        $cats = ['','',''];
+        $cats = ['', '', ''];
 
         foreach ($html->getElementsByTagName('p') as $newsletters) {
             if ($newsletters->getAttribute('class') !== 'Cat3HL') {
@@ -234,7 +234,7 @@ EOD;
                         $node->nodeType !== XML_TEXT_NODE && (
                             $node->attributes instanceof \DOMNamedNodeMap &&
                             ($class = $node->attributes->getNamedItem('class')) instanceof \DOMNode &&
-                            in_array($class->nodeValue, ['Cat1HL','Cat2HL','Cat3HL'], true)
+                            in_array($class->nodeValue, ['Cat1HL', 'Cat2HL', 'Cat3HL'], true)
                         )
                     )
                 ) {
@@ -269,7 +269,7 @@ EOD;
     private function getBriefItems(\DOMDocument &$html): array
     {
         $items = [];
-        $cats = ['','',''];
+        $cats = ['', '', ''];
         foreach ($html->getElementsByTagName('h2') as $title) {
             if ($title->getAttribute('class') !== 'SummaryHL') {
                 continue;

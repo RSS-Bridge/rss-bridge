@@ -1,13 +1,13 @@
-<?PHP
+<?php
 
 class DagensNyheterDirektBridge extends BridgeAbstract
 {
-    const NAME          = 'Dagens Nyheter Direkt';
-    const URI           = 'https://www.dn.se/direkt/';
-    const BASEURL       = 'https://www.dn.se';
-    const DESCRIPTION   = 'Latest news summarised by Dagens Nyheter';
-    const MAINTAINER    = 'ajain-93';
-    const LIMIT         = 20;
+    const NAME = 'Dagens Nyheter Direkt';
+    const URI = 'https://www.dn.se/direkt/';
+    const BASEURL = 'https://www.dn.se';
+    const DESCRIPTION = 'Latest news summarised by Dagens Nyheter';
+    const MAINTAINER = 'ajain-93';
+    const LIMIT = 20;
 
     public function getIcon(): string
     {

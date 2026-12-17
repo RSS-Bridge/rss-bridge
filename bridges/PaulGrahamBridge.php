@@ -12,8 +12,8 @@ class PaulGrahamBridge extends BridgeAbstract
     {
         $html = getSimpleHTMLDOM(self::URI);
 
-    // Navigate to the right TD
-    // /html/body/table/tbody/tr/td[3]
+        // Navigate to the right TD
+        // /html/body/table/tbody/tr/td[3]
         $tables = $html->find('body table');
         if (!isset($tables[0])) {
             return;
@@ -34,7 +34,7 @@ class PaulGrahamBridge extends BridgeAbstract
 
         $essayTable = $essayTables[1];
 
-    // /html/body/table/tbody/tr/td[3]/table[2]/tbody/tr[2]/td/font/a
+        // /html/body/table/tbody/tr/td[3]/table[2]/tbody/tr[2]/td/font/a
 
         $links = $essayTable->find('font');
 
@@ -90,4 +90,3 @@ class PaulGrahamBridge extends BridgeAbstract
         }
     }
 }
-

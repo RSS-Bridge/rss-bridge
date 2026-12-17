@@ -186,7 +186,7 @@ class OpenCVEBridge extends BridgeAbstract
                 }
             }
         }
-        usort($this->items, fn(array $a, array $b): int|float => $b['timestamp'] - $a['timestamp']);
+        usort($this->items, fn (array $a, array $b): int|float => $b['timestamp'] - $a['timestamp']);
     }
 
     private function getTitle(string $titlePrefix, $cveItem): string
@@ -303,10 +303,10 @@ class OpenCVEBridge extends BridgeAbstract
             if ($score >= $critical_thr) {
                 $importance = 'CRITICAL';
                 $class = 'cvss-crit-color';
-            } else if ($score >= $high_thr) {
+            } elseif ($score >= $high_thr) {
                 $importance = 'HIGH';
                 $class = 'cvss-high-color';
-            } else if ($score >= $medium_thr) {
+            } elseif ($score >= $medium_thr) {
                 $importance = 'MEDIUM';
                 $class = 'cvss-medium-color';
             } else {

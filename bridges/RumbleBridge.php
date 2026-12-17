@@ -60,22 +60,22 @@ class RumbleBridge extends BridgeAbstract
 
         $dom = getSimpleHTMLDOM($url);
         $grid = $dom->find('rum-videos-grid script', 0);
-        if (! $grid) {
+        if (!$grid) {
             throwClientException('Failed to find data items in javascript');
         }
         $js = $grid->innertext();
         $data = Json::decode($js);
         foreach ($data['items'] as $item) {
-            $title          = $item['title'];
-            $url            = $item['url'];
-            $image          = $item['thumb'];
-            $duration       = $item['duration'];
-            $live           = $item['live'];
-            $isShort        = $item['is_short'];
-            $views          = $item['views'];
-            $uploadDate     = $item['upload_date'];
+            $title = $item['title'];
+            $url = $item['url'];
+            $image = $item['thumb'];
+            $duration = $item['duration'];
+            $live = $item['live'];
+            $isShort = $item['is_short'];
+            $views = $item['views'];
+            $uploadDate = $item['upload_date'];
 
-            $publishedAt    = new \DateTimeImmutable($uploadDate);
+            $publishedAt = new \DateTimeImmutable($uploadDate);
             $durationMinutes = round($duration / 60);
             $shortText = $isShort ? 'Yes' : 'No';
             $liveText = $live ? 'Yes' : 'No';

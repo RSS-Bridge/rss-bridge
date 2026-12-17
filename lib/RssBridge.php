@@ -27,7 +27,7 @@ final readonly class RssBridge
             new MaintenanceMiddleware(),
             new TokenAuthenticationMiddleware(),
         ];
-        $action = fn($req) => $handler($req);
+        $action = fn ($req) => $handler($req);
         foreach (array_reverse($middlewares) as $middleware) {
             $action = fn ($req) => $middleware($req, $action);
         }

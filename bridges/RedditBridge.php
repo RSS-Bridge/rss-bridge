@@ -304,7 +304,7 @@ class RedditBridge extends BridgeAbstract
             }
         }
         // Sort the order to put the latest posts first, even for mixed subreddits
-        usort($this->items, fn(array $a, array $b): int => $b['timestamp'] <=> $a['timestamp']);
+        usort($this->items, fn (array $a, array $b): int => $b['timestamp'] <=> $a['timestamp']);
     }
 
     /**

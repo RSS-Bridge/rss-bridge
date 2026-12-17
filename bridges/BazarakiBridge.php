@@ -29,7 +29,7 @@ class BazarakiBridge extends BridgeAbstract
     public function collectData(): void
     {
         $url = $this->getInput('url');
-        if (! str_starts_with($url, 'https://www.bazaraki.com/')) {
+        if (!str_starts_with($url, 'https://www.bazaraki.com/')) {
             throw new \Exception('Nope');
         }
 
@@ -50,7 +50,7 @@ class BazarakiBridge extends BridgeAbstract
             $advert = getSimpleHTMLDOM($item['uri']);
 
             $price = trim($advert->find('div.announcement-price__cost', 0)->plaintext);
-            $name  = trim($element->find('a.advert__content-title', 0)->plaintext);
+            $name = trim($element->find('a.advert__content-title', 0)->plaintext);
 
             $item['title'] = $name . ' - ' . $price;
 

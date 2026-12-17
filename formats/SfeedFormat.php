@@ -1,4 +1,4 @@
-<?PHP
+<?php
 
 class SfeedFormat extends FormatAbstract
 {

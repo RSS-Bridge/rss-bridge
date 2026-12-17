@@ -63,11 +63,11 @@ TMPL;
         $item = [];
 
         //              | column     | paragraph inside column
-        $party  = $row->children[0]->children[0]->innertext;
+        $party = $row->children[0]->children[0]->innertext;
         $amount = $row->children[1]->children[0]->innertext . ' €';
-        $donor  = $row->children[2]->children[0]->innertext;
-        $date   = $row->children[3]->children[0]->innertext;
-        $dip    = $row->children[4]->children[0]->find('a.dipLink', 0);
+        $donor = $row->children[2]->children[0]->innertext;
+        $date = $row->children[3]->children[0]->innertext;
+        $dip = $row->children[4]->children[0]->find('a.dipLink', 0);
 
         // Strip whitespace from date string.
         $date = str_replace(' ', '', $date);

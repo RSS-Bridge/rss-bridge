@@ -193,7 +193,7 @@ class TwitterClient
                 throw $e;
             }
         }
-        if (! $userInfo) {
+        if (!$userInfo) {
             return (object) [
                 'user_info' => [],
                 'tweets' => [],
@@ -243,7 +243,7 @@ class TwitterClient
                     throw $e;
                 }
             }
-        } else if ($operation == 'By list ID') {
+        } elseif ($operation == 'By list ID') {
             $id = $query['listId'];
         } else {
             throw new \Exception('Unknown operation to make list tweets');
@@ -296,7 +296,7 @@ class TwitterClient
             // Grab the first error message
             throwClientException(sprintf('From twitter api: "%s"', $response->errors[0]->message));
         }
-        if (! isset($response->data->user)) {
+        if (!isset($response->data->user)) {
             return null;
         }
         $userInfo = $response->data->user;
@@ -347,10 +347,10 @@ class TwitterClient
 
     public function search($queryParam): mixed
     {
-         $url = sprintf(
-             'https://api.twitter.com/1.1/search/tweets.json?%s',
-             http_build_query($queryParam)
-         );
+        $url = sprintf(
+            'https://api.twitter.com/1.1/search/tweets.json?%s',
+            http_build_query($queryParam)
+        );
         $oauth = $this->getOauthAuthorization($this->oauth_token, $this->oauth_token_secret, 'GET', $url);
         return Json::decode(getContents($url, $this->createHttpHeaders($oauth)), false);
     }

@@ -2,12 +2,12 @@
 
 class TapasBridge extends FeedExpander
 {
-    const NAME            = 'Tapas.io';
-    const URI            = 'https://tapas.io/';
-    const DESCRIPTION    = 'Return new chapters from standart Tapas RSS';
-    const MAINTAINER    = 'Ololbu';
-    const CACHE_TIMEOUT    = 3600;
-    const PARAMETERS    = [
+    const NAME = 'Tapas.io';
+    const URI = 'https://tapas.io/';
+    const DESCRIPTION = 'Return new chapters from standart Tapas RSS';
+    const MAINTAINER = 'Ololbu';
+    const CACHE_TIMEOUT = 3600;
+    const PARAMETERS = [
         [
             'title' => [
                 'name' => "URL's title / ID",
@@ -45,13 +45,13 @@ class TapasBridge extends FeedExpander
 
     protected function parseItem(array $item): array
     {
-//        $namespaces = $feedItem->getNamespaces(true);
-//        if (isset($namespaces['content'])) {
-//            $description = $feedItem->children($namespaces['content']);
-//            if (isset($description->encoded)) {
-//                $item['content'] = (string)$description->encoded;
-//            }
-//        }
+        //        $namespaces = $feedItem->getNamespaces(true);
+        //        if (isset($namespaces['content'])) {
+        //            $description = $feedItem->children($namespaces['content']);
+        //            if (isset($description->encoded)) {
+        //                $item['content'] = (string)$description->encoded;
+        //            }
+        //        }
 
         $item['content'] ??= '';
         if ($this->getInput('extend_content')) {

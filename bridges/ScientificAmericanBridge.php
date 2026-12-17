@@ -49,7 +49,7 @@ class ScientificAmericanBridge extends FeedExpander
         }
 
         if ($this->getInput('addContents') == 1) {
-            usort($this->items, fn(array $item1, array $item2): int|float => $item2['timestamp'] - $item1['timestamp']);
+            usort($this->items, fn (array $item1, array $item2): int|float => $item2['timestamp'] - $item1['timestamp']);
         }
     }
 
@@ -131,7 +131,7 @@ class ScientificAmericanBridge extends FeedExpander
 
         $authors = $article->find('a[class^="article_authors__link"]');
         if ($authors) {
-            $author = implode('; ', array_map(fn($a) => $a->plaintext, $authors));
+            $author = implode('; ', array_map(fn ($a) => $a->plaintext, $authors));
             $item['author'] = $author;
         }
 
@@ -162,11 +162,11 @@ class ScientificAmericanBridge extends FeedExpander
                     } else {
                         $res .= $block->outertext;
                     }
-                } else if ($block->tag == 'h2') {
+                } elseif ($block->tag == 'h2') {
                     $res .= '<h3>' . $block->innertext . '</h3>';
-                } else if ($block->tag == 'blockquote') {
+                } elseif ($block->tag == 'blockquote') {
                     $res .= $block->outertext;
-                } else if ($block->tag == 'hr' && $block->getAttribute('data-block') == 'sciam/raw_html') {
+                } elseif ($block->tag == 'hr' && $block->getAttribute('data-block') == 'sciam/raw_html') {
                     $res .= '<hr />';
                 }
             }
@@ -175,7 +175,7 @@ class ScientificAmericanBridge extends FeedExpander
         $footer = $article->find('footer[class*="footer"]', 0);
         if ($footer) {
             $bios = $footer->find('div[class^=bio]');
-            $bio = implode('', array_map(fn($b) => $b->innertext, $bios));
+            $bio = implode('', array_map(fn ($b) => $b->innertext, $bios));
             $res .= $bio;
         }
 

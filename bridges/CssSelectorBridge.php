@@ -134,7 +134,7 @@ class CssSelectorBridge extends BridgeAbstract
     {
         if (!empty($url_pattern)) {
             $url_pattern = '/' . str_replace('/', '\/', $url_pattern) . '/';
-            $links = array_filter($links, fn($url): bool => preg_match($url_pattern, $url) === 1);
+            $links = array_filter($links, fn ($url): bool => preg_match($url_pattern, $url) === 1);
         }
 
         if ($limit > 0 && count($links) > $limit) {
@@ -299,7 +299,7 @@ class CssSelectorBridge extends BridgeAbstract
             $article_content = defaultLinkTo($article_content, $entry_url);
             $article_content = $this->cleanArticleContent($article_content, $content_cleanup);
             $item['content'] = $article_content;
-        } else if (!empty($item['content'])) {
+        } elseif (!empty($item['content'])) {
             $item['content'] .= '<br /><p><em>Could not extract full content, selector may need to be updated.</em></p>';
         }
 

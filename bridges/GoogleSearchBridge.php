@@ -70,7 +70,7 @@ class GoogleSearchBridge extends BridgeAbstract
             $this->items[] = $item;
         }
         // Sort by descending date
-        usort($this->items, fn(array $a, array $b): int => $b['timestamp'] <=> $a['timestamp']);
+        usort($this->items, fn (array $a, array $b): int => $b['timestamp'] <=> $a['timestamp']);
     }
 
     public function getURI()

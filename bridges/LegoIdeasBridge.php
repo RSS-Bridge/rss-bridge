@@ -57,12 +57,12 @@ Once a project reaches 10,000 supporters, it gets reviewed by the lego experts.'
         foreach (json_decode($responseData)->results as $project) {
             preg_match('/datetime=\"(\S+)\"/', $project->entity->published_at, $date_matches);
             $datetime = $date_matches[1];
-            $link     = self::URI . $project->entity->view_url;
-            $title    = $project->entity->title;
-            $desc     = $project->entity->content;
+            $link = self::URI . $project->entity->view_url;
+            $title = $project->entity->title;
+            $desc = $project->entity->content;
             $imageUrl = $project->entity->image_url;
-            $creator  = $project->entity->creator->alias;
-            $uuid     = $project->entity->uuid;
+            $creator = $project->entity->creator->alias;
+            $uuid = $project->entity->uuid;
 
             $item = [
                 'uri'       => $link,

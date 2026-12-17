@@ -63,10 +63,10 @@ class OneFortuneADayBridge extends BridgeAbstract
             $seed = gmdate('Ymd', $time) . $this->getInput('lucky');
             $quote = $this->getQuote($seed);
 
-            $item['title']      = strftime('%A, %x', $time);
-            $item['content']    = htmlentities($quote, ENT_QUOTES, 'UTF-8');
-            $item['timestamp']  = $time;
-            $item['uid']        = hash('sha1', $seed);
+            $item['title'] = strftime('%A, %x', $time);
+            $item['content'] = htmlentities($quote, ENT_QUOTES, 'UTF-8');
+            $item['timestamp'] = $time;
+            $item['uid'] = hash('sha1', $seed);
 
             $this->items[] = $item;
 

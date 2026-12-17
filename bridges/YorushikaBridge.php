@@ -63,7 +63,7 @@ class YorushikaBridge extends BridgeAbstract
         $categories = [];
         if ($this->queriedContext == 'All categories') {
             $categories[] = 'all';
-        } else if ($this->queriedContext == 'Only selected categories') {
+        } elseif ($this->queriedContext == 'Only selected categories') {
             if ($this->getInput('yorushika')) {
                 $categories[] = 'ヨルシカ';
             }

@@ -215,15 +215,15 @@ class KleinanzeigenBridge extends BridgeAbstract
         $date = $element->find('div.aditem-main--top--right', 0);
         $dateString = trim($calendar ? $calendar->parent()->plaintext : ($date ? $date->plaintext : ''));
         if ($dateString) {
-                $dateString = str_ireplace(
-                    ['Gestern', 'Heute'],
-                    ['yesterday', 'today'],
-                    $dateString
-                );
+            $dateString = str_ireplace(
+                ['Gestern', 'Heute'],
+                ['yesterday', 'today'],
+                $dateString
+            );
 
-                $item['timestamp'] = strtotime($dateString);
+            $item['timestamp'] = strtotime($dateString);
         } else {
-            $item['timestamp']  = time();
+            $item['timestamp'] = time();
         }
 
         if ($element->find('img', 0)) {

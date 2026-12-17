@@ -10,10 +10,10 @@
  */
 class RadioFranceBridge extends BridgeAbstract
 {
-    const NAME          = 'Radio France';
-    const URI           = 'https://www.radiofrance.fr/franceinter/podcasts';
-    const DESCRIPTION   = 'A bridge allowing to read transcripts for Radio France shows';
-    const MAINTAINER    = 'Riduidel';
+    const NAME = 'Radio France';
+    const URI = 'https://www.radiofrance.fr/franceinter/podcasts';
+    const DESCRIPTION = 'A bridge allowing to read transcripts for Radio France shows';
+    const MAINTAINER = 'Riduidel';
     const DEFAULT_DOMAIN = 'https://www.radiofrance.fr';
 
     /*
@@ -100,7 +100,7 @@ class RadioFranceBridge extends BridgeAbstract
                     $pseudo_html_array = array_map($this->convertJsonElementToHTML(...), $model_content->bodyJson);
                     $pseudo_html_text = array_reduce(
                         $pseudo_html_array,
-                        fn($text, $element): string => $text . "\n" . $element,
+                        fn ($text, $element): string => $text . "\n" . $element,
                         ''
                     );
                     $item['content'] .= $pseudo_html_text;
@@ -121,7 +121,7 @@ class RadioFranceBridge extends BridgeAbstract
 
     private function readAuthorsNamesFrom($persons_array): string
     {
-        $persons_names = array_map(fn($person_element) => $person_element->name, $persons_array);
+        $persons_names = array_map(fn ($person_element) => $person_element->name, $persons_array);
         return array_reduce($persons_names, function (string $a, $b): string {
             if (!empty($a)) {
                 $a .= ', ';
@@ -169,6 +169,6 @@ class RadioFranceBridge extends BridgeAbstract
     private function convertJsonChildrenToHTML($children): string
     {
         $converted = array_map($this->convertJsonElementToHTML(...), $children);
-        return array_reduce($converted, fn($a, $b): string => $a . $b, '');
+        return array_reduce($converted, fn ($a, $b): string => $a . $b, '');
     }
 }
