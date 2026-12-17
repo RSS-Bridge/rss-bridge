@@ -100,9 +100,7 @@ class AtmoOccitanieBridge extends BridgeAbstract
         if (count($cityIqa) >= 2) {
             $tomorrow = $cityIqa[count($cityIqa) - 1];
             $label = $airLegend[(string) $tomorrow['iqa']] ?? null;
-            $parts[] = $label
-                ? "Demain, l'indice de qualité de l'air sera de {$tomorrow['iqa']}/6 ({$label})."
-                : "Demain, l'indice de qualité de l'air est inconnu pour le moment.";
+            $parts[] = $label ? "Demain, l'indice de qualité de l'air sera de {$tomorrow['iqa']}/6 ($label)." : "Demain, l'indice de qualité de l'air est inconnu pour le moment.";
         }
 
         $todayPollenDom = $html->find('#resume-pollen .pollen-avertissement', 0);
