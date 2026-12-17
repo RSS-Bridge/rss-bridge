@@ -40,7 +40,7 @@ class FeedItem
         };
     }
 
-    public function __get(string $name)
+    public function __get(string $name): mixed
     {
         switch ($name) {
             case 'uri':

@@ -585,7 +585,7 @@ EXTERNAL;
      * @param string[] $authHeaders
      * @param array<string, mixed> $params
      */
-    private function makeApiCall(string $api, array $authHeaders, array $params)
+    private function makeApiCall(string $api, array $authHeaders, array $params): mixed
     {
         $uri = self::API_URI . $api . '?' . http_build_query($params);
         $result = getContents($uri, $authHeaders);

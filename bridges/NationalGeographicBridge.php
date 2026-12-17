@@ -90,7 +90,7 @@ class NationalGeographicBridge extends BridgeAbstract
         }
     }
 
-    private function getTopicName($topic)
+    private function getTopicName($topic): int|string|false
     {
         return array_search($topic, static::PARAMETERS[self::CONTEXT_BY_TOPIC][self::PARAMETER_TOPIC]['values'], true);
     }

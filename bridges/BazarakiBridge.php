@@ -120,7 +120,7 @@ class BazarakiBridge extends BridgeAbstract
      * @param string $timeString The relative time string from the website
      * @return string Timestamp in a format compatible with strtotime()
      */
-    private function convertRelativeTime($timeString)
+    private function convertRelativeTime(string $timeString): string
     {
         if (str_contains($timeString, 'Yesterday')) {
             // Replace "Yesterday" with actual date

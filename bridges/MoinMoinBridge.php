@@ -253,7 +253,7 @@ class MoinMoinBridge extends BridgeAbstract
      *
      * Notice: Some pages don't provide this information
      */
-    private function findTimestamp(?\simple_html_dom $html)
+    private function findTimestamp(?\simple_html_dom $html): int|false|null
     {
         // See example of findAuthor()
         $pageinfo = $html->find('[id="pageinfo"]', 0);

@@ -233,7 +233,7 @@ HTML,
         return parent::getURI();
     }
 
-    private function convertURLToInstagram($url)
+    private function convertURLToInstagram($url): string
     {
         return str_replace(self::URI, self::INSTAGRAMURI, $url);
     }

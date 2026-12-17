@@ -331,7 +331,7 @@ class InstagramBridge extends BridgeAbstract
         return null;
     }
 
-    protected function getInstagramJSONFallback()
+    protected function getInstagramJSONFallback(): ?string
     {
         // If loading the data directly failed, we fall back to the "/embed" data loading
         // We are in the fallback mode : set a booolean to handle this specific case while collecting the content

@@ -18,7 +18,7 @@ class LogicMastersBridge extends XPathAbstract
     //const XPATH_EXPRESSION_ITEM_ENCLOSURES = './';
     //const XPATH_EXPRESSION_ITEM_CATEGORIES = './/';
 
-    protected function formatItemTimestamp($value)
+    protected function formatItemTimestamp($value): int|float|false
     {
         $formatter = new IntlDateFormatter('de', IntlDateFormatter::LONG, IntlDateFormatter::NONE);
         return $formatter->parse($value);

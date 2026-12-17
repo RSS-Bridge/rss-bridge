@@ -117,7 +117,7 @@ class GBAtempBridge extends BridgeAbstract
         return $this->decodeHtmlEntities($content);
     }
 
-    private function findItemDate($item)
+    private function findItemDate($item): int|false
     {
         $dateField = $item->find('time', 0);
         if (is_object($dateField)) {

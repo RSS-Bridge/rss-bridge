@@ -149,7 +149,7 @@ class FicbookBridge extends BridgeAbstract
         }
     }
 
-    private function fixDate($date)
+    private function fixDate($date): ?string
     {
         // FIXME: This list was generated using Google tranlator. Someone who
         // actually knows russian should check this list! Please keep in mind

@@ -26,7 +26,7 @@ class MallTvBridge extends BridgeAbstract
         return html_entity_decode($text, ENT_QUOTES, 'UTF-8');
     }
 
-    private function getUploadTimeFromUrl(string $url)
+    private function getUploadTimeFromUrl(string $url): int|false
     {
         $html = getSimpleHTMLDOM($url);
 

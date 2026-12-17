@@ -75,7 +75,7 @@ class GlowficBridge extends BridgeAbstract
         return parent::getURI() . '/posts/' . $this->getInput('post_id');
     }
 
-    private function getPost()
+    private function getPost(): mixed
     {
         $url = $this->getAPIURI();
         $jsonPost = getContents($url);

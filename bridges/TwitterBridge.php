@@ -211,7 +211,7 @@ EOD
         }
     }
 
-    private function getFullText($id)
+    private function getFullText($id): mixed
     {
         $url = sprintf(
             'https://cdn.syndication.twimg.com/tweet-result?id=%s&lang=en&token=449yf2pc4g',

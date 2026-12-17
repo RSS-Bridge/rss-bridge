@@ -24,7 +24,7 @@ class ShadertoyBridge extends BridgeAbstract
         ]
     ];
 
-    public function postprocessDescription($content)
+    public function postprocessDescription($content): ?string
     {
         // replace [url] tags
         $pattern = '/\[\/?url.*?\]/';

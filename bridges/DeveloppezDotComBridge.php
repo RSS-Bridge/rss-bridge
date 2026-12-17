@@ -229,7 +229,7 @@ class DeveloppezDotComBridge extends FeedExpander
     /**
      * Replace '~?' by a proper coma ','
      */
-    private function fixComaInTitle($txt)
+    private function fixComaInTitle($txt): string
     {
         return str_replace('~?', ',', $txt);
     }

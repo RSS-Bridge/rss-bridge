@@ -502,7 +502,7 @@ class NintendoBridge extends XPathAbstract
         return 'sf' === $category ? self::XPATH_EXPRESSION_ITEM_FIRMWARE : self::XPATH_EXPRESSION_ITEM;
     }
 
-    protected function getExpressionItemTimestamp()
+    protected function getExpressionItemTimestamp(): ?string
     {
         if (empty($this->lastId)) {
             return null;

@@ -188,7 +188,7 @@ class BugzillaBridge extends BridgeAbstract
     /**
      * @return array<string, mixed>
      */
-    protected static function getJSON($url)
+    protected static function getJSON($url): mixed
     {
         $headers = [
             'Accept: application/json',

@@ -91,7 +91,7 @@ class UnogsBridge extends BridgeAbstract
     /**
      * @return array<string, mixed>
      */
-    private function getJSON(string $url)
+    private function getJSON(string $url): mixed
     {
         $header = [
             'Referer: https://unogs.com/',

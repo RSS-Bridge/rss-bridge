@@ -115,7 +115,7 @@ class WikipediaBridge extends BridgeAbstract
     * @param $element A simplehtmldom element
     * @return string The $element->innertext with all URIs replaced
     */
-    private function replaceUriInHtmlElement($element)
+    private function replaceUriInHtmlElement($element): string
     {
         return str_replace('href="/', 'href="' . $this->getURI() . '/', $element->innertext);
     }
@@ -188,7 +188,7 @@ class WikipediaBridge extends BridgeAbstract
     /**
     * Loads the full article from a given URI
     */
-    private function loadFullArticle($uri)
+    private function loadFullArticle($uri): string
     {
         $content_html = getSimpleHTMLDOMCached($uri);
 

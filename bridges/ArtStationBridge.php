@@ -28,7 +28,7 @@ class ArtStationBridge extends BridgeAbstract
         return self::NAME . ': ' . $this->getInput('q');
     }
 
-    private function fetchSearch($searchQuery)
+    private function fetchSearch($searchQuery): mixed
     {
         $data = '{"query":"' . $searchQuery . '","page":1,"per_page":50,"sorting":"date",';
         $data .= '"pro_first":"1","filters":[],"additional_fields":[]}';
@@ -49,7 +49,7 @@ class ArtStationBridge extends BridgeAbstract
         return json_decode($jsonSearchStr);
     }
 
-    private function fetchProject($hashID)
+    private function fetchProject($hashID): mixed
     {
         $jsonProjectURL = self::URI . '/projects/' . $hashID . '.json';
         $jsonProjectStr = getContents($jsonProjectURL);

@@ -189,7 +189,7 @@ HTML;
     /**
      * @param array<int|string> $parameters
      */
-    private function getApi(string $endpoint, array $parameters)
+    private function getApi(string $endpoint, array $parameters): mixed
     {
         $parameters['client_id'] = $this->getClientID();
         $url = $this->buildApiUrl($endpoint, $parameters);
