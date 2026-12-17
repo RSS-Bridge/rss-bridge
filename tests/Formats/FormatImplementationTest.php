@@ -32,7 +32,7 @@ final class FormatImplementationTest extends TestCase
     public static function dataFormatsProvider(): array
     {
         $formats = [];
-        foreach (glob(__DIR__ . '/../formats/*.php') as $path) {
+        foreach (glob(__DIR__ . '/../../formats/*.php') as $path) {
             $formats[basename($path, '.php')] = [$path];
         }
         return $formats;

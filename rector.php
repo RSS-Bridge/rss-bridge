@@ -86,7 +86,4 @@ return RectorConfig::configure()
     ->withComposerBased()
     ->withImportNames(importShortClasses: false)
     ->withBootstrapFiles([__DIR__ . '/lib/bootstrap.php'])
-    ->withRules([
-        \Rector\PHPUnit\PHPUnit100\Rector\Class_\StaticDataProviderClassMethodRector::class,
-    ])
     ->withPhpSets();

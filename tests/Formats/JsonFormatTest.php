@@ -9,9 +9,9 @@ declare(strict_types=1);
 
 namespace RssBridge\Tests\Formats;
 
-require_once __DIR__ . '/BaseFormatTest.php';
+require_once __DIR__ . '/BaseFormatTestCase.php';
 
-final class JsonFormatTest extends BaseFormatTest
+final class JsonFormatTest extends BaseFormatTestCase
 {
     private const PATH_EXPECTED = self::PATH_SAMPLES . 'expectedJsonFormat/';
 

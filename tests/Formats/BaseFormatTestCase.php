@@ -7,14 +7,14 @@ namespace RssBridge\Tests\Formats;
 use PHPUnit\Framework\TestCase;
 use FormatFactory;
 
-abstract class BaseFormatTest extends TestCase
+abstract class BaseFormatTestCase extends TestCase
 {
     protected const PATH_SAMPLES = __DIR__ . '/samples/';
 
     /**
      * @return array<string, array{string, string}>
      */
-    public function sampleProvider(): array
+    public static function sampleProvider(): array
     {
         $samples = [];
         foreach (glob(self::PATH_SAMPLES . '*.json') as $path) {
