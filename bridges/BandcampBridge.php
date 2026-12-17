@@ -314,7 +314,7 @@ class BandcampBridge extends BridgeAbstract
         return $item;
     }
 
-    private function buildTagRequestJson()
+    private function buildTagRequestJson(): string|false
     {
         $requestJson = [
             'tag_norm_names' => [$this->getInput('tag')],
@@ -337,7 +337,7 @@ class BandcampBridge extends BridgeAbstract
     /**
      * @param array<string, mixed> $query_data
      */
-    private function apiGet(string $endpoint, array $query_data)
+    private function apiGet(string $endpoint, array $query_data): mixed
     {
         $url = self::URI . 'api/' . $endpoint . '?' . http_build_query($query_data);
         // todo: 429 Too Many Requests happens a lot

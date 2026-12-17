@@ -171,7 +171,7 @@ class BugzillaBridge extends BridgeAbstract
             if (isset($json['error']) && $json['error']) {
                 throw new Exception();
             }
-        } catch (Exception $e) {
+        } catch (Exception) {
             $this->saveCacheValue($this->instance . 'userEndpointClosed', true);
             return $user;
         }
@@ -188,7 +188,7 @@ class BugzillaBridge extends BridgeAbstract
     /**
      * @return array<string, mixed>
      */
-    protected static function getJSON($url)
+    protected static function getJSON($url): mixed
     {
         $headers = [
             'Accept: application/json',

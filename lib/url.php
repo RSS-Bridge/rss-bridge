@@ -11,7 +11,7 @@ final class UrlException extends \Exception
  *
  * Only absolute http/https urls.
  */
-final class Url
+final class Url implements \Stringable
 {
     private string $scheme;
     private string $host;

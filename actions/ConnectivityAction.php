@@ -12,12 +12,9 @@
  */
 class ConnectivityAction implements ActionInterface
 {
-    private BridgeFactory $bridgeFactory;
-
     public function __construct(
-        BridgeFactory $bridgeFactory
+        private BridgeFactory $bridgeFactory
     ) {
-        $this->bridgeFactory = $bridgeFactory;
     }
 
     public function __invoke(Request $request): Response
@@ -59,7 +56,7 @@ class ConnectivityAction implements ActionInterface
             if ($result['http_code'] == 200) {
                 $result['successful'] = true;
             }
-        } catch (\Exception $e) {
+        } catch (\Exception) {
         }
 
         return new Response(Json::encode($result), 200, ['content-type' => 'text/json']);

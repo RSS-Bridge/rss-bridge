@@ -115,7 +115,7 @@ class ShanaprojectBridge extends BridgeAbstract
     }
 
     // Extracts the anime release date (timestamp)
-    private function extractAnimeTimestamp($anime)
+    private function extractAnimeTimestamp($anime): int|false|null
     {
         $timestamp = $anime->find('span.header_info_block', 1);
 
@@ -139,7 +139,7 @@ class ShanaprojectBridge extends BridgeAbstract
     }
 
     // Extracts the episode information (x of y released)
-    private function extractAnimeEpisodeInformation($anime)
+    private function extractAnimeEpisodeInformation($anime): ?string
     {
         $episode = $anime->find('div.header_info_episode', 0)
             or throwServerException('Could not find anime episode information!');

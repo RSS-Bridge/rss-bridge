@@ -114,7 +114,7 @@ class AppleMusicBridge extends BridgeAbstract
             }
 
             return preg_replace('/\/\d*x\d*cw/i', '/144x144-999', $meta->content);
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             return parent::getIcon();
         }
     }

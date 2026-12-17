@@ -25,39 +25,22 @@ class FeedItem
     {
     }
 
-    public function __set(string $name, $value): void
+    public function __set(string $name, mixed $value): void
     {
-        switch ($name) {
-            case 'uri':
-                $this->setURI($value);
-                break;
-            case 'title':
-                $this->setTitle($value);
-                break;
-            case 'timestamp':
-                $this->setTimestamp($value);
-                break;
-            case 'author':
-                $this->setAuthor($value);
-                break;
-            case 'content':
-                $this->setContent($value);
-                break;
-            case 'enclosures':
-                $this->setEnclosures($value);
-                break;
-            case 'categories':
-                $this->setCategories($value);
-                break;
-            case 'uid':
-                $this->setUid($value);
-                break;
-            default:
-                $this->addMisc($name, $value);
-        }
+        match ($name) {
+            'uri' => $this->setURI($value),
+            'title' => $this->setTitle($value),
+            'timestamp' => $this->setTimestamp($value),
+            'author' => $this->setAuthor($value),
+            'content' => $this->setContent($value),
+            'enclosures' => $this->setEnclosures($value),
+            'categories' => $this->setCategories($value),
+            'uid' => $this->setUid($value),
+            default => $this->addMisc($name, $value),
+        };
     }
 
-    public function __get(string $name)
+    public function __get(string $name): mixed
     {
         switch ($name) {
             case 'uri':

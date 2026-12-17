@@ -125,7 +125,7 @@ class WawacityBridge extends BridgeAbstract
                 $this->saveCacheValue(self::BASE_URI_CACHE_KEY, $resolved, self::BASE_URI_CACHE_TTL);
                 return $resolved;
             }
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             // Fall through to the cached/hard-coded fallback below.
         }
 

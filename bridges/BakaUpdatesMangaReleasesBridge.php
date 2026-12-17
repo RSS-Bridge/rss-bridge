@@ -76,7 +76,7 @@ class BakaUpdatesMangaReleasesBridge extends BridgeAbstract
         return $this->filterText(html_entity_decode($text));
     }
 
-    private function findID($manga)
+    private function findID($manga): string|int
     {
         // sometimes new series are on the release list that have no ID. just drop them.
         if (@$this -> filterHTML($manga -> find('a', 0) -> href) != null) {

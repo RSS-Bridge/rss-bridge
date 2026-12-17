@@ -554,7 +554,7 @@ class TrelloBridge extends BridgeAbstract
     /**
      * @param array<string, string> $params
      */
-    private function queryAPI(string $path, array $params = [])
+    private function queryAPI(string $path, array $params = []): mixed
     {
         $url = 'https://trello.com/1/' . $path . '?' . http_build_query($params);
         return json_decode(getContents($url));

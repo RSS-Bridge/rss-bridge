@@ -95,7 +95,7 @@ class EZTVBridge extends BridgeAbstract
                 if ($response->isOK()) {
                     return $url;
                 }
-            } catch (HttpException $e) {
+            } catch (HttpException) {
                 // pass
             }
         }

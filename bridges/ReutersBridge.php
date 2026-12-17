@@ -377,7 +377,7 @@ class ReutersBridge extends BridgeAbstract
         try {
             $json = getContents($url);
             $rawData = Json::decode($json);
-        } catch (\JsonException $e) {
+        } catch (\JsonException) {
             return [
                 'content' => '',
                 'author' => '',
@@ -507,7 +507,7 @@ class ReutersBridge extends BridgeAbstract
 
                                 $oembed_json = json_decode(getContents($get_embed_url), true);
                                 $embed .= $oembed_json['html'];
-                            } catch (\Exception $e) {
+                            } catch (\Exception) {
                                 // In case not found any tweet.
                                 $embed .= '';
                             }

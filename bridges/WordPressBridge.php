@@ -29,7 +29,7 @@ class WordPressBridge extends FeedExpander
         }
         try {
             $this->collectExpandableDatas($this->getURI() . '/feed/atom/', $limit);
-        } catch (Exception $e) {
+        } catch (Exception) {
             $this->collectExpandableDatas($this->getURI() . '/?feed=atom', $limit);
         }
     }

@@ -4,11 +4,9 @@ declare(strict_types=1);
 
 class ExceptionMiddleware implements Middleware
 {
-    private Logger $logger;
-
-    public function __construct(Logger $logger)
-    {
-        $this->logger = $logger;
+    public function __construct(
+        private Logger $logger
+    ) {
     }
 
     public function __invoke(Request $request, $next): Response

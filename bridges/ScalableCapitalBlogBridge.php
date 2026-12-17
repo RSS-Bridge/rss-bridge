@@ -69,7 +69,7 @@ class ScalableCapitalBlogBridge extends WebDriverAbstract
      * @param $value string
      * @return int
      */
-    protected function formatItemTimestamp($value)
+    protected function formatItemTimestamp($value): int|float|false
     {
         $formatter = new IntlDateFormatter('de', IntlDateFormatter::LONG, IntlDateFormatter::NONE);
         return $formatter->parse($value);

@@ -211,7 +211,7 @@ EOD
         }
     }
 
-    private function getFullText($id)
+    private function getFullText($id): mixed
     {
         $url = sprintf(
             'https://cdn.syndication.twimg.com/tweet-result?id=%s&lang=en&token=449yf2pc4g',
@@ -364,7 +364,7 @@ EOD
             if (isset($realtweet->truncated) && $realtweet->truncated) {
                 try {
                     $realtweet = $this->getFullText($realtweet->id_str);
-                } catch (HttpException $e) {
+                } catch (HttpException) {
                     $realtweet = $tweet;
                 }
             }

@@ -315,35 +315,22 @@ abstract class XPathAbstract extends BridgeAbstract
      */
     private function getParam(string $name)
     {
-        switch ($name) {
-            case 'url':
-                return $this->getSourceUrl();
-            case 'feed_title':
-                return $this->getExpressionTitle();
-            case 'feed_icon':
-                return $this->getExpressionIcon();
-            case 'item':
-                return $this->getExpressionItem();
-            case 'title':
-                return $this->getExpressionItemTitle();
-            case 'content':
-                return $this->getExpressionItemContent();
-            case 'uri':
-                return $this->getExpressionItemUri();
-            case 'author':
-                return $this->getExpressionItemAuthor();
-            case 'timestamp':
-                return $this->getExpressionItemTimestamp();
-            case 'enclosures':
-                return $this->getExpressionItemEnclosures();
-            case 'categories':
-                return $this->getExpressionItemCategories();
-            case 'fix_encoding':
-                return $this->getSettingFixEncoding();
-            case 'raw_content':
-                return $this->getSettingUseRawItemContent();
-        }
-        return null;
+        return match ($name) {
+            'url' => $this->getSourceUrl(),
+            'feed_title' => $this->getExpressionTitle(),
+            'feed_icon' => $this->getExpressionIcon(),
+            'item' => $this->getExpressionItem(),
+            'title' => $this->getExpressionItemTitle(),
+            'content' => $this->getExpressionItemContent(),
+            'uri' => $this->getExpressionItemUri(),
+            'author' => $this->getExpressionItemAuthor(),
+            'timestamp' => $this->getExpressionItemTimestamp(),
+            'enclosures' => $this->getExpressionItemEnclosures(),
+            'categories' => $this->getExpressionItemCategories(),
+            'fix_encoding' => $this->getSettingFixEncoding(),
+            'raw_content' => $this->getSettingUseRawItemContent(),
+            default => null,
+        };
     }
 
     /**

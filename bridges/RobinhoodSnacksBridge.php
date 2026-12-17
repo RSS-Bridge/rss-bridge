@@ -58,7 +58,7 @@ class RobinhoodSnacksBridge extends BridgeAbstract
         }
     }
 
-    private function getArticleContent($uri)
+    private function getArticleContent($uri): string
     {
         $article_html = getSimpleHTMLDOMCached($uri, self::CACHE_TIMEOUT, self::FAKE_HEADERS);
 

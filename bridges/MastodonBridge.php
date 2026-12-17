@@ -129,7 +129,7 @@ class MastodonBridge extends BridgeAbstract
                         // TODO
                     }
                     $item = $this->parseObject($rtContent, $item);
-                } catch (HttpException $e) {
+                } catch (HttpException) {
                     $item['title'] = 'Shared an unreachable status: ' . $content['object'];
                     $item['content'] = $content['object'];
                     $item['uri'] = $content['object'];
@@ -306,7 +306,7 @@ class MastodonBridge extends BridgeAbstract
         }
         try {
             return Json::decode(getContents($url, $headers));
-        } catch (\JsonException $e) {
+        } catch (\JsonException) {
             return null;
         }
     }

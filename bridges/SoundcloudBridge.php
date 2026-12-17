@@ -159,14 +159,14 @@ HTML;
             . http_build_query($parameters);
     }
 
-    private function getUser($username)
+    private function getUser($username): mixed
     {
         $parameters = ['url' => self::URI . $username];
 
         return $this->getApi('resolve', $parameters);
     }
 
-    private function getUserItems($userId, $type)
+    private function getUserItems($userId, $type): mixed
     {
         $parameters = ['limit' => 10];
         $endpoint = 'users/' . $userId . '/' . $type;
@@ -189,14 +189,14 @@ HTML;
     /**
      * @param array<int|string> $parameters
      */
-    private function getApi(string $endpoint, array $parameters)
+    private function getApi(string $endpoint, array $parameters): mixed
     {
         $parameters['client_id'] = $this->getClientID();
         $url = $this->buildApiUrl($endpoint, $parameters);
 
         try {
             return json_decode(getContents($url));
-        } catch (Exception $e) {
+        } catch (Exception) {
             // Retry once with refreshed client ID
             $parameters['client_id'] = $this->refreshClientID();
             $url = $this->buildApiUrl($endpoint, $parameters);

@@ -59,7 +59,7 @@ class ARDAudiothekBridge extends BridgeAbstract
      * Holds the icon of the feed
      *
      */
-    private $icon;
+    private ?string $icon = null;
 
     public function collectData(): void
     {

@@ -55,7 +55,7 @@ class CastorusBridge extends BridgeAbstract
     }
 
     // Extracts the time from an activity
-    private function extractActivityTime($activity)
+    private function extractActivityTime($activity): int|false
     {
         // Unfortunately the time is part of the parent node,
         // so we have to clear all child nodes first

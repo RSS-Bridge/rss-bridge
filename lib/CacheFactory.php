@@ -4,12 +4,9 @@ declare(strict_types=1);
 
 class CacheFactory
 {
-    private Logger $logger;
-
     public function __construct(
-        Logger $logger
+        private Logger $logger
     ) {
-        $this->logger = $logger;
     }
 
     public function create(?string $name = null): CacheInterface

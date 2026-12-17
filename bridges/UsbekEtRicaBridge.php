@@ -95,7 +95,7 @@ class UsbekEtRicaBridge extends BridgeAbstract
     * @param $uri The article URI
     * @return string|null The article content
     */
-    private function loadFullArticle($uri)
+    private function loadFullArticle($uri): ?string
     {
         $html = getSimpleHTMLDOMCached($uri);
 
@@ -112,7 +112,7 @@ class UsbekEtRicaBridge extends BridgeAbstract
     * @param $element A simplehtmldom element
     * @return string The $element->innertext with all URIs replaced
     */
-    private function replaceUriInHtmlElement($element)
+    private function replaceUriInHtmlElement($element): string
     {
         return str_replace('href="/', 'href="' . $this->getURI() . '/', $element->innertext);
     }

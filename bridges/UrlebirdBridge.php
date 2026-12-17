@@ -74,7 +74,7 @@ class UrlebirdBridge extends BridgeAbstract
         }
     }
 
-    private function encodePathSegments($url)
+    private function encodePathSegments($url): string
     {
         $path = parse_url($url, PHP_URL_PATH);
         $pathSegments = explode('/', $path);

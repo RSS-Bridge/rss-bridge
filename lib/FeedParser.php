@@ -276,7 +276,7 @@ final class FeedParser
         $result = [];
         $module = $element->children($namespaceUrl);
         foreach ($module as $name => $value) {
-            if (get_class($value) === 'SimpleXMLElement' && $value->count() !== 0) {
+            if ($value::class === 'SimpleXMLElement' && $value->count() !== 0) {
                 $result[$name] = $this->parseModule($value, $namespaceName, $namespaceUrl);
             } else {
                 $result[$name] = (string) $value;

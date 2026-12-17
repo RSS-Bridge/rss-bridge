@@ -36,15 +36,10 @@ abstract class BridgeAbstract
     protected ?string $queriedContext = '';
     private array $configuration = [];
 
-    protected CacheInterface $cache;
-    protected Logger $logger;
-
     public function __construct(
-        CacheInterface $cache,
-        Logger $logger
+        protected CacheInterface $cache,
+        protected Logger $logger
     ) {
-        $this->cache = $cache;
-        $this->logger = $logger;
     }
 
     abstract public function collectData();

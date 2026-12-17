@@ -104,7 +104,7 @@ class CeskaTelevizeBridge extends BridgeAbstract
         return $urls[0] ?? null;
     }
 
-    private function getUploadTimeFromString(string $string)
+    private function getUploadTimeFromString(string $string): int|false
     {
         if (str_contains($string, 'dnes')) {
             return strtotime('today');

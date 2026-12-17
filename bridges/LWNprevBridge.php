@@ -9,18 +9,18 @@ class LWNprevBridge extends BridgeAbstract
     const DESCRIPTION = 'LWN Free Weekly Edition available one week late';
     const LIMIT = 2;
 
-    private $editionTimeStamp;
+    private int|false|null $editionTimeStamp = null;
 
     public function getURI(): string
     {
         return self::URI . 'free/bigpage';
     }
 
-    private function jumpToNextTag(&$node): void
+    private function jumpToNextTag(?\DOMNode &$node): void
     {
-        while ($node && $node->nodeType === XML_TEXT_NODE) {
+        while ($node instanceof \DOMNode && $node->nodeType === XML_TEXT_NODE) {
             $nextNode = $node->nextSibling;
-            if (!$nextNode) {
+            if (!$nextNode instanceof \DOMNode) {
                 break;
             }
             $node = $nextNode;
@@ -90,12 +90,12 @@ EOD;
         }
     }
 
-    private function getArticleContent(&$title)
+    private function getArticleContent(\DOMNode &$title): array
     {
         $link = $title->firstChild;
         $this->jumpToNextTag($link);
         $item['uri'] = self::URI;
-        if ($link->nodeName === 'a') {
+        if ($link instanceof \DOMElement && $link->nodeName === 'a') {
             $item['uri'] .= $link->getAttribute('href');
         }
 
@@ -107,12 +107,12 @@ EOD;
         while (!$contentEnd) {
             $node = $node->nextSibling;
             if (
-                !$node || (
+                !$node instanceof \DOMNode || (
                     $node->nodeType !== XML_TEXT_NODE &&
                     $node->nodeName === 'h3' || (
                         !is_null($node->attributes) &&
                         !is_null($class = $node->attributes->getNamedItem('class')) &&
-                        in_array($class->nodeValue, ['Cat1HL','Cat2HL'])
+                        in_array($class->nodeValue, ['Cat1HL','Cat2HL'], true)
                     )
                 )
             ) {
@@ -137,7 +137,7 @@ EOD;
 
             $author = $title->nextSibling;
             $this->jumpToNextTag($author);
-            if ($author->getAttribute('class') === 'FeatureByline') {
+            if ($author instanceof \DOMElement && $author->getAttribute('class') === 'FeatureByline') {
                 $item['author'] = $author->getElementsByTagName('b')->item(0)->textContent;
             } else {
                 continue;

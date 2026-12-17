@@ -2,18 +2,11 @@
 
 class DisplayAction implements ActionInterface
 {
-    private CacheInterface $cache;
-    private Logger $logger;
-    private BridgeFactory $bridgeFactory;
-
     public function __construct(
-        CacheInterface $cache,
-        Logger $logger,
-        BridgeFactory $bridgeFactory
+        private CacheInterface $cache,
+        private Logger $logger,
+        private BridgeFactory $bridgeFactory
     ) {
-        $this->cache = $cache;
-        $this->logger = $logger;
-        $this->bridgeFactory = $bridgeFactory;
     }
 
     public function __invoke(Request $request): Response

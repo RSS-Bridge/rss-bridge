@@ -11,7 +11,7 @@ class LegifranceJOBridge extends BridgeAbstract
     const PARAMETERS = [];
 
     private $author;
-    private $timestamp;
+    private int|false|null $timestamp = null;
     private $uri;
 
     public function collectData(): void

@@ -71,7 +71,7 @@ class EDDHPiRepsBridge extends BridgeAbstract
         return implode(' ', [$texts[1], $texts[2], $texts[3], $texts[5]]);
     }
 
-    protected function formatItemTimestamp($value)
+    protected function formatItemTimestamp($value): int|false
     {
         $value = str_replace('Eintrag vom', '', $value);
         $value = trim($value);

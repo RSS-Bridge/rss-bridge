@@ -57,7 +57,7 @@ class IPBBridge extends FeedExpander
                 $this->collectExpandableDatas($uri . '.xml');
                 return;
             }
-        } catch (HttpException $e) {
+        } catch (HttpException) {
             // pass
         }
 
@@ -67,16 +67,11 @@ class IPBBridge extends FeedExpander
         $limit = $this->getInput('limit');
 
         // Determine if this is a topic or a forum
-        switch (true) {
-            case $this->isTopic($html):
-                $this->collectTopic($html, $limit);
-                break;
-            case $this->isForum($html):
-                $this->collectForum($html);
-                break;
-            default:
-                throwClientException('Unknown type!');
-        }
+        match (true) {
+            $this->isTopic($html) => $this->collectTopic($html, $limit),
+            $this->isForum($html) => $this->collectForum($html),
+            default => throwClientException('Unknown type!'),
+        };
     }
 
     private function isForum(\simple_html_dom $html): bool
@@ -97,16 +92,11 @@ class IPBBridge extends FeedExpander
         // 1 - Uses an ordered list (based on https://invisioncommunity.com/forums)
         // 2 - Uses a table (based on https://onehallyu.com)
 
-        switch (true) {
-            case !is_null($html->find(static::FORUM_TYPE_LIST_FILTER, 0)):
-                $this->collectForumList($html);
-                break;
-            case !is_null($html->find(static::FORUM_TYPE_TABLE_FILTER, 0)):
-                $this->collectForumTable($html);
-                break;
-            default:
-                throwClientException('Unknown forum format!');
-        }
+        match (true) {
+            !is_null($html->find(static::FORUM_TYPE_LIST_FILTER, 0)) => $this->collectForumList($html),
+            !is_null($html->find(static::FORUM_TYPE_TABLE_FILTER, 0)) => $this->collectForumTable($html),
+            default => throwClientException('Unknown forum format!'),
+        };
     }
 
     private function collectForumList(\simple_html_dom $html): void
@@ -149,16 +139,11 @@ class IPBBridge extends FeedExpander
         // 1 - Uses articles (based on https://invisioncommunity.com/forums)
         // 2 - Uses divs (based on https://onehallyu.com)
 
-        switch (true) {
-            case !is_null($html->find(static::TOPIC_TYPE_ARTICLE, 0)):
-                $this->collectTopicHistory($html, $limit, 'collectTopicArticle');
-                break;
-            case !is_null($html->find(static::TOPIC_TYPE_DIV, 0)):
-                $this->collectTopicHistory($html, $limit, 'collectTopicDiv');
-                break;
-            default:
-                throwClientException('Unknown topic format!');
-        }
+        match (true) {
+            !is_null($html->find(static::TOPIC_TYPE_ARTICLE, 0)) => $this->collectTopicHistory($html, $limit, 'collectTopicArticle'),
+            !is_null($html->find(static::TOPIC_TYPE_DIV, 0)) => $this->collectTopicHistory($html, $limit, 'collectTopicDiv'),
+            default => throwClientException('Unknown topic format!'),
+        };
     }
 
     private function collectTopicHistory(\simple_html_dom $html, $limit, string $callback): void

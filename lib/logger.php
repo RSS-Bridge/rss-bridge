@@ -27,22 +27,13 @@ interface Logger
 
 final class SimpleLogger implements Logger
 {
-    private string $name;
-
-    /**
-     * @var callable[]
-     */
-    private array $handlers;
-
     /**
      * @param callable[] $handlers
      */
     public function __construct(
-        string $name,
-        array $handlers = []
+        private string $name,
+        private array $handlers = []
     ) {
-        $this->name = $name;
-        $this->handlers = $handlers;
     }
 
     public function addHandler(callable $fn): void
@@ -109,13 +100,10 @@ final class SimpleLogger implements Logger
 
 final class StreamHandler
 {
-    private string $stream;
-    private int $level;
-
-    public function __construct(string $stream, int $level = Logger::DEBUG)
-    {
-        $this->stream = $stream;
-        $this->level = $level;
+    public function __construct(
+        private string $stream,
+        private int $level = Logger::DEBUG
+    ) {
     }
 
     /**
@@ -130,7 +118,7 @@ final class StreamHandler
             /** @var \Throwable $e */
             $e = $record['context']['e'];
             unset($record['context']['e']);
-            $record['context']['type'] = get_class($e);
+            $record['context']['type'] = $e::class;
             $record['context']['code'] = $e->getCode();
             $record['context']['message'] = sanitize_root($e->getMessage());
             $record['context']['file'] = sanitize_root($e->getFile());
@@ -161,11 +149,9 @@ final class StreamHandler
 
 final class ErrorLogHandler
 {
-    private int $level;
-
-    public function __construct(int $level = Logger::DEBUG)
-    {
-        $this->level = $level;
+    public function __construct(
+        private int $level = Logger::DEBUG
+    ) {
     }
 
     /**
@@ -180,7 +166,7 @@ final class ErrorLogHandler
             /** @var \Throwable $e */
             $e = $record['context']['e'];
             unset($record['context']['e']);
-            $record['context']['type'] = get_class($e);
+            $record['context']['type'] = $e::class;
             $record['context']['code'] = $e->getCode();
             $record['context']['message'] = sanitize_root($e->getMessage());
             $record['context']['file'] = sanitize_root($e->getFile());

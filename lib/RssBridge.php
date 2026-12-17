@@ -2,12 +2,9 @@
 
 final class RssBridge
 {
-    private Container $container;
-
     public function __construct(
-        Container $container
+        private Container $container
     ) {
-        $this->container = $container;
     }
 
     public function main(Request $request): Response

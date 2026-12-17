@@ -15,7 +15,7 @@ final class Json
         return \json_encode($value, $flags);
     }
 
-    public static function decode(string $json, bool $assoc = true)
+    public static function decode(string $json, bool $assoc = true): mixed
     {
         return \json_decode($json, $assoc, 512, JSON_THROW_ON_ERROR);
     }
@@ -54,7 +54,7 @@ function create_sane_exception_message(\Throwable $e): string
     $sanitizedFilepath = sanitize_root($e->getFile());
     return sprintf(
         '%s: %s in %s line %s',
-        get_class($e),
+        $e::class,
         $sanitizedMessage,
         $sanitizedFilepath,
         $e->getLine()

@@ -100,7 +100,7 @@ class TldrTechBridge extends BridgeAbstract
                 'timestamp' => $date,
                 'content'   => $content,
             ];
-        } catch (HttpException $e) {
+        } catch (HttpException) {
             // archive occasionally returns broken URLs
             return;
         }

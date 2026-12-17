@@ -1117,7 +1117,7 @@ class BookMyShowBridge extends BridgeAbstract
             }
         }
 
-        usort($this->items, fn(array $a, array $b) => $b['timestamp'] - $a['timestamp']);
+        usort($this->items, fn(array $a, array $b): int|float => $b['timestamp'] - $a['timestamp']);
 
         $this->items = array_slice($this->items, 0, 15);
     }
@@ -1149,13 +1149,10 @@ class BookMyShowBridge extends BridgeAbstract
     private function generateEventHtml(array $event, string $category): string
     {
         $html = $this->getDatesHtml($event['arrDates']);
-        switch ($category) {
-            case self::MOVIES:
-                $html .= $this->generateMovieHtml($event);
-                break;
-            default:
-                $html .= $this->generateStandardHtml($event);
-        }
+        match ($category) {
+            self::MOVIES => $html .= $this->generateMovieHtml($event),
+            default => $html .= $this->generateStandardHtml($event),
+        };
 
         $html .= $this->generateVenueHtml($event['arrVenues']);
         return $html;

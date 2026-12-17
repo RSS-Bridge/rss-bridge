@@ -206,7 +206,7 @@ class YoutubeBridge extends BridgeAbstract
                 }
             }
             $this->feedName = 'Playlist: ' . str_replace(' - YouTube', '', $html->find('title', 0)->plaintext);
-            usort($this->items, function (array $item1, array $item2) {
+            usort($this->items, function (array $item1, array $item2): int|float {
                 if (!is_int($item1['timestamp']) && !is_int($item2['timestamp'])) {
                     $item1['timestamp'] = strtotime($item1['timestamp']);
                     $item2['timestamp'] = strtotime($item2['timestamp']);
@@ -544,7 +544,7 @@ class YoutubeBridge extends BridgeAbstract
                     // Hard-code hour, minute and second
                     $publicationDate = $publicationDate->setTime(0, 0, 0);
                     $timestamp = $publicationDate->getTimestamp();
-                } catch (\Exception $e) {
+                } catch (\Exception) {
                 }
             }
 
@@ -619,7 +619,7 @@ class YoutubeBridge extends BridgeAbstract
         return $wrapper;
     }
 
-    private function addItem($videoId, $title, $author, $description, $timestamp, $thumbnail = ''): void
+    private function addItem($videoId, $title, $author, $description, int|false|null $timestamp, $thumbnail = ''): void
     {
         $description = nl2br($description);
 

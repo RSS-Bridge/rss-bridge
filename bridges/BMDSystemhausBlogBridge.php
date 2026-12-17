@@ -143,7 +143,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
     {
         try {
             $parsedUrl = Url::fromString($url);
-        } catch (UrlException $e) {
+        } catch (UrlException) {
             return null;
         }
 
@@ -228,21 +228,14 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
     //-----------------------------------------------------
     private function getURIbyCountry($country): string
     {
-        switch (strtolower($country)) {
-            case 'at':
-                return 'https://www.bmd.com/at/ueber-bmd/blog-ohne-filter.html';
-            case 'de':
-                return 'https://www.bmd.com/de/das-ist-bmd/blog.html';
-            case 'ch':
-                return 'https://www.bmd.com/ch/das-ist-bmd/blog.html';
-            case 'sk':
-                return 'https://www.bmd.com/sk/firma/blog.html';
-            case 'cz':
-                return 'https://www.bmd.com/cz/firma/news-blog.html';
-            case 'hu':
-                return 'https://www.bmd.com/hu/rolunk/hirek.html';
-            default:
-                return '';
-        }
+        return match (strtolower($country)) {
+            'at' => 'https://www.bmd.com/at/ueber-bmd/blog-ohne-filter.html',
+            'de' => 'https://www.bmd.com/de/das-ist-bmd/blog.html',
+            'ch' => 'https://www.bmd.com/ch/das-ist-bmd/blog.html',
+            'sk' => 'https://www.bmd.com/sk/firma/blog.html',
+            'cz' => 'https://www.bmd.com/cz/firma/news-blog.html',
+            'hu' => 'https://www.bmd.com/hu/rolunk/hirek.html',
+            default => '',
+        };
     }
 }

@@ -154,7 +154,7 @@ class FallGuysBridge extends BridgeAbstract
         return $uri . '?lang=' . $locale;
     }
 
-    private function requestJsonData(string $url, bool $useCache)
+    private function requestJsonData(string $url, bool $useCache): mixed
     {
         $html = $useCache ? getSimpleHTMLDOMCached($url) : getSimpleHTMLDOM($url);
         $jsonElement = $html->find('#__NEXT_DATA__', 0);

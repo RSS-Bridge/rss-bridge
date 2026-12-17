@@ -66,24 +66,14 @@ class WikipediaBridge extends BridgeAbstract
                 return parent::getName();
         }
 
-        switch ($subject) {
-            case WIKIPEDIA_SUBJECT_TFA:
-                $name = "Today's featured article from "
-                . strtolower($this->getInput('language'))
-                . '.wikipedia.org';
-                break;
-            case WIKIPEDIA_SUBJECT_DYK:
-                $name = 'Did you know? - articles from '
-                . strtolower($this->getInput('language'))
-                . '.wikipedia.org';
-                break;
-            default:
-                $name = 'Articles from '
-                . strtolower($this->getInput('language'))
-                . '.wikipedia.org';
-                break;
-        }
-        return $name;
+        return match ($subject) {
+            WIKIPEDIA_SUBJECT_TFA => "Today's featured article from "
+            . strtolower($this->getInput('language'))
+            . '.wikipedia.org',
+            WIKIPEDIA_SUBJECT_DYK => 'Did you know? - articles from '
+            . strtolower($this->getInput('language'))
+            . '.wikipedia.org',
+        };
     }
 
     public function collectData(): void
@@ -125,7 +115,7 @@ class WikipediaBridge extends BridgeAbstract
     * @param $element A simplehtmldom element
     * @return string The $element->innertext with all URIs replaced
     */
-    private function replaceUriInHtmlElement($element)
+    private function replaceUriInHtmlElement($element): string
     {
         return str_replace('href="/', 'href="' . $this->getURI() . '/', $element->innertext);
     }
@@ -198,7 +188,7 @@ class WikipediaBridge extends BridgeAbstract
     /**
     * Loads the full article from a given URI
     */
-    private function loadFullArticle($uri)
+    private function loadFullArticle($uri): string
     {
         $content_html = getSimpleHTMLDOMCached($uri);
 

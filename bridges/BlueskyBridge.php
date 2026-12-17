@@ -116,7 +116,7 @@ class BlueskyBridge extends BridgeAbstract
     /**
      * @param array<string, mixed> $record
      */
-    private function textToDescription(array $record)
+    private function textToDescription(array $record): string
     {
         if (isset($record['value'])) {
             $record = $record['value'];
@@ -647,7 +647,7 @@ class BlueskyBridge extends BridgeAbstract
     /**
      * @return array<string, mixed>
      */
-    private function getAuthorFeed($did, $filter)
+    private function getAuthorFeed($did, $filter): mixed
     {
         $uri = 'https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=' . urlencode($did) . '&filter=' . urlencode($filter) . '&limit=30';
 

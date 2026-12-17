@@ -306,7 +306,7 @@ class InstagramBridge extends BridgeAbstract
                     // In case we did not get the UserId then we must go back to the fallback mode
                     $data = $this->getInstagramJSONFallback();
                 }
-            } catch (HttpException $e) {
+            } catch (HttpException) {
                 // Even if the UserId is not nul, the graphql request could go wrong, and then we should try to use the fallback mode
                 $data = $this->getInstagramJSONFallback();
             }
@@ -331,7 +331,7 @@ class InstagramBridge extends BridgeAbstract
         return null;
     }
 
-    protected function getInstagramJSONFallback()
+    protected function getInstagramJSONFallback(): ?string
     {
         // If loading the data directly failed, we fall back to the "/embed" data loading
         // We are in the fallback mode : set a booolean to handle this specific case while collecting the content

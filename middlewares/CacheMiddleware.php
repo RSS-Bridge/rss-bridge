@@ -4,11 +4,9 @@ declare(strict_types=1);
 
 class CacheMiddleware implements Middleware
 {
-    private CacheInterface $cache;
-
-    public function __construct(CacheInterface $cache)
-    {
-        $this->cache = $cache;
+    public function __construct(
+        private CacheInterface $cache
+    ) {
     }
 
     public function __invoke(Request $request, $next): Response

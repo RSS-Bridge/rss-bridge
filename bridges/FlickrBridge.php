@@ -190,7 +190,7 @@ class FlickrBridge extends BridgeAbstract
     /**
      * @return array<string, mixed>
      */
-    private function extractJsonModel(\simple_html_dom $html)
+    private function extractJsonModel(\simple_html_dom $html): mixed
     {
         // Find SCRIPT containing JSON data
         $model = $html->find('.modelExport', 0);

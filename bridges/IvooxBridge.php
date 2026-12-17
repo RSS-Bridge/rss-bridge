@@ -28,7 +28,7 @@ class IvooxBridge extends BridgeAbstract
         $episode_title,
         $author_name,
         $episode_description,
-        $publication_date,
+        int|false $publication_date,
         $episode_duration
     ): void {
         $item = [];

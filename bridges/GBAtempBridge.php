@@ -87,7 +87,7 @@ class GBAtempBridge extends BridgeAbstract
         return $this->cleanupPostContent($var->innertext);
     }
 
-    private function buildItem($uri, string $title, $author, $timestamp, $thumbnail, string $content): array
+    private function buildItem($uri, string $title, $author, int|false $timestamp, $thumbnail, string $content): array
     {
         $item = [];
         $item['uri'] = $uri;
@@ -117,7 +117,7 @@ class GBAtempBridge extends BridgeAbstract
         return $this->decodeHtmlEntities($content);
     }
 
-    private function findItemDate($item)
+    private function findItemDate($item): int|false
     {
         $dateField = $item->find('time', 0);
         if (is_object($dateField)) {

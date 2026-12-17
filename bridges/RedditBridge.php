@@ -380,7 +380,7 @@ class RedditBridge extends BridgeAbstract
     {
         try {
             $urlObject = Url::fromString($url);
-        } catch (UrlException $e) {
+        } catch (UrlException) {
             return null;
         }
 

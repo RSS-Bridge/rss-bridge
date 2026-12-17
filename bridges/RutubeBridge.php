@@ -62,7 +62,7 @@ class RutubeBridge extends BridgeAbstract
         return $this->title . ' - ' . parent::getName();
     }
 
-    private function getJSONData($html)
+    private function getJSONData($html): mixed
     {
         $jsonDataRegex = '/window.reduxState = (.*);/';
         preg_match($jsonDataRegex, $html, $matches) || throwServerException('Could not find reduxState');

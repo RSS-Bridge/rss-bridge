@@ -96,16 +96,13 @@ class GQMagazineBridge extends BridgeAbstract
             if ($author !== null) {
                 $item['author'] = $author->plaintext;
                 $item['title'] = $this->findTitleOf($link);
-                switch (substr($uri, 0, 1)) {
-                    case 'h': // absolute uri
-                        $item['uri'] = $uri;
-                        break;
-                    case '/': // domain relative uri
-                        $item['uri'] = $this->getDomain() . $uri;
-                        break;
-                    default:
-                        $item['uri'] = $this->getDomain() . '/' . $uri;
-                }
+                $item['uri'] = match (substr($uri, 0, 1)) {
+                    // absolute uri
+                    'h' => $uri,
+                    // domain relative uri
+                    '/' => $this->getDomain() . $uri,
+                    default => $this->getDomain() . '/' . $uri,
+                };
                 $article = $this->loadFullArticle($item['uri']);
                 if ($article) {
                     $item['content'] = $this->replaceUriInHtmlElement($article);
@@ -135,7 +132,7 @@ class GQMagazineBridge extends BridgeAbstract
      * @param $element A simplehtmldom element
      * @return string The $element->innertext with all URIs replaced
      */
-    private function replaceUriInHtmlElement($element)
+    private function replaceUriInHtmlElement($element): string
     {
         $returned = $element->innertext;
         foreach (self::REPLACED_ATTRIBUTES as $initial => $final) {

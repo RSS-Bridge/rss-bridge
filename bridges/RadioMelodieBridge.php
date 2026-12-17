@@ -135,7 +135,7 @@ class RadioMelodieBridge extends BridgeAbstract
     /*
      * Function to parse the article date
      */
-    private function parseDate(string $date_fr)
+    private function parseDate(string $date_fr): int|false
     {
         // French date texts
         $search_fr = [
