@@ -204,11 +204,9 @@ EOD
                 // Set default params
                 $params = [
                     'max_results'   => (empty($maxResults) ? '10' : $maxResults),
-                    'tweet.fields'
-                    => 'created_at,referenced_tweets,entities,attachments',
+                    'tweet.fields' => 'created_at,referenced_tweets,entities,attachments',
                     'user.fields'   => 'pinned_tweet_id',
-                    'expansions'
-                    => 'referenced_tweets.id.author_id,entities.mentions.username,attachments.media_keys',
+                    'expansions' => 'referenced_tweets.id.author_id,entities.mentions.username,attachments.media_keys',
                     'media.fields'  => 'type,url,preview_image_url',
                 ];
 
@@ -230,10 +228,8 @@ EOD
                 $params = [
                     'query'         => $this->getInput('query'),
                     'max_results'   => (empty($maxResults) ? '10' : $maxResults),
-                    'tweet.fields'
-                    => 'created_at,referenced_tweets,entities,attachments',
-                    'expansions'
-                    => 'referenced_tweets.id.author_id,entities.mentions.username,attachments.media_keys',
+                    'tweet.fields' => 'created_at,referenced_tweets,entities,attachments',
+                    'expansions' => 'referenced_tweets.id.author_id,entities.mentions.username,attachments.media_keys',
                     'media.fields'  => 'type,url,preview_image_url',
                 ];
 
@@ -252,10 +248,8 @@ EOD
                 // Set default params
                 $params = [
                     'max_results' => (empty($maxResults) ? '10' : $maxResults),
-                    'tweet.fields'
-                    => 'created_at,referenced_tweets,entities,attachments',
-                    'expansions'
-                    => 'referenced_tweets.id.author_id,entities.mentions.username,attachments.media_keys',
+                    'tweet.fields' => 'created_at,referenced_tweets,entities,attachments',
+                    'expansions' => 'referenced_tweets.id.author_id,entities.mentions.username,attachments.media_keys',
                     'media.fields'  => 'type,url,preview_image_url',
                 ];
 
