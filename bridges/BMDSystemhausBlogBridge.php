@@ -124,7 +124,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
             $categories = array_map(trim(...), $categories);
 
             // remove empty entries
-            $categories = array_filter($categories, fn(string $value): bool => $value !== '');
+            $categories = array_filter($categories, fn (string $value): bool => $value !== '');
 
             // set categories
             if (count($categories) > 0) {

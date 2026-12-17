@@ -54,7 +54,7 @@ class BruegelBridge extends BridgeAbstract
     {
         $authorsElements = $article->find('.c-list-item__authors a');
 
-        $authors = array_map(fn($author) => $author->plaintext, $authorsElements);
+        $authors = array_map(fn ($author) => $author->plaintext, $authorsElements);
 
         return implode(', ', $authors);
     }

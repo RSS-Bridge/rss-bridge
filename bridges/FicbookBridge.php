@@ -145,7 +145,7 @@ class FicbookBridge extends BridgeAbstract
             $this->items[] = $item;
 
             // Sort by time, descending
-            usort($this->items, fn(array $a, array $b): int|float => $b['timestamp'] - $a['timestamp']);
+            usort($this->items, fn (array $a, array $b): int|float => $b['timestamp'] - $a['timestamp']);
         }
     }
 

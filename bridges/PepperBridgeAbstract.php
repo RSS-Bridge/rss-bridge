@@ -201,7 +201,7 @@ HEREDOC;
     {
         $response = getContents($url, [], [], true);
         $setCookieHeaders = $response->getHeader('set-cookie', true);
-        $cookies = array_map(fn($c): string => explode(';', $c)[0], $setCookieHeaders);
+        $cookies = array_map(fn ($c): string => explode(';', $c)[0], $setCookieHeaders);
 
         return implode('; ', $cookies);
     }

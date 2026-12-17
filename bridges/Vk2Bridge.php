@@ -193,7 +193,7 @@ class Vk2Bridge extends BridgeAbstract
      */
     protected function getImageURLWithLargestWidth(array $items)
     {
-        usort($items, fn(array $a, array $b): int|float => $b['width'] - $a['width']);
+        usort($items, fn (array $a, array $b): int|float => $b['width'] - $a['width']);
         return $items[0]['url'];
     }
 

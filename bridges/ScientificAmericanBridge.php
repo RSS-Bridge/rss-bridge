@@ -49,7 +49,7 @@ class ScientificAmericanBridge extends FeedExpander
         }
 
         if ($this->getInput('addContents') == 1) {
-            usort($this->items, fn(array $item1, array $item2): int|float => $item2['timestamp'] - $item1['timestamp']);
+            usort($this->items, fn (array $item1, array $item2): int|float => $item2['timestamp'] - $item1['timestamp']);
         }
     }
 
@@ -131,7 +131,7 @@ class ScientificAmericanBridge extends FeedExpander
 
         $authors = $article->find('a[class^="article_authors__link"]');
         if ($authors) {
-            $author = implode('; ', array_map(fn($a) => $a->plaintext, $authors));
+            $author = implode('; ', array_map(fn ($a) => $a->plaintext, $authors));
             $item['author'] = $author;
         }
 
@@ -175,7 +175,7 @@ class ScientificAmericanBridge extends FeedExpander
         $footer = $article->find('footer[class*="footer"]', 0);
         if ($footer) {
             $bios = $footer->find('div[class^=bio]');
-            $bio = implode('', array_map(fn($b) => $b->innertext, $bios));
+            $bio = implode('', array_map(fn ($b) => $b->innertext, $bios));
             $res .= $bio;
         }
 

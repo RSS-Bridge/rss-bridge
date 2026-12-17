@@ -81,7 +81,7 @@ class EpicgamesBridge extends BridgeAbstract
         }
 
         // Sort data
-        usort($this->items, fn(array $item1, array $item2): int => $item2['timestamp'] <=> $item1['timestamp']);
+        usort($this->items, fn (array $item1, array $item2): int => $item2['timestamp'] <=> $item1['timestamp']);
 
         // Limit data
         $this->items = array_slice($this->items, 0, $this->getInput('postcount'));

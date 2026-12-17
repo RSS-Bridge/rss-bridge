@@ -231,8 +231,8 @@ class GitlabIssueBridge extends BridgeAbstract
             return null;
         }
 
-        $authors = array_map(fn($author): string => $author->plaintext, $authors);
-        $editors = array_map(fn($author): string => $author->plaintext, $editors);
+        $authors = array_map(fn ($author): string => $author->plaintext, $authors);
+        $editors = array_map(fn ($author): string => $author->plaintext, $editors);
 
         $author_str = implode(' ', $authors);
         if ($editors !== []) {

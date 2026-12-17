@@ -54,7 +54,7 @@ class InstituteForTheStudyOfWarBridge extends BridgeAbstract
         $date = DateTime::createFromFormat('F d, Y', trim($date_p->plaintext));
 
         $tags = array_map(
-            fn($tag): string => html_entity_decode($tag->plaintext, ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+            fn ($tag): string => html_entity_decode($tag->plaintext, ENT_QUOTES | ENT_HTML5, 'UTF-8'),
             $entry->find('p.tag-cloud-on-cards')
         );
 

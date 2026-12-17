@@ -83,7 +83,7 @@ class SubstackProfileBridge extends BridgeAbstract
             $element['imageUrl'] ?? null,
         ];
 
-        $item['categories'] = array_map(fn(array $tag) => $tag['name'], $element['postTags'] ?? []);
+        $item['categories'] = array_map(fn (array $tag) => $tag['name'], $element['postTags'] ?? []);
         $item['comments'] = $item['uri'] . '/restacks/notes';
 
         if (isset($element['attachments'])) {

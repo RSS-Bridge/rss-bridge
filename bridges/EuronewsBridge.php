@@ -105,7 +105,7 @@ class EuronewsBridge extends BridgeAbstract
                         if (isset($item['author']['name'])) {
                             $author = $item['author']['name'];
                         } elseif (is_array($item['author'])) {
-                            $author = implode(', ', array_map(fn(array $e) => $e['name'], $item['author']));
+                            $author = implode(', ', array_map(fn (array $e) => $e['name'], $item['author']));
                         }
                     }
                     if (array_key_exists('image', $item)) {
