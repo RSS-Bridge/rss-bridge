@@ -5,7 +5,7 @@ declare(strict_types=1);
 class CacheMiddleware implements Middleware
 {
     public function __construct(
-        private CacheInterface $cache
+        private readonly CacheInterface $cache
     ) {
     }
 

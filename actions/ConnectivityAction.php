@@ -13,7 +13,7 @@
 class ConnectivityAction implements ActionInterface
 {
     public function __construct(
-        private BridgeFactory $bridgeFactory
+        private readonly BridgeFactory $bridgeFactory
     ) {
     }
 

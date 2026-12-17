@@ -2,8 +2,8 @@
 
 final class BridgeFactory
 {
-    private CacheInterface $cache;
-    private Logger $logger;
+    private readonly CacheInterface $cache;
+    private readonly Logger $logger;
 
     /**
      * @var string[]

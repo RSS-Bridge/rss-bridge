@@ -5,7 +5,7 @@ declare(strict_types=1);
 class CacheFactory
 {
     public function __construct(
-        private Logger $logger
+        private readonly Logger $logger
     ) {
     }
 

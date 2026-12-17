@@ -3,7 +3,7 @@
 final class RssBridge
 {
     public function __construct(
-        private Container $container
+        private readonly Container $container
     ) {
     }
 

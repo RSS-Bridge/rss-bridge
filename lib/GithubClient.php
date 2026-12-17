@@ -12,9 +12,9 @@ class GithubClient
     const BASE = 'https://api.github.com';
 
     public function __construct(
-        private CacheInterface $cache,
-        private Logger $logger,
-        private ?string $token = null
+        private readonly CacheInterface $cache,
+        private readonly Logger $logger,
+        private readonly ?string $token = null
     ) {
     }
 

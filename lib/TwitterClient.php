@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 class TwitterClient
 {
-    private CacheInterface $cache;
-    private string $authorization;
+    private readonly CacheInterface $cache;
+    private readonly string $authorization;
     private $data;
-    private string $tw_consumer_key;
-    private string $tw_consumer_secret;
-    private string $oauth_token;
-    private string $oauth_token_secret;
+    private readonly string $tw_consumer_key;
+    private readonly string $tw_consumer_secret;
+    private readonly string $oauth_token;
+    private readonly string $oauth_token_secret;
 
     public function __construct(CacheInterface $cache)
     {

@@ -8,8 +8,8 @@ declare(strict_types=1);
  */
 class SQLiteCache implements CacheInterface
 {
-    private Logger $logger;
-    private array $config;
+    private readonly Logger $logger;
+    private readonly array $config;
     private \SQLite3 $db;
 
     /**

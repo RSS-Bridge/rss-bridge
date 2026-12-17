@@ -3,9 +3,9 @@
 class DisplayAction implements ActionInterface
 {
     public function __construct(
-        private CacheInterface $cache,
-        private Logger $logger,
-        private BridgeFactory $bridgeFactory
+        private readonly CacheInterface $cache,
+        private readonly Logger $logger,
+        private readonly BridgeFactory $bridgeFactory
     ) {
     }
 
