@@ -47,7 +47,7 @@ class DanbooruBridge extends BridgeAbstract
 
         $item = [];
         $item['uri'] = html_entity_decode($element->find('a', 0)->href);
-        $item['postid'] = (int)preg_replace('/[^0-9]/', '', $element->getAttribute(static::IDATTRIBUTE));
+        $item['postid'] = (int) preg_replace('/[^0-9]/', '', $element->getAttribute(static::IDATTRIBUTE));
         $item['timestamp'] = time();
         $thumbnailUri = $element->find('img', 0)->src;
         $item['categories'] = array_filter(explode(' ', $this->getTags($element)));

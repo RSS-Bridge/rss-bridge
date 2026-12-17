@@ -77,7 +77,7 @@ class ScientificAmericanBridge extends FeedExpander
         }
         $issues = $issues_list->find('div[class^="list__item"]');
         $issues_count = min(
-            (int)$this->getInput('parseIssues'),
+            (int) $this->getInput('parseIssues'),
             count($issues)
         );
 

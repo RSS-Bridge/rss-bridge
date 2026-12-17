@@ -26,8 +26,8 @@ class ThePintBridge extends BridgeAbstract
 
     public function collectData(): void
     {
-        $fulltext = (bool)$this->getInput('fulltext');
-        $limit = (int)($this->getInput('limit') ?: 10);
+        $fulltext = (bool) $this->getInput('fulltext');
+        $limit = (int) ($this->getInput('limit') ?: 10);
 
         if ($limit < 1 || $limit > 50) {
             throwClientException('Limit must be between 1 and 50');
@@ -38,7 +38,7 @@ class ThePintBridge extends BridgeAbstract
 
         $urls = [];
         foreach ($dom->find('a[href*="/p/"], a[href^="p/"]') as $a) {
-            $href = trim((string)$a->href);
+            $href = trim((string) $a->href);
             if ($href === '') {
                 continue;
             }

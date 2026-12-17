@@ -22,7 +22,7 @@ class UniverseTodayBridge extends FeedExpander
 
     public function collectData(): void
     {
-        $this->collectExpandableDatas(self::URI . 'rss.xml', (int)$this->getInput('limit'));
+        $this->collectExpandableDatas(self::URI . 'rss.xml', (int) $this->getInput('limit'));
     }
 
     protected function parseItem(array $item): array

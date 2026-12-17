@@ -194,7 +194,7 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
                 $html = getSimpleHTMLDOMCached($this->getURI());
                 return html_entity_decode($html->find('meta[property="og:title"]', 0)->content, ENT_QUOTES, 'UTF-8');
             } catch (\Exception $e) {
-                if ((int)$e->getCode() === 404) {
+                if ((int) $e->getCode() === 404) {
                     throw new \Exception('Error: NHK World-Japan show was not found.  Not all shows are available in all languages.', 404, $e);
                 }
                 throw $e;
@@ -253,7 +253,7 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
                 if (!is_numeric($movielength)) {
                     $movielength = 'Unknown length';
                 } else {
-                    $mov_secondsraw = (int)floor((float)$movielength);
+                    $mov_secondsraw = (int) floor((float) $movielength);
                     $mov_hours   = intdiv($mov_secondsraw, 3600);
                     $mov_minutes = intdiv($mov_secondsraw % 3600, 60);
                     $mov_seconds = $mov_secondsraw % 60;

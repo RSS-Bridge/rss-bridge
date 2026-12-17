@@ -47,7 +47,7 @@ class FeedMergeBridge extends FeedExpander
      */
     public function collectData(): void
     {
-        $limit = (int)($this->getInput('limit') ?: 99);
+        $limit = (int) ($this->getInput('limit') ?: 99);
         $excludeHost = $this->getInput('dedup_exclude_host');
 
         $feeds = [

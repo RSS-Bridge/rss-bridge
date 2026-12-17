@@ -22,7 +22,7 @@ class Shimmie2Bridge extends DanbooruBridge
     {
         $item = [];
         $item['uri'] = $this->getURI() . $element->href;
-        $item['id'] = (int)preg_replace('/[^0-9]/', '', $element->getAttribute(static::IDATTRIBUTE));
+        $item['id'] = (int) preg_replace('/[^0-9]/', '', $element->getAttribute(static::IDATTRIBUTE));
         $item['timestamp'] = time();
         $thumbnailUri = $this->getURI() . $element->find('img', 0)->src;
         $item['categories'] = explode(' ', $element->getAttribute('data-tags'));

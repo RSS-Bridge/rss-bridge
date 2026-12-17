@@ -85,7 +85,7 @@ EOF;
 
         $listingAds = [];
         // Possessive repeats avoid exhausting PCRE on large JSON-encoded state strings.
-        if (preg_match('/window\.__PRERENDERED_STATE__\s*=\s*("[^"\\\\]*+(?:\\\\.[^"\\\\]*+)*+")/', (string)$html, $matches)) {
+        if (preg_match('/window\.__PRERENDERED_STATE__\s*=\s*("[^"\\\\]*+(?:\\\\.[^"\\\\]*+)*+")/', (string) $html, $matches)) {
             $state = Json::decode(Json::decode($matches[1]));
             $listingAds = array_column($state['listing']['listing']['ads'] ?? [], null, 'id');
         }

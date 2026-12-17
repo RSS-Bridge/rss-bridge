@@ -86,7 +86,7 @@ class FLZBridge extends BridgeAbstract
     public function collectData(): void
     {
         $feeds = $this->getFeeds();
-        $filterAds = (bool)$this->getInput('filter_ads');
+        $filterAds = (bool) $this->getInput('filter_ads');
         $states = $this->refreshFeeds(array_merge($filterAds ? [self::AD_FEED] : [], array_keys($feeds)));
         $ads = $filterAds ? $this->collectAds($states[self::AD_FEED]['items'] ?? []) : [];
 
@@ -105,7 +105,7 @@ class FLZBridge extends BridgeAbstract
             }
         }
         usort($items, fn(array $a, array $b): int => ($b['timestamp'] ?? 0) <=> ($a['timestamp'] ?? 0));
-        $limit = (int)$this->getInput('limit');
+        $limit = (int) $this->getInput('limit');
 
         foreach (array_slice($items, 0, $limit > 0 ? $limit : 50) as $item) {
             if ($this->getInput('fulltext')) {
@@ -155,7 +155,7 @@ class FLZBridge extends BridgeAbstract
 
     private function individualPlaces(): array
     {
-        return array_values(array_unique(array_filter(array_map(trim(...), explode(',', (string)$this->getInput('more_places'))))));
+        return array_values(array_unique(array_filter(array_map(trim(...), explode(',', (string) $this->getInput('more_places'))))));
     }
 
     // "Ressort: Blaulicht" becomes "Blaulicht".
@@ -244,7 +244,7 @@ class FLZBridge extends BridgeAbstract
      */
     private function collectAds(array $adFeedItems): array
     {
-        $ads = array_filter((array)$this->loadCacheValue('ads'), fn($seen): bool => $seen > time() - 30 * 86400);
+        $ads = array_filter((array) $this->loadCacheValue('ads'), fn($seen): bool => $seen > time() - 30 * 86400);
         // New articles only come with refreshed feeds; otherwise the overview pages can wait.
         foreach ($this->feedRequests ? [self::URI, self::URI . 'orte'] : [] as $url) {
             try {
@@ -256,7 +256,7 @@ class FLZBridge extends BridgeAbstract
             foreach ($dom->find('*') as $node) {
                 if (str_ends_with($node->tag, '-article-preview') && preg_match('~cat-ad-labeling|PR-Ver~', $node->innertext)) {
                     $link = $node->find('a[href*=/cnt-id-]', 0);
-                    if ($link && preg_match(self::ARTICLE_ID, (string)$link->href, $match)) {
+                    if ($link && preg_match(self::ARTICLE_ID, (string) $link->href, $match)) {
                         $ads[$match[1]] = time();
                     }
                 }
@@ -330,8 +330,8 @@ class FLZBridge extends BridgeAbstract
      */
     private function login(): string
     {
-        $username = (string)$this->getOption('username');
-        $password = (string)$this->getOption('password');
+        $username = (string) $this->getOption('username');
+        $password = (string) $this->getOption('password');
         if ($username === '' || $password === '') {
             return 'Keine FLZ+-Zugangsdaten in der Bridge-Konfiguration hinterlegt.';
         }
@@ -358,7 +358,7 @@ class FLZBridge extends BridgeAbstract
             $url = self::SSO_URI;
             for ($hops = 0;; $hops++) {
                 $jar = $this->cookies($response, $jar);
-                $location = (string)$response->getHeader('location');
+                $location = (string) $response->getHeader('location');
                 if ($location === '' || $hops === 5 || !$this->isFlzHost($url = urljoin($url, $location))) {
                     break;
                 }
@@ -374,11 +374,11 @@ class FLZBridge extends BridgeAbstract
             return 'Der FLZ-Anmeldedienst (sso.flz.de) war nicht erreichbar oder lieferte einen Fehler.';
         }
 
-        if ((int)$status['code'] === 2000) {
+        if ((int) $status['code'] === 2000) {
             $this->cookie = $jar;
             return '';
         }
-        $reason = (string)($status['message'] ?? '') ?: 'Sitzung nicht angemeldet';
+        $reason = (string) ($status['message'] ?? '') ?: 'Sitzung nicht angemeldet';
         $this->logger->warning(sprintf('FLZ: login failed (%s), pausing for 6 hours', $reason));
         $this->saveCacheValue('login_failed', time(), 6 * 3600);
         return sprintf('FLZ+-Anmeldung fehlgeschlagen (%s). Zugangsdaten und Abo prüfen.', $reason);
@@ -409,8 +409,8 @@ class FLZBridge extends BridgeAbstract
             [$name, $value] = explode('=', $pair, 2);
             $cookies[$name] = $value;
         }
-        foreach ((array)$response->getHeader('set-cookie', true) as $line) {
-            [$name, $value] = array_pad(explode('=', explode(';', (string)$line)[0], 2), 2, '');
+        foreach ((array) $response->getHeader('set-cookie', true) as $line) {
+            [$name, $value] = array_pad(explode('=', explode(';', (string) $line)[0], 2), 2, '');
             if ($value !== '' && $value !== 'deleted') {
                 $cookies[trim($name)] = $value;
             }

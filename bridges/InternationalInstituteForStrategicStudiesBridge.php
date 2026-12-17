@@ -22,7 +22,7 @@ class InternationalInstituteForStrategicStudiesBridge extends BridgeAbstract
                 'componentId' => self::COMPONENT_ID,
                 'page' => '1',
                 'amount' => 1,
-                'filter' => (object)[],
+                'filter' => (object) [],
                 'tags' => null,
                 'sortType' => 'Newest',
                 'restrictionType' => 'Any',

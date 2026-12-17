@@ -297,12 +297,12 @@ abstract class BridgeAbstract
 
         $needle = $this->inputs[$this->queriedContext][$input]['value'];
         foreach ($contexts[$contextName][$input]['values'] as $first_level_key => $first_level_value) {
-            if (!is_array($first_level_value) && $needle === (string)$first_level_value) {
+            if (!is_array($first_level_value) && $needle === (string) $first_level_value) {
                 return $first_level_key;
             }
             if (is_array($first_level_value)) {
                 foreach ($first_level_value as $second_level_key => $second_level_value) {
-                    if ($needle === (string)$second_level_value) {
+                    if ($needle === (string) $second_level_value) {
                         return $second_level_key;
                     }
                 }

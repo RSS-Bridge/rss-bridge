@@ -148,7 +148,7 @@ class Arte7Bridge extends BridgeAbstract
                 $item['title'] = $element['title'] . ' | ' . $element['subtitle'];
             }
 
-            $durationMinutes = round((int)$durationSeconds / 60);
+            $durationMinutes = round((int) $durationSeconds / 60);
             $item['content'] = $element['teaserText']
             . '<br><br>'
             . $durationMinutes
