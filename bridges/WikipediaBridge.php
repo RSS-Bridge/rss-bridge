@@ -107,7 +107,7 @@ class WikipediaBridge extends BridgeAbstract
         /*
         * The method takes care of creating all items.
         */
-        $this->$function($html, $subject, $fullArticle);
+        $this->{$function}($html, $subject, $fullArticle);
     }
 
     /**

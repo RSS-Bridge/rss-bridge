@@ -272,8 +272,8 @@ class RedditBridge extends BridgeAbstract
                     $images = [];
                     foreach ($data->gallery_data->items as $media) {
                         $id = $media->media_id;
-                        $type = $data->media_metadata->$id->m == 'image/gif' ? 'gif' : 'u';
-                        $src = $data->media_metadata->$id->s->$type;
+                        $type = $data->media_metadata->{$id}->m == 'image/gif' ? 'gif' : 'u';
+                        $src = $data->media_metadata->{$id}->s->{$type};
                         $images[] = '<figure><img src="' . $src . '"/></figure><br>';
                     }
 

@@ -156,7 +156,7 @@ class IPBBridge extends FeedExpander
         $next = null; // Holds the URI of the next page
 
         while (true) {
-            $next = $this->$callback($html, $next === null);
+            $next = $this->{$callback}($html, $next === null);
 
             if ($next === null || ($limit > 0 && count($this->items) >= $limit)) {
                 break;
