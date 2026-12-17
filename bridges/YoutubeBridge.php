@@ -544,7 +544,7 @@ class YoutubeBridge extends BridgeAbstract
                     // Hard-code hour, minute and second
                     $publicationDate = $publicationDate->setTime(0, 0, 0);
                     $timestamp = $publicationDate->getTimestamp();
-                } catch (\Exception $e) {
+                } catch (\Exception) {
                 }
             }
 

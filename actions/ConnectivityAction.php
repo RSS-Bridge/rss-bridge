@@ -56,7 +56,7 @@ class ConnectivityAction implements ActionInterface
             if ($result['http_code'] == 200) {
                 $result['successful'] = true;
             }
-        } catch (\Exception $e) {
+        } catch (\Exception) {
         }
 
         return new Response(Json::encode($result), 200, ['content-type' => 'text/json']);

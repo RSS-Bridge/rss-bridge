@@ -196,7 +196,7 @@ HTML;
 
         try {
             return json_decode(getContents($url));
-        } catch (Exception $e) {
+        } catch (Exception) {
             // Retry once with refreshed client ID
             $parameters['client_id'] = $this->refreshClientID();
             $url = $this->buildApiUrl($endpoint, $parameters);

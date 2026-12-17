@@ -34,7 +34,7 @@ class WarhammerComBridge extends BridgeAbstract
             try {
                 $fullarticle = getSimpleHTMLDOMCached($articleurl);
                 $content = $fullarticle->find('.article-content', 0);
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 // Fall back to the excerpt below if the article page can't be fetched
             }
 

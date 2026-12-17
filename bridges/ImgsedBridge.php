@@ -58,7 +58,7 @@ class ImgsedBridge extends BridgeAbstract
             if ($this->getInput('tagged')) {
                 $this->collectTaggeds();
             }
-        } catch (HttpException $e) {
+        } catch (HttpException) {
             throwClientException(sprintf('Unable to find user `%s`', $username));
         }
     }
@@ -143,7 +143,7 @@ HTML,
                     'uid' => $uid
                 ];
             }
-        } catch (Exception $e) {
+        } catch (Exception) {
             // If it fails, it's because there are no stories, so don't do anything
         }
     }
@@ -197,7 +197,7 @@ HTML,
                     'uid' => $uid
                 ];
             }
-        } catch (Exception $e) {
+        } catch (Exception) {
             // If it fails, it's because the account was not tagged
         }
     }

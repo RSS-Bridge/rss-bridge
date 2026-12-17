@@ -61,7 +61,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
             try {
                 $this->feedUrl = $this->buildPostsUri($this->getInput('username'), 'c');
                 $html = getSimpleHTMLDOM($this->feedUrl);
-            } catch (Exception $e) {
+            } catch (Exception) {
                 $this->feedUrl = $this->buildPostsUri($this->getInput('username'), 'user');
                 $html = getSimpleHTMLDOM($this->feedUrl);
             }

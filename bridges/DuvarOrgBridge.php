@@ -78,7 +78,7 @@ class DuvarOrgBridge extends BridgeAbstract
                 if (count($this->items) >= $postCount) {
                     break;
                 }
-            } catch (Exception $e) {
+            } catch (Exception) {
                 continue;
             }
         }

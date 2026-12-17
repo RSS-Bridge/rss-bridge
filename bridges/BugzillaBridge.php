@@ -171,7 +171,7 @@ class BugzillaBridge extends BridgeAbstract
             if (isset($json['error']) && $json['error']) {
                 throw new Exception();
             }
-        } catch (Exception $e) {
+        } catch (Exception) {
             $this->saveCacheValue($this->instance . 'userEndpointClosed', true);
             return $user;
         }

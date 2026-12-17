@@ -240,7 +240,7 @@ class LiveTennisApiBridge extends BridgeAbstract
                     $error = is_string($decoded['error'] ?? null) ? $decoded['error'] : '';
                     $detail = is_string($decoded['detail'] ?? null) ? $decoded['detail'] : '';
                 }
-            } catch (\JsonException $jsonException) {
+            } catch (\JsonException) {
                 // Not every error body is json. The status code below says enough.
             }
         }

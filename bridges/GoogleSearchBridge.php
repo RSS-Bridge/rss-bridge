@@ -56,7 +56,7 @@ class GoogleSearchBridge extends BridgeAbstract
                     // Set to midnight for consistent datetime
                     $createdAt->setTime(0, 0);
                     $item['timestamp'] = $createdAt->format('U');
-                } catch (\Exception $e) {
+                } catch (\Exception) {
                     $item['timestamp'] = 0;
                 }
             } else {

@@ -73,7 +73,7 @@ favicon-63b2904a073c89b52b19aa08cebc16a154bcf83fee8ecc6439968b1e6db569c7.ico';
                 try {
                     // TODO: fix broken json
                     return Json::decode($json);
-                } catch (\JsonException $e) {
+                } catch (\JsonException) {
                     return [];
                 }
             }

@@ -143,7 +143,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
     {
         try {
             $parsedUrl = Url::fromString($url);
-        } catch (UrlException $e) {
+        } catch (UrlException) {
             return null;
         }
 

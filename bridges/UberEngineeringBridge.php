@@ -112,7 +112,7 @@ class UberEngineeringBridge extends BridgeAbstract
     {
         try {
             $html = getSimpleHTMLDOMCached($uri, self::CACHE_TIMEOUT);
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             return '';
         }
 

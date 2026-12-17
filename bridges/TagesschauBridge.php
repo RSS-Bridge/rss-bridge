@@ -173,7 +173,7 @@ class TagesschauBridge extends FeedExpander
     {
         try {
             $page = $this->getSimpleHTMLDOMFollowingRedirects($item['uri']);
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             return $item;
         }
 

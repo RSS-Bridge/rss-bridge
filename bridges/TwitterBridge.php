@@ -364,7 +364,7 @@ EOD
             if (isset($realtweet->truncated) && $realtweet->truncated) {
                 try {
                     $realtweet = $this->getFullText($realtweet->id_str);
-                } catch (HttpException $e) {
+                } catch (HttpException) {
                     $realtweet = $tweet;
                 }
             }

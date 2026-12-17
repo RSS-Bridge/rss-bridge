@@ -57,7 +57,7 @@ class IPBBridge extends FeedExpander
                 $this->collectExpandableDatas($uri . '.xml');
                 return;
             }
-        } catch (HttpException $e) {
+        } catch (HttpException) {
             // pass
         }
 

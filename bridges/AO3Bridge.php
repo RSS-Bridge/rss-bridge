@@ -197,7 +197,7 @@ class AO3Bridge extends BridgeAbstract
                 }
                 try {
                     $response = $this->getContentsWithFallback($url, $headers);
-                } catch (HttpException $e) {
+                } catch (HttpException) {
                 }
 
                 $html = \str_get_html($response);

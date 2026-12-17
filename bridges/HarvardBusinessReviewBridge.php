@@ -79,7 +79,7 @@ class HarvardBusinessReviewBridge extends BridgeAbstract
                 if (count($this->items) >= $this->getInput('postcount')) {
                     break;
                 }
-            } catch (Exception $e) {
+            } catch (Exception) {
                 // Log the error if necessary
                 continue; // Skip to the next iteration on error
             }

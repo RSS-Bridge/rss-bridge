@@ -69,7 +69,7 @@ class TikTokBridge extends BridgeAbstract
                 do {
                     try {
                         $json = getContents('https://www.tiktok.com/oembed?url=' . $url);
-                    } catch (HttpException $e) {
+                    } catch (HttpException) {
                         $attempts++;
                         continue;
                     }
