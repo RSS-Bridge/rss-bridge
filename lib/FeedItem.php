@@ -25,7 +25,7 @@ class FeedItem
     {
     }
 
-    public function __set(string $name, $value): void
+    public function __set(string $name, mixed $value): void
     {
         match ($name) {
             'uri' => $this->setURI($value),
