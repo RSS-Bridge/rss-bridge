@@ -28,16 +28,16 @@ class RadioFranceBridge extends BridgeAbstract
 
     const PARAMETERS = [
         [
-        'domain' => [
-            'name' => 'Domain to use',
-            'required' => true,
-            'defaultValue' => self::DEFAULT_DOMAIN,
-        ],
-        'page' => [
-            'name' => 'Initial page to load',
-            'required' => true,
-            'exampleValue' => 'franceinter/podcasts/burne-out',
-        ],
+            'domain' => [
+                'name' => 'Domain to use',
+                'required' => true,
+                'defaultValue' => self::DEFAULT_DOMAIN,
+            ],
+            'page' => [
+                'name' => 'Initial page to load',
+                'required' => true,
+                'exampleValue' => 'franceinter/podcasts/burne-out',
+            ],
         ]];
 
     private function getDomain()

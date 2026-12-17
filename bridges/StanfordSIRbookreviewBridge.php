@@ -13,15 +13,15 @@ class StanfordSIRbookreviewBridge extends BridgeAbstract
     const DESCRIPTION = 'Return results from SSIR book review.';
 
     const PARAMETERS = [ [
-             'style' => [
-                'name' => 'style',
-                'type' => 'list',
-                'values' => [
-                    'reviews' => 'reviews',
-                    'excerpts' => 'excerpts',
-                ],
-             ],
+        'style' => [
+            'name' => 'style',
+            'type' => 'list',
+            'values' => [
+                'reviews' => 'reviews',
+                'excerpts' => 'excerpts',
+            ],
         ],
+    ],
     ];
 
     public function collectData(): void

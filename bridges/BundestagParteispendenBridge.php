@@ -81,7 +81,7 @@ TMPL;
             'title' => $party . ': ' . $amount,
             'content' => $content,
             'uid' => sha1($content),
-            ];
+        ];
 
         // Try to get the link to the official document
         if ($dip != null) {

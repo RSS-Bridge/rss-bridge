@@ -20,8 +20,8 @@ class HumbleBundleBridge extends BridgeAbstract
                 'Books' => 'books',
                 'Games' => 'games',
                 'Software' => 'software',
-                ],
             ],
+        ],
     ]];
 
     public function collectData(): void

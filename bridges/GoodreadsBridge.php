@@ -76,7 +76,7 @@ class GoodreadsBridge extends BridgeAbstract
             . '"></a>';
             $item['timestamp'] = $date;
             $item['enclosures'] = [
-            $row->find('.bookCover', 0)->getAttribute('src'),
+                $row->find('.bookCover', 0)->getAttribute('src'),
             ];
 
             $this->items[] = $item; // Add item to the list

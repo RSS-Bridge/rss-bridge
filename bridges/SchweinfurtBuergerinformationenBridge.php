@@ -113,7 +113,7 @@ class SchweinfurtBuergerinformationenBridge extends BridgeAbstract
             'title' => $title,
             'content' => $content,
             'uid' => $id,
-            ];
+        ];
 
         // Let's see if there are images in the content, and if yes, attach
         // them as enclosures, but not images which are used for linking to an external site and data URIs.

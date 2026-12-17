@@ -13,13 +13,13 @@ class AnimeUltimeBridge extends BridgeAbstract
 
     const PARAMETERS = [ [
         'type' => [
-        'name' => 'Type',
-        'type' => 'list',
-        'values' => [
-            'Everything' => '',
-            'Anime' => 'A',
-            'Drama' => 'D',
-            'Tokusatsu' => 'T',
+            'name' => 'Type',
+            'type' => 'list',
+            'values' => [
+                'Everything' => '',
+                'Anime' => 'A',
+                'Drama' => 'D',
+                'Tokusatsu' => 'T',
             ],
         ],
     ]];

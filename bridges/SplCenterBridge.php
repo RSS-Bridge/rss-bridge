@@ -11,16 +11,16 @@ class SplCenterBridge extends FeedExpander
     const MAINTAINER = 'tyler000000';
 
     const PARAMETERS = [[
-            'content' => [
-                'name' => 'Content',
-                'type' => 'list',
-                'values' => [
-                    'Stories' => 'stories',
-                    'Hatewatch' => 'hatewatch',
-                ],
-                'defaultValue' => 'stories',
+        'content' => [
+            'name' => 'Content',
+            'type' => 'list',
+            'values' => [
+                'Stories' => 'stories',
+                'Hatewatch' => 'hatewatch',
             ],
+            'defaultValue' => 'stories',
         ],
+    ],
     ];
 
     const CACHE_TIMEOUT = 3600; // 1 hour

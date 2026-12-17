@@ -158,13 +158,13 @@ class InvidiousHTMLBridge extends BridgeAbstract
         $unit = $matches[2];
 
         $intervalMap = [
-          'second' => "PT{$value}S",
-          'minute' => "PT{$value}M",
-          'hour'   => "PT{$value}H",
-          'day'    => "P{$value}D",
-          'week'   => "P{$value}W",
-          'month'  => "P{$value}M",
-          'year'   => "P{$value}Y",
+            'second' => "PT{$value}S",
+            'minute' => "PT{$value}M",
+            'hour'   => "PT{$value}H",
+            'day'    => "P{$value}D",
+            'week'   => "P{$value}W",
+            'month'  => "P{$value}M",
+            'year'   => "P{$value}Y",
         ];
 
         $now->sub(new DateInterval($intervalMap[$unit]));

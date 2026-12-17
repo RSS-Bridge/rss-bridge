@@ -68,10 +68,10 @@ class DarkReadingBridge extends FeedExpander
 
         foreach (
             [
-            '<div class="divsplitter',
-            '<div style="float: left; margin-right: 2px;',
-            '<div class="more-insights',
-            '<div id="more-insights',
+                '<div class="divsplitter',
+                '<div style="float: left; margin-right: 2px;',
+                '<div class="more-insights',
+                '<div id="more-insights',
             ] as $div_start
         ) {
             $content = stripRecursiveHTMLSection($content, 'div', $div_start);

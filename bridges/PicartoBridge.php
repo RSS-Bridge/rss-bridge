@@ -11,14 +11,14 @@ class PicartoBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 300;
 
     const PARAMETERS = [[
-            'channel' => [
-                'name'      => 'Channel name',
-                'type'      => 'text',
-                'required'  => true,
-                'title'     => 'Channel name',
-                'exampleValue' => 'Wysdrem',
-            ],
+        'channel' => [
+            'name'      => 'Channel name',
+            'type'      => 'text',
+            'required'  => true,
+            'title'     => 'Channel name',
+            'exampleValue' => 'Wysdrem',
         ],
+    ],
     ];
 
     public function collectData(): void

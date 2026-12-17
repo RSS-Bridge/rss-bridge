@@ -349,10 +349,10 @@ class BadDragonBridge extends BridgeAbstract
                     . ($toy->suction_cup || $toy->cumtube ? '' : 'None');
                     // firmness
                     $firmnessTexts = [
-                    '2' => 'Extra soft',
-                    '3' => 'Soft',
-                    '5' => 'Medium',
-                    '8' => 'Firm',
+                        '2' => 'Extra soft',
+                        '3' => 'Soft',
+                        '5' => 'Medium',
+                        '8' => 'Firm',
                     ];
                     $firmnesses = explode('/', $toy->firmness);
                     if (count($firmnesses) === 2) {

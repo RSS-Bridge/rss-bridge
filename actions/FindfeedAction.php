@@ -63,11 +63,11 @@ class FindfeedAction implements ActionInterface
                 'bridgeParams' => $bridgeParams,
                 'bridgeData' => $bridgeData,
                 'bridgeMeta' => [
-                        'name' => $bridge::NAME,
-                        'description' => $bridge::DESCRIPTION,
-                        'parameters' => $bridge::PARAMETERS,
-                        'icon' => $bridge->getIcon(),
-                    ],
+                    'name' => $bridge::NAME,
+                    'description' => $bridge::DESCRIPTION,
+                    'parameters' => $bridge::PARAMETERS,
+                    'icon' => $bridge->getIcon(),
+                ],
             ];
             $results[] = $content;
         }

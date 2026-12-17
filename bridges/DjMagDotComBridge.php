@@ -14,13 +14,13 @@ class DjMagDotComBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 60 * 60; // 1 hours
     const PARAMETERS = [[
-            'limit' => [
-                'name' => 'Limit',
-                'type' => 'number',
-                'title' => 'The number of news to get (max: 20)',
-                'defaultValue' => 10,
-            ],
+        'limit' => [
+            'name' => 'Limit',
+            'type' => 'number',
+            'title' => 'The number of news to get (max: 20)',
+            'defaultValue' => 10,
         ],
+    ],
     ];
 
     public function getIcon(): string

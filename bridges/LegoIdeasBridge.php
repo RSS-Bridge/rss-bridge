@@ -12,28 +12,28 @@ class LegoIdeasBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 60 * 60 * 2; // 2h
     const PARAMETERS = [ [
-            'support_value_min' => [
-                'name' => 'Minimum Supporters',
-                'title' => 'The number of people that need to have supported a project at minimum.
+        'support_value_min' => [
+            'name' => 'Minimum Supporters',
+            'title' => 'The number of people that need to have supported a project at minimum.
 Once a project reaches 10,000 supporters, it gets reviewed by the lego experts.',
-                'type' => 'number',
-                'defaultValue' => 1000,
-            ],
-            'idea_phase' => [
-                'name' => 'Idea Phase',
-                'type' => 'list',
-                'values' => [
-                    'Gathering Support' => 'idea_gathering_support',
-                    'Achieved Support' => 'idea_achieved_support',
-                    'In Review' => 'idea_in_review',
-                    'Approved Ideas' => 'idea_idea_approved',
-                    'Not Approved Ideas' => 'idea_idea_not_approved',
-                    'On Shelves' => 'idea_on_shelves',
-                    'Expired Ideas' => 'idea_expired_ideas',
-                ],
-                'defaultValue' => 'idea_gathering_support',
-            ],
+            'type' => 'number',
+            'defaultValue' => 1000,
         ],
+        'idea_phase' => [
+            'name' => 'Idea Phase',
+            'type' => 'list',
+            'values' => [
+                'Gathering Support' => 'idea_gathering_support',
+                'Achieved Support' => 'idea_achieved_support',
+                'In Review' => 'idea_in_review',
+                'Approved Ideas' => 'idea_idea_approved',
+                'Not Approved Ideas' => 'idea_idea_not_approved',
+                'On Shelves' => 'idea_on_shelves',
+                'Expired Ideas' => 'idea_expired_ideas',
+            ],
+            'defaultValue' => 'idea_gathering_support',
+        ],
+    ],
     ];
 
     public function getURI(): string

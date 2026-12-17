@@ -12,24 +12,24 @@ class PicnobBridge extends BridgeAbstract
     const DESCRIPTION = 'Returns Picnob (Instagram viewer) posts by user or by hashtag';
 
     const PARAMETERS = [
-            'Username' => [
-                    'u' => [
-                            'name' => 'username',
-                            'type' => 'text',
-                            'title' => 'Instagram username you want to follow',
-                            'exampleValue' => 'aesoprockwins',
-                            'required' => true,
-                    ],
+        'Username' => [
+            'u' => [
+                'name' => 'username',
+                'type' => 'text',
+                'title' => 'Instagram username you want to follow',
+                'exampleValue' => 'aesoprockwins',
+                'required' => true,
             ],
-            'Hashtag' => [
-                    'h' => [
-                            'name' => 'hashtag',
-                            'type' => 'text',
-                            'title' => "Instagram hastag you want to follow, without the '#'",
-                            'exampleValue' => 'beautifulday',
-                            'required' => true,
-                    ],
+        ],
+        'Hashtag' => [
+            'h' => [
+                'name' => 'hashtag',
+                'type' => 'text',
+                'title' => "Instagram hastag you want to follow, without the '#'",
+                'exampleValue' => 'beautifulday',
+                'required' => true,
             ],
+        ],
     ];
 
     public function getURI()

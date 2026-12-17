@@ -116,23 +116,23 @@ class FuturaSciencesBridge extends FeedExpander
 
         foreach (
             [
-            'clear',
-            'sharebar2',
-            'diaporamafullscreen',
-            'module.social-button',
-            'module.social-share',
-            'ficheprevnext',
-            'addthis_toolbox',
-            'noprint',
-            'hubbottom',
-            'hubbottom2',
+                'clear',
+                'sharebar2',
+                'diaporamafullscreen',
+                'module.social-button',
+                'module.social-share',
+                'ficheprevnext',
+                'addthis_toolbox',
+                'noprint',
+                'hubbottom',
+                'hubbottom2',
             ] as $div_class_remove
         ) {
             foreach ($contents->find('div.' . $div_class_remove) as $div) {
                 $keep_div = false;
                 foreach (
                     [
-                    'didyouknow',
+                        'didyouknow',
                     ] as $div_class_dont_remove
                 ) {
                     if (str_contains($div->getAttribute('class'), $div_class_dont_remove)) {

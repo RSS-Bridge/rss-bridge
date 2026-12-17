@@ -13,16 +13,16 @@ class FreeTelechargerBridge extends BridgeAbstract
     const MAINTAINER = 'sysadminstory';
 
     const PARAMETERS = [
-            'Suivi de publication de série' => [
-                    'url' => [
-                            'name' => 'URL de la série',
-                            'type' => 'text',
-                            'required' => true,
-                            'title' => "URL d'une série sans le https://www.free-telecharger.fun/",
-                            'pattern' => 'series.*\.html',
-                            'exampleValue' => 'series-vf-hd/151432-wolf-saison-1-complete-web-dl-720p.html',
-                    ],
+        'Suivi de publication de série' => [
+            'url' => [
+                'name' => 'URL de la série',
+                'type' => 'text',
+                'required' => true,
+                'title' => "URL d'une série sans le https://www.free-telecharger.fun/",
+                'pattern' => 'series.*\.html',
+                'exampleValue' => 'series-vf-hd/151432-wolf-saison-1-complete-web-dl-720p.html',
             ],
+        ],
     ];
 
     const CACHE_TIMEOUT = 3600;

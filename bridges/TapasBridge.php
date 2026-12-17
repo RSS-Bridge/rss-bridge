@@ -25,11 +25,11 @@ class TapasBridge extends FeedExpander
                 'type' => 'checkbox',
                 'title' => 'Activate to include images or chapter text',
             ],
-//            'force_title' => [
-//                'name' => 'Force title use',
-//                'type' => 'checkbox',
-//                'title' => 'If you have trouble with feed getting, try this option.',
-//            ],
+            //            'force_title' => [
+            //                'name' => 'Force title use',
+            //                'type' => 'checkbox',
+            //                'title' => 'If you have trouble with feed getting, try this option.',
+            //            ],
         ],
     ];
 

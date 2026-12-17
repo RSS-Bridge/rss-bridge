@@ -31,7 +31,7 @@ class AlbionOnlineBridge extends BridgeAbstract
                 'Русский' => 'ru',
                 'Português' => 'pt',
                 'Español' => 'es',
-             ],
+            ],
             'title' => 'Language of changelog posts',
             'defaultValue' => 'en',
         ],

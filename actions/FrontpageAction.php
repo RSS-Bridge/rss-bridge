@@ -123,9 +123,9 @@ final readonly class FrontpageAction implements ActionInterface
         }
 
         $card .= html_tag('label', 'Show less', [
-                'class' => 'showless',
-                'for'   => "showmore-{$bridgeClassName}",
-            ]) . "\n";
+            'class' => 'showless',
+            'for'   => "showmore-{$bridgeClassName}",
+        ]) . "\n";
 
         if (Configuration::getConfig('admin', 'donations') && $bridge->getDonationURI()) {
             $card .= sprintf(
@@ -156,18 +156,18 @@ final readonly class FrontpageAction implements ActionInterface
 
         if (Configuration::getConfig('authentication', 'token') && $token) {
             $form .= html_input([
-                    'type'  => 'hidden',
-                    'name'  => 'token',
-                    'value' => $token,
-                ]) . "\n";
+                'type'  => 'hidden',
+                'name'  => 'token',
+                'value' => $token,
+            ]) . "\n";
         }
 
         if (!empty($contextName)) {
             $form .= html_input([
-                    'type'  => 'hidden',
-                    'name'  => 'context',
-                    'value' => $contextName,
-                ]) . "\n";
+                'type'  => 'hidden',
+                'name'  => 'context',
+                'value' => $contextName,
+            ]) . "\n";
         }
 
         $form .= '<div class="parameters">' . "\n";
@@ -223,11 +223,11 @@ final readonly class FrontpageAction implements ActionInterface
         $form .= "</div>\n\n";
 
         $form .= html_tag('button', 'Generate feed', [
-                'type'          => 'submit',
-                'name'          => 'format',
-                'value'         => 'Html',
-                'formtarget'    => '_blank',
-            ]) . "\n";
+            'type'          => 'submit',
+            'name'          => 'format',
+            'value'         => 'Html',
+            'formtarget'    => '_blank',
+        ]) . "\n";
 
         return $form . "</form>\n\n";
     }

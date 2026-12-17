@@ -123,8 +123,8 @@ class NextInkBridge extends FeedExpander
         $brief_selector = 'div.brief-article';
         foreach (
             [
-            'filter_premium' => $paywall_selector,
-            'filter_brief' => $brief_selector,
+                'filter_premium' => $paywall_selector,
+                'filter_brief' => $brief_selector,
             ] as $param_name => $selector
         ) {
             $param_val = intval($this->getInput($param_name));

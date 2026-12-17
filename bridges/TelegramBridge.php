@@ -11,13 +11,13 @@ class TelegramBridge extends BridgeAbstract
     const MAINTAINER = 'VerifiedJoseph';
 
     const PARAMETERS = [[
-            'username' => [
-                'name' => 'Username',
-                'type' => 'text',
-                'required' => true,
-                'exampleValue' => '@rssbridge',
-            ],
+        'username' => [
+            'name' => 'Username',
+            'type' => 'text',
+            'required' => true,
+            'exampleValue' => '@rssbridge',
         ],
+    ],
     ];
 
     const CONFIGURATION = [

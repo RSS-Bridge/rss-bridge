@@ -13,11 +13,11 @@ class VieDeMerdeBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 7200;
 
     const PARAMETERS = [[
-            'item_limit' => [
+        'item_limit' => [
             'name' => 'Limit number of returned items',
             'type' => 'number',
             'defaultValue' => 20,
-            ],
+        ],
     ]];
 
     public function collectData(): void

@@ -481,7 +481,7 @@ class TrelloBridge extends BridgeAbstract
             => 'voting',
         'action_withdraw_enterprise_join_request'
             => '{memberCreator} withdrew a request to add team {organization} to the enterprise {enterprise}',
-        ];
+    ];
 
     const REQUEST_ACTIONS_BOARDS = [
         'addAttachmentToCard',

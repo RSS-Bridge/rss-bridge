@@ -192,7 +192,7 @@ EOD
             case 'By username':
                 // Get id from username
                 $params = [
-                'user.fields'   => 'pinned_tweet_id,profile_image_url',
+                    'user.fields'   => 'pinned_tweet_id,profile_image_url',
                 ];
                 $user = $this->makeApiCall('/users/by/username/'
                 . $this->getInput('u'), $authHeaders, $params);
@@ -203,13 +203,13 @@ EOD
 
                 // Set default params
                 $params = [
-                'max_results'   => (empty($maxResults) ? '10' : $maxResults),
-                'tweet.fields'
-                => 'created_at,referenced_tweets,entities,attachments',
-                'user.fields'   => 'pinned_tweet_id',
-                'expansions'
-                => 'referenced_tweets.id.author_id,entities.mentions.username,attachments.media_keys',
-                'media.fields'  => 'type,url,preview_image_url',
+                    'max_results'   => (empty($maxResults) ? '10' : $maxResults),
+                    'tweet.fields'
+                    => 'created_at,referenced_tweets,entities,attachments',
+                    'user.fields'   => 'pinned_tweet_id',
+                    'expansions'
+                    => 'referenced_tweets.id.author_id,entities.mentions.username,attachments.media_keys',
+                    'media.fields'  => 'type,url,preview_image_url',
                 ];
 
                 // Set params to filter out replies and/or retweets
@@ -228,13 +228,13 @@ EOD
 
             case 'By keyword or hashtag':
                 $params = [
-                'query'         => $this->getInput('query'),
-                'max_results'   => (empty($maxResults) ? '10' : $maxResults),
-                'tweet.fields'
-                => 'created_at,referenced_tweets,entities,attachments',
-                'expansions'
-                => 'referenced_tweets.id.author_id,entities.mentions.username,attachments.media_keys',
-                'media.fields'  => 'type,url,preview_image_url',
+                    'query'         => $this->getInput('query'),
+                    'max_results'   => (empty($maxResults) ? '10' : $maxResults),
+                    'tweet.fields'
+                    => 'created_at,referenced_tweets,entities,attachments',
+                    'expansions'
+                    => 'referenced_tweets.id.author_id,entities.mentions.username,attachments.media_keys',
+                    'media.fields'  => 'type,url,preview_image_url',
                 ];
 
                 // Set params to filter out replies and/or retweets
@@ -251,12 +251,12 @@ EOD
             case 'By list ID':
                 // Set default params
                 $params = [
-                'max_results' => (empty($maxResults) ? '10' : $maxResults),
-                'tweet.fields'
-                => 'created_at,referenced_tweets,entities,attachments',
-                'expansions'
-                => 'referenced_tweets.id.author_id,entities.mentions.username,attachments.media_keys',
-                'media.fields'  => 'type,url,preview_image_url',
+                    'max_results' => (empty($maxResults) ? '10' : $maxResults),
+                    'tweet.fields'
+                    => 'created_at,referenced_tweets,entities,attachments',
+                    'expansions'
+                    => 'referenced_tweets.id.author_id,entities.mentions.username,attachments.media_keys',
+                    'media.fields'  => 'type,url,preview_image_url',
                 ];
 
                 $data = $this->makeApiCall('/lists/' . $this->getInput('listid') .

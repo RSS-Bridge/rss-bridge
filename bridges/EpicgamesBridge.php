@@ -40,7 +40,7 @@ class EpicgamesBridge extends BridgeAbstract
                 'Türkçe' => 'tr',
                 '简体中文' => 'zh-CN',
                 '繁體中文' => 'zh-Hant',
-             ],
+            ],
             'title' => 'Language of blog posts',
             'defaultValue' => 'en',
         ],
