@@ -204,7 +204,7 @@ EOD;
     }
 
     // e.g. 01h53m27s
-    private function formatQueryTime($seconds): string
+    private function formatQueryTime(int|float $seconds): string
     {
         $floor = floor($seconds / 3600);
         $i = intval($seconds / 60) % 60;

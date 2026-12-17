@@ -16,7 +16,7 @@ class LWNprevBridge extends BridgeAbstract
         return self::URI . 'free/bigpage';
     }
 
-    private function jumpToNextTag(&$node): void
+    private function jumpToNextTag(?\DOMNode &$node): void
     {
         while ($node && $node->nodeType === XML_TEXT_NODE) {
             $nextNode = $node->nextSibling;
@@ -90,7 +90,7 @@ EOD;
         }
     }
 
-    private function getArticleContent(&$title)
+    private function getArticleContent(\DOMNode &$title)
     {
         $link = $title->firstChild;
         $this->jumpToNextTag($link);
