@@ -17,25 +17,37 @@ final class Ipv4AddressTest extends TestCase
         ];
         $private = [
             '10.1.1.1',
+            '100.64.0.0',
+            '100.64.0.1',
+            '100.100.100.200',
+            '100.127.255.255',
             '192.168.1.1',
             '172.16.1.1',
         ];
         $public = [
             '11.1.1.1',
+            '100.63.255.255',
+            '100.128.0.0',
             '192.169.1.1',
             '172.115.1.1',
         ];
 
         foreach ($reserved as $ip) {
-            $this->assertTrue(Ipv4Address::fromString($ip)->isReserved());
+            $address = Ipv4Address::fromString($ip);
+            $this->assertTrue($address->isReserved(), $ip);
+            $this->assertFalse($address->isPublic(), $ip);
         }
 
         foreach ($private as $ip) {
-            $this->assertTrue(Ipv4Address::fromString($ip)->isPrivate());
+            $address = Ipv4Address::fromString($ip);
+            $this->assertTrue($address->isPrivate(), $ip);
+            $this->assertFalse($address->isPublic(), $ip);
         }
 
         foreach ($public as $ip) {
-            $this->assertTrue(Ipv4Address::fromString($ip)->isPublic());
+            $address = Ipv4Address::fromString($ip);
+            $this->assertTrue($address->isPublic(), $ip);
+            $this->assertFalse($address->isPrivate(), $ip);
         }
     }
 }
