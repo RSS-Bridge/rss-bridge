@@ -14,7 +14,6 @@ use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodParameterRector;
 use Rector\DeadCode\Rector\If_\RemoveOverriddenAssignBeforeIfElseRector;
 use Rector\DeadCode\Rector\Stmt\RemoveUnreachableStatementRector;
 use Rector\Php73\Rector\String_\SensitiveHereNowDocRector;
-use Rector\Php80\Rector\Ternary\GetDebugTypeRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\AddParamFromDimFetchKeyUseRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\StrictArrayParamDimFetchRector;
 
@@ -73,8 +72,6 @@ return RectorConfig::configure()
             __DIR__ . '/bridges/InternetArchiveBridge.php',
         ],
         LocallyCalledStaticMethodToNonStaticRector::class,
-        // get_debug_type() is missing in lib/php8backports.php
-        GetDebugTypeRector::class,
         // keep heredoc labels as they are
         SensitiveHereNowDocRector::class,
         // keep empty lines and exception variable names as they are

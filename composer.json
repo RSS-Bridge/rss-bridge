@@ -22,7 +22,7 @@
         "rss": "https://github.com/RSS-Bridge/rss-bridge/commits/master.atom"
     },
     "require": {
-        "php": ">=7.4",
+        "php": ">=8.0",
         "ext-mbstring": "*",
         "ext-curl": "*",
         "ext-openssl": "*",
@@ -30,8 +30,7 @@
         "ext-simplexml": "*",
         "ext-dom": "*",
         "ext-json": "*",
-        "ext-filter": "*",
-        "symfony/polyfill-php80": "^1.43"
+        "ext-filter": "*"
     },
     "require-dev": {
         "phpunit/phpunit": "^9",
@@ -58,7 +57,7 @@
     },
     "config": {
         "platform": {
-            "php": "7.4"
+            "php": "8.0"
         }
     }
 }
