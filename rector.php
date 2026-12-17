@@ -33,8 +33,6 @@ return RectorConfig::configure()
         __DIR__ . '/lib/parsedown',
         __DIR__ . '/lib/php-urljoin',
         __DIR__ . '/lib/simplehtmldom',
-        // defines the functions, must not call them
-        __DIR__ . '/lib/php8backports.php',
 
         // read as a string with $category[0]
         AddParamFromDimFetchKeyUseRector::class => [
