@@ -580,10 +580,9 @@ EXTERNAL;
     /**
      * Tries to make an API call to Twitter.
      * @param string $api API entry point
-     * @param array $params additional URI parmaeters
-     * @return object json data
      * @param string[] $authHeaders
-     * @param array<string, mixed> $params
+     * @param array<string, mixed> $params additional URI parameters
+     * @return object json data
      */
     private function makeApiCall(string $api, array $authHeaders, array $params): mixed
     {
