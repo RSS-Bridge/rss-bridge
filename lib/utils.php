@@ -54,7 +54,7 @@ function create_sane_exception_message(\Throwable $e): string
     $sanitizedFilepath = sanitize_root($e->getFile());
     return sprintf(
         '%s: %s in %s line %s',
-        get_class($e),
+        $e::class,
         $sanitizedMessage,
         $sanitizedFilepath,
         $e->getLine()

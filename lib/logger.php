@@ -118,7 +118,7 @@ final class StreamHandler
             /** @var \Throwable $e */
             $e = $record['context']['e'];
             unset($record['context']['e']);
-            $record['context']['type'] = get_class($e);
+            $record['context']['type'] = $e::class;
             $record['context']['code'] = $e->getCode();
             $record['context']['message'] = sanitize_root($e->getMessage());
             $record['context']['file'] = sanitize_root($e->getFile());
@@ -166,7 +166,7 @@ final class ErrorLogHandler
             /** @var \Throwable $e */
             $e = $record['context']['e'];
             unset($record['context']['e']);
-            $record['context']['type'] = get_class($e);
+            $record['context']['type'] = $e::class;
             $record['context']['code'] = $e->getCode();
             $record['context']['message'] = sanitize_root($e->getMessage());
             $record['context']['file'] = sanitize_root($e->getFile());
