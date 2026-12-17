@@ -574,7 +574,7 @@ EXTERNAL;
      */
     private static function compareTweetDate(array $tweet1, array $tweet2): int
     {
-        return (strtotime($tweet1['timestamp']) < strtotime($tweet2['timestamp']) ? 1 : -1);
+        return strtotime($tweet1['timestamp']) < strtotime($tweet2['timestamp']) ? 1 : -1;
     }
 
     /**

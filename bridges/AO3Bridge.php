@@ -181,12 +181,12 @@ class AO3Bridge extends BridgeAbstract
             if ($this->getInput('range') && ($limit == 0 || $count++ < $limit)) {
                 $url = $item['uri'];
                 switch ($this->getInput('range')) {
-                    case ('all'):
+                    case 'all':
                         $url .= '?view_full_work=true';
                         break;
-                    case ('first'):
+                    case 'first':
                         break;
-                    case ('last'):
+                    case 'last':
                         // only way to get this is using the navigate page unfortunately
                         $url .= '/navigate';
                         $response = getContents($url, $headers);
