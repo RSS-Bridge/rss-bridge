@@ -16,7 +16,7 @@ function fetch_dns_record(string $host): array
     return $record;
 }
 
-class Ipv4Address
+class Ipv4Address implements \Stringable
 {
     private string $ip;
 
