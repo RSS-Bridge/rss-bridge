@@ -121,7 +121,7 @@ EOD;
     {
         switch ($this->queriedContext) {
             case 'By user':
-                return  $this->processUsername() . ' - TikTok';
+                return $this->processUsername() . ' - TikTok';
             default:
                 return parent::getName();
         }
