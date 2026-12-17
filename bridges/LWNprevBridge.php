@@ -110,8 +110,8 @@ EOD;
                 !$node instanceof \DOMNode || (
                     $node->nodeType !== XML_TEXT_NODE &&
                     $node->nodeName === 'h3' || (
-                        $node->attributes !== null &&
-                        null !== ($class = $node->attributes->getNamedItem('class')) &&
+                        $node->attributes instanceof \DOMNamedNodeMap &&
+                        ($class = $node->attributes->getNamedItem('class')) instanceof \DOMNode &&
                         in_array($class->nodeValue, ['Cat1HL','Cat2HL'], true)
                     )
                 )
@@ -232,8 +232,8 @@ EOD;
                 if (
                     !$node instanceof \DOMNode || (
                         $node->nodeType !== XML_TEXT_NODE && (
-                            $node->attributes !== null &&
-                            null !== ($class = $node->attributes->getNamedItem('class')) &&
+                            $node->attributes instanceof \DOMNamedNodeMap &&
+                            ($class = $node->attributes->getNamedItem('class')) instanceof \DOMNode &&
                             in_array($class->nodeValue, ['Cat1HL','Cat2HL','Cat3HL'], true)
                         )
                     )

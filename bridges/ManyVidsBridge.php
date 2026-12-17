@@ -94,7 +94,7 @@ class ManyVidsBridge extends BridgeAbstract
 
     public function getName()
     {
-        if ($this->htmlDom !== null) {
+        if ($this->htmlDom instanceof \simple_html_dom) {
             $profileNameElement = $this->htmlDom->find('[class^="ProfileAboutMeUI_stageName__"]', 0);
             if (!$profileNameElement) {
                 return parent::getName();

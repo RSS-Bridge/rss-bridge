@@ -57,7 +57,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
 
     public function collectData(): void
     {
-        if (($this->getInput('username') === null) === false) {
+        if ($this->getInput('username') !== null) {
             try {
                 $this->feedUrl = $this->buildPostsUri($this->getInput('username'), 'c');
                 $html = getSimpleHTMLDOM($this->feedUrl);

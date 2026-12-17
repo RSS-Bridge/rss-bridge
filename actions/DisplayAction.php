@@ -203,7 +203,7 @@ class DisplayAction implements ActionInterface
                 $queryString,
                 Configuration::getVersion(),
                 PHP_OS_FAMILY,
-                PHP_VERSION ?: 'Unknown',
+                PHP_VERSION,
                 implode(', @', $maintainers),
             ),
             'labels' => 'Bridge-Broken',
