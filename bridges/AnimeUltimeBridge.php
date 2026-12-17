@@ -35,7 +35,7 @@ class AnimeUltimeBridge extends BridgeAbstract
             $url = self::URI . 'history-0-1/' . $requestFilter;
             $html = getContents($url);
             // Convert html from iso-8859-1 => utf8
-            $html = utf8_encode($html);
+            $html = mb_convert_encoding($html, 'UTF-8', 'ISO-8859-1');
             $html = str_get_html($html);
 
             //Relases are sorted by day : process each day individually
@@ -80,7 +80,7 @@ class AnimeUltimeBridge extends BridgeAbstract
                         // Retrieve description from description page
                         $html_item = getContents($item_uri);
                         // Convert html from iso-8859-1 => utf8
-                        $html_item = utf8_encode($html_item);
+                        $html_item = mb_convert_encoding($html_item, 'UTF-8', 'ISO-8859-1');
                         $item_description = substr(
                             $html_item,
                             strpos($html_item, 'class="principal_contain" align="center">') + 41

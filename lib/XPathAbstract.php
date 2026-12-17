@@ -457,8 +457,8 @@ abstract class XPathAbstract extends BridgeAbstract
      */
     protected function formatParamValue($param, $value)
     {
-        $value = is_array($value) ? array_map('trim', $value) : trim($value);
-        $value = is_array($value) ? array_map([$this, 'fixEncoding'], $value) : $this->fixEncoding($value);
+        $value = is_array($value) ? array_map(trim(...), $value) : trim($value);
+        $value = is_array($value) ? array_map($this->fixEncoding(...), $value) : $this->fixEncoding($value);
         switch ($param) {
             case 'title':
                 return $this->formatItemTitle($value);
@@ -631,7 +631,7 @@ abstract class XPathAbstract extends BridgeAbstract
      */
     protected function fixEncoding($input)
     {
-        return $this->getParam('fix_encoding') ? utf8_decode($input) : $input;
+        return $this->getParam('fix_encoding') ? mb_convert_encoding($input, 'ISO-8859-1', 'UTF-8') : $input;
     }
 
     /**

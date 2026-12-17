@@ -28,7 +28,7 @@ class AtmoNouvelleAquitaineBridge extends BridgeAbstract
         // Commune names can contain spaces/accents (e.g. "La Rochelle"); the site
         // only actually looks at the INSEE code, but the URL still needs to be
         // well-formed.
-        $citySlug = implode('/', array_map('rawurlencode', explode('/', $city)));
+        $citySlug = implode('/', array_map(rawurlencode(...), explode('/', $city)));
         $airUri = self::URI . '/air-commune/' . $citySlug . '/indice-atmo';
         $pollenUri = self::URI . '/air-commune/' . $citySlug . '/pollen';
 

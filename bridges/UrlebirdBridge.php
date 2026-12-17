@@ -78,7 +78,7 @@ class UrlebirdBridge extends BridgeAbstract
     {
         $path = parse_url($url, PHP_URL_PATH);
         $pathSegments = explode('/', $path);
-        $encodedPathSegments = array_map('urlencode', $pathSegments);
+        $encodedPathSegments = array_map(urlencode(...), $pathSegments);
         $encodedPath = implode('/', $encodedPathSegments);
         return str_replace($path, $encodedPath, $url);
     }

@@ -119,7 +119,7 @@ class ModrinthBridge extends BridgeAbstract
         if (empty($input)) {
             return null;
         }
-        $items = array_filter(array_map('trim', explode(',', $input)));
+        $items = array_filter(array_map(trim(...), explode(',', $input)));
         return $items !== [] ? json_encode($items) : null; // return nothing if string is empty
     }
 }

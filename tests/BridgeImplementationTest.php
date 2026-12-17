@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace RssBridge\Tests;
 
 use BridgeAbstract;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 final class BridgeImplementationTest extends TestCase
@@ -12,9 +13,7 @@ final class BridgeImplementationTest extends TestCase
     private string $className;
     private BridgeAbstract $bridge;
 
-    /**
-     * @dataProvider dataBridgesProvider
-     */
+    #[DataProvider('dataBridgesProvider')]
     public function testClassName($path): void
     {
         $this->setBridge($path);
@@ -23,18 +22,14 @@ final class BridgeImplementationTest extends TestCase
         $this->assertStringEndsWith('Bridge', $this->className, 'class name must end with "Bridge"');
     }
 
-    /**
-     * @dataProvider dataBridgesProvider
-     */
+    #[DataProvider('dataBridgesProvider')]
     public function testClassType($path): void
     {
         $this->setBridge($path);
         $this->assertInstanceOf(BridgeAbstract::class, $this->bridge);
     }
 
-    /**
-     * @dataProvider dataBridgesProvider
-     */
+    #[DataProvider('dataBridgesProvider')]
     public function testConstants($path): void
     {
         $this->setBridge($path);
@@ -53,9 +48,7 @@ final class BridgeImplementationTest extends TestCase
         $this->assertGreaterThanOrEqual(0, $this->bridge::CACHE_TIMEOUT, 'class::CACHE_TIMEOUT');
     }
 
-    /**
-     * @dataProvider dataBridgesProvider
-     */
+    #[DataProvider('dataBridgesProvider')]
     public function testParameters($path): void
     {
         $this->setBridge($path);
@@ -158,9 +151,7 @@ final class BridgeImplementationTest extends TestCase
         }
     }
 
-    /**
-     * @dataProvider dataBridgesProvider
-     */
+    #[DataProvider('dataBridgesProvider')]
     public function testMethodValues($path): void
     {
         $this->setBridge($path);
@@ -184,9 +175,7 @@ final class BridgeImplementationTest extends TestCase
         $this->assertIsString($value, '$class->getIcon()');
     }
 
-    /**
-     * @dataProvider dataBridgesProvider
-     */
+    #[DataProvider('dataBridgesProvider')]
     public function testUri($path): void
     {
         $this->setBridge($path);

@@ -1,6 +1,6 @@
 <?php
 
-final class FrontpageAction implements ActionInterface
+final readonly class FrontpageAction implements ActionInterface
 {
     public function __construct(
         private BridgeFactory $bridgeFactory

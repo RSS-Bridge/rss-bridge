@@ -13,7 +13,6 @@ const PATH_CACHE = __DIR__ . '/../cache/';
 $files = [
     __DIR__ . '/../lib/html.php',
     __DIR__ . '/../lib/contents.php',
-    __DIR__ . '/../lib/php8backports.php',
     __DIR__ . '/../lib/utils.php',
     __DIR__ . '/../lib/http.php',
     __DIR__ . '/../lib/logger.php',

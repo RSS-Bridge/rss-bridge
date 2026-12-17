@@ -234,7 +234,7 @@ class YoutubeBridge extends BridgeAbstract
         }
     }
 
-    private function fetchVideoDetails($videoId, &$author, &$description, ?int &$timestamp): void
+    private function fetchVideoDetails($videoId, ?string &$author, &$description, ?int &$timestamp): void
     {
         $url = self::URI . "/watch?v=$videoId";
         $html = $this->fetch($url, true);

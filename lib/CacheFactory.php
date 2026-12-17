@@ -5,7 +5,7 @@ declare(strict_types=1);
 class CacheFactory
 {
     public function __construct(
-        private Logger $logger
+        private readonly Logger $logger
     ) {
     }
 
@@ -26,7 +26,7 @@ class CacheFactory
             $name = $matches[1];
         }
 
-        $index = array_search(strtolower($name), array_map('strtolower', $cacheNames), true);
+        $index = array_search(strtolower($name), array_map(strtolower(...), $cacheNames), true);
         if ($index === false) {
             throw new \InvalidArgumentException(sprintf('Invalid cache name: "%s"', $name));
         }

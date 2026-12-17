@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 class FileCache implements CacheInterface
 {
-    private Logger $logger;
+    private readonly Logger $logger;
     private array $config;
 
     public function __construct(

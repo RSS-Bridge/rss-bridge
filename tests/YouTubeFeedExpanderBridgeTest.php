@@ -21,7 +21,6 @@ final class YouTubeFeedExpanderBridgeTest extends TestCase
         ];
 
         $method = new \ReflectionMethod($bridge, 'parseItem');
-        $method->setAccessible(true);
         $result = $method->invoke($bridge, $item);
 
         $this->assertSame(['https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg'], $result['enclosures']);
@@ -37,7 +36,6 @@ final class YouTubeFeedExpanderBridgeTest extends TestCase
         $bridge->setInput(['channel' => 'UCtest', 'hideshorts' => 'on']);
 
         $method = new \ReflectionMethod($bridge, 'parseItem');
-        $method->setAccessible(true);
 
         $shortsItem = [
             'uri' => 'https://www.youtube.com/shorts/abc123',
@@ -59,7 +57,6 @@ final class YouTubeFeedExpanderBridgeTest extends TestCase
     public function testEmbedUrl(): void
     {
         $method = new \ReflectionMethod(\YouTubeFeedExpanderBridge::class, 'parseItem');
-        $method->setAccessible(true);
 
         $item = [
             'uri' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',

@@ -2,8 +2,8 @@
 
 final class BridgeFactory
 {
-    private CacheInterface $cache;
-    private Logger $logger;
+    private readonly CacheInterface $cache;
+    private readonly Logger $logger;
 
     /**
      * @var string[]
@@ -62,7 +62,7 @@ final class BridgeFactory
     public function createBridgeClassName(string $bridgeName): ?string
     {
         $name = self::normalizeBridgeName($bridgeName);
-        $namesLoweredCase = array_map('strtolower', $this->bridgeClassNames);
+        $namesLoweredCase = array_map(strtolower(...), $this->bridgeClassNames);
         $nameLoweredCase = strtolower($name);
         if (! in_array($nameLoweredCase, $namesLoweredCase)) {
             return null;

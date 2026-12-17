@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 class MemcachedCache implements CacheInterface
 {
-    private Logger $logger;
-    private \Memcached $conn;
+    private readonly Logger $logger;
+    private readonly \Memcached $conn;
 
     public function __construct(
         Logger $logger,

@@ -33,8 +33,6 @@ return RectorConfig::configure()
         __DIR__ . '/lib/parsedown',
         __DIR__ . '/lib/php-urljoin',
         __DIR__ . '/lib/simplehtmldom',
-        // defines the functions, must not call them
-        __DIR__ . '/lib/php8backports.php',
 
         // read as a string with $category[0]
         AddParamFromDimFetchKeyUseRector::class => [
@@ -84,11 +82,18 @@ return RectorConfig::configure()
         NewlineBeforeNewAssignSetRector::class,
         CatchExceptionNameMatchingTypeRector::class,
     ])
-    ->withPreparedSets(deadCode: true, codeQuality: true, codingStyle: true, typeDeclarations: true, typeDeclarationDocblocks: true, privatization: true, phpunitCodeQuality: true)
+    ->withPreparedSets(
+        deadCode: true,
+        codeQuality: true,
+        codingStyle: true,
+        typeDeclarations: true,
+        typeDeclarationDocblocks: true,
+        privatization: true,
+        phpunitCodeQuality: true,
+        phpunitNarrowAsserts: true,
+        phpunitMockToStub: true,
+    )
     ->withComposerBased()
     ->withImportNames(importShortClasses: false)
     ->withBootstrapFiles([__DIR__ . '/lib/bootstrap.php'])
-    ->withRules([
-        \Rector\PHPUnit\PHPUnit100\Rector\Class_\StaticDataProviderClassMethodRector::class,
-    ])
     ->withPhpSets();

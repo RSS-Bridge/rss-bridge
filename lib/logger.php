@@ -31,7 +31,7 @@ final class SimpleLogger implements Logger
      * @param callable[] $handlers
      */
     public function __construct(
-        private string $name,
+        private readonly string $name,
         private array $handlers = []
     ) {
     }
@@ -98,7 +98,7 @@ final class SimpleLogger implements Logger
     }
 }
 
-final class StreamHandler
+final readonly class StreamHandler
 {
     public function __construct(
         private string $stream,
@@ -147,7 +147,7 @@ final class StreamHandler
     }
 }
 
-final class ErrorLogHandler
+final readonly class ErrorLogHandler
 {
     public function __construct(
         private int $level = Logger::DEBUG

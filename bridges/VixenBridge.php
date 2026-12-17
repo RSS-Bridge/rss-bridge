@@ -66,7 +66,7 @@ class VixenBridge extends BridgeAbstract
             );
 
             $item['categories'] = array_map(
-                'ucwords',
+                ucwords(...),
                 explode(',', $target->find('meta[name=keywords]', 0)->content)
             );
 

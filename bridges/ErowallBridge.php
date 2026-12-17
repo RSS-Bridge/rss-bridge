@@ -58,7 +58,7 @@ class ErowallBridge extends BridgeAbstract
 
                 $tags = basename($n->title, ' wallpaper');
                 $item['categories'] = array_map(
-                    'ucwords',
+                    ucwords(...),
                     explode(',', $tags)
                 );
 

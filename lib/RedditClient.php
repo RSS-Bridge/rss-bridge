@@ -8,9 +8,9 @@ class RedditClient
     private const VERSION = 'v0.0.3';
     private const USER_AGENT = 'rss-bridge ' . self::VERSION . ' (https://github.com/RSS-Bridge/rss-bridge)';
 
-    private CacheInterface $cache;
-    private ?string $appId;
-    private ?string $appSecret;
+    private readonly CacheInterface $cache;
+    private readonly ?string $appId;
+    private readonly ?string $appSecret;
 
     public function __construct(CacheInterface $cache, ?string $appId = null, ?string $appSecret = null)
     {

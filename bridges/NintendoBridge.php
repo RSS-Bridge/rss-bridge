@@ -573,7 +573,7 @@ class NintendoBridge extends XPathAbstract
 
         $aMonthNames = self::FOREIGN_MONTH_NAMES[$language] ?? null;
         if (null !== $aMonthNames) {
-            $value = str_replace(array_values($aMonthNames), array_map('strval', array_keys($aMonthNames)), $value);
+            $value = str_replace(array_values($aMonthNames), array_map(strval(...), array_keys($aMonthNames)), $value);
         }
         $value = str_replace('­', '-', $value);
         $value = str_replace('--', '-', $value);

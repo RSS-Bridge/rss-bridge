@@ -131,7 +131,7 @@ class FLZBridge extends BridgeAbstract
     public function getName()
     {
         $fields = array_filter(array_keys(self::PARAMETERS[self::CONTEXT]), fn(string $field): bool => preg_match('~^[rg]_~', $field) && $this->getInput($field));
-        $names = array_merge(array_map(fn(string $field): string => $this->label($field), $fields), $this->individualPlaces());
+        $names = array_merge(array_map($this->label(...), $fields), $this->individualPlaces());
         return $names !== [] ? self::NAME . ': ' . implode(' · ', $names) : parent::getName();
     }
 
@@ -155,7 +155,7 @@ class FLZBridge extends BridgeAbstract
 
     private function individualPlaces(): array
     {
-        return array_values(array_unique(array_filter(array_map('trim', explode(',', (string)$this->getInput('more_places'))))));
+        return array_values(array_unique(array_filter(array_map(trim(...), explode(',', (string)$this->getInput('more_places'))))));
     }
 
     // "Ressort: Blaulicht" becomes "Blaulicht".

@@ -303,7 +303,7 @@ final class Response
         '505' => 'HTTP Version Not Supported'
     ];
     private string $body;
-    private int $code;
+    private readonly int $code;
     private array $headers = [];
 
     public function __construct(

@@ -45,7 +45,7 @@ class PriviblurBridge extends BridgeAbstract
             if ($element->find('.post-tags', 0)) {
                 $tags = html_entity_decode($element->find('.post-tags', 0)->plaintext);
                 $tags = explode('#', $tags);
-                $tags = array_map('trim', $tags);
+                $tags = array_map(trim(...), $tags);
                 array_shift($tags);
                 $item['categories'] = $tags;
             }
