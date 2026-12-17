@@ -9,16 +9,16 @@ class GooglePlayStoreBridge extends BridgeAbstract
 
     const TEST_DETECT_PARAMETERS = [
         'https://play.google.com/store/apps/details?id=com.ichi2.anki' => [
-            'id' => 'com.ichi2.anki'
-        ]
+            'id' => 'com.ichi2.anki',
+        ],
     ];
 
     const PARAMETERS = [[
         'id' => [
             'name' => 'Application ID',
             'exampleValue' => 'com.ichi2.anki',
-            'required' => true
-        ]
+            'required' => true,
+        ],
     ]];
 
     public function collectData(): void

@@ -27,17 +27,17 @@ class InternetArchiveBridge extends BridgeAbstract
                 'defaultValue' => 'uploads',
             ],
             'limit' => self::LIMIT,
-        ]
+        ],
     ];
 
     const CACHE_TIMEOUT = 900; // 15 mins
 
     const TEST_DETECT_PARAMETERS = [
         'https://archive.org/details/@verifiedjoseph' => [
-            'context' => 'Account', 'username' => 'verifiedjoseph', 'content' => 'uploads'
+            'context' => 'Account', 'username' => 'verifiedjoseph', 'content' => 'uploads',
         ],
         'https://archive.org/details/@verifiedjoseph?tab=collections' => [
-            'context' => 'Account', 'username' => 'verifiedjoseph', 'content' => 'collections'
+            'context' => 'Account', 'username' => 'verifiedjoseph', 'content' => 'collections',
         ],
     ];
 
@@ -46,7 +46,7 @@ class InternetArchiveBridge extends BridgeAbstract
      */
     private array $skipClasses = [
         'item-ia mobile-header hidden-tiles',
-        'item-ia account-ia'
+        'item-ia account-ia',
     ];
 
     private string $detectParamsRegex = '/https?:\/\/archive\.org\/details\/@([\w]+)(?:\?tab=([a-z-]+))?/';

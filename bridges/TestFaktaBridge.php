@@ -27,7 +27,7 @@ class TestFaktaBridge extends BridgeAbstract
             'Sep' => 'Sep',
             'Okt' => 'Oct',
             'Nov' => 'Nov',
-            'Dec' => 'Dec'
+            'Dec' => 'Dec',
         ];
 
         // Replace Swedish month names with English

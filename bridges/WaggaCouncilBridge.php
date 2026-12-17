@@ -23,7 +23,7 @@ class WaggaCouncilBridge extends BridgeAbstract
                 ],
                 'defaultValue' => 'council',
             ],
-        ]
+        ],
     ];
 
     public function getURI(): string

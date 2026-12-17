@@ -15,9 +15,9 @@ class GBAtempBridge extends BridgeAbstract
                 'News' => 'N',
                 'Reviews' => 'R',
                 'Tutorials' => 'T',
-                'Forum' => 'F'
-            ]
-        ]
+                'Forum' => 'F',
+            ],
+        ],
     ]];
 
     public function collectData(): void

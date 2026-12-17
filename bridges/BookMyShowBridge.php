@@ -1044,15 +1044,15 @@ class BookMyShowBridge extends BridgeAbstract
                     'Malayalam' => 'Malayalam',
                     'Gujarati' => 'Gujarati',
                     'Assamese' => 'Assamese',
-                ]
+                ],
             ],
             'include_online' => [
                 'name' => 'Include Online Events',
                 'type' => 'checkbox',
                 'defaultValue' => false,
-                'title' => 'Whether to include Online Events (applies only in case of "Events" category)'
+                'title' => 'Whether to include Online Events (applies only in case of "Events" category)',
             ],
-        ]
+        ],
     ];
 
     // Headers used in the generated table for Events/Plays
@@ -1085,7 +1085,7 @@ class BookMyShowBridge extends BridgeAbstract
         'EventLanguage' => 'Language',
         'EventDimension' => 'Formats',
         'EventIsAtmosEnabled' => 'Dolby Atmos',
-        'IsMovieClubEnabled' => 'Movie Club'
+        'IsMovieClubEnabled' => 'Movie Club',
     ];
 
     // Primary URL for fetching information
@@ -1239,7 +1239,7 @@ EOT;
         $headers = ['EventLanguage', 'EventDimension'];
         // if any of these has a Y for any of the screenings, mark it as YES
         $booleanHeaders = [
-            'EventIsAtmosEnabled', 'IsMovieClubEnabled'
+            'EventIsAtmosEnabled', 'IsMovieClubEnabled',
         ];
 
         $items = [];
@@ -1341,7 +1341,7 @@ EOT;
             'categories' => array_filter(
                 explode('|', ucwords(strtolower($eventGroup['EventGrpGenre']), '|'))
             ),
-            'uid' => $eventGroup['EventGroup']
+            'uid' => $eventGroup['EventGroup'],
         ];
     }
 
@@ -1458,7 +1458,7 @@ EOT;
         $uniqid = uniqid();
         $rgn = urlencode("|Code=$city|");
         return [
-            "Cookie: bmsId=$uniqid; Rgn=$rgn;"
+            "Cookie: bmsId=$uniqid; Rgn=$rgn;",
         ];
     }
 

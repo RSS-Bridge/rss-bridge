@@ -17,8 +17,8 @@ class FanaticalBridge extends BridgeAbstract
                 'ELearning' => 'elearning-',
                 'Games' => 'game',
                 'Software' => 'software-',
-            ]
-        ]
+            ],
+        ],
     ]];
 
 

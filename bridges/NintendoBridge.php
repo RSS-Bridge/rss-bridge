@@ -28,7 +28,7 @@ class NintendoBridge extends XPathAbstract
                     'Xenoblade Chronicles 2' => 'xc2',
                 ],
                 'defaultValue' => 'mk8d',
-                'title' => 'Select category'
+                'title' => 'Select category',
             ],
             'country' => [
                 'name' => 'Country',
@@ -46,12 +46,12 @@ class NintendoBridge extends XPathAbstract
                     'Schweiz' => 'ch/de',
                     'Suisse' => 'ch/fr',
                     'Svizzera' => 'ch/it',
-                    'UK & Ireland' => 'co.uk'
+                    'UK & Ireland' => 'co.uk',
                 ],
                 'defaultValue' => 'co.uk',
-                'title' => 'Select your country'
-            ]
-        ]
+                'title' => 'Select your country',
+            ],
+        ],
     ];
 
     const CACHE_TIMEOUT = 3600;

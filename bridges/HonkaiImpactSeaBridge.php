@@ -18,11 +18,11 @@ class HonkaiImpactSeaBridge extends BridgeAbstract
                     'Updates' => 405,
                     'Events' => 406,
                     'Guides' => 407,
-                    'Other' => 408
+                    'Other' => 408,
                 ],
-                'defaultValue' => 403
-            ]
-        ]
+                'defaultValue' => 403,
+            ],
+        ],
     ];
 
     public function collectData(): void

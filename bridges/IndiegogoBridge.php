@@ -17,7 +17,7 @@ class IndiegogoBridge extends BridgeAbstract
                     'Just Launched' => 'just_launched',
                     'Ending Soon' => 'ending_soon',
                 ],
-                'defaultValue' => 'Just Launched'
+                'defaultValue' => 'Just Launched',
             ],
         ],
         'All Categories' => [],
@@ -114,7 +114,7 @@ class IndiegogoBridge extends BridgeAbstract
             'page_num'  => 1,
             'per_page'  => 12,
             'q' => '',
-            'tags'  => []
+            'tags'  => [],
         ];
 
         switch ($this->queriedContext) {

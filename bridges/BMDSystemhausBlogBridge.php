@@ -16,7 +16,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
         'itcb' => '<div>{data_img}<br />{data_content}</div>',
         'ctib' => '<div>{data_content}<br />{data_img}</div>',
         'co' => '{data_content}',
-        'io' => '{data_img}'
+        'io' => '{data_img}',
     ];
 
     const PARAMETERS = [
@@ -46,8 +46,8 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
                     'Image only' => 'io',
                 ],
                 'defaultValue' => 'ilcr',
-            ]
-        ]
+            ],
+        ],
     ];
 
     //-----------------------------------------------------

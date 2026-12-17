@@ -27,8 +27,8 @@ class PresidenciaPTBridge extends BridgeAbstract
                 'name' => 'Notas Informativas',
                 'type' => 'checkbox',
                 'defaultValue' => 'checked',
-            ]
-        ]
+            ],
+        ],
     ];
 
     const PT_MONTH_NAMES = [

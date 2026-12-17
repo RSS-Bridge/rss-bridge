@@ -75,15 +75,15 @@ class TwitScoopBridge extends BridgeAbstract
                     'United States' => 'united-states',
                     'Venezuela' => 'venezuela',
                     'Vietnam' => 'vietnam',
-                ]
+                ],
             ],
             'limit' => [
                 'name' => 'Topics',
                 'type' => 'number',
                 'title' => 'Number of trending topics to return. Max 50',
                 'defaultValue' => 20,
-            ]
-        ]
+            ],
+        ],
     ];
 
     const CACHE_TIMEOUT = 900; // 15 mins

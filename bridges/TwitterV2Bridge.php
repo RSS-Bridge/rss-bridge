@@ -17,7 +17,7 @@ class TwitterV2Bridge extends BridgeAbstract
     const CONFIGURATION = [
         'twitterv2apitoken' => [
             'required' => true,
-        ]
+        ],
     ];
     const PARAMETERS = [
         'global' => [
@@ -25,69 +25,69 @@ class TwitterV2Bridge extends BridgeAbstract
                 'name' => 'Filter',
                 'exampleValue' => 'rss-bridge',
                 'required' => false,
-                'title' => 'Specify a single term to search for'
+                'title' => 'Specify a single term to search for',
             ],
             'norep' => [
                 'name' => 'Without replies',
                 'type' => 'checkbox',
-                'title' => 'Activate to exclude reply tweets'
+                'title' => 'Activate to exclude reply tweets',
             ],
             'noretweet' => [
                 'name' => 'Without retweets',
                 'required' => false,
                 'type' => 'checkbox',
-                'title' => 'Activate to exclude retweets'
+                'title' => 'Activate to exclude retweets',
             ],
             'nopinned' => [
                 'name' => 'Without pinned tweet',
                 'required' => false,
                 'type' => 'checkbox',
-                'title' => 'Activate to exclude pinned tweets'
+                'title' => 'Activate to exclude pinned tweets',
             ],
             'maxresults' => [
                 'name' => 'Maximum results',
                 'required' => false,
                 'exampleValue' => '20',
-                'title' => 'Maximum number of tweets to retrieve (limit is 100)'
+                'title' => 'Maximum number of tweets to retrieve (limit is 100)',
             ],
             'imgonly' => [
                 'name' => 'Only media tweets',
                 'type' => 'checkbox',
-                'title' => 'Activate to show only tweets with media (photo/video)'
+                'title' => 'Activate to show only tweets with media (photo/video)',
             ],
             'nopic' => [
                 'name' => 'Hide profile pictures',
                 'type' => 'checkbox',
-                'title' => 'Activate to hide profile pictures in content'
+                'title' => 'Activate to hide profile pictures in content',
             ],
             'noimg' => [
                 'name' => 'Hide images in tweets',
                 'type' => 'checkbox',
-                'title' => 'Activate to hide images in tweets'
+                'title' => 'Activate to hide images in tweets',
             ],
             'noimgscaling' => [
                 'name' => 'Disable image scaling',
                 'type' => 'checkbox',
-                'title' => 'Activate to display original sized images (no thumbnails)'
+                'title' => 'Activate to display original sized images (no thumbnails)',
             ],
             'noexternallink' => [
                 'name' => 'Hide external link from content html',
                 'type' => 'checkbox',
-                'title' => 'Activate to hide the links from the content html field'
+                'title' => 'Activate to hide the links from the content html field',
             ],
             'idastitle' => [
                 'name' => 'Use tweet id as title',
                 'type' => 'checkbox',
-                'title' => 'Activate to use tweet id as title (instead of tweet text)'
-            ]
+                'title' => 'Activate to use tweet id as title (instead of tweet text)',
+            ],
         ],
         'By username' => [
             'u' => [
                 'name' => 'username',
                 'required' => true,
                 'exampleValue' => 'sebsauvage',
-                'title' => 'Insert a user name'
-            ]
+                'title' => 'Insert a user name',
+            ],
         ],
         'By keyword or hashtag' => [
             'query' => [
@@ -119,16 +119,16 @@ Example: `#rss-bridge OR #rssbridge`
 
 Example: `#rss-bridge OR #rssbridge -release`
 EOD
-            ]
+            ],
         ],
         'By list ID' => [
             'listid' => [
                 'name' => 'List ID',
                 'exampleValue' => '31748',
                 'required' => true,
-                'title' => 'Enter a list id'
-            ]
-        ]
+                'title' => 'Enter a list id',
+            ],
+        ],
     ];
 
     // $Item variable needs to be accessible from multiple functions without passing
@@ -186,7 +186,7 @@ EOD
             case 'By username':
                 //Get id from username
                 $params = [
-                'user.fields'   => 'pinned_tweet_id,profile_image_url'
+                'user.fields'   => 'pinned_tweet_id,profile_image_url',
                 ];
                 $user = $this->makeApiCall('/users/by/username/'
                 . $this->getInput('u'), $authHeaders, $params);
@@ -203,7 +203,7 @@ EOD
                 'user.fields'   => 'pinned_tweet_id',
                 'expansions'
                 => 'referenced_tweets.id.author_id,entities.mentions.username,attachments.media_keys',
-                'media.fields'  => 'type,url,preview_image_url'
+                'media.fields'  => 'type,url,preview_image_url',
                 ];
 
                 // Set params to filter out replies and/or retweets
@@ -228,7 +228,7 @@ EOD
                 => 'created_at,referenced_tweets,entities,attachments',
                 'expansions'
                 => 'referenced_tweets.id.author_id,entities.mentions.username,attachments.media_keys',
-                'media.fields'  => 'type,url,preview_image_url'
+                'media.fields'  => 'type,url,preview_image_url',
                 ];
 
                 // Set params to filter out replies and/or retweets
@@ -250,7 +250,7 @@ EOD
                 => 'created_at,referenced_tweets,entities,attachments',
                 'expansions'
                 => 'referenced_tweets.id.author_id,entities.mentions.username,attachments.media_keys',
-                'media.fields'  => 'type,url,preview_image_url'
+                'media.fields'  => 'type,url,preview_image_url',
                 ];
 
                 $data = $this->makeApiCall('/lists/' . $this->getInput('listid') .
@@ -316,7 +316,7 @@ EOD
                 'tweet.fields'  => 'entities,attachments',
                 'expansions'    => 'author_id,attachments.media_keys',
                 'media.fields'  => 'type,url,preview_image_url',
-                'user.fields'   => 'id,profile_image_url'
+                'user.fields'   => 'id,profile_image_url',
             ];
 
             // Get the retweeted tweets

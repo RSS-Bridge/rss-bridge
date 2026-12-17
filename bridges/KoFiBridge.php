@@ -14,7 +14,7 @@ class KoFiBridge extends BridgeAbstract
             'type' => 'text',
             'required' => true,
             'exampleValue' => 'walkero',
-        ]
+        ],
     ]];
 
     public function collectData(): void

@@ -12,7 +12,7 @@ class SoundCloudBridge extends BridgeAbstract
         'u' => [
             'name' => 'username',
             'exampleValue' => 'thekidlaroi',
-            'required' => true
+            'required' => true,
         ],
         't' => [
             'name' => 'Content',
@@ -24,9 +24,9 @@ class SoundCloudBridge extends BridgeAbstract
                 'Albums' => 'albums',
                 'Playlists' => 'playlists',
                 'Reposts' => 'reposts',
-                'Likes' => 'likes'
-            ]
-        ]
+                'Likes' => 'likes',
+            ],
+        ],
     ]];
 
     private string $apiUrl = 'https://api-v2.soundcloud.com/';

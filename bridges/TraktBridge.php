@@ -10,7 +10,7 @@ class TraktBridge extends BridgeAbstract
         [
             'username' => [
                 'name' => 'username',
-                'required' => true
+                'required' => true,
             ],
             'hide_shows' => [
                 'name' => 'Hide shows',
@@ -28,7 +28,7 @@ class TraktBridge extends BridgeAbstract
     {
         if (preg_match('/trakt\.tv\/users\/(.*?)\//', $url, $matches) > 0) {
             return [
-                'username' => $matches[1]
+                'username' => $matches[1],
             ];
         }
         return null;

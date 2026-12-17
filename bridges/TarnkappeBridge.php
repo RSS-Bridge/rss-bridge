@@ -22,8 +22,8 @@ class TarnkappeBridge extends FeedExpander
             'type' => 'number',
             'required' => false,
             'title' => 'Specify number of full articles to return',
-            'defaultValue' => 10
-        ]
+            'defaultValue' => 10,
+        ],
     ]];
     const LIMIT = 10;
 

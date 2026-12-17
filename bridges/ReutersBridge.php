@@ -16,7 +16,7 @@ class ReutersBridge extends BridgeAbstract
      */
     const ALLOWED_WIREITEM_TYPES = [
         'story',
-        'headlines'
+        'headlines',
     ];
 
     /**
@@ -24,7 +24,7 @@ class ReutersBridge extends BridgeAbstract
      */
     const ALLOWED_TEMPLATE_TYPES = [
         'story',
-        'headlines'
+        'headlines',
     ];
 
     const PARAMETERS = [
@@ -52,7 +52,7 @@ class ReutersBridge extends BridgeAbstract
                         'UK' => 'chan:61leiu7j',
                         'USA News' => 'us',
                         'The Great Reboot' => '/world/the-great-reboot',
-                        'Reuters Next' => '/world/reuters-next'
+                        'Reuters Next' => '/world/reuters-next',
                     ],
                     'Business' => [
                         'Business' => 'business',
@@ -112,10 +112,10 @@ class ReutersBridge extends BridgeAbstract
                         'Lifestyle' => 'life',
                         'Oddly Enough' => '/lifestyle/oddly-enough',
                         'Science' => 'science',
-                    ]
-                ]
-            ]
-        ]
+                    ],
+                ],
+            ],
+        ],
     ];
 
     const BACKWARD_COMPATIBILITY = [
@@ -140,7 +140,7 @@ class ReutersBridge extends BridgeAbstract
         'home/topnews',
         'chan:8ym8q8dl',
         'politics',
-        'wire'
+        'wire',
     ];
 
     public function collectData(): void
@@ -310,7 +310,7 @@ class ReutersBridge extends BridgeAbstract
 
                 if ($is_article_uid) {
                     $query = [
-                        'id' => $endpoint
+                        'id' => $endpoint,
                     ];
                 } else {
                     $query = [
@@ -334,7 +334,7 @@ class ReutersBridge extends BridgeAbstract
                 $query = [
                     'section_id' => $endpoint,
                     'size' => 30,
-                    'website' => 'reuters'
+                    'website' => 'reuters',
                 ];
 
                 if ($endpoint != '/home') {
@@ -369,7 +369,7 @@ class ReutersBridge extends BridgeAbstract
             'author' => '',
             'category' => '',
             'images' => '',
-            'published_at' => ''
+            'published_at' => '',
         ];
         // This will make another request to API to get full detail of article and author's name.
         $url = $this->getAPIURL($feed_uri, 'article', $is_article_uid);
@@ -383,7 +383,7 @@ class ReutersBridge extends BridgeAbstract
                 'author' => '',
                 'category' => '',
                 'images' => '',
-                'published_at' => ''
+                'published_at' => '',
             ];
         }
         $article_content = '';
@@ -421,7 +421,7 @@ class ReutersBridge extends BridgeAbstract
             'author' => $this->handleAuthorName($authorlist),
             'category' => $category,
             'images' => $this->handleImage($image_list),
-            'published_at' => $published_at
+            'published_at' => $published_at,
         ];
     }
 

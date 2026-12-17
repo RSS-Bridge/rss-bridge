@@ -56,7 +56,7 @@ class AnnasArchiveBridge extends BridgeAbstract
                     'png' => 'png',
                     'exe' => 'exe',
                     'ai' => 'ai',
-                ]
+                ],
             ],
             'lang' => [
                 'name' => 'Language',
@@ -163,7 +163,7 @@ class AnnasArchiveBridge extends BridgeAbstract
                     'Xhosa' => 'xh',
                     'Yiddish' => 'yi',
                     'Zulu' => 'zu',
-                ]
+                ],
             ],
             'content' => [
                 'name' => 'Type',
@@ -178,7 +178,7 @@ class AnnasArchiveBridge extends BridgeAbstract
                     'Magazine' => 'magazine',
                     'Standards document' => 'standards_document',
                     'Other' => 'other',
-                ]
+                ],
             ],
             'src' => [
                 'name' => 'Source',
@@ -196,9 +196,9 @@ class AnnasArchiveBridge extends BridgeAbstract
                     'Upload to AA' => 'upload',
                     'Z‑Library' => 'zlib',
                     'Z‑Library Chinese' => 'zlibzh',
-                ]
+                ],
             ],
-        ]
+        ],
     ];
 
     public function collectData(): void

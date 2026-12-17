@@ -13,7 +13,7 @@ class LegoIdeasBridge extends BridgeAbstract
                 'title' => 'The number of people that need to have supported a project at minimum.
 Once a project reaches 10,000 supporters, it gets reviewed by the lego experts.',
                 'type' => 'number',
-                'defaultValue' => 1000
+                'defaultValue' => 1000,
             ],
             'idea_phase' => [
                 'name' => 'Idea Phase',
@@ -27,9 +27,9 @@ Once a project reaches 10,000 supporters, it gets reviewed by the lego experts.'
                     'On Shelves' => 'idea_on_shelves',
                     'Expired Ideas' => 'idea_expired_ideas',
                 ],
-                'defaultValue' => 'idea_gathering_support'
-            ]
-        ]
+                'defaultValue' => 'idea_gathering_support',
+            ],
+        ],
     ];
 
     public function getURI(): string
@@ -46,11 +46,11 @@ Once a project reaches 10,000 supporters, it gets reviewed by the lego experts.'
     {
         $header = [
             'Content-Type: application/json',
-            'Accept: application/json'
+            'Accept: application/json',
         ];
         $opts = [
             CURLOPT_POST => 1,
-            CURLOPT_POSTFIELDS => $this->getHttpPostData()
+            CURLOPT_POSTFIELDS => $this->getHttpPostData(),
         ];
         $responseData = getContents($this->getHttpPostURI(), $header, $opts);
 

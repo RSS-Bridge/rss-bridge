@@ -26,7 +26,7 @@ class PicnobBridge extends BridgeAbstract
                                 'exampleValue' => 'beautifulday',
                                 'required' => true,
                         ],
-                ]
+                ],
         ];
 
         public function getURI()
@@ -85,7 +85,7 @@ class PicnobBridge extends BridgeAbstract
 {$moreContentNote}
 <p>{$description}<p>
 HTML,
-                        'uid' => $uid
+                        'uid' => $uid,
                     ];
                 }
             }

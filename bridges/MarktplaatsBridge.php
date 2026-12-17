@@ -111,7 +111,7 @@ class MarktplaatsBridge extends BridgeAbstract
                 'title' => 'Sub category has to be given by id as the list is too big to show here. 
                             Only use subcategories that belong to the main category. Both have to be correct',
             ],
-        ]
+        ],
     ];
     const CACHE_TIMEOUT = 900;
 

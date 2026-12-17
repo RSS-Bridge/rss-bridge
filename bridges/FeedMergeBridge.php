@@ -22,7 +22,7 @@ class FeedMergeBridge extends FeedExpander
                 'name' => 'Feed url',
                 'type' => 'text',
                 'required' => true,
-                'exampleValue' => 'https://lorem-rss.herokuapp.com/feed?unit=day'
+                'exampleValue' => 'https://lorem-rss.herokuapp.com/feed?unit=day',
             ],
             'feed_2' => ['name' => 'Feed url', 'type' => 'text'],
             'feed_3' => ['name' => 'Feed url', 'type' => 'text'],
@@ -39,7 +39,7 @@ class FeedMergeBridge extends FeedExpander
                 'name' => 'Exclude URL host when de-duplicating',
                 'type' => 'checkbox',
             ],
-        ]
+        ],
     ];
 
     /**

@@ -15,7 +15,7 @@ class GGDealsBridge extends BridgeAbstract
             'type' => 'text',
             'required' => true,
             'title' => 'Game slug from the gg.deals URL',
-            'exampleValue' => 'a-hat-in-time-ultimate-edition-nintendo-switch'
+            'exampleValue' => 'a-hat-in-time-ultimate-edition-nintendo-switch',
         ],
         'region' => [
             'name' => 'Region',
@@ -48,13 +48,13 @@ class GGDealsBridge extends BridgeAbstract
             'name' => 'Include keyshops',
             'type' => 'checkbox',
             'title' => 'Check to include prices from keyshops',
-            'defaultValue' => 'checked'
+            'defaultValue' => 'checked',
         ],
         'lowest' => [
             'name' => 'Only return lowest prices',
             'type' => 'checkbox',
             'title' => "Check to only show a price if it's the new lowest",
-            'defaultValue' => 'checked'
+            'defaultValue' => 'checked',
         ],
     ]];
 

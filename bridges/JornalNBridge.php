@@ -25,9 +25,9 @@ class JornalNBridge extends BridgeAbstract
                     'Política' => 'santa-maria-da-feira/politica',
                     'Opinião' => 'santa-maria-da-feira/opiniao',
                     'Sociedade' => 'santa-maria-da-feira/sociedade',
-                ]
-            ]
-        ]
+                ],
+            ],
+        ],
     ];
 
     const PT_MONTH_NAMES = [
@@ -97,7 +97,7 @@ class JornalNBridge extends BridgeAbstract
                 'title' => $article->find('.elementor-post__title > a', 0)->plaintext,
                 'uri' => $article->find('a', 0)->href,
                 'content' => $content,
-                'timestamp' => $timestamp
+                'timestamp' => $timestamp,
             ];
         }
     }

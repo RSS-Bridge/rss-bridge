@@ -28,7 +28,7 @@ class WawacityBridge extends BridgeAbstract
                     'Mobiles' => 'mobiles',
                     'Autres vidéos' => 'autres-videos',
                     'Divers' => 'divers',
-                ]
+                ],
             ],
             'sous_categorie' => [
                 'name' => 'Sous-catégorie',
@@ -42,8 +42,8 @@ class WawacityBridge extends BridgeAbstract
                     EOT,
                 'exampleValue' => 'series-vostfr',
                 'required' => false,
-            ]
-        ]
+            ],
+        ],
     ];
     const CACHE_TIMEOUT = 18000; // every 5h
 

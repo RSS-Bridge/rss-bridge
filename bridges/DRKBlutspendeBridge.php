@@ -33,8 +33,8 @@ class DRKBlutspendeBridge extends FeedExpander
                 'type' => 'number',
                 'required' => true,
                 'defaultValue' => 20,
-            ]
-        ]
+            ],
+        ],
     ];
 
     const OFFER_LOW_PRIORITIES = [
@@ -48,7 +48,7 @@ class DRKBlutspendeBridge extends FeedExpander
         'Terminreservierung',
         'Du möchtest das erste Mal Blut spenden?',
         'Spende-Check',
-        'Sie haben Fragen vor Ihrer Blutspende?'
+        'Sie haben Fragen vor Ihrer Blutspende?',
     ];
 
     const IMAGE_PRIORITIES = [

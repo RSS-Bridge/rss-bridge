@@ -21,8 +21,8 @@ class DAVPanoramaBridge extends BridgeAbstract
                 'title' => $h2->plaintext,
                 'uri' => 'https://www.alpenverein.de' . $a->href,
                 'enclosures' => [
-                    'https://www.alpenverein.de' . $a->find('img', 0)->src
-                ]
+                    'https://www.alpenverein.de' . $a->find('img', 0)->src,
+                ],
             ];
         }
     }

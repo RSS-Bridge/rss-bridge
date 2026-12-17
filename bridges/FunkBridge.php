@@ -13,14 +13,14 @@ class FunkBridge extends BridgeAbstract
                 'name' => 'Slug',
                 'type' => 'text',
                 'required' => true,
-                'exampleValue' => 'game-two-856'
+                'exampleValue' => 'game-two-856',
             ],
             'max' => [
                 'name' => 'Maximum',
                 'type' => 'number',
-                'defaultValue' => '-1'
-            ]
-        ]
+                'defaultValue' => '-1',
+            ],
+        ],
     ];
 
     public function collectData(): void
@@ -57,7 +57,7 @@ class FunkBridge extends BridgeAbstract
             'author' => str_replace('-' . $element['channelId'], '', $element['channelAlias']),
             'content' => $element['shortDescription'],
             'enclosures' => [
-                'https://www.funk.net/api/v4.0/thumbnails/' . $element['imageLandscape']
+                'https://www.funk.net/api/v4.0/thumbnails/' . $element['imageLandscape'],
             ],
             'uid' => $element['entityId'],
         ];
@@ -69,7 +69,7 @@ class FunkBridge extends BridgeAbstract
         if (preg_match($regex, $url, $urlMatches) > 0) {
             return [
                 'context' => 'Channel',
-                'channel' => $urlMatches[1]
+                'channel' => $urlMatches[1],
             ];
         }
         return null;

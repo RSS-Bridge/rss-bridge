@@ -16,7 +16,7 @@ class ManyVidsBridge extends BridgeAbstract
                 'exampleValue' => '678459/Aziani-Studios',
                 'title' => 'id/profile or url',
             ],
-        ]
+        ],
     ];
 
     private ?simple_html_dom $htmlDom = null;

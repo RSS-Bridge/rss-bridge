@@ -43,12 +43,12 @@ class MastodonBridge extends BridgeAbstract
         'norep' => [
             'name' => 'Without replies',
             'type' => 'checkbox',
-            'title' => 'Hide replies, as determined by relations (not mentions).'
+            'title' => 'Hide replies, as determined by relations (not mentions).',
         ],
         'noboost' => [
             'name' => 'Without boosts',
             'type' => 'checkbox',
-            'title' => 'Hide boosts. This will reduce loading time as RSS-Bridge fetches the boosted status from other federated instances.'
+            'title' => 'Hide boosts. This will reduce loading time as RSS-Bridge fetches the boosted status from other federated instances.',
         ],
         'signaturetype' => [
             'type' => 'list',
@@ -60,7 +60,7 @@ class MastodonBridge extends BridgeAbstract
                 'With Query (GoToSocial)' => 'query',
                 "Don't sign" => 'nosig',
             ],
-            'defaultValue' => 'noquery'
+            'defaultValue' => 'noquery',
         ],
     ]];
 
@@ -251,7 +251,7 @@ class MastodonBridge extends BridgeAbstract
             $resource = 'acct:' . $this->getUsername() . '@' . $this->getInstance();
             $webfingerUrl = 'https://' . $this->getInstance() . '/.well-known/webfinger?resource=' . $resource;
             $webfingerHeader = [
-                'Accept: application/jrd+json'
+                'Accept: application/jrd+json',
             ];
             $webfinger = json_decode(getContents($webfingerUrl, $webfingerHeader), true);
             foreach ($webfinger['links'] as $link) {
@@ -286,7 +286,7 @@ class MastodonBridge extends BridgeAbstract
         $headers = [
             'Accept: application/activity+json',
             'Host: ' . $matches[1],
-            'Date: ' . $date
+            'Date: ' . $date,
         ];
         $privateKey = $this->getOption('private_key');
         $keyId = $this->getOption('key_id');

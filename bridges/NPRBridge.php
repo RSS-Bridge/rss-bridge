@@ -157,8 +157,8 @@ class NPRBridge extends FeedExpander
                 'Books We Love' => '1251857292',
                 "NPR's Embedded: Supermajority " => '1254807812',
                 'Throughline: The Middle East Conflict' => '1255058395',
-            ]
-        ]
+            ],
+        ],
     ]];
 
     public function getIcon(): string

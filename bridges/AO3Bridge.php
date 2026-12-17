@@ -51,7 +51,7 @@ class AO3Bridge extends BridgeAbstract
                 // Example: latest chapters from A Better Past by LysSerris
                 'exampleValue' => '18181853',
             ],
-        ]
+        ],
     ];
     // AO3 asked us to identify as a bot rather than imitate a browser (#3188)
     private const HEADERS = [

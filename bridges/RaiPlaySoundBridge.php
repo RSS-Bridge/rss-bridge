@@ -14,10 +14,10 @@ class RaiPlaySoundBridge extends BridgeAbstract
         'name' => 'URL',
         'required' => true,
         'title' => 'Insert the URL to the page of a show.',
-        'exampleValue' => 'https://www.raiplaysound.it/programmi/ilfalso'
+        'exampleValue' => 'https://www.raiplaysound.it/programmi/ilfalso',
       ],
       'limit' => self::LIMIT,
-    ]
+    ],
     ];
 
     /**

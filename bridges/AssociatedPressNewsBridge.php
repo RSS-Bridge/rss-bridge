@@ -93,7 +93,7 @@ class AssociatedPressNewsBridge extends BridgeAbstract
                 'persistedQuery' => [
                     'version' => 1,
                     'sha256Hash' => self::PERSISTED_QUERY_HASH,
-                ]
+                ],
             ]),
         ]);
 

@@ -34,7 +34,7 @@ class ImgsedBridge extends BridgeAbstract
                 'type' => 'checkbox',
                 'title' => 'Show tagged post for this Instagram user',
             ],
-        ]
+        ],
     ];
     const TEST_DETECT_PARAMETERS = [
         'https://www.instagram.com/instagram/' => ['context' => 'Username', 'u' => 'instagram', 'post' => 'on', 'story' => 'on', 'tagged' => 'on'],
@@ -108,7 +108,7 @@ class ImgsedBridge extends BridgeAbstract
 <p><a href="{$download}">Download</a></p>
 <p><a href="{$instagramURL}">Display on Instagram</a></p>
 HTML,
-                'uid' => $uid
+                'uid' => $uid,
             ];
         }
     }
@@ -140,7 +140,7 @@ HTML,
     </a>
     <p><a href="{$download}">Download</a></p>
     HTML,
-                    'uid' => $uid
+                    'uid' => $uid,
                 ];
             }
         } catch (Exception) {
@@ -194,7 +194,7 @@ HTML,
 <p><a href="{$download}">Download</a></p>
 <p><a href="{$instagramURL}">Display on Instagram</a></p>
 HTML,
-                    'uid' => $uid
+                    'uid' => $uid,
                 ];
             }
         } catch (Exception) {

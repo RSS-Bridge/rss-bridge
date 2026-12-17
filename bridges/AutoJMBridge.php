@@ -13,9 +13,9 @@ class AutoJMBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => true,
                 'title' => "URL d'une recherche avec filtre de véhicules sans le http://www.autojm.fr/",
-                'exampleValue' => 'recherche?brands[]=PEUGEOT&ranges[]=PEUGEOT 308'
+                'exampleValue' => 'recherche?brands[]=PEUGEOT&ranges[]=PEUGEOT 308',
             ],
-        ]
+        ],
     ];
 
     const CACHE_TIMEOUT = 3600;
@@ -23,8 +23,8 @@ class AutoJMBridge extends BridgeAbstract
     const TEST_DETECT_PARAMETERS = [
         'https://www.autojm.fr/recherche?brands%5B%5D=PEUGEOT&ranges%5B%5D=PEUGEOT%20308'
             => ['url' => 'recherche?brands%5B%5D=PEUGEOT&ranges%5B%5D=PEUGEOT%20308',
-                'context' => 'Afficher les offres de véhicules disponible sur la recheche AutoJM'
-            ]
+                'context' => 'Afficher les offres de véhicules disponible sur la recheche AutoJM',
+            ],
     ];
 
     public function getIcon(): string
@@ -59,7 +59,7 @@ class AutoJMBridge extends BridgeAbstract
 
         // Set the header 'X-Requested-With' like the website does it
         $header = [
-            'X-Requested-With: XMLHttpRequest'
+            'X-Requested-With: XMLHttpRequest',
         ];
 
         // Get the JSON content of the form

@@ -46,9 +46,9 @@ class OMonlineBridge extends BridgeAbstract
                 'Nachbarschaft' => [
                     'Nachbarschaft' => 'nachbarschaft',
                 ],
-            ]
+            ],
         ],
-    ]
+    ],
     ];
 
     public function collectData(): void

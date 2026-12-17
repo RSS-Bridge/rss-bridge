@@ -20,9 +20,9 @@ class VideoCardzBridge extends BridgeAbstract
                     'Press Releases' => 'sections/press-releases',
                     'Preview Roundup' => 'sections/review-roundup',
                     'Rumour' => 'sections/rumor',
-                ]
-            ]
-        ]
+                ],
+            ],
+        ],
     ];
 
     public function getIcon(): string

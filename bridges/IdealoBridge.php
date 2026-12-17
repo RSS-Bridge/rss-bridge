@@ -12,27 +12,27 @@ class IdealoBridge extends BridgeAbstract
             'Link' => [
                 'name'          => 'idealo.de / idealo.fr / idealo.es Link to productpage',
                 'required'      => true,
-                'exampleValue'  => 'https://www.idealo.de/preisvergleich/OffersOfProduct/202007367_-s7-pro-ultra-roborock.html'
+                'exampleValue'  => 'https://www.idealo.de/preisvergleich/OffersOfProduct/202007367_-s7-pro-ultra-roborock.html',
             ],
             'ExcludeNew' => [
                 'name' => 'Priceupdate: Do not track new items',
                 'type' => 'checkbox',
-                'value' => 'c'
+                'value' => 'c',
             ],
             'ExcludeUsed' => [
                 'name' => 'Priceupdate: Do not track used items',
                 'type' => 'checkbox',
-                'value' => 'uc'
+                'value' => 'uc',
             ],
             'MaxPriceNew' => [
                 'name'          => 'Pricealarm: Maximum price for new Product',
-                'type'          => 'number'
+                'type'          => 'number',
             ],
             'MaxPriceUsed' => [
                 'name'          => 'Pricealarm: Maximum price for used Product',
-                'type'          => 'number'
+                'type'          => 'number',
             ],
-        ]
+        ],
     ];
 
     /**
@@ -41,7 +41,7 @@ class IdealoBridge extends BridgeAbstract
     private array $headers = [
         'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:139.0) Gecko/20100101 Firefox/139.0',
         'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
-        'Accept-Language: fr-FR,fr;q=0.8,en-US;q=0.5,en;q=0.3'
+        'Accept-Language: fr-FR,fr;q=0.8,en-US;q=0.5,en;q=0.3',
     ];
     /**
      * @var array<int|string>
@@ -49,7 +49,7 @@ class IdealoBridge extends BridgeAbstract
     private array $options = [
         CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
         CURLOPT_TRANSFER_ENCODING => 1,
-        CURLOPT_ACCEPT_ENCODING => 'gzip, deflate, br'
+        CURLOPT_ACCEPT_ENCODING => 'gzip, deflate, br',
     ];
 
     public function getIcon(): string
@@ -227,7 +227,7 @@ class IdealoBridge extends BridgeAbstract
                         'title'     => $title,
                         'uri'       => $link,
                         'content'   => $content,
-                        'uid'       => md5($title)
+                        'uid'       => md5($title),
                     ];
                     $this->items[] = $item;
                 }
@@ -241,7 +241,7 @@ class IdealoBridge extends BridgeAbstract
                         'title'     => $title,
                         'uri'       => $link,
                         'content'   => $content,
-                        'uid'       => md5($title)
+                        'uid'       => md5($title),
                     ];
                     $this->items[] = $item;
                 }
@@ -271,7 +271,7 @@ class IdealoBridge extends BridgeAbstract
                         'title'     => $title,
                         'uri'       => $link,
                         'content'   => $content,
-                        'uid'       => md5($title)
+                        'uid'       => md5($title),
                     ];
                     $this->items[] = $item;
                 }

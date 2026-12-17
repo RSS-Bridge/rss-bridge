@@ -13,15 +13,15 @@ class GoogleScholarBridge extends BridgeAbstract
             'userId' => [
                 'name' => 'User ID',
                 'exampleValue' => 'qc6CJjYAAAAJ',
-                'required' => true
-            ]
+                'required' => true,
+            ],
         ],
         'query' => [
             'q' => [
                 'name' => 'Search Query',
                 'title' => 'Search Query',
                 'required' => true,
-                'exampleValue' => 'machine learning'
+                'exampleValue' => 'machine learning',
             ],
             'cites' => [
                 'name' => 'Cites',
@@ -30,35 +30,35 @@ class GoogleScholarBridge extends BridgeAbstract
                 'exampleValue' => '1275980731835430123',
                 'title' => 'Parameter defines unique ID for an article to trigger Cited By searches. Usage of cites
                 will bring up a list of citing documents in Google Scholar. Example value: cites=1275980731835430123.
-                Usage of cites and q parameters triggers search within citing articles.'
+                Usage of cites and q parameters triggers search within citing articles.',
             ],
             'language' => [
                 'name' => 'Language',
                 'required' => false,
                 'default' => '',
                 'exampleValue' => 'en',
-                'title' => 'Parameter defines the language to use for the Google Scholar search. '
+                'title' => 'Parameter defines the language to use for the Google Scholar search. ',
             ],
             'minCitations' => [
                 'name' => 'Minimum Citations',
                 'required' => false,
                 'type' => 'number',
                 'default' => '0',
-                'title' => 'Parameter defines the minimum number of citations in order for the results to be included.'
+                'title' => 'Parameter defines the minimum number of citations in order for the results to be included.',
             ],
             'sinceYear' => [
                 'name' => 'Since Year',
                 'required' => false,
                 'type' => 'number',
                 'default' => '0',
-                'title' => 'Parameter defines the year from which you want the results to be included.'
+                'title' => 'Parameter defines the year from which you want the results to be included.',
             ],
             'untilYear' => [
                 'name' => 'Until Year',
                 'required' => false,
                 'type' => 'number',
                 'default' => '0',
-                'title' => 'Parameter defines the year until which you want the results to be included.'
+                'title' => 'Parameter defines the year until which you want the results to be included.',
             ],
             'sortBy' => [
                 'name' => 'Sort By Date',
@@ -92,8 +92,8 @@ class GoogleScholarBridge extends BridgeAbstract
                 'type' => 'number',
                 'default' => 10,
                 'exampleValue' => 10,
-                'title' => 'Number of results to return'
-            ]
+                'title' => 'Number of results to return',
+            ],
         ],
     ];
 
@@ -213,7 +213,7 @@ class GoogleScholarBridge extends BridgeAbstract
                         'uri' => $articleUrl,
                         'timestamp' => strtotime($articleDate),
                         'author' => $articleAuthor,
-                        'content' => $articleAbstract
+                        'content' => $articleAbstract,
                     ];
 
                     switch ($this->queriedContext) {

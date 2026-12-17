@@ -14,9 +14,9 @@ class SteamGroupAnnouncementsBridge extends FeedExpander
             'g' => [
                 'name' => 'Group name',
                 'exampleValue' => 'freegamesfinders',
-                'required' => true
-            ]
-        ]
+                'required' => true,
+            ],
+        ],
     ];
 
     public function collectData(): void

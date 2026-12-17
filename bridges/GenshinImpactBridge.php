@@ -29,14 +29,14 @@ class GenshinImpactBridge extends BridgeAbstract
                     'Latest (all)' => 395,
                     'Info' => 396,
                     'Updates' => 397,
-                    'Events' => 398
+                    'Events' => 398,
                 ],
-                'defaultValue' => self::CATEGORY_DEFAULT
+                'defaultValue' => self::CATEGORY_DEFAULT,
             ],
             'limit' => [
                 'name' => 'Limit',
                 'type' => 'number',
-                'defaultValue' => self::LIMIT_DEFAULT
+                'defaultValue' => self::LIMIT_DEFAULT,
             ],
             'language' => [
                 'name' => 'Language',
@@ -53,11 +53,11 @@ class GenshinImpactBridge extends BridgeAbstract
                     'Russian' => 'ru-ru',
                     'Spanish' => 'es-es',
                     'Thai' => 'th-th',
-                    'Vietnamese' => 'vi-vn'
+                    'Vietnamese' => 'vi-vn',
                 ],
-                'defaultValue' => self::LANGUAGE_DEFAULT
-            ]
-        ]
+                'defaultValue' => self::LANGUAGE_DEFAULT,
+            ],
+        ],
     ];
 
     public function collectData(): void

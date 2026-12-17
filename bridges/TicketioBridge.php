@@ -14,9 +14,9 @@ class TicketioBridge extends BridgeAbstract
             'Link' => [
                 'name'          => 'Link to Ticketpage',
                 'required'      => true,
-                'exampleValue'  => 'https://LOCATION.ticket.io'
-            ]
-        ]
+                'exampleValue'  => 'https://LOCATION.ticket.io',
+            ],
+        ],
     ];
 
     public function collectData(): void

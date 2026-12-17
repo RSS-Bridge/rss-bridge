@@ -79,7 +79,7 @@ final class BridgeCardTest extends TestCase
         // test escaping
         $this->assertSame('<input type="text" value="&lt;h1&gt;" />', html_input([
             'type'  => 'text',
-            'value' => '<h1>'
+            'value' => '<h1>',
         ]));
 
         // test option

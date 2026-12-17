@@ -14,7 +14,7 @@ class TorrentGalaxyBridge extends BridgeAbstract
                 'name' => 'search',
                 'required' => true,
                 'exampleValue' => 'simpsons',
-                'title' => 'Type your query'
+                'title' => 'Type your query',
             ],
             'lang' => [
                 'name' => 'language',
@@ -45,10 +45,10 @@ class TorrentGalaxyBridge extends BridgeAbstract
                     'Urdu' => '20',
                     'Arabic' => '21',
                     'Swedish' => '22',
-                    'Romanian' => '23'
-                ]
-            ]
-        ]
+                    'Romanian' => '23',
+                ],
+            ],
+        ],
     ];
 
     public function collectData(): void

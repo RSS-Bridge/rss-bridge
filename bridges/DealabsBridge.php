@@ -14,7 +14,7 @@ class DealabsBridge extends PepperBridgeAbstract
                 'name' => 'Mot(s) clé(s)',
                 'type' => 'text',
                 'exampleValue' => 'lampe',
-                'required' => true
+                'required' => true,
             ],
             'hide_expired' => [
                 'name' => 'Masquer les éléments expirés',
@@ -29,13 +29,13 @@ class DealabsBridge extends PepperBridgeAbstract
                 'name' => 'Prix minimum',
                 'type' => 'text',
                 'title' => 'Prix mnimum en euros',
-                'required' => false
+                'required' => false,
             ],
             'priceTo' => [
                 'name' => 'Prix maximum',
                 'type' => 'text',
                 'title' => 'Prix maximum en euros',
-                'required' => false
+                'required' => false,
             ],
         ],
 
@@ -67,8 +67,8 @@ Il faut alors saisir :
                 'values' => [
                     'Du deal le plus Hot au moins Hot' => '-hot',
                     'Du deal le plus récent au plus ancien' => '-nouveaux',
-                ]
-            ]
+                ],
+            ],
         ],
         'Surveillance Discussion' => [
             'url' => [
@@ -84,10 +84,10 @@ Il faut alors saisir :
                 'type' => 'checkbox',
                 'title' => "Exclure les commentaires ne contenant pas d'URL dans le flux",
                 'defaultValue' => false,
-                ]
+                ],
 
 
-            ]
+            ],
 
     ];
 

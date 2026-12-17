@@ -20,19 +20,19 @@ class NationalGeographicBridge extends BridgeAbstract
                 'type' => 'list',
                 'values' => [
                     self::TOPIC_MAGAZINE => 'magazine',
-                    self::TOPIC_LATEST_STORIES => 'latest-stories'
+                    self::TOPIC_LATEST_STORIES => 'latest-stories',
                 ],
                 'title' => 'Select your topic',
-                'defaultValue' => 'Magazine'
-            ]
+                'defaultValue' => 'Magazine',
+            ],
         ],
         'global' => [
             self::PARAMETER_FULL_ARTICLE => [
                 'name' => 'Full Article',
                 'type' => 'checkbox',
-                'title' => 'Enable to load full articles and other infos (takes longer)'
-            ]
-        ]
+                'title' => 'Enable to load full articles and other infos (takes longer)',
+            ],
+        ],
     ];
 
     private int|string|false $topicName = '';
@@ -40,7 +40,7 @@ class NationalGeographicBridge extends BridgeAbstract
 			RvcGljL2xhdGVzdC1zdG9yaWVzIiwicG9ydGZvbGlvIjoibmF0Z2VvIiwicXVlcn
 			lUeXBlIjoiTE9DQVRPUiJ9LCJtb2R1bGVJZCI6bnVsbH0';
     const LATEST_STORIES_ID = [
-        '1df278bb-0e3d-4a67-a0ce-8fae48392822-f2-m1'
+        '1df278bb-0e3d-4a67-a0ce-8fae48392822-f2-m1',
     ];
     const MAGAZINE_ID = [
         '94d87d74-f41a-4a32-9acd-b591ba2df288-f2-m1',
@@ -372,7 +372,7 @@ EOD;
         return [
             'content' => $content,
             'published_date' => $published_date,
-            'authors' => $authors_name
+            'authors' => $authors_name,
         ];
     }
 }

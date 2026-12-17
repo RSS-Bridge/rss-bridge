@@ -27,14 +27,14 @@ class NurembergerNachrichtenBridge extends BridgeAbstract
                 'Pegnitz' => 'pegnitz',
                 'Roth' => 'roth',
                 'Schwabach' => 'schwabach',
-                'Weißenburg' => 'weissenburg'
-            ]
+                'Weißenburg' => 'weissenburg',
+            ],
         ],
         'hideNNPlus' => [
             'name' => 'Hide NN+ articles',
             'type' => 'checkbox',
             'exampleValue' => 'unchecked',
-            'title' => 'Hide all paywall articles on NN'
+            'title' => 'Hide all paywall articles on NN',
         ],
     ]];
 

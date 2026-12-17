@@ -19,9 +19,9 @@ class ScientificAmericanBridge extends FeedExpander
             'addContents' => [
                 'name' => 'Also fetch contents for articles',
                 'type' => 'checkbox',
-                'defaultValue' => 'checked'
-            ]
-        ]
+                'defaultValue' => 'checked',
+            ],
+        ],
     ];
 
     const FEED = 'http://rss.sciam.com/ScientificAmerican-Global';
@@ -32,7 +32,7 @@ class ScientificAmericanBridge extends FeedExpander
         $this->collectIssues();
         $items = [
             ...$this->collectFeed(),
-            ...$this->collectIssues()
+            ...$this->collectIssues(),
         ];
 
         $saved = [];
@@ -106,7 +106,7 @@ class ScientificAmericanBridge extends FeedExpander
                     'uri' => $link,
                     'title' => $title->plaintext,
                     'uid' => $link,
-                    'content' => ''
+                    'content' => '',
                 ];
             }
         }

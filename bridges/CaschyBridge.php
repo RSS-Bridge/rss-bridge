@@ -13,16 +13,16 @@ class CaschyBridge extends FeedExpander
             'type' => 'list',
             'values' => [
                 'Alle News'
-                => 'https://stadt-bremerhaven.de/feed/'
-            ]
+                => 'https://stadt-bremerhaven.de/feed/',
+            ],
         ],
         'limit' => [
             'name' => 'Limit',
             'type' => 'number',
             'required' => false,
             'title' => 'Specify number of full articles to return',
-            'defaultValue' => 5
-        ]
+            'defaultValue' => 5,
+        ],
     ]];
     const LIMIT = 5;
 

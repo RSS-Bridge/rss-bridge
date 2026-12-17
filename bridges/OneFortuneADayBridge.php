@@ -36,12 +36,12 @@ class OneFortuneADayBridge extends BridgeAbstract
                 '22:00' => 22,
                 '23:00' => 23,
             ],
-            'defaultValue' => 5
+            'defaultValue' => 5,
         ],
         'lucky' => [
             'name' => 'Lucky number (optional)',
-            'type' => 'text'
-        ]
+            'type' => 'text',
+        ],
     ]];
 
     const LIMIT_ITEMS = 7;

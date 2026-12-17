@@ -27,7 +27,7 @@ class RumbleBridge extends BridgeAbstract
                     'User (All)' => 'user',
                 ],
             ],
-        ]
+        ],
     ];
 
     public function collectData(): void

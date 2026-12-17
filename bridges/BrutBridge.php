@@ -34,8 +34,8 @@ class BrutBridge extends BridgeAbstract
                         'Mexico' => 'mx',
                 ],
                 'defaultValue' => 'us',
-            ]
-        ]
+            ],
+        ],
     ];
 
     public function collectData(): void

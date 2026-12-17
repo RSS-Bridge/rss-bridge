@@ -49,7 +49,7 @@ class FlaschenpostBridge extends BridgeAbstract
                 'name' => 'Haushalt',
                 'type' => 'checkbox',
             ],
-        ]
+        ],
     ];
 
     public function collectData(): void

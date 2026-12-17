@@ -17,7 +17,7 @@ class NautilusBridge extends FeedExpander
                 'type' => 'number',
                 'exampleValue' => 10,
                 'defaultValue' => 10,
-                'title' => 'Maximum number of returned feed items. Default 10'
+                'title' => 'Maximum number of returned feed items. Default 10',
             ],
             'topic' => [
                 'name' => 'Topics and Channels',
@@ -72,9 +72,9 @@ class NautilusBridge extends FeedExpander
                     'Channel: The Porthole' => 'channel/the-porthole',
                     'Channel: The Reality Issue' => 'channel/reality',
                     'Channel: The Rebel Issue' => 'channel/rebel',
-                    'Channel: Women in Science & Engineering' => 'channel/wise'
-                ]
-            ]
+                    'Channel: Women in Science & Engineering' => 'channel/wise',
+                ],
+            ],
         ],
     ];
 

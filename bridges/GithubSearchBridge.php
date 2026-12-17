@@ -13,8 +13,8 @@ class GithubSearchBridge extends BridgeAbstract
             'type' => 'text',
             'required' => true,
             'exampleValue' => 'rss-bridge',
-            'name' => 'Search query'
-        ]
+            'name' => 'Search query',
+        ],
     ]];
 
     public function collectData(): void

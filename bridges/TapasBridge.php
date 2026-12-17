@@ -25,7 +25,7 @@ class TapasBridge extends FeedExpander
 //                'type' => 'checkbox',
 //                'title' => 'If you have trouble with feed getting, try this option.',
 //            ],
-        ]
+        ],
     ];
 
     protected $id;

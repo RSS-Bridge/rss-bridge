@@ -18,9 +18,9 @@ class FirefoxReleaseNotesBridge extends BridgeAbstract
                     'Nightly' => 'nightly',
                     'Android' => 'android',
                     'iOS' => 'ios',
-                ]
-            ]
-        ]
+                ],
+            ],
+        ],
     ];
 
     public function getName(): string

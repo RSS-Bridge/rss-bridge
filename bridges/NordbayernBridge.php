@@ -33,65 +33,65 @@ class NordbayernBridge extends BridgeAbstract
                     'Regensburg' => 'regensburg',
                     'Roth' => 'roth',
                     'Schwabach' => 'schwabach',
-                    'Weißenburg-Gunzenhausen' => 'weissenburg-gunzenhausen'
-                ]
+                    'Weißenburg-Gunzenhausen' => 'weissenburg-gunzenhausen',
+                ],
             ],
             'hideGenussShopping' => [
                 'name' => 'Hide Genuss & Shopping',
                 'type' => 'checkbox',
                 'exampleValue' => 'unchecked',
-                'title' => 'Hide articles categorized as Genuss & Shopping'
+                'title' => 'Hide articles categorized as Genuss & Shopping',
             ],
             'hideSport' => [
                 'name' => 'Hide Sport',
                 'type' => 'checkbox',
                 'exampleValue' => 'unchecked',
-                'title' => 'Hide articles categorized as Sport'
+                'title' => 'Hide articles categorized as Sport',
             ],
             'hidePromiesTrends' => [
                 'name' => 'Hide Promies & Trends',
                 'type' => 'checkbox',
                 'exampleValue' => 'unchecked',
-                'title' => 'Hide articles categorized as Promies & Trends'
+                'title' => 'Hide articles categorized as Promies & Trends',
             ],
             'hideService' => [
                 'name' => 'Hide Service',
                 'type' => 'checkbox',
                 'exampleValue' => 'unchecked',
-                'title' => 'Hide articles categorized as Service'
+                'title' => 'Hide articles categorized as Service',
             ],
             'hideFranken' => [
                 'name' => 'Hide Franken',
                 'type' => 'checkbox',
                 'exampleValue' => 'unchecked',
-                'title' => 'Hide articles categorized as Franken'
+                'title' => 'Hide articles categorized as Franken',
             ],
             'hideBayern' => [
                 'name' => 'Hide Bayern',
                 'type' => 'checkbox',
                 'exampleValue' => 'unchecked',
-                'title' => 'Hide articles categorized as Bayern'
+                'title' => 'Hide articles categorized as Bayern',
             ],
             'hidePanorama' => [
                 'name' => 'Hide Panorama',
                 'type' => 'checkbox',
                 'exampleValue' => 'unchecked',
-                'title' => 'Hide articles categorized as Panorama'
+                'title' => 'Hide articles categorized as Panorama',
             ],
             'hidePolizeiberichte' => [
                 'name' => 'Hide Polizeiberichte',
                 'type' => 'checkbox',
                 'exampleValue' => 'unchecked',
-                'title' => 'Hide articles categorized as Polizeiberichte'
+                'title' => 'Hide articles categorized as Polizeiberichte',
             ],
             'hideNN' => [
                 'name' => 'Hide Nürnberger Nachrichten',
                 'type' => 'checkbox',
                 'exampleValue' => 'checked',
                 'defaultValue' => 'checked',
-                'title' => 'Hide articles hosted on www.nn.de'
-            ]
-        ]
+                'title' => 'Hide articles hosted on www.nn.de',
+            ],
+        ],
     ];
 
     public function setInput(array $input): void

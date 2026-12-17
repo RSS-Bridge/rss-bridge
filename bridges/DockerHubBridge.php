@@ -25,7 +25,7 @@ class DockerHubBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => false,
                 'exampleValue' => 'latest',
-            ]
+            ],
         ],
         'Official Image' => [
             'repo' => [
@@ -39,8 +39,8 @@ class DockerHubBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => false,
                 'exampleValue' => 'alpine3.17',
-            ]
-        ]
+            ],
+        ],
     ];
 
     const CACHE_TIMEOUT = 3600; // 1 hour

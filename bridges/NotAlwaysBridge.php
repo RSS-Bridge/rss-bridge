@@ -23,9 +23,9 @@ class NotAlwaysBridge extends BridgeAbstract
                                 'Healthy' => 'healthy',
                                 'Legal' => 'legal',
                                 'Friendly' => 'friendly',
-                                'Unfiltered' => 'unfiltered'
-                        ]
-                ]
+                                'Unfiltered' => 'unfiltered',
+                        ],
+                ],
         ]];
 
     public function getIcon(): string

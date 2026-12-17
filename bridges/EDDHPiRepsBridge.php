@@ -21,7 +21,7 @@ class EDDHPiRepsBridge extends BridgeAbstract
                 'title' => $this->formatItemTitle($texts),
                 'uri' => $this->formatItemUri($uri),
                 'author' => $this->formatItemAuthor($texts),
-                'content' => $this->formatItemContent($texts)
+                'content' => $this->formatItemContent($texts),
             ];
         }
     }

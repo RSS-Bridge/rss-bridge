@@ -58,7 +58,7 @@ class AllocineFRSortiesBridge extends BridgeAbstract
                     'septembre' => 'sep',
                     'octobre' => 'oct',
                     'novembre' => 'nov',
-                    'décembre' => 'dec'
+                    'décembre' => 'dec',
                 ]
             )
         );

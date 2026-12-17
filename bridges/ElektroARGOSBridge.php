@@ -19,7 +19,7 @@ class ElektroARGOSBridge extends BridgeAbstract
     const PARAMETERS = [
         'News and articles' => [],
         'Events' => [],
-        'Topics and Promos' => []
+        'Topics and Promos' => [],
     ];
 
     /**

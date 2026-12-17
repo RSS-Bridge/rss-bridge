@@ -13,16 +13,16 @@ class IPBBridge extends FeedExpander
                 'type' => 'text',
                 'required' => true,
                 'title' => 'Insert forum, subforum or topic URI',
-                'exampleValue' => 'https://invisioncommunity.com/forums/forum/499-feedback-and-ideas/'
+                'exampleValue' => 'https://invisioncommunity.com/forums/forum/499-feedback-and-ideas/',
             ],
             'limit' => [
                 'name' => 'Limit',
                 'type' => 'number',
                 'required' => false,
                 'title' => 'Specifies the number of items to return on each request (-1: all)',
-                'defaultValue' => 10
-            ]
-        ]
+                'defaultValue' => 10,
+            ],
+        ],
     ];
     const CACHE_TIMEOUT = 3600;
 

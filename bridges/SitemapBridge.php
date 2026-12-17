@@ -15,13 +15,13 @@ class SitemapBridge extends CssSelectorBridge
                     The URL specified here determines the feed title and URL.
                     EOT,
                 'exampleValue' => 'https://example.com/blog/',
-                'required' => true
+                'required' => true,
             ],
             'url_pattern' => [
                 'name' => 'Pattern for site URLs to take in feed',
                 'title' => 'Select items by applying a regular expression on their URL',
                 'exampleValue' => 'https://example.com/article/.*',
-                'required' => true
+                'required' => true,
             ],
             'content_selector' => [
                 'name' => 'Selector for each article content',
@@ -30,7 +30,7 @@ class SitemapBridge extends CssSelectorBridge
                     Everything inside that element becomes feed item content.
                     EOT,
                 'exampleValue' => 'article.content',
-                'required' => true
+                'required' => true,
             ],
             'content_cleanup' => [
                 'name' => '[Optional] Content cleanup: List of items to remove',
@@ -63,8 +63,8 @@ class SitemapBridge extends CssSelectorBridge
                 'title' => 'Insert article main image on top of article contents.',
                 'type' => 'checkbox',
             ],
-            'limit' => self::LIMIT
-        ]
+            'limit' => self::LIMIT,
+        ],
     ];
 
     public function collectData(): void

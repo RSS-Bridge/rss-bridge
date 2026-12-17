@@ -39,12 +39,12 @@ class GlassdoorBridge extends BridgeAbstract
                     self::BLOG_TYPE_COMPANIES_HIRING    => 'blog/companies-hiring/',
                     self::BLOG_TYPE_CAREER_ADVICE       => 'blog/career-advice/',
                     self::BLOG_TYPE_INTERVIEWS          => 'blog/interviews/',
-                ]
+                ],
             ],
             self::PARAM_BLOG_FULL => [
                 'name' => 'Full article',
                 'type' => 'checkbox',
-                'title' => 'Enable to return the full article for each post'
+                'title' => 'Enable to return the full article for each post',
             ],
         ],
         self::CONTEXT_REVIEW => [
@@ -53,17 +53,17 @@ class GlassdoorBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => true,
                 'title' => 'Paste the company review page URL here!',
-                'exampleValue' => 'https://www.glassdoor.com/Reviews/GitHub-Reviews-E671945.htm'
-            ]
+                'exampleValue' => 'https://www.glassdoor.com/Reviews/GitHub-Reviews-E671945.htm',
+            ],
         ],
         self::CONTEXT_GLOBAL => [
             self::PARAM_LIMIT => [
                 'name' => 'Limit',
                 'type' => 'number',
                 'defaultValue' => -1,
-                'title' => 'Specifies the maximum number of items to return (default: All)'
-            ]
-        ]
+                'title' => 'Specifies the maximum number of items to return (default: All)',
+            ],
+        ],
     ];
 
     public function getURI()
@@ -185,7 +185,7 @@ class GlassdoorBridge extends BridgeAbstract
             'de-CH' => 'Bewertungen',
             'fr-CH' => 'Avis',
             'en-GB' => 'Reviews',
-            'en'    => 'Reviews'
+            'en'    => 'Reviews',
         ];
 
         if (!in_array($parts[1], $allowed_strings, true)) {

@@ -18,7 +18,7 @@ class YorushikaBridge extends BridgeAbstract
                     '한국어' => 'ko',
                     '中文(繁體字)' => 'zh-tw',
                     '中文(簡体字)' => 'zh-cn',
-                ]
+                ],
             ],
         ],
         'All categories' => [
@@ -36,7 +36,7 @@ class YorushikaBridge extends BridgeAbstract
                 'name' => 'n-buna',
                 'type' => 'checkbox',
             ],
-        ]
+        ],
     ];
 
     public function collectData(): void

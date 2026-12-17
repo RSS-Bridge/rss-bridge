@@ -44,7 +44,7 @@ class NextInkBridge extends FeedExpander
             'values' => [
                 'No filter' => '0',
                 'Hide Premium' => '1',
-                'Only Premium' => '2'
+                'Only Premium' => '2',
             ],
             'title' => 'Note: "Flux Gratuit" already excludes Premium articles.',
         ],
@@ -54,7 +54,7 @@ class NextInkBridge extends FeedExpander
             'values' => [
                 'No filter' => '0',
                 'Hide Brief' => '1',
-                'Only Brief' => '2'
+                'Only Brief' => '2',
             ],
             'title' => 'Note: "Publications" has only one #LeBrief entry each day.',
         ],

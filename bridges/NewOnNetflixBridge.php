@@ -17,7 +17,7 @@ class NewOnNetflixBridge extends BridgeAbstract
                 'United States' => 'usa',
             ],
             'defaultValue' => 'uk',
-        ]
+        ],
     ]];
     const CACHE_TIMEOUT = 3600 * 24;
 

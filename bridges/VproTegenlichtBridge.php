@@ -32,7 +32,7 @@ class VproTegenlichtBridge extends BridgeAbstract
                 'author' => $author,
                 'title' => $title,
                 'timestamp' => $timestamp,
-                'content' => $content
+                'content' => $content,
             ];
 
             $this->items[] = $item;

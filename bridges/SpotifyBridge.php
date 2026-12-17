@@ -12,26 +12,26 @@ class SpotifyBridge extends BridgeAbstract
             'clientid' => [
                 'name' => 'Client ID',
                 'type' => 'text',
-                'required' => true
+                'required' => true,
             ],
             'clientsecret' => [
                 'name' => 'Client secret',
                 'type' => 'text',
-                'required' => true
+                'required' => true,
             ],
             'country' => [
                 'name' => 'Country/Market',
                 'type' => 'text',
                 'required' => false,
                 'exampleValue' => 'US',
-                'defaultValue' => 'US'
+                'defaultValue' => 'US',
             ],
             'limit' => [
                 'name' => 'Limit',
                 'type' => 'number',
                 'required' => false,
                 'exampleValue' => 10,
-                'defaultValue' => 10
+                'defaultValue' => 10,
             ],
             'spotifyuri' => [
                 'name' => 'Spotify URIs',
@@ -47,33 +47,33 @@ class SpotifyBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => false,
                 'exampleValue' => 'album,single,appears_on,compilation',
-                'defaultValue' => 'album,single'
-            ]
+                'defaultValue' => 'album,single',
+            ],
         ],
         'By Spotify Search' => [
             'clientid' => [
                 'name' => 'Client ID',
                 'type' => 'text',
-                'required' => true
+                'required' => true,
             ],
             'clientsecret' => [
                 'name' => 'Client secret',
                 'type' => 'text',
-                'required' => true
+                'required' => true,
             ],
             'market' => [
                 'name' => 'Market',
                 'type' => 'text',
                 'required' => false,
                 'exampleValue' => 'US',
-                'defaultValue' => 'US'
+                'defaultValue' => 'US',
             ],
             'limit' => [
                 'name' => 'Limit',
                 'type' => 'number',
                 'required' => false,
                 'exampleValue' => 10,
-                'defaultValue' => 10
+                'defaultValue' => 10,
             ],
             'query' => [
                 'name' => 'Search query',
@@ -86,8 +86,8 @@ class SpotifyBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => true,
                 'exampleValue' => 'album,episode',
-                'defaultValue' => 'album,episode'
-            ]
+                'defaultValue' => 'album,episode',
+            ],
         ],
     ];
 

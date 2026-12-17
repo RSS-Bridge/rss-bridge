@@ -14,13 +14,13 @@ class VkBridge extends BridgeAbstract
             'u' => [
                 'name' => 'Group or user name',
                 'exampleValue' => 'elonmusk_tech',
-                'required' => true
+                'required' => true,
             ],
             'hide_reposts' => [
                 'name' => 'Hide reposts',
                 'type' => 'checkbox',
-            ]
-        ]
+            ],
+        ],
     ];
     const TEST_DETECT_PARAMETERS = [
         'https://vk.com/id1' => ['u' => 'id1'],

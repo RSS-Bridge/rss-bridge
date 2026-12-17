@@ -22,7 +22,7 @@ class GettrBridge extends BridgeAbstract
                 'defaultValue' => 5,
                 'required' => true,
             ],
-        ]
+        ],
     ];
 
     public function collectData(): void

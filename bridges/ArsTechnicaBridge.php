@@ -23,8 +23,8 @@ class ArsTechnicaBridge extends FeedExpander
                     'Staff Blogs' => 'staff-blogs',
                     'Tech Policy' => 'tech-policy',
                     'Tech' => 'gadgets',
-                    ]
-            ]
+                    ],
+            ],
     ]];
 
     public function collectData(): void

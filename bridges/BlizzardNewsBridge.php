@@ -25,12 +25,12 @@ class BlizzardNewsBridge extends BridgeAbstract
                     'Português (AL)' => 'pt-br',
                     'Русский' => 'ru-ru',
                     'ภาษาไทย' => 'th-th',
-                    '繁體中文' => 'zh-tw'
+                    '繁體中文' => 'zh-tw',
                 ],
                 'defaultValue' => 'en-us',
-                'title' => 'Select your language'
-            ]
-        ]
+                'title' => 'Select your language',
+            ],
+        ],
     ];
     const CACHE_TIMEOUT = 3600;
 
@@ -49,7 +49,7 @@ class BlizzardNewsBridge extends BridgeAbstract
         'blt2caca37e42f19839',
         'blt90855744d00cd378',
         'bltec70ad0ea4fd6d1d',
-        'blt500c1f8b5470bfdb'
+        'blt500c1f8b5470bfdb',
     ];
 
     private const API_PATH = '/api/news/blizzard?';

@@ -25,7 +25,7 @@ final class UtilsTest extends TestCase
         $srcset = 'elva-fairy-480w.jpg 480w, elva-fairy-800w.jpg 800w';
         $expected = [
             '480w' => 'elva-fairy-480w.jpg',
-            '800w' => 'elva-fairy-800w.jpg'
+            '800w' => 'elva-fairy-800w.jpg',
         ];
         $this->assertSame($expected, parseSrcset($srcset));
         $this->assertSame('elva-fairy-800w.jpg', parseSrcsetLargestImageUrl($srcset));

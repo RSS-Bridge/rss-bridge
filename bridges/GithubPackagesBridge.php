@@ -17,7 +17,7 @@ class GithubPackagesBridge extends BridgeAbstract
                 'name' => 'GitHub organization/user',
                 'exampleValue' => 'RSS-Bridge',
                 'required' => true,
-                'title' => 'Name of the orgarnization/user: https://github.com/<org>/...'
+                'title' => 'Name of the orgarnization/user: https://github.com/<org>/...',
 
             ],
             'repository' => [
@@ -25,14 +25,14 @@ class GithubPackagesBridge extends BridgeAbstract
                 'name' => 'GitHub repository',
                 'exampleValue' => 'rss-bridge',
                 'required' => false,
-                'title' => 'Name of the repository: https://github.com/<org>/<repository>'
+                'title' => 'Name of the repository: https://github.com/<org>/<repository>',
             ],
             'packagename' => [
                 'type' => 'text',
                 'name' => 'Package name',
                 'exampleValue' => 'rss-bridge',
                 'required' => false,
-                'title' => 'Name of the package. Example "rss-bridge" or "curl-container/curl".'
+                'title' => 'Name of the package. Example "rss-bridge" or "curl-container/curl".',
             ],
             'packagetype' => [
                 'type' => 'list',
@@ -43,12 +43,12 @@ class GithubPackagesBridge extends BridgeAbstract
                     'Maven' => 'maven',
                     'npm' => 'npm',
                     'NuGet' => 'nuget',
-                    'RubyGems' => 'rubygems'
+                    'RubyGems' => 'rubygems',
                 ],
                 'defaultValue' => 'container',
-                'title' => 'Type of package. Do not select "All" if a package name is provided.'
-            ]
-        ]
+                'title' => 'Type of package. Do not select "All" if a package name is provided.',
+            ],
+        ],
     ];
 
     private function getPackageUri(): string
@@ -101,7 +101,7 @@ class GithubPackagesBridge extends BridgeAbstract
                     'title' => $a->plaintext,
                     'uri' => $a->href,
                     'uid' => $a->href,
-                    'timestamp' => strtotime($published->datetime)
+                    'timestamp' => strtotime($published->datetime),
                 ];
             }
         } else {
@@ -123,13 +123,13 @@ class GithubPackagesBridge extends BridgeAbstract
                         'title' => $a->plaintext,
                         'uri' => $a->href,
                         'uid' => $a->href,
-                        'timestamp' => strtotime($ago[0])
+                        'timestamp' => strtotime($ago[0]),
                     ];
                 } else {
                     $this->items[] = [
                         'title' => $a->plaintext,
                         'uri' => $a->href,
-                        'uid' => $a->href
+                        'uid' => $a->href,
                     ];
                 }
             }

@@ -12,7 +12,7 @@ class AppleAppStoreBridge extends BridgeAbstract
         'id' => [
             'name'  => 'Application ID',
             'required'  => true,
-            'exampleValue'  => '310633997'
+            'exampleValue'  => '310633997',
         ],
         // 'p' => [
         //     'name'  => 'Platform',
@@ -63,8 +63,8 @@ class AppleAppStoreBridge extends BridgeAbstract
         'debug' => [
             'name' => 'Debug Mode',
             'type' => 'checkbox',
-            'defaultValue' => false
-        ]
+            'defaultValue' => false,
+        ],
     ]];
 
     private $name;

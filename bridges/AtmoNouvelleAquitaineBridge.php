@@ -12,8 +12,8 @@ class AtmoNouvelleAquitaineBridge extends BridgeAbstract
         'city' => [
             'name' => 'Ville',
             'required' => true,
-            'exampleValue' => 'bordeaux'
-        ]
+            'exampleValue' => 'bordeaux',
+        ],
     ]];
     const CACHE_TIMEOUT = 7200; // 2h
 

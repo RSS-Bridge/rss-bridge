@@ -14,9 +14,9 @@ class ZDFMediathekBridge extends BridgeAbstract
         'name' => 'ZDF Show URL',
         'type' => 'text',
         'required' => true,
-        'exampleValue' => 'https://www.zdf.de/magazine/zdfheute-live-102'
-      ]
-    ]
+        'exampleValue' => 'https://www.zdf.de/magazine/zdfheute-live-102',
+      ],
+    ],
     ];
 
     public function collectData(): void

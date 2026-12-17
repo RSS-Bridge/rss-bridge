@@ -67,7 +67,7 @@ class JsonFormat extends FormatAbstract
             }
             if (!empty($entryAuthor)) {
                 $entry['author'] = [
-                    'name' => $entryAuthor
+                    'name' => $entryAuthor,
                 ];
             }
             if (!empty($entryTimestamp)) {
@@ -88,7 +88,7 @@ class JsonFormat extends FormatAbstract
                 foreach ($entryEnclosures as $enclosure) {
                     $entry['attachments'][] = [
                         'url' => $enclosure,
-                        'mime_type' => parse_mime_type($enclosure)
+                        'mime_type' => parse_mime_type($enclosure),
                     ];
                 }
             }

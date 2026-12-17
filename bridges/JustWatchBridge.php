@@ -17,7 +17,7 @@ class JustWatchBridge extends BridgeAbstract
                         'Bermuda' => 'bm',
                         'Canada' => 'ca',
                         'Mexico' => 'mx',
-                        'United States' => 'us'
+                        'United States' => 'us',
                     ],
                     'South America' => [
                         'Argentina' => 'ar',
@@ -30,7 +30,7 @@ class JustWatchBridge extends BridgeAbstract
                         'Paraguay' => 'py',
                         'Peru' => 'pe',
                         'Uruguay' => 'uy',
-                        'Venezuela' => 've'
+                        'Venezuela' => 've',
                     ],
                     'Europe' => [
                         'Albania' => 'al',
@@ -75,7 +75,7 @@ class JustWatchBridge extends BridgeAbstract
                         'Switzerland' => 'ch',
                         'Turkey' => 'tr',
                         'United Kingdom' => 'uk',
-                        'Vatican City' => 'va'
+                        'Vatican City' => 'va',
                     ],
                     'Asia' => [
                         'Hong Kong' => 'hk',
@@ -89,14 +89,14 @@ class JustWatchBridge extends BridgeAbstract
                         'Singapore' => 'sg',
                         'South Korea' => 'kr',
                         'Taiwan' => 'tw',
-                        'Thailand' => 'th'
+                        'Thailand' => 'th',
                     ],
                     'Central America' => [
                         'Costa Rica' => 'cr',
                         'El Salvador' => 'sv',
                         'Guatemala' => 'gt',
                         'Honduras' => 'hn',
-                        'Panama' => 'pa'
+                        'Panama' => 'pa',
                     ],
                     'Africa' => [
                         'Algeria' => 'dz',
@@ -116,13 +116,13 @@ class JustWatchBridge extends BridgeAbstract
                         'South Africa' => 'za',
                         'Tunisia' => 'tn',
                         'Uganda' => 'ug',
-                        'Zambia' => 'zm'
+                        'Zambia' => 'zm',
                     ],
                     'Pacific' => [
                         'Australia' => 'au',
                         'Fiji' => 'fj',
                         'French Polynesia' => 'pf',
-                        'New Zealand' => 'nz'
+                        'New Zealand' => 'nz',
                     ],
                     'Middle East' => [
                         'Bahrain' => 'bh',
@@ -136,9 +136,9 @@ class JustWatchBridge extends BridgeAbstract
                         'Qatar' => 'qa',
                         'Saudi Arabia' => 'sa',
                         'United Arab Emirates' => 'ae',
-                        'Yemen' => 'ye'
-                    ]
-                ]
+                        'Yemen' => 'ye',
+                    ],
+                ],
             ],
             'mediatype' => [
                 'name' => 'Type',
@@ -147,10 +147,10 @@ class JustWatchBridge extends BridgeAbstract
                 'values' => [
                     'All' => 0,
                     'Movies' => 1,
-                    'Series' => 2
-                ]
-            ]
-        ]
+                    'Series' => 2,
+                ],
+            ],
+        ],
     ];
 
     public function collectData(): void

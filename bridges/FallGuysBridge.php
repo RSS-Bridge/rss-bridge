@@ -31,8 +31,8 @@ class FallGuysBridge extends BridgeAbstract
                     '简体中文' => 'zh-CN',
                 ],
                 'defaultValue' => self::DEFAULT_LOCALE,
-            ]
-        ]
+            ],
+        ],
     ];
 
     public function collectData(): void

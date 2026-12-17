@@ -16,9 +16,9 @@ class RemixAudioBridge extends BridgeAbstract
                 'name' => 'Profile',
                 'type' => 'text',
                 'exampleValue' => 'Amoraboy',
-                'required' => true
-            ]
-        ]
+                'required' => true,
+            ],
+        ],
     ];
 
     private $feedTitle;
@@ -89,7 +89,7 @@ class RemixAudioBridge extends BridgeAbstract
     {
         return [
             'avatar' => $html->find('.cover-avatar img', 0)->src,
-            'name' => $html->find('.cover-username a', 0)->plaintext
+            'name' => $html->find('.cover-username a', 0)->plaintext,
         ];
     }
 

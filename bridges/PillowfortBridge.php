@@ -11,22 +11,22 @@ class PillowfortBridge extends BridgeAbstract
             'name' => 'Username',
             'type' => 'text',
             'required' => true,
-            'exampleValue'  => 'Staff'
+            'exampleValue'  => 'Staff',
         ],
         'noava' => [
             'name' => 'Hide avatar',
             'type' => 'checkbox',
-            'title' => 'Check to hide user avatars.'
+            'title' => 'Check to hide user avatars.',
         ],
         'noreblog' => [
             'name' => 'Hide reblogs',
             'type' => 'checkbox',
-            'title' => 'Check to only show original posts.'
+            'title' => 'Check to only show original posts.',
         ],
         'noretags' => [
             'name' => 'Prefer original tags',
             'type' => 'checkbox',
-            'title' => "Check to use tags from original post(if available) instead of reblog's tags"
+            'title' => "Check to use tags from original post(if available) instead of reblog's tags",
         ],
         'image' => [
             'name' => 'Select image type',
@@ -35,10 +35,10 @@ class PillowfortBridge extends BridgeAbstract
             'values' => [
                 'None' => 'None',
                 'Small' => 'Small',
-                'Full' => 'Full'
+                'Full' => 'Full',
             ],
-            'defaultValue' => 'Full'
-        ]
+            'defaultValue' => 'Full',
+        ],
     ]];
 
     /**

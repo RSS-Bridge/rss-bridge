@@ -29,8 +29,8 @@ class ARMCommunityBridge extends BridgeAbstract
                     'SoC Design and Simulation' => 'soc-design-and-simulation-blog',
                     'Tools, Software and IDEs' => 'tools-software-ides-blog',
                 ],
-            ]
-        ]
+            ],
+        ],
     ];
 
     public function collectData(): void

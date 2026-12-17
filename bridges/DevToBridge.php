@@ -18,14 +18,14 @@ class DevToBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => true,
                 'title' => 'Insert your tag',
-                'exampleValue' => 'python'
+                'exampleValue' => 'python',
             ],
             'full' => [
                 'name' => 'Full article',
                 'type' => 'checkbox',
                 'required' => false,
-                'title' => 'Enable to receive the full article for each item'
-            ]
+                'title' => 'Enable to receive the full article for each item',
+            ],
             ],
         self::CONTEXT_BY_USER => [
             'user' => [
@@ -33,15 +33,15 @@ class DevToBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => true,
                 'title' => 'Insert your username',
-                'exampleValue' => 'n3wt0n'
+                'exampleValue' => 'n3wt0n',
             ],
             'full' => [
                 'name' => 'Full article',
                 'type' => 'checkbox',
                 'required' => false,
-                'title' => 'Enable to receive the full article for each item'
-            ]
-        ]
+                'title' => 'Enable to receive the full article for each item',
+            ],
+        ],
     ];
 
     public function getURI()

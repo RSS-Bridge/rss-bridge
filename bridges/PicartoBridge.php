@@ -14,7 +14,7 @@ class PicartoBridge extends BridgeAbstract
                 'title'     => 'Channel name',
                 'exampleValue' => 'Wysdrem',
             ],
-        ]
+        ],
     ];
 
     public function collectData(): void

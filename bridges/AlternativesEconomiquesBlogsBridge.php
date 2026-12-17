@@ -18,9 +18,9 @@ class AlternativesEconomiquesBlogsBridge extends BridgeAbstract
             self::BLOG_NAME_PARAMETER => [
                 'name' => self::BLOG_NAME_PARAMETER,
                 'exampleValue' => 'eco-presidentielle',
-                'required' => true
-            ]
-        ]
+                'required' => true,
+            ],
+        ],
     ];
 
     public function getName(): string

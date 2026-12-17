@@ -20,32 +20,32 @@ class GithubIssueBridge extends BridgeAbstract
             'u' => [
                 'name' => 'User name',
                 'exampleValue' => 'RSS-Bridge',
-                'required' => true
+                'required' => true,
             ],
             'p' => [
                 'name' => 'Project name',
                 'exampleValue' => 'rss-bridge',
-                'required' => true
-            ]
+                'required' => true,
+            ],
         ],
         'Project Issues' => [
             'c' => [
                 'name' => 'Show Issues Comments',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'q' => [
                 'name' => 'NOT IN USE',
                 'required' => false,
-            ]
+            ],
         ],
         'Issue comments' => [
             'i' => [
                 'name' => 'Issue number',
                 'type' => 'number',
                 'exampleValue' => '2099',
-                'required' => true
-            ]
-        ]
+                'required' => true,
+            ],
+        ],
     ];
 
     public function collectData(): void

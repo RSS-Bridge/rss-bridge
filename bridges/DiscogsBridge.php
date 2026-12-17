@@ -13,14 +13,14 @@ class DiscogsBridge extends BridgeAbstract
                 'type' => 'number',
                 'required' => true,
                 'exampleValue' => '28104',
-                'title' => 'Only the ID from an artist page. EG /artist/28104-Aesop-Rock is 28104'
+                'title' => 'Only the ID from an artist page. EG /artist/28104-Aesop-Rock is 28104',
             ],
             'image' => [
                 'name' => 'Include Image',
                 'type' => 'checkbox',
                 'defaultValue' => 'checked',
                 'title' => 'Whether to include image (if bridge is configured with a personal access token)',
-            ]
+            ],
         ],
         'Label Releases' => [
             'labelid' => [
@@ -28,14 +28,14 @@ class DiscogsBridge extends BridgeAbstract
                 'type' => 'number',
                 'required' => true,
                 'exampleValue' => '8201',
-                'title' => 'Only the ID from a label page. EG /label/8201-Rhymesayers-Entertainment is 8201'
+                'title' => 'Only the ID from a label page. EG /label/8201-Rhymesayers-Entertainment is 8201',
             ],
             'image' => [
                 'name' => 'Include Image',
                 'type' => 'checkbox',
                 'defaultValue' => 'checked',
                 'title' => 'Whether to include image (if bridge is configured with a personal access token)',
-            ]
+            ],
         ],
         'User Wantlist' => [
             'username_wantlist' => [
@@ -49,7 +49,7 @@ class DiscogsBridge extends BridgeAbstract
                 'type' => 'checkbox',
                 'defaultValue' => 'checked',
                 'title' => 'Whether to include image (if bridge is configured with a personal access token)',
-            ]
+            ],
         ],
         'User Folder' => [
             'username_folder' => [
@@ -65,7 +65,7 @@ class DiscogsBridge extends BridgeAbstract
                 'type' => 'checkbox',
                 'defaultValue' => 'checked',
                 'title' => 'Whether to include image (if bridge is configured with a personal access token)',
-            ]
+            ],
         ],
     ];
     const CONFIGURATION = [

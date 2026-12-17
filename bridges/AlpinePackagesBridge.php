@@ -17,14 +17,14 @@ class AlpinePackagesBridge extends BridgeAbstract
                 'name' => 'Package Name',
                 'required' => true,
                 'exampleValue' => 'curl',
-                'title' => 'Name of the package. Use * and ? as wildcards. For example: curl-dev, curl-* or curl-???.'
+                'title' => 'Name of the package. Use * and ? as wildcards. For example: curl-dev, curl-* or curl-???.',
             ],
             'branch' => [
                 'type' => 'text',
                 'name' => 'Package branch',
                 'required' => true,
                 'exampleValue' => 'v3.23',
-                'title' => 'Name of the branch. For example: edge, v3.23, v3.22, etc.'
+                'title' => 'Name of the branch. For example: edge, v3.23, v3.22, etc.',
             ],
             'repository' => [
                 'type' => 'list',
@@ -33,9 +33,9 @@ class AlpinePackagesBridge extends BridgeAbstract
                     'All' => 'all',
                     'Community' => 'community',
                     'Main' => 'main',
-                    'Testing' => 'testing'
+                    'Testing' => 'testing',
                 ],
-                'defaultValue' => 'all'
+                'defaultValue' => 'all',
             ],
             'architecture' => [
                 'type' => 'list',
@@ -50,11 +50,11 @@ class AlpinePackagesBridge extends BridgeAbstract
                     'riscv64' => 'riscv64',
                     's390x' => 's390x',
                     'x86' => 'x86',
-                    'x86_64' => 'x86_64'
+                    'x86_64' => 'x86_64',
                 ],
-                'defaultValue' => 'all'
-            ]
-        ]
+                'defaultValue' => 'all',
+            ],
+        ],
     ];
 
     private function getADom($element)
@@ -68,11 +68,11 @@ class AlpinePackagesBridge extends BridgeAbstract
             'package',
             'repo',
             'arch',
-            'maintainer'
+            'maintainer',
         ];
         $noAhrefClasses = [
             'branch',
-            'bdate'
+            'bdate',
         ];
         $data = [];
         // Multiple classes exist for the strong version element.
@@ -131,8 +131,8 @@ class AlpinePackagesBridge extends BridgeAbstract
                 'categories' => [
                     'arch: ' . $itemData['arch'],
                     'branch: ' . $itemData['branch'],
-                    'repo: ' . $itemData['repo']
-                ]
+                    'repo: ' . $itemData['repo'],
+                ],
             ];
         }
     }

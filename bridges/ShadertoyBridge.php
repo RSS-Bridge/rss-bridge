@@ -19,9 +19,9 @@ class ShadertoyBridge extends BridgeAbstract
                     'Popular' => 'popular',
                     'Newest' => 'newest',
                     'Hot' => 'hot',
-                ]
-            ]
-        ]
+                ],
+            ],
+        ],
     ];
 
     public function postprocessDescription($content): ?string
@@ -61,7 +61,7 @@ class ShadertoyBridge extends BridgeAbstract
             $opts = [
                 CURLOPT_POST => true,
                 CURLOPT_POSTFIELDS => $data,
-                CURLOPT_RETURNTRANSFER => true
+                CURLOPT_RETURNTRANSFER => true,
             ];
             $json = getContents($url, $header, $opts);
         } else {

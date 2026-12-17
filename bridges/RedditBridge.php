@@ -40,7 +40,7 @@ class RedditBridge extends BridgeAbstract
                 'type' => 'number',
                 'exampleValue' => 100,
                 'title' => 'Filter out posts with lower number of comments. Set to -1 to disable. If both score and comments are set, an OR is applied.',
-                'defaultValue' => -1
+                'defaultValue' => -1,
             ],
             'd' => [
                 'name' => 'Sort By',
@@ -53,7 +53,7 @@ class RedditBridge extends BridgeAbstract
                     'Top' => 'top',
                     'Comments' => 'comments',
                 ],
-                'defaultValue' => 'Hot'
+                'defaultValue' => 'Hot',
             ],
             't' => [
                 'name' => 'Time',
@@ -67,13 +67,13 @@ class RedditBridge extends BridgeAbstract
                     'Day' => 'day',
                     'Hour' => 'hour',
                 ],
-                'defaultValue' => 'week'
+                'defaultValue' => 'week',
             ],
             'search' => [
                 'name' => 'Keyword search',
                 'required' => false,
                 'exampleValue' => 'cats, dogs',
-                'title' => 'Keyword search, separated by commas'
+                'title' => 'Keyword search, separated by commas',
             ],
             'frontend' => [
                 'type' => 'list',
@@ -83,45 +83,45 @@ class RedditBridge extends BridgeAbstract
                     'old.reddit.com' => 'https://old.reddit.com',
                     'reddit.com' => 'https://reddit.com',
                     'libreddit.kavin.rocks' => 'https://libreddit.kavin.rocks',
-                ]
-            ]
+                ],
+            ],
         ],
         'single' => [
             'r' => [
                 'name' => 'SubReddit',
                 'required' => true,
                 'exampleValue' => 'selfhosted',
-                'title' => 'SubReddit name'
+                'title' => 'SubReddit name',
             ],
             'f' => [
                 'name' => 'Flair',
                 'required' => false,
                 'exampleValue' => 'Proxy',
-                'title' => 'Flair filter'
-            ]
+                'title' => 'Flair filter',
+            ],
         ],
         'multi' => [
             'rs' => [
                 'name' => 'SubReddits',
                 'required' => true,
                 'exampleValue' => 'selfhosted, php',
-                'title' => 'SubReddit names, separated by commas'
-            ]
+                'title' => 'SubReddit names, separated by commas',
+            ],
         ],
         'user' => [
             'u' => [
                 'name' => 'User',
                 'required' => true,
                 'exampleValue' => 'shwikibot',
-                'title' => 'User name'
+                'title' => 'User name',
             ],
             'comments' => [
                 'type' => 'checkbox',
                 'name' => 'Comments',
                 'title' => 'Whether to return comments',
-                'defaultValue' => false
-            ]
-        ]
+                'defaultValue' => false,
+            ],
+        ],
     ];
 
     private ?RedditClient $redditClient = null;
@@ -331,7 +331,7 @@ class RedditBridge extends BridgeAbstract
             'q' => $keywords . $flair . ($user ? 'author:' : 'subreddit:') . $name,
             'sort' => $section,
             'include_over_18' => 'on',
-            't' => $time
+            't' => $time,
         ];
     }
 

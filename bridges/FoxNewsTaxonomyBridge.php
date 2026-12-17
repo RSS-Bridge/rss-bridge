@@ -16,16 +16,16 @@ class FoxNewsTaxonomyBridge extends FeedExpander
                 'type' => 'text',
                 'required' => false,
                 'title' => 'Comma-separated taxonomies to KEEP',
-                'defaultValue' => 'politics, world, us' // Auto-populates the field
+                'defaultValue' => 'politics, world, us', // Auto-populates the field
             ],
             'exclude' => [
                 'name' => 'Exclude Taxonomies',
                 'type' => 'text',
                 'required' => false,
                 'title' => 'Comma-separated taxonomies to REMOVE',
-                'defaultValue' => 'deals, entertainment, sports' // Auto-populates the field
-            ]
-        ]
+                'defaultValue' => 'deals, entertainment, sports', // Auto-populates the field
+            ],
+        ],
     ];
 
     public function collectData(): void

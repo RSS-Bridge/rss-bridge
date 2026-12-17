@@ -14,16 +14,16 @@ class ThreadsBridge extends BridgeAbstract
                 'name' => 'username',
                 'required' => true,
                 'exampleValue' => 'zuck',
-                'title' => 'Insert a user name'
+                'title' => 'Insert a user name',
             ],
             'limit' => [
                 'name' => 'Limit',
                 'type' => 'number',
                 'required' => false,
                 'title' => 'Specify number of posts to fetch',
-                'defaultValue' => 5
-            ]
-        ]
+                'defaultValue' => 5,
+            ],
+        ],
     ];
 
     protected $feedName = self::NAME;

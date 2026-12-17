@@ -11,7 +11,7 @@ class CssSelectorBridge extends BridgeAbstract
             'home_page' => [
                 'name' => 'Site URL: Home page with latest articles',
                 'exampleValue' => 'https://example.com/blog/',
-                'required' => true
+                'required' => true,
             ],
             'url_selector' => [
                 'name' => 'Selector for article links or their parent elements',
@@ -23,7 +23,7 @@ class CssSelectorBridge extends BridgeAbstract
                     When doing so, the first link inside the selected element becomes feed item URL/Title.
                     EOT,
                 'exampleValue' => 'a.article',
-                'required' => true
+                'required' => true,
             ],
             'url_pattern' => [
                 'name' => '[Optional] Pattern for site URLs to keep in feed',
@@ -61,8 +61,8 @@ class CssSelectorBridge extends BridgeAbstract
                 'title' => 'Insert article main image on top of article contents.',
                 'type' => 'checkbox',
             ],
-            'limit' => self::LIMIT
-        ]
+            'limit' => self::LIMIT,
+        ],
     ];
 
     protected $feedName = '';

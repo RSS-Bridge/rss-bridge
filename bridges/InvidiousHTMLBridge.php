@@ -23,19 +23,19 @@ class InvidiousHTMLBridge extends BridgeAbstract
         'includedescription' => [
             'name' => 'Include description',
             'type' => 'checkbox',
-            'title' => 'Include description'
+            'title' => 'Include description',
         ],
         'includeshorts' => [
             'name' => 'Include shorts',
             'type' => 'checkbox',
-            'title' => 'Include shorts'
+            'title' => 'Include shorts',
         ],
         'max_releases' => [
             'name' => 'max. number of releases',
             'type' => 'number',
             'title' => 'Maximum number of releases to include. Same for both videos and shorts.',
             'exampleValue' => 5,
-        ]
+        ],
     ]];
 
     private array $video_info = [];

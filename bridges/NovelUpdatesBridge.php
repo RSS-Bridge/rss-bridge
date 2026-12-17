@@ -11,8 +11,8 @@ class NovelUpdatesBridge extends BridgeAbstract
         'n' => [
             'name' => 'Novel name as found in the url',
             'exampleValue' => 'spirit-realm',
-            'required' => true
-        ]
+            'required' => true,
+        ],
     ]];
 
     private $seriesTitle = '';

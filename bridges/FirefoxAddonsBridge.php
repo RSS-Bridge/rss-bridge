@@ -12,8 +12,8 @@ class FirefoxAddonsBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => true,
                 'exampleValue' => 'save-to-the-wayback-machine',
-            ]
-        ]
+            ],
+        ],
     ];
 
     const CACHE_TIMEOUT = 3600;

@@ -29,7 +29,7 @@ class TheBellBridge extends BridgeAbstract
                 'Расследование' => 'rassledovanie',
                 'The Bell объясняет' => 'the-bell-obyasnyaet',
                 'Это Осетинская' => 'eto-osetinskaya',
-            ]
+            ],
         ],
         'limit' => self::LIMIT + [
             // default number of articles in API itself - 20

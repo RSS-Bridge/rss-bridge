@@ -25,9 +25,9 @@ class Formula1Bridge extends BridgeAbstract
                 'required' => false,
                 'title' => 'Number of articles to return',
                 'exampleValue' => self::LIMIT_DEFAULT,
-                'defaultValue' => self::LIMIT_DEFAULT
-            ]
-        ]
+                'defaultValue' => self::LIMIT_DEFAULT,
+            ],
+        ],
     ];
 
     public function collectData(): void
@@ -39,7 +39,7 @@ class Formula1Bridge extends BridgeAbstract
         $json = json_decode(getContents($url, [
             'Accept: application/json',
             'apikey: ' . self::API_KEY,
-            'locale: en'
+            'locale: en',
         ]));
         if (property_exists($json, 'error')) {
             throwServerException($json->message);

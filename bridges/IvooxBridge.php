@@ -17,9 +17,9 @@ class IvooxBridge extends BridgeAbstract
             's' => [
                 'name' => 'keyword',
                 'required' => true,
-                'exampleValue' => 'car'
-            ]
-        ]
+                'exampleValue' => 'car',
+            ],
+        ],
     ];
 
     private function ivBridgeAddItem(

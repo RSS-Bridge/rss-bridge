@@ -284,7 +284,7 @@ class TwitterClient
         }
         $variables = [
             'screen_name' => $screenName,
-            'withHighlightedLabel' => true
+            'withHighlightedLabel' => true,
         ];
         $url = sprintf(
             'https://twitter.com/i/api/graphql/hc-pka9A7gyS3xODIafnrQ/UserByScreenName?variables=%s',
@@ -316,7 +316,7 @@ class TwitterClient
             'includeHasBirdwatchNotes' => false,
             'includeTweetImpression' => true,
             'includeTweetVisibilityNudge' => true,
-            'rest_id' => $userId
+            'rest_id' => $userId,
         ];
         $features = [
             'android_graphql_skip_api_media_color_palette' => true,
@@ -401,11 +401,11 @@ class TwitterClient
             'unified_cards_ad_metadata_container_dynamic_card_content_query_enabled' => false,
             'verified_phone_label_enabled' => false,
             'vibe_api_enabled' => false,
-            'view_counts_everywhere_api_enabled' => false
+            'view_counts_everywhere_api_enabled' => false,
         ];
         $variables = [
             'screenName' => $screenName,
-            'listSlug' => $listSlug
+            'listSlug' => $listSlug,
         ];
 
         $url = sprintf(
@@ -468,11 +468,11 @@ class TwitterClient
             'unified_cards_ad_metadata_container_dynamic_card_content_query_enabled' => false,
             'verified_phone_label_enabled' => false,
             'vibe_api_enabled' => false,
-            'view_counts_everywhere_api_enabled' => false
+            'view_counts_everywhere_api_enabled' => false,
         ];
         $variables = [
             'rest_id' => $listId,
-            'count' => 20
+            'count' => 20,
         ];
 
         $url = sprintf(

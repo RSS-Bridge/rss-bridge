@@ -18,7 +18,7 @@ final class ParameterValidatorTest extends TestCase
                     'name' => 'User',
                     'type' => 'text',
                 ],
-            ]
+            ],
         ];
         $this->assertSame([], $sut->validateInput($input, $parameters));
     }
@@ -33,7 +33,7 @@ final class ParameterValidatorTest extends TestCase
                     'name' => 'User',
                     'type' => 'text',
                 ],
-            ]
+            ],
         ];
         $this->assertNotEmpty($sut->validateInput($input, $parameters));
     }

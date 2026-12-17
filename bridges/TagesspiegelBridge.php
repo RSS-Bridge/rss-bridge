@@ -96,15 +96,15 @@ class TagesspiegelBridge extends FeedExpander
                 => 'https://tagesspiegel.de/contentexport/feed/potsdam/potsdam-kultur/',
                 'Podcasts'
                 => 'https://tagesspiegel.de/contentexport/feed/podcasts/',
-            ]
+            ],
         ],
         'limit' => [
             'name' => 'Limit',
             'type' => 'number',
             'required' => false,
             'title' => 'Specify number of full articles to return',
-            'defaultValue' => 5
-        ]
+            'defaultValue' => 5,
+        ],
     ]];
 
     public function collectData(): void

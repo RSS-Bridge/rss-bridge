@@ -16,33 +16,33 @@ class KitsuBridge extends BridgeAbstract
                 'type' => 'number',
                 'title' => 'Specify the id of the anime show as provided by the api',
                 'exampleValue' => '43806',
-                'required' => true
-            ]
+                'required' => true,
+            ],
         ],
         'By show name' => [
             'name' => [
                 'name' => 'Show name',
                 'title' => 'Copy & paste the exact name from show URL',
                 'exampleValue' => 'Chainsaw Man',
-                'required' => true
-            ]
+                'required' => true,
+            ],
         ],
         'By show url path' => [
             'url_path' => [
                 'name' => 'Show URL path',
                 'title' => 'Copy & paste the exact name from show URL',
                 'exampleValue' => 'chainsaw-man',
-                'required' => true
-            ]
+                'required' => true,
+            ],
         ],
         'global' => [
             'number_of_items' => [
                 'name' => 'Number of items',
                 'type' => 'number',
                 'title' => 'Specify the number of items in the resulting feed (max 20)',
-                'exampleValue' => 20
-            ]
-        ]
+                'exampleValue' => 20,
+            ],
+        ],
     ];
 
     public function collectData(): void

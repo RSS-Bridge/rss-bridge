@@ -14,16 +14,16 @@ class InstituteForTheStudyOfWarBridge extends BridgeAbstract
             'searchURL' => [
                 'name' => 'Filter URL',
                 'required' => false,
-                'title' => 'Set a filter on https://www.understandingwar.org/research and copy the URL parameters.'
+                'title' => 'Set a filter on https://www.understandingwar.org/research and copy the URL parameters.',
             ],
             'limit' => [
                 'name' => 'Limit',
                 'type' => 'number',
                 'required' => true,
                 'defaultValue' => 5,
-                'exampleValue' => 5
-            ]
-        ]
+                'exampleValue' => 5,
+            ],
+        ],
     ];
 
     public function collectData(): void
@@ -72,7 +72,7 @@ class InstituteForTheStudyOfWarBridge extends BridgeAbstract
             'uid' => $uri,
             'timestamp' => $date->getTimestamp(),
             'categories' => $tags,
-            'content' => $content->innertext
+            'content' => $content->innertext,
         ];
     }
 }

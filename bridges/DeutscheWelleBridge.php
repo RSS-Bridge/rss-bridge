@@ -62,8 +62,8 @@ class DeutscheWelleBridge extends FeedExpander
                 => 'http://rss.dw.com/atom/rss-de-cul-film',
                 'Kultur & Leben: Musik'
                 => 'http://rss.dw.com/atom/rss-de-cul-musik',
-            ]
-        ]
+            ],
+        ],
     ]];
 
     public function collectData(): void

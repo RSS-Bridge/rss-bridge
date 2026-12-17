@@ -39,9 +39,9 @@ class ABolaBridge extends BridgeAbstract
                     'Mercado' => 'Mercado',
                     'Modalidades' => 'Modalidades/Noticias',
                     'Motores' => 'Motores/Noticias',
-                ]
-            ]
-        ]
+                ],
+            ],
+        ],
     ];
 
     public function getIcon(): string

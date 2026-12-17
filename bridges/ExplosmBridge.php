@@ -12,9 +12,9 @@ class ExplosmBridge extends BridgeAbstract
                 'name' => 'Limit',
                 'type' => 'number',
                 'title' => 'The number of recent comics to get.',
-                'defaultValue' => 5
-            ]
-        ]
+                'defaultValue' => 5,
+            ],
+        ],
     ];
 
     public function getIcon(): string
@@ -50,7 +50,7 @@ class ExplosmBridge extends BridgeAbstract
                 'title'     => $date,
                 'uri'       => $link . '#comic',
                 'timestamp' => str_replace('.', '-', $date) . 'T00:00:00Z',
-                'content'   => "<img src=\"$image\" />"
+                'content'   => "<img src=\"$image\" />",
             ];
             $this->items[] = $item;
 

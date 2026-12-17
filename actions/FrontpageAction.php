@@ -19,7 +19,7 @@ final readonly class FrontpageAction implements ActionInterface
         foreach ($this->bridgeFactory->getMissingEnabledBridges() as $missingEnabledBridge) {
             $messages[] = [
                 'body' => sprintf('Warning : Bridge "%s" not found', $missingEnabledBridge),
-                'level' => 'warning'
+                'level' => 'warning',
             ];
         }
 
@@ -69,7 +69,7 @@ final readonly class FrontpageAction implements ActionInterface
             $parameters['global']['_cache_timeout'] = [
                 'name' => 'Cache timeout in seconds',
                 'type' => 'number',
-                'defaultValue' => $bridge->getCacheTimeout()
+                'defaultValue' => $bridge->getCacheTimeout(),
             ];
         }
 

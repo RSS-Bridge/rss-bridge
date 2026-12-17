@@ -15,8 +15,8 @@ class UnogsBridge extends BridgeAbstract
                 'title' => 'Choose whether you want latest movies or removal on Netflix',
                 'values' => [
                     "What's New" => 'new last 7 days',
-                    'Expiring' => 'expiring'
-                ]
+                    'Expiring' => 'expiring',
+                ],
             ],
             'limit' => self::LIMIT,
         ],
@@ -64,10 +64,10 @@ class UnogsBridge extends BridgeAbstract
                     'Turkey' => 432,
                     'Ukraine' => 436,
                     'United Kingdom' => 46,
-                    'United States' => 78
-                ]
-            ]
-        ]
+                    'United States' => 78,
+                ],
+            ],
+        ],
     ];
 
     public function getName(): string

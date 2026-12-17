@@ -13,9 +13,9 @@ class StreamCzBridge extends BridgeAbstract
             'url' => [
                 'name' => 'url to the show',
                 'required' => true,
-                'exampleValue' => 'https://www.stream.cz/lajna'
-            ]
-        ]
+                'exampleValue' => 'https://www.stream.cz/lajna',
+            ],
+        ],
     ];
 
     private ?string $feedUri = null;
@@ -68,7 +68,7 @@ class StreamCzBridge extends BridgeAbstract
                 'title' => $episode['node']['name'],
                 'uri' => $fixedUrl . '/' . $episodeUrl,
                 'content' => $imageUrlNode ? '<img src="' . $imageUrlNode['url'] . '" />' : '',
-                'timestamp' => $episode['node']['publishTime']['timestamp']
+                'timestamp' => $episode['node']['publishTime']['timestamp'],
             ];
 
             $this->items[] = $item;

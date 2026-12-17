@@ -21,7 +21,7 @@ class CubariProxyBridge extends BridgeAbstract
                 'MangaKatana' => 'mangakatana',
                 'NHentai' => 'nhentai',
                 'WeebCentral' => 'weebcentral',
-            ]
+            ],
         ],
         'series' => [
             'name' => 'Series ID/Name',
@@ -36,10 +36,10 @@ class CubariProxyBridge extends BridgeAbstract
             'values' => [
                 'None' => 'n',
                 'Content' => 'c',
-                'Enclosure' => 'e'
-            ]
+                'Enclosure' => 'e',
+            ],
         ],
-        'limit' => self::LIMIT
+        'limit' => self::LIMIT,
     ]];
 
     private $title;

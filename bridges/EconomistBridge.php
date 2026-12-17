@@ -11,7 +11,7 @@ class EconomistBridge extends FeedExpander
     const CONFIGURATION = [
         'cookie' => [
             'required' => false,
-        ]
+        ],
     ];
 
     const PARAMETERS = [
@@ -21,8 +21,8 @@ class EconomistBridge extends FeedExpander
                 'required' => true,
                 'type' => 'number',
                 'defaultValue' => 10,
-                'title' => 'Maximum number of returned feed items. Maximum 30, default 10'
-            ]
+                'title' => 'Maximum number of returned feed items. Maximum 30, default 10',
+            ],
         ],
         'Topics' => [
             'topic' => [
@@ -53,8 +53,8 @@ class EconomistBridge extends FeedExpander
                     'Graphic detail' => 'graphic-detail',
                     'Indicators' => 'economic-and-financial-indicators',
                     'The Economist Reads' => 'the-economist-reads',
-                ]
-            ]
+                ],
+            ],
         ],
         'Blogs' => [
             'blog' => [
@@ -74,9 +74,9 @@ class EconomistBridge extends FeedExpander
                     'Kaffeeklatsch' => 'kaffeeklatsch',
                     'Prospero' => 'prospero',
                     'The Economist Explains' => 'the-economist-explains',
-                ]
-            ]
-        ]
+                ],
+            ],
+        ],
     ];
 
     public function collectData(): void
@@ -114,7 +114,7 @@ class EconomistBridge extends FeedExpander
                 'Cache-control: max-age=0',
                 'Cookie: ' . $this->getOption('cookie'),
                 'Upgrade-insecure-requests: 1',
-                'User-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Safari/537.36'
+                'User-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Safari/537.36',
             ];
         }
         try {

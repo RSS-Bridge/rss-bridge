@@ -20,11 +20,11 @@ function render(string $template, array $context = []): string
     if (Configuration::getConfig('system', 'env') === 'dev') {
         $context['messages'][] = [
             'body' => 'System environment: dev',
-            'level' => 'error'
+            'level' => 'error',
         ];
         $context['messages'][] = [
             'body' => sprintf('Cache type: %s', Configuration::getConfig('cache', 'type')),
-            'level' => 'info'
+            'level' => 'info',
         ];
     }
     $context['page'] = render_template($template, $context);

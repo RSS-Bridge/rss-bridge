@@ -52,10 +52,10 @@ class EdfPricesBridge extends BridgeAbstract
                     '18 kVA' => 18,
                     '24 kVA' => 24,
                     '30 kVA' => 30,
-                    '36 kVA' => 36
-                ]
-            ]
-        ]
+                    '36 kVA' => 36,
+                ],
+            ],
+        ],
     ];
     const CACHE_TIMEOUT = 7200; // 2h
 

@@ -15,18 +15,18 @@ class TwitterBridge extends BridgeAbstract
             'nopic' => [
                 'name' => 'Hide profile pictures',
                 'type' => 'checkbox',
-                'title' => 'Activate to hide profile pictures in content'
+                'title' => 'Activate to hide profile pictures in content',
             ],
             'noimg' => [
                 'name' => 'Hide images in tweets',
                 'type' => 'checkbox',
-                'title' => 'Activate to hide images in tweets'
+                'title' => 'Activate to hide images in tweets',
             ],
             'noimgscaling' => [
                 'name' => 'Disable image scaling',
                 'type' => 'checkbox',
-                'title' => 'Activate to disable image scaling in tweets (keeps original image)'
-            ]
+                'title' => 'Activate to disable image scaling in tweets (keeps original image)',
+            ],
         ],
         'By keyword or hashtag' => [
             'q' => [
@@ -58,67 +58,67 @@ Example: `#rss-bridge OR #rssbridge`
 
 Example: `#rss-bridge OR #rssbridge -release`
 EOD
-            ]
+            ],
         ],
         'By username' => [
             'u' => [
                 'name' => 'username',
                 'required' => true,
                 'exampleValue' => 'sebsauvage',
-                'title' => 'Insert a user name'
+                'title' => 'Insert a user name',
             ],
             'norep' => [
                 'name' => 'Without replies',
                 'type' => 'checkbox',
-                'title' => 'Only return initial tweets'
+                'title' => 'Only return initial tweets',
             ],
             'noretweet' => [
                 'name' => 'Without retweets',
                 'required' => false,
                 'type' => 'checkbox',
-                'title' => 'Hide retweets'
+                'title' => 'Hide retweets',
             ],
             'nopinned' => [
                 'name' => 'Without pinned tweet',
                 'required' => false,
                 'type' => 'checkbox',
-                'title' => 'Hide pinned tweet'
-            ]
+                'title' => 'Hide pinned tweet',
+            ],
         ],
         'By list' => [
             'user' => [
                 'name' => 'User',
                 'required' => true,
                 'exampleValue' => 'Scobleizer',
-                'title' => 'Insert a user name'
+                'title' => 'Insert a user name',
             ],
             'list' => [
                 'name' => 'List',
                 'required' => true,
                 'exampleValue' => 'Tech-News',
-                'title' => 'Insert the list name'
+                'title' => 'Insert the list name',
             ],
             'filter' => [
                 'name' => 'Filter',
                 'exampleValue' => '#rss-bridge',
                 'required' => false,
-                'title' => 'Specify term to search for'
-            ]
+                'title' => 'Specify term to search for',
+            ],
         ],
         'By list ID' => [
             'listid' => [
                 'name' => 'List ID',
                 'exampleValue' => '31748',
                 'required' => true,
-                'title' => 'Insert the list id'
+                'title' => 'Insert the list id',
             ],
             'filter' => [
                 'name' => 'Filter',
                 'exampleValue' => '#rss-bridge',
                 'required' => false,
-                'title' => 'Specify term to search for'
-            ]
-        ]
+                'title' => 'Specify term to search for',
+            ],
+        ],
     ];
 
     private ?string $feedIconUrl = null;
@@ -251,7 +251,7 @@ EOD
 
                 $tweets = $api->search($params)->statuses;
                 $data = (object) [
-                    'tweets' => $tweets
+                    'tweets' => $tweets,
                 ];
                 break;
 
@@ -264,7 +264,7 @@ EOD
                 // ];
                 $query = [
                     'screenName' => strtolower($this->getInput('user')),
-                    'listSlug' => strtolower($this->getInput('list'))
+                    'listSlug' => strtolower($this->getInput('list')),
                 ];
 
                 $data = $api->fetchListTweets($query, $this->queriedContext);
@@ -278,7 +278,7 @@ EOD
                 // ];
 
                 $query = [
-                    'listId' => $this->getInput('listid')
+                    'listId' => $this->getInput('listid'),
                 ];
 
                 $data = $api->fetchListTweets($query, $this->queriedContext);

@@ -15,15 +15,15 @@ class WorldbankBridge extends BridgeAbstract
                 'values' => [
                     'English' => 'English',
                     'French' => 'French',
-                ]
+                ],
             ],
             'limit' => [
                 'name' => 'limit (max 100)',
                 'type' => 'number',
                 'defaultValue' => 5,
                 'required' => true,
-            ]
-        ]
+            ],
+        ],
     ];
 
     public function collectData(): void

@@ -20,16 +20,16 @@ EOF;
         ],
         'includePostsWithoutPricetag' => [
             'type' => 'checkbox',
-            'name' => 'Include posts without price tag'
+            'name' => 'Include posts without price tag',
         ],
         'includeFeaturedPosts' => [
             'type' => 'checkbox',
-            'name' => 'Include featured posts'
+            'name' => 'Include featured posts',
         ],
         'shippingOfferedOnly' => [
             'type' => 'checkbox',
-            'name' => 'Only posts with shipping offered'
-        ]
+            'name' => 'Only posts with shipping offered',
+        ],
     ]];
 
     private function getHostname()

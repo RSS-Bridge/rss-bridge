@@ -16,7 +16,7 @@ final class ParlerBridge extends BridgeAbstract
                 'exampleValue' => 'NigelFarage',
             ],
             'limit' => self::LIMIT,
-        ]
+        ],
     ];
 
     public function collectData(): void
