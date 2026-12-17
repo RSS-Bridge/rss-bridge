@@ -56,7 +56,7 @@ class GitHubPullRequestBridge extends BridgeAbstract
         $repo = $this->getInput('p');
         $id = $this->getInput('i');
 
-        if (! $repo) {
+        if (!$repo) {
             return;
         }
 

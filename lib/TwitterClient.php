@@ -193,7 +193,7 @@ class TwitterClient
                 throw $e;
             }
         }
-        if (! $userInfo) {
+        if (!$userInfo) {
             return (object) [
                 'user_info' => [],
                 'tweets' => [],
@@ -296,7 +296,7 @@ class TwitterClient
             // Grab the first error message
             throwClientException(sprintf('From twitter api: "%s"', $response->errors[0]->message));
         }
-        if (! isset($response->data->user)) {
+        if (!isset($response->data->user)) {
             return null;
         }
         $userInfo = $response->data->user;

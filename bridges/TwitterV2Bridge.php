@@ -424,7 +424,7 @@ EOD
             $cleanedTweet = nl2br($tweet->text);
 
             // Perform optional keyword filtering (only keep tweet if keyword is found)
-            if (! empty($tweetFilter)) {
+            if (!empty($tweetFilter)) {
                 if (stripos($cleanedTweet, (string) $this->getInput('filter')) === false) {
                     continue;
                 }

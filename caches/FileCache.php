@@ -87,7 +87,7 @@ class FileCache implements CacheInterface
 
     public function prune(): void
     {
-        if (! $this->config['enable_purge']) {
+        if (!$this->config['enable_purge']) {
             return;
         }
         foreach (scandir($this->config['path']) as $filename) {

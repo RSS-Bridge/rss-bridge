@@ -127,7 +127,7 @@ class SpotifyBridge extends BridgeAbstract
         usort($entries, fn ($entry1, $entry2): int => $this->getDate($entry2) <=> $this->getDate($entry1));
 
         foreach ($entries as $entry) {
-            if (! isset($entry['type'])) {
+            if (!isset($entry['type'])) {
                 $item = $this->getTrackData($entry);
             } elseif ($entry['type'] === 'album') {
                 $item = $this->getAlbumData($entry);

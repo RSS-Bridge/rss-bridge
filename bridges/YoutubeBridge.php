@@ -487,7 +487,7 @@ class YoutubeBridge extends BridgeAbstract
         $scriptRegex = '/var ytInitialData = (.*?);<\/script>/';
         $result = preg_match($scriptRegex, $html, $matches);
         ini_set('pcre.backtrack_limit', $previousBacktrackLimit);
-        if (! $result) {
+        if (!$result) {
             $this->logger->debug('Could not find ytInitialData');
             return null;
         }

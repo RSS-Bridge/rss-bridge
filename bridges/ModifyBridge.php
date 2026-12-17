@@ -150,9 +150,9 @@ class ModifyBridge extends FeedExpander
 
     private function buildPattern($pattern): string
     {
-        if (! str_contains($pattern, '#')) {
+        if (!str_contains($pattern, '#')) {
             $delimiter = '#';
-        } elseif (! str_contains($pattern, '/')) {
+        } elseif (!str_contains($pattern, '/')) {
             $delimiter = '/';
         } else {
             throw new \Exception('Cannot use both / and # inside filter');

@@ -64,7 +64,7 @@ final class BridgeFactory
         $name = self::normalizeBridgeName($bridgeName);
         $namesLoweredCase = array_map(strtolower(...), $this->bridgeClassNames);
         $nameLoweredCase = strtolower($name);
-        if (! in_array($nameLoweredCase, $namesLoweredCase)) {
+        if (!in_array($nameLoweredCase, $namesLoweredCase)) {
             return null;
         }
         $index = array_search($nameLoweredCase, $namesLoweredCase, true);

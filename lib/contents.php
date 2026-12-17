@@ -49,7 +49,7 @@ function getContents(
 
     $url = Url::normalizeScheme($url);
 
-    if (! Url::validate($url)) {
+    if (!Url::validate($url)) {
         throw new \Exception(sprintf('Invalid URL: %s', $url));
     }
 
@@ -124,11 +124,11 @@ function getContents(
         ];
     }
 
-    if (! Configuration::getConfig('http', 'allow_private_addresses') && $ip->isPrivate()) {
+    if (!Configuration::getConfig('http', 'allow_private_addresses') && $ip->isPrivate()) {
         throw new Exception(sprintf('Private addresses disallowed: %s (%s)', $ip, $host));
     }
 
-    if (! Configuration::getConfig('http', 'allow_reserved_addresses') && $ip->isReserved()) {
+    if (!Configuration::getConfig('http', 'allow_reserved_addresses') && $ip->isReserved()) {
         throw new Exception(sprintf('Reserved addresses disallowed: %s (%s)', $ip, $host));
     }
 

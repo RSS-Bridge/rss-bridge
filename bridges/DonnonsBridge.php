@@ -50,7 +50,7 @@ class DonnonsBridge extends BridgeAbstract
 
         $searchDiv = $dom->find('div[id=search]', 0);
 
-        if (! $searchDiv) {
+        if (!$searchDiv) {
             return;
         }
 

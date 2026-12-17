@@ -124,7 +124,7 @@ class IvooxBridge extends BridgeAbstract
         foreach ($originalLocales as $localeSetting) {
             if (str_contains($localeSetting, '=')) {
                 [$category, $locale] = explode('=', $localeSetting);
-                if (! defined($category)) {
+                if (!defined($category)) {
                     continue;
                 }
                 $category = constant($category);

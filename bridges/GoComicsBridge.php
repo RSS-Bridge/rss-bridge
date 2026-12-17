@@ -115,7 +115,7 @@ class GoComicsBridge extends BridgeAbstract
             $this->items[] = $item;
 
             $button_previous = $html->find('a[class*="__controls__button_previous"]', 0);
-            if (! $button_previous) {
+            if (!$button_previous) {
                 break;
             }
             $link = rtrim(self::URI, '/') . $button_previous->href;
