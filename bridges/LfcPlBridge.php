@@ -35,7 +35,7 @@ class LfcPlBridge extends BridgeAbstract
             $articleDom = getSimpleHTMLDOM($url);
 
             $description = $this->getContent($articleDom);
-            if (mb_strpos($description, 'Artykuł sponsorowany') !== false) {
+            if (str_contains($description, 'Artykuł sponsorowany')) {
                 continue;
             }
 
