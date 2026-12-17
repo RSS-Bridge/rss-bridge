@@ -486,7 +486,7 @@ function stripRecursiveHTMLSection($string, $tag_name, $tag_start)
     $close_tag_length = strlen($close_tag);
 
     // Make sure the provided $tag_start argument matches the provided $tag_name argument
-    if (strpos($tag_start, $open_tag) === 0) {
+    if (str_starts_with($tag_start, $open_tag)) {
         // While tag_start is present, there is at least one remaining section to remove
         while (str_contains($string, $tag_start)) {
             // In order to locate the end of the section, we attempt each closing tag until we find the right one

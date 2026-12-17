@@ -23,7 +23,7 @@ class WordPressBridge extends FeedExpander
     public function collectData(): void
     {
         $limit = $this->getInput('limit') ?? 10;
-        if ($this->getInput('url') && substr($this->getInput('url'), 0, strlen('http')) !== 'http') {
+        if ($this->getInput('url') && !str_starts_with($this->getInput('url'), 'http')) {
             // just in case someone find a way to access local files by playing with the url
             throwClientException('The url parameter must either refer to http or https protocol.');
         }

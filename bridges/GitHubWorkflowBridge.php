@@ -112,7 +112,7 @@ class GithubWorkflowBridge extends BridgeAbstract
             foreach ($content_dom->find('a') as $link) {
                 $href = $link->href;
 
-                if (strpos($href, '/') === 0 && strpos($href, '//') !== 0) {
+                if (str_starts_with($href, '/') && !str_starts_with($href, '//')) {
                     $link->href = 'https://github.com' . $href;
                 }
             }

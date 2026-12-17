@@ -150,7 +150,7 @@ class InternetArchiveBridge extends BridgeAbstract
 
     private function processUsername()
     {
-        if (substr($this->getInput('username'), 0, 1) !== '@') {
+        if (!str_starts_with($this->getInput('username'), '@')) {
             return '@' . $this->getInput('username');
         }
 

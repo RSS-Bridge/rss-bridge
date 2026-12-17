@@ -53,7 +53,7 @@ class FolhaDeSaoPauloBridge extends FeedExpander
     public function collectData(): void
     {
         $feed_input = $this->getInput('feed');
-        if (substr($feed_input, 0, strlen(self::URI)) === self::URI) {
+        if (str_starts_with($feed_input, self::URI)) {
             $feed_url = $feed_input;
         } else {
             /* TODO: prepend `/` if missing */

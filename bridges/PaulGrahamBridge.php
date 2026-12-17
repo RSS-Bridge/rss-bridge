@@ -48,7 +48,7 @@ class PaulGrahamBridge extends BridgeAbstract
             $href = trim($link->href);
             $title = trim($link->plaintext);
 
-            if (empty($href) || strpos($href, 'http') === 0 || !preg_match('/\.html$/', $href)) {
+            if (empty($href) || str_starts_with($href, 'http') || !preg_match('/\.html$/', $href)) {
                 continue;
             }
 

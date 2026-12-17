@@ -133,7 +133,7 @@ EOD;
         if (preg_match('#^https?://www\.tiktok\.com/@(.*)$#', $username, $m)) {
             return '@' . $m[1];
         }
-        if (substr($username, 0, 1) !== '@') {
+        if (!str_starts_with($username, '@')) {
             return '@' . $username;
         }
         return $username;

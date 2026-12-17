@@ -454,7 +454,7 @@ EOD
             }
 
             if ($isRetweet) {
-                if (substr($titleText, 0, 4) === 'RT @') {
+                if (str_starts_with($titleText, 'RT @')) {
                     $titleText = substr_replace($titleText, ':', 2, 0);
                 } else {
                     $titleText = 'RT: @' . $this->item['username'] . ': ' . $titleText;

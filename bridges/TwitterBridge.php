@@ -315,7 +315,7 @@ EOD
             switch ($this->queriedContext) {
                 case 'By keyword or hashtag':
 		    // phpcs:ignore
-                    if ((isset($legacy_info->retweeted_status) || isset($legacy_info->retweeted_status_result)) && substr($legacy_info->full_text, 0, 4) === 'RT @') {
+                    if ((isset($legacy_info->retweeted_status) || isset($legacy_info->retweeted_status_result)) && str_starts_with($legacy_info->full_text, 'RT @')) {
                         continue 2;
                     }
                     break;
@@ -415,7 +415,7 @@ EOD
 
             $foundUrls = false;
 
-            if (substr($cleanedTweet, 0, 4) === 'RT @') {
+            if (str_starts_with($cleanedTweet, 'RT @')) {
                 $cleanedTweet = substr($cleanedTweet, 3);
             }
 

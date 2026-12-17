@@ -147,7 +147,7 @@ class AnidexBridge extends BridgeAbstract
         $links = $html->find('a');
         $results = [];
         foreach ($links as $link) {
-            if (strpos($link->href, '/torrent/') === 0 && !in_array($link->href, $results)) {
+            if (str_starts_with($link->href, '/torrent/') && !in_array($link->href, $results)) {
                 $results[] = $link->href;
             }
         }

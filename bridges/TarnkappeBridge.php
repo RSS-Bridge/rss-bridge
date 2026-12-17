@@ -43,7 +43,7 @@ class TarnkappeBridge extends FeedExpander
 
     protected function parseItem(array $item)
     {
-        if (strpos($item['uri'], 'https://tarnkappe.info/') !== 0) {
+        if (!str_starts_with($item['uri'], 'https://tarnkappe.info/')) {
             return $item;
         }
 

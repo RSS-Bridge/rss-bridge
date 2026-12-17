@@ -52,7 +52,7 @@ class ZDFMediathekBridge extends BridgeAbstract
         $data = null;
 
         foreach ($script_matches[1] as $script_content) {
-            if (strpos($script_content, 'self.__next_f.push([1,"{') === 0) {
+            if (str_starts_with($script_content, 'self.__next_f.push([1,"{')) {
                 // Strip the 'self.__next_f.push([1,"{'
                 $json_string = substr($script_content, 23);
 

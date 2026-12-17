@@ -54,7 +54,7 @@ class UsbekEtRicaBridge extends BridgeAbstract
             $u = $article->find('a.card-img', 0);
             if ($u) {
                 $uri = $u->href;
-                if (substr($uri, 0, 1) === 'h') {
+                if (str_starts_with($uri, 'h')) {
                     // absolute uri
                     $item['uri'] = $uri;
                 } else {
