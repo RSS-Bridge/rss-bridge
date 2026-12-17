@@ -11,7 +11,7 @@ class WordPressBridge extends FeedExpander
         'url' => [
             'name' => 'Blog URL',
             'exampleValue' => 'https://wordpress.org/',
-            'required' => true
+            'required' => true,
         ],
         'limit' => self::LIMIT,
         'content-selector' => [

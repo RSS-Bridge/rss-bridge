@@ -14,8 +14,8 @@ class PicukiBridge extends BridgeAbstract
                 'name' => 'Count',
                 'type' => 'number',
                 'title' => 'How many posts to fetch',
-                'defaultValue' => 12
-            ]
+                'defaultValue' => 12,
+            ],
         ],
         'Username' => [
             'u' => [
@@ -30,7 +30,7 @@ class PicukiBridge extends BridgeAbstract
                 'exampleValue' => 'beautifulday',
                 'required' => true,
             ],
-        ]
+        ],
     ];
 
     public function getURI()

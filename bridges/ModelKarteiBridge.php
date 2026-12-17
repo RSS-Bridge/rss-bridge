@@ -10,8 +10,8 @@ class ModelKarteiBridge extends BridgeAbstract
         'model_id' => [
             'name'          => 'Model ID',
             'required' => true,
-            'exampleValue'  => '614931'
-        ]
+            'exampleValue'  => '614931',
+        ],
     ]];
 
     const LIMIT_ITEMS = 10;

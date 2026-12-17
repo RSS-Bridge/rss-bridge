@@ -16,10 +16,10 @@ class EdfColorDayBridge extends BridgeAbstract
                 'type' => 'list',
                 // we can add later more option prices like EJP
                 'values' => [
-                    'Tempo' => 'tempo'
+                    'Tempo' => 'tempo',
                 ],
-            ]
-        ]
+            ],
+        ],
     ];
     const CACHE_TIMEOUT = 7200; // 2h
 
@@ -29,7 +29,7 @@ class EdfColorDayBridge extends BridgeAbstract
 
         $values = [
             $this->formatFrenchDate('now') => date('Y-m-d'),
-            'Demain ' . $this->formatFrenchDate('tomorrow') => date('Y-m-d', strtotime('+1 day'))
+            'Demain ' . $this->formatFrenchDate('tomorrow') => date('Y-m-d', strtotime('+1 day')),
         ];
 
         foreach ($values as $key => $value) {

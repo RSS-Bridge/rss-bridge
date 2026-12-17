@@ -17,15 +17,15 @@ class AnisearchBridge extends BridgeAbstract
                 'EN'
                 => 'https://www.anisearch.de/anime/index/page-1?char=all&dubbed=en&sort=newest&order=desc&view=4',
                 'JP'
-                => 'https://www.anisearch.de/anime/index/page-1?char=all&dubbed=ja&sort=newest&order=desc&view=4'
-            ]
+                => 'https://www.anisearch.de/anime/index/page-1?char=all&dubbed=ja&sort=newest&order=desc&view=4',
+            ],
         ],
         'trailers' => [
             'name' => 'Trailers',
             'type' => 'checkbox',
             'title' => 'Will include trailes',
-            'defaultValue' => false
-        ]
+            'defaultValue' => false,
+        ],
     ]];
 
     public function collectData(): void
@@ -79,7 +79,7 @@ class AnisearchBridge extends BridgeAbstract
             $this->items[] = [
                 'title' => $title->plaintext,
                 'uri' => $url,
-                'content' => $headerimage . '<br />' . $content . $ytlink
+                'content' => $headerimage . '<br />' . $content . $ytlink,
             ];
         }
     }

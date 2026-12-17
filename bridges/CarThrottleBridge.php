@@ -12,25 +12,25 @@ class CarThrottleBridge extends BridgeAbstract
         'Show articles from these categories:' => [
             'news' => [
                 'name' => 'news',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'reviews' => [
                 'name' => 'reviews',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'features' => [
                 'name' => 'features',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'videos' => [
                 'name' => 'videos',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'gaming' => [
                 'name' => 'gaming',
-                'type' => 'checkbox'
-            ]
-        ]
+                'type' => 'checkbox',
+            ],
+        ],
     ];
 
     public function collectData(): void

@@ -14,8 +14,8 @@ class FDroidRepoBridge extends BridgeAbstract
                 'name' => 'Repository URL',
                 'title' => 'Usually ends with /repo/',
                 'required' => true,
-                'exampleValue' => 'https://molly.im/fdroid/foss/fdroid/repo'
-            ]
+                'exampleValue' => 'https://molly.im/fdroid/foss/fdroid/repo',
+            ],
         ],
         'Latest Updates' => [
             'sorting' => [
@@ -23,21 +23,21 @@ class FDroidRepoBridge extends BridgeAbstract
                 'type' => 'list',
                 'values' => [
                     'Latest added apps' => 'added',
-                    'Latest updated apps' => 'lastUpdated'
-                ]
+                    'Latest updated apps' => 'lastUpdated',
+                ],
             ],
             'locale' => [
                 'name' => 'Locale',
-                'defaultValue' => 'en-US'
-            ]
+                'defaultValue' => 'en-US',
+            ],
         ],
         'Follow Package' => [
             'package' => [
                 'name' => 'Package Identifier',
                 'required' => true,
-                'exampleValue' => 'im.molly.app'
-            ]
-        ]
+                'exampleValue' => 'im.molly.app',
+            ],
+        ],
     ];
 
     // Stores repo information

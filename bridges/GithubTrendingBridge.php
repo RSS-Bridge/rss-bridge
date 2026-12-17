@@ -570,8 +570,8 @@ class GithubTrendingBridge extends BridgeAbstract
                     'ZIL' => 'zil',
                     'Zimpl' => 'zimpl',
                 ],
-                'defaultValue' => 'All languages'
-            ]
+                'defaultValue' => 'All languages',
+            ],
         ],
 
         'global' => [
@@ -583,14 +583,14 @@ class GithubTrendingBridge extends BridgeAbstract
                     'Weekly' => 'weekly',
                     'Monthly' => 'monthly',
                 ],
-                'defaultValue' => 'today'
+                'defaultValue' => 'today',
             ],
             'spokenLanguage' => [
                 'name' => 'Spoken Language Code',
                 'type' => 'text',
                 'exampleValue' => 'en',
-            ]
-        ]
+            ],
+        ],
     ];
 
     public function collectData(): void

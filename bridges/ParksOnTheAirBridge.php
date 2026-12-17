@@ -35,7 +35,7 @@ EOL;
                 'uri' => $park_link,
                 'title' => $title,
                 'content' => $content,
-                'timestamp' => $spot['spotTime']
+                'timestamp' => $spot['spotTime'],
             ];
         }
     }

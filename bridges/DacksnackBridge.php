@@ -27,7 +27,7 @@ class DacksnackBridge extends BridgeAbstract
             'september' => '09',
             'oktober' => '10',
             'november' => '11',
-            'december' => '12'
+            'december' => '12',
         ];
 
         // Split the date string into parts

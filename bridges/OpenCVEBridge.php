@@ -15,47 +15,47 @@ class OpenCVEBridge extends BridgeAbstract
                 'name' => 'OpenCVE Instance',
                 'required' => true,
                 'defaultValue' => 'https://app.opencve.io',
-                'exampleValue' => 'https://app.opencve.io'
+                'exampleValue' => 'https://app.opencve.io',
             ],
             'login' => [
                 'name' => 'Login',
                 'type' => 'text',
-                'required' => true
+                'required' => true,
             ],
             'password' => [
                 'name' => 'Password',
                 'type' => 'text',
-                'required' => true
+                'required' => true,
             ],
             'pages' => [
                 'name' => 'Number of pages',
                 'type' => 'number',
                 'required' => false,
                 'exampleValue' => 1,
-                'defaultValue' => 1
+                'defaultValue' => 1,
             ],
             'filter' => [
                 'name' => 'Filter',
                 'type' => 'text',
                 'required' => false,
                 'exampleValue' => 'search:jenkins;product:gitlab,cvss:critical',
-                'title' => 'Syntax: param1:value1,param2:value2;param1query2:param2query2. See https://docs.opencve.io/api/cve/ for parameters'
+                'title' => 'Syntax: param1:value1,param2:value2;param1query2:param2query2. See https://docs.opencve.io/api/cve/ for parameters',
             ],
             'upd_timestamp' => [
                 'name' => 'Use updated_at instead of created_at as timestamp',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'trunc_summary' => [
                 'name' => 'Truncate summary for header',
                 'type' => 'number',
-                'defaultValue' => 100
+                'defaultValue' => 100,
             ],
             'fetch_contents' => [
                 'name' => 'Fetch detailed contents for CVEs',
                 'defaultValue' => 'checked',
-                'type' => 'checkbox'
-            ]
-        ]
+                'type' => 'checkbox',
+            ],
+        ],
     ];
 
     const CSS = '
@@ -356,7 +356,7 @@ class OpenCVEBridge extends BridgeAbstract
             'S'  => ['U' => 'Unchanged', 'C' => 'Changed'],
             'C'  => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
             'I'  => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
-            'A'  => ['N' => 'None', 'L' => 'Low', 'H' => 'High']
+            'A'  => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
         ];
 
         $data = new stdClass();
@@ -410,7 +410,7 @@ class OpenCVEBridge extends BridgeAbstract
             'Au' => ['M' => 'Multiple', 'S' => 'Single', 'N' => 'None'],
             'C'  => ['N' => 'None', 'P' => 'Partial', 'C' => 'Complete'],
             'I'  => ['N' => 'None', 'P' => 'Partial', 'C' => 'Complete'],
-            'A'  => ['N' => 'None', 'P' => 'Partial', 'C' => 'Complete']
+            'A'  => ['N' => 'None', 'P' => 'Partial', 'C' => 'Complete'],
         ];
 
         $metricValues = [
@@ -419,7 +419,7 @@ class OpenCVEBridge extends BridgeAbstract
             'Au' => ['M' => 0.45, 'S' => 0.56, 'N' => 0.704],
             'C'  => ['N' => 0, 'P' => 0.275, 'C' => 0.660],
             'I'  => ['N' => 0, 'P' => 0.275, 'C' => 0.660],
-            'A'  => ['N' => 0, 'P' => 0.275, 'C' => 0.660]
+            'A'  => ['N' => 0, 'P' => 0.275, 'C' => 0.660],
         ];
 
         $confImpact = $metricValues['C'][$vectorComponents['C']] ?? 0;
@@ -499,7 +499,7 @@ class OpenCVEBridge extends BridgeAbstract
             'VA' => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
             'SC' => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
             'SI' => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
-            'SA' => ['N' => 'None', 'L' => 'Low', 'H' => 'High']
+            'SA' => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
         ];
 
         $data = new stdClass();

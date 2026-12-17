@@ -40,9 +40,9 @@ class NpciBridge extends BridgeAbstract
                 'AePS' => 'aeps',
                 'BHIM Aadhaar' => 'bhim-aadhaar',
                 'e-RUPI' => 'e-rupi',
-                'Bharat BillPay' => 'bharat-billpay'
-            ]
-        ]
+                'Bharat BillPay' => 'bharat-billpay',
+            ],
+        ],
     ]];
 
     public function getName(): string
@@ -84,8 +84,8 @@ class NpciBridge extends BridgeAbstract
                 'content' => $title,
                 'uid' => sha1($pdfLink ?? $title),
                 'enclosures' => [
-                    $uri
-                ]
+                    $uri,
+                ],
             ];
 
             $this->items[] = $item;

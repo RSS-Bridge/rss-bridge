@@ -21,7 +21,7 @@ class WarhammerComBridge extends BridgeAbstract
         $opts = [
             CURLOPT_POST => true,
             CURLOPT_POSTFIELDS => $data,
-            CURLOPT_RETURNTRANSFER => true
+            CURLOPT_RETURNTRANSFER => true,
         ];
 
         $json = getContents($url, $header, $opts);
@@ -53,7 +53,7 @@ class WarhammerComBridge extends BridgeAbstract
                 'timestamp' => strtotime($article->date_universal ?? $article->date),
                 'content' => $content,
                 'uid' => $article->uuid,
-                'categories' => $categories
+                'categories' => $categories,
             ];
         }
     }

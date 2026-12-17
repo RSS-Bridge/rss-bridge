@@ -12,8 +12,8 @@ class TelegramBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => true,
                 'exampleValue' => '@rssbridge',
-            ]
-        ]
+            ],
+        ],
     ];
 
     const CONFIGURATION = [

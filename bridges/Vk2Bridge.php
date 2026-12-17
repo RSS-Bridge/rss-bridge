@@ -12,13 +12,13 @@ class Vk2Bridge extends BridgeAbstract
             'u' => [
                 'name' => 'Короткое имя группы или профиля (из ссылки)',
                 'exampleValue' => 'goblin_oper_ru',
-                'required' => true
+                'required' => true,
             ],
             'hide_reposts' => [
                 'name' => 'Скрыть репосты',
                 'type' => 'checkbox',
-            ]
-        ]
+            ],
+        ],
     ];
 
     const CONFIGURATION = [

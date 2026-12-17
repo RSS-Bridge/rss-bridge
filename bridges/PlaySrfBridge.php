@@ -14,7 +14,7 @@ class PlaySrfBridge extends BridgeAbstract
         'name' => 'URL of Show Page',
         'required' => true,
         'title' => 'Insert the URL to the page of a show.',
-        'exampleValue' => 'https://www.srf.ch/play/tv/sendung/arena?id=09784065-687b-4b60-bd23-9ed0d2d43cdc'
+        'exampleValue' => 'https://www.srf.ch/play/tv/sendung/arena?id=09784065-687b-4b60-bd23-9ed0d2d43cdc',
       ],
       'embed' => [
         'type' => 'checkbox',
@@ -23,7 +23,7 @@ class PlaySrfBridge extends BridgeAbstract
         'title' => 'Check if you want to include an embed of the episode in the feed items.',
       ],
       'limit' => self::LIMIT,
-    ]
+    ],
     ];
 
     /**

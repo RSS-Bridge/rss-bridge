@@ -14,9 +14,9 @@ class DjMagDotComBridge extends BridgeAbstract
                 'name' => 'Limit',
                 'type' => 'number',
                 'title' => 'The number of news to get (max: 20)',
-                'defaultValue' => 10
-            ]
-        ]
+                'defaultValue' => 10,
+            ],
+        ],
     ];
 
     public function getIcon(): string

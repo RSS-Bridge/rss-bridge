@@ -14,7 +14,7 @@ class GatesNotesBridge extends BridgeAbstract
             'validYearsString' => 'all',
             'setNumber' => '0',
             'sortByVideo' => 'all',
-            'sortByTopic' => 'all'
+            'sortByTopic' => 'all',
         ];
         $api_endpoint = '/api/TGNWebAPI/Get_Filtered_Article_Set?';
         $apiUrl = self::URI . $api_endpoint . http_build_query($params);
@@ -23,7 +23,7 @@ class GatesNotesBridge extends BridgeAbstract
         $cleanedContent = trim($rawContent, '"');
         $cleanedContent = str_replace([
             '<string xmlns="http://schemas.microsoft.com/2003/10/Serialization/">',
-            '</string>'
+            '</string>',
         ], '', $cleanedContent);
         $cleanedContent = str_replace('\r\n', "\n", $cleanedContent);
         $cleanedContent = stripslashes($cleanedContent);

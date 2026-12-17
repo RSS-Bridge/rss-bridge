@@ -26,13 +26,13 @@ class RadioFranceBridge extends BridgeAbstract
         'domain' => [
             'name' => 'Domain to use',
             'required' => true,
-            'defaultValue' => self::DEFAULT_DOMAIN
+            'defaultValue' => self::DEFAULT_DOMAIN,
         ],
         'page' => [
             'name' => 'Initial page to load',
             'required' => true,
-            'exampleValue' => 'franceinter/podcasts/burne-out'
-        ]
+            'exampleValue' => 'franceinter/podcasts/burne-out',
+        ],
         ]];
 
     private function getDomain()

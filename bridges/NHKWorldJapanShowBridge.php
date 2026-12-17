@@ -17,7 +17,7 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
                 'type' => 'text',
                 'exampleValue' => 'catseye',
                 'required' => true,
-                'title' => 'Enter the name of the show as it appears in the URL, e.g. "catseye" for https://www3.nhk.or.jp/nhkworld/en/shows/catseye/'
+                'title' => 'Enter the name of the show as it appears in the URL, e.g. "catseye" for https://www3.nhk.or.jp/nhkworld/en/shows/catseye/',
             ],
             'language' => [
                 'name' => 'language',
@@ -43,9 +43,9 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
                     'Türkçe' => 'tr',
                     'Українська' => 'uk',
                     'اردو' => 'ur',
-                    'Tiếng Việt' => 'vi'
+                    'Tiếng Việt' => 'vi',
                 ],
-                'defaultValue' => 'en'
+                'defaultValue' => 'en',
             ],
             'embedoption' => [
                 'name' => 'Embed option',
@@ -54,11 +54,11 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
                 'values' => [
                     'Embed video player' => 'embed',
                     'Thumbnail' => 'thumb',
-                    'None' => 'none'
+                    'None' => 'none',
                 ],
-                'defaultValue' => 'embed'
-            ]
-        ]
+                'defaultValue' => 'embed',
+            ],
+        ],
     ];
 
     protected static $labels = [
@@ -82,7 +82,7 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
             'tr' => 'Süre:',
             'uk' => 'Тривалість:',
             'ur' => 'دورانیہ:',
-            'vi' => 'Thời lượng:'
+            'vi' => 'Thời lượng:',
         ],
         'broadcast' => [
             'ar' => 'بث:',
@@ -104,7 +104,7 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
             'tr' => 'Yayın:',
             'uk' => 'Трансляція:',
             'ur' => 'نشریات:',
-            'vi' => 'Phát sóng:'
+            'vi' => 'Phát sóng:',
         ],
         'availableuntil' => [
             'ar' => 'متاح حتى:',
@@ -126,7 +126,7 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
             'tr' => 'Kullanılabilir:',
             'uk' => 'Доступно до:',
             'ur' => 'دستیاب ہے:',
-            'vi' => 'Có sẵn đến:'
+            'vi' => 'Có sẵn đến:',
         ],
         'watchdirectly' => [
             'ar' => 'شاهد مباشرة على مشغل الفيديو',
@@ -148,7 +148,7 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
             'tr' => 'Doğrudan video oynatıcıda izle',
             'uk' => 'Дивитися на прямому відеоплеєрі',
             'ur' => 'براہ راست ویڈیو پلیئر پر دیکھیں',
-            'vi' => 'Xem trên trình phát video trực tiếp'
+            'vi' => 'Xem trên trình phát video trực tiếp',
         ],
         'watchonplayer' => [
             'ar' => 'شاهد على مشغل NHK World-Japan',
@@ -170,12 +170,12 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
             'tr' => 'NHK World-Japan oynatıcısında izle',
             'uk' => 'Дивитися на плеєрі NHK World-Japan',
             'ur' => 'NHK World-Japan پلیئر پر دیکھیں',
-            'vi' => 'Xem trên trình phát NHK World-Japan'
-        ]
+            'vi' => 'Xem trên trình phát NHK World-Japan',
+        ],
     ];
 
     protected static $rtlLanguages = [
-        'ar','fa','ur'
+        'ar','fa','ur',
     ];
 
     public function getURI(): string

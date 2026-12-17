@@ -38,7 +38,7 @@ class FinanzflussBridge extends BridgeAbstract
                 'title' => $title->plaintext,
                 'uri' => $url,
                 'content' => $headerimage . '<br />' . $content,
-                'author' => $author->plaintext
+                'author' => $author->plaintext,
             ];
         }
     }

@@ -16,7 +16,7 @@ class TldrTechBridge extends BridgeAbstract
                 'type' => 'number',
                 'required' => true,
                 'exampleValue' => 10,
-                'defaultValue' => 10
+                'defaultValue' => 10,
             ],
             'topic' => [
                 'name' => 'Topic',
@@ -37,9 +37,9 @@ class TldrTechBridge extends BridgeAbstract
                     'IT' => 'it',
                     'Hardware' => 'hardware',
                 ],
-                'defaultValue' => 'tech'
-            ]
-        ]
+                'defaultValue' => 'tech',
+            ],
+        ],
     ];
 
     public function collectData(): void

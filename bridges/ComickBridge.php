@@ -12,7 +12,7 @@ class ComickBridge extends BridgeAbstract
             'type' => 'text',
             'required' => true,
             'title' => 'The part of the URL after /comic/',
-            'exampleValue' => '00-kusuriya-no-hitorigoto-maomao-no-koukyuu-nazotoki-techou'
+            'exampleValue' => '00-kusuriya-no-hitorigoto-maomao-no-koukyuu-nazotoki-techou',
         ],
         'lang' => [
             'name' => 'Language',
@@ -84,7 +84,7 @@ class ComickBridge extends BridgeAbstract
                 'Afrikaans' => 'af',
                 'Latvian' => 'lv',
             ],
-            'defaultValue' => 'en'
+            'defaultValue' => 'en',
         ],
         'fetch' => [
             'name' => 'Fetch chapter page images',
@@ -94,15 +94,15 @@ class ComickBridge extends BridgeAbstract
             'values' => [
                 'None' => 'n',
                 'Content' => 'c',
-                'Enclosure' => 'e'
-            ]
+                'Enclosure' => 'e',
+            ],
         ],
         'limit' => [
             'name' => 'Limit',
             'type' => 'number',
             'title' => 'Maximum number of chapters to return',
-            'defaultValue' => 10
-        ]
+            'defaultValue' => 10,
+        ],
     ]];
 
     private $title;
@@ -116,7 +116,7 @@ class ComickBridge extends BridgeAbstract
 
         // Need a non-cURL UA, otherwise we get Cloudflare 403'd
         $opts = [
-            CURLOPT_USERAGENT => 'rss-bridge (https://github.com/RSS-Bridge/rss-bridge)'
+            CURLOPT_USERAGENT => 'rss-bridge (https://github.com/RSS-Bridge/rss-bridge)',
         ];
         $content = getContents("$API/$url", [], $opts);
         return json_decode($content, true);

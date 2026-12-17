@@ -13,9 +13,9 @@ class SummitsOnTheAirBridge extends BridgeAbstract
             'c' => [
                 'name' => 'count',
                 'required' => true,
-                'defaultValue' => 10
-            ]
-        ]
+                'defaultValue' => 10,
+            ],
+        ],
     ];
 
     public function collectData(): void
@@ -48,7 +48,7 @@ EOL;
                 'uri' => 'https://sotawatch.sota.org.uk/en/',
                 'title' => $title,
                 'content' => $content,
-                'timestamp' => $spot['timeStamp']
+                'timestamp' => $spot['timeStamp'],
             ];
         }
     }

@@ -80,14 +80,14 @@ class HeiseBridge extends FeedExpander
                 //=> 'https://www.heise.de/tp/news-atom.xml',
                 //'Aktuelle News von TechStage'
                 //=> 'https://www.techstage.de/rss.xml',
-            ]
+            ],
         ],
         'limit' => [
             'name' => 'Limit',
             'type' => 'number',
             'required' => false,
             'title' => 'Specify number of full articles to return',
-            'defaultValue' => 5
+            'defaultValue' => 5,
         ],
         'sessioncookie' => [
             'name' => 'Session Cookie',
@@ -98,7 +98,7 @@ class HeiseBridge extends FeedExpander
                 have heise+ articles displayed in full.
                 By default the cookie is 1 year valid.
                 TITLE,
-        ]
+        ],
     ]];
     const LIMIT = 5;
 
@@ -191,7 +191,7 @@ class HeiseBridge extends FeedExpander
 
         $item['uri'] .= '?seite=all';
         $article = getSimpleHTMLDOM($item['uri'], [
-            'cookie: ssohls=' . $sessioncookie
+            'cookie: ssohls=' . $sessioncookie,
         ]);
 
         $article = defaultLinkTo($article, $item['uri']);

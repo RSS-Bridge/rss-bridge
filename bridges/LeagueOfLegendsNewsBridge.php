@@ -36,8 +36,8 @@ class LeagueOfLegendsNewsBridge extends BridgeAbstract
                     'Tiếng Việt' => 'vi-vn',
                     'ภาษาไทย' => 'th-th',
                     '繁體中文' => 'zh-tw',
-                    'العربية' => 'ar-ae'
-                ]
+                    'العربية' => 'ar-ae',
+                ],
             ],
             'category' => [
                 'name' => 'Category',
@@ -52,8 +52,8 @@ class LeagueOfLegendsNewsBridge extends BridgeAbstract
                     'Media' => 'media',
                     'Merch' => 'merch',
                     'Community' => 'community',
-                    'Riot Games' => 'riot-games'
-                ]
+                    'Riot Games' => 'riot-games',
+                ],
             ],
             'onlyPatchNotes' => [
                 'name' => 'Only patch notes',

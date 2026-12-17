@@ -15,7 +15,7 @@ class BlueskyBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => true,
                 'exampleValue' => 'did:plc:z72i7hdynmk6r22z27h6tvur',
-                'title' => 'ATProto / Bsky.app handle or DID'
+                'title' => 'ATProto / Bsky.app handle or DID',
             ],
             'feed_filter' => [
                 'name' => 'Feed type',
@@ -26,25 +26,25 @@ class BlueskyBridge extends BridgeAbstract
                     'All posts, replies and reposts' => 'posts_with_replies',
                     'Root posts only' => 'posts_no_replies',
                     'Media only' => 'posts_with_media',
-                ]
+                ],
             ],
 
             'include_reposts' => [
                 'name' => 'Include Reposts?',
                 'type' => 'checkbox',
-                'defaultValue' => 'checked'
+                'defaultValue' => 'checked',
             ],
 
             'include_reply_context' => [
                 'name' => 'Include Reply context?',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
 
             'verbose_title' => [
                 'name' => 'Use verbose feed item titles?',
-                'type' => 'checkbox'
-            ]
-        ]
+                'type' => 'checkbox',
+            ],
+        ],
     ];
 
     private $profile;

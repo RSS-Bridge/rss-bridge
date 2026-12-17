@@ -36,13 +36,13 @@ class TCBScansBridge extends BridgeAbstract
             'name' => 'Load images in the item',
             'type' => 'checkbox',
             'title' => 'Activate to always load the full chapter',
-            'defaultValue' => 'checked'
+            'defaultValue' => 'checked',
         ],
         'hide_title' => [
             'name' => 'Hide title of the chapter',
             'type' => 'checkbox',
-            'title' => 'Activate to hide the title of the chapter and just show the number'
-        ]
+            'title' => 'Activate to hide the title of the chapter and just show the number',
+        ],
     ]];
     const CACHE_TIMEOUT = 60 * 15;
 

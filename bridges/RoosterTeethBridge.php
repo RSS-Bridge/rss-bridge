@@ -31,7 +31,7 @@ class RoosterTeethBridge extends BridgeAbstract
                     'Squad Team Force' => 'squad-team-force',
                     'Sugar Pine 7' => 'sugar-pine-7',
                     'The Yogscast' => 'the-yogscast',
-                ]
+                ],
             ],
             'sort' => [
                 'type' => 'list',
@@ -39,9 +39,9 @@ class RoosterTeethBridge extends BridgeAbstract
                 'title' => 'Select a sort order',
                 'values' => [
                     'Newest -> Oldest' => 'desc',
-                    'Oldest -> Newest' => 'asc'
+                    'Oldest -> Newest' => 'asc',
                 ],
-                'defaultValue' => 'desc'
+                'defaultValue' => 'desc',
             ],
             'first' => [
                 'type' => 'list',
@@ -49,8 +49,8 @@ class RoosterTeethBridge extends BridgeAbstract
                 'title' => 'Select whether to include "First" videos before they are public',
                 'values' => [
                     'True' => true,
-                    'False' => false
-                ]
+                    'False' => false,
+                ],
             ],
             'episodeImage' => [
                 'name' => 'Episode Image',
@@ -63,9 +63,9 @@ class RoosterTeethBridge extends BridgeAbstract
                 'type' => 'number',
                 'required' => false,
                 'title' => 'Maximum number of items to return',
-                'defaultValue' => 10
-            ]
-        ]
+                'defaultValue' => 10,
+            ],
+        ],
     ];
 
     public function collectData(): void

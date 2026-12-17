@@ -13,7 +13,7 @@ class SongkickBridge extends BridgeAbstract
             'type' => 'text',
             'required' => true,
             'exampleValue' => '2506696-imagine-dragons',
-        ]
+        ],
     ] ];
 
     const ARTIST_URI = 'https://www.songkick.com/artists/%s/';

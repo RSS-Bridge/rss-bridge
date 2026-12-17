@@ -22,8 +22,8 @@ class BazarakiBridge extends BridgeAbstract
                 'title'        => 'Enter the number of adverts to fetch. (max 50)',
                 'exampleValue' => '10',
                 'defaultValue' => 10,
-            ]
-        ]
+            ],
+        ],
     ];
 
     public function collectData(): void

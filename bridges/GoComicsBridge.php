@@ -15,7 +15,7 @@ class GoComicsBridge extends BridgeAbstract
             'name' => 'comicname',
             'type' => 'text',
             'exampleValue' => 'heartofthecity',
-            'required' => true
+            'required' => true,
         ],
         'date-in-title' => [
             'name' => "Add date and full name to each day's title",
@@ -26,15 +26,15 @@ class GoComicsBridge extends BridgeAbstract
             'name' => 'Limit',
             'type' => 'number',
             'title' => 'The number of recent comics to get',
-            'defaultValue' => 2
-        ]
+            'defaultValue' => 2,
+        ],
     ]];
 
     public function collectData(): void
     {
         $link = $this->getURI();
         $header = [
-            'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36'
+            'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36',
         ];
         try {
             $landingpage = getSimpleHTMLDOM($link, $header);

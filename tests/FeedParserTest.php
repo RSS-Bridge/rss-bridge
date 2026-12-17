@@ -231,7 +231,7 @@ final class FeedParserTest extends TestCase
                     'starRating' => '',
                     'statistics' => '',
                 ],
-            ]
+            ],
         ];
         $actual = $feed['items'][0]['media'];
         $this->assertSame($expected, $actual);

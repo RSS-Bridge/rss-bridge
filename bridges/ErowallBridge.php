@@ -13,20 +13,20 @@ class ErowallBridge extends BridgeAbstract
                 'type' => 'number',
                 'name' => 'Count',
                 'title' => 'How many wallpapers to fetch',
-                'defaultValue' => 16
-            ]
+                'defaultValue' => 16,
+            ],
         ],
         'By tag' => [
             'tag' => [
                 'type' => 'text',
                 'name' => 'tag',
                 'title' => 'Filter results by tag (e.g. playboy)',
-                'required' => true
-            ]
+                'required' => true,
+            ],
         ],
         'Latest' => [],
         'Most viewed' => [],
-        'Most downloaded' => []
+        'Most downloaded' => [],
     ];
 
     public function collectData(): void
@@ -53,7 +53,7 @@ class ErowallBridge extends BridgeAbstract
                     'uri' => self::URI . $n->href,
                     'uid' => "$uid",
                     'enclosures' => [ $imageURL ],
-                    'content' => "<img src=\"$imageURL\"/>"
+                    'content' => "<img src=\"$imageURL\"/>",
                 ];
 
                 $tags = basename($n->title, ' wallpaper');

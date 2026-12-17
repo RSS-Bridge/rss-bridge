@@ -17,7 +17,7 @@ class ThePirateBayBridge extends BridgeAbstract
         'q' => [
             'name' => 'keywords/username/category, separated by semicolons',
             'exampleValue' => 'simpsons',
-            'required' => true
+            'required' => true,
         ],
         'crit' => [
             'type' => 'list',
@@ -26,7 +26,7 @@ class ThePirateBayBridge extends BridgeAbstract
                 'search' => 'search',
                 'category' => 'cat',
                 'user' => 'usr',
-            ]
+            ],
         ],
         'catCheck' => [
             'type' => 'checkbox',
@@ -34,7 +34,7 @@ class ThePirateBayBridge extends BridgeAbstract
         ],
         'cat' => [
             'name' => 'Category number',
-            'exampleValue' => '100, 200… See TPB for category number'
+            'exampleValue' => '100, 200… See TPB for category number',
         ],
         'trusted' => [
             'type' => 'checkbox',

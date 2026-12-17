@@ -19,7 +19,7 @@ EOL,
                 'type' => 'text',
                 'exampleValue' => 'https://hackaday.com/blog/',
                 'defaultValue' => 'https://hackaday.com/blog/',
-                'required' => true
+                'required' => true,
             ],
 
             'item' => [
@@ -33,7 +33,7 @@ EOL,
                 'type' => 'text',
                 'exampleValue' => '//article[contains(@class, "type-post")]',
                 'defaultValue' => '//article[contains(@class, "type-post")]',
-                'required' => true
+                'required' => true,
             ],
 
             'title' => [
@@ -46,7 +46,7 @@ EOL,
                 'type' => 'text',
                 'exampleValue' => './/h1[@class="entry-title"]',
                 'defaultValue' => './/h1[@class="entry-title"]',
-                'required' => true
+                'required' => true,
             ],
 
             'content' => [
@@ -60,7 +60,7 @@ EOL,
                 'type' => 'text',
                 'exampleValue' => './/div[@class="entry-content"]',
                 'defaultValue' => './/div[@class="entry-content"]',
-                'required' => false
+                'required' => false,
             ],
 
             'raw_content' => [
@@ -71,7 +71,7 @@ EOL,
                 EOL,
                 'type' => 'checkbox',
                 'defaultValue' => false,
-                'required' => false
+                'required' => false,
             ],
 
             'uri' => [
@@ -86,7 +86,7 @@ EOL,
                 'type' => 'text',
                 'exampleValue' => './/a[@rel="bookmark"]/@href',
                 'defaultValue' => './/a[@rel="bookmark"]/@href',
-                'required' => false
+                'required' => false,
             ],
 
             'author' => [
@@ -98,7 +98,7 @@ followed by two forward slashes, referring to any descendant nodes of
 the article item node.
 EOL,
                 'type' => 'text',
-                'required' => false
+                'required' => false,
             ],
 
             'timestamp' => [
@@ -113,7 +113,7 @@ EOL,
                 'type' => 'text',
                 'exampleValue' => './/span[@class="entry-date"]',
                 'defaultValue' => './/span[@class="entry-date"]',
-                'required' => false
+                'required' => false,
             ],
 
             'enclosures' => [
@@ -128,7 +128,7 @@ EOL,
                 'type' => 'text',
                 'exampleValue' => './/img/@src',
                 'defaultValue' => './/img/@src',
-                'required' => false
+                'required' => false,
             ],
 
             'categories' => [
@@ -145,7 +145,7 @@ EOL,
                 'type' => 'text',
                 'exampleValue' => './/a[@rel="category tag"]',
                 'defaultValue' => './/a[@rel="category tag"]',
-                'required' => false
+                'required' => false,
             ],
 
             'fix_encoding' => [
@@ -157,10 +157,10 @@ function on all extracted texts. Try this in case you see "broken" or
 or any other non-ascii characters.
 EOL,
                 'type' => 'checkbox',
-                'required' => false
+                'required' => false,
             ],
 
-        ]
+        ],
     ];
 
     /**

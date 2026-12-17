@@ -14,7 +14,7 @@ class DemosBerlinBridge extends BridgeAbstract
             'title' => 'Einträge für die nächsten Tage zurückgeben',
             'required' => true,
             'defaultValue' => 7,
-        ]
+        ],
     ]];
 
     public function getIcon(): string

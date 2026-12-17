@@ -122,8 +122,8 @@ class BodaccBridge extends BridgeAbstract
                     'Wallis-et-Futuna' => '986',
                     'Polynésie française' => '987',
                     'Nouvelle-Calédonie' => '988',
-                    'Île de Clipperton' => '989'
-                ]
+                    'Île de Clipperton' => '989',
+                ],
             ],
             'famille' => [
                 'name' => 'Famille',
@@ -139,8 +139,8 @@ class BodaccBridge extends BridgeAbstract
                     'Procédures de conciliation' => 'conciliation',
                     'Procédures de rétablissement professionnel' => 'retablissement_professionnel',
                     'Radiations' => 'radiation',
-                    'Ventes et cessions' => 'vente'
-                ]
+                    'Ventes et cessions' => 'vente',
+                ],
             ],
             'type' => [
                 'name' => 'Type',
@@ -149,10 +149,10 @@ class BodaccBridge extends BridgeAbstract
                     'Tous' => null,
                     'Avis initial' => 'annonce',
                     "Avis d'annulation" => 'annulation',
-                    'Avis rectificatif' => 'rectificatif'
-                ]
-            ]
-        ]
+                    'Avis rectificatif' => 'rectificatif',
+                ],
+            ],
+        ],
     ];
 
     public function collectData(): void

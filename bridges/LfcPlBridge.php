@@ -16,8 +16,8 @@ class LfcPlBridge extends BridgeAbstract
                     'No' => 'no',
                     'Yes' => 'yes',
                 ],
-            ]
-        ]
+            ],
+        ],
     ];
 
     public function collectData(): void

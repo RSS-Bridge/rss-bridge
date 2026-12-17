@@ -14,18 +14,18 @@ class GitlabIssueBridge extends BridgeAbstract
                 'name' => 'Gitlab instance host name',
                 'exampleValue' => 'gitlab.com',
                 'defaultValue' => 'gitlab.com',
-                'required' => true
+                'required' => true,
             ],
             'u' => [
                 'name' => 'User/Organization name',
                 'exampleValue' => 'gitlab-org',
-                'required' => true
+                'required' => true,
             ],
             'p' => [
                 'name' => 'Project name',
                 'exampleValue' => 'gitlab-foss',
-                'required' => true
-            ]
+                'required' => true,
+            ],
 
         ],
         'Issue comments' => [
@@ -33,25 +33,25 @@ class GitlabIssueBridge extends BridgeAbstract
                 'name' => 'Issue number',
                 'type' => 'number',
                 'exampleValue' => '1',
-                'required' => true
-            ]
+                'required' => true,
+            ],
         ],
         'Merge Request comments' => [
             'i' => [
                 'name' => 'Merge Request number',
                 'type' => 'number',
                 'exampleValue' => '1',
-                'required' => true
-            ]
+                'required' => true,
+            ],
         ],
         'Epic comments' => [
             'i' => [
                 'name' => 'Epic number',
                 'type' => 'number',
                 'exampleValue' => '1',
-                'required' => true
-            ]
-        ]
+                'required' => true,
+            ],
+        ],
     ];
 
     public function getName()

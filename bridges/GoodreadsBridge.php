@@ -19,7 +19,7 @@ class GoodreadsBridge extends BridgeAbstract
                 'required' => true,
                 'title' => 'Should look somewhat like goodreads.com/author/show/',
                 'pattern' => '^(https:\/\/)?(www.)?goodreads\.com\/author\/show\/\d+\..*$',
-                'exampleValue' => 'https://www.goodreads.com/author/show/38550.Brandon_Sanderson'
+                'exampleValue' => 'https://www.goodreads.com/author/show/38550.Brandon_Sanderson',
             ],
             'published_only' => [
                 'name' => 'Show published books only',
@@ -73,7 +73,7 @@ class GoodreadsBridge extends BridgeAbstract
             . '"></a>';
             $item['timestamp'] = $date;
             $item['enclosures'] = [
-            $row->find('.bookCover', 0)->getAttribute('src')
+            $row->find('.bookCover', 0)->getAttribute('src'),
             ];
 
             $this->items[] = $item; // Add item to the list

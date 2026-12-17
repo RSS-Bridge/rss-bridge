@@ -33,8 +33,8 @@ class XenForoBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => true,
                 'title' => 'Insert URL to the thread for which the feed should be generated',
-                'exampleValue' => 'https://xenforo.com/community/threads/guide-to-suggestions.2285/'
-            ]
+                'exampleValue' => 'https://xenforo.com/community/threads/guide-to-suggestions.2285/',
+            ],
         ],
         'global' => [
             'limit' => [
@@ -42,9 +42,9 @@ class XenForoBridge extends BridgeAbstract
                 'type' => 'number',
                 'required' => false,
                 'title' => 'Specify maximum number of elements to return in the feed',
-                'defaultValue' => 10
-            ]
-        ]
+                'defaultValue' => 10,
+            ],
+        ],
     ];
     const CACHE_TIMEOUT = 7200; // 10 minutes
 
@@ -378,7 +378,7 @@ class XenForoBridge extends BridgeAbstract
             'September',
             'October',
             'November',
-            'December'
+            'December',
         ];
 
         switch ($lang) {
@@ -399,7 +399,7 @@ class XenForoBridge extends BridgeAbstract
                     'September',
                     'Oktober',
                     'November',
-                    'Dezember'
+                    'Dezember',
                 ];
 
                 $mnamesdeshort = [
@@ -414,7 +414,7 @@ class XenForoBridge extends BridgeAbstract
                     'Sep.',
                     'Okt.',
                     'Nov.',
-                    'Dez.'
+                    'Dez.',
                 ];
 
                 $date = str_ireplace($mnamesde, $mnamesen, $date);

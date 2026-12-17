@@ -9,8 +9,8 @@ class StravaBridge extends BridgeAbstract
         [
             'athleteID' => [
                 'name' => 'athleteID',
-                'required' => true
-            ]
+                'required' => true,
+            ],
         ],
     ];
 
@@ -21,7 +21,7 @@ class StravaBridge extends BridgeAbstract
     {
         if (preg_match('/strava\.com\/athletes\/([\d]+)/', $url, $matches) > 0) {
             return [
-                'athleteID' => $matches[1]
+                'athleteID' => $matches[1],
             ];
         }
         return null;

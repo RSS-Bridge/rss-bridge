@@ -13,14 +13,14 @@ class TikTokBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => true,
                 'exampleValue' => '@tiktok',
-            ]
+            ],
         ]];
 
     const TEST_DETECT_PARAMETERS = [
         'https://www.tiktok.com/@tiktok' => [
             'context' => 'By user',
             'username' => '@tiktok',
-        ]
+        ],
     ];
 
     const CACHE_TIMEOUT = 60 * 60; // 1h
@@ -144,7 +144,7 @@ EOD;
         if (preg_match('/tiktok\.com\/(@[\w]+)/', $url, $matches) > 0) {
             return [
                 'context' => 'By user',
-                'username' => $matches[1]
+                'username' => $matches[1],
             ];
         }
 

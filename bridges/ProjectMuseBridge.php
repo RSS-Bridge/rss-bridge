@@ -17,9 +17,9 @@ class ProjectMuseBridge extends BridgeAbstract
                 'type' => 'list',
                 'values' => [
                     'Technology and Culture' => '194',
-                ]
-            ]
-        ]
+                ],
+            ],
+        ],
     ];
 
     public function collectData(): void

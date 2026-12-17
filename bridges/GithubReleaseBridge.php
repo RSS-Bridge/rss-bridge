@@ -22,19 +22,19 @@ class GitHubReleaseBridge extends BridgeAbstract
             'type' => 'text',
             'required' => true,
             'exampleValue' => 'RSS-Bridge',
-            'title' => 'GitHub user or organization'
+            'title' => 'GitHub user or organization',
         ],
         'repo' => [
             'name' => 'Repository',
             'type' => 'text',
             'required' => true,
             'exampleValue' => 'rss-bridge',
-            'title' => 'GitHub repository name'
+            'title' => 'GitHub repository name',
         ],
         'pre_release' => [
             'name' => 'Include pre-releases',
             'type' => 'checkbox',
-            'title' => 'Include pre-releases in the feed'
+            'title' => 'Include pre-releases in the feed',
         ],
     ]];
 

@@ -30,8 +30,8 @@ class NOSBridge extends BridgeAbstract
                     'Schaatsen' => 'sport/schaatsen',
                     'Tennis' => 'sport/tennis',
                 ],
-            ]
-        ]
+            ],
+        ],
     ];
 
     public function collectData(): void

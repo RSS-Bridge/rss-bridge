@@ -14,9 +14,9 @@ class QwenBlogBridge extends FeedExpander
                 'name' => 'Limit',
                 'type' => 'number',
                 'required' => true,
-                'defaultValue' => 10
+                'defaultValue' => 10,
             ],
-        ]
+        ],
     ];
 
     public function collectData(): void

@@ -19,8 +19,8 @@ class SamMobileUpdateBridge extends BridgeAbstract
                 'name' => 'Country',
                 'exampleValue' => 'EUX',
                 'required' => true,
-            ]
-        ]
+            ],
+        ],
     ];
     const CACHE_TIMEOUT = 7200; // 2h
 

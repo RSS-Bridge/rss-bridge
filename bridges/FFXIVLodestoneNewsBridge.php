@@ -37,8 +37,8 @@ class FFXIVLodestoneNewsBridge extends BridgeAbstract
                 ],
                 'title' => 'Choose article category',
                 'defaultValue' => 'all',
-            ]
-        ]
+            ],
+        ],
     ];
 
     public function getIcon(): string

@@ -42,7 +42,7 @@ class KilledbyMicrosoftBridge extends BridgeAbstract
                 'title' => $title,
                 'uid' => $service['slug'],
                 'uri' => $service['link'],
-                'content' => $content
+                'content' => $content,
             ];
         }
     }

@@ -52,7 +52,7 @@ class PepperBridgeAbstract extends BridgeAbstract
         $selectorDescription = implode(
             ' ', /* Notice this is a space! */
             [
-                'overflow--wrap-break'
+                'overflow--wrap-break',
             ]
         );
 
@@ -167,7 +167,7 @@ HEREDOC;
         // CURL Options
         $opts = [
             CURLOPT_POST => 1,
-            CURLOPT_POSTFIELDS => $queryJSON
+            CURLOPT_POSTFIELDS => $queryJSON,
         ];
         $json = getContents($url, $header, $opts);
         $objects = json_decode($json);

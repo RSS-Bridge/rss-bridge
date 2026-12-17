@@ -13,8 +13,8 @@ class OglafBridge extends FeedExpander
                 'type' => 'number',
                 'defaultValue' => 10,
                 'required' => true,
-            ]
-        ]
+            ],
+        ],
     ];
 
     public function collectData(): void

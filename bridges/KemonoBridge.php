@@ -23,7 +23,7 @@ class KemonoBridge extends BridgeAbstract
                 'OnlyFans' => 'onlyfans',
                 'Fansly' => 'fansly',
                 'CandFans' => 'candfans',
-            ]
+            ],
         ],
         'user' => [
             'name' => 'User ID/Name',

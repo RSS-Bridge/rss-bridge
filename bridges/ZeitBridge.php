@@ -39,16 +39,16 @@ class ZeitBridge extends FeedExpander
                 'Sport'
                 => 'https://newsfeed.zeit.de/sport/index',
                 'Alle Inhalte'
-                => 'https://newsfeed.zeit.de/all'
-            ]
+                => 'https://newsfeed.zeit.de/all',
+            ],
         ],
         'limit' => [
             'name' => 'Limit',
             'type' => 'number',
             'required' => false,
             'title' => 'Specify number of full articles to return',
-            'defaultValue' => 5
-        ]
+            'defaultValue' => 5,
+        ],
     ]];
 
     public function collectData(): void

@@ -41,7 +41,7 @@ class SleeperFantasyFootballBridge extends BridgeAbstract
         $timestamp = strtotime($timeString);
         return [
             'author' => $author,
-            'timestamp' => $timestamp
+            'timestamp' => $timestamp,
         ];
     }
 }

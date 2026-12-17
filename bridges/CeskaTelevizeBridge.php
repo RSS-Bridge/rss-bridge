@@ -13,9 +13,9 @@ class CeskaTelevizeBridge extends BridgeAbstract
             'url' => [
                 'name' => 'url to the show',
                 'required' => true,
-                'exampleValue' => 'https://www.ceskatelevize.cz/porady/1097181328-udalosti/'
-            ]
-        ]
+                'exampleValue' => 'https://www.ceskatelevize.cz/porady/1097181328-udalosti/',
+            ],
+        ],
     ];
 
     private ?string $feedUri = null;

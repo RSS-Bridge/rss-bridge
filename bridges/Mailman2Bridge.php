@@ -17,7 +17,7 @@ class Mailman2Bridge extends BridgeAbstract
                             EOL
                 , 'type' => 'text',
                 'exampleValue' => 'https://mailman.nginx.org/pipermail/nginx-announce/',
-                'required' => true
+                'required' => true,
             ],
             'limit' => [
                 'name' => 'Limit',
@@ -43,7 +43,7 @@ class Mailman2Bridge extends BridgeAbstract
             $downloadUrl = $tr->find('a[href$=".txt"], a[href$=".txt.gz"]', 0);
             $archives[$key] = [
                 'bydate' => $archiveUrl ? $archiveUrl->getAttribute('href') : null,
-                'download' => $downloadUrl ? $downloadUrl->getAttribute('href') : null
+                'download' => $downloadUrl ? $downloadUrl->getAttribute('href') : null,
             ];
         }
 
@@ -75,7 +75,7 @@ class Mailman2Bridge extends BridgeAbstract
                 // Urls cannot be reconstructed from the txt content.
                 $mails[] = [
                     'url' => $mailUrls[$index],
-                    'content' => $content
+                    'content' => $content,
                 ];
             }
             if (count($mails) > $limit) {

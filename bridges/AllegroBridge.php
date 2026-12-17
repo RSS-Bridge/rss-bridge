@@ -21,13 +21,13 @@ class AllegroBridge extends BridgeAbstract
         'includeSponsoredOffers' => [
             'type' => 'checkbox',
             'name' => 'Include Sponsored Offers',
-            'defaultValue' => 'checked'
+            'defaultValue' => 'checked',
         ],
         'includePromotedOffers' => [
             'type' => 'checkbox',
             'name' => 'Include Promoted Offers',
-            'defaultValue' => 'checked'
-        ]
+            'defaultValue' => 'checked',
+        ],
     ]];
 
     public function getName()

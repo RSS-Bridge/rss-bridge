@@ -25,8 +25,8 @@ class InternationalInstituteForStrategicStudiesBridge extends BridgeAbstract
                 'filter' => (object)[],
                 'tags' => null,
                 'sortType' => 'Newest',
-                'restrictionType' => 'Any'
-            ])
+                'restrictionType' => 'Any',
+            ]),
         ];
         $headers = [
             'Accept: application/json, text/plain, */*',
@@ -44,7 +44,7 @@ class InternationalInstituteForStrategicStudiesBridge extends BridgeAbstract
                 'author' => implode(', ', array_map(fn($author) => $author->Name, $record->Authors)),
                 'timestamp' => DateTime::createFromFormat('jS F Y', $record->Date)->format('U'),
                 'content' => $content,
-                'enclosures' => $enclosures
+                'enclosures' => $enclosures,
             ];
         }
     }

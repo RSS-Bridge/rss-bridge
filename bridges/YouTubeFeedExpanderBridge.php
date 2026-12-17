@@ -29,13 +29,13 @@ class YouTubeFeedExpanderBridge extends FeedExpander
         'nocookie' => [
             'name' => 'Use nocookie embed page',
             'type' => 'checkbox',
-            'title' => 'Use nocookie embed page'
+            'title' => 'Use nocookie embed page',
         ],
         'hideshorts' => [
             'name' => 'Hide shorts',
             'type' => 'checkbox',
-            'title' => 'Hide shorts'
-        ]
+            'title' => 'Hide shorts',
+        ],
     ]];
 
     public function collectData(): void

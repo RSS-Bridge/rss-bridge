@@ -13,8 +13,8 @@ class ScarletComicBridge extends FeedExpander
                 'type' => 'number',
                 'defaultValue' => 5,
                 'required' => true,
-            ]
-        ]
+            ],
+        ],
     ];
 
     public function collectData(): void

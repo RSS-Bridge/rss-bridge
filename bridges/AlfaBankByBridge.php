@@ -16,16 +16,16 @@ class AlfaBankByBridge extends BridgeAbstract
 					" клиентов физ. лиц либо для клиентов-юридических лиц и ИП',
                 'values' => [
                     'Новости' => 'news',
-                    'Новости бизнеса' => 'newsBusiness'
+                    'Новости бизнеса' => 'newsBusiness',
                 ],
-                'defaultValue' => 'news'
+                'defaultValue' => 'news',
             ],
             'fullContent' => [
                 'name' => 'Включать содержимое',
                 'type' => 'checkbox',
-                'title' => 'Если выбрано, содержимое уведомлений вставляется в поток (работает медленно)'
-            ]
-        ]
+                'title' => 'Если выбрано, содержимое уведомлений вставляется в поток (работает медленно)',
+            ],
+        ],
     ];
 
     public function collectData(): void

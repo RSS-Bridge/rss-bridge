@@ -13,19 +13,19 @@ class MangaDexBridge extends BridgeAbstract
                 'name' => 'Item Limit',
                 'type' => 'number',
                 'defaultValue' => 10,
-                'required' => true
+                'required' => true,
             ],
             'lang' => [
                 'name' => 'Chapter Languages (default=all)',
                 'title' => 'comma-separated, two-letter language codes (example "en,jp")',
                 'exampleValue' => 'en,jp',
-                'required' => false
+                'required' => false,
             ],
             'contentRating' => [
                 'name' => 'Content Ratings (default=safe,suggestive,erotica)',
                 'title' => 'comma-separated: safe, suggestive, erotica, pornographic',
                 'exampleValue' => 'safe,suggestive,erotica',
-                'required' => false
+                'required' => false,
             ],
             'images' => [
                 'name' => 'Fetch chapter page images',
@@ -35,29 +35,29 @@ class MangaDexBridge extends BridgeAbstract
                 'values' => [
                     'None' => 'no',
                     'Data Saver' => 'saver',
-                    'Full Quality' => 'yes'
-                ]
-            ]
+                    'Full Quality' => 'yes',
+                ],
+            ],
 
         ],
         'Title Chapters' => [
             'url' => [
                 'name' => 'URL to title page',
                 'exampleValue' => 'https://mangadex.org/title/f9c33607-9180-4ba6-b85c-e4b5faee7192/official-test-manga',
-                'required' => true
+                'required' => true,
             ],
             'external' => [
                 'name' => 'Allow external feed items',
                 'type' => 'checkbox',
-                'title' => 'Some chapters are inaccessible or only available on an external site. Include these?'
-            ]
+                'title' => 'Some chapters are inaccessible or only available on an external site. Include these?',
+            ],
         ],
         'Search Chapters' => [
             'chapter' => [
                 'name' => 'Chapter Number (default=all)',
                 'title' => 'The example value finds the newest first chapters',
                 'exampleValue' => 1,
-                'required' => false
+                'required' => false,
             ],
             'groups' => [
                 'name' => 'Group UUID (default=all)',
@@ -74,9 +74,9 @@ class MangaDexBridge extends BridgeAbstract
             'external' => [
                 'name' => 'Allow external feed items',
                 'type' => 'checkbox',
-                'title' => 'Some chapters are inaccessible or only available on an external site. Include these?'
-            ]
-        ]
+                'title' => 'Some chapters are inaccessible or only available on an external site. Include these?',
+            ],
+        ],
         // Future Manga Contexts:
         // Manga List (by author or tags): https://api.mangadex.org/swagger.html#/Manga/get-search-manga
         // Random Manga: https://api.mangadex.org/swagger.html#/Manga/get-manga-random
@@ -118,7 +118,7 @@ class MangaDexBridge extends BridgeAbstract
     protected function getAPI(): string
     {
         $params = [
-            'limit' => $this->getInput('limit')
+            'limit' => $this->getInput('limit'),
         ];
 
         $array_params = [];
@@ -195,7 +195,7 @@ class MangaDexBridge extends BridgeAbstract
     {
         $api_uri = $this->getAPI();
         $header = array_merge(self::HEADERS, [
-            'Content-Type: application/json'
+            'Content-Type: application/json',
         ]);
         $content = json_decode(getContents($api_uri, $header), true);
         if ($content['result'] == 'ok') {
@@ -274,7 +274,7 @@ class MangaDexBridge extends BridgeAbstract
             if ($this->getInput('images') !== 'no') {
                 $api_uri = self::API_ROOT . 'at-home/server/' . $item['uid'];
                 $header = array_merge(self::HEADERS, [
-                    'Content-Type: application/json'
+                    'Content-Type: application/json',
                 ]);
                 $pages = json_decode(getContents($api_uri, $header), true);
                 if ($pages['result'] != 'ok') {

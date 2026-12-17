@@ -17,9 +17,9 @@ class CachetBridge extends BridgeAbstract
             ], 'additional_info' => [
                 'name' => 'Additional Timestamps',
                 'type' => 'checkbox',
-                'title' => 'Whether to include the given timestamps'
-            ]
-        ]
+                'title' => 'Whether to include the given timestamps',
+            ],
+        ],
     ];
     const CACHE_TIMEOUT = 300;
 

@@ -14,14 +14,14 @@ class ComicsKingdomBridge extends BridgeAbstract
             'type' => 'text',
             'exampleValue' => 'mutts',
             'title' => 'The name of the comic in the URL after https://comicskingdom.com/',
-            'required' => true
+            'required' => true,
         ],
         'limit' => [
             'name' => 'Limit',
             'type' => 'number',
             'title' => 'The number of recent comics to get',
-            'defaultValue' => 10
-        ]
+            'defaultValue' => 10,
+        ],
     ]];
 
     protected $comicName;
@@ -57,7 +57,7 @@ class ComicsKingdomBridge extends BridgeAbstract
                 'date_inclusive'    => 'true',
                 'order'             => 'desc',
                 'page'              => '1',
-                '_embed'            => 'true'
+                '_embed'            => 'true',
             ];
 
             return self::URI . '?' . http_build_query($params);

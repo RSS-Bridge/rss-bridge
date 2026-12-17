@@ -180,7 +180,7 @@ class AuctionetBridge extends BridgeAbstract
                 'Wine, Port & Spirits' => [
                     'All' => '170-wine-port-spirits',
                 ],
-            ]
+            ],
         ],
         'sort_order' => [
             'name' => 'Sort order',
@@ -193,7 +193,7 @@ class AuctionetBridge extends BridgeAbstract
                 'Ending soonest' => 'end_asc_active',
                 'Lowest estimate' => 'estimate_asc',
                 'Highest estimate' => 'estimate_desc',
-                'Recently added' => 'recent'
+                'Recently added' => 'recent',
             ],
         ],
         'country' => [
@@ -206,8 +206,8 @@ class AuctionetBridge extends BridgeAbstract
                 'Germany' => 'DE',
                 'Spain' => 'ES',
                 'Sweden' => 'SE',
-                'United Kingdom' => 'GB'
-            ]
+                'United Kingdom' => 'GB',
+            ],
         ],
         'language' => [
             'name' => 'Language',

@@ -13,9 +13,9 @@ class MallTvBridge extends BridgeAbstract
             'url' => [
                 'name' => 'url to the show',
                 'required' => true,
-                'exampleValue' => 'https://www.mall.tv/zivot-je-hra'
-            ]
-        ]
+                'exampleValue' => 'https://www.mall.tv/zivot-je-hra',
+            ],
+        ],
     ];
 
     private ?string $feedUri = null;
@@ -60,7 +60,7 @@ class MallTvBridge extends BridgeAbstract
                 'title' => $this->fixChars($itemTitle->plaintext),
                 'uri' => $itemUri,
                 'content' => '<img src="' . $itemThumbnail->getAttribute('data-src') . '" />',
-                'timestamp' => $this->getUploadTimeFromUrl($itemUri)
+                'timestamp' => $this->getUploadTimeFromUrl($itemUri),
             ];
 
             $this->items[] = $item;

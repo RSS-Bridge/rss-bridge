@@ -11,7 +11,7 @@ class SubstackBridge extends FeedExpander
     const CONFIGURATION = [
         'sid' => [
             'required' => false,
-        ]
+        ],
     ];
 
     const PARAMETERS = [
@@ -21,9 +21,9 @@ class SubstackBridge extends FeedExpander
                 'required' => true,
                 'type' => 'text',
                 'defaultValue' => 'https://newsletter.pragmaticengineer.com/feed',
-                'title' => 'Usually https://<blog-url>/feed'
-            ]
-        ]
+                'title' => 'Usually https://<blog-url>/feed',
+            ],
+        ],
     ];
 
     public function collectData(): void
@@ -36,13 +36,13 @@ class SubstackBridge extends FeedExpander
                 'ab_experiment_sampled=%22false%22',
                 'substack.sid=' . $this->getOption('sid'),
                 'substack.lli=1',
-                'intro_popup_last_hidden_at=' . (new DateTime())->format('Y-m-d\TH:i:s.v\Z')
+                'intro_popup_last_hidden_at=' . (new DateTime())->format('Y-m-d\TH:i:s.v\Z'),
             ];
             $headers = [
                 'Authority: ' . $authority,
                 'Cache-Control: max-age=0',
                 'User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Safari/537.36',
-                'Cookie: ' . implode('; ', $cookies)
+                'Cookie: ' . implode('; ', $cookies),
             ];
         }
         $this->collectExpandableDatas($this->getInput('url'), -1, $headers);

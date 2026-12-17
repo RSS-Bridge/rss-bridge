@@ -18,10 +18,10 @@ class GovTrackBridge extends FeedExpander
                 'Major Legislative Activity' => 'major-bill-activity',
                 'New Bills and Resolutions' => 'introduced-bills',
                 'New Laws' => 'enacted-bills',
-                'News from Us' => 'posts'
-            ]
+                'News from Us' => 'posts',
+            ],
         ],
-        'limit' => self::LIMIT
+        'limit' => self::LIMIT,
     ]];
 
     public function collectData(): void
@@ -60,7 +60,7 @@ class GovTrackBridge extends FeedExpander
         preg_match('/var selected_feed = "(.*)";/', $html, $preg);
         $opt = [ CURLOPT_POSTFIELDS => [
             'count' => $limit,
-            'feed' => $preg[1]
+            'feed' => $preg[1],
         ]];
 
         $html = getContents(parent::getURI() . 'events/_load_events', $header, $opt);

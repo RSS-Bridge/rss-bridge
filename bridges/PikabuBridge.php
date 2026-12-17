@@ -41,7 +41,7 @@ class PikabuBridge extends BridgeAbstract
             'tag' => [
                 'name' => 'Тег',
                 'exampleValue' => 'it',
-                'required' => true
+                'required' => true,
             ],
             'filter' => [
                 'name' => 'Сортировка',
@@ -51,13 +51,13 @@ class PikabuBridge extends BridgeAbstract
                     'Лучшее' => 'best',
                 ],
                 'defaultValue' => 'new',
-            ]
+            ],
         ],
         'По сообществу' => [
             'community' => [
                 'name' => 'Сообщество',
                 'exampleValue' => 'linux',
-                'required' => true
+                'required' => true,
             ],
             'filter' => [
                 'name' => 'Сортировка',
@@ -68,13 +68,13 @@ class PikabuBridge extends BridgeAbstract
                     'Лучшее' => 'best',
                 ],
                 'defaultValue' => 'new',
-            ]
+            ],
         ],
         'По пользователю' => [
             'user' => [
                 'name' => 'Пользователь',
                 'exampleValue' => 'balisangre',
-                'required' => true
+                'required' => true,
             ],
             'user_filter' => [
                 'name' => 'Сортировка',
@@ -85,13 +85,13 @@ class PikabuBridge extends BridgeAbstract
                     '[Моё]' => 'mine',
                 ],
                 'defaultValue' => 'time',
-            ]
+            ],
         ],
         'По теме' => [
             'theme' => [
                 'name' => 'Тема',
                 'exampleValue' => 'animals',
-                'required' => true
+                'required' => true,
             ],
             'theme_filter' => [
                 'name' => 'Сортировка',
@@ -102,8 +102,8 @@ class PikabuBridge extends BridgeAbstract
                     'Лучшее' => 'best',
                 ],
                 'defaultValue' => 'hot',
-            ]
-        ]
+            ],
+        ],
     ];
 
     public function getURI()

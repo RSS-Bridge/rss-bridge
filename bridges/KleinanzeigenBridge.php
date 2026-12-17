@@ -18,7 +18,7 @@ class KleinanzeigenBridge extends BridgeAbstract
             'category' => [
                 'name' => 'category',
                 'required' => false,
-                'title' => 'search category, e.g. "Damenschuhe" or "Notebooks"'
+                'title' => 'search category, e.g. "Damenschuhe" or "Notebooks"',
             ],
             'location' => [
                 'name' => 'location',
@@ -36,13 +36,13 @@ class KleinanzeigenBridge extends BridgeAbstract
                 'name' => 'minimum price',
                 'required' => false,
                 'type' => 'number',
-                'title' => 'in euros'
+                'title' => 'in euros',
             ],
             'maxprice' => [
                 'name' => 'maximum price',
                 'required' => false,
                 'type' => 'number',
-                'title' => 'in euros'
+                'title' => 'in euros',
             ],
             'pages' => [
                 'name' => 'pages',
@@ -57,14 +57,14 @@ class KleinanzeigenBridge extends BridgeAbstract
                 'type' => 'checkbox',
                 'title' => 'whether Buy It Now is offered',
                 'defaultValue' => 'unchecked',
-            ]
+            ],
         ],
         'By profile' => [
             'userid' => [
                 'name' => 'user id',
                 'required' => true,
                 'type' => 'number',
-                'exampleValue' => 12345678
+                'exampleValue' => 12345678,
             ],
             'pages' => [
                 'name' => 'pages',
@@ -72,7 +72,7 @@ class KleinanzeigenBridge extends BridgeAbstract
                 'type' => 'number',
                 'title' => 'how many pages to fetch',
                 'defaultValue' => 2,
-            ]
+            ],
         ],
     ];
 

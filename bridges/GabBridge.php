@@ -13,7 +13,7 @@ final class GabBridge extends BridgeAbstract
                 'type' => 'text',
                 'defaultValue' => 'realdonaldtrump',
             ],
-        ]
+        ],
     ];
 
     public function collectData(): void

@@ -27,10 +27,10 @@ class MagellantvBridge extends BridgeAbstract
                     'Space' => 'space',
                     'Travel & adventure' => 'travel-adventure',
                     'True crime' => 'true-crime',
-                    'War & military' => 'war-military'
+                    'War & military' => 'war-military',
                 ],
-            ]
-        ]
+            ],
+        ],
     ];
 
     public function getIcon(): string
@@ -82,7 +82,7 @@ class MagellantvBridge extends BridgeAbstract
                 'uri' => $title->href,
                 'timestamp' => strtotime($meta_information->find('div.articlePreview_article-date__8Jyfn', 0)->plaintext),
                 'author' => $meta_information->find('div.articlePreview_article-author__Ie0_u > span', 1)->plaintext,
-                'categories' => $tags_list
+                'categories' => $tags_list,
             ];
 
             $this->items[] = $item;

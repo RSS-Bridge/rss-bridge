@@ -12,17 +12,17 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
                 'name' => 'Channel ID',
                 'type' => 'text',
                 'required' => true,
-                'exampleValue' => 'UCULkRHBdLC5ZcEQBaL0oYHQ'
-            ]
+                'exampleValue' => 'UCULkRHBdLC5ZcEQBaL0oYHQ',
+            ],
         ],
         'By username' => [
             'username' => [
                 'name' => 'Username',
                 'type' => 'text',
                 'required' => true,
-                'exampleValue' => 'YouTubeUK'
+                'exampleValue' => 'YouTubeUK',
             ],
-        ]
+        ],
     ];
 
     const CACHE_TIMEOUT = 3600; // 1 hour

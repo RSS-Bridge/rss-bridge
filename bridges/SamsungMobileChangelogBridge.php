@@ -20,7 +20,7 @@ class SamsungMobileChangelogBridge extends BridgeAbstract
                 'required' => true,
                 'exampleValue' => 'EUX',
             ],
-        ]
+        ],
     ];
     private string $device_name = '';
 

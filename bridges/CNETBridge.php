@@ -23,11 +23,11 @@ class CNETBridge extends SitemapBridge
                     'Computing' => 'tech/computing',
                     'Mobile' => 'tech/mobile',
                     'Science' => 'science',
-                    'Services' => 'tech/services-and-software'
-                ]
+                    'Services' => 'tech/services-and-software',
+                ],
             ],
-            'limit' => self::LIMIT
-        ]
+            'limit' => self::LIMIT,
+        ],
     ];
 
     public function collectData(): void

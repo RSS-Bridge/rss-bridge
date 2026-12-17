@@ -16,9 +16,9 @@ class ComboiosDePortugalBridge extends BridgeAbstract
                 'type' => 'list',
                 'values' => [
                     'Português' => 'pt-PT',
-                    'English' => 'en-US'
+                    'English' => 'en-US',
                 ],
-                'defaultValue' => 'pt-PT'
+                'defaultValue' => 'pt-PT',
             ],
             'category' => [
                 'name' => 'Category',
@@ -32,11 +32,11 @@ class ComboiosDePortugalBridge extends BridgeAbstract
                     'Turísticos / Históricos' => 57696,
                     'Urbanos de Coimbra' => 57699,
                     'Urbanos de Lisboa' => 57702,
-                    'Urbanos do Porto' => 57705
+                    'Urbanos do Porto' => 57705,
                 ],
-                'defaultValue' => 0
-            ]
-        ]
+                'defaultValue' => 0,
+            ],
+        ],
     ];
 
     public function collectData(): void

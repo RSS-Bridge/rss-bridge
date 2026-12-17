@@ -15,7 +15,7 @@ class UniverseTodayBridge extends FeedExpander
                 'type' => 'number',
                 'defaultValue' => 10,
                 'exampleValue' => 10,
-                'title' => 'Maximum number of returned feed items. Default 10'
+                'title' => 'Maximum number of returned feed items. Default 10',
             ],
         ],
     ];

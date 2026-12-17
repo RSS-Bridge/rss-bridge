@@ -14,7 +14,7 @@ final class YoutubeTest extends TestCase
             'youtube' => [
                 'iframe' => true,
                 'nocookie' => false,
-            ]
+            ],
         ];
         Configuration::loadConfiguration($config);
 
@@ -42,7 +42,7 @@ final class YoutubeTest extends TestCase
             'youtube' => [
                 'iframe' => false,
                 'nocookie' => false,
-            ]
+            ],
         ];
         Configuration::loadConfiguration($config);
 

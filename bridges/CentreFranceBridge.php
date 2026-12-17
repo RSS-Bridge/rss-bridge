@@ -21,21 +21,21 @@ class CentreFranceBridge extends BridgeAbstract
                     "L'Écho Républicain" => 'lechorepublicain.fr',
                     'Le Journal du Centre' => 'lejdc.fr',
                     "L'Éveil de la Haute-Loire" => 'leveil.fr',
-                    'Le Pays' => 'le-pays.fr'
-                ]
+                    'Le Pays' => 'le-pays.fr',
+                ],
             ],
             'remove-reserved-for-subscribers-articles' => [
                 'name' => 'Remove reserved for subscribers articles',
                 'type' => 'checkbox',
-                'title' => 'Filter out articles that are only available to subscribers'
+                'title' => 'Filter out articles that are only available to subscribers',
             ],
             'limit' => [
                 'name' => 'Limit',
                 'type' => 'number',
                 'title' => 'How many articles to fetch. 0 to disable.',
                 'required' => true,
-                'defaultValue' => 15
-            ]
+                'defaultValue' => 15,
+            ],
         ],
         'Local news' => [
             'locality-slug' => [
@@ -43,9 +43,9 @@ class CentreFranceBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => false,
                 'title' => 'Fetch articles for a specific locality. If not set, headlines from the front page will be used instead.',
-                'exampleValue' => 'moulins-03000'
+                'exampleValue' => 'moulins-03000',
             ],
-        ]
+        ],
     ];
 
     /**
@@ -53,7 +53,7 @@ class CentreFranceBridge extends BridgeAbstract
      */
     private static array $monthNumberByFrenchName = [
         'janvier' => 1, 'février' => 2, 'mars' => 3, 'avril' => 4, 'mai' => 5, 'juin' => 6, 'juillet' => 7,
-        'août' => 8, 'septembre' => 9, 'octobre' => 10, 'novembre' => 11, 'décembre' => 12
+        'août' => 8, 'septembre' => 9, 'octobre' => 10, 'novembre' => 11, 'décembre' => 12,
     ];
 
     public function collectData(): void
@@ -121,7 +121,7 @@ class CentreFranceBridge extends BridgeAbstract
             $item = [
                 'title' => $articleTitle,
                 'uri' => $articleFullURI,
-                ...$this->collectArticleData($articleFullURI)
+                ...$this->collectArticleData($articleFullURI),
             ];
             $this->items[] = $item;
 
@@ -264,7 +264,7 @@ class CentreFranceBridge extends BridgeAbstract
 
         return [
             'newspaper' => $urlMatches[3],
-            'locality-slug' => empty($urlMatches[5]) ? null : $urlMatches[5]
+            'locality-slug' => empty($urlMatches[5]) ? null : $urlMatches[5],
         ];
     }
 }

@@ -210,7 +210,7 @@ EOT;
                 'price'     => $price,
                 'displayPrice'  => null,
                 'currency'  => $currency,
-                'shipping'  => null
+                'shipping'  => null,
             ];
         }
         return $default;
@@ -239,7 +239,7 @@ EOT;
             'uri'       => $this->getURI(),
             'content'   => $content,
             // This is to ensure that feed readers notice the price change
-            'uid'       => md5($data['price'])
+            'uid'       => md5($data['price']),
         ];
 
         $this->items[] = $item;

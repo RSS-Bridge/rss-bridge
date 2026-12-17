@@ -12,17 +12,17 @@ class BakaUpdatesMangaReleasesBridge extends BridgeAbstract
                 'name'      => 'Series ID',
                 'type'      => 'number',
                 'required'  => true,
-                'exampleValue'  => '188066'
-            ]
+                'exampleValue'  => '188066',
+            ],
         ],
         'By list' => [
             'list_id' => [
                 'name'      => 'List ID and Type',
                 'type'      => 'text',
                 'required'  => true,
-                'exampleValue'  => '4395&list=read'
-            ]
-        ]
+                'exampleValue'  => '4395&list=read',
+            ],
+        ],
     ];
     const LIMIT_COLS = 5;
     const LIMIT_ITEMS = 10;

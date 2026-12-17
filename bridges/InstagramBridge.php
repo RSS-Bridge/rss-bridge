@@ -24,22 +24,22 @@ class InstagramBridge extends BridgeAbstract
             'u' => [
                 'name' => 'username',
                 'exampleValue' => 'aesoprockwins',
-                'required' => true
-            ]
+                'required' => true,
+            ],
         ],
         'Hashtag' => [
             'h' => [
                 'name' => 'hashtag',
                 'exampleValue' => 'beautifulday',
-                'required' => true
-            ]
+                'required' => true,
+            ],
         ],
         'Location' => [
             'l' => [
                 'name' => 'location',
                 'exampleValue' => 'london',
-                'required' => true
-            ]
+                'required' => true,
+            ],
         ],
         'global' => [
             'media_type' => [
@@ -52,13 +52,13 @@ class InstagramBridge extends BridgeAbstract
                     'Picture' => 'picture',
                     'Multiple' => 'multiple',
                 ],
-                'defaultValue' => 'all'
+                'defaultValue' => 'all',
             ],
             'direct_links' => [
                 'name' => 'Use direct media links',
                 'type' => 'checkbox',
-            ]
-        ]
+            ],
+        ],
 
     ];
 

@@ -14,10 +14,10 @@ class BruegelBridge extends BridgeAbstract
                 'defaultValue' => '/publications',
                 'values' => [
                     'Publications' => '/publications',
-                    'Commentary' => '/commentary'
-                ]
-            ]
-        ]
+                    'Commentary' => '/commentary',
+                ],
+            ],
+        ],
     ];
 
     public function getIcon(): string

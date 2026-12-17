@@ -41,23 +41,23 @@ class GolemBridge extends FeedExpander
                 'Wirtschaft'
                 => 'https://rss.golem.de/rss.php?ms=wirtschaft&feed=ATOM1.0',
                 'Wissenschaft'
-                => 'https://rss.golem.de/rss.php?ms=wissenschaft&feed=ATOM1.0'
-            ]
+                => 'https://rss.golem.de/rss.php?ms=wissenschaft&feed=ATOM1.0',
+            ],
         ],
         'limit' => [
             'name' => 'Limit',
             'type' => 'number',
             'required' => false,
             'title' => 'Specify number of full articles to return',
-            'defaultValue' => 5
+            'defaultValue' => 5,
         ],
         'urlfilter' => [
             'name' => 'Exclude URLs containing',
             'type' => 'text',
             'required' => false,
             'title' => 'String to filter out articles based on their URL (e.g. exclude adds)',
-            'defaultValue' => '/anzeige-'
-        ]
+            'defaultValue' => '/anzeige-',
+        ],
     ]];
     const LIMIT = 5;
     const HEADERS = ['Cookie: golem_consent20=simple|261101;'];

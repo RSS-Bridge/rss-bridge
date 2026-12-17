@@ -25,9 +25,9 @@ class MagicTheGatheringBridge extends BridgeAbstract
                     'Magic Story' => 'magic-story',
                     'Making Magic' => 'making-magic',
                     'MTG Arena' => 'mtg-arena',
-                ]
-            ]
-        ]
+                ],
+            ],
+        ],
     ];
 
     public function collectData(): void

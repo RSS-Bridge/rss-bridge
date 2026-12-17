@@ -35,7 +35,7 @@ class EpicGamesFreeBridge extends BridgeAbstract
             'name' => 'Country',
             'title' => 'Country store to check for deals',
             'defaultValue' => 'US',
-        ]
+        ],
     ]];
 
     public function collectData(): void

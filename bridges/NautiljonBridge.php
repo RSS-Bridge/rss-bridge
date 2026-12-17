@@ -17,8 +17,8 @@ class NautiljonBridge extends BridgeAbstract
                     'Actualités' => 'actualite',
                     'Brèves' => 'breves',
                 ],
-            ]
-        ]
+            ],
+        ],
     ];
 
     private function formatDate($fright): int|false|null

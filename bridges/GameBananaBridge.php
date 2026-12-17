@@ -18,9 +18,9 @@ class GameBananaBridge extends BridgeAbstract
                 'name' => 'Get updates',
                 'type' => 'checkbox',
                 'required' => false,
-                'title' => 'Enable game updates in feed'
+                'title' => 'Enable game updates in feed',
             ],
-        ]
+        ],
     ];
 
     public function getIcon(): string

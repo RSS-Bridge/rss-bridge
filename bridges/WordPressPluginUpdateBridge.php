@@ -15,8 +15,8 @@ final class WordPressPluginUpdateBridge extends BridgeAbstract
                 'exampleValue' => 'akismet',
                 'required' => true,
                 'title' => 'Slug or url',
-            ]
-        ]
+            ],
+        ],
     ];
 
     public function collectData(): void

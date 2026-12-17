@@ -11,7 +11,7 @@ class CssSelectorFeedExpanderBridge extends CssSelectorBridge
             'feed' => [
                 'name' => 'Feed: URL of truncated RSS feed',
                 'exampleValue' => 'https://example.com/feed.xml',
-                'required' => true
+                'required' => true,
             ],
             'content_selector' => [
                 'name' => 'Selector for each article content',
@@ -20,7 +20,7 @@ class CssSelectorFeedExpanderBridge extends CssSelectorBridge
                     Everything inside that element becomes feed item content.
                     EOT,
                 'exampleValue' => 'article.content',
-                'required' => true
+                'required' => true,
             ],
             'content_cleanup' => [
                 'name' => '[Optional] Content cleanup: List of items to remove',
@@ -42,8 +42,8 @@ class CssSelectorFeedExpanderBridge extends CssSelectorBridge
                 'title' => 'Insert article main image on top of article contents.',
                 'type' => 'checkbox',
             ],
-            'limit' => self::LIMIT
-        ]
+            'limit' => self::LIMIT,
+        ],
     ];
 
     public function collectData(): void

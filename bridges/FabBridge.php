@@ -17,7 +17,7 @@ class FabBridge extends BridgeAbstract
             'Accept: application/json, text/plain, */*',
             'Accept-Language: en',
             'Accept-Encoding: gzip, deflate, br, zstd',
-            'Referer: ' . static::URI
+            'Referer: ' . static::URI,
         ];
 
         $json = getContents($url, $header);

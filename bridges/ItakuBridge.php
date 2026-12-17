@@ -13,13 +13,13 @@ class ItakuBridge extends BridgeAbstract
                 'name' => 'Text to search',
                 'title' => 'Search includes title, description and tags.',
                 'type' => 'text',
-                'exampleValue' => 'Text (incl. tags)'
+                'exampleValue' => 'Text (incl. tags)',
             ],
             'tags' => [
                 'name' => 'Tags to search',
                 'title' => 'Space seperated tags to include in search. Prepend with "-" to exclude, "~" for optional.',
                 'type' => 'text',
-                'exampleValue' => 'tag1 -tag2 ~tag3'
+                'exampleValue' => 'tag1 -tag2 ~tag3',
             ],
             'order' => [
                 'name' => 'Sort by',
@@ -29,9 +29,9 @@ class ItakuBridge extends BridgeAbstract
                     'Newest' => '-date_added',
                     'Oldest' => 'date_added',
                     'Top' => '-num_likes',
-                    'Bottom' => 'num_likes'
+                    'Bottom' => 'num_likes',
                 ],
-                'defaultValue' => '-date_added'
+                'defaultValue' => '-date_added',
             ],
             'range' => [
                 'name' => 'Date range',
@@ -43,33 +43,33 @@ class ItakuBridge extends BridgeAbstract
                     'Past week' => 'week',
                     'Past month' => '30_days',
                     'Past year' => '365_days',
-                    'All time' => ''
+                    'All time' => '',
                 ],
-                'defaultValue' => 'All time'
+                'defaultValue' => 'All time',
             ],
             'video_only' => [
                 'name' => 'Video only?',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'rating_s' => [
                 'name' => 'Include SFW',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'rating_q' => [
                 'name' => 'Include Questionable',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'rating_e' => [
                 'name' => 'Include NSFW',
-                'type' => 'checkbox'
-            ]
+                'type' => 'checkbox',
+            ],
         ],
         'Post Search' => [
             'tags' => [
                 'name' => 'Tags to search',
                 'title' => 'Space seperated tags to include in search. Prepend with "-" to exclude, "~" for optional.',
                 'type' => 'text',
-                'exampleValue' => 'tag1 -tag2 ~tag3'
+                'exampleValue' => 'tag1 -tag2 ~tag3',
             ],
             'order' => [
                 'name' => 'Sort by',
@@ -79,9 +79,9 @@ class ItakuBridge extends BridgeAbstract
                     'Newest' => '-date_added',
                     'Oldest' => 'date_added',
                     'Top' => '-num_likes',
-                    'Bottom' => 'num_likes'
+                    'Bottom' => 'num_likes',
                 ],
-                'defaultValue' => '-date_added'
+                'defaultValue' => '-date_added',
             ],
             'range' => [
                 'name' => 'Date range',
@@ -93,54 +93,54 @@ class ItakuBridge extends BridgeAbstract
                     'Past week' => 'week',
                     'Past month' => '30_days',
                     'Past year' => '365_days',
-                    'All time' => ''
+                    'All time' => '',
                 ],
-                'defaultValue' => 'All time'
+                'defaultValue' => 'All time',
             ],
             'text_only' => [
                 'name' => 'Only include posts with text?',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'rating_s' => [
                 'name' => 'Include SFW',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'rating_q' => [
                 'name' => 'Include Questionable',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'rating_e' => [
                 'name' => 'Include NSFW',
-                'type' => 'checkbox'
-            ]
+                'type' => 'checkbox',
+            ],
         ],
         'User profile' => [
             'user' => [
                 'name' => 'Username',
                 'type' => 'text',
-                'required' => true
+                'required' => true,
             ],
             'user_id' => [
                 'name' => 'User ID',
                 'type' => 'number',
-                'title' => 'User ID, if known.'
+                'title' => 'User ID, if known.',
             ],
             'reshares' => [
                 'name' => 'Include reshares',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'rating_s' => [
                 'name' => 'Include SFW',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'rating_q' => [
                 'name' => 'Include Questionable',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'rating_e' => [
                 'name' => 'Include NSFW',
-                'type' => 'checkbox'
-            ]
+                'type' => 'checkbox',
+            ],
         ],
         'Home feed' => [
             'order' => [
@@ -148,9 +148,9 @@ class ItakuBridge extends BridgeAbstract
                 'type' => 'list',
                 'values' => [
                     'Trending' => '-hotness_score',
-                    'Newest' => '-date_added'
+                    'Newest' => '-date_added',
                 ],
-                'defaultValue' => '-date_added'
+                'defaultValue' => '-date_added',
             ],
             'range' => [
                 'name' => 'Date range',
@@ -162,27 +162,27 @@ class ItakuBridge extends BridgeAbstract
                     'Past week' => 'week',
                     'Past month' => '30_days',
                     'Past year' => '365_days',
-                    'All time' => ''
+                    'All time' => '',
                 ],
-                'defaultValue' => 'All time'
+                'defaultValue' => 'All time',
             ],
             'reshares' => [
                 'name' => 'Include reshares',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'rating_s' => [
                 'name' => 'Include SFW',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'rating_q' => [
                 'name' => 'Include Questionable',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'rating_e' => [
                 'name' => 'Include NSFW',
-                'type' => 'checkbox'
-            ]
-        ]
+                'type' => 'checkbox',
+            ],
+        ],
     ];
 
     public function collectData(): void
@@ -198,7 +198,7 @@ class ItakuBridge extends BridgeAbstract
                 'video_only' => $this->getInput('video_only'),
                 'rating_s' => $this->getInput('rating_s'),
                 'rating_q' => $this->getInput('rating_q'),
-                'rating_e' => $this->getInput('rating_e')
+                'rating_e' => $this->getInput('rating_e'),
             ];
 
             $tag_arr = explode(' ', $this->getInput('tags') ?? '');
@@ -236,7 +236,7 @@ class ItakuBridge extends BridgeAbstract
                 'text_only' => $this->getInput('text_only'),
                 'rating_s' => $this->getInput('rating_s'),
                 'rating_q' => $this->getInput('rating_q'),
-                'rating_e' => $this->getInput('rating_e')
+                'rating_e' => $this->getInput('rating_e'),
             ];
 
             $tag_arr = explode(' ', $this->getInput('tags'));
@@ -272,7 +272,7 @@ class ItakuBridge extends BridgeAbstract
                 'reshares' => $this->getInput('reshares'),
                 'rating_s' => $this->getInput('rating_s'),
                 'rating_q' => $this->getInput('rating_q'),
-                'rating_e' => $this->getInput('rating_e')
+                'rating_e' => $this->getInput('rating_e'),
             ];
 
             if ($this->queriedContext === 'User profile') {
@@ -480,7 +480,7 @@ class ItakuBridge extends BridgeAbstract
                 'CHARACTER' => '',
                 'SPECIES' => '',
                 'GENERAL' => '',
-                'META' => ''
+                'META' => '',
             ];
             foreach ($data['tags'] as $tag) {
                 $url = self::URI . '/tags/' . $tag['id'];
@@ -529,7 +529,7 @@ class ItakuBridge extends BridgeAbstract
             'author' => $data['owner_username'],
             'content' => $content,
             'categories' => ['post'],
-            'uid' => $uri
+            'uid' => $uri,
         ];
     }
 
@@ -555,7 +555,7 @@ class ItakuBridge extends BridgeAbstract
                 'CHARACTER' => '',
                 'SPECIES' => '',
                 'GENERAL' => '',
-                'META' => ''
+                'META' => '',
             ];
             foreach ($data['tags'] as $tag) {
                 $url = self::URI . '/tags/' . $tag['id'];
@@ -604,7 +604,7 @@ class ItakuBridge extends BridgeAbstract
             'author' => $data['owner_username'],
             'content' => $content,
             'categories' => ['commission', $data['comm_type']],
-            'uid' => $uri
+            'uid' => $uri,
         ];
     }
 
@@ -628,7 +628,7 @@ class ItakuBridge extends BridgeAbstract
                 'CHARACTER' => '',
                 'SPECIES' => '',
                 'GENERAL' => '',
-                'META' => ''
+                'META' => '',
             ];
             foreach ($data['tags'] as $tag) {
                 $url = self::URI . '/tags/' . $tag['id'];
@@ -676,7 +676,7 @@ class ItakuBridge extends BridgeAbstract
             'author' => $data['owner_username'],
             'content' => $content,
             'categories' => ['image'],
-            'uid' => $uri
+            'uid' => $uri,
         ];
     }
 

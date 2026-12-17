@@ -14,9 +14,9 @@ class NewgroundsBridge extends BridgeAbstract
                 'name' => 'Username',
                 'type' => 'text',
                 'required' => true,
-                'exampleValue' => 'TomFulp'
-            ]
-        ]
+                'exampleValue' => 'TomFulp',
+            ],
+        ],
     ];
 
     public function collectData(): void

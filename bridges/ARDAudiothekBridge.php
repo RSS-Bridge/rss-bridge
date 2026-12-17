@@ -34,10 +34,10 @@ class ARDAudiothekBridge extends BridgeAbstract
                 'name' => 'Show Link or ID',
                 'required' => true,
                 'title' => 'Link to the show page or just its numeric suffix',
-                'defaultValue' => 'https://www.ardaudiothek.de/sendung/kalk-welk/10777871/'
+                'defaultValue' => 'https://www.ardaudiothek.de/sendung/kalk-welk/10777871/',
             ],
             'limit' => self::LIMIT,
-        ]
+        ],
     ];
 
 
@@ -109,7 +109,7 @@ class ARDAudiothekBridge extends BridgeAbstract
                 $image = str_replace(self::IMAGEWIDTHPLACEHOLDER, (string) self::IMAGEWIDTH, $audio->image->url);
                 $item['enclosures'] = [
                     $audio->audios[0]->url,
-                    $imageSquare
+                    $imageSquare,
                 ];
                 // synopsis in list is shortened, full synopsis is available using one request per item
                 $item['content'] = '<img src="' . $image . '" /><p>' . $audio->synopsis . '</p>';

@@ -42,8 +42,8 @@ class DoujinStyleBridge extends BridgeAbstract
                 'name' => 'Include OGG',
                 'type' => 'checkbox',
                 'defaultValue' => false,
-            ]
-        ]
+            ],
+        ],
     ];
 
     public function collectData(): void

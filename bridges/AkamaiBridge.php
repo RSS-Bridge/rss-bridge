@@ -12,8 +12,8 @@ class AkamaiBridge extends FeedExpander
             'type' => 'number',
             'required' => false,
             'title' => 'Specify number of full articles to return',
-            'defaultValue' => 5
-        ]
+            'defaultValue' => 5,
+        ],
     ]];
 
     const FEED_URI = 'https://feeds.feedburner.com/akamai/blog';

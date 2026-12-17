@@ -12,25 +12,25 @@ class FarsideNitterBridge extends FeedExpander
             'username' => [
                 'name' => 'username',
                 'required' => true,
-                'exampleValue' => 'NASA'
+                'exampleValue' => 'NASA',
             ],
             'noreply' => [
                 'name' => 'Without replies',
                 'type' => 'checkbox',
-                'title' => 'Only return initial tweets'
+                'title' => 'Only return initial tweets',
             ],
             'noretweet' => [
                 'name' => 'Without retweets',
                 'required' => false,
                 'type' => 'checkbox',
-                'title' => 'Hide retweets'
+                'title' => 'Hide retweets',
             ],
             'linkbacktotwitter' => [
                 'name' => 'Link back to twitter',
                 'required' => false,
                 'type' => 'checkbox',
-                'title' => 'Rewrite links back to twitter.com'
-            ]
+                'title' => 'Rewrite links back to twitter.com',
+            ],
         ],
     ];
 
@@ -41,7 +41,7 @@ class FarsideNitterBridge extends FeedExpander
                 'username' => $matches[4],
                 'noreply' => true,
                 'noretweet' => true,
-                'linkbacktotwitter' => true
+                'linkbacktotwitter' => true,
             ];
         }
         return null;

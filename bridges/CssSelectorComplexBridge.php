@@ -17,14 +17,14 @@ class CssSelectorComplexBridge extends BridgeAbstract
             'home_page' => [
                 'name' => 'Site URL: Page with latest articles',
                 'exampleValue' => 'https://example.com/blog/',
-                'required' => true
+                'required' => true,
             ],
             'cookie' => [
                 'name' => '[Optional] Cookie',
                 'title' => <<<EOT
                 Use when the website does not send the page contents, unless a static cookie is included.
                 EOT,
-                'exampleValue' => 'sessionId=deadb33f'
+                'exampleValue' => 'sessionId=deadb33f',
             ],
             'title_cleanup' => [
                 'name' => '[Optional] Text to remove from feed title',
@@ -44,7 +44,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
                 `a` element is used.
                 EOT,
                 'exampleValue' => 'div.article',
-                'required' => true
+                'required' => true,
             ],
             'url_selector' => [
                 'name' => '[Optional] Selector for link elements',
@@ -54,7 +54,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
                     is used to create entries in the feed.
                     EOT,
                 'exampleValue' => 'a.article',
-                'defaultValue' => 'a'
+                'defaultValue' => 'a',
             ],
             'url_pattern' => [
                 'name' => '[Optional] Pattern for site URLs to keep in feed',
@@ -69,7 +69,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
                 the css selectors. (Slower!)
                 Otherwise, the element selected by the article entry selector is used.
                 EOT,
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'article_page_content_selector' => [
                 'name' => '[Optional] Selector to select article element',
@@ -84,14 +84,14 @@ class CssSelectorComplexBridge extends BridgeAbstract
             'title_selector' => [
                 'name' => '[Optional] Selector for the article title',
                 'title' => 'Selector to select the article title',
-                'defaultValue' => 'h1'
+                'defaultValue' => 'h1',
             ],
             'category_selector' => [
                 'name' => '[Optional] Categories',
                 'title' => <<<EOT
                 Selector to extract the catgories the article has
                 EOT,
-                'exampleValue' => 'span.category, #main-category'
+                'exampleValue' => 'span.category, #main-category',
             ],
             'author_selector' => [
                 'name' => '[Optional] Author',
@@ -99,7 +99,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
                 Selector to extract the author of the article. If multiple elements are selected
                 the first one is used.
                 EOT,
-                'exampleValue' => 'span#author'
+                'exampleValue' => 'span#author',
             ],
             'time_selector' => [
                 'name' => '[Optional] Time selector',
@@ -119,9 +119,9 @@ class CssSelectorComplexBridge extends BridgeAbstract
             'remove_styling' => [
                 'name' => '[Optional] Remove styling',
                 'title' => 'Remove class and style attributes from the page elements',
-                'type' => 'checkbox'
-            ]
-        ]
+                'type' => 'checkbox',
+            ],
+        ],
     ];
 
     private string $feedName = '';

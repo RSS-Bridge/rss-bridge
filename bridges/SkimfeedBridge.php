@@ -59,8 +59,8 @@ class SkimfeedBridge extends BridgeAbstract
                     'Venture Beat' => '/news/venture-beat.html',
                     'ReadWriteWeb' => '/news/readwriteweb.html',
                     'High Scalability' => '/news/high-scalability.html',
-                ]
-            ]
+                ],
+            ],
         ],
         self::CONTEXT_HOT_TOPICS => [],
         self::CONTEXT_TECH_NEWS => [ // auto-generated (see below)
@@ -393,7 +393,7 @@ class SkimfeedBridge extends BridgeAbstract
                         'Austin Evans' => '/news/austin-evans.html',
                         'NCIX' => '/news/ncix.html',
                     ],
-                ]
+                ],
             ],
         ],
         self::CONTEXT_CUSTOM => [
@@ -402,17 +402,17 @@ class SkimfeedBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => true,
                 'title' => 'Enter feed numbers from Skimfeed! e.g: 5,8,2,l,p,9,23',
-                'exampleValue' => '5'
-            ]
+                'exampleValue' => '5',
+            ],
         ],
         'global' => [
             'limit' => [
                 'name' => 'Limit',
                 'type' => 'number',
                 'title' => 'Limits the number of returned items in the feed',
-                'exampleValue' => 10
-            ]
-        ]
+                'exampleValue' => 10,
+            ],
+        ],
     ];
 
     public function getURI()

@@ -23,7 +23,7 @@ class CodebergBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => true,
                 'exampleValue' => '513',
-            ]
+            ],
         ],
         'Pull Requests' => [],
         'Releases' => [],
@@ -41,31 +41,31 @@ class CodebergBridge extends BridgeAbstract
                 'type' => 'text',
                 'exampleValue' => 'Community',
                 'required' => true,
-            ]
-        ]
+            ],
+        ],
     ];
 
     const CACHE_TIMEOUT = 1800;
 
     const TEST_DETECT_PARAMETERS = [
         'https://codeberg.org/Codeberg/Community/issues/507' => [
-            'context' => 'Issue Comments', 'username' => 'Codeberg', 'repo' => 'Community', 'issueId' => '507'
+            'context' => 'Issue Comments', 'username' => 'Codeberg', 'repo' => 'Community', 'issueId' => '507',
         ],
         'https://codeberg.org/Codeberg/Community/issues' => [
-            'context' => 'Issues', 'username' => 'Codeberg', 'repo' => 'Community'
+            'context' => 'Issues', 'username' => 'Codeberg', 'repo' => 'Community',
         ],
         'https://codeberg.org/Codeberg/Community/pulls' => [
-            'context' => 'Pull Requests', 'username' => 'Codeberg', 'repo' => 'Community'
+            'context' => 'Pull Requests', 'username' => 'Codeberg', 'repo' => 'Community',
         ],
         'https://codeberg.org/Codeberg/Community/releases' => [
-            'context' => 'Releases', 'username' => 'Codeberg', 'repo' => 'Community'
+            'context' => 'Releases', 'username' => 'Codeberg', 'repo' => 'Community',
         ],
         'https://codeberg.org/Codeberg/Community/commits/branch/master' => [
-            'context' => 'Commits', 'username' => 'Codeberg', 'repo' => 'Community', 'branch' => 'master'
+            'context' => 'Commits', 'username' => 'Codeberg', 'repo' => 'Community', 'branch' => 'master',
         ],
         'https://codeberg.org/Codeberg/Community/commits' => [
-            'context' => 'Commits', 'username' => 'Codeberg', 'repo' => 'Community'
-        ]
+            'context' => 'Commits', 'username' => 'Codeberg', 'repo' => 'Community',
+        ],
     ];
 
     private string $defaultBranch = 'main';

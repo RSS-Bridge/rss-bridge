@@ -112,9 +112,9 @@ class OnVaSortirBridge extends FeedExpander
                     'Valence' => 'valence',
                     'Vannes' => 'vannes',
                     'Zurich' => 'zurich',
-                ]
-            ]
-            ]
+                ],
+            ],
+            ],
     ];
 
     public function collectData(): void

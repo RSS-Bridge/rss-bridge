@@ -24,7 +24,7 @@ class ListAction implements ActionInterface
                 'icon'          => $bridge->getIcon(),
                 'parameters'    => $bridge->getParameters(),
                 'maintainer'    => $bridge->getMaintainer(),
-                'description'   => $bridge->getDescription()
+                'description'   => $bridge->getDescription(),
             ];
         }
         $list->total = count($list->bridges);

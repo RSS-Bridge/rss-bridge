@@ -12,8 +12,8 @@ class PriviblurBridge extends BridgeAbstract
                 'name' => 'URL',
                 'exampleValue' => 'https://priviblur.fly.dev',
                 'required' => true,
-            ]
-        ]
+            ],
+        ],
     ];
 
     private $title;

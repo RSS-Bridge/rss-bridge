@@ -59,7 +59,7 @@ class FilterBridge extends FeedExpander
             'name' => 'Apply filter on title',
             'type' => 'checkbox',
             'required' => false,
-            'defaultValue' => 'checked'
+            'defaultValue' => 'checked',
         ],
         'target_uri' => [
             'name' => 'Apply filter on URI/URL',

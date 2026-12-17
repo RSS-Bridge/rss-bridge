@@ -19,9 +19,9 @@ class EliteDangerousGalnetBridge extends BridgeAbstract
                     'Russian' => 'ru-RU',
                     'Spanish' => 'es-ES',
                 ],
-                'defaultValue' => 'en-US'
-            ]
-        ]
+                'defaultValue' => 'en-US',
+            ],
+        ],
     ];
 
     public function collectData(): void

@@ -13,7 +13,7 @@ class TwitchBridge extends BridgeAbstract
             'type' => 'text',
             'required' => true,
             'exampleValue' => 'criticalrole',
-            'title' => 'Lowercase channel name as seen in channel URL'
+            'title' => 'Lowercase channel name as seen in channel URL',
         ],
         'type' => [
             'name' => 'Type',
@@ -24,10 +24,10 @@ class TwitchBridge extends BridgeAbstract
                 'Highlights' => 'highlight',
                 'Uploads' => 'upload',
                 'Past Premieres' => 'past_premiere',
-                'Premiere Uploads' => 'premiere_upload'
+                'Premiere Uploads' => 'premiere_upload',
             ],
-            'defaultValue' => 'archive'
-        ]
+            'defaultValue' => 'archive',
+        ],
     ]];
 
     const BROADCAST_TYPES = [
@@ -36,13 +36,13 @@ class TwitchBridge extends BridgeAbstract
             'HIGHLIGHT',
             'UPLOAD',
             'PAST_PREMIERE',
-            'PREMIERE_UPLOAD'
+            'PREMIERE_UPLOAD',
         ],
         'archive' => 'ARCHIVE',
         'highlight' => 'HIGHLIGHT',
         'upload' => 'UPLOAD',
         'past_premiere' => 'PAST_PREMIERE',
-        'premiere_upload' => 'PREMIERE_UPLOAD'
+        'premiere_upload' => 'PREMIERE_UPLOAD',
     ];
 
     public function collectData(): void
@@ -88,7 +88,7 @@ EOD;
         $type = $this->getInput('type');
         $variables = [
             'channel' => $channel,
-            'types' => self::BROADCAST_TYPES[$type]
+            'types' => self::BROADCAST_TYPES[$type],
         ];
         $response = $this->apiRequest($query, $variables);
         $data = $response->data;

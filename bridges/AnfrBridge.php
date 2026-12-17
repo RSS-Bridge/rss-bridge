@@ -122,8 +122,8 @@ class AnfrBridge extends BridgeAbstract
                     'Wallis-et-Futuna' => '986',
                     'Polynésie française' => '987',
                     'Nouvelle-Calédonie' => '988',
-                    'Île de Clipperton' => '989'
-                ]
+                    'Île de Clipperton' => '989',
+                ],
             ],
             'generation' => [
                 'name' => 'Génération',
@@ -134,7 +134,7 @@ class AnfrBridge extends BridgeAbstract
                     '3G' => '3G',
                     '4G' => '4G',
                     '5G' => '5G',
-                ]
+                ],
             ],
             'operateur' => [
                 'name' => 'Opérateur',
@@ -161,8 +161,8 @@ class AnfrBridge extends BridgeAbstract
                     'Telco OI' => 'TELCO IO',
                     'United Telecommunication Services Caraïbes' => 'UTS Caraibes',
                     'Ora Mobile' => 'VITI SAS',
-                    'Zeop' => 'ZEOP'
-                ]
+                    'Zeop' => 'ZEOP',
+                ],
             ],
             'statut' => [
                 'name' => 'Statut',
@@ -172,9 +172,9 @@ class AnfrBridge extends BridgeAbstract
                     'En service' => 'En service',
                     'Projet approuvé' => 'Projet approuvé',
                     'Techniquement opérationnel' => 'Techniquement opérationnel',
-                ]
-            ]
-        ]
+                ],
+            ],
+        ],
     ];
 
     public function collectData(): void
@@ -183,7 +183,7 @@ class AnfrBridge extends BridgeAbstract
             'id' => 'observatoire_2g_3g_4g',
             'resource_id' => '88ef0887-6b0f-4d3f-8545-6d64c8f597da',
             'fields' => 'id,adm_lb_nom,sta_nm_dpt,emr_lb_systeme,generation,date_maj,sta_nm_anfr,adr_lb_lieu,adr_lb_add1,adr_lb_add2,adr_lb_add3,adr_nm_cp,statut',
-            'rows' => 10000
+            'rows' => 10000,
         ];
 
         if (!empty($this->getInput('departement'))) {
@@ -226,8 +226,8 @@ class AnfrBridge extends BridgeAbstract
                     'address' => [
                         'street' => trim($street),
                         'postCode' => $record->fields->adr_nm_cp,
-                        'city' => $record->fields->adr_lb_lieu
-                    ]
+                        'city' => $record->fields->adr_lb_lieu,
+                    ],
                 ];
             }
 

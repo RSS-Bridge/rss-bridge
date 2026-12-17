@@ -14,7 +14,7 @@ class MydealsBridge extends PepperBridgeAbstract
                 'name' => 'Stichworten',
                 'type' => 'text',
                 'exampleValue' => 'lamp',
-                'required' => true
+                'required' => true,
             ],
             'hide_expired' => [
                 'name' => 'Abgelaufenes ausblenden',
@@ -29,13 +29,13 @@ class MydealsBridge extends PepperBridgeAbstract
                 'name' => 'Minimaler Preis',
                 'type' => 'text',
                 'title' => 'Minmaler Preis in Euros',
-                'required' => false
+                'required' => false,
             ],
             'priceTo' => [
                 'name' => 'Maximaler Preis',
                 'type' => 'text',
                 'title' => 'maximaler Preis in Euro',
-                'required' => false
+                'required' => false,
             ],
         ],
 
@@ -67,7 +67,7 @@ Dann geben Sie ein:
                 'values' => [
                     'Vom heißesten zum kältesten Deal' => '-hot',
                     'Vom jüngsten Deal zum ältesten' => '-new',
-                ]
+                ],
             ],
         ],
         'Überwachung Diskussion' => [
@@ -83,8 +83,8 @@ Dann geben Sie ein:
                 'type' => 'checkbox',
                 'title' => 'Kommentare, die keine URL enthalten, im Feed ausschließen',
                 'defaultValue' => false,
-                ]
-            ]
+                ],
+            ],
     ];
 
     public $lang = [

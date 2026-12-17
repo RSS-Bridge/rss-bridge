@@ -22,8 +22,8 @@ class MangaReaderBridge extends BridgeAbstract
                 'exampleValue' => 'en',
                 'required' => true,
                 'pattern' => '^[a-z][a-z]$',
-            ]
-        ]
+            ],
+        ],
     ];
 
     protected $feedName = '';

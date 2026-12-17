@@ -15,7 +15,7 @@ class SubitoBridge extends BridgeAbstract
             'name' => 'Search URL',
             'title' => "The URL from your browser's address bar after searching and filtering",
             'exampleValue' => 'https://www.subito.it/annunci-lombardia/vendita/elettronica/milano/milano/?q=iphone',
-            'required' => true
+            'required' => true,
         ],
         'hideSoldItems' => [
             'name' => 'Hide sold items',
@@ -32,7 +32,7 @@ class SubitoBridge extends BridgeAbstract
         $headers = [
                 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:139.0) Gecko/20100101 Firefox/141.0',
                 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
-                'Accept-Language: it-IT,it;q=0.8,en-US;q=0.5,en;q=0.3'
+                'Accept-Language: it-IT,it;q=0.8,en-US;q=0.5,en;q=0.3',
         ];
 
         $dom = getSimpleHTMLDOMCached($url, self::CACHE_TIMEOUT, $headers);

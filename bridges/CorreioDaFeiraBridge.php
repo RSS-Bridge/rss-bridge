@@ -25,9 +25,9 @@ class CorreioDaFeiraBridge extends BridgeAbstract
                     'Reportagem' => 'reportagem',
                     'Sociedade' => 'sociedade',
                     'Tecnologia' => 'tecnologia',
-                ]
-            ]
-        ]
+                ],
+            ],
+        ],
     ];
 
     public function getIcon(): string
