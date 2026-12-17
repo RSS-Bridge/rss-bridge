@@ -215,8 +215,8 @@ HEREDOC;
     {
         if ($jsonDealData['props']['thread']['discountType'] == null) {
             $price = $jsonDealData['props']['thread']['price'];
-                return '<div>' . $this->i8n('price') . ' : '
-                . $price . ' ' . $this->i8n('currency') . '</div>';
+            return '<div>' . $this->i8n('price') . ' : '
+            . $price . ' ' . $this->i8n('currency') . '</div>';
         }
         return '';
     }
@@ -323,9 +323,9 @@ HEREDOC;
         $isFree = $jsonDealData['props']['thread']['shipping']['isFree'];
         $price = $jsonDealData['props']['thread']['shipping']['price'];
         if ($isFree !== null) {
-                return '<div>' . $this->i8n('shipping') . ' : '
-                    . $price . ' ' . $this->i8n('currency')
-                    . '</div>';
+            return '<div>' . $this->i8n('shipping') . ' : '
+                . $price . ' ' . $this->i8n('currency')
+                . '</div>';
         }
         return '';
     }

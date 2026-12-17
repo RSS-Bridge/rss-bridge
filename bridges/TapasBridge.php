@@ -45,13 +45,13 @@ class TapasBridge extends FeedExpander
 
     protected function parseItem(array $item): array
     {
-//        $namespaces = $feedItem->getNamespaces(true);
-//        if (isset($namespaces['content'])) {
-//            $description = $feedItem->children($namespaces['content']);
-//            if (isset($description->encoded)) {
-//                $item['content'] = (string)$description->encoded;
-//            }
-//        }
+        //        $namespaces = $feedItem->getNamespaces(true);
+        //        if (isset($namespaces['content'])) {
+        //            $description = $feedItem->children($namespaces['content']);
+        //            if (isset($description->encoded)) {
+        //                $item['content'] = (string)$description->encoded;
+        //            }
+        //        }
 
         $item['content'] ??= '';
         if ($this->getInput('extend_content')) {

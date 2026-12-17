@@ -191,7 +191,7 @@ EOT;
         $price = null;
         $priceFound = false;
 
-    // find longest repeated string
+        // find longest repeated string
         for ($offset = 0; $offset < strlen($priceString); $offset++) {
             for ($length = 1; substr_count($priceString, substr($priceString, $offset, $length + 1)) >= 2; $length++) {
                 $priceFound = true;

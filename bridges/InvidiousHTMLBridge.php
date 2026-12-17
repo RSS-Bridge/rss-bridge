@@ -145,7 +145,7 @@ class InvidiousHTMLBridge extends BridgeAbstract
         $now = new DateTime();
         $relativeTime = trim($relativeTime);
 
-      // Match pattern: "Shared X unit(s) ago"
+        // Match pattern: "Shared X unit(s) ago"
         if (!preg_match('/shared\s+(\d+)\s+(second|minute|hour|day|week|month|year)s?\s+ago/i', $relativeTime, $matches)) {
             throw new InvalidArgumentException("Cannot parse: '{$relativeTime}'");
         }

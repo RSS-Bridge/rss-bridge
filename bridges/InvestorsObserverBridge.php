@@ -65,7 +65,7 @@ class InvestorsObserverBridge extends BridgeAbstract
             return 'Unable to parse article content';
         }
 
-         // Remove unnecessary elements
+        // Remove unnecessary elements
         $removeSelectors = [
             'script',
             'style',

@@ -45,10 +45,10 @@ class ZDFMediathekBridge extends BridgeAbstract
     {
         $html = getContents($url);
 
-      // Find all <script> tags in the HTML content
+        // Find all <script> tags in the HTML content
         preg_match_all('/<script.*?>(.*?)<\/script>/is', $html, $script_matches);
 
-      // Contains json data
+        // Contains json data
         $data = null;
 
         foreach ($script_matches[1] as $script_content) {

@@ -195,8 +195,8 @@ EOD
             case 'By username':
                 return self::URI
             . urlencode($this->getInput('u'));
-            // Always return without replies!
-            // . ($this->getInput('norep') ? '' : '/with_replies');
+                // Always return without replies!
+                // . ($this->getInput('norep') ? '' : '/with_replies');
             case 'By list':
                 return self::URI
             . urlencode($this->getInput('user'))
@@ -314,7 +314,7 @@ EOD
             // Filter out retweets to remove possible duplicates of original tweet
             switch ($this->queriedContext) {
                 case 'By keyword or hashtag':
-		    // phpcs:ignore
+                    // phpcs:ignore
                     if ((isset($legacy_info->retweeted_status) || isset($legacy_info->retweeted_status_result)) && str_starts_with($legacy_info->full_text, 'RT @')) {
                         continue 2;
                     }

@@ -48,7 +48,7 @@ final class Url implements \Stringable
             ->withPort($parts['port'] ?? ($parts['scheme'] === 'http' ? 80 : 443))
             ->withPath($parts['path'] ?? '/')
             ->withQueryString($parts['query'] ?? null);
-            // Intentionally ignoring fragment
+        // Intentionally ignoring fragment
     }
 
     public static function validate(string $url): bool

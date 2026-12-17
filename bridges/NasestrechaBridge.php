@@ -249,8 +249,8 @@ class NasestrechaBridge extends BridgeAbstract
             // e.g. 'j. F Y' (10. abren 2025) - requires Czech locale
         ];
 
-            // Set locale for parsing month/day names (if using F, M, l, D)
-            // E.g. setlocale(LC_TIME, 'cs_CZ.UTF-8'); or 'en_US.UTF-8');
+        // Set locale for parsing month/day names (if using F, M, l, D)
+        // E.g. setlocale(LC_TIME, 'cs_CZ.UTF-8'); or 'en_US.UTF-8');
 
         foreach ($possibleFormats as $format) {
             // We will try to create a DateTime object from the given format

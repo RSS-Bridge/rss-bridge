@@ -229,7 +229,7 @@ function html_find_seo_metadata($html): array
                             }
                         }
                     }
-                // JSON item that holds an ld+json Author object (or a variant)
+                    // JSON item that holds an ld+json Author object (or a variant)
                 } else if ($ldjson_is_of_type($json, $ldjson_author_types)) {
                     if (isset($json['@id']) && isset($json['name'])) {
                         $ldjson_author_mappings[$json['@id']] = $json['name'];

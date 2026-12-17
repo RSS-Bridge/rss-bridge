@@ -347,10 +347,10 @@ class TwitterClient
 
     public function search($queryParam): mixed
     {
-         $url = sprintf(
-             'https://api.twitter.com/1.1/search/tweets.json?%s',
-             http_build_query($queryParam)
-         );
+        $url = sprintf(
+            'https://api.twitter.com/1.1/search/tweets.json?%s',
+            http_build_query($queryParam)
+        );
         $oauth = $this->getOauthAuthorization($this->oauth_token, $this->oauth_token_secret, 'GET', $url);
         return Json::decode(getContents($url, $this->createHttpHeaders($oauth)), false);
     }

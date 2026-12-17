@@ -147,10 +147,10 @@ class ElektroARGOSBridge extends BridgeAbstract
 
             // Add URI
             $item['uri'] = $this->extractNewsUri($article);
-//            echo $item['uri'] . '<BR>';
+            //            echo $item['uri'] . '<BR>';
             // Add title
             $item['title'] = $this->extractNewsTitle($article);
-//            echo $item['title'] . '<BR>';
+            //            echo $item['title'] . '<BR>';
             $item['enclosures'] = $this->extractImages($article);
 
             // Add to rss query
