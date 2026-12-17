@@ -3,8 +3,11 @@
 class RadioMelodieBridge extends BridgeAbstract
 {
     const NAME = 'Radio Melodie Actu';
+
     const URI = 'https://www.radiomelodie.com';
+
     const DESCRIPTION = 'Retourne les actualités publiées par Radio Melodie';
+
     const MAINTAINER = 'sysadminstory';
 
     public function getIcon(): string

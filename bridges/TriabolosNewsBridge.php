@@ -16,10 +16,15 @@ class TriabolosNewsBridge extends BridgeAbstract
         'Kinderschwimmen'   => 'stories/category/kinderschwimmen',
         'Jugendsparte'   => 'stories/category/jugendsparte',
     ];
+
     const NAME = 'Triabolos News';
+
     const URI = 'https://www.triabolos.de';
+
     const DESCRIPTION = 'News feed of Hamburg Triathlon club Triabolos';
+
     const MAINTAINER = 't3sec';
+
     const CACHE_TIMEOUT = 3600; // seconds
     const PARAMETERS    = [
         [

@@ -3,8 +3,11 @@
 class SensCritiqueBridge extends BridgeAbstract
 {
     const MAINTAINER = 'kranack';
+
     const NAME = 'Sens Critique';
+
     const URI = 'https://www.senscritique.com/';
+
     const CACHE_TIMEOUT = 21600; // 6h
     const DESCRIPTION = 'Sens Critique news';
 

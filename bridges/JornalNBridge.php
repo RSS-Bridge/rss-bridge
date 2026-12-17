@@ -3,10 +3,15 @@
 class JornalNBridge extends BridgeAbstract
 {
     const NAME = 'Jornal N';
+
     const URI = 'https://www.jornaln.pt/';
+
     const DESCRIPTION = 'Returns news from the Portuguese local newspaper Jornal N';
+
     const MAINTAINER = 'rmscoelho';
+
     const CACHE_TIMEOUT = 3600;
+
     const PARAMETERS = [
         [
             'feed' => [

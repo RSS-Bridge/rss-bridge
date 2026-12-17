@@ -3,9 +3,13 @@
 class WikiLeaksBridge extends BridgeAbstract
 {
     const NAME = 'WikiLeaks';
+
     const URI = 'https://wikileaks.org';
+
     const DESCRIPTION = 'Returns the latest news or articles from WikiLeaks';
+
     const MAINTAINER = 'logmanoriginal';
+
     const PARAMETERS = [
         [
             'category' => [

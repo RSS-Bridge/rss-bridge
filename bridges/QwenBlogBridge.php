@@ -3,9 +3,13 @@
 class QwenBlogBridge extends FeedExpander
 {
     const NAME = 'Qwen Blog';
+
     const URI = 'https://qwenlm.github.io/blog/';
+
     const DESCRIPTION = 'Fetch the latest items from Qwen';
+
     const MAINTAINER = 'sqrtminusone';
+
     const CACHE_TIMEOUT = 3600;
 
     const PARAMETERS = [

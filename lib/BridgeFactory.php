@@ -3,6 +3,7 @@
 final class BridgeFactory
 {
     private readonly CacheInterface $cache;
+
     private readonly Logger $logger;
 
     /**
@@ -14,6 +15,7 @@ final class BridgeFactory
      * @var string[]
      */
     private array $enabledBridges = [];
+
     private array $missingEnabledBridges = [];
 
     public function __construct(

@@ -3,9 +3,13 @@
 class StreamCzBridge extends BridgeAbstract
 {
     const NAME = 'Stream.cz';
+
     const URI = 'https://www.stream.cz';
+
     const CACHE_TIMEOUT = 3600;
+
     const DESCRIPTION = 'Return newest videos';
+
     const MAINTAINER = 'Stopka';
 
     const PARAMETERS = [
@@ -19,6 +23,7 @@ class StreamCzBridge extends BridgeAbstract
     ];
 
     private ?string $feedUri = null;
+
     private ?string $feedName = null;
 
     public function collectData(): void

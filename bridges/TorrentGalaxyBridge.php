@@ -3,9 +3,13 @@
 class TorrentGalaxyBridge extends BridgeAbstract
 {
     const NAME = 'Torrent Galaxy';
+
     const URI = 'https://torrentgalaxy.to';
+
     const DESCRIPTION = 'Returns latest torrents';
+
     const MAINTAINER = 'GregThib';
+
     const CACHE_TIMEOUT = 14400; // 24h = 86400s
 
     const PARAMETERS = [

@@ -3,7 +3,9 @@
 class TraktBridge extends BridgeAbstract
 {
     const NAME = 'Trakt';
+
     const DESCRIPTION = "Returns a user's watch history";
+
     const URI = 'https://www.trakt.tv';
 
     const PARAMETERS = [
@@ -22,6 +24,7 @@ class TraktBridge extends BridgeAbstract
     ];
 
     private ?string $feedName = null;
+
     private ?string $iconURL = null;
 
     public function detectParameters($url): ?array
@@ -54,6 +57,7 @@ class TraktBridge extends BridgeAbstract
             $this->items[] = $item;
         }
     }
+
     public function getName()
     {
         if (empty($this->feedName)) {
@@ -61,6 +65,7 @@ class TraktBridge extends BridgeAbstract
         }
         return $this->feedName;
     }
+
     public function getIcon()
     {
         if (empty($this->iconURL)) {

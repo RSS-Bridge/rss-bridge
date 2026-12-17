@@ -3,9 +3,13 @@
 class MagellantvBridge extends BridgeAbstract
 {
     const NAME = 'Magellantv articles';
+
     const URI = 'https://www.magellantv.com/articles';
+
     const DESCRIPTION = 'Articles of the documentery streaming service Magellantv';
+
     const MAINTAINER = 'Vincentvd';
+
     const CACHE_TIMEOUT = 60; // 15 minutes
     const PARAMETERS = [
         [

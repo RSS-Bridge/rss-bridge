@@ -3,9 +3,13 @@
 class YorushikaBridge extends BridgeAbstract
 {
     const NAME = 'Yorushika';
+
     const URI = 'https://yorushika.com';
+
     const DESCRIPTION = "Return news from Yorushika's offical website";
+
     const MAINTAINER = 'Miicat_47';
+
     const PARAMETERS = [
         'global' => [
             'lang' => [

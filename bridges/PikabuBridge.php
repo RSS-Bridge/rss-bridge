@@ -3,8 +3,11 @@
 class PikabuBridge extends BridgeAbstract
 {
     const NAME = 'Пикабу';
+
     const URI = 'https://pikabu.ru';
+
     const DESCRIPTION = 'Посты Пикабу по тегу, сообществу, пользователю или теме';
+
     const MAINTAINER = 'em92';
 
     const TEST_DETECT_PARAMETERS = [

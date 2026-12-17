@@ -5,11 +5,16 @@ declare(strict_types=1);
 class JourTempoBridge extends BridgeAbstract
 {
     const NAME = 'Jour Tempo : jours EJP et jours PP';
+
     const URI = 'https://jourtempo.fr/ejp/ejp-demain/';
+
     const DESCRIPTION = 'EDF EJP days and RTE peak days (PP) in France: today and tomorrow, from the free Jour Tempo API';
+
     const MAINTAINER = 'jourtempo';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const API = 'https://jourtempo.fr/api/v1/';
+
     const PARAMETERS = [
         [
             'signal' => [

@@ -3,11 +3,15 @@
 class RemixAudioBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Simounet';
+
     const NAME = 'RemixAudio';
+
     const URI = 'https://remix.audio';
+
     const CACHE_TIMEOUT = 0; //6h
     //const CACHE_TIMEOUT = 21600; //6h
     const DESCRIPTION = 'RemixAudio profiles';
+
     const PROFILE_QUERY_PARAM = 'profile';
 
     const PARAMETERS = [
@@ -22,6 +26,7 @@ class RemixAudioBridge extends BridgeAbstract
     ];
 
     private $feedTitle;
+
     private $feedIcon;
 
     public function collectData(): void

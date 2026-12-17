@@ -3,12 +3,16 @@
 class ReutersBridge extends BridgeAbstract
 {
     const MAINTAINER = 'hollowleviathan, spraynard, csisoap';
+
     const NAME = 'Reuters';
+
     const URI = 'https://www.reuters.com';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Returns news from Reuters';
 
     private string $feedName = self::NAME;
+
     private bool $useWireAPI = false;
 
     /**

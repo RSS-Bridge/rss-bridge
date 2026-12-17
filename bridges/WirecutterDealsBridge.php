@@ -3,9 +3,13 @@
 class WirecutterDealsBridge extends BridgeAbstract
 {
     const NAME = 'Wirecutter Deals';
+
     const URI = 'https://www.nytimes.com/wirecutter/deals/';
+
     const DESCRIPTION = 'Deals from The Wirecutter';
+
     const MAINTAINER = 'Vynce';
+
     const CACHE_TIMEOUT = 900; // 15 minutes
 
     public function collectData(): void

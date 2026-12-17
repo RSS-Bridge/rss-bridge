@@ -3,9 +3,13 @@
 class RumbleBridge extends BridgeAbstract
 {
     const NAME = 'Rumble.com';
+
     const URI = 'https://rumble.com/';
+
     const DESCRIPTION = 'Fetches the latest channel/user videos and livestreams.';
+
     const MAINTAINER = 'dvikan, NotsoanoNimus';
+
     const CACHE_TIMEOUT = 60 * 60; // 1h
     const PARAMETERS = [
         [

@@ -5,9 +5,13 @@ declare(strict_types=1);
 class PlaySrfBridge extends BridgeAbstract
 {
     const NAME = 'Play SRF / RTS / RSI / RTR';
+
     const URI = 'https://www.srf.ch/play/tv';
+
     const DESCRIPTION = 'Feed of any show in the Play SRF / RTS / RSI / RTR portals, specified by its ID';
+
     const MAINTAINER = 'giodi';
+
     const PARAMETERS = [
     [
       'showId' => [

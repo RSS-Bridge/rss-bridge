@@ -3,12 +3,17 @@
 class SchweinfurtBuergerinformationenBridge extends BridgeAbstract
 {
     const MAINTAINER = 'mibe';
+
     const NAME = 'Schweinfurt Bürgerinformationen';
+
     const URI = 'https://www.schweinfurt.de/rathaus-politik/pressestelle/buergerinformationen/index.html';
+
     const ARTICLE_URI = 'https://www.schweinfurt.de/rathaus-politik/pressestelle/buergerinformationen/%d.html';
+
     const INDEX_CACHE_TIMEOUT = 10800; // 3h
     const ARTICLE_CACHE_TIMEOUT = 21600; // 6h
     const DESCRIPTION = 'Returns the latest news for citizens of Schweinfurt';
+
     const PARAMETERS = [
         [
             'pages' => [

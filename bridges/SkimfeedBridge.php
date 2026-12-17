@@ -3,14 +3,21 @@
 class SkimfeedBridge extends BridgeAbstract
 {
     const CONTEXT_NEWS_BOX = 'News box';
+
     const CONTEXT_HOT_TOPICS = 'Hot topics';
+
     const CONTEXT_TECH_NEWS = 'Tech news';
+
     const CONTEXT_CUSTOM = 'Custom feed';
 
     const NAME = 'Skimfeed';
+
     const URI = 'https://skimfeed.com';
+
     const DESCRIPTION = 'Returns feeds from Skimfeed, also supports custom feeds!';
+
     const MAINTAINER = 'logmanoriginal';
+
     const CACHE_TIMEOUT = 3600;
 
     const PARAMETERS = [

@@ -3,9 +3,13 @@
 class Vk2Bridge extends BridgeAbstract
 {
     const MAINTAINER = 'em92';
+
     const NAME = 'ВКонтакте';
+
     const URI = 'https://vk.com';
+
     const DESCRIPTION = 'Выводит записи на стене';
+
     const CACHE_TIMEOUT = 300; // 5 minutes
     const PARAMETERS = [
         [
@@ -38,8 +42,11 @@ class Vk2Bridge extends BridgeAbstract
     ];
 
     protected $ownerNames = [];
+
     protected $pageName;
+
     private string $urlRegex = '/vk\.com\/([\w.]+)/';
+
     private string $rateLimitCacheKey = 'vk2_rate_limit';
 
     public function getURI()

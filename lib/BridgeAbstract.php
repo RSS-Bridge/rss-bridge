@@ -3,8 +3,11 @@
 abstract class BridgeAbstract
 {
     const NAME = null;
+
     const URI = null;
+
     const DONATION_URI = '';
+
     const DESCRIPTION = 'No description provided';
 
     /**
@@ -18,7 +21,9 @@ abstract class BridgeAbstract
     const CACHE_TIMEOUT = 3600;
 
     const CONFIGURATION = [];
+
     const PARAMETERS = [];
+
     const TEST_DETECT_PARAMETERS = [];
 
     /**
@@ -32,8 +37,11 @@ abstract class BridgeAbstract
     ];
 
     protected array $items = [];
+
     protected array $inputs = [];
+
     protected ?string $queriedContext = '';
+
     private array $configuration = [];
 
     public function __construct(

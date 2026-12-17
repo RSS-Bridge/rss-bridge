@@ -3,9 +3,13 @@
 class SplCenterBridge extends FeedExpander
 {
     const NAME = 'Southern Poverty Law Center';
+
     const URI = 'https://www.splcenter.org';
+
     const DESCRIPTION = 'Returns the newest posts from the Southern Poverty Law Center';
+
     const MAINTAINER = 'tyler000000';
+
     const PARAMETERS = [[
             'content' => [
                 'name' => 'Content',

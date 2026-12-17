@@ -3,8 +3,11 @@
 class PornhubBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Mitsukarenai';
+
     const NAME = 'Pornhub';
+
     const URI = 'https://www.pornhub.com/';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Returns videos from specified user,model,pornstar';
 

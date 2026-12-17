@@ -6,8 +6,11 @@ use Facebook\WebDriver\WebDriverExpectedCondition;
 class ScalableCapitalBlogBridge extends WebDriverAbstract
 {
     const NAME = 'Scalable Capital Blog';
+
     const URI = 'https://de.scalable.capital/blog';
+
     const DESCRIPTION = 'Alle Artikel';
+
     const MAINTAINER = 'hleskien';
 
     /**

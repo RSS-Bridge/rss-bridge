@@ -3,8 +3,11 @@
 class SuperSmashBlogBridge extends BridgeAbstract
 {
     const MAINTAINER = 'corenting';
+
     const NAME = 'Super Smash Blog';
+
     const URI = 'https://www.smashbros.com/en_US/blog/index.html';
+
     const CACHE_TIMEOUT = 7200; // 2h
     const DESCRIPTION = 'Latest articles from the Super Smash Blog blog';
 

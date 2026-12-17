@@ -3,10 +3,14 @@
 class TrelloBridge extends BridgeAbstract
 {
     const NAME = 'Trello';
+
     const URI = 'https://trello.com/';
+
     const CACHE_TIMEOUT = 300; // 5min
     const DESCRIPTION = 'Returns activity on Trello boards or cards';
+
     const MAINTAINER = 'Roliga';
+
     const PARAMETERS = [
         'Board' => [
             'b' => [
@@ -549,6 +553,7 @@ class TrelloBridge extends BridgeAbstract
     ];
 
     private $feedName = '';
+
     private $feedURI = '';
 
     /**

@@ -3,8 +3,11 @@
 class SlusheBridge extends BridgeAbstract
 {
     const MAINTAINER = 'quickwick';
+
     const NAME = 'Slushe';
+
     const URI = 'https://slushe.com';
+
     const DESCRIPTION = 'Returns latest posts from Slushe';
 
     const PARAMETERS = [

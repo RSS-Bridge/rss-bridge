@@ -3,9 +3,13 @@
 class OvertakeBridge extends FeedExpander
 {
     const NAME = 'Overtake News';
+
     const URI = 'https://www.overtake.gg/';
+
     const DESCRIPTION = 'Get the latest (sim)racing news from Overtake.';
+
     const MAINTAINER = 't0stiman';
+
     const DONATION_URI = 'https://ko-fi.com/tostiman';
 
     public function collectData(): void

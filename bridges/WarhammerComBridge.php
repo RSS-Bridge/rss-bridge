@@ -3,9 +3,13 @@
 class WarhammerComBridge extends BridgeAbstract
 {
     const NAME = 'Warhammer Community Blog';
+
     const URI = 'https://www.warhammer-community.com';
+
     const DESCRIPTION = 'Warhammer Community Blog';
+
     const MAINTAINER = 'thefranke';
+
     const CACHE_TIMEOUT = 86400;
 
     public function collectData(): void

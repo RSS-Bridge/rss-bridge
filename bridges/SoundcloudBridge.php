@@ -3,8 +3,11 @@
 class SoundCloudBridge extends BridgeAbstract
 {
     const MAINTAINER = 'kranack, Roliga';
+
     const NAME = 'Soundcloud';
+
     const URI = 'https://soundcloud.com/';
+
     const CACHE_TIMEOUT = 600; // 10min
     const DESCRIPTION = 'Returns 10 newest music from user profile';
 
@@ -30,14 +33,18 @@ class SoundCloudBridge extends BridgeAbstract
     ]];
 
     private string $apiUrl = 'https://api-v2.soundcloud.com/';
+
     // Without url=http, player URL returns a 404
     private string $playerUrl = 'https://w.soundcloud.com/player/?url=http';
+
     private string $widgetUrl = 'https://widget.sndcdn.com/';
 
     private $feedTitle;
+
     private $feedIcon;
 
     private string $clientIdRegex = '/client_id.*?"(.+?)"/';
+
     private string $widgetRegex = '/widget-.+?\.js/';
 
     public function collectData(): void

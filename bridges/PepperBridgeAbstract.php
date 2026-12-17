@@ -340,7 +340,6 @@ HEREDOC;
         return $data['props']['thread']['temperature'] . '°';
     }
 
-
     /**
      * Get the Deal data from the "data-vue2" JSON attribute
      * @return array Array containg the deal properties contained in the "data-vue2" attribute

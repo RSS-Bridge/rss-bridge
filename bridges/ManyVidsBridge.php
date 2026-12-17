@@ -3,10 +3,15 @@
 class ManyVidsBridge extends BridgeAbstract
 {
     const NAME = 'ManyVids';
+
     const URI = 'https://www.manyvids.com';
+
     const DESCRIPTION = 'Fetches the latest posts from a profile';
+
     const MAINTAINER = 'dvikan, subtle4553';
+
     const CACHE_TIMEOUT = 3600;
+
     const PARAMETERS = [
         [
             'profile' => [
@@ -20,6 +25,7 @@ class ManyVidsBridge extends BridgeAbstract
     ];
 
     private ?simple_html_dom $htmlDom = null;
+
     private ?string $parsedProfileInput = null;
 
     public function collectData(): void

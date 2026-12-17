@@ -3,9 +3,13 @@
 class TwitScoopBridge extends BridgeAbstract
 {
     const NAME = 'TwitScoop';
+
     const URI = 'https://www.twitscoop.com';
+
     const DESCRIPTION = 'Returns trending Twitter topics by country';
+
     const MAINTAINER = 'VerifiedJoseph';
+
     const PARAMETERS = [
         [
             'country' => [

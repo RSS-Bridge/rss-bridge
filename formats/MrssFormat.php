@@ -30,6 +30,7 @@ class MrssFormat extends FormatAbstract
     const MIME_TYPE = 'application/rss+xml';
 
     protected const ATOM_NS = 'http://www.w3.org/2005/Atom';
+
     protected const MRSS_NS = 'http://search.yahoo.com/mrss/';
 
     public function render(): string

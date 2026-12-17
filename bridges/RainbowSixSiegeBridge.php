@@ -3,8 +3,11 @@
 class RainbowSixSiegeBridge extends BridgeAbstract
 {
     const MAINTAINER = 'corenting';
+
     const NAME = 'Rainbow Six Siege News';
+
     const URI = 'https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates';
+
     const CACHE_TIMEOUT = 7200; // 2h
     const DESCRIPTION = 'Latest news about Rainbow Six Siege';
 

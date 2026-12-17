@@ -5,10 +5,15 @@ declare(strict_types=1);
 class TagesschauBridge extends FeedExpander
 {
     const MAINTAINER = 'Schabi';
+
     const NAME = 'Tagesschau';
+
     const URI = 'https://www.tagesschau.de/';
+
     const CACHE_TIMEOUT = 3600;
+
     const DESCRIPTION = 'Shows full news from tagesschau.de.';
+
     const PARAMETERS = [[
         'feed' => [
             'name' => 'Feed',

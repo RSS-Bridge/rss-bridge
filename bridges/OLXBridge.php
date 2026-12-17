@@ -3,13 +3,16 @@
 class OLXBridge extends BridgeAbstract
 {
     const NAME = 'OLX';
+
     const DESCRIPTION = <<<'EOF'
 Returns the search results from the OLX auctioning platforms
 (Bulgaria, Kazakhstan, Poland, Portugal, Romania, Ukraine and Uzbekistan only)
 EOF;
 
     const URI = 'https://www.olx.com';
+
     const MAINTAINER = 'wrobelda';
+
     const PARAMETERS = [[
         'url' => [
             'name' => 'Search URL',

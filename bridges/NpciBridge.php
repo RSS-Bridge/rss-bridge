@@ -3,9 +3,13 @@
 class NpciBridge extends BridgeAbstract
 {
     const MAINTAINER = 'captn3m0';
+
     const NAME = 'NCPI Circulars';
+
     const URI = 'https://npci.org.in';
+
     const CACHE_TIMEOUT = 3600;
+
     const DESCRIPTION = 'Returns circulars from National Payments Corporation of India)';
 
     const URL_SUFFIX = [

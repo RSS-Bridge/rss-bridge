@@ -3,9 +3,13 @@
 class PaulGrahamBridge extends BridgeAbstract
 {
     const NAME = 'Paul Graham Essays';
+
     const URI = 'https://www.paulgraham.com/articles.html';
+
     const DESCRIPTION = 'Returns the latest Paul Graham essays in display order';
+
     const MAINTAINER = 'Claire (for Stéphane)';
+
     const CACHE_TIMEOUT = 3600;
 
     public function collectData(): void

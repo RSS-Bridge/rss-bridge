@@ -3,8 +3,11 @@
 class LaCentraleBridge extends BridgeAbstract
 {
     const MAINTAINER = 'jacknumber';
+
     const NAME = 'La Centrale';
+
     const URI = 'https://www.lacentrale.fr/';
+
     const DESCRIPTION = 'Returns most recent vehicules ads from LaCentrale';
 
     const PARAMETERS = [ [

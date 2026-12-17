@@ -3,10 +3,14 @@
 class PatreonBridge extends BridgeAbstract
 {
     const NAME = 'Patreon';
+
     const URI = 'https://www.patreon.com/';
+
     const CACHE_TIMEOUT = 300; // 5min
     const DESCRIPTION = 'Returns posts by creators on Patreon';
+
     const MAINTAINER = 'Roliga, mruac';
+
     const PARAMETERS = [[
         'creator' => [
             'name' => 'Creator',

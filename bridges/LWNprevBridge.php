@@ -3,10 +3,14 @@
 class LWNprevBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Pierre Mazière';
+
     const NAME = 'LWN Free Weekly Edition';
+
     const URI = 'https://lwn.net/';
+
     const CACHE_TIMEOUT = 604800; // 1 week
     const DESCRIPTION = 'LWN Free Weekly Edition available one week late';
+
     const LIMIT = 2;
 
     private int|false|null $editionTimeStamp = null;

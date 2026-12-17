@@ -5,6 +5,7 @@ declare(strict_types=1);
 class Container implements \ArrayAccess
 {
     private array $values = [];
+
     private array $resolved = [];
 
     public function offsetSet($offset, $value): void

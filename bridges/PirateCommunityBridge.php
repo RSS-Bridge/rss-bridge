@@ -3,10 +3,14 @@
 class PirateCommunityBridge extends BridgeAbstract
 {
     const NAME = 'Pirate-Community';
+
     const URI = 'https://raymanpc.com/';
+
     const CACHE_TIMEOUT = 300; // 5min
     const DESCRIPTION = 'Returns replies to topics';
+
     const MAINTAINER = 'Roliga';
+
     const PARAMETERS = [ [
         't' => [
             'name' => 'Topic ID',

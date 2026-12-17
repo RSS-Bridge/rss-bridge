@@ -3,10 +3,15 @@
 class SongkickBridge extends BridgeAbstract
 {
     const NAME = 'Songkick';
+
     const URI = 'https://songkick.com/';
+
     const DESCRIPTION = 'Fetches the concerts of an artist';
+
     const MAINTAINER = 'joaomqc';
+
     const CACHE_TIMEOUT = 3600;
+
     const PARAMETERS = [ [
         'artistid' => [
             'name' => 'Artist ID',
@@ -17,6 +22,7 @@ class SongkickBridge extends BridgeAbstract
     ] ];
 
     const ARTIST_URI = 'https://www.songkick.com/artists/%s/';
+
     const CALENDAR_URI = self::ARTIST_URI . 'calendar';
 
     private $name = '';

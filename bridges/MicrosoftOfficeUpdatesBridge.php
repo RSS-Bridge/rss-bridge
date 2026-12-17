@@ -5,8 +5,11 @@ declare(strict_types=1);
 class MicrosoftOfficeUpdatesBridge extends BridgeAbstract
 {
     public const NAME = 'Microsoft Office Updates';
+
     public const URI = 'https://learn.microsoft.com/en-us/officeupdates/';
+
     public const DESCRIPTION = 'Returns the latest release notes for Microsoft 365 update channels';
+
     public const CACHE_TIMEOUT = 21600; // 6 hours
     public const MAINTAINER = 'tillcash';
 

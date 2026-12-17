@@ -3,8 +3,11 @@
 class MarktplaatsBridge extends BridgeAbstract
 {
     const NAME = 'Marktplaats';
+
     const URI = 'https://marktplaats.nl';
+
     const DESCRIPTION = 'Read search queries from marktplaats.nl';
+
     const PARAMETERS = [
         'Search' => [
             'q' => [
@@ -113,6 +116,7 @@ class MarktplaatsBridge extends BridgeAbstract
             ],
         ],
     ];
+
     const CACHE_TIMEOUT = 900;
 
     public function collectData(): void

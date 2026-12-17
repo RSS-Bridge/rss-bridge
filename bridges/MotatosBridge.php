@@ -3,10 +3,14 @@
 class MotatosBridge extends BridgeAbstract
 {
     const NAME = 'Motatos / Matsmart';
+
     const URI = 'https://www.motatos.de/neu-im-shop';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'New articles in the Motatos / Matsmart online shop';
+
     const MAINTAINER = 'knrdl';
+
     const PARAMETERS = [[
         'region' => [
             'name' => 'Region',

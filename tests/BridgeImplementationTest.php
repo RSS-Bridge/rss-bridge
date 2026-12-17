@@ -11,6 +11,7 @@ use PHPUnit\Framework\TestCase;
 final class BridgeImplementationTest extends TestCase
 {
     private string $className;
+
     private BridgeAbstract $bridge;
 
     #[DataProvider('dataBridgesProvider')]

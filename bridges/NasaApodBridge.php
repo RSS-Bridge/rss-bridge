@@ -3,8 +3,11 @@
 class NasaApodBridge extends FeedExpander
 {
     const MAINTAINER = 'corenting';
+
     const NAME = 'NASA APOD';
+
     const URI = 'https://science.nasa.gov/apod/';
+
     const CACHE_TIMEOUT = 43200; // 12h
     const DESCRIPTION = 'Returns the 3 latest NASA APOD pictures and explanations';
 

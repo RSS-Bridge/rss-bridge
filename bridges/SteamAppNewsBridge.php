@@ -3,9 +3,13 @@
 class SteamAppNewsBridge extends BridgeAbstract
 {
     const NAME = 'Steam App News';
+
     const URI = 'https://www.steamcommunity.com';
+
     const DESCRIPTION = 'Get the latest news for a game on Steam.';
+
     const MAINTAINER = 'otakuf';
+
     const CACHE_TIMEOUT = 3600; // 1h
 
     const PARAMETERS = [ [

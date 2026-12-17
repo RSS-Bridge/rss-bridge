@@ -3,10 +3,13 @@
 class Shimmie2Bridge extends DanbooruBridge
 {
     const NAME = 'Shimmie v2';
+
     const URI = 'https://shimmie.shishnet.org/';
+
     const DESCRIPTION = 'Returns images from given page';
 
     const PATHTODATA = '.shm-thumb-link';
+
     const IDATTRIBUTE = 'data-post-id';
 
     protected function getFullURI(): string

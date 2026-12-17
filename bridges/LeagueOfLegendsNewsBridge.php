@@ -3,9 +3,13 @@
 class LeagueOfLegendsNewsBridge extends BridgeAbstract
 {
     const NAME = 'League of Legends News';
+
     const URI = 'https://www.leagueoflegends.com';
+
     const DESCRIPTION = 'Official League of Legends news.';
+
     const MAINTAINER = 'KappaPrajd';
+
     const PARAMETERS = [
         [
             'language' => [

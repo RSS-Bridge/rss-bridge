@@ -6,9 +6,12 @@ class VkBridge extends BridgeAbstract
     // const MAINTAINER = 'pmaziere';
     // const MAINTAINER = 'ahiles3005';
     const NAME = 'VK.com';
+
     const URI = 'https://vk.com/';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Does not work anymore';
+
     const PARAMETERS = [
         [
             'u' => [
@@ -22,6 +25,7 @@ class VkBridge extends BridgeAbstract
             ],
         ],
     ];
+
     const TEST_DETECT_PARAMETERS = [
         'https://vk.com/id1' => ['u' => 'id1'],
         'https://vk.com/groupname' => ['u' => 'groupname'],
@@ -33,7 +37,9 @@ class VkBridge extends BridgeAbstract
     ];
 
     protected $pageName;
+
     protected $tz = 0;
+
     private string $urlRegex = '/vk\.com\/([\w.]+)/';
 
     public function getURI()

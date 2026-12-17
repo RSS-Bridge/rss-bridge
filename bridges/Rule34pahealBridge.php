@@ -3,8 +3,11 @@
 class Rule34pahealBridge extends Shimmie2Bridge
 {
     const MAINTAINER = 'mitsukarenai';
+
     const NAME = 'Rule34paheal';
+
     const URI = 'https://rule34.paheal.net/';
+
     const DESCRIPTION = 'Returns images from given page';
 
     const PATHTODATA = '.shm-thumb';

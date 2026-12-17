@@ -3,9 +3,13 @@
 class NPRBridge extends FeedExpander
 {
     const MAINTAINER = 'phantop';
+
     const NAME = 'NPR';
+
     const URI = 'https://www.npr.org/';
+
     const DESCRIPTION = 'Returns the latest articles from NPR';
+
     const PARAMETERS = [[
         'section' => [
             'name' => 'Site section',

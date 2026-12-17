@@ -5,9 +5,13 @@ declare(strict_types=1);
 class ProjectMuseBridge extends BridgeAbstract
 {
     const NAME          = 'Project Muse';
+
     const URI           = 'https://muse.jhu.edu';
+
     const DESCRIPTION   = 'Returns the latest articles from a selected journal';
+
     const MAINTAINER    = 'tillcash';
+
     const CACHE_TIMEOUT = 43200; // 12 hours
 
     const PARAMETERS = [

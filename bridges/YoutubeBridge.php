@@ -3,7 +3,9 @@
 class YoutubeBridge extends BridgeAbstract
 {
     const NAME = 'YouTube';
+
     const URI = 'https://www.youtube.com';
+
     const CACHE_TIMEOUT = 60 * 60 * 3; // 3 hours
     const DESCRIPTION = 'Returns the 10 newest videos by username/channel/playlist or search';
 
@@ -71,8 +73,11 @@ class YoutubeBridge extends BridgeAbstract
     ];
 
     private $feedName = '';
+
     private string $feeduri = '';
+
     private $feedIconUrl = '';
+
     // This took from repo BetterVideoRss of VerifiedJoseph.
     const URI_REGEX = '/(https?:\/\/(?:www\.)?(?:[a-zA-Z0-9-.]{2,256}\.[a-z]{2,20})(\:[0-9]{2    ,4})?(?:\/[a-zA-Z0-9@:%_\+.,~#"\'!?&\/\/=\-*]+|\/)?)/ims'; //phpcs:ignore
 

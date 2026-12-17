@@ -3,9 +3,13 @@
 class TomsToucheBridge extends BridgeAbstract
 {
     const NAME = 'Toms Touché';
+
     const URI = 'https://taz.de/#!tom=tomdestages';
+
     const DESCRIPTION = 'Your daily dose of Toms Touche.';
+
     const MAINTAINER = 'latz';
+
     const CACHE_TIMEOUT = 3600; // 1h
 
     public function collectData(): void

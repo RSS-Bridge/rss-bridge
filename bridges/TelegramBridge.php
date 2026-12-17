@@ -3,9 +3,13 @@
 class TelegramBridge extends BridgeAbstract
 {
     const NAME = 'Telegram';
+
     const URI = 'https://t.me';
+
     const DESCRIPTION = 'Returns newest posts from a *public* Telegram channel';
+
     const MAINTAINER = 'VerifiedJoseph';
+
     const PARAMETERS = [[
             'username' => [
                 'name' => 'Username',
@@ -36,9 +40,11 @@ class TelegramBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 60 * 60; // 1h
     private string $feedName = '';
+
     private $feedIcon = '';
 
     private array $enclosures = [];
+
     private $itemTitle = '';
 
     private const BACKGROUND_IMAGE_REGEX = "/background-image:url\('(.*)'\)/";

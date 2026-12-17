@@ -18,14 +18,20 @@ class XenForoBridge extends BridgeAbstract
 {
     // Bridge specific constants
     const CONTEXT_THREAD = 'Thread';
+
     const XENFORO_VERSION_1 = '1.0';
+
     const XENFORO_VERSION_2 = '2.0';
 
     // RSS-Bridge constants
     const NAME = 'XenForo';
+
     const URI = 'https://xenforo.com/';
+
     const DESCRIPTION = 'Generates feeds for threads in forums powered by XenForo';
+
     const MAINTAINER = 'logmanoriginal';
+
     const PARAMETERS = [
         self::CONTEXT_THREAD => [
             'url' => [
@@ -46,10 +52,13 @@ class XenForoBridge extends BridgeAbstract
             ],
         ],
     ];
+
     const CACHE_TIMEOUT = 7200; // 10 minutes
 
     private $title = '';
+
     private string|false $threadurl = '';
+
     private ?string $version = null; // Holds the XenForo version
 
     public function getName()

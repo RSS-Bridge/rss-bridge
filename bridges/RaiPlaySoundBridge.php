@@ -5,9 +5,13 @@ declare(strict_types=1);
 class RaiPlaySoundBridge extends BridgeAbstract
 {
     const NAME = 'RaiPlay Sound';
+
     const URI = 'https://www.raiplaysound.it';
+
     const DESCRIPTION = 'Get feeds for shows in the Podcast and Audiolibri sections from RaiPlay Sound.';
+
     const MAINTAINER = 'giodi';
+
     const PARAMETERS = [
     [
       'path' => [

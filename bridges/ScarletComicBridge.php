@@ -3,9 +3,13 @@
 class ScarletComicBridge extends FeedExpander
 {
     const NAME = 'Scarlet Comic';
+
     const URI = 'https://www.sandraandwoo.com';
+
     const DESCRIPTION = 'Fetch the entire comic page';
+
     const MAINTAINER = 'Cyberax';
+
     const PARAMETERS = [
         [
             'limit' => [

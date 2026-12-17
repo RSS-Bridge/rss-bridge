@@ -3,10 +3,14 @@
 class MaalaimalarBridge extends BridgeAbstract
 {
     const NAME = 'Maalaimalar';
+
     const URI = 'https://www.maalaimalar.com';
+
     const DESCRIPTION = 'Retrieve news from maalaimalar.com';
+
     const CACHE_TIMEOUT = 60 * 5; // 5 minutes
     const MAINTAINER = 'tillcash';
+
     const PARAMETERS = [
         [
             'topic' => [

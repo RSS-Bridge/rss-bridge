@@ -3,9 +3,13 @@
 class ShadertoyBridge extends BridgeAbstract
 {
     const NAME = 'Shadertoy';
+
     const URI = 'https://www.shadertoy.com';
+
     const DESCRIPTION = 'Latest submissions on Shadertoy';
+
     const MAINTAINER = 'thefranke';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const PARAMETERS = [
         [

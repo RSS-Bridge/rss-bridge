@@ -3,10 +3,15 @@
 class SpotifyBridge extends BridgeAbstract
 {
     const NAME = 'Spotify';
+
     const URI = 'https://spotify.com/';
+
     const DESCRIPTION = 'Fetches the latest items from one or more artists, playlists or podcasts';
+
     const MAINTAINER = 'Paroleen';
+
     const CACHE_TIMEOUT = 3600;
+
     const PARAMETERS = [
         'By Spotify URIs' => [
             'clientid' => [
@@ -92,7 +97,9 @@ class SpotifyBridge extends BridgeAbstract
     ];
 
     private $uri = '';
+
     private $name = '';
+
     private $token = '';
 
     public function collectData(): void

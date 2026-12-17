@@ -3,9 +3,13 @@
 class YouTubeCommunityTabBridge extends BridgeAbstract
 {
     const NAME = 'YouTube Posts Tab';
+
     const URI = 'https://www.youtube.com';
+
     const DESCRIPTION = "Returns posts from a channel's posts tab";
+
     const MAINTAINER = 'VerifiedJoseph';
+
     const PARAMETERS = [
         'By channel ID' => [
             'channel' => [
@@ -28,10 +32,13 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 3600; // 1 hour
 
     private string $feedUrl = '';
+
     private $feedName = '';
+
     private string $itemTitle = '';
 
     private string $urlRegex = '/youtube\.com\/(channel|user|c)\/([\w]+)\/posts/';
+
     private string $jsonRegex = '/var ytInitialData = ([^<]*);<\/script>/';
 
     public function detectParameters($url): ?array

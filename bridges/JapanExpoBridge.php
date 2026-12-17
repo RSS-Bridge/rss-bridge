@@ -3,10 +3,14 @@
 class JapanExpoBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Ginko';
+
     const NAME = 'Japan Expo Actualités';
+
     const URI = 'https://www.japan-expo-paris.com/fr/actualites';
+
     const CACHE_TIMEOUT = 14400; // 4h
     const DESCRIPTION = 'Returns most recent entries from Japan Expo actualités.';
+
     const PARAMETERS = [ [
         'mode' => [
             'name' => 'Show full contents',

@@ -3,9 +3,13 @@
 class WebfailBridge extends BridgeAbstract
 {
     const MAINTAINER = 'logmanoriginal';
+
     const URI = 'https://webfail.com';
+
     const NAME = 'Webfail';
+
     const DESCRIPTION = 'Returns the latest fails';
+
     const PARAMETERS = [
         'By content type' => [
             'language' => [

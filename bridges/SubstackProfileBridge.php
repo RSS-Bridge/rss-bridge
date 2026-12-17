@@ -3,9 +3,13 @@
 class SubstackProfileBridge extends BridgeAbstract
 {
     const NAME = 'Substack Profile';
+
     const MAINTAINER = 'phantop';
+
     const URI = 'https://substack.com/';
+
     const DESCRIPTION = 'Returns posts from profiles on Substack';
+
     const PARAMETERS = [[
         'profile' => [
             'name' => 'Profile name to use',
@@ -14,7 +18,9 @@ class SubstackProfileBridge extends BridgeAbstract
     ]];
 
     private $name;
+
     private $icon;
+
     public function collectData(): void
     {
         $html = getSimpleHTMLDOMCached($this->getURI());

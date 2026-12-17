@@ -3,8 +3,11 @@
 class TheYeteeBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Monsieur Poutounours';
+
     const NAME = 'TheYetee';
+
     const URI = 'https://theyetee.com';
+
     const CACHE_TIMEOUT = 14400; // 4 h
     const DESCRIPTION = 'Fetch daily shirts from The Yetee';
 

@@ -3,8 +3,11 @@
 class MangaDexBridge extends BridgeAbstract
 {
     const NAME = 'MangaDex';
+
     const URI = 'https://mangadex.org/';
+
     const API_ROOT = 'https://api.mangadex.org/';
+
     const DESCRIPTION = 'Returns MangaDex items using the API';
 
     const PARAMETERS = [
@@ -104,6 +107,7 @@ class MangaDexBridge extends BridgeAbstract
     const TITLE_REGEX = '#title/(?<uuid>[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})#';
 
     protected $feedName = '';
+
     protected $feedURI = '';
 
     protected function buildArrayQuery($name, $array): string

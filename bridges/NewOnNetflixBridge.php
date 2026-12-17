@@ -3,9 +3,13 @@
 class NewOnNetflixBridge extends BridgeAbstract
 {
     const NAME = 'NewOnNetflix removals';
+
     const URI = 'https://www.newonnetflix.info';
+
     const DESCRIPTION = 'Upcoming removals from Netflix (NewOnNetflix already provides additions as RSS)';
+
     const MAINTAINER = 'jdesgats';
+
     const PARAMETERS = [[
         'country' => [
             'name' => 'Country',
@@ -19,6 +23,7 @@ class NewOnNetflixBridge extends BridgeAbstract
             'defaultValue' => 'uk',
         ],
     ]];
+
     const CACHE_TIMEOUT = 3600 * 24;
 
     public function collectData(): void

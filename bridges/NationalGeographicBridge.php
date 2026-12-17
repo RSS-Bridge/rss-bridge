@@ -3,16 +3,25 @@
 class NationalGeographicBridge extends BridgeAbstract
 {
     const CONTEXT_BY_TOPIC = 'By Topic';
+
     const PARAMETER_TOPIC = 'topic';
+
     const PARAMETER_FULL_ARTICLE = 'full';
+
     const TOPIC_MAGAZINE = 'Magazine';
+
     const TOPIC_LATEST_STORIES = 'Latest Stories';
+
     const CACHE_TIMEOUT = 900; //15 min
 
     const NAME = 'National Geographic';
+
     const URI = 'https://www.nationalgeographic.com/';
+
     const DESCRIPTION = 'Fetches the latest articles from the National Geographic Magazine';
+
     const MAINTAINER = 'csisoap';
+
     const PARAMETERS = [
         self::CONTEXT_BY_TOPIC => [
             self::PARAMETER_TOPIC => [
@@ -36,12 +45,15 @@ class NationalGeographicBridge extends BridgeAbstract
     ];
 
     private int|string|false $topicName = '';
+
     const CONTEXT = 'eyJjb250ZW50VHlwZSI6IlVuaXNvbkh1YiIsInZhcmlhYmxlcyI6eyJsb2NhdG9yIjoiL3BhZ2VzL3
 			RvcGljL2xhdGVzdC1zdG9yaWVzIiwicG9ydGZvbGlvIjoibmF0Z2VvIiwicXVlcn
 			lUeXBlIjoiTE9DQVRPUiJ9LCJtb2R1bGVJZCI6bnVsbH0';
+
     const LATEST_STORIES_ID = [
         '1df278bb-0e3d-4a67-a0ce-8fae48392822-f2-m1',
     ];
+
     const MAGAZINE_ID = [
         '94d87d74-f41a-4a32-9acd-b591ba2df288-f2-m1',
         '94d87d74-f41a-4a32-9acd-b591ba2df288-f5-m2',

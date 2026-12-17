@@ -3,10 +3,15 @@
 class TapasBridge extends FeedExpander
 {
     const NAME            = 'Tapas.io';
+
     const URI            = 'https://tapas.io/';
+
     const DESCRIPTION    = 'Return new chapters from standart Tapas RSS';
+
     const MAINTAINER    = 'Ololbu';
+
     const CACHE_TIMEOUT    = 3600;
+
     const PARAMETERS    = [
         [
             'title' => [

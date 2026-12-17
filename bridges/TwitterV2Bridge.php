@@ -8,17 +8,23 @@
 class TwitterV2Bridge extends BridgeAbstract
 {
     const NAME = 'Twitter V2';
+
     const URI = 'https://twitter.com/';
+
     const API_URI = 'https://api.twitter.com/2';
+
     const DESCRIPTION = 'Returns tweets (using Twitter API v2). See the 
 	<a href="https://rss-bridge.github.io/rss-bridge/Bridge_Specific/TwitterV2.html">
 	Configuration Instructions</a>.';
+
     const MAINTAINER = 'quickwick';
+
     const CONFIGURATION = [
         'twitterv2apitoken' => [
             'required' => true,
         ],
     ];
+
     const PARAMETERS = [
         'global' => [
             'filter' => [

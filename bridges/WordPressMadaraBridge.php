@@ -8,9 +8,12 @@
 class WordPressMadaraBridge extends BridgeAbstract
 {
     const URI = 'https://live.mangabooth.com/';
+
     const NAME = 'WordPress Madara';
+
     const DESCRIPTION = 'Returns latest chapters published through the Madara Manga theme.
 The default URI shows the Madara demo page.';
+
     const PARAMETERS = [
         'Manga Chapters' => [
             'url' => [

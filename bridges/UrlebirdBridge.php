@@ -3,10 +3,15 @@
 class UrlebirdBridge extends BridgeAbstract
 {
     const MAINTAINER = 'dotter-ak';
+
     const NAME = 'urlebird.com';
+
     const URI = 'https://urlebird.com/';
+
     const DESCRIPTION = 'Bridge for urlebird.com';
+
     const CACHE_TIMEOUT = 60 * 5;
+
     const PARAMETERS = [
         [
             'query' => [

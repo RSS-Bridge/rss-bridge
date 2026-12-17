@@ -3,9 +3,13 @@
 class MoinMoinBridge extends BridgeAbstract
 {
     const MAINTAINER = 'logmanoriginal';
+
     const NAME = 'MoinMoin';
+
     const URI = 'https://moinmo.in';
+
     const DESCRIPTION = 'Generates feeds for pages of a MoinMoin (compatible) wiki';
+
     const PARAMETERS = [
         [
             'source' => [

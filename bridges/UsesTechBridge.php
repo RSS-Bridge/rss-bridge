@@ -3,9 +3,13 @@
 class UsesTechbridge extends BridgeAbstract
 {
     const NAME        = '/uses';
+
     const URI         = 'https://uses.tech/';
+
     const DESCRIPTION = 'RSS feed for /uses';
+
     const MAINTAINER  = 'jummo4@yahoo.de';
+
     const MAX_ITEM      = 100; # Maximum items to loop through which works fast enough on my computer
 
     public function collectData(): void
