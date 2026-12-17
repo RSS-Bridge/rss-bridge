@@ -18,9 +18,9 @@ class LWNprevBridge extends BridgeAbstract
 
     private function jumpToNextTag(?\DOMNode &$node): void
     {
-        while ($node && $node->nodeType === XML_TEXT_NODE) {
+        while ($node instanceof \DOMNode && $node->nodeType === XML_TEXT_NODE) {
             $nextNode = $node->nextSibling;
-            if (!$nextNode) {
+            if (!$nextNode instanceof \DOMNode) {
                 break;
             }
             $node = $nextNode;
@@ -107,12 +107,12 @@ EOD;
         while (!$contentEnd) {
             $node = $node->nextSibling;
             if (
-                !$node || (
+                !$node instanceof \DOMNode || (
                     $node->nodeType !== XML_TEXT_NODE &&
                     $node->nodeName === 'h3' || (
                         !is_null($node->attributes) &&
                         !is_null($class = $node->attributes->getNamedItem('class')) &&
-                        in_array($class->nodeValue, ['Cat1HL','Cat2HL'])
+                        in_array($class->nodeValue, ['Cat1HL','Cat2HL'], true)
                     )
                 )
             ) {
