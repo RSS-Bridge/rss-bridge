@@ -103,7 +103,7 @@ class NasestrechaBridge extends BridgeAbstract
         return $images;
     }
 
-    #region Articles
+    # region Articles
 
     /**
      * Collects uri, timestamp, title, content and images in the news articles from the HTML and transforms to rss.
@@ -272,5 +272,5 @@ class NasestrechaBridge extends BridgeAbstract
         return null;
     }
 
-    #endregion
+    # endregion
 }

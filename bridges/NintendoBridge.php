@@ -178,13 +178,13 @@ class NintendoBridge extends XPathAbstract
     const XPATH_EXPRESSION_ITEM_CONTENT = '.';
     const XPATH_EXPRESSION_ITEM_URI = '//link[@rel="canonical"]/@href';
 
-    //const XPATH_EXPRESSION_ITEM_AUTHOR = '';
+    // const XPATH_EXPRESSION_ITEM_AUTHOR = '';
     const XPATH_EXPRESSION_ITEM_TIMESTAMP_PART = 'substring-after(//a[@class="collapse_link collapsed" and @data-target="#{{id_here}}"]/text(), "{{label_here}}")';
     const XPATH_EXPRESSION_ITEM_TIMESTAMP = 'substring(' . self::XPATH_EXPRESSION_ITEM_TIMESTAMP_PART . ', 1, string-length('
         . self::XPATH_EXPRESSION_ITEM_TIMESTAMP_PART . ') - 1)';
 
-    //const XPATH_EXPRESSION_ITEM_ENCLOSURES = '';
-    //const XPATH_EXPRESSION_ITEM_CATEGORIES = '';
+    // const XPATH_EXPRESSION_ITEM_ENCLOSURES = '';
+    // const XPATH_EXPRESSION_ITEM_CATEGORIES = '';
     const SETTING_FIX_ENCODING = false;
     const SETTING_USE_RAW_ITEM_CONTENT = true;
 

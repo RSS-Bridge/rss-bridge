@@ -22,14 +22,14 @@ class AnimeUltimeBridge extends BridgeAbstract
 
     public function collectData(): void
     {
-        //Add type filter if provided
+        // Add type filter if provided
         $typeFilter = $this->getKey('type');
 
-        //Build date and filters for making requests
+        // Build date and filters for making requests
         $thismonth = date('mY') . $typeFilter;
         $lastmonth = date('mY', mktime(0, 0, 0, date('n') - 1, 1, (int) date('Y'))) . $typeFilter;
 
-        //Process each HTML page until having 10 releases
+        // Process each HTML page until having 10 releases
         $processedOK = 0;
         foreach ([$thismonth, $lastmonth] as $requestFilter) {
             $url = self::URI . 'history-0-1/' . $requestFilter;
@@ -38,9 +38,9 @@ class AnimeUltimeBridge extends BridgeAbstract
             $html = mb_convert_encoding($html, 'UTF-8', 'ISO-8859-1');
             $html = str_get_html($html);
 
-            //Relases are sorted by day : process each day individually
+            // Relases are sorted by day : process each day individually
             foreach ($html->find('div.history', 0)->find('h3') as $daySection) {
-                //Retrieve day and build date information
+                // Retrieve day and build date information
                 $dateString = $daySection->plaintext;
                 $day = intval(substr($dateString, strpos($dateString, ' ') + 1, 2));
                 $item_date = strtotime(str_pad((string) $day, 2, '0', STR_PAD_LEFT)
@@ -49,13 +49,13 @@ class AnimeUltimeBridge extends BridgeAbstract
                 . '-'
                 . substr($requestFilter, 2, 4));
 
-                //<h3>day</h3><br /><table><tr> <-- useful data in table rows
+                // <h3>day</h3><br /><table><tr> <-- useful data in table rows
                 $release = $daySection->next_sibling()->next_sibling()->first_child();
 
-                //Process each release of that day, ignoring first table row: contains table headers
+                // Process each release of that day, ignoring first table row: contains table headers
                 while (null !== ($release = $release->next_sibling())) {
                     if (count($release->find('td')) > 0) {
-                        //Retrieve metadata from table columns
+                        // Retrieve metadata from table columns
                         $item_link_element = $release->find('td', 0)->find('a', 0);
                         $item_uri = self::URI . $item_link_element->href;
                         $item_name = html_entity_decode($item_link_element->plaintext);
@@ -94,7 +94,7 @@ class AnimeUltimeBridge extends BridgeAbstract
                         $item_description = defaultLinkTo($item_description, self::URI);
                         $item_description = str_replace("\r", '', $item_description);
                         $item_description = str_replace("\n", '', $item_description);
-                        //Build and add final item
+                        // Build and add final item
                         $item = [];
                         $item['uri'] = $item_uri;
                         $item['title'] = $item_name . ' ' . $item_type . ' ' . $item_episode;
@@ -104,7 +104,7 @@ class AnimeUltimeBridge extends BridgeAbstract
                         $item['content'] = $item_description;
                         $this->items[] = $item;
                         $processedOK++;
-                        //Stop processing once limit is reached
+                        // Stop processing once limit is reached
                         if ($processedOK >= 10) {
                             return;
                         }

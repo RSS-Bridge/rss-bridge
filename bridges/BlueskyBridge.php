@@ -2,8 +2,8 @@
 
 class BlueskyBridge extends BridgeAbstract
 {
-    //Initial PR by [RSSBridge contributors](https://github.com/RSS-Bridge/rss-bridge/issues/4058).
-    //Modified from [©DIYgod and contributors at RSSHub](https://github.com/DIYgod/RSSHub/tree/master/lib/routes/bsky), MIT License';
+    // Initial PR by [RSSBridge contributors](https://github.com/RSS-Bridge/rss-bridge/issues/4058).
+    // Modified from [©DIYgod and contributors at RSSHub](https://github.com/DIYgod/RSSHub/tree/master/lib/routes/bsky), MIT License';
     const NAME = 'Bluesky';
     const URI = 'https://bsky.app';
     const DESCRIPTION = 'Fetches posts from Bluesky';
@@ -99,11 +99,11 @@ class BlueskyBridge extends BridgeAbstract
         $thumb = $external['thumb'] ?? null;
 
         if (preg_match('/http(|s):\/\/media\.tenor\.com/', $externalUri)) {
-            //tenor gif embed
+            // tenor gif embed
             $tenorInterstitial = str_replace('media.tenor.com', 'media1.tenor.com/m', $externalUri);
             $description .= "<figure><a href=\"{$tenorInterstitial}\"><img src=\"{$externalUri}\"/></a><figcaption>{$externalTitle}</figcaption></figure>";
         } else {
-            //link embed preview
+            // link embed preview
             $host = parse_url($externalUri)['host'];
             $thumbDesc = $thumb ? ('<img src="https://cdn.bsky.app/img/feed_thumbnail/plain/' . $did . '/' . $thumb['ref']['$link'] . '@jpeg"/>') : '';
             $externalDescription = $externalDescription !== '' ? "<figcaption>({$host}) {$externalDescription}</figcaption>" : '';
@@ -139,14 +139,14 @@ class BlueskyBridge extends BridgeAbstract
     public function collectData(): void
     {
         $user_id = $this->getInput('user_id');
-        $handle_match = preg_match('/(?:[a-zA-Z]*\.)+([a-zA-Z](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)/', $user_id, $handle_res); //gets the TLD in $handle_match[1]
-        $did_match = preg_match('/did:plc:[a-z2-7]{24}/', $user_id); //https://github.com/did-method-plc/did-method-plc#identifier-syntax
-        $exclude = ['alt', 'arpa', 'example', 'internal', 'invalid', 'local', 'localhost', 'onion']; //https://en.wikipedia.org/wiki/Top-level_domain#Reserved_domains
+        $handle_match = preg_match('/(?:[a-zA-Z]*\.)+([a-zA-Z](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)/', $user_id, $handle_res); // gets the TLD in $handle_match[1]
+        $did_match = preg_match('/did:plc:[a-z2-7]{24}/', $user_id); // https://github.com/did-method-plc/did-method-plc#identifier-syntax
+        $exclude = ['alt', 'arpa', 'example', 'internal', 'invalid', 'local', 'localhost', 'onion']; // https://en.wikipedia.org/wiki/Top-level_domain#Reserved_domains
         if ($handle_match == true && array_search($handle_res[1], $exclude, true) == false) {
-            //valid bsky handle
+            // valid bsky handle
             $did = $this->resolveHandle($user_id);
         } elseif ($did_match == true) {
-            //valid DID
+            // valid DID
             $did = $user_id;
         } else {
             throwClientException('Invalid ATproto handle or DID provided.');
@@ -182,7 +182,7 @@ class BlueskyBridge extends BridgeAbstract
 
             $description = '';
             $description .= '<p>';
-            //post
+            // post
             $description .= $this->getPostDescription(
                 $postDisplayName,
                 $postAuthorHandle,
@@ -192,7 +192,7 @@ class BlueskyBridge extends BridgeAbstract
             );
 
             if (isset($postRecord['embed']['$type'])) {
-                //post link embed
+                // post link embed
                 if ($postRecord['embed']['$type'] === 'app.bsky.embed.external') {
                     $description .= $this->parseExternal($postRecord['embed']['external'], $postAuthorDID);
                 } elseif (
@@ -202,7 +202,7 @@ class BlueskyBridge extends BridgeAbstract
                     $description .= $this->parseExternal($postRecord['embed']['media']['external'], $postAuthorDID);
                 }
 
-                //post images
+                // post images
                 if (
                     $postRecord['embed']['$type'] === 'app.bsky.embed.gallery' || // new in v1.123; hard limit 20 img, vid incl TBD
                     $postRecord['embed']['$type'] === 'app.bsky.embed.images' ||
@@ -217,7 +217,7 @@ class BlueskyBridge extends BridgeAbstract
                     }
                 }
 
-                //post video
+                // post video
                 if (
                     $postRecord['embed']['$type'] === 'app.bsky.embed.video' ||
                     (
@@ -233,7 +233,7 @@ class BlueskyBridge extends BridgeAbstract
             }
             $description .= '</p>';
 
-            //quote post
+            // quote post
             if (
                 isset($postRecord['embed']) &&
                 (
@@ -245,13 +245,13 @@ class BlueskyBridge extends BridgeAbstract
                 $description .= '<p>';
                 $quotedRecord = $post['post']['embed']['record']['record'] ?? $post['post']['embed']['record'];
 
-                if (isset($quotedRecord['notFound']) && $quotedRecord['notFound']) { //deleted post
+                if (isset($quotedRecord['notFound']) && $quotedRecord['notFound']) { // deleted post
                     $description .= 'Quoted post deleted.';
-                } elseif (isset($quotedRecord['detached']) && $quotedRecord['detached']) { //detached quote
+                } elseif (isset($quotedRecord['detached']) && $quotedRecord['detached']) { // detached quote
                     $uri_explode = explode('/', $quotedRecord['uri']);
                     $uri_reconstructed = self::URI . '/profile/' . $uri_explode[2] . '/post/' . $uri_explode[4];
                     $description .= '<a href="' . $uri_reconstructed . '">Quoted post detached.</a>';
-                } elseif (isset($quotedRecord['blocked']) && $quotedRecord['blocked']) { //blocked by quote author
+                } elseif (isset($quotedRecord['blocked']) && $quotedRecord['blocked']) { // blocked by quote author
                     $description .= 'Author of quoted post has blocked OP.';
                 } elseif (
                     ($quotedRecord['$type'] ?? '') === 'app.bsky.feed.defs#generatorView' ||
@@ -273,7 +273,7 @@ class BlueskyBridge extends BridgeAbstract
                     $quotedPostId = end($parts);
                     $quotedPostUri = self::URI . '/profile/' . $this->fallbackAuthor($quotedRecord['author'], 'url') . '/post/' . $quotedPostId;
 
-                    //quoted post - post
+                    // quoted post - post
                     $description .= $this->getPostDescription(
                         $quotedDisplayName,
                         $quotedAuthorHandle,
@@ -283,12 +283,12 @@ class BlueskyBridge extends BridgeAbstract
                     );
 
                     if (isset($quotedRecord['value']['embed']['$type'])) {
-                        //quoted post - post link embed
+                        // quoted post - post link embed
                         if ($quotedRecord['value']['embed']['$type'] === 'app.bsky.embed.external') {
                             $description .= $this->parseExternal($quotedRecord['value']['embed']['external'], $quotedAuthorDid);
                         }
 
-                        //quoted post - post video
+                        // quoted post - post video
                         if (
                             $quotedRecord['value']['embed']['$type'] === 'app.bsky.embed.video' ||
                             (
@@ -302,7 +302,7 @@ class BlueskyBridge extends BridgeAbstract
                             );
                         }
 
-                        //quoted post - post images
+                        // quoted post - post images
                         if (
                             $quotedRecord['value']['embed']['$type'] === 'app.bsky.embed.gallery' ||
                             $quotedRecord['value']['embed']['$type'] === 'app.bsky.embed.images' ||
@@ -329,15 +329,15 @@ class BlueskyBridge extends BridgeAbstract
                 $description .= '</p>';
             }
 
-            //reply
+            // reply
             if ($replyContext && isset($post['reply']) && isset($post['reply']['parent'])) {
                 $replyPost = $post['reply']['parent'];
                 $description .= '<hr/>';
                 $description .= '<p>';
 
-                if (isset($replyPost['notFound']) && $replyPost['notFound']) { //deleted post
+                if (isset($replyPost['notFound']) && $replyPost['notFound']) { // deleted post
                     $description .= 'Replied to post was deleted.';
-                } elseif (isset($replyPost['blocked']) && $replyPost['blocked']) { //blocked by quote author
+                } elseif (isset($replyPost['blocked']) && $replyPost['blocked']) { // blocked by quote author
                     $description .= 'Author of replied to post has blocked OP.';
                 } else {
                     $replyPostRecord = $replyPost['record'];
@@ -357,7 +357,7 @@ class BlueskyBridge extends BridgeAbstract
                     );
 
                     if (isset($replyPostRecord['embed']['$type'])) {
-                        //post link embed
+                        // post link embed
                         if ($replyPostRecord['embed']['$type'] === 'app.bsky.embed.external') {
                             $description .= $this->parseExternal($replyPostRecord['embed']['external'], $replyPostAuthorDID);
                         } elseif (
@@ -367,7 +367,7 @@ class BlueskyBridge extends BridgeAbstract
                             $description .= $this->parseExternal($replyPostRecord['embed']['media']['external'], $replyPostAuthorDID);
                         }
 
-                        //post images
+                        // post images
                         if (
                             $replyPostRecord['embed']['$type'] === 'app.bsky.embed.gallery' ||
                             $replyPostRecord['embed']['$type'] === 'app.bsky.embed.images' ||
@@ -382,7 +382,7 @@ class BlueskyBridge extends BridgeAbstract
                             }
                         }
 
-                        //post video
+                        // post video
                         if (
                             $replyPostRecord['embed']['$type'] === 'app.bsky.embed.video' ||
                             (
@@ -398,7 +398,7 @@ class BlueskyBridge extends BridgeAbstract
                     }
                     $description .= '</p>';
 
-                    //quote post
+                    // quote post
                     if (
                         isset($replyPostRecord['embed']) &&
                         ($replyPostRecord['embed']['$type'] === 'app.bsky.embed.record' || $replyPostRecord['embed']['$type'] === 'app.bsky.embed.recordWithMedia') &&
@@ -407,13 +407,13 @@ class BlueskyBridge extends BridgeAbstract
                         $description .= '<p>';
                         $replyQuotedRecord = $replyPost['embed']['record']['record'] ?? $replyPost['embed']['record'];
 
-                        if (isset($replyQuotedRecord['notFound']) && $replyQuotedRecord['notFound']) { //deleted post
+                        if (isset($replyQuotedRecord['notFound']) && $replyQuotedRecord['notFound']) { // deleted post
                             $description .= 'Quoted post deleted.';
-                        } elseif (isset($replyQuotedRecord['detached']) && $replyQuotedRecord['detached']) { //detached quote
+                        } elseif (isset($replyQuotedRecord['detached']) && $replyQuotedRecord['detached']) { // detached quote
                             $uri_explode = explode('/', $replyQuotedRecord['uri']);
                             $uri_reconstructed = self::URI . '/profile/' . $uri_explode[2] . '/post/' . $uri_explode[4];
                             $description .= '<a href="' . $uri_reconstructed . '">Quoted post detached.</a>';
-                        } elseif (isset($replyQuotedRecord['blocked']) && $replyQuotedRecord['blocked']) { //blocked by quote author
+                        } elseif (isset($replyQuotedRecord['blocked']) && $replyQuotedRecord['blocked']) { // blocked by quote author
                             $description .= 'Author of quoted post has blocked OP.';
                         } elseif (
                             ($replyQuotedRecord['$type'] ?? '') === 'app.bsky.feed.defs#generatorView' ||
@@ -435,7 +435,7 @@ class BlueskyBridge extends BridgeAbstract
                             $quotedPostId = end($parts);
                             $quotedPostUri = self::URI . '/profile/' . $this->fallbackAuthor($replyQuotedRecord['author'], 'url') . '/post/' . $quotedPostId;
 
-                            //quoted post - post
+                            // quoted post - post
                             $description .= $this->getPostDescription(
                                 $quotedDisplayName,
                                 $quotedAuthorHandle,
@@ -445,12 +445,12 @@ class BlueskyBridge extends BridgeAbstract
                             );
 
                             if (isset($replyQuotedRecord['value']['embed']['$type'])) {
-                                //quoted post - post link embed
+                                // quoted post - post link embed
                                 if ($replyQuotedRecord['value']['embed']['$type'] === 'app.bsky.embed.external') {
                                     $description .= $this->parseExternal($replyQuotedRecord['value']['embed']['external'], $quotedAuthorDid);
                                 }
 
-                                //quoted post - post video
+                                // quoted post - post video
                                 if (
                                     $replyQuotedRecord['value']['embed']['$type'] === 'app.bsky.embed.video' ||
                                     (
@@ -464,7 +464,7 @@ class BlueskyBridge extends BridgeAbstract
                                     );
                                 }
 
-                                //quoted post - post images
+                                // quoted post - post images
                                 if (
                                     $replyQuotedRecord['value']['embed']['$type'] === 'app.bsky.embed.gallery' ||
                                     $replyQuotedRecord['value']['embed']['$type'] === 'app.bsky.embed.images' ||
@@ -503,7 +503,7 @@ class BlueskyBridge extends BridgeAbstract
      */
     private function getPostVideoDescription(array $video, $authorDID): string
     {
-        //https://video.bsky.app/watch/$did/$cid/thumbnail.jpg
+        // https://video.bsky.app/watch/$did/$cid/thumbnail.jpg
         $videoCID = $video['ref']['$link'];
         $videoMime = $video['mimeType'];
         $thumbnail = "poster=\"https://video.bsky.app/watch/{$authorDID}/{$videoCID}/thumbnail.jpg\"";
@@ -550,7 +550,7 @@ class BlueskyBridge extends BridgeAbstract
         return $description;
     }
 
-    //used if handle verification fails, fallsback to displayName or DID depending on context.
+    // used if handle verification fails, fallsback to displayName or DID depending on context.
     /**
      * @param array<string, mixed> $author
      */
@@ -573,7 +573,7 @@ class BlueskyBridge extends BridgeAbstract
      */
     private function generateVerboseTitle(array $post): string
     {
-        //use "Post by A, replying to B, quoting C" instead of post contents
+        // use "Post by A, replying to B, quoting C" instead of post contents
         $title = '';
         if (isset($post['reason']) && str_contains($post['reason']['$type'], 'reasonRepost')) {
             $title .= 'Repost by ' . $this->fallbackAuthor($post['reason']['by'], 'display');
@@ -605,7 +605,7 @@ class BlueskyBridge extends BridgeAbstract
         if (
             isset($post['post']['embed']) &&
             isset($post['post']['embed']['record']) &&
-            //if not starter pack, feed or list
+            // if not starter pack, feed or list
             ($post['post']['embed']['record']['$type'] ?? '') !== 'app.bsky.feed.defs#generatorView' &&
             ($post['post']['embed']['record']['$type'] ?? '') !== 'app.bsky.graph.defs#listView' &&
             ($post['post']['embed']['record']['$type'] ?? '') !== 'app.bsky.graph.defs#starterPackViewBasic'
@@ -655,7 +655,7 @@ class BlueskyBridge extends BridgeAbstract
         return json_decode(getContents($uri), true);
     }
 
-    //Embed for generated feeds and lists
+    // Embed for generated feeds and lists
     /**
      * @param array<string, mixed> $record
      */

@@ -17,7 +17,7 @@ class FliegermagazinBridge extends XPathAbstract
     const XPATH_EXPRESSION_ITEM_URI = './/h3/a/@href';
     const XPATH_EXPRESSION_ITEM_AUTHOR = './/p[@class="author-field"]';
     // Timestamp kann nur durch Laden des Artikels herausgefunden werden
-    //const XPATH_EXPRESSION_ITEM_TIMESTAMP = './/span/i';
+    // const XPATH_EXPRESSION_ITEM_TIMESTAMP = './/span/i';
     const XPATH_EXPRESSION_ITEM_ENCLOSURES = './/img/@src';
-    //const XPATH_EXPRESSION_ITEM_CATEGORIES = './/';
+    // const XPATH_EXPRESSION_ITEM_CATEGORIES = './/';
 }

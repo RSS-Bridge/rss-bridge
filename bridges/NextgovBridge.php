@@ -62,7 +62,7 @@ class NextgovBridge extends FeedExpander
         $contents = $article->find('div.wysiwyg', 0);
         $contents = $contents->innertext;
         $contents = stripWithDelimiters($contents, '<div class="ad-container">', '</div>');
-        $contents = stripWithDelimiters($contents, '<div', '</div>'); //ad outer div
+        $contents = stripWithDelimiters($contents, '<div', '</div>'); // ad outer div
         return trim(stripWithDelimiters($contents, '<script', '</script>'));
     }
 }

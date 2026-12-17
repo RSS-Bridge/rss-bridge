@@ -13,10 +13,10 @@ class LuftsportSHBridge extends XPathAbstract
     const XPATH_EXPRESSION_ITEM_TITLE = './/*[@itemprop="name"]/a/text()';
     const XPATH_EXPRESSION_ITEM_CONTENT = './/div[@itemprop="description"]/p/text()';
     const XPATH_EXPRESSION_ITEM_URI = './h3/a/@href';
-    //const XPATH_EXPRESSION_ITEM_AUTHOR = './/';
+    // const XPATH_EXPRESSION_ITEM_AUTHOR = './/';
     const XPATH_EXPRESSION_ITEM_TIMESTAMP = './/time/@datetime';
     const XPATH_EXPRESSION_ITEM_ENCLOSURES = './/img/@src';
-    //const XPATH_EXPRESSION_ITEM_CATEGORIES = './/';
+    // const XPATH_EXPRESSION_ITEM_CATEGORIES = './/';
 
     protected function formatItemTimestamp($value): int
     {

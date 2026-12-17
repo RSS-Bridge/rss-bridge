@@ -5,7 +5,7 @@ class ElsevierBridge extends BridgeAbstract
     const MAINTAINER = 'dvikan';
     const NAME = 'Elsevier journals recent articles';
     const URI = 'https://www.journals.elsevier.com/';
-    const CACHE_TIMEOUT = 43200; //12h
+    const CACHE_TIMEOUT = 43200; // 12h
     const DESCRIPTION = 'Returns the recent articles published in Elsevier journals';
 
     const PARAMETERS = [ [

@@ -100,7 +100,7 @@ class WiredBridge extends FeedExpander
         }
 
         if ($truncate) {
-            //Clutter after standard article is too hard to clean properly
+            // Clutter after standard article is too hard to clean properly
             $content = trim(explode('<hr', $content)[0]);
         }
 

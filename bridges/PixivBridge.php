@@ -204,7 +204,7 @@ class PixivBridge extends BridgeAbstract
         // Sort by updateDate to get newest works
         usort($content, fn (array $a, array $b): int => $b['updateDate'] <=> $a['updateDate']);
 
-        //exclude AI generated works if unchecked.
+        // exclude AI generated works if unchecked.
         if ($this->getInput('ai') !== true) {
             $content = array_filter($content, function (array $v): bool {
                 $isAI = $v['aiType'] === 2;
@@ -212,7 +212,7 @@ class PixivBridge extends BridgeAbstract
             });
         }
 
-        //exclude R-18 works if unchecked.
+        // exclude R-18 works if unchecked.
         if ($this->getInput('mature') !== true) {
             $content = array_filter($content, function (array $v): bool {
                 $isMature = $v['xRestrict'] > 0;
@@ -240,7 +240,7 @@ class PixivBridge extends BridgeAbstract
             $item['categories'] = $result['tags'];
 
             if ($proxy_url) {
-                //use proxy image host if set.
+                // use proxy image host if set.
                 if ($this->getInput('fullsize')) {
                     $ajax_uri = static::URI . 'ajax/illust/' . $result['id'];
                     $imagejson = $this->getData($ajax_uri, true, true);
@@ -318,7 +318,7 @@ class PixivBridge extends BridgeAbstract
         return $value;
     }
 
-    //Cache getContents by default
+    // Cache getContents by default
     /**
      * @param array<int, mixed> $curlOptions
      */

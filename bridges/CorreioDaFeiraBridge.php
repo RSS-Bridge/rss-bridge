@@ -56,7 +56,7 @@ class CorreioDaFeiraBridge extends BridgeAbstract
         $dom = defaultLinkTo($dom, $this->getURI());
         foreach ($dom->find('div.post') as $article) {
             $a = $article->find('div.blog-box', 0);
-            //Get date and time of publishing
+            // Get date and time of publishing
             $time = $a->find('.post-date > :nth-child(2)', 0)->plaintext;
             $datetime = explode('/', $time);
             $year = $datetime[2];

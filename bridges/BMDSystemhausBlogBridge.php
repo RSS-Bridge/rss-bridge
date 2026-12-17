@@ -4,7 +4,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
 {
     const MAINTAINER = 'cn-tools';
     const NAME = 'BMD SYSTEMHAUS GesmbH';
-    const CACHE_TIMEOUT = 21600; //6h
+    const CACHE_TIMEOUT = 21600; // 6h
     const URI = 'https://www.bmd.com';
     const DONATION_URI = 'https://paypal.me/cntools';
     const DESCRIPTION = 'BMD Systemhaus - We make business easy';
@@ -50,7 +50,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
         ],
     ];
 
-    //-----------------------------------------------------
+    // -----------------------------------------------------
     public function collectData(): void
     {
         // get website content
@@ -138,7 +138,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
         }
     }
 
-    //-----------------------------------------------------
+    // -----------------------------------------------------
     public function detectParameters($url): ?array
     {
         try {
@@ -198,7 +198,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
         return $params;
     }
 
-    //-----------------------------------------------------
+    // -----------------------------------------------------
     public function getURI()
     {
         $country = $this->getInput('country') ?? '';
@@ -206,13 +206,13 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
         return $lURI !== '' ? $lURI : parent::getURI();
     }
 
-    //-----------------------------------------------------
+    // -----------------------------------------------------
     public function getIcon(): string
     {
         return self::BMD_FAV_ICON;
     }
 
-    //-----------------------------------------------------
+    // -----------------------------------------------------
     private function getMetaItemPropContent($elem, string $key)
     {
         if ($key !== '' && $elem !== null) {
@@ -225,7 +225,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
         return '';
     }
 
-    //-----------------------------------------------------
+    // -----------------------------------------------------
     private function getURIbyCountry($country): string
     {
         return match (strtolower($country)) {

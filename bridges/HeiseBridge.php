@@ -36,10 +36,10 @@ class HeiseBridge extends FeedExpander
                 => 'https://www.heise.de/thema/Raumfahrt.xml',
                 'heise online Top-News'
                 => 'https://www.heise.de/rss/heise-top-atom.xml',
-                //'iMonitor – Internet-Störungen'
-                //=> 'https://www.heise.de/netze/netzwerk-tools/imonitor-internet-stoerungen/feed/aktuelle-meldungen/',
-                //'heise tipps+tricks 🦄💻📱'
-                //=> 'https://www.heise.de/rss/tipps-und-tricks-atom.xml',
+                // 'iMonitor – Internet-Störungen'
+                // => 'https://www.heise.de/netze/netzwerk-tools/imonitor-internet-stoerungen/feed/aktuelle-meldungen/',
+                // 'heise tipps+tricks 🦄💻📱'
+                // => 'https://www.heise.de/rss/tipps-und-tricks-atom.xml',
                 'Alle Inhalte von heise+'
                 => 'https://www.heise.de/rss/heiseplus-atom.xml',
                 'heise Autos News'
@@ -62,8 +62,8 @@ class HeiseBridge extends FeedExpander
                 => 'https://www.heise.de/thema/Neuigkeiten-von-der-Insel.xml',
                 'heise Foto'
                 => 'https://www.heise.de/foto/feed.xml',
-                //'Top-Programme bei heise Download'
-                //=> 'https://www.heise.de/download/feed/top',
+                // 'Top-Programme bei heise Download'
+                // => 'https://www.heise.de/download/feed/top',
                 'heise Security'
                 => 'https://www.heise.de/security/feed.xml',
                 'Security-Alert Meldungen'
@@ -76,10 +76,10 @@ class HeiseBridge extends FeedExpander
                 => 'https://www.heise.de/ix/feed.xml',
                 'Mac & i'
                 => 'https://www.heise.de/mac-and-i/feed.xml',
-                //'Telepolis'
-                //=> 'https://www.heise.de/tp/news-atom.xml',
-                //'Aktuelle News von TechStage'
-                //=> 'https://www.techstage.de/rss.xml',
+                // 'Telepolis'
+                // => 'https://www.heise.de/tp/news-atom.xml',
+                // 'Aktuelle News von TechStage'
+                // => 'https://www.techstage.de/rss.xml',
             ],
         ],
         'limit' => [
@@ -241,7 +241,7 @@ class HeiseBridge extends FeedExpander
         foreach ($article->find('div.video__yt-container') as &$ytvideo) {
             $ytResult = handleYoutube($ytvideo->innertext);
             if ($ytResult) {
-                //check if video is in header or article for correct positioning
+                // check if video is in header or article for correct positioning
                 if (strpos($header->innertext, (string) $ytvideo)) {
                     $item['content'] .= $ytResult;
                 } else {

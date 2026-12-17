@@ -16,7 +16,7 @@ class WallpaperflareBridge extends XPathAbstract
                 'required' => true,
             ],
         ]];
-    const CACHE_TIMEOUT = 3600; //1 hour
+    const CACHE_TIMEOUT = 3600; // 1 hour
     const XPATH_EXPRESSION_ITEM = './/figure';
     const XPATH_EXPRESSION_ITEM_TITLE = './/img/@title';
     const XPATH_EXPRESSION_ITEM_CONTENT = '';

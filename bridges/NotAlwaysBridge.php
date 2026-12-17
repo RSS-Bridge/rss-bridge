@@ -37,7 +37,7 @@ class NotAlwaysBridge extends BridgeAbstract
     {
         $html = getSimpleHTMLDOM($this->getURI());
         foreach ($html->find('.post') as $post) {
-            #print_r($post);
+            # print_r($post);
             $item = [];
             $item['uri'] = $post->find('h1', 0)->find('a', 0)->href;
             $postHeader = $post->find('.post_header', 0);

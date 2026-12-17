@@ -96,7 +96,7 @@ class FlickrBridge extends BridgeAbstract
                 break;
 
             case 'By username':
-                //$filter = 'photo-models';
+                // $filter = 'photo-models';
                 $filter = 'photo-lite-models';
                 $html = getSimpleHTMLDOM($this->getURI());
 

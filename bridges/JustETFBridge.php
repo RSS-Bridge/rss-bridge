@@ -108,7 +108,7 @@ class JustETFBridge extends BridgeAbstract
         return $name;
     }
 
-    #region Common
+    # region Common
 
     /**
      * Fixes dates depending on the choosen language:
@@ -162,9 +162,9 @@ class JustETFBridge extends BridgeAbstract
         return $images;
     }
 
-    #endregion
+    # endregion
 
-    #region News
+    # region News
 
     private function collectNews(\simple_html_dom $html): void
     {
@@ -273,9 +273,9 @@ class JustETFBridge extends BridgeAbstract
         return $element->plaintext;
     }
 
-    #endregion
+    # endregion
 
-    #region Profile
+    # region Profile
 
     private function collectProfile(\simple_html_dom $html): void
     {
@@ -357,5 +357,5 @@ class JustETFBridge extends BridgeAbstract
         return $element->plaintext;
     }
 
-    #endregion
+    # endregion
 }

@@ -214,7 +214,7 @@ class CodebergBridge extends BridgeAbstract
                 $item['timestamp'] = $time->datetime;
             }
 
-            //$item['author'] = $li->find('div.desc', 0)->find('a', 1)->plaintext;
+            // $item['author'] = $li->find('div.desc', 0)->find('a', 1)->plaintext;
 
             // Fetch issue page
             $issuePage = getSimpleHTMLDOMCached($item['uri'], 3600);
@@ -281,8 +281,8 @@ class CodebergBridge extends BridgeAbstract
             }
 
             // Extracting the author is a bit awkward after they changed their html
-            //$desc = $li->find('div.desc', 0);
-            //$item['author'] = $desc->find('a', 1)->plaintext;
+            // $desc = $li->find('div.desc', 0);
+            // $item['author'] = $desc->find('a', 1)->plaintext;
 
             // Fetch pull request page
             $pullRequestPage = getSimpleHTMLDOMCached($item['uri'], 3600);

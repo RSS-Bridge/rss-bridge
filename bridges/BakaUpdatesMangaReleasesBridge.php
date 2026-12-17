@@ -34,7 +34,7 @@ class BakaUpdatesMangaReleasesBridge extends BridgeAbstract
     {
         if ($this->queriedContext == 'By series') {
             $this->collectDataBySeries();
-        } else { //queriedContext == 'By list'
+        } else { // queriedContext == 'By list'
             $this->collectDataByList();
         }
     }
@@ -46,7 +46,7 @@ class BakaUpdatesMangaReleasesBridge extends BridgeAbstract
             if (!empty($series_id)) {
                 return self::URI . 'releases.html?search=' . $series_id . '&stype=series';
             }
-        } else {  //queriedContext == 'By list'
+        } else {  // queriedContext == 'By list'
             return self::RELEASES_URL;
         }
 
@@ -161,18 +161,18 @@ class BakaUpdatesMangaReleasesBridge extends BridgeAbstract
         $list_id = $this->getInput('list_id');
         $listHTML = getSimpleHTMLDOM('https://www.mangaupdates.com/mylist.html?id=' . $list_id);
 
-        //get ids of the manga that the user follows,
+        // get ids of the manga that the user follows,
         $parts = $listHTML->find('table#ptable tr > td.pl');
         foreach ($parts as $part) {
             $list[] = $this->findID($part);
         }
 
-        //similar to above, but the divs are in groups of 3.
+        // similar to above, but the divs are in groups of 3.
         $cols = $releasesHTML->find('div#main_content div.row > div.pbreak');
         $rows = array_slice(array_chunk($cols, 3), 0);
 
         foreach ($rows as $cols) {
-            //check if current manga is in user's list.
+            // check if current manga is in user's list.
             $id = $this->findId($cols[0]);
             if (!array_search($id, $list, true)) {
                 continue;

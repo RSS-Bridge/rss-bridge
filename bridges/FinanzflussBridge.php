@@ -18,20 +18,20 @@ class FinanzflussBridge extends BridgeAbstract
             $title = $a->find('.title', 0);
             $url = $baseurl . $a->href;
 
-            //get article
+            // get article
             $domarticle = getSimpleHTMLDOM($url);
             $content = $domarticle->find('div.content', 0);
 
-            //get header-image
+            // get header-image
             $headerimage = $domarticle->find('div.article-header-image', 0);
             $headerimageimg = $headerimage->find('img[src]', 0);
 
-            //remove unwanted stuff
+            // remove unwanted stuff
             foreach ($content->find('div.newsletter-signup') as $element) {
                 $element->remove();
             }
 
-            //get author
+            // get author
             $author = $domarticle->find('div.author-name', 0);
 
             $this->items[] = [

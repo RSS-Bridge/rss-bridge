@@ -13,10 +13,10 @@ class LuftfahrtBundesAmtBridge extends XPathAbstract
     const XPATH_EXPRESSION_ITEM_TITLE = './td[2]/a/text()';
     const XPATH_EXPRESSION_ITEM_CONTENT = './td[2]/a/text()';
     const XPATH_EXPRESSION_ITEM_URI = './td[2]/a/@href';
-    //const XPATH_EXPRESSION_ITEM_AUTHOR = './/';
+    // const XPATH_EXPRESSION_ITEM_AUTHOR = './/';
     const XPATH_EXPRESSION_ITEM_TIMESTAMP = './td[1]';
-    //const XPATH_EXPRESSION_ITEM_ENCLOSURES = './';
-    //const XPATH_EXPRESSION_ITEM_CATEGORIES = './/';
+    // const XPATH_EXPRESSION_ITEM_ENCLOSURES = './';
+    // const XPATH_EXPRESSION_ITEM_CATEGORIES = './/';
 
     protected function provideFeedIcon(\DOMXPath $xpath): string
     {

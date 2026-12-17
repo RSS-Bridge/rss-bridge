@@ -14,7 +14,7 @@ class HarvardBusinessReviewBridge extends BridgeAbstract
             'type' => 'number',
             'required' => true,
             'title' => 'Maximum number of items to return',
-            'defaultValue' => 6, //More requires clicking button "Load more"
+            'defaultValue' => 6, // More requires clicking button "Load more"
         ],
     ]];
 

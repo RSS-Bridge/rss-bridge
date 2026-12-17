@@ -48,11 +48,11 @@ class AnisearchBridge extends BridgeAbstract
             $title = $a->find('span.title', 0);
             $url = $baseurl . $a->href;
 
-            //get article
+            // get article
             $domarticle = getSimpleHTMLDOM($url);
             $content = $domarticle->find('div.details-text', 0);
 
-            //get header-image and set absolute src
+            // get header-image and set absolute src
             $headerimage = $domarticle->find('img#details-cover', 0);
             $src = $headerimage->src;
 
@@ -60,7 +60,7 @@ class AnisearchBridge extends BridgeAbstract
                 $element->remove();
             }
 
-            //get trailer
+            // get trailer
             $ytlink = '';
             if ($trailers) {
                 $trailerlink = $domarticle->find('section#trailers > div > div.swiper > ul.swiper-wrapper > li.swiper-slide > a', 0);

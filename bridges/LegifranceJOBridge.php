@@ -18,9 +18,9 @@ class LegifranceJOBridge extends BridgeAbstract
     {
         $html = getSimpleHTMLDOM(self::URI);
 
-        //$this->author = trim($title->plaintext);
-        //$uri = $uri1->plaintext;
-        //$this->uri = trim(substr($uri, strpos($uri, 'https')));
+        // $this->author = trim($title->plaintext);
+        // $uri = $uri1->plaintext;
+        // $this->uri = trim(substr($uri, strpos($uri, 'https')));
         $this->timestamp = strtotime(substr($this->uri, strpos($this->uri, 'eli/jo/') + strlen('eli/jo/'), -5));
 
         foreach ($html->find('h3') as $section) {
@@ -64,7 +64,7 @@ class LegifranceJOBridge extends BridgeAbstract
         foreach ($data->nextSibling()->find('a') as $content) {
             $text = $content->plaintext;
             $href = '';
-            //$href = $content->nextSibling()->getAttribute('resource');
+            // $href = $content->nextSibling()->getAttribute('resource');
 
             $item['content'] .= '<p><a href="' . $href . '">' . $text . '</a></p>';
         }

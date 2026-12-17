@@ -238,12 +238,12 @@ class InstructablesBridge extends BridgeAbstract
     public function collectData(): void
     {
         $api = 'https://www.instructables.com/api_proxy/search/collections/projects/documents/search';
-        //$sortBy = 'views:desc';
+        // $sortBy = 'views:desc';
         $sortBy = 'publishDate:desc';
-        //$filterBy = 'featureFlag:=true && category:=Circuits && channel: [Apple,Linux]';
+        // $filterBy = 'featureFlag:=true && category:=Circuits && channel: [Apple,Linux]';
         $filterBy = 'featureFlag:=true && category:=Circuits';
-        //$filterBy = 'featureFlag:=true && teachers:=Teachers';
-        //$filterBy = 'featureFlag:=true && category:=Craft';
+        // $filterBy = 'featureFlag:=true && teachers:=Teachers';
+        // $filterBy = 'featureFlag:=true && category:=Craft';
         $params = [
             'q'                 => '*',
             'query_by'          => 'title,stepBody,screenName',

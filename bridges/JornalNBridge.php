@@ -74,9 +74,9 @@ class JornalNBridge extends BridgeAbstract
         }
         $dom = defaultLinkTo($dom, $this->getURI());
         foreach ($dom->find('article') as $article) {
-            //Get thumbnail
+            // Get thumbnail
             $image = $article->find('.elementor-post__thumbnail img', 0)->src;
-            //Timestamp
+            // Timestamp
             $date = $article->find('.elementor-post-date', 0)->plaintext;
             $date = trim($date, "\t ");
             $date = preg_replace('/ de /i', '/', $date);
@@ -91,7 +91,7 @@ class JornalNBridge extends BridgeAbstract
                 }
             }
             $timestamp = mktime(0, 0, 0, $month, $day, $year);
-            //Content
+            // Content
             $content = '<img src="' . $image . '" alt="' . $article->find('.elementor-post__title > a', 0)->plaintext . '" />';
             $this->items[] = [
                 'title' => $article->find('.elementor-post__title > a', 0)->plaintext,

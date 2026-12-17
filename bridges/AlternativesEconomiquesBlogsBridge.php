@@ -8,7 +8,7 @@ class AlternativesEconomiquesBlogsBridge extends BridgeAbstract
     const NAME = "Les blogs d'Alternatives Economiques";
     const URI = 'https://blogs.alternatives-economiques.fr/';
     const FAVICON = 'https://www.alternatives-economiques.fr/themes/custom/front/favicon.ico';
-    const CACHE_TIMEOUT = 4800; //2hours
+    const CACHE_TIMEOUT = 4800; // 2hours
     const DESCRIPTION = 'Returns the newest articles';
 
     const BLOG_NAME_PARAMETER = 'blogname';
