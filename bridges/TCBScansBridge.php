@@ -67,7 +67,6 @@ class TCBScansBridge extends BridgeAbstract
             $item['content'] = <<<EOD
                 <a href="{$item['uri']}" rel="nofollow noreferrer">Read chapter</a>
             EOD;
-            ;
         }
         $this->items[] = $item;
     }

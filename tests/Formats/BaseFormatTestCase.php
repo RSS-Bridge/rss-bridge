@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace RssBridge\Tests\Formats;
 
-use PHPUnit\Framework\TestCase;
 use FormatFactory;
+use PHPUnit\Framework\TestCase;
 
 abstract class BaseFormatTestCase extends TestCase
 {

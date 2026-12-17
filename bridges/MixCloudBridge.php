@@ -32,7 +32,7 @@ class MixCloudBridge extends BridgeAbstract
      */
     private static function compareDate(array $stream1, array $stream2): int
     {
-        return (strtotime($stream1['timestamp']) < strtotime($stream2['timestamp']) ? 1 : -1);
+        return strtotime($stream1['timestamp']) < strtotime($stream2['timestamp']) ? 1 : -1;
     }
 
     public function collectData(): void

@@ -574,16 +574,15 @@ EXTERNAL;
      */
     private static function compareTweetDate(array $tweet1, array $tweet2): int
     {
-        return (strtotime($tweet1['timestamp']) < strtotime($tweet2['timestamp']) ? 1 : -1);
+        return strtotime($tweet1['timestamp']) < strtotime($tweet2['timestamp']) ? 1 : -1;
     }
 
     /**
      * Tries to make an API call to Twitter.
-     * @param $api string API entry point
-     * @param $params array additional URI parmaeters
-     * @return object json data
+     * @param string $api API entry point
      * @param string[] $authHeaders
-     * @param array<string, mixed> $params
+     * @param array<string, mixed> $params additional URI parameters
+     * @return object json data
      */
     private function makeApiCall(string $api, array $authHeaders, array $params): mixed
     {
@@ -594,8 +593,8 @@ EXTERNAL;
 
     /**
      * Change format of URLs in tweet text
-     * @param $tweetObject object current Tweet JSON
-     * @param $tweetText string current Tweet text
+     * @param object $tweetObject current Tweet JSON
+     * @param string $tweetText current Tweet text
      * @return string modified tweet text
      */
     private function replaceTweetURLs($tweetObject, string $tweetText): ?string
@@ -632,7 +631,7 @@ EXTERNAL;
 
     /**
      * Find User object for Retweeted/Quoted tweet
-     * @param $tweetObject object current Tweet JSON
+     * @param object $tweetObject current Tweet JSON
      * @return object found User
      */
     private function getTweetUser($tweetObject, $retweetedUsers, $includesUsers)
@@ -660,7 +659,7 @@ EXTERNAL;
 
     /**
      * Generates HTML for embedded media
-     * @param $tweetObject object current Tweet JSON
+     * @param object $tweetObject current Tweet JSON
      * @return string modified tweet text
      */
     private function createTweetMediaHTML(object $tweetObject, $includesMedia, $retweetedMedia): string
