@@ -17,7 +17,7 @@ class PriviblurBridge extends BridgeAbstract
     ];
 
     private $title;
-    private $favicon = 'https://www.tumblr.com/favicon.ico';
+    private string $favicon = 'https://www.tumblr.com/favicon.ico';
 
     public function collectData(): void
     {

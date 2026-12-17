@@ -49,7 +49,7 @@ class XenForoBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 7200; // 10 minutes
 
     private $title = '';
-    private $threadurl = '';
+    private string|false $threadurl = '';
     private ?string $version = null; // Holds the XenForo version
 
     public function getName()

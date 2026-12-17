@@ -9,7 +9,7 @@ class LWNprevBridge extends BridgeAbstract
     const DESCRIPTION = 'LWN Free Weekly Edition available one week late';
     const LIMIT = 2;
 
-    private $editionTimeStamp;
+    private int|false|null $editionTimeStamp = null;
 
     public function getURI(): string
     {
