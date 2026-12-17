@@ -34,7 +34,6 @@ class RaiPlaySoundBridge extends BridgeAbstract
 
     /**
      * Holds the icon of the feed
-     *
      */
     private ?string $icon = null;
 
@@ -81,7 +80,6 @@ class RaiPlaySoundBridge extends BridgeAbstract
         }
     }
 
-    /** {@inheritdoc} */
     public function getName()
     {
         if (!empty($this->title)) {
@@ -90,7 +88,6 @@ class RaiPlaySoundBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    /** {@inheritdoc} */
     public function getURI()
     {
         if (!empty($this->uri)) {
@@ -99,7 +96,6 @@ class RaiPlaySoundBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    /** {@inheritdoc} */
     public function getIcon()
     {
         if (!empty($this->icon)) {

@@ -5,7 +5,6 @@
  * This one taks a page (as an example sexe/news or journaliste/maia-mazaurette) which is to be configured,
  * reads all the articles visible on that page, and make a stream out of it.
  * @author nicolas-delsaux
- *
  */
 class GQMagazineBridge extends BridgeAbstract
 {

@@ -195,7 +195,6 @@ class IndeedBridge extends BridgeAbstract
          * "en.indeed.com" or "www.indeed.fr" (see link[rel="alternate"]). At
          * least each of the sites have ".indeed." in the name.
          */
-
         if (
             filter_var($url, FILTER_VALIDATE_URL, FILTER_FLAG_PATH_REQUIRED) === false
             || stristr($url, '.indeed.') === false

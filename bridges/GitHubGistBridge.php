@@ -95,7 +95,9 @@ class GitHubGistBridge extends BridgeAbstract
         }
     }
 
-    /** Removes all unnecessary tags and adds formatting */
+    /**
+     * Removes all unnecessary tags and adds formatting
+     */
     private function fixContent($content): string
     {
         // Restore code (inside <pre />) highlighting

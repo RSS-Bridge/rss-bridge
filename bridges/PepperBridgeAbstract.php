@@ -223,7 +223,7 @@ HEREDOC;
 
     /**
      * Get the Publish Date from a Deal if it exists
-     * @return integer Timestamp of the published date of the deal
+     * @return int Timestamp of the published date of the deal
      * @param array<string, mixed> $jsonDealData
      */
     private function getPublishedDate(array $jsonDealData)
@@ -233,7 +233,7 @@ HEREDOC;
 
     /**
      * Get the Deal Author from a Deal if it exists
-     * @return String Author of the deal
+     * @return string Author of the deal
      * @param array<string, mixed> $jsonDealData
      */
     private function getDealAuthor(array $jsonDealData)

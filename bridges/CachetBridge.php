@@ -47,7 +47,7 @@ class CachetBridge extends BridgeAbstract
     /**
      * Returns the component name of a cachat component
      *
-     * @param integer $id
+     * @param int $id
      * @return string
      */
     private function getComponentName($id)

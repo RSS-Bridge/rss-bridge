@@ -98,8 +98,8 @@ class KununuBridge extends BridgeAbstract
     }
 
     /**
-    * Returns JSON API url
-    */
+     * Returns JSON API url
+     */
     private function getAPI(): string
     {
         $company = $this->fixCompanyName($this->getInput('company'));

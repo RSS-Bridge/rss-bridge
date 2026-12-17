@@ -111,10 +111,10 @@ class WikipediaBridge extends BridgeAbstract
     }
 
     /**
-    * Replaces all relative URIs with absolute ones
-    * @param $element A simplehtmldom element
-    * @return string The $element->innertext with all URIs replaced
-    */
+     * Replaces all relative URIs with absolute ones
+     * @param $element A simplehtmldom element
+     * @return string The $element->innertext with all URIs replaced
+     */
     private function replaceUriInHtmlElement($element): string
     {
         return str_replace('href="/', 'href="' . $this->getURI() . '/', $element->innertext);
@@ -186,8 +186,8 @@ class WikipediaBridge extends BridgeAbstract
     }
 
     /**
-    * Loads the full article from a given URI
-    */
+     * Loads the full article from a given URI
+     */
     private function loadFullArticle($uri): string
     {
         $content_html = getSimpleHTMLDOMCached($uri);
@@ -212,8 +212,8 @@ class WikipediaBridge extends BridgeAbstract
     }
 
     /**
-    * Implementation for de.wikipedia.org
-    */
+     * Implementation for de.wikipedia.org
+     */
     private function getContentsDe($html, $subject, $fullArticle): void
     {
         switch ($subject) {
@@ -231,8 +231,8 @@ class WikipediaBridge extends BridgeAbstract
     }
 
     /**
-    * Implementation for fr.wikipedia.org
-    */
+     * Implementation for fr.wikipedia.org
+     */
     private function getContentsFr($html, $subject, $fullArticle): void
     {
         switch ($subject) {
@@ -250,8 +250,8 @@ class WikipediaBridge extends BridgeAbstract
     }
 
     /**
-    * Implementation for en.wikipedia.org
-    */
+     * Implementation for en.wikipedia.org
+     */
     private function getContentsEn($html, $subject, $fullArticle): void
     {
         switch ($subject) {
@@ -269,8 +269,8 @@ class WikipediaBridge extends BridgeAbstract
     }
 
     /**
-    * Implementation for ru.wikipedia.org
-    */
+     * Implementation for ru.wikipedia.org
+     */
     private function getContentsRu($html, $subject, $fullArticle): void
     {
         switch ($subject) {
@@ -288,8 +288,8 @@ class WikipediaBridge extends BridgeAbstract
     }
 
     /**
-    * Implementation for eo.wikipedia.org
-    */
+     * Implementation for eo.wikipedia.org
+     */
     private function getContentsEo($html, $subject, $fullArticle): void
     {
         switch ($subject) {
@@ -308,8 +308,8 @@ class WikipediaBridge extends BridgeAbstract
     }
 
     /**
-    * Implementation for nl.wikipedia.org
-    */
+     * Implementation for nl.wikipedia.org
+     */
     private function getContentsNl($html, $subject, $fullArticle): void
     {
         switch ($subject) {

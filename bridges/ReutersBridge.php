@@ -289,11 +289,11 @@ class ReutersBridge extends BridgeAbstract
     }
 
     /**
-    * @param string $endpoint - A endpoint is provided could be article URI or ID.
-    * @param string $fetch_type - Provide what kind of fetch do you want? Article or Section.
-    * @param boolean $is_article_uid {true|false} - A boolean flag to determined if using UID instead of url to fetch.
-    * @return string A completed API URL to fetch data
-    */
+     * @param string $endpoint - A endpoint is provided could be article URI or ID.
+     * @param string $fetch_type - Provide what kind of fetch do you want? Article or Section.
+     * @param bool $is_article_uid {true|false} - A boolean flag to determined if using UID instead of url to fetch.
+     * @return string A completed API URL to fetch data
+     */
     private function getAPIURL($endpoint, string $fetch_type, $is_article_uid = false): string
     {
         $base_url = self::URI . '/pf/api/v3/content/fetch/';

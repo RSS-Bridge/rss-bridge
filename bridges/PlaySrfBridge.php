@@ -75,7 +75,6 @@ class PlaySrfBridge extends BridgeAbstract
         }
     }
 
-    /** {@inheritdoc} */
     public function getName()
     {
         if (!empty($this->title)) {

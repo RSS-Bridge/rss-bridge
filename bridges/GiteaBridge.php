@@ -4,7 +4,6 @@
  * Gitea is a community managed lightweight code hosting solution.
  * https://docs.gitea.io/en-us/
  */
-
 class GiteaBridge extends BridgeAbstract
 {
     const NAME = 'Gitea';
