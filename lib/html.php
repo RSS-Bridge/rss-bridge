@@ -241,7 +241,7 @@ function backgroundToImg($htmlContent)
  *
  * This function is based on `php-urljoin`.
  *
- * @link https://github.com/plaidfluff/php-urljoin php-urljoin
+ * @see https://github.com/plaidfluff/php-urljoin php-urljoin
  *
  * @template T
  * @param T $dom The HTML content. Supports HTML objects or string objects
@@ -518,7 +518,7 @@ function stripRecursiveHTMLSection($string, $tag_name, $tag_start)
 /**
  * Convert Markdown into HTML with Parsedown.
  *
- * @link https://parsedown.org/ Parsedown
+ * @see https://parsedown.org/ Parsedown
  *
  * @param string $string Input string in Markdown format
  * @param array $config Parsedown options to control output
