@@ -61,7 +61,6 @@ class InstagramBridge extends BridgeAbstract
                 'type' => 'checkbox',
             ],
         ],
-
     ];
 
     const TEST_DETECT_PARAMETERS = [

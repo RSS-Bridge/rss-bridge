@@ -15,7 +15,6 @@ class FurAffinityBridge extends BridgeAbstract
         'aCookie' => [
             'required' => false,
             'defaultValue' => 'ca6e4566-9d81-4263-9444-653b142e35f8',
-
         ],
         'bCookie' => [
             'required' => false,
@@ -463,7 +462,6 @@ class FurAffinityBridge extends BridgeAbstract
                 'type' => 'checkbox',
                 'defaultValue' => 'checked',
             ],
-
         ],
         'Journals' => [
             'username-journals' => [
@@ -478,7 +476,6 @@ class FurAffinityBridge extends BridgeAbstract
                 'defaultValue' => -1,
                 'title' => 'Limit number of journals to return. -1 for unlimited.',
             ],
-
         ],
         'Single Journal' => [
             'journal-id' => [

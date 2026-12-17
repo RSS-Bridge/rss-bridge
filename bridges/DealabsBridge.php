@@ -89,9 +89,7 @@ Il faut alors saisir :
                 'title' => "Exclure les commentaires ne contenant pas d'URL dans le flux",
                 'defaultValue' => false,
             ],
-
         ],
-
     ];
 
     public $lang = [

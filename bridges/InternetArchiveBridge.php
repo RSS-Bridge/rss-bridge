@@ -39,13 +39,13 @@ class InternetArchiveBridge extends BridgeAbstract
     const TEST_DETECT_PARAMETERS = [
         'https://archive.org/details/@verifiedjoseph' => [
             'context' => 'Account',
-    'username' => 'verifiedjoseph',
-    'content' => 'uploads',
+            'username' => 'verifiedjoseph',
+            'content' => 'uploads',
         ],
         'https://archive.org/details/@verifiedjoseph?tab=collections' => [
             'context' => 'Account',
-        'username' => 'verifiedjoseph',
-        'content' => 'collections',
+            'username' => 'verifiedjoseph',
+            'content' => 'collections',
         ],
     ];
 

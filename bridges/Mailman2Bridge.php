@@ -19,7 +19,7 @@ class Mailman2Bridge extends BridgeAbstract
                             Specify the URL from the archive page where all the archive are listed by month.
                             EOL
                 ,
-    'type' => 'text',
+                'type' => 'text',
                 'exampleValue' => 'https://mailman.nginx.org/pipermail/nginx-announce/',
                 'required' => true,
             ],

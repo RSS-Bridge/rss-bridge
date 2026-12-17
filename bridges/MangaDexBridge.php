@@ -41,7 +41,6 @@ class MangaDexBridge extends BridgeAbstract
                     'Full Quality' => 'yes',
                 ],
             ],
-
         ],
         'Title Chapters' => [
             'url' => [

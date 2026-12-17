@@ -29,7 +29,6 @@ class GitlabIssueBridge extends BridgeAbstract
                 'exampleValue' => 'gitlab-foss',
                 'required' => true,
             ],
-
         ],
         'Issue comments' => [
             'i' => [

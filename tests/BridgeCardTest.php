@@ -32,7 +32,7 @@ final class BridgeCardTest extends TestCase
             'defaultValue' => 2,
             'values' => [
                 'kek' => [
-                'f' => 'b',
+                    'f' => 'b',
                 ],
             ],
         ];

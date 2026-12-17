@@ -89,7 +89,6 @@ Then enter :
                 'defaultValue' => false,
             ],
         ],
-
     ];
 
     public $lang = [
