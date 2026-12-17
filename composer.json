@@ -30,7 +30,8 @@
         "ext-simplexml": "*",
         "ext-dom": "*",
         "ext-json": "*",
-        "ext-filter": "*"
+        "ext-filter": "*",
+        "symfony/polyfill-php80": "^1.43"
     },
     "require-dev": {
         "phpunit/phpunit": "^9",
