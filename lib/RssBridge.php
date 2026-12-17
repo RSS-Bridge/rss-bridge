@@ -1,9 +1,9 @@
 <?php
 
-final class RssBridge
+final readonly class RssBridge
 {
     public function __construct(
-        private readonly Container $container
+        private Container $container
     ) {
     }
 

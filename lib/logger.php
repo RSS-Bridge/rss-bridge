@@ -98,11 +98,11 @@ final class SimpleLogger implements Logger
     }
 }
 
-final class StreamHandler
+final readonly class StreamHandler
 {
     public function __construct(
-        private readonly string $stream,
-        private readonly int $level = Logger::DEBUG
+        private string $stream,
+        private int $level = Logger::DEBUG
     ) {
     }
 
@@ -147,10 +147,10 @@ final class StreamHandler
     }
 }
 
-final class ErrorLogHandler
+final readonly class ErrorLogHandler
 {
     public function __construct(
-        private readonly int $level = Logger::DEBUG
+        private int $level = Logger::DEBUG
     ) {
     }
 
