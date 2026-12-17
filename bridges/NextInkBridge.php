@@ -10,7 +10,7 @@ class NextInkBridge extends FeedExpander
 
     const DESCRIPTION = 'Returns the newest articles.';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'feed' => [
             'name' => 'Feed',
             'type' => 'list',
@@ -100,7 +100,7 @@ class NextInkBridge extends FeedExpander
                 'uri' => trim($article->find('a', 0)->href),
                 'title' => trim($article->find('h2', 0)->plaintext),
                 'author' => is_object($author) ? trim($author->plaintext) : '',
-                'enclosures' => [ $article->find('img', 0)->src ],
+                'enclosures' => [$article->find('img', 0)->src],
                 'content' => is_object($subtitle) ? trim($subtitle->plaintext) : '',
             ];
             $item = $this->parseItem($item);
@@ -161,7 +161,7 @@ class NextInkBridge extends FeedExpander
             if (empty($item['enclosures']) && is_object($postimg)) {
                 $postimg = $postimg->find('img', 0);
                 if (!empty($postimg->src)) {
-                    $item['enclosures'] = [ $postimg->src ];
+                    $item['enclosures'] = [$postimg->src];
                 }
             }
             // Timestamp

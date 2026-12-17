@@ -15,7 +15,7 @@ class DuckDuckGoBridge extends BridgeAbstract
 
     const SORT_RELEVANCE = '';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'u' => [
             'name' => 'keyword',
             'exampleValue' => 'duck',

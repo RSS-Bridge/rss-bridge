@@ -156,7 +156,7 @@ function html_find_seo_metadata($html): array
         if (isset($json['@type'])) {
             $json_types = $json['@type'];
             if (!is_array($json_types)) {
-                $json_types = [ $json_types ];
+                $json_types = [$json_types];
             }
             foreach ($json_types as $item_type) {
                 if (in_array(strtolower($item_type), $allowed_types)) {
@@ -172,7 +172,7 @@ function html_find_seo_metadata($html): array
         $json_raw = json_decode($html_ldjson_node->innertext, true);
         if (is_array($json_raw)) {
             // The JSON we just loaded may contain directly a single ld+json object AND/OR several ones under the '@graph' key
-            $json_items = [ $json_raw ];
+            $json_items = [$json_raw];
             if (isset($json_raw['@graph'])) {
                 foreach ($json_raw['@graph'] as $json_raw_sub_item) {
                     $json_items[] = $json_raw_sub_item;
@@ -246,7 +246,7 @@ function html_find_seo_metadata($html): array
 
     // Adjust item field types
     if (isset($item['enclosures'])) {
-        $item['enclosures'] = [ $item['enclosures'] ];
+        $item['enclosures'] = [$item['enclosures']];
     }
     if (isset($item['timestamp'])) {
         $item['timestamp'] = strtotime($item['timestamp']);

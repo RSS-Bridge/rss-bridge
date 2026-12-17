@@ -12,7 +12,7 @@ class NurembergerNachrichtenBridge extends BridgeAbstract
 
     const DESCRIPTION = 'Bridge for NurembergerNachrichten news site nn.de';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'region' => [
             'name' => 'region',
             'type' => 'list',

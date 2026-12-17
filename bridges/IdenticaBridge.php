@@ -11,7 +11,7 @@ class IdenticaBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 300; // 5min
     const DESCRIPTION = 'Returns user timelines';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'u' => [
             'name' => 'username',
             'exampleValue' => 'jxself',

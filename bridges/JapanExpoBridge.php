@@ -11,7 +11,7 @@ class JapanExpoBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 14400; // 4h
     const DESCRIPTION = 'Returns most recent entries from Japan Expo actualités.';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'mode' => [
             'name' => 'Show full contents',
             'type' => 'checkbox',

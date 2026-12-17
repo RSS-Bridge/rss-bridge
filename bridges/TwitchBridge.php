@@ -11,7 +11,7 @@ class TwitchBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 300; // 5min
     const DESCRIPTION = 'Twitch channel videos';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'channel' => [
             'name' => 'Channel',
             'type' => 'text',

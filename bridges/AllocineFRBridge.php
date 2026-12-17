@@ -11,7 +11,7 @@ class AllocineFRBridge extends BridgeAbstract
 
     const DESCRIPTION = 'Bridge for allocine.fr';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'category' => [
             'name' => 'Emission',
             'type' => 'list',

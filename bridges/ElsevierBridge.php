@@ -11,7 +11,7 @@ class ElsevierBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 43200; // 12h
     const DESCRIPTION = 'Returns the recent articles published in Elsevier journals';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'j' => [
             'name' => 'Journal name',
             'required' => true,

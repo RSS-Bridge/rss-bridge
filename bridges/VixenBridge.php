@@ -53,7 +53,7 @@ class VixenBridge extends BridgeAbstract
                 'uri' => "{$videosURL}/{$n['slug']}",
                 'uid' => $n['videoId'],
                 'timestamp' => strtotime($n['releaseDate']),
-                'enclosures' => [ $imageURL ],
+                'enclosures' => [$imageURL],
                 'author' => implode(' & ', array_column($n['modelsSlugged'], 'name')),
             ];
 

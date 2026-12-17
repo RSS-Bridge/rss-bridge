@@ -20,7 +20,7 @@ class GQMagazineBridge extends BridgeAbstract
 
     const DEFAULT_DOMAIN = 'www.gqmagazine.fr';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'domain' => [
             'name' => 'Domain to use',
             'required' => true,

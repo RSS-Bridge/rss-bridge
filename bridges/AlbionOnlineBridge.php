@@ -12,7 +12,7 @@ class AlbionOnlineBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 3600; // 60min
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'postcount' => [
             'name' => 'Limit',
             'type' => 'number',

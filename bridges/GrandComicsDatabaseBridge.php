@@ -11,7 +11,7 @@ class GrandComicsDatabaseBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 7200; // 2h
     const DESCRIPTION = 'Returns the latest comics added to a series timeline';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'series' => [
             'name' => 'Series id (from the timeline URL)',
             'required' => true,

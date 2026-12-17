@@ -10,7 +10,7 @@ class FeedReducerBridge extends FeedExpander
 
     const DESCRIPTION = 'Choose a percentage of a feed you want to see.';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'url' => [
             'name' => 'Feed URI',
             'exampleValue' => 'https://lorem-rss.herokuapp.com/feed?length=42',

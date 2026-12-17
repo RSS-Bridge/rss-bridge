@@ -14,7 +14,7 @@ class GoComicsBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 21600; // 6h
     const DESCRIPTION = 'The Unofficial GoComics RSS';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'comicname' => [
             'name' => 'comicname',
             'type' => 'text',

@@ -61,7 +61,7 @@ class KemonoBridge extends BridgeAbstract
     private function getJson(string $endpoint): mixed
     {
         $api = $this->baseURI() . 'api/v1/' . $this->getInput('service');
-        $header = [ 'Accept: text/css' ]; // Required by API
+        $header = ['Accept: text/css']; // Required by API
 
         $api_response = getContents("{$api}{$endpoint}", $header);
         return Json::decode($api_response);

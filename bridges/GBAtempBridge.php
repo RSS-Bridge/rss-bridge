@@ -10,7 +10,7 @@ class GBAtempBridge extends BridgeAbstract
 
     const DESCRIPTION = 'GBAtemp is a user friendly underground video game community.';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'type' => [
             'name' => 'Type',
             'type' => 'list',

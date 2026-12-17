@@ -11,7 +11,7 @@ class DauphineLibereBridge extends FeedExpander
     const CACHE_TIMEOUT = 7200; // 2h
     const DESCRIPTION = 'Returns the newest articles.';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'u' => [
             'name' => "Catégorie de l'article",
             'type' => 'list',

@@ -11,7 +11,7 @@ class MoebooruBridge extends BridgeAbstract
 
     const MAINTAINER = 'pmaziere';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'p' => [
             'name' => 'page',
             'defaultValue' => 1,

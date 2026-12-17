@@ -11,7 +11,7 @@ class PickyWallpapersBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 43200; // 12h
     const DESCRIPTION = 'Returns the latests wallpapers from PickyWallpapers';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'c' => [
             'name' => 'category',
             'exampleValue' => 'funny',

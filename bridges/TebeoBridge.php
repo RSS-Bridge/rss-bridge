@@ -11,7 +11,7 @@ class TebeoBridge extends FeedExpander
 
     const MAINTAINER = 'Mitsukarenai';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'cat' => [
             'name' => 'Catégorie',
             'type' => 'list',

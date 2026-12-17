@@ -55,7 +55,7 @@ class ErowallBridge extends BridgeAbstract
                     'title' => "Wallpaper {$uid}",
                     'uri' => self::URI . $n->href,
                     'uid' => "{$uid}",
-                    'enclosures' => [ $imageURL ],
+                    'enclosures' => [$imageURL],
                     'content' => "<img src=\"{$imageURL}\"/>",
                 ];
 

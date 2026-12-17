@@ -13,7 +13,7 @@ class WikipediaBridge extends BridgeAbstract
 
     const DESCRIPTION = 'Returns articles for a language of your choice';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'language' => [
             'name' => 'Language',
             'type' => 'list',

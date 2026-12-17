@@ -97,7 +97,7 @@ class ModrinthBridge extends BridgeAbstract
         // They expect a descriptive user agent and may block connections without one
         // Change as appropriate
         // https://docs.modrinth.com/api/#user-agents
-        $header = [ 'User-Agent: rss-bridge plugin https://github.com/RSS-Bridge/rss-bridge' ];
+        $header = ['User-Agent: rss-bridge plugin https://github.com/RSS-Bridge/rss-bridge'];
         $data = json_decode(getContents($url, $header));
 
         foreach ($data as $entry) {

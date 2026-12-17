@@ -44,7 +44,7 @@ class TheHackerNewsBridge extends BridgeAbstract
             // Thumbnail
             $article_thumbnail = [];
             if (is_object($element->find('img', 0))) {
-                $article_thumbnail = [ $element->find('img', 0)->src ];
+                $article_thumbnail = [$element->find('img', 0)->src];
             }
 
             // Content (truncated)

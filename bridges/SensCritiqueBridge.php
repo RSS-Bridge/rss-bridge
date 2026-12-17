@@ -11,7 +11,7 @@ class SensCritiqueBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 21600; // 6h
     const DESCRIPTION = 'Sens Critique news';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         's' => [
             'name' => 'Series',
             'type' => 'checkbox',

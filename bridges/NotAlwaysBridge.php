@@ -12,7 +12,7 @@ class NotAlwaysBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 1800; // 30 minutes
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'filter' => [
             'type' => 'list',
             'name' => 'Filter',

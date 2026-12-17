@@ -10,7 +10,7 @@ class WiredBridge extends FeedExpander
 
     const DESCRIPTION = 'Returns the newest articles from WIRED';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'feed' => [
             'name' => 'Feed',
             'type' => 'list',

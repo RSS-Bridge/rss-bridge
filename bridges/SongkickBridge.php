@@ -12,14 +12,14 @@ class SongkickBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 3600;
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'artistid' => [
             'name' => 'Artist ID',
             'type' => 'text',
             'required' => true,
             'exampleValue' => '2506696-imagine-dragons',
         ],
-    ] ];
+    ]];
 
     const ARTIST_URI = 'https://www.songkick.com/artists/%s/';
 

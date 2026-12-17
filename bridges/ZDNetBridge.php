@@ -11,7 +11,7 @@ class ZDNetBridge extends FeedExpander
     const DESCRIPTION = 'Technology News, Analysis, Comments and Product Reviews for IT Professionals.';
 
     // http://www.zdnet.com/zdnet.opml
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'feed' => [
             'name' => 'Feed',
             'type' => 'list',

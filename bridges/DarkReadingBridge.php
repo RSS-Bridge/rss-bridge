@@ -10,7 +10,7 @@ class DarkReadingBridge extends FeedExpander
 
     const DESCRIPTION = 'Returns the newest articles from Dark Reading';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'feed' => [
             'name' => 'Feed (NOT IN USE)',
             'type' => 'list',

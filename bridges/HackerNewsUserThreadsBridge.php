@@ -11,7 +11,7 @@ class HackerNewsUserThreadsBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 7200; // 2 hours
     const DESCRIPTION = 'Hacker News threads for a user (at https://news.ycombinator.com/threads?id=xxx)';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'user' => [
             'name' => 'User',
             'type' => 'text',

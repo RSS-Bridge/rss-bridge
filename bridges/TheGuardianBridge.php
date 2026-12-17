@@ -11,7 +11,7 @@ class TheGuardianBridge extends FeedExpander
     const CACHE_TIMEOUT = 600; // This is a news site, so don't cache for more than 10 mins
     const DESCRIPTION = 'RSS feed for The Guardian';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'feed' => [
             'name' => 'Feed',
             'type' => 'list',

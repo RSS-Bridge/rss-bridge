@@ -10,7 +10,7 @@ class FuturaSciencesBridge extends FeedExpander
 
     const DESCRIPTION = 'Returns the newest articles.';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'feed' => [
             'name' => 'Feed',
             'type' => 'list',

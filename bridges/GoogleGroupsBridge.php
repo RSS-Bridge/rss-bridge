@@ -8,7 +8,7 @@ class GoogleGroupsBridge extends XPathAbstract
 
     const URI = 'https://groups.google.com';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'group' => [
             'name' => 'Group id',
             'title' => 'The string that follows /g/ in the URL',

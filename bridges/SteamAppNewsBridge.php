@@ -12,7 +12,7 @@ class SteamAppNewsBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 3600; // 1h
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'appid' => [
             'name' => 'App ID',
             'title' => 'App ID (only digits). Find your App ID with steamdb.info',

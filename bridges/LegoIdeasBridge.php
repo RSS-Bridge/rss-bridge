@@ -11,7 +11,7 @@ class LegoIdeasBridge extends BridgeAbstract
     const MAINTAINER = 'sal0max';
 
     const CACHE_TIMEOUT = 60 * 60 * 2; // 2h
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'support_value_min' => [
             'name' => 'Minimum Supporters',
             'title' => 'The number of people that need to have supported a project at minimum.

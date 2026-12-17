@@ -11,7 +11,7 @@ class PirateCommunityBridge extends BridgeAbstract
 
     const MAINTAINER = 'Roliga';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         't' => [
             'name' => 'Topic ID',
             'type' => 'number',

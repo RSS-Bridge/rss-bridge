@@ -86,7 +86,7 @@ class RadioFranceBridge extends BridgeAbstract
             if (empty($model_content->manifestations)) {
                 error_log("Seems like {$uri} has no manifestation");
             } else {
-                $item['enclosures'] = [ $model_content->manifestations[0]->url ];
+                $item['enclosures'] = [$model_content->manifestations[0]->url];
 
                 $item['content'] = '';
                 if (isset($model_content->visual)) {

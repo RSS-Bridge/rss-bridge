@@ -10,7 +10,7 @@ class WordPressBridge extends FeedExpander
 
     const MAINTAINER = 'ORelio';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'url' => [
             'name' => 'Blog URL',
             'exampleValue' => 'https://wordpress.org/',

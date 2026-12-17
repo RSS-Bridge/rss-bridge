@@ -11,7 +11,7 @@ class ScoopItBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 21600; // 6h
     const DESCRIPTION = 'Returns most recent results from ScoopIt.';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'u' => [
             'name' => 'keyword',
             'exampleValue' => 'docker',
