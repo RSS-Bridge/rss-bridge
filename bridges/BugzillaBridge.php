@@ -51,7 +51,7 @@ class BugzillaBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->title)) {
+        if ($this->title !== null) {
             return $this->title;
         }
         return parent::getName();
@@ -115,7 +115,7 @@ class BugzillaBridge extends BridgeAbstract
             if (isset($comment['is_markdown']) && $comment['is_markdown']) {
                 $item['content'] = markdownToHtml($item['content']);
             }
-            if (!is_null($comment['attachment_id'])) {
+            if ($comment['attachment_id'] !== null) {
                 $item['enclosures'] = [$this->instance . '/attachment.cgi?id=' . $comment['attachment_id']];
             }
             $this->items[] = $item;

@@ -70,10 +70,10 @@ class EtsyBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('query'))) {
+        if ($this->getInput('query') !== null) {
             $uri = self::URI . '/search?q=' . urlencode($this->getInput('query'));
 
-            if (!is_null($this->getInput('queryextension'))) {
+            if ($this->getInput('queryextension') !== null) {
                 $uri .= $this->getInput('queryextension');
             }
 

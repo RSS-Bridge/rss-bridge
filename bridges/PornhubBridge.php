@@ -43,7 +43,7 @@ class PornhubBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('type')) && !is_null($this->getInput('q'))) {
+        if ($this->getInput('type') !== null && $this->getInput('q') !== null) {
             return 'PornHub ' . $this->getInput('type') . ':' . $this->getInput('q');
         }
 
@@ -78,7 +78,7 @@ class PornhubBridge extends BridgeAbstract
 
             // Title
             $title = $element->find('a', 0)->getAttribute('title');
-            if (is_null($title)) {
+            if ($title === null) {
                 continue;
             }
             $item['title'] = $title;

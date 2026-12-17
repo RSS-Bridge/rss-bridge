@@ -96,7 +96,7 @@ class Drive2ruBridge extends BridgeAbstract
                 $item['content'] = $this->addReadMoreLink($article->find('div.c-post-preview__lead', 0), $item['uri']);
             }
             $item['author'] = $article->find('a.c-username--wrap', 0)->plaintext;
-            if (!is_null($article->find('img', 1))) {
+            if ($article->find('img', 1) !== null) {
                 $item['enclosures'][] = $article->find('img', 1)->src;
             }
             $this->items[] = $item;
@@ -121,7 +121,7 @@ class Drive2ruBridge extends BridgeAbstract
                 $item['content'] = $this->addReadMoreLink($article->find('div.c-post-preview__lead', 0), $item['uri']);
             }
             $item['author'] = $article->find('a.c-username--wrap', 0)->plaintext;
-            if (!is_null($article->find('img', 1))) {
+            if ($article->find('img', 1) !== null) {
                 $item['enclosures'][] = $article->find('img', 1)->src;
             }
             $this->items[] = $item;
@@ -146,7 +146,7 @@ class Drive2ruBridge extends BridgeAbstract
                 $item['content'] = $this->addReadMoreLink($article->find('div.c-article-card__lead', 0), $item['uri']);
             }
             $item['author'] = 'Новости и тест-драйвы на Drive2.ru';
-            if (!is_null($article->find('img', 0))) {
+            if ($article->find('img', 0) !== null) {
                 $item['enclosures'][] = $article->find('img', 0)->src;
             }
             $this->items[] = $item;
@@ -185,7 +185,7 @@ class Drive2ruBridge extends BridgeAbstract
 
     private function addReadMoreLink($content, $url): string
     {
-        if (!is_null($content)) {
+        if ($content !== null) {
             return preg_replace('!\s+!', ' ', str_replace('Читать дальше', '', $content->plaintext)) .
                 '<br><a href="' . $url . '">Читать далее</a>';
         }

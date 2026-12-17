@@ -37,15 +37,15 @@ class StreamCzBridge extends BridgeAbstract
         $this->feedUri = $fixedUrl;
 
         $scriptElement = $html->find('body script', -1);
-        if (null === $scriptElement) {
+        if ($scriptElement === null) {
             throwServerException('Could not find metadata element on the page');
         }
         $json = extractFromDelimiters($scriptElement->innertext, 'data : ', 'logs : ');
-        if (false === $json) {
+        if ($json === false) {
             throwServerException('Could not extract metadata from the page');
         }
         $data = json_decode(trim($json, ",\t\n\r\0\x0B"), true);
-        if (false === $data) {
+        if ($data === false) {
             throwServerException('Could not parse metadata on the page');
         }
 

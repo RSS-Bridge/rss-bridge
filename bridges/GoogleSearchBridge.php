@@ -92,7 +92,7 @@ class GoogleSearchBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('q'))) {
+        if ($this->getInput('q') !== null) {
             return $this->getInput('q') . ' - Google search';
         }
 

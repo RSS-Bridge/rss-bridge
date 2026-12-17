@@ -38,7 +38,7 @@ class VkBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('u'))) {
+        if ($this->getInput('u') !== null) {
             return static::URI . urlencode($this->getInput('u'));
         }
 
@@ -411,7 +411,7 @@ class VkBridge extends BridgeAbstract
             }
         }
 
-        if (!is_null($pinned_post_item)) {
+        if ($pinned_post_item !== null) {
             if (count($this->items) === 0) {
                 $this->items[] = $pinned_post_item;
             } elseif ($last_post_id < $pinned_post_item['post_id']) {

@@ -314,10 +314,10 @@ class NineGagBridge extends BridgeAbstract
         $medias = $post['article']['medias'];
         $contents = [];
         foreach ($blocks as $block) {
-            if ('Media' === $block['type']) {
+            if ($block['type'] === 'Media') {
                 $mediaId = $block['mediaId'];
                 $contents[] = self::getContent($medias[$mediaId]);
-            } elseif ('RichText' === $block['type']) {
+            } elseif ($block['type'] === 'RichText') {
                 $contents[] = self::getRichText($block['content']);
             }
         }

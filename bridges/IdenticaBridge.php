@@ -38,7 +38,7 @@ class IdenticaBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('u'))) {
+        if ($this->getInput('u') !== null) {
             return $this->getInput('u') . ' - Identica';
         }
 
@@ -47,7 +47,7 @@ class IdenticaBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('u'))) {
+        if ($this->getInput('u') !== null) {
             return self::URI . urlencode($this->getInput('u'));
         }
 

@@ -78,7 +78,7 @@ EOD;
 
     public function getURI()
     {
-        if (!is_null($this->getInput('id'))) {
+        if ($this->getInput('id') !== null) {
             return self::URI . 'en-US/firefox/addon/' . $this->getInput('id') . '/versions/';
         }
 

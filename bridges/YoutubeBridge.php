@@ -245,12 +245,12 @@ class YoutubeBridge extends BridgeAbstract
         }
 
         $elAuthor = $html->find('span[itemprop=author] > link[itemprop=name]', 0);
-        if (!is_null($elAuthor)) {
+        if ($elAuthor !== null) {
             $author = $elAuthor->getAttribute('content');
         }
 
         $elDatePublished = $html->find('meta[itemprop=datePublished]', 0);
-        if (!is_null($elDatePublished)) {
+        if ($elDatePublished !== null) {
             $timestamp = strtotime($elDatePublished->getAttribute('content')) ?: null;
         }
 
@@ -647,7 +647,7 @@ class YoutubeBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('p'))) {
+        if ($this->getInput('p') !== null) {
             return static::URI . '/playlist?list=' . $this->getInput('p');
         }
         if ($this->feeduri) {

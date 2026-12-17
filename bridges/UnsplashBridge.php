@@ -77,7 +77,7 @@ class UnsplashBridge extends BridgeAbstract
             $item['uri'] = $uri;
 
             // Get title from description
-            if (is_null($json_item['description'])) {
+            if ($json_item['description'] === null) {
                 $item['title'] = 'Unsplash picture from ' . $json_item['user']['name'];
             } else {
                 $item['title'] = $json_item['description'];

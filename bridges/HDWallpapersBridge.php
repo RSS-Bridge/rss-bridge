@@ -78,7 +78,7 @@ class HDWallpapersBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('c')) && !is_null($this->getInput('r'))) {
+        if ($this->getInput('c') !== null && $this->getInput('r') !== null) {
             return 'HDWallpapers - '
             . str_replace(['__', '_'], [' & ', ' '], $this->getInput('c'))
             . ' ['

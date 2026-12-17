@@ -54,7 +54,7 @@ class SplCenterBridge extends FeedExpander
 
     public function getURI()
     {
-        if (!is_null($this->getInput('content'))) {
+        if ($this->getInput('content') !== null) {
             $content = $this->getInput('content');
             if ($content == 'news') {
                 $content = 'stories';
@@ -68,7 +68,7 @@ class SplCenterBridge extends FeedExpander
 
     public function getName()
     {
-        if (!is_null($this->getInput('content'))) {
+        if ($this->getInput('content') !== null) {
             return $this->getKey('content') . ' - Southern Poverty Law Center';
         }
 

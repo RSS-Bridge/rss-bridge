@@ -24,7 +24,7 @@ class FourchanBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('c')) && !is_null($this->getInput('t'))) {
+        if ($this->getInput('c') !== null && $this->getInput('t') !== null) {
             return static::URI . $this->getInput('c') . '/thread/' . $this->getInput('t');
         }
 

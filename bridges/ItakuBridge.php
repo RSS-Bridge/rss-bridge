@@ -428,7 +428,7 @@ class ItakuBridge extends BridgeAbstract
     {
         $url = self::URI . "/api/feed/?date_range={$opt['range']}&ordering={$opt['order']}&page=1&page_size=30&format=json";
 
-        if (is_null($ownerID)) {
+        if ($ownerID === null) {
             $url .= '&visibility=PUBLIC&by_following=false';
         } else {
             $url .= "&owner={$ownerID}";
@@ -575,7 +575,7 @@ class ItakuBridge extends BridgeAbstract
             foreach ($data['folders'] as $folder) {
                 $url = self::URI . '/profile/' . $data['owner_username'] . '/gallery/' . $folder['id'];
                 $folder_name = $folder['title'];
-                if (!is_null($folder['group'])) {
+                if ($folder['group'] !== null) {
                     $folder_name = $folder['group']['title'] . '/' . $folder_name;
                 }
                 $content .= "<a href=\"{$url}\">#{$folder_name}</a> ";
@@ -583,7 +583,7 @@ class ItakuBridge extends BridgeAbstract
         }
 
         $content .= '<hr/>';
-        if (!is_null($data['thumbnail_detail'])) {
+        if ($data['thumbnail_detail'] !== null) {
             $content .= '<p>';
             $content .= "<a href=\"{$uri}\"><b>{$data['thumbnail_detail']['title']}</b></a><br/>";
             if ($data['thumbnail_detail']['is_thumbnail_for_video']) {
@@ -648,7 +648,7 @@ class ItakuBridge extends BridgeAbstract
             foreach ($data['sections'] as $folder) {
                 $url = self::URI . '/profile/' . $data['owner_username'] . '/gallery/' . $folder['id'];
                 $folder_name = $folder['title'];
-                if (!is_null($folder['group'])) {
+                if ($folder['group'] !== null) {
                     $folder_name = $folder['group']['title'] . '/' . $folder_name;
                 }
                 $content .= "<a href=\"{$url}\">#{$folder_name}</a> ";
@@ -662,7 +662,7 @@ class ItakuBridge extends BridgeAbstract
             $media_data = $this->getData($url, true, true);
             $content .= "<video controls src=\"{$media_data['video']['video']}\" poster=\"{$data['image_xl']}\"/>";
         } else {
-            if (array_key_exists('video', $data) && is_null($data['video'])) {
+            if (array_key_exists('video', $data) && $data['video'] === null) {
                 $content .= "<a href=\"{$uri}\"><img src=\"{$data['image_xl']}\"></a>";
             } else {
                 $content .= "<video controls src=\"{$data['video']['video']}\" poster=\"{$data['image_xl']}\"/>";

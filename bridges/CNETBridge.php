@@ -104,11 +104,11 @@ class CNETBridge extends SitemapBridge
 
             $item['content'] = $content;
 
-            if (!is_null($date)) {
+            if ($date !== null) {
                 $item['timestamp'] = $date;
             }
 
-            if (!is_null($enclosure)) {
+            if ($enclosure !== null) {
                 $item['enclosures'] = [$enclosure];
             }
 

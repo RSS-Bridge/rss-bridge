@@ -508,7 +508,7 @@ EOD;
                                         $video = $variant->url;
                                     }
                                 }
-                                if (!is_null($video)) {
+                                if ($video !== null) {
                                     // add enclosures
                                     $item['enclosures'][] = $video;
                                     $item['enclosures'][] = $poster;

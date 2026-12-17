@@ -57,7 +57,7 @@ class BrutBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('edition')) && !is_null($this->getInput('category'))) {
+        if ($this->getInput('edition') !== null && $this->getInput('category') !== null) {
             return self::URI . '/' . $this->getInput('edition') . '/' . $this->getInput('category');
         }
         return parent::getURI();
@@ -65,7 +65,7 @@ class BrutBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('edition')) && !is_null($this->getInput('category'))) {
+        if ($this->getInput('edition') !== null && $this->getInput('category') !== null) {
             return $this->getKey('category') . ' - ' . $this->getKey('edition') . ' - Brut.';
         }
         return parent::getName();

@@ -56,7 +56,7 @@ class RutubeBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (is_null($this->title)) {
+        if ($this->title === null) {
             return parent::getName();
         }
         return $this->title . ' - ' . parent::getName();

@@ -87,7 +87,7 @@ class TCBScansBridge extends BridgeAbstract
 
     public function getName(): string
     {
-        if (!is_null($this->getKey('manga'))) {
+        if ($this->getKey('manga') !== null) {
             return $this->getKey('manga') . ' | ' . self::NAME;
         }
 

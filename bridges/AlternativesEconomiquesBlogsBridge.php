@@ -25,7 +25,7 @@ class AlternativesEconomiquesBlogsBridge extends BridgeAbstract
 
     public function getName(): string
     {
-        if (!is_null($this->getInput(self::BLOG_NAME_PARAMETER))) {
+        if ($this->getInput(self::BLOG_NAME_PARAMETER) !== null) {
             return $this->getInput(self::BLOG_NAME_PARAMETER) . ' - ' . self::NAME;
         }
 
@@ -67,7 +67,7 @@ class AlternativesEconomiquesBlogsBridge extends BridgeAbstract
 
     public function getURI(): string
     {
-        if (!is_null($this->getInput(self::BLOG_NAME_PARAMETER))) {
+        if ($this->getInput(self::BLOG_NAME_PARAMETER) !== null) {
             return self::URI . urlencode($this->getInput(self::BLOG_NAME_PARAMETER)) . '/';
         }
 

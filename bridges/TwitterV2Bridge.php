@@ -381,7 +381,7 @@ EOD
 
                 $quotedUser = $this->getTweetUser($quotedTweet, $retweetedUsers, $includesUsers);
             }
-            if ($isRetweet || is_null($user)) {
+            if ($isRetweet || $user === null) {
                 // Replace tweet object with original retweeted object
                 if ($isRetweet) {
                     foreach ($includesTweets as $includesTweet) {

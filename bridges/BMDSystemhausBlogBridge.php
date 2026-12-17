@@ -75,7 +75,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
             // find article image
             $imageTag = '';
             $image = $element->find('div.mediaelement.mediaelement-image img', 0);
-            if (!is_null($image) && $image->src != '') {
+            if ($image !== null && $image->src != '') {
                 $item['enclosures'] = [$image->src];
                 $imageTag = '<img src="' . $image->src . '"/>';
             }
@@ -92,7 +92,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
 
             // get link to article
             $link = $element->find('div#bmdNewsList-Text div#bmdNewsList-Title a', 0);
-            if (!is_null($link)) {
+            if ($link !== null) {
                 $item['uri'] = $link->href;
             }
 
@@ -215,9 +215,9 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
     //-----------------------------------------------------
     private function getMetaItemPropContent($elem, string $key)
     {
-        if ($key !== '' && !is_null($elem)) {
+        if ($key !== '' && $elem !== null) {
             $metaElem = $elem->find('meta[itemprop=' . $key . ']', 0);
-            if (!is_null($metaElem)) {
+            if ($metaElem !== null) {
                 return $metaElem->getAttribute('content');
             }
         }

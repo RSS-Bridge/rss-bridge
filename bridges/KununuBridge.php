@@ -47,7 +47,7 @@ class KununuBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('company')) && !is_null($this->getInput('site'))) {
+        if ($this->getInput('company') !== null && $this->getInput('site') !== null) {
             $company = $this->fixCompanyName($this->getInput('company'));
             $site = $this->getInput('site');
 
@@ -59,7 +59,7 @@ class KununuBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('company'))) {
+        if ($this->getInput('company') !== null) {
             $company = $this->fixCompanyName($this->getInput('company'));
             return ($this->companyName ?: $company) . ' - ' . self::NAME;
         }

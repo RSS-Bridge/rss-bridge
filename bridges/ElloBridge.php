@@ -127,7 +127,7 @@ class ElloBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('u'))) {
+        if ($this->getInput('u') !== null) {
             return $this->getInput('u') . ' - Ello';
         }
 

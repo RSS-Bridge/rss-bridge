@@ -119,16 +119,16 @@ class MarktplaatsBridge extends BridgeAbstract
     {
         $query = '';
         $excludeGlobal = false;
-        if (!is_null($this->getInput('z')) && !is_null($this->getInput('d'))) {
+        if ($this->getInput('z') !== null && $this->getInput('d') !== null) {
             $query = '&postcode=' . $this->getInput('z') . '&distanceMeters=' . $this->getInput('d');
         }
-        if (!is_null($this->getInput('f'))) {
+        if ($this->getInput('f') !== null) {
             $query .= '&PriceCentsFrom=' . $this->getInput('f');
         }
-        if (!is_null($this->getInput('t'))) {
+        if ($this->getInput('t') !== null) {
             $query .= '&PriceCentsTo=' . $this->getInput('t');
         }
-        if (!is_null($this->getInput('s'))) {
+        if ($this->getInput('s') !== null) {
             if (!$this->getInput('s')) {
                 $excludeGlobal = true;
             }
@@ -136,7 +136,7 @@ class MarktplaatsBridge extends BridgeAbstract
         if (!empty($this->getInput('c'))) {
             $query .= '&l1CategoryId=' . $this->getInput('c');
         }
-        if (!is_null($this->getInput('sc'))) {
+        if ($this->getInput('sc') !== null) {
             $query .= '&l2CategoryId=' . $this->getInput('sc');
         }
         $url = 'https://www.marktplaats.nl/lrp/api/search?query=' . urlencode($this->getInput('q')) . $query;
@@ -153,7 +153,7 @@ class MarktplaatsBridge extends BridgeAbstract
                 $item['content'] = $listing->description;
                 $item['categories'] = $listing->verticals;
                 $item['uid'] = $listing->itemId;
-                if (!is_null($this->getInput('i')) && !empty($listing->imageUrls)) {
+                if ($this->getInput('i') !== null && !empty($listing->imageUrls)) {
                     $item['enclosures'] = $listing->imageUrls;
                     if (is_array($listing->imageUrls)) {
                         foreach ($listing->imageUrls as $imgurl) {
@@ -163,7 +163,7 @@ class MarktplaatsBridge extends BridgeAbstract
                         $item['content'] .= "<br>\n<img alt='' src='https:" . $listing->imageUrls . "' />";
                     }
                 }
-                if (!is_null($this->getInput('r'))) {
+                if ($this->getInput('r') !== null) {
                     if ($this->getInput('r')) {
                         $item['content'] .= "<br />\n<br />\n<br />\n<pre>" . Json::encode($listing) . "</pre><br />$url";
                     }
@@ -173,7 +173,7 @@ class MarktplaatsBridge extends BridgeAbstract
                 if (!empty($listing->location->cityName)) {
                     $item['content'] .= "<br><br>\n" . $listing->location->cityName;
                 }
-                if (!is_null($this->getInput('r'))) {
+                if ($this->getInput('r') !== null) {
                     if ($this->getInput('r')) {
                         $item['content'] .= "<br />\n<br />\n<br />\n<pre>" . Json::encode($listing) . "</pre>\n";
                     }
@@ -185,7 +185,7 @@ class MarktplaatsBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('q'))) {
+        if ($this->getInput('q') !== null) {
             return $this->getInput('q') . ' - Marktplaats';
         }
         return parent::getName();

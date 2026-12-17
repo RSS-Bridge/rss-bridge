@@ -89,7 +89,7 @@ class DeutscheWelleBridge extends FeedExpander
         }
 
         $teaser = $article->find('.teaser-text', 0);
-        if (!is_null($teaser)) {
+        if ($teaser !== null) {
             $item['content'] = $teaser->outertext();
         } else {
             $item['content'] = '';

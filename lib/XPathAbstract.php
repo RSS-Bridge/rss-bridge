@@ -418,7 +418,7 @@ abstract class XPathAbstract extends BridgeAbstract
             ];
             foreach ($parameters as $parameter) {
                 $expression = $this->getParam($parameter);
-                if ('' === $expression) {
+                if ($expression === '') {
                     continue;
                 }
 
@@ -431,20 +431,20 @@ abstract class XPathAbstract extends BridgeAbstract
                     continue;
                 }
 
-                if ('categories' === $parameter && $typedResult instanceof \DOMNodeList) {
+                if ($parameter === 'categories' && $typedResult instanceof \DOMNodeList) {
                     $value = [];
                     foreach ($typedResult as $domNode) {
                         $value[] = $this->getItemValueOrNodeValue($domNode, false);
                     }
                 } else {
-                    $value = $this->getItemValueOrNodeValue($typedResult, 'content' === $parameter);
+                    $value = $this->getItemValueOrNodeValue($typedResult, $parameter === 'content');
                 }
 
                 $item[$parameter] = $this->formatParamValue($parameter, $value);
             }
 
             $itemId = $this->generateItemId($item);
-            if (null !== $itemId) {
+            if ($itemId !== null) {
                 $item['uid'] = $itemId;
             }
 
@@ -586,7 +586,7 @@ abstract class XPathAbstract extends BridgeAbstract
     {
         $pattern = '~(?:http(?:s)?:)?[\/a-zA-Z0-9\-=_,\.\%]+\.(?:jpg|gif|png|jpeg|ico|mp3|webp){1}~i';
         $result = preg_match($pattern, $mediaUrl, $matches);
-        if (1 !== $result) {
+        if ($result !== 1) {
             return null;
         }
         return urljoin($this->feedUri, $matches[0]);
@@ -615,7 +615,7 @@ abstract class XPathAbstract extends BridgeAbstract
         if (is_string($typedResult)) {
             return $typedResult;
         }
-        if (null === $typedResult) {
+        if ($typedResult === null) {
             return '';
         }
 

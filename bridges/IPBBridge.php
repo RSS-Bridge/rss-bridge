@@ -76,14 +76,14 @@ class IPBBridge extends FeedExpander
 
     private function isForum(\simple_html_dom $html): bool
     {
-        return !is_null($html->find('div[data-controller*=forums.front.forum.forumPage]', 0))
-        || !is_null($html->find(static::FORUM_TYPE_TABLE_FILTER, 0));
+        return $html->find('div[data-controller*=forums.front.forum.forumPage]', 0) !== null
+        || $html->find(static::FORUM_TYPE_TABLE_FILTER, 0) !== null;
     }
 
     private function isTopic(\simple_html_dom $html): bool
     {
-        return !is_null($html->find('div[data-controller*=core.front.core.commentFeed]', 0))
-        || !is_null($html->find(static::TOPIC_TYPE_DIV, 0));
+        return $html->find('div[data-controller*=core.front.core.commentFeed]', 0) !== null
+        || $html->find(static::TOPIC_TYPE_DIV, 0) !== null;
     }
 
     private function collectForum(\simple_html_dom $html): void
@@ -93,8 +93,8 @@ class IPBBridge extends FeedExpander
         // 2 - Uses a table (based on https://onehallyu.com)
 
         match (true) {
-            !is_null($html->find(static::FORUM_TYPE_LIST_FILTER, 0)) => $this->collectForumList($html),
-            !is_null($html->find(static::FORUM_TYPE_TABLE_FILTER, 0)) => $this->collectForumTable($html),
+            $html->find(static::FORUM_TYPE_LIST_FILTER, 0) !== null => $this->collectForumList($html),
+            $html->find(static::FORUM_TYPE_TABLE_FILTER, 0) !== null => $this->collectForumTable($html),
             default => throwClientException('Unknown forum format!'),
         };
     }
@@ -121,7 +121,7 @@ class IPBBridge extends FeedExpander
             $item = [];
 
             // Skip header row
-            if (!is_null($row->find('th', 0))) {
+            if ($row->find('th', 0) !== null) {
                 continue;
             }
 
@@ -140,8 +140,8 @@ class IPBBridge extends FeedExpander
         // 2 - Uses divs (based on https://onehallyu.com)
 
         match (true) {
-            !is_null($html->find(static::TOPIC_TYPE_ARTICLE, 0)) => $this->collectTopicHistory($html, $limit, 'collectTopicArticle'),
-            !is_null($html->find(static::TOPIC_TYPE_DIV, 0)) => $this->collectTopicHistory($html, $limit, 'collectTopicDiv'),
+            $html->find(static::TOPIC_TYPE_ARTICLE, 0) !== null => $this->collectTopicHistory($html, $limit, 'collectTopicArticle'),
+            $html->find(static::TOPIC_TYPE_DIV, 0) !== null => $this->collectTopicHistory($html, $limit, 'collectTopicDiv'),
             default => throwClientException('Unknown topic format!'),
         };
     }
@@ -156,9 +156,9 @@ class IPBBridge extends FeedExpander
         $next = null; // Holds the URI of the next page
 
         while (true) {
-            $next = $this->$callback($html, is_null($next));
+            $next = $this->$callback($html, $next === null);
 
-            if (is_null($next) || ($limit > 0 && count($this->items) >= $limit)) {
+            if ($next === null || ($limit > 0 && count($this->items) >= $limit)) {
                 break;
             }
 
@@ -174,7 +174,7 @@ class IPBBridge extends FeedExpander
         $title = $html->find('h1.ipsType_pageTitle', 0)->plaintext;
 
         // Are we on last page?
-        if ($firstrun && !is_null($html->find('.ipsPagination', 0))) {
+        if ($firstrun && $html->find('.ipsPagination', 0) !== null) {
             $last = $html->find('.ipsPagination_last a', 0)->{'data-page'};
             $active = $html->find('.ipsPagination_active a', 0)->{'data-page'};
 
@@ -202,10 +202,10 @@ class IPBBridge extends FeedExpander
 
         // Return whatever page comes next (previous, as we add in inverse order)
         // Do we have a previous page? (inactive means no)
-        if (!is_null($html->find('li[class=ipsPagination_prev ipsPagination_inactive]', 0))) {
+        if ($html->find('li[class=ipsPagination_prev ipsPagination_inactive]', 0) !== null) {
             return null; // No, or no more
         }
-        if (!is_null($html->find('li[class=ipsPagination_prev]', 0))) {
+        if ($html->find('li[class=ipsPagination_prev]', 0) !== null) {
             return $html->find('.ipsPagination_prev a', 0)->href;
         }
 
@@ -217,13 +217,13 @@ class IPBBridge extends FeedExpander
         $title = $html->find('h1.ipsType_pagetitle', 0)->plaintext;
 
         // Are we on last page?
-        if ($firstrun && !is_null($html->find('.pagination', 0))) {
+        if ($firstrun && $html->find('.pagination', 0) !== null) {
             $active = $html->find('li[class=page active]', 0)->plaintext;
 
             // There are two ways the 'last' page is displayed:
             // - With a distict 'last' button (only if there are enough pages)
             // - With a button for each page (use last button)
-            if (!is_null($html->find('li.last', 0))) {
+            if ($html->find('li.last', 0) !== null) {
                 $last = $html->find('li.last a', 0);
             } else {
                 $last = $html->find('li[class=page] a', -1);
@@ -254,7 +254,7 @@ class IPBBridge extends FeedExpander
 
         // Return whatever page comes next (previous, as we add in inverse order)
         // Do we have a previous page?
-        if (!is_null($html->find('li.prev', 0))) {
+        if ($html->find('li.prev', 0) !== null) {
             return $html->find('li.prev a', 0)->href;
         }
 

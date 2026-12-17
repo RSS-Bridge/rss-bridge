@@ -349,7 +349,7 @@ class BandcampBridge extends BridgeAbstract
     {
         switch ($this->queriedContext) {
             case 'By tag':
-                if (!is_null($this->getInput('tag'))) {
+                if ($this->getInput('tag') !== null) {
                     return self::URI
                     . 'tag/'
                     . urlencode($this->getInput('tag'))
@@ -357,21 +357,21 @@ class BandcampBridge extends BridgeAbstract
                 }
                 break;
             case 'By label':
-                if (!is_null($this->getInput('label'))) {
+                if ($this->getInput('label') !== null) {
                     return 'https://'
                     . $this->getInput('label')
                     . '.bandcamp.com/music';
                 }
                 break;
             case 'By band':
-                if (!is_null($this->getInput('band'))) {
+                if ($this->getInput('band') !== null) {
                     return 'https://'
                     . $this->getInput('band')
                     . '.bandcamp.com/music';
                 }
                 break;
             case 'By album':
-                if (!is_null($this->getInput('band')) && !is_null($this->getInput('album'))) {
+                if ($this->getInput('band') !== null && $this->getInput('album') !== null) {
                     return 'https://'
                     . $this->getInput('band')
                     . '.bandcamp.com/album/'
@@ -387,7 +387,7 @@ class BandcampBridge extends BridgeAbstract
     {
         switch ($this->queriedContext) {
             case 'By tag':
-                if (!is_null($this->getInput('tag'))) {
+                if ($this->getInput('tag') !== null) {
                     return $this->getInput('tag') . ' - Bandcamp Tag';
                 }
                 break;
@@ -395,7 +395,7 @@ class BandcampBridge extends BridgeAbstract
                 if ($this->feedName !== null) {
                     return $this->feedName . ' - Bandcamp Band';
                 }
-                if (!is_null($this->getInput('band'))) {
+                if ($this->getInput('band') !== null) {
                     return $this->getInput('band') . ' - Bandcamp Band';
                 }
                 break;
@@ -403,7 +403,7 @@ class BandcampBridge extends BridgeAbstract
                 if ($this->feedName !== null) {
                     return $this->feedName . ' - Bandcamp Label';
                 }
-                if (!is_null($this->getInput('label'))) {
+                if ($this->getInput('label') !== null) {
                     return $this->getInput('label') . ' - Bandcamp Label';
                 }
                 break;
@@ -411,7 +411,7 @@ class BandcampBridge extends BridgeAbstract
                 if ($this->feedName !== null) {
                     return $this->feedName . ' - Bandcamp Album';
                 }
-                if (!is_null($this->getInput('album'))) {
+                if ($this->getInput('album') !== null) {
                     return $this->getInput('album') . ' - Bandcamp Album';
                 }
                 break;

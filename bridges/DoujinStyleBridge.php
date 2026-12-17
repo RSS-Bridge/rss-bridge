@@ -63,7 +63,7 @@ class DoujinStyleBridge extends BridgeAbstract
             $title = $content->find('h2', 0)->plaintext;
 
             $cover = $content->find('#imgClick a', 0);
-            if (is_null($cover)) {
+            if ($cover === null) {
                 $cover = $content->find('.coverWrap', 0)->src;
             } else {
                 $cover = $cover->href;

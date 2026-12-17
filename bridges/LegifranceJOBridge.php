@@ -50,10 +50,10 @@ class LegifranceJOBridge extends BridgeAbstract
         $item['uri'] = $this->uri . '#' . count($this->items);
         $item['title'] = $section->plaintext;
 
-        if (!is_null($origin)) {
+        if ($origin !== null) {
             $item['title'] = '[ ' . $item['title'] . ' / ' . $subsection->plaintext . ' ] ' . $origin->plaintext;
             $data = $origin;
-        } elseif (!is_null($subsection)) {
+        } elseif ($subsection !== null) {
             $item['title'] = '[ ' . $item['title'] . ' ] ' . $subsection->plaintext;
             $data = $subsection;
         } else {

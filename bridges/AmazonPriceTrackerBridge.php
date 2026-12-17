@@ -69,7 +69,7 @@ class AmazonPriceTrackerBridge extends BridgeAbstract
      */
     public function getURI()
     {
-        if (!is_null($this->getInput('asin'))) {
+        if ($this->getInput('asin') !== null) {
             return $this->getDomainName() . '/dp/' . $this->getInput('asin');
         }
         return parent::getURI();

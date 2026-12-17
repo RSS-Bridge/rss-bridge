@@ -191,7 +191,7 @@ class DeveloppezDotComBridge extends FeedExpander
 
         // Here we call our custom parser
         $fullText = $this->extractFullText($articleHTMLContent);
-        if (!is_null($fullText)) {
+        if ($fullText !== null) {
             // if we manage to parse the page behind the url of the RSS item
             // then we set it as the new content. Otherwise we keep the default
             // content to avoid RSS Bridge to return an empty item
@@ -246,7 +246,7 @@ class DeveloppezDotComBridge extends FeedExpander
         // announcement and not a blog article. So the next if, should take
         // care of the "non blog" entry
         $divArticleEntry = $articleHTMLContent->find('div.content', 0);
-        if (is_null($divArticleEntry)) {
+        if ($divArticleEntry === null) {
             // Didn't find the div with class content. It is probably not a blog
             // entry. It is probably just an announcement for an ebook, a PDF,
             // etc. So we can use the default RSS item content.

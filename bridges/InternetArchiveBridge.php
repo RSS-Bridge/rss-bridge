@@ -131,7 +131,7 @@ class InternetArchiveBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('username')) && !is_null($this->getInput('content'))) {
+        if ($this->getInput('username') !== null && $this->getInput('content') !== null) {
             return self::URI . '/details/' . $this->processUsername() . '&tab=' . $this->getInput('content');
         }
 
@@ -140,7 +140,7 @@ class InternetArchiveBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('username')) && !is_null($this->getInput('content'))) {
+        if ($this->getInput('username') !== null && $this->getInput('content') !== null) {
             return $this->getKey('content') . ' - '
                 . $this->processUsername() . ' - Internet Archive';
         }

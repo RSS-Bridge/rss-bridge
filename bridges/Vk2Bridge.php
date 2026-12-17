@@ -44,7 +44,7 @@ class Vk2Bridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('u'))) {
+        if ($this->getInput('u') !== null) {
             return urljoin(static::URI, urlencode($this->getInput('u')));
         }
 
@@ -219,7 +219,7 @@ class Vk2Bridge extends BridgeAbstract
         }
 
         // getting owner id from API
-        if (is_null($ownerId)) {
+        if ($ownerId === null) {
             $r = $this->api('groups.getById', [
                 'group_ids' => $u,
             ], [100]);
@@ -235,7 +235,7 @@ class Vk2Bridge extends BridgeAbstract
             }
         }
 
-        if (is_null($ownerId)) {
+        if ($ownerId === null) {
             throwServerException('Could not detect owner id');
         }
 

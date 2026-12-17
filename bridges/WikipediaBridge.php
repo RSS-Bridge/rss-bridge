@@ -44,7 +44,7 @@ class WikipediaBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('language'))) {
+        if ($this->getInput('language') !== null) {
             return 'https://'
             . strtolower($this->getInput('language'))
             . '.wikipedia.org';

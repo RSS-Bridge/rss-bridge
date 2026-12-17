@@ -121,10 +121,10 @@ class MoinMoinBridge extends BridgeAbstract
                     $item['content'] = $this->cleanArticle($section[2]);
             }
 
-            if (!is_null($author)) {
+            if ($author !== null) {
                 $item['author'] = $author;
             }
-            if (!is_null($timestamp)) {
+            if ($timestamp !== null) {
                 $item['timestamp'] = $timestamp;
             }
             $item['title'] = strip_tags($section[1]);
@@ -210,13 +210,13 @@ class MoinMoinBridge extends BridgeAbstract
 
         // For IDs
         $anchor = $html->find($this->getInput('separator') . '[id=]', 0);
-        if (!is_null($anchor)) {
+        if ($anchor !== null) {
             return $this->getInput('source') . '#' . $anchor->id;
         }
 
         // For actual anchors
         $anchor = $html->find($this->getInput('separator') . '[href=]', 0);
-        if (!is_null($anchor)) {
+        if ($anchor !== null) {
             return $anchor->href;
         }
 
@@ -238,11 +238,11 @@ class MoinMoinBridge extends BridgeAbstract
         */
         $pageinfo = $html->find('[id="pageinfo"]', 0);
 
-        if (is_null($pageinfo)) {
+        if ($pageinfo === null) {
             return null;
         }
         $author = $pageinfo->find('[title=]', 0);
-        if (is_null($author)) {
+        if ($author === null) {
             return null;
         }
         return trim(explode('@', $author->title)[0]);
@@ -258,7 +258,7 @@ class MoinMoinBridge extends BridgeAbstract
         // See example of findAuthor()
         $pageinfo = $html->find('[id="pageinfo"]', 0);
 
-        if (is_null($pageinfo)) {
+        if ($pageinfo === null) {
             return null;
         }
         $matches = [];

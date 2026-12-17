@@ -477,7 +477,7 @@ class NintendoBridge extends XPathAbstract
     public function getURI(): string
     {
         $category = $this->getInput('category');
-        if ('all' === $category) {
+        if ($category === 'all') {
             return self::URI;
         }
         return $this->getSourceUrl();
@@ -487,7 +487,7 @@ class NintendoBridge extends XPathAbstract
     {
         $category = $this->getInput('category');
         $categoryName = array_search($category, self::PARAMETERS['']['category']['values'], true);
-        return 'all' === $category ? self::NAME : $categoryName . ' Software-Updates';
+        return $category === 'all' ? self::NAME : $categoryName . ' Software-Updates';
     }
 
     protected function getSourceUrl(): string
@@ -499,7 +499,7 @@ class NintendoBridge extends XPathAbstract
     protected function getExpressionItem(): string
     {
         $category = $this->getCurrentCategory();
-        return 'sf' === $category ? self::XPATH_EXPRESSION_ITEM_FIRMWARE : self::XPATH_EXPRESSION_ITEM;
+        return $category === 'sf' ? self::XPATH_EXPRESSION_ITEM_FIRMWARE : self::XPATH_EXPRESSION_ITEM;
     }
 
     protected function getExpressionItemTimestamp(): ?string
@@ -526,10 +526,10 @@ class NintendoBridge extends XPathAbstract
     public function collectData(): void
     {
         $category = $this->getCurrentCategory();
-        if ('all' === $category) {
+        if ($category === 'all') {
             $allItems = [];
             foreach (self::PARAMETERS['']['category']['values'] as $catKey) {
-                if ('all' === $catKey) {
+                if ($catKey === 'all') {
                     continue;
                 }
                 $this->currentCategory = $catKey;
@@ -548,7 +548,7 @@ class NintendoBridge extends XPathAbstract
     {
         // Strip release date, e.g. "Ver. 1.2.1 (Released 16 April 2026)" or "Versão 3.0.3 [Lançada no dia 07/02/24]"
         $value = preg_replace('~ [(\[].*~s', '', $value);
-        if ('all' === $this->getInput('category')) {
+        if ($this->getInput('category') === 'all') {
             $category = $this->getCurrentCategory();
             $categoryName = array_search($category, self::PARAMETERS['']['category']['values'], true);
             return $categoryName . ' ' . $value;
@@ -559,7 +559,7 @@ class NintendoBridge extends XPathAbstract
     protected function formatItemContent($value)
     {
         $result = preg_match('~<div class="collapse" id="([a-z0-9]+)" rel="1">(.*)</div>~', $value, $matches);
-        if (1 === $result) {
+        if ($result === 1) {
             $this->lastId = $matches[1];
             return trim($matches[2]);
         }
@@ -572,21 +572,21 @@ class NintendoBridge extends XPathAbstract
         $language = $this->getLanguage();
 
         $aMonthNames = self::FOREIGN_MONTH_NAMES[$language] ?? null;
-        if (null !== $aMonthNames) {
+        if ($aMonthNames !== null) {
             $value = str_replace(array_values($aMonthNames), array_map(strval(...), array_keys($aMonthNames)), $value);
         }
         $value = str_replace('­', '-', $value);
         $value = str_replace('--', '-', $value);
 
         $date = \DateTime::createFromFormat(self::GAME_COUNTRY_DATE_FORMAT[$category][$language], $value);
-        if ((false === $date || (int) $date->format('Y') < 1000) && preg_match('~(\d{1,2})\D+(\d{1,2})\D+(\d{2,4})~', $value, $matches)) {
+        if (($date === false || (int) $date->format('Y') < 1000) && preg_match('~(\d{1,2})\D+(\d{1,2})\D+(\d{2,4})~', $value, $matches)) {
             $year = (int) $matches[3];
             $year += $year < 100 ? 2000 : 0;
             if (checkdate((int) $matches[2], (int) $matches[1], $year)) {
                 $date = (new \DateTime())->setDate($year, (int) $matches[2], (int) $matches[1]);
             }
         }
-        if (false === $date) {
+        if ($date === false) {
             $date = new \DateTime('now');
         }
         return $date->getTimestamp();

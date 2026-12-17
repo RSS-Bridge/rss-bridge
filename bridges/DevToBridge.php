@@ -112,7 +112,7 @@ EOD;
 
     public function getName()
     {
-        if (!is_null($this->getInput('tag'))) {
+        if ($this->getInput('tag') !== null) {
             return ucfirst($this->getInput('tag')) . ' - dev.to';
         }
 

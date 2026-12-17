@@ -51,7 +51,7 @@ class WikiLeaksBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('category'))) {
+        if ($this->getInput('category') !== null) {
             return static::URI . '/' . $this->getInput('category') . '.html';
         }
 
@@ -60,7 +60,7 @@ class WikiLeaksBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('category'))) {
+        if ($this->getInput('category') !== null) {
             $category = array_search(
                 $this->getInput('category'),
                 static::PARAMETERS[0]['category']['values'],
@@ -85,7 +85,7 @@ class WikiLeaksBridge extends BridgeAbstract
     {
         $articles = $html->find('div.news-articles ul li');
 
-        if (is_null($articles) || count($articles) === 0) {
+        if ($articles === null || count($articles) === 0) {
             return;
         }
 
@@ -107,7 +107,7 @@ class WikiLeaksBridge extends BridgeAbstract
     {
         $articles = $html->find('li.tile');
 
-        if (is_null($articles) || count($articles) === 0) {
+        if ($articles === null || count($articles) === 0) {
             return;
         }
 

@@ -174,7 +174,7 @@ abstract class BridgeAbstract
             $this->queriedContext = $queriedContext;
         }
 
-        if (is_null($this->queriedContext)) {
+        if ($this->queriedContext === null) {
             throwClientException('Required parameter(s) missing');
         }
 

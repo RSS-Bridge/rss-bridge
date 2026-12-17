@@ -37,11 +37,11 @@ class GlowficBridge extends BridgeAbstract
         $lastPage = ceil((int) $total / (int) $perPage);
 
         if (
-            !is_null($this->getInput('start_page')) &&
+            $this->getInput('start_page') !== null &&
             $this->getInput('start_page') < 1 && $lastPage - $this->getInput('start_page') > 0
         ) {
             $first_page = $lastPage - $this->getInput('start_page');
-        } elseif (!is_null($this->getInput('start_page')) && $this->getInput('start_page') <= $lastPage) {
+        } elseif ($this->getInput('start_page') !== null && $this->getInput('start_page') <= $lastPage) {
             $first_page = $this->getInput('start_page');
         } else {
             $first_page = 1;
@@ -85,7 +85,7 @@ class GlowficBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('post_id'))) {
+        if ($this->getInput('post_id') !== null) {
             $post = $this->getPost();
             return $post->{'subject'} . ' - ' . parent::getName();
         }
@@ -94,7 +94,7 @@ class GlowficBridge extends BridgeAbstract
 
     public function getDescription()
     {
-        if (!is_null($this->getInput('post_id'))) {
+        if ($this->getInput('post_id') !== null) {
             $post = $this->getPost();
             return $post->{'content'};
         }

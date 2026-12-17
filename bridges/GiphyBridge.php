@@ -33,7 +33,7 @@ class GiphyBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('s'))) {
+        if ($this->getInput('s') !== null) {
             return $this->getInput('s') . ' - ' . parent::getName();
         }
 

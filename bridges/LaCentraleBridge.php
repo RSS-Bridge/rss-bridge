@@ -418,7 +418,7 @@ class LaCentraleBridge extends BridgeAbstract
     {
         if (
             !empty($this->getInput('distance'))
-            && is_null($this->getInput('location'))
+            && $this->getInput('location') === null
         ) {
             throwClientException('You need a place ("CP ou département") to search arround.');
         }

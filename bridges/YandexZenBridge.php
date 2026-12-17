@@ -90,7 +90,7 @@ EOT);
 
     public function getURI()
     {
-        if (is_null($this->getInput('channelURL'))) {
+        if ($this->getInput('channelURL') === null) {
             return parent::getURI();
         }
         return $this->getInput('channelURL');
@@ -98,7 +98,7 @@ EOT);
 
     public function getName()
     {
-        if (is_null($this->channelRealName)) {
+        if ($this->channelRealName === null) {
             return parent::getName();
         }
         return $this->channelRealName . "'s latest zen.yandex posts";

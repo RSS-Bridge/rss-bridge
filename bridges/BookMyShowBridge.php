@@ -1433,7 +1433,7 @@ EOT;
     {
         $city = $this->getInput('city');
         $category = $this->getInput('category');
-        if (!is_null($city) && !is_null($category)) {
+        if ($city !== null && $category !== null) {
             $categoryName = self::CATEGORIES[$category];
             $cityNames = array_flip(self::CITIES);
             $cityName = $cityNames[$city];

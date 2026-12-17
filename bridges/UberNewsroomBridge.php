@@ -151,7 +151,7 @@ class UberNewsroomBridge extends BridgeAbstract
 
     public function getURI(): string
     {
-        if (is_null($this->getInput('region')) === false) {
+        if (($this->getInput('region') === null) === false) {
             return self::URI . '/' . $this->getInput('region') . '/newsroom';
         }
 
@@ -160,7 +160,7 @@ class UberNewsroomBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (is_null($this->getInput('region')) === false) {
+        if (($this->getInput('region') === null) === false) {
             return $this->regionName . ' - Uber Newsroom';
         }
 

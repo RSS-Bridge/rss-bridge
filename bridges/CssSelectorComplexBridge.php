@@ -315,7 +315,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
         $links_with_elements = [];
         foreach ($entryElements as $entry) {
             $url_element = $entry->find($url_selector, 0);
-            if (is_null($url_element)) {
+            if ($url_element === null) {
                 // No `a` element found in this entry
                 if ($entry->tag == 'a') {
                     $url_element = $entry;
@@ -359,7 +359,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
         $entry_html = getSimpleHTMLDOMCached($entry_url, 86400, $this->getHeaders());
         $article_content = $entry_html->find($content_selector, 0);
 
-        if (is_null($article_content)) {
+        if ($article_content === null) {
             throwClientException('Could not get article content at URL: ' . $entry_url);
         }
         return defaultLinkTo($article_content, $entry_url);
@@ -415,7 +415,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
         $article_content = convertLazyLoading($entry_html);
 
         $article_title = '';
-        if (is_null($title_selector)) {
+        if ($title_selector === null) {
             $article_title = $title_default;
         } else {
             $titleElement = $entry_html->find($title_selector, 0);
@@ -425,12 +425,12 @@ class CssSelectorComplexBridge extends BridgeAbstract
         }
 
         $author = null;
-        if (!is_null($author_selector) && $author_selector != '') {
+        if ($author_selector !== null && $author_selector != '') {
             $author = trim($entry_html->find($author_selector, 0)->innertext);
         }
 
         $categories = [];
-        if (!is_null($category_selector) && $category_selector != '') {
+        if ($category_selector !== null && $category_selector != '') {
             $category_elements = $entry_html->find($category_selector);
             foreach ($category_elements as $category_element) {
                 $categories[] = trim($category_element->innertext);
@@ -438,7 +438,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
         }
 
         $time = null;
-        if (!is_null($time_selector) && $time_selector != '') {
+        if ($time_selector !== null && $time_selector != '') {
             $time_element = $entry_html->find($time_selector, 0);
             $time = $time_element->getAttribute('datetime');
             if (empty($time)) {

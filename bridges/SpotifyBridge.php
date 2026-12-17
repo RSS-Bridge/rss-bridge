@@ -358,7 +358,7 @@ class SpotifyBridge extends BridgeAbstract
     {
         $spotifyUri = $this->getInput('spotifyuri');
 
-        if (!is_null($spotifyUri) && !str_contains($spotifyUri, ',')) {
+        if ($spotifyUri !== null && !str_contains($spotifyUri, ',')) {
             $uris = explode(',', $spotifyUri);
             $firstUri = $uris[0];
             $type = explode(':', $firstUri)[1];

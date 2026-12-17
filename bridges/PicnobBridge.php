@@ -31,11 +31,11 @@ class PicnobBridge extends BridgeAbstract
 
         public function getURI()
         {
-            if (!is_null($this->getInput('u'))) {
+            if ($this->getInput('u') !== null) {
                     return urljoin(self::URI, '/profile/' . $this->getInput('u') . '/');
             }
 
-            if (!is_null($this->getInput('h'))) {
+            if ($this->getInput('h') !== null) {
                     return urljoin(self::URI, '/tag/' . trim($this->getInput('h') . '/'));
             }
 
@@ -93,11 +93,11 @@ HTML,
 
         public function getName()
         {
-            if (!is_null($this->getInput('u'))) {
+            if ($this->getInput('u') !== null) {
                     return 'Username ' . $this->getInput('u') . ' - Picnob';
             }
 
-            if (!is_null($this->getInput('h'))) {
+            if ($this->getInput('h') !== null) {
                     return 'Hashtag ' . $this->getInput('h') . ' - Picnob';
             }
 

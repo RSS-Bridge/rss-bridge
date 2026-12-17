@@ -123,20 +123,20 @@ class InstagramBridge extends BridgeAbstract
 
     public function collectData(): void
     {
-        $directLink = !is_null($this->getInput('direct_links')) && $this->getInput('direct_links');
+        $directLink = $this->getInput('direct_links') !== null && $this->getInput('direct_links');
 
         $data = $this->getInstagramJSON($this->getURI());
         if (!$data) {
             return;
         }
 
-        if (!is_null($this->getInput('u')) && !$this->fallbackMode) {
+        if ($this->getInput('u') !== null && !$this->fallbackMode) {
             $userMedia = $data->data->user->edge_owner_to_timeline_media->edges;
-        } elseif (!is_null($this->getInput('u')) && $this->fallbackMode) {
+        } elseif ($this->getInput('u') !== null && $this->fallbackMode) {
             $userMedia = $data->context->graphql_media;
-        } elseif (!is_null($this->getInput('h'))) {
+        } elseif ($this->getInput('h') !== null) {
             $userMedia = $data->data->hashtag->edge_hashtag_to_media->edges;
-        } elseif (!is_null($this->getInput('l'))) {
+        } elseif ($this->getInput('l') !== null) {
             $userMedia = $data->entry_data->LocationsPage[0]->graphql->location->edge_location_to_media->edges;
         } else {
             throwServerException('Unknown context: ' . $this->queriedContext);
@@ -290,7 +290,7 @@ class InstagramBridge extends BridgeAbstract
     {
         // Sets fallbackMode to false
         $this->fallbackMode = false;
-        if (!is_null($this->getInput('u'))) {
+        if ($this->getInput('u') !== null) {
             try {
                 $userId = $this->getInstagramUserId($this->getInput('u'));
 
@@ -312,7 +312,7 @@ class InstagramBridge extends BridgeAbstract
             }
             return json_decode($data);
         }
-        if (!is_null($this->getInput('h'))) {
+        if ($this->getInput('h') !== null) {
             $data = $this->getContents(self::URI .
                     'graphql/query/?query_hash=' .
                      self::TAG_QUERY_HASH .
@@ -360,7 +360,7 @@ class InstagramBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('u'))) {
+        if ($this->getInput('u') !== null) {
             return $this->getInput('u') . ' - Instagram';
         }
 
@@ -369,13 +369,13 @@ class InstagramBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('u'))) {
+        if ($this->getInput('u') !== null) {
             return self::URI . urlencode($this->getInput('u')) . '/';
         }
-        if (!is_null($this->getInput('h'))) {
+        if ($this->getInput('h') !== null) {
             return self::URI . 'explore/tags/' . urlencode($this->getInput('h'));
         }
-        if (!is_null($this->getInput('l'))) {
+        if ($this->getInput('l') !== null) {
             return self::URI . 'explore/locations/' . urlencode($this->getInput('l'));
         }
         return parent::getURI();

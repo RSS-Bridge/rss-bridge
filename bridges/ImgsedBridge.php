@@ -226,7 +226,7 @@ HTML,
 
     public function getURI()
     {
-        if (!is_null($this->getInput('u'))) {
+        if ($this->getInput('u') !== null) {
             return urljoin(self::URI, '/' . $this->getInput('u') . '/');
         }
 
@@ -244,7 +244,7 @@ HTML,
 
     public function getName()
     {
-        if (!is_null($this->getInput('u'))) {
+        if ($this->getInput('u') !== null) {
             $types = [];
             if ($this->getInput('post')) {
                 $types[] = 'Posts';

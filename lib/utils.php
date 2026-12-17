@@ -168,7 +168,7 @@ function parse_mime_type($url)
 {
     static $mime = null;
 
-    if (is_null($mime)) {
+    if ($mime === null) {
         // Default values, overriden by /etc/mime.types when present
         $mime = [
             'jpg' => 'image/jpeg',

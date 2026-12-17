@@ -293,7 +293,7 @@ class PatreonBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('creator'))) {
+        if ($this->getInput('creator') !== null) {
             $html = $this->getCreatorPage();
             preg_match('#"name": "(.*)"#', $html->save(), $matches);
             return 'Patreon posts from ' . stripcslashes($matches[1]);
@@ -328,7 +328,7 @@ class PatreonBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('creator'))) {
+        if ($this->getInput('creator') !== null) {
             return self::URI . $this->getInput('creator');
         }
 

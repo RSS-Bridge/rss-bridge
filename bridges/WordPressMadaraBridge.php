@@ -125,11 +125,11 @@ The default URI shows the Madara demo page.';
 
         $info['title'] = html_entity_decode($html->find('*[property=og:title]', 0)->content);
         $author = $html->find('.author-content', 0);
-        if (!is_null($author)) {
+        if ($author !== null) {
             $info['author'] = trim($author->plaintext);
         }
         $cats = $html->find('.genres-content', 0);
-        if (!is_null($cats)) {
+        if ($cats !== null) {
             $info['categories'] = explode(', ', trim($cats->plaintext));
         }
 

@@ -77,7 +77,7 @@ class SongkickBridge extends BridgeAbstract
             if ($details->hasClass('festival')) {
                 $categories[] = 'festival';
             }
-            if (!is_null($details->find('.outdoor', 0))) {
+            if ($details->find('.outdoor', 0) !== null) {
                 $categories[] = 'outdoor';
             }
 

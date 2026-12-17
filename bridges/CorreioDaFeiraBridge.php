@@ -37,7 +37,7 @@ class CorreioDaFeiraBridge extends BridgeAbstract
 
     public function getName(): string
     {
-        return !is_null($this->getKey('feed')) ? self::NAME . ' | ' . $this->getKey('feed') : self::NAME;
+        return $this->getKey('feed') !== null ? self::NAME . ' | ' . $this->getKey('feed') : self::NAME;
     }
 
     public function getURI(): string

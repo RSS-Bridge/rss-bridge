@@ -116,7 +116,7 @@ class DonnonsBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('q'))) {
+        if ($this->getInput('q') !== null) {
             return self::URI . $this->getInput('q');
         }
 
@@ -125,7 +125,7 @@ class DonnonsBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('q'))) {
+        if ($this->getInput('q') !== null) {
             return 'Donnons.org - ' . $this->getInput('q');
         }
 
