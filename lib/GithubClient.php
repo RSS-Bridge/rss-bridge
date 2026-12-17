@@ -11,18 +11,11 @@ class GithubClient
 {
     const BASE = 'https://api.github.com';
 
-    private CacheInterface $cache;
-    private Logger $logger;
-    private ?string $token;
-
     public function __construct(
-        CacheInterface $cache,
-        Logger $logger,
-        ?string $token = null
+        private CacheInterface $cache,
+        private Logger $logger,
+        private ?string $token = null
     ) {
-        $this->cache = $cache;
-        $this->logger = $logger;
-        $this->token = $token;
     }
 
     public function fetchIssues(string $owner, string $repo): array

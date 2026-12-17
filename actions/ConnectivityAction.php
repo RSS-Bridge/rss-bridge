@@ -12,12 +12,9 @@
  */
 class ConnectivityAction implements ActionInterface
 {
-    private BridgeFactory $bridgeFactory;
-
     public function __construct(
-        BridgeFactory $bridgeFactory
+        private BridgeFactory $bridgeFactory
     ) {
-        $this->bridgeFactory = $bridgeFactory;
     }
 
     public function __invoke(Request $request): Response
