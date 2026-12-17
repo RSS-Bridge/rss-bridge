@@ -430,7 +430,7 @@ function convertLazyLoading($dom)
  * @param string $string Input string, e.g. `<div>Post author: John Doe</div>`
  * @param string $start Start delimiter, e.g. `author: `
  * @param string $end End delimiter, e.g. `<`
- * @return string|bool Extracted string, e.g. `John Doe`, or false if the
+ * @return string|false Extracted string, e.g. `John Doe`, or false if the
  * delimiters were not found.
  */
 function extractFromDelimiters($string, $start, $end): string|false
