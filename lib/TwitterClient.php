@@ -306,7 +306,7 @@ class TwitterClient
         return $userInfo;
     }
 
-    private function fetchTimeline($userId)
+    private function fetchTimeline($userId): mixed
     {
         $variables = [
             'autoplay_enabled' => true,
@@ -345,7 +345,7 @@ class TwitterClient
         return Json::decode(getContents($url, $this->createHttpHeaders($oauth)), false);
     }
 
-    public function search($queryParam)
+    public function search($queryParam): mixed
     {
          $url = sprintf(
              'https://api.twitter.com/1.1/search/tweets.json?%s',
@@ -426,7 +426,7 @@ class TwitterClient
         return $listInfo;
     }
 
-    private function fetchListTimeline($listId)
+    private function fetchListTimeline($listId): mixed
     {
         $features = [
             'android_graphql_skip_api_media_color_palette' => false,

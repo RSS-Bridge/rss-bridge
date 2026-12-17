@@ -95,7 +95,7 @@ class UsbekEtRicaBridge extends BridgeAbstract
     * @param $uri The article URI
     * @return string|null The article content
     */
-    private function loadFullArticle($uri)
+    private function loadFullArticle($uri): ?string
     {
         $html = getSimpleHTMLDOMCached($uri);
 

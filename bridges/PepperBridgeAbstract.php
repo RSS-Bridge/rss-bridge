@@ -345,7 +345,7 @@ HEREDOC;
      * Get the Deal data from the "data-vue2" JSON attribute
      * @return array Array containg the deal properties contained in the "data-vue2" attribute
      */
-    private function getDealJsonData($deal)
+    private function getDealJsonData($deal): mixed
     {
         return Json::decode($deal->find('div[class=js-vue3]', 0)->getAttribute('data-vue3'));
     }

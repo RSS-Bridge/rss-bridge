@@ -90,7 +90,7 @@ EOD;
         }
     }
 
-    private function getArticleContent(\DOMNode &$title)
+    private function getArticleContent(\DOMNode &$title): array
     {
         $link = $title->firstChild;
         $this->jumpToNextTag($link);

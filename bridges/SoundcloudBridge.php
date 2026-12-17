@@ -159,14 +159,14 @@ HTML;
             . http_build_query($parameters);
     }
 
-    private function getUser($username)
+    private function getUser($username): mixed
     {
         $parameters = ['url' => self::URI . $username];
 
         return $this->getApi('resolve', $parameters);
     }
 
-    private function getUserItems($userId, $type)
+    private function getUserItems($userId, $type): mixed
     {
         $parameters = ['limit' => 10];
         $endpoint = 'users/' . $userId . '/' . $type;

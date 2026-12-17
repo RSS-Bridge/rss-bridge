@@ -222,7 +222,7 @@ EOD;
      *
      * @param array<string, mixed> $variables
      */
-    private function apiRequest(string $query, array $variables)
+    private function apiRequest(string $query, array $variables): mixed
     {
         $request = [
             'query'     => $query,

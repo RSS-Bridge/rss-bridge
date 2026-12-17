@@ -58,7 +58,7 @@ class FDroidRepoBridge extends BridgeAbstract
         }
     }
 
-    private function fetchData()
+    private function fetchData(): mixed
     {
         $url = $this->getURI();
         $json = getContents($url . '/index-v1.json');

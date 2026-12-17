@@ -69,7 +69,7 @@ class PriviblurBridge extends BridgeAbstract
         return $this->getInput('url') ?? parent::getURI();
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return $this->favicon;
     }
