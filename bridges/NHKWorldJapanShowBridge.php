@@ -175,7 +175,7 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
     ];
 
     protected static $rtlLanguages = [
-        'ar','fa','ur',
+        'ar', 'fa', 'ur',
     ];
 
     public function getURI(): string
