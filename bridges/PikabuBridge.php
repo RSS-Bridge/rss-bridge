@@ -305,7 +305,7 @@ class PikabuBridge extends BridgeAbstract
             if ($theme) {
                 $categories[] = trim($theme->plaintext);
             }
-            $categories = array_values(array_unique(array_map('html_entity_decode', $categories)));
+            $categories = array_values(array_unique(array_map(html_entity_decode(...), $categories)));
 
             $item = [];
             $item['categories'] = $categories;

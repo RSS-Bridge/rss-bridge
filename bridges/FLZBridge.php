@@ -155,7 +155,7 @@ class FLZBridge extends BridgeAbstract
 
     private function individualPlaces(): array
     {
-        return array_values(array_unique(array_filter(array_map('trim', explode(',', (string)$this->getInput('more_places'))))));
+        return array_values(array_unique(array_filter(array_map(trim(...), explode(',', (string)$this->getInput('more_places'))))));
     }
 
     // "Ressort: Blaulicht" becomes "Blaulicht".

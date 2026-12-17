@@ -191,7 +191,7 @@ class DisplayAction implements ActionInterface
         } else {
             $maintainers = [$maintainer];
         }
-        $maintainers = array_map('trim', $maintainers);
+        $maintainers = array_map(trim(...), $maintainers);
 
         $queryString = $_SERVER['QUERY_STRING'] ?? '';
         $query = [

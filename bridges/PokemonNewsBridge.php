@@ -29,7 +29,7 @@ final class PokemonNewsBridge extends BridgeAbstract
             $path = $item->find('a', 0)->href;
             $imagePath = $item->find('img', 0)->src;
             $tags = explode('&', $tagsString);
-            $tags = array_map('trim', $tags);
+            $tags = array_map(trim(...), $tags);
 
             $this->items[] = [
                 'title' => $title,

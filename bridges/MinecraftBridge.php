@@ -51,7 +51,7 @@ class MinecraftBridge extends BridgeAbstract
 
             /* All posts have this article-page tag. Removing it. */
             $tags = array_filter($article->tags, fn($value): bool => $value !== 'article-page');
-            $tags = array_map([$this, 'normalizeTags'], $tags);
+            $tags = array_map($this->normalizeTags(...), $tags);
 
             $this->items[] = [
                 'title' => trim($article->title),

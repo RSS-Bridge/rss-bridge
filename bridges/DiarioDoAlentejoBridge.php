@@ -38,7 +38,7 @@ class DiarioDoAlentejoBridge extends BridgeAbstract
 
             $item_link = $element->find('.body h2.title a', 0);
             /* Another broken URL, see also `bridges/ComboiosDePortugalBridge.php` */
-            $item['uri'] = self::URI . implode('/', array_map('urlencode', explode('/', $item_link->href)));
+            $item['uri'] = self::URI . implode('/', array_map(urlencode(...), explode('/', $item_link->href)));
             $item['title'] = $item_link->innertext;
 
             $item['timestamp'] = str_ireplace(

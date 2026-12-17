@@ -25,14 +25,14 @@ class GithubClient
         // Exclude pull requests
         $issues = array_filter($issues, fn(array $issue): bool => ! isset($issue['pull_request']));
 
-        return array_map([$this, 'map'], $issues);
+        return array_map($this->map(...), $issues);
     }
 
     public function fetchPullRequests(string $owner, string $repo): array
     {
         $pulls = $this->fetch(sprintf('/repos/%s/%s/pulls?per_page=30', $owner, $repo));
 
-        return array_map([$this, 'map'], $pulls);
+        return array_map($this->map(...), $pulls);
     }
 
     public function fetchPullRequestComments(string $owner, string $repo, int $id): array
@@ -44,7 +44,7 @@ class GithubClient
     {
         $comments = $this->fetch(sprintf('/repos/%s/%s/issues/%s/comments', $owner, $repo, $id));
 
-        return array_reverse(array_map([$this, 'map'], $comments));
+        return array_reverse(array_map($this->map(...), $comments));
     }
 
     public function fetchRateLimit(): array

@@ -121,7 +121,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
             }
 
             // trim each categorie entries
-            $categories = array_map('trim', $categories);
+            $categories = array_map(trim(...), $categories);
 
             // remove empty entries
             $categories = array_filter($categories, fn(string $value): bool => $value !== '');

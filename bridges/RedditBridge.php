@@ -353,7 +353,7 @@ class RedditBridge extends BridgeAbstract
 
     private function urlEncodePathParts($link): string
     {
-        return self::URI . implode('/', array_map('urlencode', explode('/', $link)));
+        return self::URI . implode('/', array_map(urlencode(...), explode('/', $link)));
     }
 
     private function createFigureLink($href, $src, $caption): string

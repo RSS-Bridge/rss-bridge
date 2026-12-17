@@ -21,7 +21,7 @@ class GizmodoBridge extends FeedExpander
 
         // Get categories
         $categories = explode(',', $html->find('meta[name="keywords"]', 0)->content);
-        $item['categories'] = array_map('trim', $categories);
+        $item['categories'] = array_map(trim(...), $categories);
 
         $item['enclosures'][] = $html->find('meta[property="og:image"]', 0)->content;
 

@@ -141,7 +141,7 @@ function getContents(
             $cacheControl = $response->getHeader('cache-control');
             if ($cacheControl) {
                 $directives = explode(',', $cacheControl);
-                $directives = array_map('trim', $directives);
+                $directives = array_map(trim(...), $directives);
                 if (in_array('no-cache', $directives) || in_array('no-store', $directives)) {
                     // Don't cache as instructed by the server
                     break;

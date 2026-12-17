@@ -262,6 +262,6 @@ class DRKBlutspendeBridge extends FeedExpander
      */
     private function explodeLines(string $text): array
     {
-        return array_map('trim', preg_split('/(\s*(\r\n|\n|\r)\s*)+/', $text));
+        return array_map(trim(...), preg_split('/(\s*(\r\n|\n|\r)\s*)+/', $text));
     }
 }

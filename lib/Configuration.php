@@ -48,7 +48,7 @@ final class Configuration
             if ($enabledBridges === '*') {
                 self::setConfig('system', 'enabled_bridges', ['*']);
             } else {
-                self::setConfig('system', 'enabled_bridges', array_filter(array_map('trim', explode("\n", $enabledBridges))));
+                self::setConfig('system', 'enabled_bridges', array_filter(array_map(trim(...), explode("\n", $enabledBridges))));
             }
         }
 
@@ -70,7 +70,7 @@ final class Configuration
                 // Handle this specifically because it's an array
                 if ($key === 'enabled_bridges') {
                     $envValue = explode(',', $envValue);
-                    $envValue = array_map('trim', $envValue);
+                    $envValue = array_map(trim(...), $envValue);
                 }
 
                 if ($envValue === 'true' || $envValue === 'false') {
