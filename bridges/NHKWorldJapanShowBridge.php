@@ -254,7 +254,7 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
                     $movielength = 'Unknown length';
                 } else {
                     $mov_secondsraw = (int) floor((float) $movielength);
-                    $mov_hours   = intdiv($mov_secondsraw, 3600);
+                    $mov_hours = intdiv($mov_secondsraw, 3600);
                     $mov_minutes = intdiv($mov_secondsraw % 3600, 60);
                     $mov_seconds = $mov_secondsraw % 60;
                     $movielength = ($mov_hours > 0) ? sprintf('%02d:%02d:%02d', $mov_hours, $mov_minutes, $mov_seconds) : sprintf('%d:%02d', $mov_minutes, $mov_seconds);

@@ -174,7 +174,7 @@ class CentreFranceBridge extends BridgeAbstract
             $item['content'] = $articleContent->innertext;
         }
 
-        $articleIllustration  = $html->find('#content>div.flex+div.grid section>figure>img');
+        $articleIllustration = $html->find('#content>div.flex+div.grid section>figure>img');
         if (is_array($articleIllustration) && count($articleIllustration) === 1) {
             $item['enclosures'][] = $articleIllustration[0]->getAttribute('src');
         }

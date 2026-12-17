@@ -632,7 +632,7 @@ class SkimfeedBridge extends BridgeAbstract
                 or throwServerException('Could not find box anchor!');
 
             $author = '<a href="' . $anchor->href . '">' . trim($anchor->plaintext) . '</a>';
-            $uri    = $anchor->href;
+            $uri = $anchor->href;
 
             $box_html = getSimpleHTMLDOM($uri);
 

@@ -282,10 +282,10 @@ class XenForoBridge extends BridgeAbstract
         // high. When this happens we need to load further pages (from last backwards)
         if (($pageNav = $html->find('div.PageNav', 0))) {
             $lastpage = $pageNav->{'data-last'};
-            $baseurl  = $pageNav->{'data-baseurl'};
+            $baseurl = $pageNav->{'data-baseurl'};
             $sentinel = $pageNav->{'data-sentinel'};
 
-            $hosturl  = parse_url($this->threadurl, PHP_URL_SCHEME)
+            $hosturl = parse_url($this->threadurl, PHP_URL_SCHEME)
             . '://'
             . parse_url($this->threadurl, PHP_URL_HOST)
             . '/';
@@ -325,7 +325,7 @@ class XenForoBridge extends BridgeAbstract
 
             $sentinel = '{{sentinel}}';
 
-            $hosturl  = parse_url($this->threadurl, PHP_URL_SCHEME)
+            $hosturl = parse_url($this->threadurl, PHP_URL_SCHEME)
             . '://'
             . parse_url($this->threadurl, PHP_URL_HOST);
 

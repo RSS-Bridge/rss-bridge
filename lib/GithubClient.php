@@ -70,11 +70,11 @@ class GithubClient
         try {
             $response = getContents(self::BASE . $url, $headers, [], true);
 
-            $limit      = $response->getHeader('x-ratelimit-limit');
-            $remaining  = $response->getHeader('x-ratelimit-remaining');
-            $used       = $response->getHeader('x-ratelimit-used');
-            $reset      = $response->getHeader('x-ratelimit-reset');
-            $resource   = $response->getHeader('x-ratelimit-resource');
+            $limit = $response->getHeader('x-ratelimit-limit');
+            $remaining = $response->getHeader('x-ratelimit-remaining');
+            $used = $response->getHeader('x-ratelimit-used');
+            $reset = $response->getHeader('x-ratelimit-reset');
+            $resource = $response->getHeader('x-ratelimit-resource');
 
             $this->logger->info(sprintf('github: limit=%s, remaining=%s, used=%s, reset=%s', $limit, $remaining, $used, $reset));
         } catch (HttpException $e) {

@@ -378,29 +378,29 @@ EOD
                     if ($this->getInput('norep') && isset($tweet->in_reply_to_status_id)) {
                         continue 2;
                     }
-                    $item['username']  = $data->user_info->legacy->screen_name;
-                    $item['fullname']  = $data->user_info->legacy->name;
-                    $item['avatar']    = $data->user_info->legacy->profile_image_url_https;
-                    $item['id']        = ($realtweet->id_str ?? $tweetId);
+                    $item['username'] = $data->user_info->legacy->screen_name;
+                    $item['fullname'] = $data->user_info->legacy->name;
+                    $item['avatar'] = $data->user_info->legacy->profile_image_url_https;
+                    $item['id'] = ($realtweet->id_str ?? $tweetId);
                     break;
                 case 'By list':
                 case 'By list ID':
-                    $item['username']  = $data->userIds[$i]->legacy->screen_name;
-                    $item['fullname']  = $data->userIds[$i]->legacy->name;
-                    $item['avatar']    = $data->userIds[$i]->legacy->profile_image_url_https;
-                    $item['id']        = $realtweet->conversation_id_str;
+                    $item['username'] = $data->userIds[$i]->legacy->screen_name;
+                    $item['fullname'] = $data->userIds[$i]->legacy->name;
+                    $item['avatar'] = $data->userIds[$i]->legacy->profile_image_url_https;
+                    $item['id'] = $realtweet->conversation_id_str;
                     break;
                 case 'By keyword or hashtag':
-                    $item['username']  = $realtweet->user->screen_name;
-                    $item['fullname']  = $realtweet->user->name;
-                    $item['avatar']    = $realtweet->user->profile_image_url_https;
-                    $item['id']        = $realtweet->id_str;
+                    $item['username'] = $realtweet->user->screen_name;
+                    $item['fullname'] = $realtweet->user->name;
+                    $item['avatar'] = $realtweet->user->profile_image_url_https;
+                    $item['id'] = $realtweet->id_str;
                     break;
             }
 
             $item['timestamp'] = $realtweet->created_at;
-            $item['uri']       = self::URI . $item['username'] . '/status/' . $item['id'];
-            $item['author']    = ((isset($tweet->retweeted_status) || (isset($tweet->retweeted_status_result))) ? 'RT: ' : '')
+            $item['uri'] = self::URI . $item['username'] . '/status/' . $item['id'];
+            $item['author'] = ((isset($tweet->retweeted_status) || (isset($tweet->retweeted_status_result))) ? 'RT: ' : '')
                          . $item['fullname']
                          . ' (@'
                          . $item['username'] . ')';

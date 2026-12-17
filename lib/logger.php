@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 interface Logger
 {
-    public const DEBUG      = 10;
-    public const INFO       = 20;
-    public const WARNING    = 30;
-    public const ERROR      = 40;
+    public const DEBUG = 10;
+    public const INFO = 20;
+    public const WARNING = 30;
+    public const ERROR = 40;
 
     public const LEVEL_NAMES = [
         self::DEBUG     => 'DEBUG',

@@ -223,7 +223,7 @@ class KleinanzeigenBridge extends BridgeAbstract
 
                 $item['timestamp'] = strtotime($dateString);
         } else {
-            $item['timestamp']  = time();
+            $item['timestamp'] = time();
         }
 
         if ($element->find('img', 0)) {

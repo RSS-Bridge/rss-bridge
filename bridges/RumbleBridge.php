@@ -66,16 +66,16 @@ class RumbleBridge extends BridgeAbstract
         $js = $grid->innertext();
         $data = Json::decode($js);
         foreach ($data['items'] as $item) {
-            $title          = $item['title'];
-            $url            = $item['url'];
-            $image          = $item['thumb'];
-            $duration       = $item['duration'];
-            $live           = $item['live'];
-            $isShort        = $item['is_short'];
-            $views          = $item['views'];
-            $uploadDate     = $item['upload_date'];
+            $title = $item['title'];
+            $url = $item['url'];
+            $image = $item['thumb'];
+            $duration = $item['duration'];
+            $live = $item['live'];
+            $isShort = $item['is_short'];
+            $views = $item['views'];
+            $uploadDate = $item['upload_date'];
 
-            $publishedAt    = new \DateTimeImmutable($uploadDate);
+            $publishedAt = new \DateTimeImmutable($uploadDate);
             $durationMinutes = round($duration / 60);
             $shortText = $isShort ? 'Yes' : 'No';
             $liveText = $live ? 'Yes' : 'No';

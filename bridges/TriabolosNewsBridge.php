@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 class TriabolosNewsBridge extends BridgeAbstract
 {
-    const CATEGORIES      = [
+    const CATEGORIES = [
         'Alle' => 'stories',
         'Vereinsnachrichten' => 'stories/category/vereinsnachrichten',
         'Eilmeldungen'   => 'stories/category/eilmeldungen',
@@ -21,7 +21,7 @@ class TriabolosNewsBridge extends BridgeAbstract
     const DESCRIPTION = 'News feed of Hamburg Triathlon club Triabolos';
     const MAINTAINER = 't3sec';
     const CACHE_TIMEOUT = 3600; // seconds
-    const PARAMETERS    = [
+    const PARAMETERS = [
         [
             'category' => [
                 'name' => 'Triabolos news category',

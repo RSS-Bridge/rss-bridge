@@ -183,7 +183,7 @@ class JustWatchBridge extends BridgeAbstract
                     $imageUrl = $posterImage->attr['data-src'];
                 }
 
-                $content  = '<b>Provider:</b> ' . $provider->find('picture > img', 0)->alt . '<br>';
+                $content = '<b>Provider:</b> ' . $provider->find('picture > img', 0)->alt . '<br>';
                 $content .= '<b>Media:</b> ' . ($posterImage->alt ?? '') . '<br>';
 
                 if (isset($title->find('.title-poster__badge', 0)->plaintext)) {

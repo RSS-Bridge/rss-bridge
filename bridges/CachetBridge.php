@@ -5,7 +5,7 @@ class CachetBridge extends BridgeAbstract
     const NAME = 'Cachet';
     const URI = 'https://cachethq.io/';
     const DESCRIPTION = 'Returns status updates from any Cachet installation';
-    const MAINTAINER  = 'klimplant';
+    const MAINTAINER = 'klimplant';
     const PARAMETERS = [
         [
             'host' => [

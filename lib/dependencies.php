@@ -34,7 +34,7 @@ $container['logger'] = function (): SimpleLogger {
         $logger->addHandler(new ErrorLogHandler(Logger::INFO));
     }
 
-    $file_path  = Configuration::getConfig('logging', 'file_path');
+    $file_path = Configuration::getConfig('logging', 'file_path');
     $file_level = Configuration::getConfig('logging', 'file_level');
     if ($file_path && $file_level) {
         $level = array_flip(Logger::LEVEL_NAMES)[strtoupper($file_level)];

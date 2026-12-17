@@ -400,23 +400,23 @@ EOD
                 // Get user object for retweeted tweet
                 $originalUser = $this->getTweetUser($tweet, $retweetedUsers, $includesUsers);
 
-                $this->item['username']  = $originalUser->username;
-                $this->item['fullname']  = $originalUser->name;
+                $this->item['username'] = $originalUser->username;
+                $this->item['fullname'] = $originalUser->name;
                 if (isset($originalUser->profile_image_url)) {
-                    $this->item['avatar']    = $originalUser->profile_image_url;
+                    $this->item['avatar'] = $originalUser->profile_image_url;
                 } else {
                     $this->item['avatar'] = null;
                 }
             } else {
-                $this->item['username']  = $user->data->username;
-                $this->item['fullname']  = $user->data->name;
-                $this->item['avatar']    = $user->data->profile_image_url;
+                $this->item['username'] = $user->data->username;
+                $this->item['fullname'] = $user->data->name;
+                $this->item['avatar'] = $user->data->profile_image_url;
             }
-            $this->item['id']        = $tweet->id;
+            $this->item['id'] = $tweet->id;
             $this->item['timestamp'] = $tweet->created_at;
             $this->item['uri']
             = self::URI . $this->item['username'] . '/status/' . $this->item['id'];
-            $this->item['author']    = ($isRetweet ? 'RT: ' : '')
+            $this->item['author'] = ($isRetweet ? 'RT: ' : '')
                          . $this->item['fullname']
                          . ' (@'
                          . $this->item['username'] . ')';
@@ -459,7 +459,7 @@ EOD
                 } else {
                     $titleText = 'RT: @' . $this->item['username'] . ': ' . $titleText;
                 }
-            } elseif ($isReply  && !$idAsTitle) {
+            } elseif ($isReply && !$idAsTitle) {
                 $titleText = 'R: ' . $titleText;
             }
 

@@ -10,10 +10,10 @@
  */
 class RadioFranceBridge extends BridgeAbstract
 {
-    const NAME          = 'Radio France';
-    const URI           = 'https://www.radiofrance.fr/franceinter/podcasts';
-    const DESCRIPTION   = 'A bridge allowing to read transcripts for Radio France shows';
-    const MAINTAINER    = 'Riduidel';
+    const NAME = 'Radio France';
+    const URI = 'https://www.radiofrance.fr/franceinter/podcasts';
+    const DESCRIPTION = 'A bridge allowing to read transcripts for Radio France shows';
+    const MAINTAINER = 'Riduidel';
     const DEFAULT_DOMAIN = 'https://www.radiofrance.fr';
 
     /*

@@ -4,19 +4,19 @@ declare(strict_types=1);
 
 class CybernewsBridge extends BridgeAbstract
 {
-    const NAME          = 'Cybernews';
-    const URI           = 'https://cybernews.com';
-    const DESCRIPTION   = 'Fetches the latest news from Cybernews';
-    const MAINTAINER    = 'tillcash';
+    const NAME = 'Cybernews';
+    const URI = 'https://cybernews.com';
+    const DESCRIPTION = 'Fetches the latest news from Cybernews';
+    const MAINTAINER = 'tillcash';
     const CACHE_TIMEOUT = 3600; // 1 hour
-    const MAX_ARTICLES  = 5;
+    const MAX_ARTICLES = 5;
 
     public function collectData(): void
     {
         $urls = get_sitemap('https://cybernews.com/news-sitemap.xml');
 
         foreach ($urls as $entry) {
-            $url     = $entry['loc'];
+            $url = $entry['loc'];
             $lastmod = $entry['lastmod'];
 
             if (!$url) {
@@ -24,14 +24,14 @@ class CybernewsBridge extends BridgeAbstract
             }
 
             $pathParts = explode('/', trim(parse_url($url, PHP_URL_PATH), '/'));
-            $category  = $pathParts[0];
+            $category = $pathParts[0];
 
             // Skip non-English versions
             // if (in_array($category, ['nl', 'de', 'es', 'it'], true)) {
             //     continue;
             // }
 
-            $title      = '';
+            $title = '';
 
             if (isset($entry['news'])) {
                 $news = $entry['news'];
