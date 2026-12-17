@@ -48,7 +48,7 @@ abstract class WebDriverAbstract extends BridgeAbstract
     /**
      * Sets the uri of the feed's icon.
      *
-     * @param $iconurl string
+     * @param string $iconurl
      */
     protected function setIcon($iconurl): void
     {

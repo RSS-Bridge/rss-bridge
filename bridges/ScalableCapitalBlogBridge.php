@@ -66,7 +66,7 @@ class ScalableCapitalBlogBridge extends WebDriverAbstract
     /**
      * Converts the given date (dd.mm.yyyy) into a timestamp.
      *
-     * @param $value string
+     * @param string $value
      * @return int
      */
     protected function formatItemTimestamp($value): int|float|false
