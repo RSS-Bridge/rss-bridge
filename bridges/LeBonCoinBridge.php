@@ -422,7 +422,7 @@ class LeBonCoinBridge extends BridgeAbstract
         }
     }
 
-    private function buildRequestJson()
+    private function buildRequestJson(): string|false
     {
         $requestJson = new StdClass();
         $requestJson->owner_type = $this->getInput('owner');

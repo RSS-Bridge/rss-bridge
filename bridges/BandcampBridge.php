@@ -314,7 +314,7 @@ class BandcampBridge extends BridgeAbstract
         return $item;
     }
 
-    private function buildTagRequestJson()
+    private function buildTagRequestJson(): string|false
     {
         $requestJson = [
             'tag_norm_names' => [$this->getInput('tag')],
