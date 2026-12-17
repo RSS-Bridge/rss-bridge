@@ -65,14 +65,12 @@ class WikipediaBridge extends BridgeAbstract
             default:
                 return parent::getName();
         }
+
         return match ($subject) {
             WIKIPEDIA_SUBJECT_TFA => "Today's featured article from "
             . strtolower($this->getInput('language'))
             . '.wikipedia.org',
             WIKIPEDIA_SUBJECT_DYK => 'Did you know? - articles from '
-            . strtolower($this->getInput('language'))
-            . '.wikipedia.org',
-            default => 'Articles from '
             . strtolower($this->getInput('language'))
             . '.wikipedia.org',
         };

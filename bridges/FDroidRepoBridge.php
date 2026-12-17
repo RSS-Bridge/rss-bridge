@@ -173,14 +173,11 @@ EOD;
         }
 
         $name = $this->repo['repo']['name'];
-        switch ($this->queriedContext) {
-            case 'Latest Updates':
-                return $name;
-            case 'Follow Package':
-                return $this->getInput('package') . ' - ' . $name;
-            default:
-                throw new \Exception('Unimplemented Context (getName)');
-        }
+        return match ($this->queriedContext) {
+            'Latest Updates' => $name,
+            'Follow Package' => $this->getInput('package') . ' - ' . $name,
+            default => throw new \Exception('Unimplemented Context (getName)'),
+        };
     }
 
     private function createAnchor($url): ?string

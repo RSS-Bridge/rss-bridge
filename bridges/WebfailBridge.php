@@ -50,19 +50,11 @@ class WebfailBridge extends BridgeAbstract
 
         $type = $this->getKey('type');
 
-        switch (strtolower($type)) {
-            case 'facebook':
-            case 'videos':
-                $this->extractNews($html, $type);
-                break;
-            case 'none':
-            case 'images':
-            case 'gifs':
-                $this->extractArticle($html);
-                break;
-            default:
-                throwClientException('Unknown type: ' . $type);
-        }
+        match (strtolower($type)) {
+            'facebook', 'videos' => $this->extractNews($html, $type),
+            'none', 'images', 'gifs' => $this->extractArticle($html),
+            default => throwClientException('Unknown type: ' . $type),
+        };
     }
 
     private function extractNews(\simple_html_dom $html, $type): void

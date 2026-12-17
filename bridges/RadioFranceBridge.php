@@ -66,16 +66,13 @@ class RadioFranceBridge extends BridgeAbstract
             $title_link = $card->find('.ConceptTitle a', 0);
             $item['title'] = $title_link->plaintext;
             $uri = $title_link->getAttribute('href', 0);
-            switch (substr($uri, 0, 1)) {
-                case 'h': // absolute uri
-                    $item['uri'] = $uri;
-                    break;
-                case '/': // domain relative uri
-                    $item['uri'] = $this->getDomain() . $uri;
-                    break;
-                default:
-                    $item['uri'] = $this->getDomain() . '/' . $uri;
-            }
+            $item['uri'] = match (substr($uri, 0, 1)) {
+                // absolute uri
+                'h' => $uri,
+                // domain relative uri
+                '/' => $this->getDomain() . $uri,
+                default => $this->getDomain() . '/' . $uri,
+            };
             // Finally, obtain the mp3 from some weird Radio France API (url obtained by reading network calls, no less)
             $media_url = self::APIENDPOINT . '?value=' . $uri;
             $rawJSON = getSimpleHTMLDOMCached($media_url);
