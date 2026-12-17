@@ -14,6 +14,7 @@ use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodParameterRector;
 use Rector\DeadCode\Rector\If_\RemoveOverriddenAssignBeforeIfElseRector;
 use Rector\DeadCode\Rector\Stmt\RemoveUnreachableStatementRector;
 use Rector\Php73\Rector\String_\SensitiveHereNowDocRector;
+use Rector\Php80\Rector\Switch_\ChangeSwitchToMatchRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\AddParamFromDimFetchKeyUseRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\StrictArrayParamDimFetchRector;
 
@@ -70,6 +71,10 @@ return RectorConfig::configure()
         // appends with [] and reads the array in a heredoc
         InlineArrayReturnAssignRector::class => [
             __DIR__ . '/bridges/InternetArchiveBridge.php',
+        ],
+        // compares numeric strings to integers, match is strict
+        ChangeSwitchToMatchRector::class => [
+            __DIR__ . '/bridges/Releases3DSBridge.php',
         ],
         LocallyCalledStaticMethodToNonStaticRector::class,
         // keep heredoc labels as they are

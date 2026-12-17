@@ -423,16 +423,13 @@ HEREDOC;
      */
     public function getName()
     {
-        switch ($this->queriedContext) {
-            case $this->i8n('context-keyword'):
-                return $this->i8n('bridge-name') . ' - ' . $this->i8n('title-keyword') . ' : ' . $this->getInput('q');
-            case $this->i8n('context-group'):
-                return $this->i8n('bridge-name') . ' - ' . $this->i8n('title-group') . ' : ' . $this->getGroupTitle();
-            case $this->i8n('context-talk'):
-                return $this->i8n('bridge-name') . ' - ' . $this->i8n('title-talk') . ' : ' . $this->getTalkTitle();
-            default: // Return default value
-                return static::NAME;
-        }
+        return match ($this->queriedContext) {
+            $this->i8n('context-keyword') => $this->i8n('bridge-name') . ' - ' . $this->i8n('title-keyword') . ' : ' . $this->getInput('q'),
+            $this->i8n('context-group') => $this->i8n('bridge-name') . ' - ' . $this->i8n('title-group') . ' : ' . $this->getGroupTitle(),
+            $this->i8n('context-talk') => $this->i8n('bridge-name') . ' - ' . $this->i8n('title-talk') . ' : ' . $this->getTalkTitle(),
+            // Return default value
+            default => static::NAME,
+        };
     }
 
     /**
@@ -441,16 +438,13 @@ HEREDOC;
      */
     public function getURI()
     {
-        switch ($this->queriedContext) {
-            case $this->i8n('context-keyword'):
-                return $this->getSearchURI();
-            case $this->i8n('context-group'):
-                return $this->getGroupURI();
-            case $this->i8n('context-talk'):
-                return $this->getTalkURI();
-            default: // Return default value
-                return static::URI;
-        }
+        return match ($this->queriedContext) {
+            $this->i8n('context-keyword') => $this->getSearchURI(),
+            $this->i8n('context-group') => $this->getGroupURI(),
+            $this->i8n('context-talk') => $this->getTalkURI(),
+            // Return default value
+            default => static::URI,
+        };
     }
 
     /**

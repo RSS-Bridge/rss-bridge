@@ -66,23 +66,17 @@ class WikipediaBridge extends BridgeAbstract
                 return parent::getName();
         }
 
-        switch ($subject) {
-            case WIKIPEDIA_SUBJECT_TFA:
-                $name = "Today's featured article from "
-                . strtolower($this->getInput('language'))
-                . '.wikipedia.org';
-                break;
-            case WIKIPEDIA_SUBJECT_DYK:
-                $name = 'Did you know? - articles from '
-                . strtolower($this->getInput('language'))
-                . '.wikipedia.org';
-                break;
-            default:
-                $name = 'Articles from '
-                . strtolower($this->getInput('language'))
-                . '.wikipedia.org';
-                break;
-        }
+        $name = match ($subject) {
+            WIKIPEDIA_SUBJECT_TFA => "Today's featured article from "
+            . strtolower($this->getInput('language'))
+            . '.wikipedia.org',
+            WIKIPEDIA_SUBJECT_DYK => 'Did you know? - articles from '
+            . strtolower($this->getInput('language'))
+            . '.wikipedia.org',
+            default => 'Articles from '
+            . strtolower($this->getInput('language'))
+            . '.wikipedia.org',
+        };
         return $name;
     }
 
