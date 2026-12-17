@@ -66,10 +66,10 @@ class FarsideNitterBridge extends FeedExpander
 
     protected function parseItem(array $item): ?array
     {
-        if ($this->getInput('noreply') && substr($item['title'], 0, 5) == 'R to ') {
+        if ($this->getInput('noreply') && str_starts_with($item['title'], 'R to ')) {
             return null;
         }
-        if ($this->getInput('noretweet') && substr($item['title'], 0, 6) == 'RT by ') {
+        if ($this->getInput('noretweet') && str_starts_with($item['title'], 'RT by ')) {
             return null;
         }
         $item['title'] = truncate($item['title']);

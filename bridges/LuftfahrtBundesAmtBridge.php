@@ -26,7 +26,7 @@ class LuftfahrtBundesAmtBridge extends XPathAbstract
     protected function formatItemTimestamp($value): int
     {
         $value = trim($value);
-        if (strpos($value, 'Uhr') !== false) {
+        if (str_contains($value, 'Uhr')) {
             $value = str_replace(' Uhr', '', $value);
             $dti = DateTimeImmutable::createFromFormat('d.m.Y G:i', $value);
         } else {

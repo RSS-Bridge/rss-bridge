@@ -240,7 +240,7 @@ class YoutubeBridge extends BridgeAbstract
         $html = $this->fetch($url, true);
 
         // Skip unavailable videos
-        if (strpos($html->innertext, 'IS_UNAVAILABLE_PAGE') !== false) {
+        if (str_contains($html->innertext, 'IS_UNAVAILABLE_PAGE')) {
             return;
         }
 
@@ -439,7 +439,7 @@ class YoutubeBridge extends BridgeAbstract
 
         foreach ($xml->find('entry') as $element) {
             $videoId = str_replace('yt:video:', '', $element->find('id', 0)->plaintext);
-            if (strpos($videoId, 'googleads') !== false) {
+            if (str_contains($videoId, 'googleads')) {
                 continue;
             }
             $title = $this->decodeTitle($element->find('title', 0)->plaintext);

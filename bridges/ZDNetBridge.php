@@ -165,7 +165,7 @@ class ZDNetBridge extends FeedExpander
     {
         $baseUri = static::URI;
         $feed = $this->getInput('feed');
-        if (strpos($feed, 'downloads!') !== false) {
+        if (str_contains($feed, 'downloads!')) {
             $feed = str_replace('downloads!', '', $feed);
             $baseUri = str_replace('www.', 'downloads.', $baseUri);
         }

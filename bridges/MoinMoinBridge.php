@@ -299,7 +299,7 @@ class MoinMoinBridge extends BridgeAbstract
      */
     private function followAnchor($anchor): ?\simple_html_dom
     {
-        if (strpos($anchor, $this->findDomain($this->getInput('source'))) === false) {
+        if (!str_contains($anchor, $this->findDomain($this->getInput('source')))) {
             return null;
         }
 
@@ -321,7 +321,7 @@ class MoinMoinBridge extends BridgeAbstract
     /* This function is a copy from CNETBridge */
     private function stripWithDelimiters($string, string $start, string $end)
     {
-        while (strpos($string, $start) !== false) {
+        while (str_contains($string, $start)) {
             $section_to_remove = substr($string, strpos($string, $start));
             $section_to_remove = substr($section_to_remove, 0, strpos($section_to_remove, $end) + strlen($end));
             $string = str_replace($section_to_remove, '', $string);

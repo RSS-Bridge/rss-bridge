@@ -73,19 +73,19 @@ class UberEngineeringBridge extends BridgeAbstract
             return '';
         }
 
-        if (strpos($url, 'https://') === 0 || strpos($url, 'http://') === 0) {
+        if (str_starts_with($url, 'https://') || str_starts_with($url, 'http://')) {
             return $url;
         }
 
-        if (strpos($url, '//') === 0) {
+        if (str_starts_with($url, '//')) {
             return 'https:' . $url;
         }
 
-        if (strpos($url, 'www.') === 0) {
+        if (str_starts_with($url, 'www.')) {
             return 'https://' . $url;
         }
 
-        if (strpos($url, '/') === 0) {
+        if (str_starts_with($url, '/')) {
             return 'https://www.uber.com' . $url;
         }
 

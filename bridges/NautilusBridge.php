@@ -194,7 +194,7 @@ class NautilusBridge extends FeedExpander
 
         foreach ($article_main->find('p') as $paragraph) {
             $text = trim(html_entity_decode($paragraph->plaintext, ENT_QUOTES | ENT_HTML5));
-            if (strpos($text, 'Subscribe to our free newsletter') !== false) {
+            if (str_contains($text, 'Subscribe to our free newsletter')) {
                 $paragraph->outertext = '';
             }
         }

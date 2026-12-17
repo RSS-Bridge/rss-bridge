@@ -66,7 +66,7 @@ class ShanaprojectBridge extends BridgeAbstract
             // Skip if https://static.shanaproject.com/no-art.jpg
             if (
                 $this->getInput('require_banner')
-                && strpos($this->extractAnimeBackgroundImage($anime), 'no-art') !== false
+                && str_contains($this->extractAnimeBackgroundImage($anime), 'no-art')
             ) {
                 continue;
             }

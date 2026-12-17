@@ -112,7 +112,7 @@ class CastorusBridge extends BridgeAbstract
             . '</p>';
 
             if (
-                substr($item['title'], 0, strlen($zip_filter)) !== $zip_filter
+                !str_starts_with($item['title'], $zip_filter)
             ) {
                 continue; // Skip this item
             }

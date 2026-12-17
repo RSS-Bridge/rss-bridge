@@ -169,7 +169,7 @@ class HeiseBridge extends FeedExpander
         $item['uri'] = explode('?', $item['uri'])[0];
 
         // ignore TechStage articles
-        if (strpos($item['uri'], 'https://www.heise.de') !== 0) {
+        if (!str_starts_with($item['uri'], 'https://www.heise.de')) {
             return $item;
         }
 

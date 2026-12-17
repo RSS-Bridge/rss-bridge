@@ -23,7 +23,7 @@ class CopieDoubleBridge extends BridgeAbstract
                 $pos = strpos($title, '<a');
                 $title = substr($title, 0, $pos);
                 $item['title'] = $title;
-            } elseif (strpos($element->innertext, '/images/suivant.gif') === false) {
+            } elseif (!str_contains($element->innertext, '/images/suivant.gif')) {
                 $a = $element->find('a', 0);
                 $item['uri'] = self::URI . $a->href;
                 $content = str_replace('src="/', 'src="/' . self::URI, $element->find('td', 0)->innertext);

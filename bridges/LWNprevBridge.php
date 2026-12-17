@@ -56,7 +56,7 @@ class LWNprevBridge extends BridgeAbstract
         $contents = explode('<b>Page editor</b>', $content);
 
         foreach ($contents as $content) {
-            if (strpos($content, '<html>') === false) {
+            if (!str_contains($content, '<html>')) {
                 $content = <<<EOD
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html><head><title>LWN</title></head><body>{$content}</body></html>
@@ -78,9 +78,9 @@ EOD;
                 );
             }
 
-            if (strpos($content, 'Cat1HL') === false) {
+            if (!str_contains($content, 'Cat1HL')) {
                 $items = $this->getFeatureContents($html);
-            } elseif (strpos($content, 'Cat3HL') === false) {
+            } elseif (!str_contains($content, 'Cat3HL')) {
                 $items = $this->getBriefItems($html);
             } else {
                 $items = $this->getAnnouncements($html);

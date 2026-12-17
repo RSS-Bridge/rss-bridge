@@ -88,7 +88,7 @@ class HumbleBundleBridge extends BridgeAbstract
 
     private function image($url): string
     {
-        if (!is_string($url) || strpos($url, 'https://') !== 0) {
+        if (!is_string($url) || !str_starts_with($url, 'https://')) {
             return '';
         }
         return '<img src="' . htmlspecialchars($url, ENT_QUOTES) . '" alt="">';

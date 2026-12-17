@@ -31,7 +31,7 @@ class HarvardBusinessReviewBridge extends BridgeAbstract
 
             try {
                 // Skip entries containing the text 'stream-ad-container'
-                if ($data->innertext !== null && strpos($data->innertext, 'stream-ad-container') !== false) {
+                if ($data->innertext !== null && str_contains($data->innertext, 'stream-ad-container')) {
                     continue;
                 }
 

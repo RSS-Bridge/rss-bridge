@@ -309,13 +309,13 @@ EOD;
 
     private function formatUrls($content, $url)
     {
-        if (substr(strval($url), 0, 1) == '/') {
+        if (str_starts_with(strval($url), '/')) {
             // fix relative URL
             $url = 'https://www.youtube.com' . $url;
-        } elseif (substr(strval($url), 0, 33) == 'https://www.youtube.com/redirect?') {
+        } elseif (str_starts_with(strval($url), 'https://www.youtube.com/redirect?')) {
             // extract actual URL from YouTube redirect
             parse_str(substr($url, 33), $params);
-            if (strpos(($params['q'] ?? ''), rtrim($content, '.')) === 0) {
+            if (str_starts_with(($params['q'] ?? ''), rtrim($content, '.'))) {
                 $url = $params['q'];
             }
         }

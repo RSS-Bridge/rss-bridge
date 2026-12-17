@@ -531,8 +531,8 @@ abstract class XPathAbstract extends BridgeAbstract
             return '';
         }
         if (
-            strpos($value, 'http://') === 0
-            || strpos($value, 'https://') === 0
+            str_starts_with($value, 'http://')
+            || str_starts_with($value, 'https://')
         ) {
             return $value;
         }

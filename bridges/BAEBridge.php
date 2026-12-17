@@ -51,9 +51,9 @@ class BAEBridge extends BridgeAbstract
             if (!empty($this->getInput('keyword'))) {
                 $keyword = $this->removeAccents(strtolower($this->getInput('keyword')));
                 $cleanTitle = $this->removeAccents(strtolower($item['title']));
-                if (strpos($cleanTitle, $keyword) === false) {
+                if (!str_contains($cleanTitle, $keyword)) {
                     $cleanContent = $this->removeAccents(strtolower($content));
-                    if (strpos($cleanContent, $keyword) === false) {
+                    if (!str_contains($cleanContent, $keyword)) {
                         continue;
                     }
                 }

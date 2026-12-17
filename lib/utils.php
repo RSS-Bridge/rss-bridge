@@ -203,9 +203,9 @@ function parse_mime_type($url)
         }
     }
 
-    if (strpos($url, '?') !== false) {
+    if (str_contains($url, '?')) {
         $url_temp = substr($url, 0, strpos($url, '?'));
-        if (strpos($url, '#') !== false) {
+        if (str_contains($url, '#')) {
             $anchor = substr($url, strpos($url, '#'));
             $url_temp .= $anchor;
         }

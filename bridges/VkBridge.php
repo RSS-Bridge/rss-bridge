@@ -103,7 +103,7 @@ class VkBridge extends BridgeAbstract
             defaultLinkTo($post, self::URI);
 
             $is_pinned_post = false;
-            if (strpos($post->getAttribute('class'), 'post_fixed') !== false) {
+            if (str_contains($post->getAttribute('class'), 'post_fixed')) {
                 $is_pinned_post = true;
             }
 
@@ -126,7 +126,7 @@ class VkBridge extends BridgeAbstract
                     $a = $post->find($sel, 0);
                     $innertext = $a->innertext;
                     $parsed_url = parse_url($a->getAttribute('href'));
-                    if (strpos($parsed_url['path'], '/away.php') !== 0) {
+                    if (!str_starts_with($parsed_url['path'], '/away.php')) {
                         continue;
                     }
                     parse_str($parsed_url['query'], $parsed_query);
@@ -150,7 +150,7 @@ class VkBridge extends BridgeAbstract
             // looking for article
             $article = $post->find('a.article_snippet', 0);
             if (is_object($article)) {
-                if (strpos($article->getAttribute('class'), 'article_snippet_mini') !== false) {
+                if (str_contains($article->getAttribute('class'), 'article_snippet_mini')) {
                     $article_title_selector = 'div.article_snippet_mini_title';
                     $article_author_selector = 'div.article_snippet_mini_info > .mem_link,
 						div.article_snippet_mini_info > .group_link';
@@ -268,9 +268,9 @@ class VkBridge extends BridgeAbstract
                 $hashtag_prefix = '/feed?section=search&q=%23';
                 $hashtag = null;
 
-                if ($href && substr($href, 0, strlen($hashtag_prefix)) === $hashtag_prefix) {
+                if ($href && str_starts_with($href, $hashtag_prefix)) {
                     $hashtag = urldecode(substr($href, strlen($hashtag_prefix)));
-                } elseif (substr($innertext, 0, 1) == '#') {
+                } elseif (str_starts_with($innertext, '#')) {
                     $hashtag = $innertext;
                 }
 
@@ -286,7 +286,7 @@ class VkBridge extends BridgeAbstract
                     continue;
                 }
 
-                if (strpos($parsed_url['path'], '/away.php') === 0) {
+                if (str_starts_with($parsed_url['path'], '/away.php')) {
                     parse_str($parsed_url['query'], $parsed_query);
                     $a->setAttribute('href', iconv(
                         'windows-1251',
@@ -444,7 +444,7 @@ class VkBridge extends BridgeAbstract
             if (!isset($data['temp'][$key][0])) {
                 continue;
             }
-            if (substr($data['temp'][$key][0], 0, 4) == 'http') {
+            if (str_starts_with($data['temp'][$key][0], 'http')) {
                 $base = '';
             } else {
                 $base = $data['temp']['base'];
@@ -483,9 +483,9 @@ class VkBridge extends BridgeAbstract
 
         $date = date_parse($strdate);
         if (!$date['year']) {
-            if (strstr($strdate, 'today') !== false) {
+            if (str_contains($strdate, 'today')) {
                 $strdate = date('d-m-Y') . ' ' . $strdate;
-            } elseif (strstr($strdate, 'yesterday ') !== false) {
+            } elseif (str_contains($strdate, 'yesterday ')) {
                 $time = time() - 60 * 60 * 24;
                 $strdate = date('d-m-Y', $time) . ' ' . $strdate;
             } elseif ($date['month'] && intval(date('m')) < $date['month']) {

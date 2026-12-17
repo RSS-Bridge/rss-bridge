@@ -260,8 +260,8 @@ EOL,
     {
         $uri ??= '';
         if (
-            strpos($uri, 'https%3A%2F%2F') === 0
-            || strpos($uri, 'http%3A%2F%2F') === 0
+            str_starts_with($uri, 'https%3A%2F%2F')
+            || str_starts_with($uri, 'http%3A%2F%2F')
         ) {
             $uri = urldecode($uri);
         }

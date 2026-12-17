@@ -122,7 +122,7 @@ class IvooxBridge extends BridgeAbstract
         // restore locale
 
         foreach ($originalLocales as $localeSetting) {
-            if (strpos($localeSetting, '=') !== false) {
+            if (str_contains($localeSetting, '=')) {
                 [$category, $locale] = explode('=', $localeSetting);
                 if (! defined($category)) {
                     continue;
