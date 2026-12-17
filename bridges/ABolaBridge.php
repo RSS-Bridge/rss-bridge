@@ -73,7 +73,7 @@ class ABolaBridge extends BridgeAbstract
         }
         $dom = defaultLinkTo($dom, $this->getURI());
         foreach ($dom->find('div.media') as $key => $article) {
-            //Get thumbnail
+            // Get thumbnail
             $image = $article->find('.media-img', 0)->style;
             $image = preg_replace('/background-image: url\(/i', '', $image);
             $image = substr_replace($image, '', -4);
@@ -85,7 +85,7 @@ class ABolaBridge extends BridgeAbstract
             $image = 'https://' . $image;
             $image = preg_replace('/ptimg/', 'pt/img', $image);
             $image = preg_replace('/\/\/bola/', 'www.abola', $image);
-            //Timestamp
+            // Timestamp
             $date = date('Y/m/d');
             if ($article->find("span#body_Todas1_rptNoticiasTodas_lblData_{$key}", 0) !== null) {
                 $date = $article->find("span#body_Todas1_rptNoticiasTodas_lblData_{$key}", 0)->plaintext;
@@ -100,7 +100,7 @@ class ABolaBridge extends BridgeAbstract
             $hour = $time[0];
             $minute = $time[1];
             $timestamp = mktime((int) $hour, (int) $minute, 0, (int) $month, (int) $day, (int) $year);
-            //Content
+            // Content
             $image = '<img src="' . $image . '" alt="' . $article->find('h4 span', 0)->plaintext . '" />';
             $description = '<p>' . $article->find('.media-texto > span', 0)->plaintext . '</p>';
             $content = $image . '</br>' . $description;

@@ -17,24 +17,24 @@ class TheDriveBridge extends FeedExpander
     {
         $item = parent::parseItem($feedItem);
 
-        //remove warzone articles
+        // remove warzone articles
         if (str_contains($item['uri'], 'the-war-zone')) {
             return null;
         }
 
-        //the first image in the article is an attachment for some reason
+        // the first image in the article is an attachment for some reason
         foreach ($item['enclosures'] as $attachment) {
             $item['content'] = '<img src="' . $attachment . '">' . $item['content'];
         }
         $item['enclosures'] = [];
 
-        //make youtube videos clickable
+        // make youtube videos clickable
         $html = str_get_html($item['content']);
 
         foreach ($html->find('div.lazied-youtube-frame') as $youtubeVideoDiv) {
             $videoID = $youtubeVideoDiv->getAttribute('data-video-id');
 
-            //place <a> around the <div>
+            // place <a> around the <div>
             $youtubeVideoDiv->outertext = handleYoutube($videoID);
         }
 

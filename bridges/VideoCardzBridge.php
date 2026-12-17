@@ -52,11 +52,11 @@ class VideoCardzBridge extends BridgeAbstract
 
         foreach ($dom->find('article') as $article) {
             $title = preg_replace('/\(PR\) /i', '', $article->find('h2', 0)->plaintext);
-            //Get thumbnail
+            // Get thumbnail
             $image = $article->style;
             $image = preg_replace('/background-image:url\(/i', '', $image);
             $image = substr_replace($image, '', -3);
-            //Get date and time of publishing
+            // Get date and time of publishing
             $datetime = date_parse($article->find('.main-index-article-datetitle-date > a', 0)->plaintext);
             $year = $datetime['year'];
             $month = $datetime['month'];

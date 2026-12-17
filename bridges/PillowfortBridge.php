@@ -59,7 +59,7 @@ class PillowfortBridge extends BridgeAbstract
         foreach ($posts as $post) {
             $item = $this->getItemFromPost($post);
 
-            //empty when 'noreblogs' is checked and current post is a reblog.
+            // empty when 'noreblogs' is checked and current post is a reblog.
             if ($item !== []) {
                 $this->items[] = $item;
             }
@@ -117,7 +117,7 @@ EOD;
         $dimensions = $this->getInput('image');
         $text = '';
 
-        //preg_replace used for images with spaces in the url
+        // preg_replace used for images with spaces in the url
 
         switch ($dimensions) {
             case 'None':
@@ -171,7 +171,7 @@ EOD;
      */
     protected function getItemFromPost(array $post): array
     {
-        //check if its a reblog.
+        // check if its a reblog.
         if ($post['original_post_id'] == null) {
             $embPost = false;
         } else {

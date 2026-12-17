@@ -62,7 +62,7 @@ class CarThrottleBridge extends BridgeAbstract
     {
         $categoryPage = getSimpleHTMLDOMCached(self::URI . $category);
 
-        //for each post
+        // for each post
         foreach ($categoryPage->find('div.cmg-card') as $post) {
             $item = [];
 
@@ -79,14 +79,14 @@ class CarThrottleBridge extends BridgeAbstract
             $articleImage = $articlePage->find('figure')[0];
             $article = $articlePage->find('div.first-column div.body')[0];
 
-            //remove ads
+            // remove ads
             foreach ($article->find('aside') as $ad) {
                 $ad->outertext = '';
             }
 
             $summary = $articlePage->find('div.summary')[0];
 
-            //these are supposed to be hidden
+            // these are supposed to be hidden
             foreach ($article->find('.visually-hidden') as $found) {
                 $found->outertext = '';
             }

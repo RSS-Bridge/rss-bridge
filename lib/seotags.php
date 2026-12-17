@@ -206,7 +206,7 @@ function html_find_seo_metadata($html): array
                                         }
                                     }
                                     if (!$json_navigate_ok) {
-                                        continue; //Desired path not found in JSON, skip this field
+                                        continue; // Desired path not found in JSON, skip this field
                                     }
                                     $field = $field[0];
                                     // At this point, $field = "name" and $json_root = {"name": "John Doe"}

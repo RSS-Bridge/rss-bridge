@@ -32,12 +32,12 @@ class PatreonBridge extends BridgeAbstract
                 'user',
                 'attachments',
                 'user_defined_tags',
-                //'campaign',
+                // 'campaign',
                 'poll.choices',
-                //'poll.current_user_responses.user',
-                //'poll.current_user_responses.choice',
-                //'poll.current_user_responses.poll',
-                //'access_rules.tier.null',
+                // 'poll.current_user_responses.user',
+                // 'poll.current_user_responses.choice',
+                // 'poll.current_user_responses.poll',
+                // 'access_rules.tier.null',
                 'images.null',
                 'audio.null',
                 // 'user.null',
@@ -48,39 +48,39 @@ class PatreonBridge extends BridgeAbstract
             ]),
             'fields' => [
                 'post' => implode(',', [
-                    //'change_visibility_at',
-                    //'comment_count',
+                    // 'change_visibility_at',
+                    // 'comment_count',
                     'content',
-                    //'current_user_can_delete',
-                    //'current_user_can_view',
-                    //'current_user_has_liked',
+                    // 'current_user_can_delete',
+                    // 'current_user_can_view',
+                    // 'current_user_has_liked',
                     'embed',
                     'image',
-                    //'is_paid',
-                    //'like_count',
-                    //'min_cents_pledged_to_view',
-                    //'patreon_url',
-                    //'patron_count',
-                    //'pledge_url',
+                    // 'is_paid',
+                    // 'like_count',
+                    // 'min_cents_pledged_to_view',
+                    // 'patreon_url',
+                    // 'patron_count',
+                    // 'pledge_url',
                     // 'post_file',
                     // 'post_metadata',
                     'post_type',
                     'published_at',
                     'teaser_text',
-                    //'thumbnail_url',
+                    // 'thumbnail_url',
                     'title',
-                    //'upgrade_url',
+                    // 'upgrade_url',
                     'url',
-                    //'was_posted_by_campaign_owner'
+                    // 'was_posted_by_campaign_owner'
                     // 'content_teaser_text',
                     // 'current_user_can_report',
                     'thumbnail',
                     // 'video_preview'
                 ]),
                 'user' => implode(',', [
-                    //'image_url',
+                    // 'image_url',
                     'full_name',
-                    //'url'
+                    // 'url'
                 ]),
                 'media' => implode(',', [
                     'id',
@@ -117,15 +117,15 @@ class PatreonBridge extends BridgeAbstract
             )->attributes;
             $item['author'] = $user->full_name;
 
-            //image, video, audio, link (featured post content)
+            // image, video, audio, link (featured post content)
             switch ($post->attributes->post_type) {
                 case 'audio_file':
-                    //check if download_url is null before assigning $audio
+                    // check if download_url is null before assigning $audio
                     $id = $post->relationships->audio->data->id ?? null;
                     if (isset($id)) {
                         $audio = $this->findInclude($posts, 'media', $id)->attributes ?? null;
                     }
-                    if (!isset($audio->download_url)) { //if not unlocked
+                    if (!isset($audio->download_url)) { // if not unlocked
                         $id = $post->relationships->audio_preview->data->id ?? null;
                         if (isset($id)) {
                             $audio = $this->findInclude($posts, 'media', $id)->attributes ?? null;
@@ -168,7 +168,7 @@ class PatreonBridge extends BridgeAbstract
                     break;
 
                 case 'link':
-                    //make it locked safe
+                    // make it locked safe
                     if (isset($post->attributes->embed)) {
                         $embed = $post->attributes->embed;
                         $thumbnail = $post->attributes->image->large_url ?? $post->attributes->image->thumb_url ?? $post->attributes->image->url;
@@ -181,7 +181,7 @@ class PatreonBridge extends BridgeAbstract
                     break;
             }
 
-            //content of the post
+            // content of the post
             if (isset($post->attributes->content)) {
                 $item['content'] .= $post->attributes->content;
             } elseif (isset($post->attributes->teaser_text)) {
@@ -193,7 +193,7 @@ class PatreonBridge extends BridgeAbstract
                 $item['content'] .= '</p>';
             }
 
-            //post tags
+            // post tags
             if (isset($post->relationships->user_defined_tags)) {
                 $item['categories'] = [];
                 foreach ($post->relationships->user_defined_tags->data as $tag) {
@@ -202,7 +202,7 @@ class PatreonBridge extends BridgeAbstract
                 }
             }
 
-            //poll
+            // poll
             if (isset($post->relationships->poll->data)) {
                 $poll = $this->findInclude($posts, 'poll', $post->relationships->poll->data->id);
                 $item['content'] .= "<p><table><tr><th><b>Poll: {$poll->attributes->question_text}</b></th></tr>";
@@ -216,7 +216,7 @@ class PatreonBridge extends BridgeAbstract
                 $item['content'] .= '</table></p>';
             }
 
-            //post attachments
+            // post attachments
             if (
                 isset($post->relationships->attachments->data) &&
                 count($post->relationships->attachments->data) > 0

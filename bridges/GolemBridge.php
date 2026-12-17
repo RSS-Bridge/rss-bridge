@@ -151,7 +151,7 @@ class GolemBridge extends FeedExpander
             }
         }
 
-        //built golem videos
+        // built golem videos
         foreach ($article->find('.gvideofig') as &$embedcontent) {
             if (preg_match('/gvideo_(.*)/', $embedcontent->id, $videoid)) {
                 $embedcontent->innertext .= <<<EOT

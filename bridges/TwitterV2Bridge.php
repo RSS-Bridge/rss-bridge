@@ -184,7 +184,7 @@ EOD
         // Try to get all tweets
         switch ($this->queriedContext) {
             case 'By username':
-                //Get id from username
+                // Get id from username
                 $params = [
                 'user.fields'   => 'pinned_tweet_id,profile_image_url',
                 ];

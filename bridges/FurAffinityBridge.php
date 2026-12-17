@@ -993,8 +993,8 @@ class FurAffinityBridge extends BridgeAbstract
 
     private function isHiddenSubmission($html): bool
     {
-        //Disabled accounts prevents their userpage, gallery, favorites and journals from being viewed.
-        //Submissions can require maturity limit or logged-in account.
+        // Disabled accounts prevents their userpage, gallery, favorites and journals from being viewed.
+        // Submissions can require maturity limit or logged-in account.
         $system_message = $html->find('.section-body.alignleft', 0);
         $system_message = $system_message ? $system_message->plaintext : '';
 

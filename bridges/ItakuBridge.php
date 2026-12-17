@@ -295,7 +295,7 @@ class ItakuBridge extends BridgeAbstract
             foreach ($data['results'] as $record) {
                 switch ($record['content_type']) {
                     case 'reshare':
-                        //get type of reshare and its id
+                        // get type of reshare and its id
                         $id = $record['content_object']['content_object']['id'];
                         switch ($record['content_object']['content_type']) {
                             case 'galleryimage':
@@ -463,14 +463,14 @@ class ItakuBridge extends BridgeAbstract
     private function getPost($id, ?array $metadata = null): array
     {
         if (isset($metadata) && count($metadata['gallery_images']) < $metadata['num_images']) {
-            $metadata = null; //force re-fetch of metadata
+            $metadata = null; // force re-fetch of metadata
         }
         $uri = self::URI . '/posts/' . $id;
         $url = self::URI . '/api/posts/' . $id . '/?format=json';
         $data = $metadata ?? $this->getData($url, true, true);
 
         $content_str = nl2br($data['content']);
-        $content = "<p>{$content_str}</p><br/>"; //TODO: Add link and itaku user mention detection and convert into links.
+        $content = "<p>{$content_str}</p><br/>"; // TODO: Add link and itaku user mention detection and convert into links.
 
         if (array_key_exists('tags', $data) && count($data['tags']) > 0) {
             $tag_types = [
@@ -544,7 +544,7 @@ class ItakuBridge extends BridgeAbstract
 
         $content_str = nl2br($data['description']);
         $content = "<p>{$content_str}</p><br>";
-        //TODO: Add link and itaku user mention detection and convert into links.
+        // TODO: Add link and itaku user mention detection and convert into links.
 
         if (array_key_exists('tags', $data) && count($data['tags']) > 0) {
             // $content .= "🏷 Tag(s): ";
@@ -610,14 +610,14 @@ class ItakuBridge extends BridgeAbstract
     /**
      * @return array<string, mixed>
      */
-    private function getImage($id /* array $metadata = null */): array //$metadata disabled due to no essential information available in ./api/feed/ or ./api/galleries/images/ results.
+    private function getImage($id /* array $metadata = null */): array // $metadata disabled due to no essential information available in ./api/feed/ or ./api/galleries/images/ results.
     {
         $uri = self::URI . '/images/' . $id;
         $url = self::URI . '/api/galleries/images/' . $id . '/?format=json';
         $data = /* $metadata ?? */ $this->getData($url, true, true);
 
         $content_str = nl2br($data['description']);
-        $content = "<p>{$content_str}</p><br/>"; //TODO: Add link and itaku user mention detection and convert into links.
+        $content = "<p>{$content_str}</p><br/>"; // TODO: Add link and itaku user mention detection and convert into links.
 
         if (array_key_exists('tags', $data) && count($data['tags']) > 0) {
             // $content .= "🏷 Tag(s): ";
@@ -681,7 +681,7 @@ class ItakuBridge extends BridgeAbstract
 
     private function getData(string $url, bool $cache = false, bool $getJSON = false, array $httpHeaders = [], array $curlOptions = [])
     {
-        if ($getJSON) { //get JSON object
+        if ($getJSON) { // get JSON object
             if ($cache) {
                 $data = $this->loadCacheValue($url);
                 if (!$data) {
@@ -692,7 +692,7 @@ class ItakuBridge extends BridgeAbstract
                 $data = getContents($url, $httpHeaders, $curlOptions);
             }
             return json_decode($data, true);
-        } //get simpleHTMLDOM object
+        } // get simpleHTMLDOM object
         if ($cache) {
             $html = getSimpleHTMLDOMCached($url, 86400); // 24 hours
         } else {

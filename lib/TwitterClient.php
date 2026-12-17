@@ -22,8 +22,8 @@ class TwitterClient
         $this->authorization = 'AAAAAAAAAAAAAAAAAAAAAGHtAgAAAAAA%2Bx7ILXNILCqkSGIzy6faIHZ9s3Q%3DQy97w6SIrzE7lQwPJEYQBsArEE2fC25caFwRBvAGi456G09vGR';
         $this->tw_consumer_key = '3nVuSoBZnx6U4vzUxf5w';
         $this->tw_consumer_secret = 'Bcs59EFbbsdF6Sl9Ng71smgStWEGwXXKSjYvPVt7qys';
-        $this->oauth_token = ''; //Fill here
-        $this->oauth_token_secret = ''; //Fill here
+        $this->oauth_token = ''; // Fill here
+        $this->oauth_token_secret = ''; // Fill here
     }
 
     private function getOauthAuthorization(

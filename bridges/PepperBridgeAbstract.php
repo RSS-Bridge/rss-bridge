@@ -410,7 +410,7 @@ HEREDOC;
     {
         // Get thread Image JSON content
         $content = Json::decode($deal->find('div[class=js-vue3]', 0)->getAttribute('data-vue3'));
-        //return '<img src="' . $content['props']['threadImageUrl'] . '"/>';
+        // return '<img src="' . $content['props']['threadImageUrl'] . '"/>';
         return '<img src="' . $this->i8n('image-host') . $content['props']['thread']['mainImage']['path'] . '/'
             . $content['props']['thread']['mainImage']['name'] . '/re/202x202/qt/70/'
             . $content['props']['thread']['mainImage']['uid'] . '"/>';

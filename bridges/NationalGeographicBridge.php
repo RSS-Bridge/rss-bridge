@@ -7,7 +7,7 @@ class NationalGeographicBridge extends BridgeAbstract
     const PARAMETER_FULL_ARTICLE = 'full';
     const TOPIC_MAGAZINE = 'Magazine';
     const TOPIC_LATEST_STORIES = 'Latest Stories';
-    const CACHE_TIMEOUT = 900; //15 min
+    const CACHE_TIMEOUT = 900; // 15 min
 
     const NAME = 'National Geographic';
     const URI = 'https://www.nationalgeographic.com/';

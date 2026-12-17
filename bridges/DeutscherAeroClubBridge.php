@@ -13,10 +13,10 @@ class DeutscherAeroClubBridge extends XPathAbstract
     const XPATH_EXPRESSION_ITEM_TITLE = './/span[@itemprop="headline"]';
     const XPATH_EXPRESSION_ITEM_CONTENT = './/div[@itemprop="description"]/p';
     const XPATH_EXPRESSION_ITEM_URI = './/div[@class="news-header"]//a/@href';
-    //const XPATH_EXPRESSION_ITEM_AUTHOR = './/';
+    // const XPATH_EXPRESSION_ITEM_AUTHOR = './/';
     const XPATH_EXPRESSION_ITEM_TIMESTAMP = './/time/@datetime';
     const XPATH_EXPRESSION_ITEM_ENCLOSURES = './/img/@src';
-    //const XPATH_EXPRESSION_ITEM_CATEGORIES = './/';
+    // const XPATH_EXPRESSION_ITEM_CATEGORIES = './/';
 
     protected function formatItemTimestamp($value): int
     {

@@ -422,7 +422,7 @@ abstract class XPathAbstract extends BridgeAbstract
                     continue;
                 }
 
-                //can be a string or DOMNodeList, depending on the expression result
+                // can be a string or DOMNodeList, depending on the expression result
                 $typedResult = @$xpath->evaluate($expression, $entry);
                 if (
                     $typedResult === false || ($typedResult instanceof \DOMNodeList && count($typedResult) === 0)

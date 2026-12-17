@@ -5,7 +5,7 @@ declare(strict_types=1);
 class GoComicsBridge extends BridgeAbstract
 {
     const MAINTAINER = 'TReKiE';
-    //const MAINTAINER = 'sky';
+    // const MAINTAINER = 'sky';
     const NAME = 'GoComics Unofficial RSS';
     const URI = 'https://www.gocomics.com/';
     const CACHE_TIMEOUT = 21600; // 6h

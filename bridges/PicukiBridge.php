@@ -71,7 +71,7 @@ class PicukiBridge extends BridgeAbstract
                 $sourceUrl = 'https://instagram.com/p/' . $matches[1];
             }
 
-            //$author = trim($element->find('.single-photo-nickname', 0)->plaintext);
+            // $author = trim($element->find('.single-photo-nickname', 0)->plaintext);
 
             $date = date_create();
             $relativeDate = str_replace(' ago', '', $element->find('.time', 0)->plaintext);
@@ -91,7 +91,7 @@ class PicukiBridge extends BridgeAbstract
 
             $this->items[] = [
                 'uri'        => $url,
-                /*'author'     => $author,*/
+                /* 'author'     => $author, */
                 'timestamp'  => date_format($date, 'r'),
                 'title'      => strlen($description) > 60 ? mb_substr($description, 0, 57) . '...' : $description,
                 'thumbnail'  => $imageUrl,

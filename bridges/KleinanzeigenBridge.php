@@ -227,7 +227,7 @@ class KleinanzeigenBridge extends BridgeAbstract
         }
 
         if ($element->find('img', 0)) {
-            //enhance img quality. Cannot use convertLazyLoading() here due to non-standard URI suffix in srcset.
+            // enhance img quality. Cannot use convertLazyLoading() here due to non-standard URI suffix in srcset.
             $item['enclosures'] = [preg_replace('/rule=\$_\d+\.AUTO/i', 'rule=$_57.AUTO', $element->find('img', 0)->getAttribute('src')) . '#.image'];
         };
 

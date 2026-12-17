@@ -50,7 +50,7 @@ class DarkReadingBridge extends FeedExpander
     {
         $article = getSimpleHTMLDOMCached($item['uri']);
         $item['content'] = $this->extractArticleContent($article);
-        $item['enclosures'] = []; //remove author profile picture
+        $item['enclosures'] = []; // remove author profile picture
         $image = $article->find('meta[property="og:image"]', 0);
         if (is_object($image)) {
             $image = $image->content;

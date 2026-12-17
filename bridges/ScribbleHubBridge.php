@@ -65,14 +65,14 @@ class ScribbleHubBridge extends FeedExpander
             throw $e;
         }
 
-        //Retrieve full description from page contents
+        // Retrieve full description from page contents
         $item['content'] = $dom->find('#chp_raw', 0);
 
-        //Retrieve image for thumbnail
+        // Retrieve image for thumbnail
         $item_image = $dom->find('.s_novel_img > img', 0)->src;
         $item['enclosures'] = [$item_image];
 
-        //Restore lost categories
+        // Restore lost categories
         $item_story = html_entity_decode($dom->find('.chp_byauthor > a', 0)->innertext);
         $item_sid = $dom->find('#mysid', 0)->value;
         $item['categories'] = [$item_story, $item_sid];

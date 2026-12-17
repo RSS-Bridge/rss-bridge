@@ -103,7 +103,7 @@ class I4wifiBridge extends BridgeAbstract
         return $images;
     }
 
-    #region Articles
+    # region Articles
 
     /**
      * Collects uri, timestamp, title, content and images in the news articles from the HTML and transforms to rss.
@@ -274,5 +274,5 @@ class I4wifiBridge extends BridgeAbstract
         return null;
     }
 
-    #endregion
+    # endregion
 }

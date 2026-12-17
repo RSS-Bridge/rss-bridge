@@ -16,7 +16,7 @@ class LeMondeInformatiqueBridge extends FeedExpander
     {
         $article_html = getSimpleHTMLDOMCached($item['uri']);
 
-        //Deduce thumbnail URL from article image URL
+        // Deduce thumbnail URL from article image URL
         $item['enclosures'] = [
             str_replace(
                 '/grande/',
@@ -25,7 +25,7 @@ class LeMondeInformatiqueBridge extends FeedExpander
             ),
         ];
 
-        //No response header sets the encoding, explicit conversion is needed or subsequent xml_encode() will fail
+        // No response header sets the encoding, explicit conversion is needed or subsequent xml_encode() will fail
         $content_node = $article_html->find('div.col-primary, div.col-sm-9', 0);
         $item['content'] = $this->cleanArticle($content_node->innertext);
         $item['author'] = $article_html->find('div.author-infos', 0)->find('b', 0)->plaintext;

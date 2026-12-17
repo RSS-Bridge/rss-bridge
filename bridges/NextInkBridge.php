@@ -129,7 +129,7 @@ class NextInkBridge extends FeedExpander
                 $element_present = is_object($html->find($selector, 0));
                 $element_wanted = ($param_val === 2);
                 if ($element_present !== $element_wanted) {
-                    return null; //Filter article
+                    return null; // Filter article
                 }
             }
         }

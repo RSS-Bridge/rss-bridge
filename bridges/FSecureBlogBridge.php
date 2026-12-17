@@ -68,7 +68,7 @@ class FSecureBlogBridge extends BridgeAbstract
     {
         $url = $this->getURI() . "/category/{$category}/";
         while ($url) {
-            //Limit total amount of requests
+            // Limit total amount of requests
             if (count($this->items) >= 20) {
                 break;
             }

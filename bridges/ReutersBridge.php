@@ -224,8 +224,8 @@ class ReutersBridge extends BridgeAbstract
                 $author = $content_detail['author'];
                 $images = $content_detail['images'];
                 $category = $content_detail['category'];
-                //$content = "$description  $images";
-                //$timestamp = $content_detail['published_at'];
+                // $content = "$description  $images";
+                // $timestamp = $content_detail['published_at'];
             }
 
             $this->addStories($title, $content, $timestamp, $author, $url, $category);
@@ -448,7 +448,7 @@ class ReutersBridge extends BridgeAbstract
         $author = '';
         $counter = 0;
         foreach ($authors as $data) {
-            //Formatting author's name.
+            // Formatting author's name.
             $name = $data['name'];
             $counter++;
             if ($counter === count($authors)) {

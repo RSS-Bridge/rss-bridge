@@ -19,7 +19,7 @@ class MozillaSecurityBridge extends BridgeAbstract
         $articles = $html->find('div[id="main-content"] h2');
 
         foreach ($articles as $element) {
-            //Limit total amount of requests
+            // Limit total amount of requests
             if (count($this->items) >= 20) {
                 break;
             }

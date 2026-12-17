@@ -17,11 +17,11 @@ class BinanceBridge extends BridgeAbstract
             $item = [];
             $item['title'] = $post->title;
             // Url slug not in json
-            //$item['uri'] = $uri;
+            // $item['uri'] = $uri;
             $item['timestamp'] = $post->postTimeUTC / 1000;
             $item['author'] = 'Binance';
             $item['content'] = $post->brief;
-            //$item['categories'] = $category;
+            // $item['categories'] = $category;
             $item['uid'] = $post->idStr;
             $this->items[] = $item;
         }

@@ -153,9 +153,9 @@ final class FeedParser
             'content'       => '',
             'timestamp'     => '',
             'author'        => '',
-            //'uid'           => null,
+            // 'uid'           => null,
             'categories'    => [],
-            //'enclosures'    => [],
+            // 'enclosures'    => [],
         ];
 
         foreach ($feedItem as $k => $v) {
@@ -241,9 +241,9 @@ final class FeedParser
             'content'       => '',
             'timestamp'     => '',
             'author'        => '',
-            //'uid'           => null,
+            // 'uid'           => null,
             'categories'    => [],
-            //'enclosures'    => [],
+            // 'enclosures'    => [],
         ];
         if (isset($feedItem->link)) {
             // todo: trim uri

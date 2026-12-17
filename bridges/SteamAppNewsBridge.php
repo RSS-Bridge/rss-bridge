@@ -79,7 +79,7 @@ class SteamAppNewsBridge extends BridgeAbstract
 
     private function replaceBBcodes($text): ?string
     {
-        //$text = strip_tags($text);
+        // $text = strip_tags($text);
         $text = nl2br($text);
         // BBcode array, all list available: https://steamcommunity.com/comment/ForumTopic/formattinghelp
         $find = [
