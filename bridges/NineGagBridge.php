@@ -166,7 +166,7 @@ class NineGagBridge extends BridgeAbstract
                     break;
             }
 
-            if (!$AvoidElement) {
+            if (! $AvoidElement) {
                 $item['uri'] = preg_replace('/^http:/i', 'https:', $post['url']);
                 $item['title'] = $post['title'];
                 $item['content'] = self::getContent($post);
@@ -190,7 +190,7 @@ class NineGagBridge extends BridgeAbstract
                 $name = sprintf('%s [%s]', $name, $this->getKey('t'));
             }
         }
-        if (!empty($name)) {
+        if (! empty($name)) {
             return $name;
         }
 

@@ -104,7 +104,7 @@ class KleinanzeigenBridge extends BridgeAbstract
                     $this->addItem($element);
                     $foundItem = true;
                 }
-                if (!$foundItem) {
+                if (! $foundItem) {
                     break;
                 }
             }
@@ -128,7 +128,7 @@ class KleinanzeigenBridge extends BridgeAbstract
 
                 $html = getSimpleHTMLDOM($searchUrl);
 
-                if (!$this->collectSearchPage($html, $page)) {
+                if (! $this->collectSearchPage($html, $page)) {
                     break;
                 }
             }
@@ -139,7 +139,7 @@ class KleinanzeigenBridge extends BridgeAbstract
     {
         $currentPage = $html->find('.pagination-current, #pagination-container .cursor-default', 0);
         // A single page of results has no pagination controls.
-        if (($currentPage && trim($currentPage->plaintext) != $page) || (!$currentPage && $page > 1)) {
+        if (($currentPage && trim($currentPage->plaintext) != $page) || (! $currentPage && $page > 1)) {
             return false;
         }
 

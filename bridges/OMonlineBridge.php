@@ -95,7 +95,7 @@ class OMonlineBridge extends BridgeAbstract
             $img = $teaser->find('a.article__teaser__image figure img', 0);
             if ($img !== null) {
                 $src = trim($img->getAttribute('src') ?? '');
-                if ($src !== '' && !str_contains($src, '/static/image/icons/')) {
+                if ($src !== '' && ! str_contains($src, '/static/image/icons/')) {
                     $alt = htmlspecialchars($img->getAttribute('alt') ?? '', ENT_QUOTES);
                     $content = sprintf('<p><img src="%s" alt="%s"></p>', $src, $alt);
                 }

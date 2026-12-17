@@ -38,7 +38,7 @@ class VkBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('u'))) {
+        if (! is_null($this->getInput('u'))) {
             return static::URI . urlencode($this->getInput('u'));
         }
 
@@ -126,7 +126,7 @@ class VkBridge extends BridgeAbstract
                     $a = $post->find($sel, 0);
                     $innertext = $a->innertext;
                     $parsed_url = parse_url($a->getAttribute('href'));
-                    if (!str_starts_with($parsed_url['path'], '/away.php')) {
+                    if (! str_starts_with($parsed_url['path'], '/away.php')) {
                         continue;
                     }
                     parse_str($parsed_url['query'], $parsed_query);
@@ -325,7 +325,7 @@ class VkBridge extends BridgeAbstract
 
             foreach ($post->find('.SecondaryAttachment') as $sa) {
                 $sa_href = $sa->getAttribute('href');
-                if (!$sa_href) {
+                if (! $sa_href) {
                     $sa_href = '';
                 }
                 $sa_task_click = $sa->getAttribute('data-task-click');
@@ -364,7 +364,7 @@ class VkBridge extends BridgeAbstract
             $item = [];
             $content = strip_tags(backgroundToImg($post->find('div.wall_text', 0)->innertext), '<a><br><img>');
             $content .= $content_suffix;
-            if (!$content) {
+            if (! $content) {
                 $content = '(empty post)';
             }
             $content = str_get_html($content);
@@ -411,7 +411,7 @@ class VkBridge extends BridgeAbstract
             }
         }
 
-        if (!is_null($pinned_post_item)) {
+        if (! is_null($pinned_post_item)) {
             if (count($this->items) === 0) {
                 $this->items[] = $pinned_post_item;
             } elseif ($last_post_id < $pinned_post_item['post_id']) {
@@ -438,10 +438,10 @@ class VkBridge extends BridgeAbstract
         $thumb = $data['temp']['base'] . $data['temp']['x_'][0];
         $original = '';
         foreach (['y_', 'z_', 'w_'] as $key) {
-            if (!isset($data['temp'][$key])) {
+            if (! isset($data['temp'][$key])) {
                 continue;
             }
-            if (!isset($data['temp'][$key][0])) {
+            if (! isset($data['temp'][$key][0])) {
                 continue;
             }
             if (str_starts_with($data['temp'][$key][0], 'http')) {
@@ -476,13 +476,13 @@ class VkBridge extends BridgeAbstract
             return $accurateDateElement->getAttribute('time');
         }
         $strdate = $post->find('time.PostHeaderSubtitle__item', 0)->plaintext ?? null;
-        if (!$strdate) {
+        if (! $strdate) {
             return 0;
         }
         $strdate = preg_replace('/[\x00-\x1F\x7F-\xFF]/', ' ', $strdate);
 
         $date = date_parse($strdate);
-        if (!$date['year']) {
+        if (! $date['year']) {
             if (str_contains($strdate, 'today')) {
                 $strdate = date('d-m-Y') . ' ' . $strdate;
             } elseif (str_contains($strdate, 'yesterday ')) {
@@ -525,7 +525,7 @@ class VkBridge extends BridgeAbstract
                 throwRateLimitException();
             }
 
-            if (!preg_match('#^https?://vk.com/#', $uri)) {
+            if (! preg_match('#^https?://vk.com/#', $uri)) {
                 throwServerException('Unexpected redirect location: ' . $uri);
             }
 
@@ -538,7 +538,7 @@ class VkBridge extends BridgeAbstract
 
     protected function appendVideo($video_title, $video_link, $previewImg, &$content_suffix): void
     {
-        if (!$video_title) {
+        if (! $video_title) {
             $video_title = '(empty)';
         }
 

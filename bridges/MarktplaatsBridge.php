@@ -119,24 +119,24 @@ class MarktplaatsBridge extends BridgeAbstract
     {
         $query = '';
         $excludeGlobal = false;
-        if (!is_null($this->getInput('z')) && !is_null($this->getInput('d'))) {
+        if (! is_null($this->getInput('z')) && ! is_null($this->getInput('d'))) {
             $query = '&postcode=' . $this->getInput('z') . '&distanceMeters=' . $this->getInput('d');
         }
-        if (!is_null($this->getInput('f'))) {
+        if (! is_null($this->getInput('f'))) {
             $query .= '&PriceCentsFrom=' . $this->getInput('f');
         }
-        if (!is_null($this->getInput('t'))) {
+        if (! is_null($this->getInput('t'))) {
             $query .= '&PriceCentsTo=' . $this->getInput('t');
         }
-        if (!is_null($this->getInput('s'))) {
-            if (!$this->getInput('s')) {
+        if (! is_null($this->getInput('s'))) {
+            if (! $this->getInput('s')) {
                 $excludeGlobal = true;
             }
         }
-        if (!empty($this->getInput('c'))) {
+        if (! empty($this->getInput('c'))) {
             $query .= '&l1CategoryId=' . $this->getInput('c');
         }
-        if (!is_null($this->getInput('sc'))) {
+        if (! is_null($this->getInput('sc'))) {
             $query .= '&l2CategoryId=' . $this->getInput('sc');
         }
         $url = 'https://www.marktplaats.nl/lrp/api/search?query=' . urlencode($this->getInput('q')) . $query;
@@ -144,7 +144,7 @@ class MarktplaatsBridge extends BridgeAbstract
         $jsonObj = Json::decode($jsonString, false);
 
         foreach ($jsonObj->listings as $listing) {
-            if (!$excludeGlobal || $listing->location->distanceMeters >= 0) {
+            if (! $excludeGlobal || $listing->location->distanceMeters >= 0) {
                 $item = [];
                 $item['uri'] = 'https://marktplaats.nl' . $listing->vipUrl;
                 $item['title'] = $listing->title;
@@ -153,7 +153,7 @@ class MarktplaatsBridge extends BridgeAbstract
                 $item['content'] = $listing->description;
                 $item['categories'] = $listing->verticals;
                 $item['uid'] = $listing->itemId;
-                if (!is_null($this->getInput('i')) && !empty($listing->imageUrls)) {
+                if (! is_null($this->getInput('i')) && ! empty($listing->imageUrls)) {
                     $item['enclosures'] = $listing->imageUrls;
                     if (is_array($listing->imageUrls)) {
                         foreach ($listing->imageUrls as $imgurl) {
@@ -163,17 +163,17 @@ class MarktplaatsBridge extends BridgeAbstract
                         $item['content'] .= "<br>\n<img alt='' src='https:" . $listing->imageUrls . "' />";
                     }
                 }
-                if (!is_null($this->getInput('r'))) {
+                if (! is_null($this->getInput('r'))) {
                     if ($this->getInput('r')) {
                         $item['content'] .= "<br />\n<br />\n<br />\n<pre>" . Json::encode($listing) . "</pre><br />$url";
                     }
                 }
                 $item['content'] .= "<br>\n<br>\nPrice: " . $listing->priceInfo->priceCents / 100;
                 $item['content'] .= '&nbsp;&nbsp;(' . $listing->priceInfo->priceType . ')';
-                if (!empty($listing->location->cityName)) {
+                if (! empty($listing->location->cityName)) {
                     $item['content'] .= "<br><br>\n" . $listing->location->cityName;
                 }
-                if (!is_null($this->getInput('r'))) {
+                if (! is_null($this->getInput('r'))) {
                     if ($this->getInput('r')) {
                         $item['content'] .= "<br />\n<br />\n<br />\n<pre>" . Json::encode($listing) . "</pre>\n";
                     }
@@ -185,7 +185,7 @@ class MarktplaatsBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('q'))) {
+        if (! is_null($this->getInput('q'))) {
             return $this->getInput('q') . ' - Marktplaats';
         }
         return parent::getName();

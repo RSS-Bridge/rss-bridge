@@ -31,7 +31,7 @@ class PanneauPocketBridge extends BridgeAbstract
         $citySlug = $this->getInput('city');
         $cityUrl = self::URI . '/ville/' . $citySlug;
 
-        if (!filter_var($cityUrl, FILTER_VALIDATE_URL)) {
+        if (! filter_var($cityUrl, FILTER_VALIDATE_URL)) {
             throwServerException('Invalid city slug: ' . $citySlug);
         }
 
@@ -40,7 +40,7 @@ class PanneauPocketBridge extends BridgeAbstract
         $this->cityName = $this->extractCityName($dom);
 
         $notices = $dom->find('div.sign-carousel--item');
-        if (!is_array($notices)) {
+        if (! is_array($notices)) {
             throwServerException('Invalid or empty content');
         }
 
@@ -48,7 +48,7 @@ class PanneauPocketBridge extends BridgeAbstract
             $a = $notice->find('button.dropdown-item', 0);
             $url = $a->href ?? '';
 
-            if (empty($url) || !filter_var($url, FILTER_VALIDATE_URL)) {
+            if (empty($url) || ! filter_var($url, FILTER_VALIDATE_URL)) {
                 continue;
             }
 
@@ -69,7 +69,7 @@ class PanneauPocketBridge extends BridgeAbstract
     private function extractCityName(\simple_html_dom $dom): string
     {
         $city = $dom->find('.sign-preview__title .infos .city', 0);
-        if (!$city) {
+        if (! $city) {
             return '';
         }
 
@@ -93,13 +93,13 @@ class PanneauPocketBridge extends BridgeAbstract
     {
         $text = trim($text);
 
-        if (!preg_match('~(\d{2})/(\d{2})/(\d{4})$~', $text, $match)) {
+        if (! preg_match('~(\d{2})/(\d{2})/(\d{4})$~', $text, $match)) {
             return '';
         }
 
         [, $day, $month, $year] = $match;
 
-        if (!checkdate((int)$month, (int)$day, (int)$year)) {
+        if (! checkdate((int)$month, (int)$day, (int)$year)) {
             return '';
         }
 

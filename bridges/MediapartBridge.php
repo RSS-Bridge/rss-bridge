@@ -44,7 +44,7 @@ class MediapartBridge extends FeedExpander
 
             // If a session cookie is defined, get the full article
             $mpsessid = $this->getInput('mpsessid');
-            if (!empty($mpsessid)) {
+            if (! empty($mpsessid)) {
                 // Set the session cookie
                 $opt = [];
                 $opt[CURLOPT_COOKIE] = 'MPSESSID=' . $mpsessid;

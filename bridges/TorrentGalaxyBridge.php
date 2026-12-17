@@ -97,7 +97,7 @@ HTML;
 
     public function getName()
     {
-        if (!is_null($this->getInput('search'))) {
+        if (! is_null($this->getInput('search'))) {
             return $this->getInput('search') . ' : ' . self::NAME;
         }
         return parent::getName();
@@ -105,7 +105,7 @@ HTML;
 
     public function getURI()
     {
-        if (!is_null($this->getInput('search'))) {
+        if (! is_null($this->getInput('search'))) {
             return self::URI
                 . '/torrents.php?search=' . urlencode($this->getInput('search'))
                 . '&lang=' . $this->getInput('lang');
@@ -115,7 +115,7 @@ HTML;
 
     public function getDescription()
     {
-        if (!is_null($this->getInput('search'))) {
+        if (! is_null($this->getInput('search'))) {
             return 'Latest torrents for "' . $this->getInput('search') . '"';
         }
         return parent::getDescription();
@@ -123,7 +123,7 @@ HTML;
 
     public function getIcon()
     {
-        if (!is_null($this->getInput('search'))) {
+        if (! is_null($this->getInput('search'))) {
             return self::URI . '/common/favicon/favicon.ico';
         }
         return parent::getIcon();

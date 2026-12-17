@@ -76,7 +76,7 @@ final class BridgeFactory
         if (preg_match('/(.+)(?:\.php)/', $name, $matches)) {
             $name = $matches[1];
         }
-        if (!preg_match('/(Bridge)$/i', $name)) {
+        if (! preg_match('/(Bridge)$/i', $name)) {
             $name = sprintf('%sBridge', $name);
         }
         return $name;

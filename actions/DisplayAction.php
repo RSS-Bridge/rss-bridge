@@ -15,18 +15,18 @@ class DisplayAction implements ActionInterface
         $format = $request->get('format');
         $noproxy = $request->get('_noproxy');
 
-        if (!$bridgeName) {
+        if (! $bridgeName) {
             return new Response(render(__DIR__ . '/../templates/error.html.php', ['message' => 'Missing bridge name parameter']), 400);
         }
         $bridgeClassName = $this->bridgeFactory->createBridgeClassName($bridgeName);
-        if (!$bridgeClassName) {
+        if (! $bridgeClassName) {
             return new Response(render(__DIR__ . '/../templates/error.html.php', ['message' => 'Bridge not found']), 404);
         }
 
-        if (!$format) {
+        if (! $format) {
             return new Response(render(__DIR__ . '/../templates/error.html.php', ['message' => 'You must specify a format']), 400);
         }
-        if (!$this->bridgeFactory->isEnabled($bridgeClassName)) {
+        if (! $this->bridgeFactory->isEnabled($bridgeClassName)) {
             return new Response(render(__DIR__ . '/../templates/error.html.php', ['message' => 'This bridge is not whitelisted']), 400);
         }
 

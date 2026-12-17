@@ -19,7 +19,7 @@ class TinyLetterBridge extends BridgeAbstract
     public function getName()
     {
         $username = $this->getInput('username');
-        if (!is_null($username)) {
+        if (! is_null($username)) {
             return static::NAME . ' | ' . $username;
         }
 
@@ -29,7 +29,7 @@ class TinyLetterBridge extends BridgeAbstract
     public function getURI()
     {
         $username = $this->getInput('username');
-        if (!is_null($username)) {
+        if (! is_null($username)) {
             return static::URI . urlencode($username);
         }
 

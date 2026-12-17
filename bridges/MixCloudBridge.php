@@ -19,7 +19,7 @@ class MixCloudBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('u'))) {
+        if (! is_null($this->getInput('u'))) {
             return 'MixCloud - ' . $this->getInput('u');
         }
 

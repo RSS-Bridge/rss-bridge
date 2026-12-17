@@ -36,7 +36,7 @@ class RumbleBridge extends BridgeAbstract
         $type = $this->getInput('type');
         $url = self::getURI();
 
-        if (!preg_match('#^[\w\-_.@]+$#', $account) || strlen($account) > 64) {
+        if (! preg_match('#^[\w\-_.@]+$#', $account) || strlen($account) > 64) {
             throw new \Exception('Invalid target account.');
         }
 

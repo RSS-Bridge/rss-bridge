@@ -164,7 +164,7 @@ class PikabuBridge extends BridgeAbstract
 
     public function detectParameters($url): ?array
     {
-        if (!in_array(parse_url($url, PHP_URL_HOST), ['pikabu.ru', 'www.pikabu.ru', 'm.pikabu.ru'], true)) {
+        if (! in_array(parse_url($url, PHP_URL_HOST), ['pikabu.ru', 'www.pikabu.ru', 'm.pikabu.ru'], true)) {
             return null;
         }
         $path = rtrim(rawurldecode(parse_url($url, PHP_URL_PATH) ?? ''), '/');
@@ -265,7 +265,7 @@ class PikabuBridge extends BridgeAbstract
 
             // external links go through a redirect: https://pikabu.ru/story/...?u=<url>&t=...&h=...
             foreach ($post->find('a') as $a) {
-                if (!str_starts_with($a->href, self::URI . '/')) {
+                if (! str_starts_with($a->href, self::URI . '/')) {
                     continue;
                 }
                 parse_str(parse_url($a->href, PHP_URL_QUERY) ?? '', $query);
@@ -277,7 +277,7 @@ class PikabuBridge extends BridgeAbstract
             foreach ($post->find('img') as $img) {
                 // full size image, then lazy loaded one
                 $src = $img->getAttribute('data-large-image') ?: $img->getAttribute('data-src') ?: $img->getAttribute('src');
-                if (!$src) {
+                if (! $src) {
                     continue;
                 }
                 $img->outertext = '<img src="' . $src . '">';
@@ -344,11 +344,11 @@ class PikabuBridge extends BridgeAbstract
             return getContents($url);
         } catch (HttpException $e) {
             $location = $e->response->getHeader('location');
-            if (!in_array($e->getCode(), [301, 302, 303], true) || !$location || $max_redirects <= 0) {
+            if (! in_array($e->getCode(), [301, 302, 303], true) || ! $location || $max_redirects <= 0) {
                 throw $e;
             }
             $location = urljoin($url, $location);
-            if (!str_starts_with($location, self::URI . '/')) {
+            if (! str_starts_with($location, self::URI . '/')) {
                 throw $e;
             }
             return $this->getContentsFollowingRedirects($location, $max_redirects - 1);

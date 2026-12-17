@@ -35,7 +35,7 @@ abstract class BaseFormatTestCase extends TestCase
     {
         $data = json_decode(file_get_contents($path), true);
         if (isset($data['meta']) && isset($data['items'])) {
-            if (!empty($data['server'])) {
+            if (! empty($data['server'])) {
                 $this->setServerVars($data['server']);
             }
 

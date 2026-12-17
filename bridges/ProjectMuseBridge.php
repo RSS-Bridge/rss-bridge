@@ -33,7 +33,7 @@ class ProjectMuseBridge extends BridgeAbstract
 
         foreach ($latestVolumeGroup->find('.volume') as $issue) {
             $issueLink = $issue->find('a', 0);
-            if (!$issueLink) {
+            if (! $issueLink) {
                 continue;
             }
 
@@ -44,7 +44,7 @@ class ProjectMuseBridge extends BridgeAbstract
 
             foreach ($issueHtml->find('#articles_list_wrap .card_text') as $article) {
                 $titleLink = $article->find('.title h3 a', 0);
-                if (!$titleLink) {
+                if (! $titleLink) {
                     continue;
                 }
 
@@ -57,7 +57,7 @@ class ProjectMuseBridge extends BridgeAbstract
                 $item['uid'] = $item['uri'];
 
                 $author = $article->find('.author span', 0);
-                if ($author && !empty(trim($author->plaintext))) {
+                if ($author && ! empty(trim($author->plaintext))) {
                     $item['author'] = trim($author->plaintext);
                 }
 

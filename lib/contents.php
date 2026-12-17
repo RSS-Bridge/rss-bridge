@@ -106,7 +106,7 @@ function getContents(
         $config['max_filesize'] = $maxFileSize * 2 ** 20;
     }
 
-    if (Configuration::getConfig('proxy', 'url') && !defined('NOPROXY')) {
+    if (Configuration::getConfig('proxy', 'url') && ! defined('NOPROXY')) {
         $config['proxy'] = Configuration::getConfig('proxy', 'url');
     }
 
@@ -265,7 +265,7 @@ function getSimpleHTMLDOMCached(
 
     $cacheKey = 'pages_' . $url;
     $content = $cache->get($cacheKey);
-    if (!$content) {
+    if (! $content) {
         $content = getContents($url, $header ?? [], $opts ?? []);
         $cache->set($cacheKey, $content, $ttl);
     }

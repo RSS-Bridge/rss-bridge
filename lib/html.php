@@ -178,7 +178,7 @@ function sanitize(
             $element->outertext = '';
         } else {
             foreach ($element->getAllAttributes() as $attributeName => $attribute) {
-                if (!in_array($attributeName, $attributes_to_keep)) {
+                if (! in_array($attributeName, $attributes_to_keep)) {
                     $element->removeAttribute($attributeName);
                 }
             }
@@ -370,15 +370,15 @@ function convertLazyLoading($dom)
 
     // Process standalone images, embeds and picture sources
     foreach ($dom->find('img, iframe, source') as $img) {
-        if (!empty($img->getAttribute('data-src'))) {
+        if (! empty($img->getAttribute('data-src'))) {
             $img->src = $img->getAttribute('data-src');
-        } elseif (!empty($img->getAttribute('data-srcset'))) {
+        } elseif (! empty($img->getAttribute('data-srcset'))) {
             $img->src = parseSrcsetLargestImageUrl($img->getAttribute('data-srcset'));
-        } elseif (!empty($img->getAttribute('data-lazy-src'))) {
+        } elseif (! empty($img->getAttribute('data-lazy-src'))) {
             $img->src = $img->getAttribute('data-lazy-src');
-        } elseif (!empty($img->getAttribute('data-orig-file'))) {
+        } elseif (! empty($img->getAttribute('data-orig-file'))) {
             $img->src = $img->getAttribute('data-orig-file');
-        } elseif (!empty($img->getAttribute('srcset'))) {
+        } elseif (! empty($img->getAttribute('srcset'))) {
             $img->src = parseSrcsetLargestImageUrl($img->getAttribute('srcset'));
         } else {
             continue; // Proceed to next element without removing attributes
@@ -404,7 +404,7 @@ function convertLazyLoading($dom)
     // so we replace the whole <picture> with a standalone <img> from within the <picture>
     foreach ($dom->find('picture') as $picture) {
         $img = $picture->find('img, source', 0);
-        if (!empty($img)) {
+        if (! empty($img)) {
             if ($img->tag == 'source') {
                 $img->tag = 'img';
             }
@@ -417,7 +417,7 @@ function convertLazyLoading($dom)
     // If the expected return type is object, reload the DOM to make sure
     // all $picture->outertext rewritten above are converted back to objects
     $dom = $dom->outertext;
-    if (!$string_convert) {
+    if (! $string_convert) {
         $dom = str_get_html($dom);
     }
 

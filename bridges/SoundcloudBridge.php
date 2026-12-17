@@ -118,7 +118,7 @@ HTML;
     {
         $clientID = $this->cache->get('SoundCloudBridge_client_id');
 
-        if (!$clientID) {
+        if (! $clientID) {
             return $this->refreshClientID();
         }
         return $clientID;

@@ -86,7 +86,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
         foreach ($posts as $key => $post) {
             $this->itemTitle = '';
 
-            if (!isset($post->backstagePostThreadRenderer)) {
+            if (! isset($post->backstagePostThreadRenderer)) {
                 continue;
             }
 
@@ -126,7 +126,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!empty($this->feedUrl)) {
+        if (! empty($this->feedUrl)) {
             return $this->feedUrl;
         }
 
@@ -135,7 +135,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!empty($this->feedName)) {
+        if (! empty($this->feedName)) {
             return $this->feedName . ' - YouTube Posts Tab';
         }
 
@@ -152,7 +152,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
      */
     private function extractJson($html)
     {
-        if (!preg_match($this->jsonRegex, $html, $parts)) {
+        if (! preg_match($this->jsonRegex, $html, $parts)) {
             throwServerException('Failed to extract data from page');
         }
 

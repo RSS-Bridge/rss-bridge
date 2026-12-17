@@ -199,7 +199,7 @@ class PixivBridge extends BridgeAbstract
         $proxy_url = $proxy_url ? rtrim($proxy_url, '/') : null;
 
         $content = $this->collectWorksArray();
-        $content = array_filter($content, fn($v, $k): bool => !array_key_exists('isAdContainer', $v), ARRAY_FILTER_USE_BOTH);
+        $content = array_filter($content, fn($v, $k): bool => ! array_key_exists('isAdContainer', $v), ARRAY_FILTER_USE_BOTH);
 
         // Sort by updateDate to get newest works
         usort($content, fn(array $a, array $b): int => $b['updateDate'] <=> $a['updateDate']);
@@ -208,7 +208,7 @@ class PixivBridge extends BridgeAbstract
         if ($this->getInput('ai') !== true) {
             $content = array_filter($content, function (array $v): bool {
                 $isAI = $v['aiType'] === 2;
-                return !$isAI;
+                return ! $isAI;
             });
         }
 
@@ -216,7 +216,7 @@ class PixivBridge extends BridgeAbstract
         if ($this->getInput('mature') !== true) {
             $content = array_filter($content, function (array $v): bool {
                 $isMature = $v['xRestrict'] > 0;
-                return !$isMature;
+                return ! $isMature;
             });
         }
 
@@ -224,7 +224,7 @@ class PixivBridge extends BridgeAbstract
 
         foreach ($content as $result) {
             // Store username for getName()
-            if (!$this->username) {
+            if (! $this->username) {
                 $this->username = $result['userName'];
             }
 
@@ -270,7 +270,7 @@ class PixivBridge extends BridgeAbstract
     {
         $proxy = $this->getOption('proxy_url');
         if ($proxy) {
-            if (!preg_match('/https?:\/\/.*/', $proxy)) {
+            if (! preg_match('/https?:\/\/.*/', $proxy)) {
                 throwServerException('Invalid proxy_url value set. The proxy must include the HTTP/S at the beginning of the url.');
             }
         }
@@ -278,7 +278,7 @@ class PixivBridge extends BridgeAbstract
         $cookie = $this->getCookie();
         if ($cookie) {
             $isAuth = $this->loadCacheValue('is_authenticated');
-            if (!$isAuth) {
+            if (! $isAuth) {
                 $res = $this->getData('https://www.pixiv.net/ajax/webpush', true, true);
                 if ($res['error'] === false) {
                     $this->saveCacheValue('is_authenticated', true);
@@ -309,7 +309,7 @@ class PixivBridge extends BridgeAbstract
     {
         // checks if cookie is set, if not initialise it with the cookie from the config
         $value = $this->loadCacheValue('cookie');
-        if (!$value) {
+        if (! $value) {
             $value = $this->getOption('cookie');
 
             // 30 days + 1 day to let cookie chance to renew
@@ -331,7 +331,7 @@ class PixivBridge extends BridgeAbstract
 
         if ($cache) {
             $response = $this->loadCacheValue($url);
-            if (!$response || is_array($response)) {
+            if (! $response || is_array($response)) {
                 $response = getContents($url, $httpHeaders, $curlOptions, true);
                 $this->saveCacheValue($url, $response);
             }

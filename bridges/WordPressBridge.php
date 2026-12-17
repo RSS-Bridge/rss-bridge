@@ -23,7 +23,7 @@ class WordPressBridge extends FeedExpander
     public function collectData(): void
     {
         $limit = $this->getInput('limit') ?? 10;
-        if ($this->getInput('url') && !str_starts_with($this->getInput('url'), 'http')) {
+        if ($this->getInput('url') && ! str_starts_with($this->getInput('url'), 'http')) {
             // just in case someone find a way to access local files by playing with the url
             throwClientException('The url parameter must either refer to http or https protocol.');
         }
@@ -41,31 +41,31 @@ class WordPressBridge extends FeedExpander
         // Find article body
         $article = null;
         switch (true) {
-            case !empty($this->getInput('content-selector')):
+            case ! empty($this->getInput('content-selector')):
                 // custom contect selector (manually specified by user)
                 $article = $dom->find($this->getInput('content-selector'), 0);
                 break;
-            case !is_null($dom->find('[itemprop=articleBody]', 0)):
+            case ! is_null($dom->find('[itemprop=articleBody]', 0)):
                 // highest priority content div (used for SEO)
                 $article = $dom->find('[itemprop=articleBody]', 0);
                 break;
-            case !is_null($dom->find('.article-content', 0)):
+            case ! is_null($dom->find('.article-content', 0)):
                 // more precise than article when present
                 $article = $dom->find('.article-content', 0);
                 break;
-            case !is_null($dom->find('article', 0)):
+            case ! is_null($dom->find('article', 0)):
                 // most common content div
                 $article = $dom->find('article', 0);
                 break;
-            case !is_null($dom->find('.single-content', 0)):
+            case ! is_null($dom->find('.single-content', 0)):
                 // another common content div
                 $article = $dom->find('.single-content', 0);
                 break;
-            case !is_null($dom->find('.post-content', 0)):
+            case ! is_null($dom->find('.post-content', 0)):
                 // another common content div
                 $article = $dom->find('.post-content', 0);
                 break;
-            case !is_null($dom->find('.post', 0)):
+            case ! is_null($dom->find('.post', 0)):
                 // for old WordPress themes without HTML5
                 $article = $dom->find('.post', 0);
                 break;
@@ -81,13 +81,13 @@ class WordPressBridge extends FeedExpander
         // Find article main image
         $article = convertLazyLoading($article);
         $article_image = $dom->find('img.wp-post-image', 0);
-        if (!empty($item['content']) && (!is_object($article_image) || empty($article_image->src))) {
+        if (! empty($item['content']) && (! is_object($article_image) || empty($article_image->src))) {
             $article_image = str_get_html($item['content'])->find('img.wp-post-image', 0);
         }
-        if (is_object($article_image) && !empty($article_image->src)) {
+        if (is_object($article_image) && ! empty($article_image->src)) {
             $article_image = $article_image->src;
             $mime_type = parse_mime_type($article_image);
-            if (!str_contains($mime_type, 'image')) {
+            if (! str_contains($mime_type, 'image')) {
                 $article_image .= '#.image'; // force image
             }
             if (empty($item['enclosures'])) {
@@ -102,7 +102,7 @@ class WordPressBridge extends FeedExpander
             $figure->outertext = $figure->innertext;
         }
 
-        if (!is_null($article)) {
+        if (! is_null($article)) {
             $item['content'] = $this->cleanContent($article->innertext);
             $item['content'] = defaultLinkTo($item['content'], $item['uri']);
         }

@@ -93,7 +93,7 @@ class AtomFormat extends FormatAbstract
             $entryUri = $item->getURI();
             $entryID = '';
 
-            if (!empty($item->getUid())) {
+            if (! empty($item->getUid())) {
                 $entryID = 'urn:sha1:' . $item->getUid();
             }
 
@@ -157,7 +157,7 @@ class AtomFormat extends FormatAbstract
                     $itunesEnclosure->setAttribute('length', $itemArray['enclosure']['length']);
                     $itunesEnclosure->setAttribute('type', $itemArray['enclosure']['type']);
                 }
-            } elseif (!empty($entryUri)) {
+            } elseif (! empty($entryUri)) {
                 $entryLinkAlternate = $document->createElement('link');
                 $entry->appendChild($entryLinkAlternate);
                 $entryLinkAlternate->setAttribute('rel', 'alternate');
@@ -165,7 +165,7 @@ class AtomFormat extends FormatAbstract
                 $entryLinkAlternate->setAttribute('href', $entryUri);
             }
 
-            if (!empty($item->getAuthor())) {
+            if (! empty($item->getAuthor())) {
                 $author = $document->createElement('author');
                 $entry->appendChild($author);
                 $authorName = $document->createElement('name');
@@ -192,7 +192,7 @@ class AtomFormat extends FormatAbstract
                 $entryCategory->setAttribute('term', $category);
             }
 
-            if (!empty($item->thumbnail)) {
+            if (! empty($item->thumbnail)) {
                 $thumbnail = $document->createElementNS(self::MRSS_NS, 'thumbnail');
                 $entry->appendChild($thumbnail);
                 $thumbnail->setAttribute('url', $item->thumbnail);

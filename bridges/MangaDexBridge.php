@@ -122,10 +122,10 @@ class MangaDexBridge extends BridgeAbstract
         ];
 
         $array_params = [];
-        if (!empty($this->getInput('lang'))) {
+        if (! empty($this->getInput('lang'))) {
             $array_params['translatedLanguage[]'] = explode(',', $this->getInput('lang'));
         }
-        if (!empty($this->getInput('contentRating'))) {
+        if (! empty($this->getInput('contentRating'))) {
             $array_params['contentRating[]'] = explode(',', $this->getInput('contentRating'));
         }
 
@@ -134,7 +134,7 @@ class MangaDexBridge extends BridgeAbstract
                 preg_match(self::TITLE_REGEX, $this->getInput('url'), $matches) || throwClientException('Invalid URL Parameter');
                 $this->feedURI = self::URI . 'title/' . $matches['uuid'];
                 $params['order[readableAt]'] = 'desc';
-                if (!$this->getInput('external')) {
+                if (! $this->getInput('external')) {
                     $params['includeFutureUpdates'] = '0';
                 }
                 $array_params['includes[]'] = ['manga', 'scanlation_group', 'user'];
@@ -145,7 +145,7 @@ class MangaDexBridge extends BridgeAbstract
                 $params['groups[]'] = $this->getInput('groups');
                 $params['uploader'] = $this->getInput('uploader');
                 $params['order[readableAt]'] = 'desc';
-                if (!$this->getInput('external')) {
+                if (! $this->getInput('external')) {
                     $params['includeFutureUpdates'] = '0';
                 }
                 $array_params['includes[]'] = ['manga', 'scanlation_group', 'user'];
@@ -156,7 +156,7 @@ class MangaDexBridge extends BridgeAbstract
         }
 
         // Remove null keys
-        $params = array_filter($params, fn($v): bool => !empty($v));
+        $params = array_filter($params, fn($v): bool => ! empty($v));
 
         $uri .= '?' . http_build_query($params);
 
@@ -222,7 +222,7 @@ class MangaDexBridge extends BridgeAbstract
             $item['uri'] = self::URI . 'chapter/' . $chapter['id'];
 
             // External chapter
-            if (!$this->getInput('external') && $chapter['attributes']['pages'] == 0) {
+            if (! $this->getInput('external') && $chapter['attributes']['pages'] == 0) {
                 continue;
             }
 
@@ -233,7 +233,7 @@ class MangaDexBridge extends BridgeAbstract
             if (isset($chapter['attributes']['chapter'])) {
                 $item['title'] .= 'Chapter ' . $chapter['attributes']['chapter'];
             }
-            if (!empty($chapter['attributes']['title'])) {
+            if (! empty($chapter['attributes']['title'])) {
                 $item['title'] .= ' - ' . $chapter['attributes']['title'];
             }
             $item['title'] .= ' [' . $chapter['attributes']['translatedLanguage'] . ']';

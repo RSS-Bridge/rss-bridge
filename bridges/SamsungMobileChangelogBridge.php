@@ -52,7 +52,7 @@ class SamsungMobileChangelogBridge extends BridgeAbstract
                 $item = [];
                 continue;
             }
-            if (!$reachedStart) {
+            if (! $reachedStart) {
                 // Skip non-changelog elements
                 continue;
             }

@@ -338,15 +338,15 @@ class LeBonCoinBridge extends BridgeAbstract
     private function getRange(string $field, $range_min, $range_max): array
     {
         if (
-            !is_null($range_min)
-            && !is_null($range_max)
+            ! is_null($range_min)
+            && ! is_null($range_max)
             && $range_min > $range_max
         ) {
             throwClientException('Min-' . $field . ' must be lower than max-' . $field . '.');
         }
 
         if (
-            !is_null($range_min)
+            ! is_null($range_min)
             && is_null($range_max)
         ) {
             throwClientException('Max-' . $field . ' is needed when min-' . $field . ' is setted (range).');

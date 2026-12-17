@@ -33,7 +33,7 @@ class ParuVenduImmoBridge extends BridgeAbstract
         $elements = $html->find('#bloc_liste > div.ergov3-annonce a');
 
         foreach ($elements as $element) {
-            if (!$element->title) {
+            if (! $element->title) {
                 continue;
             }
 
@@ -97,14 +97,14 @@ class ParuVenduImmoBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('minarea'))) {
+        if (! is_null($this->getInput('minarea'))) {
             $request = '';
             $minarea = $this->getInput('minarea');
-            if (!empty($minarea)) {
+            if (! empty($minarea)) {
                 $request .= ' ' . $minarea . ' m2';
             }
             $location = $this->getInput('lo');
-            if (!empty($location)) {
+            if (! empty($location)) {
                 $request .= ' In: ' . $location;
             }
             return 'Paru Vendu Immobilier' . $request;

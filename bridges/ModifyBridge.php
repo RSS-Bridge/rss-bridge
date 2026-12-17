@@ -85,7 +85,7 @@ class ModifyBridge extends FeedExpander
     public function collectData(): void
     {
         $url = $this->getInput('url');
-        if (!Url::validate($url)) {
+        if (! Url::validate($url)) {
             throw new \Exception('The url parameter must either refer to http or https protocol.');
         }
         $this->collectExpandableDatas($this->getURI());

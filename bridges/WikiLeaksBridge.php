@@ -51,7 +51,7 @@ class WikiLeaksBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('category'))) {
+        if (! is_null($this->getInput('category'))) {
             return static::URI . '/' . $this->getInput('category') . '.html';
         }
 
@@ -60,7 +60,7 @@ class WikiLeaksBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('category'))) {
+        if (! is_null($this->getInput('category'))) {
             $category = array_search(
                 $this->getInput('category'),
                 static::PARAMETERS[0]['category']['values'],

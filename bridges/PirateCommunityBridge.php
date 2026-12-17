@@ -42,7 +42,7 @@ class PirateCommunityBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!empty($this->feedName)) {
+        if (! empty($this->feedName)) {
             return $this->feedName;
         }
 
@@ -51,7 +51,7 @@ class PirateCommunityBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('t'))) {
+        if (! is_null($this->getInput('t'))) {
             return self::URI
                 . 'forum/viewtopic.php?t='
                 . $this->getInput('t')

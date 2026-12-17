@@ -79,7 +79,7 @@ class TikTokBridge extends BridgeAbstract
                 $videoEmbedData = $json ? json_decode($json) : null;
             }
 
-            if (!is_object($videoEmbedData) || !isset($videoEmbedData->title)) {
+            if (! is_object($videoEmbedData) || ! isset($videoEmbedData->title)) {
                 $videoEmbedData = new \stdClass();
                 $videoEmbedData->title = $url;
                 $videoEmbedData->thumbnail_url = '';
@@ -133,7 +133,7 @@ EOD;
         if (preg_match('#^https?://www\.tiktok\.com/@(.*)$#', $username, $m)) {
             return '@' . $m[1];
         }
-        if (!str_starts_with($username, '@')) {
+        if (! str_starts_with($username, '@')) {
             return '@' . $username;
         }
         return $username;

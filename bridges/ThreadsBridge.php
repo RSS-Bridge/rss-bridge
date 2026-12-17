@@ -78,16 +78,16 @@ class ThreadsBridge extends BridgeAbstract
         foreach ($jsonBlobs as $jsonBlob) {
             // The structure of the JSON document is likely to change, but we're looking for "post" objects
             foreach ($this->recursiveFind(json_decode($jsonBlob->innertext), 'post') as $post) {
-                if (!is_object($post) && !is_array($post)) {
+                if (! is_object($post) && ! is_array($post)) {
                     continue;
                 }
                 $post = (array)$post;
-                if (!isset($post['code'])) {
+                if (! isset($post['code'])) {
                     continue;
                 }
                 $candidateCode = $post['code'];
                 // code should be like CzZk4-USq1O or Cy3m1VnRiwP or Cywjyrdv9T6 or CzZk4-USq1O
-                if (grapheme_strlen($candidateCode) == 11 && !isset($gatheredPosts[$candidateCode])) {
+                if (grapheme_strlen($candidateCode) == 11 && ! isset($gatheredPosts[$candidateCode])) {
                     $gatheredPosts[$candidateCode] = [
                         'code' => $candidateCode,
                         'taken_at' => $post['taken_at'] ?? null,

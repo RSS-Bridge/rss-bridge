@@ -20,7 +20,7 @@ class MondeDiploBridge extends BridgeAbstract
         foreach ($html->find('div.unarticle') as $article) {
             $element = $article->parent();
             $titleElement = $element->find('h3', 0);
-            if (!$titleElement) {
+            if (! $titleElement) {
                 continue;
             }
             $title = $titleElement->plaintext;

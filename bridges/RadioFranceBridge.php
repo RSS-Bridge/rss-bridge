@@ -41,7 +41,7 @@ class RadioFranceBridge extends BridgeAbstract
         if (empty($domain)) {
             $domain = self::DEFAULT_DOMAIN;
         }
-        if (!str_contains($domain, '://')) {
+        if (! str_contains($domain, '://')) {
             $domain = 'https://' . $domain;
         }
         return $domain;
@@ -94,7 +94,7 @@ class RadioFranceBridge extends BridgeAbstract
                     $item['content'] .= $model_content->standFirst;
                 }
                 if (isset($model_content->bodyJson)) {
-                    if (!empty($item['content'])) {
+                    if (! empty($item['content'])) {
                         $item['content'] .= '<hr/>';
                     }
                     $pseudo_html_array = array_map($this->convertJsonElementToHTML(...), $model_content->bodyJson);
@@ -123,7 +123,7 @@ class RadioFranceBridge extends BridgeAbstract
     {
         $persons_names = array_map(fn($person_element) => $person_element->name, $persons_array);
         return array_reduce($persons_names, function (string $a, $b): string {
-            if (!empty($a)) {
+            if (! empty($a)) {
                 $a .= ', ';
             }
             return $a . $b;

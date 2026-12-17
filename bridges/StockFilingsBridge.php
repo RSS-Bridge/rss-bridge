@@ -44,7 +44,7 @@ class StockFilingsBridge extends FeedExpander
         foreach ($links as $link) {
             $href = $link->href;
 
-            if (!str_starts_with($href, 'http')) {
+            if (! str_starts_with($href, 'http')) {
                 $href = self::WEBSITE_ROOT . $href;
             }
             parse_str(html_entity_decode(parse_url($href, PHP_URL_QUERY)), $query);

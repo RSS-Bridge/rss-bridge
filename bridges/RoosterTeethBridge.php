@@ -96,14 +96,14 @@ class RoosterTeethBridge extends BridgeAbstract
         foreach ($htmlArray['data'] as $value) {
             $item = [];
 
-            if (!$this->getInput('first') && $value['attributes']['is_sponsors_only']) {
+            if (! $this->getInput('first') && $value['attributes']['is_sponsors_only']) {
                 continue;
             }
 
             $publicDate = date_create($value['attributes']['member_golive_at']);
             $dateDiff = date_diff($publicDate, date_create(), false);
 
-            if (!$this->getInput('first') && $dateDiff->invert == 1) {
+            if (! $this->getInput('first') && $dateDiff->invert == 1) {
                 continue;
             }
 

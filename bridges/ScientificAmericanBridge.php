@@ -38,7 +38,7 @@ class ScientificAmericanBridge extends FeedExpander
         $saved = [];
 
         foreach ($items as $item) {
-            if (!array_key_exists($item['uri'], $saved)) {
+            if (! array_key_exists($item['uri'], $saved)) {
                 $saved[$item['uri']] = 1;
                 if ($this->getInput('addContents') == 1) {
                     $this->items[] = $this->updateItem($item);

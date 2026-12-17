@@ -44,7 +44,7 @@ class WikipediaBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('language'))) {
+        if (! is_null($this->getInput('language'))) {
             return 'https://'
             . strtolower($this->getInput('language'))
             . '.wikipedia.org';
@@ -100,7 +100,7 @@ class WikipediaBridge extends BridgeAbstract
         */
         $function = 'getContents' . ucfirst(strtolower($this->getInput('language')));
 
-        if (!method_exists($this, $function)) {
+        if (! method_exists($this, $function)) {
             throwServerException("A function to get the contents for your language is missing ('" . $function . "')!");
         }
 
@@ -154,7 +154,7 @@ class WikipediaBridge extends BridgeAbstract
         $item['uri'] = urljoin($this->getURI(), $target->href);
         $item['title'] = $target->title;
 
-        if (!$fullArticle) {
+        if (! $fullArticle) {
             $item['content'] = strip_tags($this->replaceUriInHtmlElement($element), '<a><p><br><img>');
         } else {
             $item['content'] = $this->loadFullArticle($item['uri']);
@@ -175,7 +175,7 @@ class WikipediaBridge extends BridgeAbstract
             $item['uri'] = urljoin($this->getURI(), $entry->find('a', 0)->href);
             $item['title'] = strip_tags($entry->innertext);
 
-            if (!$fullArticle) {
+            if (! $fullArticle) {
                 $item['content'] = $this->replaceUriInHtmlElement($entry);
             } else {
                 $item['content'] = $this->loadFullArticle($item['uri']);
@@ -194,7 +194,7 @@ class WikipediaBridge extends BridgeAbstract
 
         $content = $content_html->find('#mw-content-text', 0);
 
-        if (!$content) {
+        if (! $content) {
             throwServerException('Could not find content in page: ' . $uri . '!');
         }
 

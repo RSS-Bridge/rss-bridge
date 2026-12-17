@@ -132,11 +132,11 @@ class LiveTennisApiBridge extends BridgeAbstract
         $nameFilter = trim((string) ($this->getInput('player') ?? ''));
 
         foreach ($rows as $row) {
-            if (!is_array($row)) {
+            if (! is_array($row)) {
                 continue;
             }
             $isFixture = ($mode === 'fixtures');
-            if ($nameFilter !== '' && !$this->namesContain($row, $isFixture, $nameFilter)) {
+            if ($nameFilter !== '' && ! $this->namesContain($row, $isFixture, $nameFilter)) {
                 continue;
             }
             $item = $isFixture ? $this->fixtureToItem($row) : $this->matchToItem($row);
@@ -173,7 +173,7 @@ class LiveTennisApiBridge extends BridgeAbstract
     private function getApiKey(): string
     {
         $apiKey = $this->getOption('api_key');
-        if (!is_string($apiKey) || trim($apiKey) === '') {
+        if (! is_string($apiKey) || trim($apiKey) === '') {
             throw new \Exception(sprintf(
                 'This bridge needs a Live Tennis API key. Put it in config.ini.php as %s, or set %s. Keys are issued at %s',
                 '[LiveTennisApiBridge] api_key = "yourkey"',
@@ -187,7 +187,7 @@ class LiveTennisApiBridge extends BridgeAbstract
     private function getLimit(): int
     {
         $limit = $this->getInput('limit');
-        if (!is_numeric($limit)) {
+        if (! is_numeric($limit)) {
             return 50;
         }
         return max(1, min(200, (int) $limit));
@@ -218,7 +218,7 @@ class LiveTennisApiBridge extends BridgeAbstract
         } catch (\JsonException $e) {
             throwServerException('The Live Tennis API returned a body that is not valid JSON');
         }
-        if (!is_array($json) || !isset($json['data']) || !is_array($json['data'])) {
+        if (! is_array($json) || ! isset($json['data']) || ! is_array($json['data'])) {
             throwServerException('The Live Tennis API response carried no data array');
         }
         return array_values($json['data']);
@@ -277,7 +277,7 @@ class LiveTennisApiBridge extends BridgeAbstract
     private function matchToItem(array $match): ?array
     {
         $id = $match['id'] ?? null;
-        if (!is_numeric($id)) {
+        if (! is_numeric($id)) {
             return null;
         }
         $id = (int) $id;
@@ -317,7 +317,7 @@ class LiveTennisApiBridge extends BridgeAbstract
     private function fixtureToItem(array $fixture): ?array
     {
         $id = $fixture['id'] ?? null;
-        if (!is_numeric($id)) {
+        if (! is_numeric($id)) {
             return null;
         }
         $id = (int) $id;
@@ -459,12 +459,12 @@ class LiveTennisApiBridge extends BridgeAbstract
             return false;
         }
         $points = $score['points'] ?? null;
-        if (!is_array($points)) {
+        if (! is_array($points)) {
             return false;
         }
         $serverPoints = $points[$server - 1] ?? null;
         $receiverPoints = $points[$server === 1 ? 1 : 0] ?? null;
-        if (!is_string($serverPoints) || !is_string($receiverPoints)) {
+        if (! is_string($serverPoints) || ! is_string($receiverPoints)) {
             return false;
         }
         if ($receiverPoints === 'AD') {
@@ -479,7 +479,7 @@ class LiveTennisApiBridge extends BridgeAbstract
             return null;
         }
         $server = $score['server'] ?? null;
-        if (!is_numeric($server)) {
+        if (! is_numeric($server)) {
             return null;
         }
         $server = (int) $server;
@@ -494,7 +494,7 @@ class LiveTennisApiBridge extends BridgeAbstract
      */
     private function formatGamesBySet($games): string
     {
-        if (!is_array($games) || !is_array($games[0] ?? null) || !is_array($games[1] ?? null)) {
+        if (! is_array($games) || ! is_array($games[0] ?? null) || ! is_array($games[1] ?? null)) {
             return '';
         }
         $first = array_values($games[0]);
@@ -504,7 +504,7 @@ class LiveTennisApiBridge extends BridgeAbstract
         for ($i = 0; $i < $setCount; $i++) {
             $a = $first[$i] ?? null;
             $b = $second[$i] ?? null;
-            if (!is_numeric($a) || !is_numeric($b)) {
+            if (! is_numeric($a) || ! is_numeric($b)) {
                 continue;
             }
             $sets[] = (int) $a . '-' . (int) $b;
@@ -521,12 +521,12 @@ class LiveTennisApiBridge extends BridgeAbstract
     private function formatPoints(array $score): string
     {
         $points = $score['points'] ?? null;
-        if (!is_array($points)) {
+        if (! is_array($points)) {
             return '';
         }
         $a = $points[0] ?? null;
         $b = $points[1] ?? null;
-        if (!is_string($a) || !is_string($b) || $a === '' || $b === '') {
+        if (! is_string($a) || ! is_string($b) || $a === '' || $b === '') {
             return '';
         }
         return $a . '-' . $b;
@@ -624,7 +624,7 @@ class LiveTennisApiBridge extends BridgeAbstract
      */
     private function playerName($player, string $fallback = ''): string
     {
-        if (!is_array($player)) {
+        if (! is_array($player)) {
             return $fallback;
         }
         return $this->text($player['name'] ?? null, $fallback);
@@ -635,7 +635,7 @@ class LiveTennisApiBridge extends BridgeAbstract
      */
     private function playerLine($player, string $name): string
     {
-        if (!is_array($player)) {
+        if (! is_array($player)) {
             return $name;
         }
         $notes = [];

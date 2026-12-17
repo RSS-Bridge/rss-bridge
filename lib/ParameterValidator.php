@@ -12,7 +12,7 @@ class ParameterValidator
         foreach ($input as $name => $value) {
             $registered = false;
             foreach ($parameters as $contextParameters) {
-                if (!array_key_exists($name, $contextParameters)) {
+                if (! array_key_exists($name, $contextParameters)) {
                     continue;
                 }
                 $registered = true;
@@ -48,7 +48,7 @@ class ParameterValidator
                 }
             }
 
-            if (!$registered) {
+            if (! $registered) {
                 $errors[] = ['name' => $name, 'reason' => 'Parameter is not registered!'];
             }
         }
@@ -78,7 +78,7 @@ class ParameterValidator
 
             // Check if all parameters of the context are satisfied
             foreach ($contextParameters as $id => $properties) {
-                if (!empty($input[$id])) {
+                if (! empty($input[$id])) {
                     $queriedContexts[$contextName] = true;
                 } elseif (
                     isset($properties['type'])
@@ -155,7 +155,7 @@ class ParameterValidator
         if ($filteredValue === false) {
             return null;
         }
-        if (!in_array($filteredValue, $expectedValues)) {
+        if (! in_array($filteredValue, $expectedValues)) {
             // Check sub-values?
             foreach ($expectedValues as $subValue) {
                 if (is_array($subValue) && in_array($filteredValue, $subValue)) {

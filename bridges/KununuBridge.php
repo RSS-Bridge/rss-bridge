@@ -47,7 +47,7 @@ class KununuBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('company')) && !is_null($this->getInput('site'))) {
+        if (! is_null($this->getInput('company')) && ! is_null($this->getInput('site'))) {
             $company = $this->fixCompanyName($this->getInput('company'));
             $site = $this->getInput('site');
 
@@ -59,7 +59,7 @@ class KununuBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('company'))) {
+        if (! is_null($this->getInput('company'))) {
             $company = $this->fixCompanyName($this->getInput('company'));
             return ($this->companyName ?: $company) . ' - ' . self::NAME;
         }
@@ -137,7 +137,7 @@ class KununuBridge extends BridgeAbstract
             $retVal .= '<h4>' . $text['id'] . '</h4><p>' . $text['text'] . '</p>';
         }
 
-        if ($this->getInput('include_ratings') && !empty($json['ratings'])) {
+        if ($this->getInput('include_ratings') && ! empty($json['ratings'])) {
             $retVal .= (empty($retVal) ? '' : '<hr>') . '<table>';
             foreach ($json['ratings'] as $rating) {
                 $retVal .= <<<EOD

@@ -83,12 +83,12 @@ class FeedItem
                 $uri = $uri->src;
             }
         }
-        if (!is_string($uri)) {
+        if (! is_string($uri)) {
             return;
         }
         $uri = trim($uri);
         // Intentionally doing a weak url validation here because FILTER_VALIDATE_URL is too strict
-        if (!preg_match('#^https?://#i', $uri)) {
+        if (! preg_match('#^https?://#i', $uri)) {
             return;
         }
         $this->uri = $uri;
@@ -171,7 +171,7 @@ class FeedItem
     {
         $this->enclosures = [];
 
-        if (!is_array($enclosures)) {
+        if (! is_array($enclosures)) {
             return;
         }
         foreach ($enclosures as $enclosure) {
@@ -180,7 +180,7 @@ class FeedItem
                     $enclosure,
                     FILTER_VALIDATE_URL,
                     FILTER_FLAG_PATH_REQUIRED
-                ) && !in_array($enclosure, $this->enclosures)
+                ) && ! in_array($enclosure, $this->enclosures)
             ) {
                 $this->enclosures[] = $enclosure;
             }
@@ -196,7 +196,7 @@ class FeedItem
     {
         $this->categories = [];
 
-        if (!is_array($categories)) {
+        if (! is_array($categories)) {
             return;
         }
         foreach ($categories as $category) {
@@ -214,7 +214,7 @@ class FeedItem
     public function setUid($uid): void
     {
         $this->uid = null;
-        if (!is_string($uid)) {
+        if (! is_string($uid)) {
             return;
         }
         if (preg_match('/^[a-f0-9]{40}$/', $uid)) {

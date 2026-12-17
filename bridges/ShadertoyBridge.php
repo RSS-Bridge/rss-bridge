@@ -73,7 +73,7 @@ class ShadertoyBridge extends BridgeAbstract
 
         $json = Json::decode($json);
 
-        if (!$json) {
+        if (! $json) {
             throw new Exception(sprintf('Unable to find css selector on `%s`', static::URI));
         }
 

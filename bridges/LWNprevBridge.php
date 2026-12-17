@@ -20,7 +20,7 @@ class LWNprevBridge extends BridgeAbstract
     {
         while ($node instanceof \DOMNode && $node->nodeType === XML_TEXT_NODE) {
             $nextNode = $node->nextSibling;
-            if (!$nextNode instanceof \DOMNode) {
+            if (! $nextNode instanceof \DOMNode) {
                 break;
             }
             $node = $nextNode;
@@ -31,7 +31,7 @@ class LWNprevBridge extends BridgeAbstract
     {
         while ($node && $node->nodeType === XML_TEXT_NODE) {
             $previousNode = $node->previousSibling;
-            if (!$previousNode) {
+            if (! $previousNode) {
                 break;
             }
             $node = $previousNode;
@@ -56,7 +56,7 @@ class LWNprevBridge extends BridgeAbstract
         $contents = explode('<b>Page editor</b>', $content);
 
         foreach ($contents as $content) {
-            if (!str_contains($content, '<html>')) {
+            if (! str_contains($content, '<html>')) {
                 $content = <<<EOD
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html><head><title>LWN</title></head><body>{$content}</body></html>
@@ -78,9 +78,9 @@ EOD;
                 );
             }
 
-            if (!str_contains($content, 'Cat1HL')) {
+            if (! str_contains($content, 'Cat1HL')) {
                 $items = $this->getFeatureContents($html);
-            } elseif (!str_contains($content, 'Cat3HL')) {
+            } elseif (! str_contains($content, 'Cat3HL')) {
                 $items = $this->getBriefItems($html);
             } else {
                 $items = $this->getAnnouncements($html);
@@ -104,14 +104,14 @@ EOD;
         $node = $title;
         $content = '';
         $contentEnd = false;
-        while (!$contentEnd) {
+        while (! $contentEnd) {
             $node = $node->nextSibling;
             if (
-                !$node instanceof \DOMNode || (
+                ! $node instanceof \DOMNode || (
                     $node->nodeType !== XML_TEXT_NODE &&
                     $node->nodeName === 'h3' || (
-                        !is_null($node->attributes) &&
-                        !is_null($class = $node->attributes->getNamedItem('class')) &&
+                        ! is_null($node->attributes) &&
+                        ! is_null($class = $node->attributes->getNamedItem('class')) &&
                         in_array($class->nodeValue, ['Cat1HL','Cat2HL'], true)
                     )
                 )
@@ -192,7 +192,7 @@ EOD;
         }
 
         $prefix = '';
-        if (!empty($cats[0])) {
+        if (! empty($cats[0])) {
             $prefix .= '[' . $cats[0] . ($cats[1] ? '/' . $cats[1] : '') . '] ';
         }
         return $prefix;
@@ -227,13 +227,13 @@ EOD;
             $node = $newsletters;
             $content = '';
             $contentEnd = false;
-            while (!$contentEnd) {
+            while (! $contentEnd) {
                 $node = $node->nextSibling;
                 if (
-                    !$node instanceof \DOMNode || (
+                    ! $node instanceof \DOMNode || (
                         $node->nodeType !== XML_TEXT_NODE && (
-                            !is_null($node->attributes) &&
-                            !is_null($class = $node->attributes->getNamedItem('class')) &&
+                            ! is_null($node->attributes) &&
+                            ! is_null($class = $node->attributes->getNamedItem('class')) &&
                             in_array($class->nodeValue, ['Cat1HL','Cat2HL','Cat3HL'], true)
                         )
                     )

@@ -44,7 +44,7 @@ class Vk2Bridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('u'))) {
+        if (! is_null($this->getInput('u'))) {
             return urljoin(static::URI, urlencode($this->getInput('u')));
         }
 
@@ -180,7 +180,7 @@ class Vk2Bridge extends BridgeAbstract
                     $title = 'Альбом: ' . $album['title'];
                     $photo = $this->getImageURLWithLargestWidth($album['thumb']['sizes']);
                     $ret .= "<p><a href='{$url}'><img src='{$photo}' alt='{$title}'><br>{$title}</a></p>";
-                } elseif (!in_array($attachment['type'], ['video', 'audio', 'doc'])) {
+                } elseif (! in_array($attachment['type'], ['video', 'audio', 'doc'])) {
                     $ret .= "<p>Unknown attachment type: {$attachment['type']}</p>";
                 }
             }
@@ -262,7 +262,7 @@ class Vk2Bridge extends BridgeAbstract
         $ownerId = 0;
 
         foreach ($r['response']['items'] as $post) {
-            if (!$ownerId) {
+            if (! $ownerId) {
                 $ownerId = $post['owner_id'];
             }
             $item = [];
@@ -316,7 +316,7 @@ class Vk2Bridge extends BridgeAbstract
     protected function api($method, array $params, $expected_error_codes = [])
     {
         $access_token = $this->getOption('access_token');
-        if (!$access_token) {
+        if (! $access_token) {
             throwServerException('You cannot run VK API methods without access_token');
         }
         $params['v'] = '5.131';
@@ -327,7 +327,7 @@ class Vk2Bridge extends BridgeAbstract
             ),
             true
         );
-        if (isset($r['error']) && !in_array($r['error']['error_code'], $expected_error_codes)) {
+        if (isset($r['error']) && ! in_array($r['error']['error_code'], $expected_error_codes)) {
             if ($r['error']['error_code'] == 6) {
                 $this->cache->set($this->rateLimitCacheKey, true, 5);
             } else if ($r['error']['error_code'] == 29) {

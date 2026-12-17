@@ -163,7 +163,7 @@ class XenForoBridge extends BridgeAbstract
             or throwServerException('Error finding message list!');
 
         foreach ($messageList as $post) {
-            if (!isset($post->attr['id'])) { // Skip ads
+            if (! isset($post->attr['id'])) { // Skip ads
                 continue;
             }
 
@@ -249,7 +249,7 @@ class XenForoBridge extends BridgeAbstract
             or throwServerException('Error finding message list!');
 
         foreach ($messageList as $post) {
-            if (!isset($post->attr['id'])) { // Skip ads
+            if (! isset($post->attr['id'])) { // Skip ads
                 continue;
             }
 

@@ -125,7 +125,7 @@ class PatreonBridge extends BridgeAbstract
                     if (isset($id)) {
                         $audio = $this->findInclude($posts, 'media', $id)->attributes ?? null;
                     }
-                    if (!isset($audio->download_url)) { //if not unlocked
+                    if (! isset($audio->download_url)) { //if not unlocked
                         $id = $post->relationships->audio_preview->data->id ?? null;
                         if (isset($id)) {
                             $audio = $this->findInclude($posts, 'media', $id)->attributes ?? null;
@@ -293,7 +293,7 @@ class PatreonBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('creator'))) {
+        if (! is_null($this->getInput('creator'))) {
             $html = $this->getCreatorPage();
             preg_match('#"name": "(.*)"#', $html->save(), $matches);
             return 'Patreon posts from ' . stripcslashes($matches[1]);
@@ -314,7 +314,7 @@ class PatreonBridge extends BridgeAbstract
                 return getSimpleHTMLDOMCached($url);
             } catch (HttpException $e) {
                 $location = $e->response->getHeader('location');
-                if (!in_array($e->getCode(), [301, 302, 307, 308], true) || !$location) {
+                if (! in_array($e->getCode(), [301, 302, 307, 308], true) || ! $location) {
                     throw $e;
                 }
                 $url = urljoin($url, $location);
@@ -328,7 +328,7 @@ class PatreonBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('creator'))) {
+        if (! is_null($this->getInput('creator'))) {
             return self::URI . $this->getInput('creator');
         }
 

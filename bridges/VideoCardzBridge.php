@@ -32,7 +32,7 @@ class VideoCardzBridge extends BridgeAbstract
 
     public function getName(): string
     {
-        return !is_null($this->getKey('feed')) ? self::NAME . ' | ' . $this->getKey('feed') : self::NAME;
+        return ! is_null($this->getKey('feed')) ? self::NAME . ' | ' . $this->getKey('feed') : self::NAME;
     }
 
     public function getURI(): string
@@ -45,7 +45,7 @@ class VideoCardzBridge extends BridgeAbstract
         $url = sprintf('https://videocardz.com/%s', $this->getInput('feed'));
         $dom = getSimpleHTMLDOM($url);
         $dom = $dom->find('.subcategory-news', 0);
-        if (!$dom) {
+        if (! $dom) {
             throw new \Exception(sprintf('Unable to find css selector on `%s`', $url));
         }
         $dom = defaultLinkTo($dom, $this->getURI());

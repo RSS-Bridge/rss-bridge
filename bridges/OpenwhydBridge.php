@@ -60,6 +60,6 @@ class OpenwhydBridge extends BridgeAbstract
 
     public function getName(): string
     {
-        return (!empty($this->userName) ? $this->userName . ' - ' : '') . 'Openwhyd';
+        return (! empty($this->userName) ? $this->userName . ' - ' : '') . 'Openwhyd';
     }
 }

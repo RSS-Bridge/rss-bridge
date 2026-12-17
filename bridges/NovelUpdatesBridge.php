@@ -19,7 +19,7 @@ class NovelUpdatesBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('n'))) {
+        if (! is_null($this->getInput('n'))) {
             return static::URI . '/series/' . $this->getInput('n') . '/';
         }
 
@@ -51,7 +51,7 @@ class NovelUpdatesBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!empty($this->seriesTitle)) {
+        if (! empty($this->seriesTitle)) {
             return $this->seriesTitle . ' - ' . static::NAME;
         }
         return parent::getName();

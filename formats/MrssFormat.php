@@ -117,7 +117,7 @@ class MrssFormat extends FormatAbstract
             $itemUid = $item->getUid();
             $isPermaLink = 'false';
 
-            if (empty($itemUid) && !empty($itemUri)) {
+            if (empty($itemUid) && ! empty($itemUri)) {
                 // Fallback to provided URI
                 $itemUid = $itemUri;
                 $isPermaLink = 'true';
@@ -131,7 +131,7 @@ class MrssFormat extends FormatAbstract
             $entry = $document->createElement('item');
             $channel->appendChild($entry);
 
-            if (!empty($itemTitle)) {
+            if (! empty($itemTitle)) {
                 $entryTitle = $document->createElement('title');
                 $entry->appendChild($entryTitle);
                 $entryTitle->appendChild($document->createTextNode($itemTitle));
@@ -154,7 +154,7 @@ class MrssFormat extends FormatAbstract
                 }
             }
 
-            if (!empty($itemUri)) {
+            if (! empty($itemUri)) {
                 $entryLink = $document->createElement('link');
                 $entry->appendChild($entryLink);
                 $entryLink->appendChild($document->createTextNode($itemUri));
@@ -165,13 +165,13 @@ class MrssFormat extends FormatAbstract
             $entry->appendChild($entryGuid);
             $entryGuid->appendChild($document->createTextNode($itemUid));
 
-            if (!empty($itemTimestamp)) {
+            if (! empty($itemTimestamp)) {
                 $entryPublished = $document->createElement('pubDate');
                 $entry->appendChild($entryPublished);
                 $entryPublished->appendChild($document->createTextNode(gmdate(\DATE_RFC2822, $itemTimestamp)));
             }
 
-            if (!empty($itemContent)) {
+            if (! empty($itemContent)) {
                 $entryDescription = $document->createElement('description');
                 $entry->appendChild($entryDescription);
                 $entryDescription->appendChild($document->createTextNode($itemContent));

@@ -33,7 +33,7 @@ class ModelKarteiBridge extends BridgeAbstract
         }
 
         $itemlist = $html->find('#photoList .photoPreview');
-        if (!$itemlist) {
+        if (! $itemlist) {
             throwServerException('No gallery');
         }
 
@@ -94,13 +94,13 @@ class ModelKarteiBridge extends BridgeAbstract
             }
             if ($objLink) {
                 $item['uri'] = $objLink->href;
-                if (!empty($item['content'])) {
+                if (! empty($item['content'])) {
                     $item['content'] = '<a href="' . $objLink->href . '" target="_blank">' . $item['content'] . '</a>';
                 }
             } else {
                 $item['uri'] = 'urn:sha1:' . hash('sha1', $item['content']);
             }
-            if (!empty($text)) {
+            if (! empty($text)) {
                 $item['content'] = '<p>' . $text . '</p>' . $item['content'];
             }
 
@@ -110,7 +110,7 @@ class ModelKarteiBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!empty($this->feedName)) {
+        if (! empty($this->feedName)) {
             return $this->feedName . ' - ' . self::NAME;
         }
         return parent::getName();

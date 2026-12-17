@@ -60,14 +60,14 @@ class ZonebourseBridge extends BridgeAbstract
         $dom = getSimpleHTMLDOM(self::URI . $this->getInput('topic'));
         $articles = $dom->find('table#newsScreener tbody tr');
 
-        if (!$articles) {
+        if (! $articles) {
             throwServerException('Failed to retrieve news content');
         }
 
         foreach ($articles as $article) {
             $element = $article->find('.grid a', 0);
 
-            if (!$element || empty($element->plaintext) || empty($element->href)) {
+            if (! $element || empty($element->plaintext) || empty($element->href)) {
                 continue;
             }
 

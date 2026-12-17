@@ -262,7 +262,7 @@ EOD
         }
 
         if (
-            (isset($data->errors) && !isset($data->data)) ||
+            (isset($data->errors) && ! isset($data->data)) ||
             (isset($data->meta) && $data->meta->result_count === 0)
         ) {
             switch ($this->queriedContext) {
@@ -303,7 +303,7 @@ EOD
         $retweetedData = null;
         $retweetedMedia = null;
         $retweetedUsers = null;
-        if (!$hideImages && isset($includesTweets)) {
+        if (! $hideImages && isset($includesTweets)) {
             // There has to be a better PHP way to extract the tweet Ids?
             $includesTweetsIds = [];
             foreach ($includesTweets as $includesTweet) {
@@ -433,8 +433,8 @@ EOD
             // Perform optional non-media tweet skip
             // This check must wait until after retweets are identified
             if (
-                $onlyMediaTweets && !isset($tweet->attachments->media_keys) &&
-                (($isQuote && !isset($quotedTweet->attachments->media_keys)) || !$isQuote)
+                $onlyMediaTweets && ! isset($tweet->attachments->media_keys) &&
+                (($isQuote && ! isset($quotedTweet->attachments->media_keys)) || ! $isQuote)
             ) {
                 // There is no media in current tweet or quoted tweet, skip to next
                 continue;
@@ -459,7 +459,7 @@ EOD
                 } else {
                     $titleText = 'RT: @' . $this->item['username'] . ': ' . $titleText;
                 }
-            } elseif ($isReply  && !$idAsTitle) {
+            } elseif ($isReply  && ! $idAsTitle) {
                 $titleText = 'R: ' . $titleText;
             }
 
@@ -467,7 +467,7 @@ EOD
 
             // Get external link info
             $extURL = null;
-            if (isset($tweet->entities->urls) && !str_contains($tweet->entities->urls[0]->expanded_url, 'twitter.com')) {
+            if (isset($tweet->entities->urls) && ! str_contains($tweet->entities->urls[0]->expanded_url, 'twitter.com')) {
                 $extURL = $tweet->entities->urls[0]->expanded_url;
                 $extDisplayURL = $tweet->entities->urls[0]->display_url;
                 $extTitle = $tweet->entities->urls[0]->title;
@@ -483,7 +483,7 @@ EOD
 
             // Generate Avatar HTML block
             $picture_html = '';
-            if (!$hideProfilePic && isset($this->item['avatar'])) {
+            if (! $hideProfilePic && isset($this->item['avatar'])) {
                 $picture_html = <<<EOD
 <a href="https://twitter.com/{$this->item['username']}">
 <img
@@ -499,7 +499,7 @@ EOD;
             $media_html = '';
             $quoted_media_html = '';
             $ext_media_html = '';
-            if (!$hideImages) {
+            if (! $hideImages) {
                 if (isset($tweet->attachments->media_keys)) {
                     $media_html = $this->createTweetMediaHTML($tweet, $includesMedia, $retweetedMedia);
                 }
@@ -546,7 +546,7 @@ QUOTE;
             }
 
             // Add External Link HTML, if relevant
-            if (isset($extURL) && !$this->getInput('noexternallink')) {
+            if (isset($extURL) && ! $this->getInput('noexternallink')) {
                 $ext_html = <<<EXTERNAL
 <div style="display: table; border-style: solid; border-width: 1px; border-radius: 5px; padding: 5px;">
     $ext_media_html<br>
@@ -645,7 +645,7 @@ EXTERNAL;
                 }
             }
         }
-        if (!isset($matchedUser->username) && isset($includesUsers)) {
+        if (! isset($matchedUser->username) && isset($includesUsers)) {
             foreach ($includesUsers as $includesUser) {
                 if ($includesUser->id === $tweetObject->author_id) {
                     $matchedUser = $includesUser;

@@ -128,7 +128,7 @@ class NineteenHzBridge extends BridgeAbstract
         $document->loadHTML('<?xml encoding="UTF-8">' . mb_scrub($html, 'UTF-8'), LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING);
         $xpath = new DOMXPath($document);
         $tables = $xpath->query('//table[.//th[normalize-space(.)="Event Title @ Venue"]]');
-        if (!$tables->length) {
+        if (! $tables->length) {
             throw new Exception('Could not find the 19Hz event listings');
         }
         $filter = explode('/', $this->getInput('listing') ?? '', 2)[1] ?? '';
@@ -147,7 +147,7 @@ class NineteenHzBridge extends BridgeAbstract
                     $fields[] = trim(preg_replace('/\s+/u', ' ', $cell->textContent));
                 }
                 [$when, $title, $tags, $admission, $organizers] = $fields;
-                if ($title === '' || !$this->matchesLocation($fields, $filter)) {
+                if ($title === '' || ! $this->matchesLocation($fields, $filter)) {
                     continue;
                 }
                 $links = [];

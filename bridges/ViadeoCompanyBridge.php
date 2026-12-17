@@ -29,7 +29,7 @@ class ViadeoCompanyBridge extends BridgeAbstract
 
         foreach ($elements as $element) {
             $title = $element->find('p', 0)->innertext;
-            if (!$title) {
+            if (! $title) {
                 continue;
             }
             $item = [];

@@ -562,7 +562,7 @@ class TrelloBridge extends BridgeAbstract
 
     private function renderAction($action, bool $textOnly = false): string
     {
-        if (!array_key_exists($action->display->translationKey, self::ACTION_TEXTS)) {
+        if (! array_key_exists($action->display->translationKey, self::ACTION_TEXTS)) {
             return '';
         }
 
@@ -573,7 +573,7 @@ class TrelloBridge extends BridgeAbstract
             $type = $entity->type;
             if (
                 $type === 'attachmentPreview'
-                && !$textOnly
+                && ! $textOnly
                 && isset($entity->originalUrl)
             ) {
                 $string = sprintf(
@@ -581,9 +581,9 @@ class TrelloBridge extends BridgeAbstract
                     $entity->originalUrl,
                     $entity->previewUrl ?? ''
                 );
-            } elseif ($type === 'card' && !$textOnly) {
+            } elseif ($type === 'card' && ! $textOnly) {
                 $string = sprintf('<a href="https://trello.com/c/%s">%s</a>', $entity->shortLink, $entity->text);
-            } elseif ($type === 'member' && !$textOnly) {
+            } elseif ($type === 'member' && ! $textOnly) {
                 $string = sprintf('<a href="https://trello.com/%s">%s</a>', $entity->username, $entity->text);
             } elseif ($type === 'date') {
                 $string = gmdate('M j, Y \a\t g:i A T', strtotime($entity->date));

@@ -27,14 +27,14 @@ class MsnMondeBridge extends FeedExpander
 
     protected function parseItem(array $item): ?array
     {
-        if (!preg_match('#fr-fr/actualite.*/ar-(?<id>[\w]*)\?#', $item['uri'], $matches)) {
+        if (! preg_match('#fr-fr/actualite.*/ar-(?<id>[\w]*)\?#', $item['uri'], $matches)) {
             return null;
         }
 
         $jsonString = getContents(self::JSON_URL . $matches['id']);
         $json = json_decode($jsonString, true);
         $item['content'] = $json['body'];
-        if (!empty($json['authors'])) {
+        if (! empty($json['authors'])) {
             $item['author'] = reset($json['authors'])['name'];
         }
         $item['timestamp'] = $json['createdDateTime'];

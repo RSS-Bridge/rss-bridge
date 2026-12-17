@@ -6,7 +6,7 @@ final class Json
     public static function encode($value, $pretty = true, bool $asciiSafe = false): string
     {
         $flags = JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES;
-        if (!$asciiSafe) {
+        if (! $asciiSafe) {
             $flags |= JSON_UNESCAPED_UNICODE;
         }
         if ($pretty) {
@@ -186,7 +186,7 @@ function parse_mime_type($url)
                 $file = fopen('/etc/mime.types', 'r');
                 while (($line = fgets($file)) !== false) {
                     $line = trim(preg_replace('/#.*/', '', $line));
-                    if (!$line) {
+                    if (! $line) {
                         continue;
                     }
                     $parts = preg_split('/\s+/', $line);
@@ -213,7 +213,7 @@ function parse_mime_type($url)
     }
 
     $ext = strtolower(pathinfo($url, PATHINFO_EXTENSION));
-    if (!empty($mime[$ext])) {
+    if (! empty($mime[$ext])) {
         return $mime[$ext];
     }
 

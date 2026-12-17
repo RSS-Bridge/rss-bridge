@@ -75,12 +75,12 @@ class WebfailBridge extends BridgeAbstract
             }
 
             $description = '';
-            if (!is_null($element->find('div.wf-news-description', 0))) {
+            if (! is_null($element->find('div.wf-news-description', 0))) {
                 $description = $element->find('div.wf-news-description', 0)->innertext;
             }
 
             $infoElement = $element->find('div.wf-small', 0);
-            if (!is_null($infoElement)) {
+            if (! is_null($infoElement)) {
                 if (preg_match('/(\d{2}\.\d{2}\.\d{4})/m', $infoElement->innertext, $matches) === 1) {
                     $dt = DateTime::createFromFormat('!d.m.Y', $matches[1]);
                     if ($dt !== false) {
@@ -109,18 +109,18 @@ class WebfailBridge extends BridgeAbstract
             $item['title'] = $this->fixTitle($article->find('a', 1)->innertext);
 
             // Images, videos and gifs are provided in their own unique way
-            if (!is_null($article->find('img.wf-image', 0))) { // Image type
+            if (! is_null($article->find('img.wf-image', 0))) { // Image type
                 $item['uri'] = $this->getURI() . $article->find('a', 2)->href;
                 $item['content'] = '<a href="'
                 . $item['uri']
                 . '"><img src="'
                 . $article->find('img.wf-image', 0)->src
                 . '"></a>';
-            } elseif (!is_null($article->find('div.wf-video', 0))) { // Video type
+            } elseif (! is_null($article->find('div.wf-video', 0))) { // Video type
                 $videoId = $this->getVideoId($article->find('div.wf-play', 0)->onclick);
                 $item['uri'] = 'https://www.youtube.com/watch?v=' . $videoId;
                 $item['content'] = handleYoutube($videoId);
-            } elseif (!is_null($article->find('video[id*=gif-]', 0))) { // Gif type
+            } elseif (! is_null($article->find('video[id*=gif-]', 0))) { // Gif type
                 $item['uri'] = $this->getURI() . $article->find('a', 2)->href;
                 $item['content'] = '<video controls src="'
                 . $article->find('video[id*=gif-]', 0)->src

@@ -30,12 +30,12 @@ class LegifranceJOBridge extends BridgeAbstract
                 foreach ($origins as $origin) {
                     $this->items[] = $this->extractItem($section, $subsection, $origin);
                 }
-                if (!empty($origins)) {
+                if (! empty($origins)) {
                     continue;
                 }
                 $this->items[] = $this->extractItem($section, $subsection);
             }
-            if (!empty($subsections)) {
+            if (! empty($subsections)) {
                 continue;
             }
             $this->items[] = $this->extractItem($section);
@@ -50,10 +50,10 @@ class LegifranceJOBridge extends BridgeAbstract
         $item['uri'] = $this->uri . '#' . count($this->items);
         $item['title'] = $section->plaintext;
 
-        if (!is_null($origin)) {
+        if (! is_null($origin)) {
             $item['title'] = '[ ' . $item['title'] . ' / ' . $subsection->plaintext . ' ] ' . $origin->plaintext;
             $data = $origin;
-        } elseif (!is_null($subsection)) {
+        } elseif (! is_null($subsection)) {
             $item['title'] = '[ ' . $item['title'] . ' ] ' . $subsection->plaintext;
             $data = $subsection;
         } else {

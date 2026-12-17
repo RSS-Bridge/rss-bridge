@@ -73,7 +73,7 @@ class TheHackerNewsBridge extends BridgeAbstract
             $item = [];
             $item['uri'] = $article_url;
             $item['title'] = $article_title;
-            if (!empty($article_author)) {
+            if (! empty($article_author)) {
                 $item['author'] = $article_author;
             }
             $item['enclosures'] = $article_thumbnail;

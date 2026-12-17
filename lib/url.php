@@ -33,7 +33,7 @@ final class Url implements \Stringable
 
     public static function fromString(string $url): self
     {
-        if (!self::validate($url)) {
+        if (! self::validate($url)) {
             throw new UrlException(sprintf('Illegal url: "%s"', $url));
         }
 
@@ -92,7 +92,7 @@ final class Url implements \Stringable
 
     public function withScheme(string $scheme): self
     {
-        if (!in_array($scheme, ['http', 'https'], true)) {
+        if (! in_array($scheme, ['http', 'https'], true)) {
             throw new UrlException(sprintf('Invalid scheme %s', $scheme));
         }
         $clone = clone $this;
@@ -116,7 +116,7 @@ final class Url implements \Stringable
 
     public function withPath(string $path): self
     {
-        if (!str_starts_with($path, '/')) {
+        if (! str_starts_with($path, '/')) {
             throw new UrlException(sprintf('Path must start with forward slash: %s', $path));
         }
         if (str_starts_with($path, '//')) {

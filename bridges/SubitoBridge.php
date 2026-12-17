@@ -71,7 +71,7 @@ class SubitoBridge extends BridgeAbstract
                     $html .= $value->value . ' ';
                 }
 
-                if (!$skip_feature) {
+                if (! $skip_feature) {
                     $html .= '<br>';
                     $features_html[] = $html;
                 }

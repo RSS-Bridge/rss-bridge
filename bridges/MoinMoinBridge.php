@@ -121,10 +121,10 @@ class MoinMoinBridge extends BridgeAbstract
                     $item['content'] = $this->cleanArticle($section[2]);
             }
 
-            if (!is_null($author)) {
+            if (! is_null($author)) {
                 $item['author'] = $author;
             }
-            if (!is_null($timestamp)) {
+            if (! is_null($timestamp)) {
                 $item['timestamp'] = $timestamp;
             }
             $item['title'] = strip_tags($section[1]);
@@ -210,13 +210,13 @@ class MoinMoinBridge extends BridgeAbstract
 
         // For IDs
         $anchor = $html->find($this->getInput('separator') . '[id=]', 0);
-        if (!is_null($anchor)) {
+        if (! is_null($anchor)) {
             return $this->getInput('source') . '#' . $anchor->id;
         }
 
         // For actual anchors
         $anchor = $html->find($this->getInput('separator') . '[href=]', 0);
-        if (!is_null($anchor)) {
+        if (! is_null($anchor)) {
             return $anchor->href;
         }
 
@@ -283,7 +283,7 @@ class MoinMoinBridge extends BridgeAbstract
                     break;
                 case '#': // it's an ID
                 default: // probably something like ? or &, skip empty ones
-                    if (!isset($anchor->href)) {
+                    if (! isset($anchor->href)) {
                         break;
                     }
                     $anchor->href = $source . $anchor->href;
@@ -299,7 +299,7 @@ class MoinMoinBridge extends BridgeAbstract
      */
     private function followAnchor($anchor): ?\simple_html_dom
     {
-        if (!str_contains($anchor, $this->findDomain($this->getInput('source')))) {
+        if (! str_contains($anchor, $this->findDomain($this->getInput('source')))) {
             return null;
         }
 

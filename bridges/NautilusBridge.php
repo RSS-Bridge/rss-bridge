@@ -109,7 +109,7 @@ class NautilusBridge extends FeedExpander
         }
 
         $article_main = $dom->find('div.article-content', 0);
-        if (!$article_main) {
+        if (! $article_main) {
             $item['content'] = $content;
             return $item;
         }
@@ -124,11 +124,11 @@ class NautilusBridge extends FeedExpander
     private function extractNextData(\simple_html_dom $dom): ?array
     {
         $script = $dom->find('script#__NEXT_DATA__', 0);
-        if (!$script) {
+        if (! $script) {
             $script = $dom->getElementById('__NEXT_DATA__');
         }
 
-        if (!$script) {
+        if (! $script) {
             return null;
         }
 
@@ -159,7 +159,7 @@ class NautilusBridge extends FeedExpander
         }
 
         $blocks = $page_props['blocks'] ?? ($page_props['post']['contentBlocks']['blocks'] ?? []);
-        if (!is_array($blocks) || count($blocks) === 0) {
+        if (! is_array($blocks) || count($blocks) === 0) {
             return $content;
         }
 
@@ -169,7 +169,7 @@ class NautilusBridge extends FeedExpander
         }
 
         $article_main = str_get_html('<div>' . $article_html . '</div>');
-        if (!$article_main) {
+        if (! $article_main) {
             return $content . defaultLinkTo($article_html, self::URI);
         }
 
@@ -216,11 +216,11 @@ class NautilusBridge extends FeedExpander
         $html = '';
 
         foreach ($blocks as $block) {
-            if (!is_array($block)) {
+            if (! is_array($block)) {
                 continue;
             }
 
-            if (!empty($block['innerHTML']) && is_string($block['innerHTML'])) {
+            if (! empty($block['innerHTML']) && is_string($block['innerHTML'])) {
                 $html .= $block['innerHTML'];
                 continue;
             }

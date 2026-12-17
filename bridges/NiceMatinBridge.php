@@ -23,7 +23,7 @@ class NiceMatinBridge extends FeedExpander
         $html = getSimpleHTMLDOMCached($url);
 
         $content = $html->find('article', 0);
-        if (!$content) {
+        if (! $content) {
             return "Could not find 'section'!";
         }
 

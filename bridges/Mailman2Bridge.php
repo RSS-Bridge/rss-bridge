@@ -48,7 +48,7 @@ class Mailman2Bridge extends BridgeAbstract
         }
 
         foreach ($archives as $archive) {
-            if (!$archive['bydate']) {
+            if (! $archive['bydate']) {
                 continue;
             }
 

@@ -179,7 +179,7 @@ class ZDNetBridge extends FeedExpander
         $article = getSimpleHTMLDOMCached($item['uri']);
 
         $articleTag = $article->find('article', 0) ?? $article->find('.c-articleContent', 0);
-        if (!$articleTag) {
+        if (! $articleTag) {
             $this->logger->info('Unable to parse <article> tag in ' . $item['uri']);
             return $item;
         }

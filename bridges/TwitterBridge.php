@@ -301,7 +301,7 @@ EOD
         $tweetIds = [];
         // Filter out unwanted tweets
         foreach ($data->tweets as $tweet) {
-            if (!$tweet) {
+            if (! $tweet) {
                 continue;
             }
 
@@ -369,7 +369,7 @@ EOD
                 }
             }
 
-            if (!$realtweet) {
+            if (! $realtweet) {
                 $realtweet = $tweet;
             }
 
@@ -455,7 +455,7 @@ EOD
 
             // Add avatar
             $picture_html = '';
-            if (!$hidePictures) {
+            if (! $hidePictures) {
                 $picture_html = <<<EOD
 <a href="https://twitter.com/{$item['username']}">
 <img
@@ -476,7 +476,7 @@ EOD;
 
             // Get images
             $media_html = '';
-            if (!$this->getInput('noimg')) {
+            if (! $this->getInput('noimg')) {
                 foreach ($medias as $media) {
                     switch ($media->type) {
                         case 'photo':
@@ -508,7 +508,7 @@ EOD;
                                         $video = $variant->url;
                                     }
                                 }
-                                if (!is_null($video)) {
+                                if (! is_null($video)) {
                                     // add enclosures
                                     $item['enclosures'][] = $video;
                                     $item['enclosures'][] = $poster;

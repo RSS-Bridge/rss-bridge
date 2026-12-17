@@ -44,7 +44,7 @@ class Ipv4Address implements \Stringable
     public function isPublic(): bool
     {
         // TODO: migrate to FILTER_FLAG_GLOBAL_RANGE in php 8.2
-        return !$this->isPrivate() && !$this->isReserved();
+        return ! $this->isPrivate() && ! $this->isReserved();
     }
 
     public function isPrivate(): bool

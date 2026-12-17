@@ -41,15 +41,15 @@ class NovayaGazetaEuropeBridge extends BridgeAbstract
         $data = json_decode($json);
 
         foreach ($data->records as $record) {
-            if (!isset($record->blocks)) {
+            if (! isset($record->blocks)) {
                 continue;
             }
             foreach ($record->blocks as $block) {
-                if (!property_exists($block, 'date')) {
+                if (! property_exists($block, 'date')) {
                     continue;
                 }
                 $title = strip_tags($block->title);
-                if (!empty($block->subtitle)) {
+                if (! empty($block->subtitle)) {
                     $title .= '. ' . strip_tags($block->subtitle);
                 }
                 $item = [
@@ -84,7 +84,7 @@ class NovayaGazetaEuropeBridge extends BridgeAbstract
     private function convertBody($data): string
     {
         $body = '';
-        if ($data->previewUrl !== null && !$data->isPreviewHidden) {
+        if ($data->previewUrl !== null && ! $data->isPreviewHidden) {
             $body .= '<figure><img src="' . $data->previewUrl . '"/>';
             if ($data->previewCaption !== null) {
                 $body .= '<figcaption>' . $data->previewCaption . '</figcaption>';
@@ -94,7 +94,7 @@ class NovayaGazetaEuropeBridge extends BridgeAbstract
         if ($data->lead !== null) {
             $body .= "<p><b>{$data->lead}</b></p>";
         }
-        if (!empty($data->body)) {
+        if (! empty($data->body)) {
             foreach ($data->body as $datum) {
                 $body .= self::convertElement($datum);
             }

@@ -52,12 +52,12 @@ class TldrTechBridge extends BridgeAbstract
             $response = getContents($url, [], [], true);
         } catch (HttpException $e) {
             $response = $e->response;
-            if (!$response instanceof \Response || $response->getCode() !== 307) {
+            if (! $response instanceof \Response || $response->getCode() !== 307) {
                 throw $e;
             }
         }
         $location = $response->getHeader('Location');
-        if (!str_starts_with($location, self::URI)) {
+        if (! str_starts_with($location, self::URI)) {
             throw new \Exception(
                 'tldr.tech has tried redirecting away from the site: ' . $location
             );
@@ -113,7 +113,7 @@ class TldrTechBridge extends BridgeAbstract
     {
         $html = getSimpleHTMLDOMCached((string) $url);
         $content = $html->find('div.content-center.mt-5', 0);
-        if (!$content) {
+        if (! $content) {
             throw new \Exception('Could not find content');
         }
         $subscribe_form = $content->find('div.mt-5 form', 0);

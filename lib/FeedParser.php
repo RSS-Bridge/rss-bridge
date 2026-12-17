@@ -59,7 +59,7 @@ final class FeedParser
             // atom 1.0
             $feed['title'] = (string)$xml->title;
             // Find best link (only one, or first of 'alternate')
-            if (!isset($xml->link)) {
+            if (! isset($xml->link)) {
                 $feed['uri'] = '';
             } elseif (count($xml->link) === 1) {
                 $feed['uri'] = (string)$xml->link[0]['href'];
@@ -160,7 +160,7 @@ final class FeedParser
 
         foreach ($feedItem as $k => $v) {
             $hasChildren = count($v) !== 0;
-            if (!$hasChildren) {
+            if (! $hasChildren) {
                 if ($k === 'category') {
                     $item['categories'][] = (string) $v;
                 }
@@ -206,7 +206,7 @@ final class FeedParser
                 'type'      => (string) $enclosure['type'],
             ];
         }
-        if (!$item['uri']) {
+        if (! $item['uri']) {
             // Let's use guid as uri if it's a permalink
             if (isset($feedItem->guid)) {
                 foreach ($feedItem->guid->attributes() as $attribute => $value) {
@@ -224,7 +224,7 @@ final class FeedParser
         $item['author'] = $feedItem->author ?? $feedItem->creator ?? $dc->creator ?? $media->credit ?? '';
         $item['author'] = (string) $item['author'];
 
-        if (isset($feedItem->enclosure) && !empty($feedItem->enclosure['url'])) {
+        if (isset($feedItem->enclosure) && ! empty($feedItem->enclosure['url'])) {
             $item['enclosures'] = [
                 (string) $feedItem->enclosure['url'],
             ];

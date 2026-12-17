@@ -106,7 +106,7 @@ class YGGTorrentBridge extends BridgeAbstract
 
         $count = 0;
         $results = $html->find('.results', 0);
-        if (!$results) {
+        if (! $results) {
             return;
         }
 

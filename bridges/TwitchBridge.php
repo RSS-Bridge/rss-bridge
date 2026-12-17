@@ -117,13 +117,13 @@ EOD;
 
             // Add categories for tags and played game
             $item['categories'] = $video->tags;
-            if (!is_null($video->game)) {
+            if (! is_null($video->game)) {
                 $item['categories'][] = $video->game->displayName;
             }
 
             $contentTags = $video->contentTags ?? [];
             foreach ($contentTags as $tag) {
-                if (!$tag->isLanguageTag) {
+                if (! $tag->isLanguageTag) {
                     $item['categories'][] = $tag->localizedName;
                 }
             }
@@ -241,7 +241,7 @@ EOD;
 
     public function getName()
     {
-        if (!is_null($this->getInput('channel'))) {
+        if (! is_null($this->getInput('channel'))) {
             return $this->getInput('channel') . ' twitch videos';
         }
 
@@ -250,7 +250,7 @@ EOD;
 
     public function getURI()
     {
-        if (!is_null($this->getInput('channel'))) {
+        if (! is_null($this->getInput('channel'))) {
             return self::URI . $this->getInput('channel');
         }
 
