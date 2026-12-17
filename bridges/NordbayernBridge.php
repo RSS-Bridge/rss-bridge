@@ -107,7 +107,7 @@ class NordbayernBridge extends BridgeAbstract
             unset($input['hideNNPlus']);
         }
         if (isset($input['policeReports'])) {
-            if (!filter_var($input['policeReports'], FILTER_VALIDATE_BOOLEAN)) {
+            if (! filter_var($input['policeReports'], FILTER_VALIDATE_BOOLEAN)) {
                 $input['hidePolizeiberichte'] = 'on';
             }
             unset($input['policeReports']);
@@ -118,7 +118,7 @@ class NordbayernBridge extends BridgeAbstract
     public function collectData(): void
     {
         $region = $this->getInput('region');
-        if (!in_array($region, ['nurnberg', 'fuerth', 'erlangen'], true)) {
+        if (! in_array($region, ['nurnberg', 'fuerth', 'erlangen'], true)) {
             $region = 'region/' . $region;
         }
         $url = self::URI . '/' . $region;
@@ -132,7 +132,7 @@ class NordbayernBridge extends BridgeAbstract
         $img = $picture->find('img', 0);
         if ($img) {
             $imgUrl = $img->src;
-            if (!preg_match('#/logo-.*\.png#', $imgUrl)) {
+            if (! preg_match('#/logo-.*\.png#', $imgUrl)) {
                 return '<br><img src="' . $imgUrl . '">';
             }
         }
@@ -154,8 +154,8 @@ class NordbayernBridge extends BridgeAbstract
                 $content .= $this->getUseFullContent($element);
             } elseif (
                 $element->tag === 'div' &&
-                !str_contains((string) $element->class, 'article__infobox') &&
-                !str_contains((string) $element->class, 'authorinfo')
+                ! str_contains((string) $element->class, 'article__infobox') &&
+                ! str_contains((string) $element->class, 'authorinfo')
             ) {
                 $content .= $this->getUseFullContent($element);
             } elseif (
@@ -251,7 +251,7 @@ class NordbayernBridge extends BridgeAbstract
 
     private function isInsideSection($article, ?\simple_html_dom_node $section): bool
     {
-        if (!$section instanceof \simple_html_dom_node) {
+        if (! $section instanceof \simple_html_dom_node) {
             return false;
         }
         $ancestor = $article->parent;
@@ -280,7 +280,7 @@ class NordbayernBridge extends BridgeAbstract
             }
 
             $url = $article->find('a', 0)->href;
-            if (!isset($url) || $url == '') {
+            if (! isset($url) || $url == '') {
                 continue;
             }
 

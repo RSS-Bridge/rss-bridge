@@ -91,7 +91,7 @@ function html_find_seo_metadata($html): array
                 $element = $html->find("meta[property={$field}], meta[name={$field}]");
             }
             // Found something? Extract the value and populate Entry field
-            if (!empty($element)) {
+            if (! empty($element)) {
                 $element = $element[0];
                 $field_value = '';
                 if ($field === 'canonical') {
@@ -101,7 +101,7 @@ function html_find_seo_metadata($html): array
                 } else {
                     $field_value = $element->content;
                 }
-                if (!empty($field_value)) {
+                if (! empty($field_value)) {
                     if ($field === 'article:author:first_name' || $field === 'profile:first_name') {
                         $author_first_name = $field_value;
                     } elseif ($field === 'article:author:last_name' || $field === 'profile:last_name') {
@@ -116,7 +116,7 @@ function html_find_seo_metadata($html): array
     }
 
     // Populate author from first name and last name if all we have is nothing or Twitter @username
-    if ((!isset($item['author']) || $item['author'][0] === '@') && (is_string($author_first_name) || is_string($author_last_name))) {
+    if ((! isset($item['author']) || $item['author'][0] === '@') && (is_string($author_first_name) || is_string($author_last_name))) {
         $author = '';
         if (is_string($author_first_name)) {
             $author = $author_first_name;
@@ -155,7 +155,7 @@ function html_find_seo_metadata($html): array
     $ldjson_is_of_type = function (array $json, $allowed_types): bool {
         if (isset($json['@type'])) {
             $json_types = $json['@type'];
-            if (!is_array($json_types)) {
+            if (! is_array($json_types)) {
                 $json_types = [$json_types];
             }
             foreach ($json_types as $item_type) {
@@ -185,7 +185,7 @@ function html_find_seo_metadata($html): array
                     // For each item property, look for corresponding JSON fields and populate the item
                     foreach ($ldjson_article_mappings as $property => $field_list) {
                         // Skip fields already found as <meta> tags, except Twitter @username (because we might find a better name)
-                        if (!isset($item[$property]) || ($property === 'author' && $item['author'][0] === '@')) {
+                        if (! isset($item[$property]) || ($property === 'author' && $item['author'][0] === '@')) {
                             foreach ($field_list as $field) {
                                 $json_root = $json;
                                 // If necessary, navigate inside the JSON object to access a nested field
@@ -205,7 +205,7 @@ function html_find_seo_metadata($html): array
                                             break;
                                         }
                                     }
-                                    if (!$json_navigate_ok) {
+                                    if (! $json_navigate_ok) {
                                         continue; // Desired path not found in JSON, skip this field
                                     }
                                     $field = $field[0];
@@ -217,7 +217,7 @@ function html_find_seo_metadata($html): array
                                     if (is_array($field_value) && isset($field_value[0])) {
                                         $field_value = $field_value[0]; // Different versions of the same enclosure? Take the first one
                                     }
-                                    if (is_string($field_value) && !empty($field_value)) {
+                                    if (is_string($field_value) && ! empty($field_value)) {
                                         if ($property === 'author' && $field === '@id') {
                                             $ldjson_author_id = $field_value; // Author is referred to by its ID: We'll see later if we can resolve it
                                         } else {
@@ -240,7 +240,7 @@ function html_find_seo_metadata($html): array
     }
 
     // Attempt to resolve ld+json author if all we have is nothing or Twitter @username
-    if ((!isset($item['author']) || $item['author'][0] === '@') && $ldjson_author_id !== null && isset($ldjson_author_mappings[$ldjson_author_id])) {
+    if ((! isset($item['author']) || $item['author'][0] === '@') && $ldjson_author_id !== null && isset($ldjson_author_mappings[$ldjson_author_id])) {
         $item['author'] = $ldjson_author_mappings[$ldjson_author_id];
     }
 

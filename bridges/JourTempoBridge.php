@@ -47,15 +47,15 @@ class JourTempoBridge extends BridgeAbstract
             ] as $key => $label
         ) {
             $day = $data[$key] ?? null;
-            if (!is_array($day) || !isset($day['date'], $day['code'])) {
+            if (! is_array($day) || ! isset($day['date'], $day['code'])) {
                 continue;
             }
             $title = sprintf('%s %s : %s', $label, $this->formatDate($day['date']), $day['libelle'] ?? $day['code']);
             $content = '<p>' . htmlspecialchars($title) . '</p>';
-            if (!empty($day['detail'])) {
+            if (! empty($day['detail'])) {
                 $content .= '<p>' . htmlspecialchars($day['detail']) . '</p>';
             }
-            if (!empty($data['attribution'])) {
+            if (! empty($data['attribution'])) {
                 $content .= '<p><small>' . htmlspecialchars($data['attribution']) . '</small></p>';
             }
             $this->items[] = [

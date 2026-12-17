@@ -50,7 +50,7 @@ class BakaUpdatesMangaReleasesBridge extends BridgeAbstract
     {
         if ($this->queriedContext == 'By series') {
             $series_id = $this->getInput('series_id');
-            if (!empty($series_id)) {
+            if (! empty($series_id)) {
                 return self::URI . 'releases.html?search=' . $series_id . '&stype=series';
             }
         } else {  // queriedContext == 'By list'
@@ -62,7 +62,7 @@ class BakaUpdatesMangaReleasesBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!empty($this->feedName)) {
+        if (! empty($this->feedName)) {
             return $this->feedName . ' - ' . self::NAME;
         }
         return parent::getName();
@@ -99,7 +99,7 @@ class BakaUpdatesMangaReleasesBridge extends BridgeAbstract
 
         // content is an unstructured pile of divs, ugly to parse
         $cols = $html->find('div#main_content div.row > div.text');
-        if (!$cols) {
+        if (! $cols) {
             throwServerException('No releases');
         }
 
@@ -135,17 +135,17 @@ class BakaUpdatesMangaReleasesBridge extends BridgeAbstract
             }
 
             $objVolume = $cols[2];
-            if ($objVolume && !empty($objVolume->plaintext)) {
+            if ($objVolume && ! empty($objVolume->plaintext)) {
                 $title[] = 'Vol.' . $objVolume->plaintext;
             }
 
             $objChapter = $cols[3];
-            if ($objChapter && !empty($objChapter->plaintext)) {
+            if ($objChapter && ! empty($objChapter->plaintext)) {
                 $title[] = 'Chp.' . $objChapter->plaintext;
             }
 
             $objAuthor = $cols[4];
-            if ($objAuthor && !empty($objAuthor->plaintext)) {
+            if ($objAuthor && ! empty($objAuthor->plaintext)) {
                 $item['author'] = $this->filterHTML($objAuthor->plaintext);
                 $item['content'] .= '<p>Groups: ' . $this->filterText($objAuthor->innertext) . '</p>';
             }
@@ -181,7 +181,7 @@ class BakaUpdatesMangaReleasesBridge extends BridgeAbstract
         foreach ($rows as $cols) {
             // check if current manga is in user's list.
             $id = $this->findId($cols[0]);
-            if (!array_search($id, $list, true)) {
+            if (! array_search($id, $list, true)) {
                 continue;
             }
 
@@ -197,12 +197,12 @@ class BakaUpdatesMangaReleasesBridge extends BridgeAbstract
             }
 
             $objVolChap = $cols[1];
-            if ($objVolChap && !empty($objVolChap->plaintext)) {
+            if ($objVolChap && ! empty($objVolChap->plaintext)) {
                 $title[] = $this->filterHTML($objVolChap->innertext);
             }
 
             $objAuthor = $cols[2];
-            if ($objAuthor && !empty($objAuthor->plaintext)) {
+            if ($objAuthor && ! empty($objAuthor->plaintext)) {
                 $item['author'] = $this->filterHTML($objAuthor->plaintext);
                 $item['content'] .= '<p>Groups: ' . $this->filterHTML($objAuthor->innertext) . '</p>';
             }

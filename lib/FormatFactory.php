@@ -20,11 +20,11 @@ class FormatFactory
 
     public function create(string $name): FormatAbstract
     {
-        if (!preg_match('/^[a-zA-Z0-9-]*$/', $name)) {
+        if (! preg_match('/^[a-zA-Z0-9-]*$/', $name)) {
             throw new \InvalidArgumentException('Format name invalid!');
         }
         $sanitizedName = $this->sanitizeName($name);
-        if (!$sanitizedName) {
+        if (! $sanitizedName) {
             throw new \InvalidArgumentException(sprintf('Unknown format given `%s`', $name));
         }
         $className = '\\' . $sanitizedName . 'Format';

@@ -123,7 +123,7 @@ class DRKBlutspendeBridge extends FeedExpander
             HTML;
         }
 
-        $majorOffers = array_filter($offers, fn ($title): bool => !in_array($title, self::OFFER_LOW_PRIORITIES, true), ARRAY_FILTER_USE_KEY);
+        $majorOffers = array_filter($offers, fn ($title): bool => ! in_array($title, self::OFFER_LOW_PRIORITIES, true), ARRAY_FILTER_USE_KEY);
         foreach ($majorOffers as $offerTitle => [$offerText, $offerImages]) {
             $itemContent .= <<<HTML
             <div>
@@ -210,12 +210,12 @@ class DRKBlutspendeBridge extends FeedExpander
             $elements = $parentElement->find('a[data-lightbox]');
             foreach ($elements as $i => $element) {
                 $url = trim($element->getAttribute('href'));
-                if (!$url) {
+                if (! $url) {
                     continue;
                 }
 
                 $title = trim($element->getAttribute('title'));
-                if (!$title) {
+                if (! $title) {
                     $number = $i + 1;
                     $title = "Foto {$number}";
                 }
@@ -234,7 +234,7 @@ class DRKBlutspendeBridge extends FeedExpander
         foreach ($offerElements as $element) {
             $title = self::getCleanPlainText($element->find(':is(h1,h2,h3,h4,h5,h6)', 0));
             $text = trim(substr(self::getCleanPlainText($element), strlen($title)));
-            if (!$title || !$text) {
+            if (! $title || ! $text) {
                 continue;
             }
 
@@ -242,7 +242,7 @@ class DRKBlutspendeBridge extends FeedExpander
             foreach ($linkElements as $linkElement) {
                 $linkText = trim($linkElement->plaintext);
                 $linkUrl = trim($linkElement->getAttribute('href'));
-                if (!$linkText || !$linkUrl) {
+                if (! $linkText || ! $linkUrl) {
                     continue;
                 }
 

@@ -35,7 +35,7 @@ class ABCNewsBridge extends BridgeAbstract
         $url = sprintf('https://www.abc.net.au/news/%s', $this->getInput('topic'));
         $dom = getSimpleHTMLDOM($url);
         $dom = $dom->find('div[data-component="PaginationList"]', 0);
-        if (!$dom) {
+        if (! $dom) {
             throw new \Exception(sprintf('Unable to find css selector on `%s`', $url));
         }
         $dom = defaultLinkTo($dom, $this->getURI());

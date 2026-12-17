@@ -30,7 +30,7 @@ class GoogleSearchBridge extends BridgeAbstract
         $dom = getSimpleHTMLDOM($this->getURI(), ['Accept-language: en-US']);
         $result = $dom->find('div[id=res]', 0);
 
-        if (!$result) {
+        if (! $result) {
             return;
         }
 

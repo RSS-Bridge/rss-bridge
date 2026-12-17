@@ -25,7 +25,7 @@ class PicartoBridge extends BridgeAbstract
     {
         $channel = $this->getInput('channel');
         $data = json_decode(getContents('https://api.picarto.tv/api/v1/channel/name/' . $channel), true);
-        if (!$data['online']) {
+        if (! $data['online']) {
             return;
         }
         $lastLive = new \DateTime($data['last_live']);

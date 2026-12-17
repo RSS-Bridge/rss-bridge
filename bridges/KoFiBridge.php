@@ -61,7 +61,7 @@ class KoFiBridge extends BridgeAbstract
     private function getFullContent(\simple_html_dom $html): ?string
     {
         foreach ($html->find('script[type="text/javascript"]') as $script) {
-            if (!empty($script->innertext)) {
+            if (! empty($script->innertext)) {
                 if (str_contains($script->innertext, "shadowDom.innerHTML += '")) {
                     preg_match_all('/d\N+/i', $script->innertext, $aMatches);
                     if ($aMatches[0] === []) {

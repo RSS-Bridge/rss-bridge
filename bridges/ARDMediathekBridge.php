@@ -110,7 +110,7 @@ class ARDMediathekBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!empty($this->title)) {
+        if (! empty($this->title)) {
             return $this->title;
         }
         return parent::getName();

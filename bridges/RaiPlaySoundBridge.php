@@ -86,7 +86,7 @@ class RaiPlaySoundBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!empty($this->title)) {
+        if (! empty($this->title)) {
             return $this->title;
         }
         return parent::getName();
@@ -94,7 +94,7 @@ class RaiPlaySoundBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!empty($this->uri)) {
+        if (! empty($this->uri)) {
             return $this->uri;
         }
         return parent::getURI();
@@ -102,7 +102,7 @@ class RaiPlaySoundBridge extends BridgeAbstract
 
     public function getIcon()
     {
-        if (!empty($this->icon)) {
+        if (! empty($this->icon)) {
             return $this->icon;
         }
         return parent::getIcon();

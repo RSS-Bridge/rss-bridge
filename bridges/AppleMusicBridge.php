@@ -75,7 +75,7 @@ class AppleMusicBridge extends BridgeAbstract
         $json = json_decode($html);
         $result = $json->results;
 
-        if (!is_array($result) || count($result) === 0) {
+        if (! is_array($result) || count($result) === 0) {
             throwServerException('There is no artist with id "' . $this->getInput('artist') . '".');
         }
 
@@ -108,13 +108,13 @@ class AppleMusicBridge extends BridgeAbstract
             // Apple redirects (301) if the artist name in the url is wrong, so use the canonical link
             $lookup = json_decode(getContents('https://itunes.apple.com/lookup?id=' . urlencode($this->getInput('artist'))));
             $url = strtok($lookup->results[0]->artistLinkUrl ?? '', '?');
-            if (!$url) {
+            if (! $url) {
                 return parent::getIcon();
             }
 
             $html = getSimpleHTMLDOMCached($url);
             $meta = $html->find('meta[property="og:image"]', 0);
-            if (!$meta) {
+            if (! $meta) {
                 return parent::getIcon();
             }
 

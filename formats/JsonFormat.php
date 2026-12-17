@@ -62,28 +62,28 @@ class JsonFormat extends FormatAbstract
                 $entry['id'] = $entryUri;
             }
 
-            if (!empty($entryTitle)) {
+            if (! empty($entryTitle)) {
                 $entry['title'] = $entryTitle;
             }
-            if (!empty($entryAuthor)) {
+            if (! empty($entryAuthor)) {
                 $entry['author'] = [
                     'name' => $entryAuthor,
                 ];
             }
-            if (!empty($entryTimestamp)) {
+            if (! empty($entryTimestamp)) {
                 $entry['date_modified'] = gmdate(\DATE_ATOM, $entryTimestamp);
             }
-            if (!empty($entryUri)) {
+            if (! empty($entryUri)) {
                 $entry['url'] = $entryUri;
             }
-            if (!empty($entryContent)) {
+            if (! empty($entryContent)) {
                 if (is_html($entryContent)) {
                     $entry['content_html'] = $entryContent;
                 } else {
                     $entry['content_text'] = $entryContent;
                 }
             }
-            if (!empty($entryEnclosures)) {
+            if (! empty($entryEnclosures)) {
                 $entry['attachments'] = [];
                 foreach ($entryEnclosures as $enclosure) {
                     $entry['attachments'][] = [
@@ -92,13 +92,13 @@ class JsonFormat extends FormatAbstract
                     ];
                 }
             }
-            if (!empty($entryCategories)) {
+            if (! empty($entryCategories)) {
                 $entry['tags'] = [];
                 foreach ($entryCategories as $category) {
                     $entry['tags'][] = $category;
                 }
             }
-            if (!empty($vendorFields)) {
+            if (! empty($vendorFields)) {
                 $entry['_rssbridge'] = $vendorFields;
             }
 

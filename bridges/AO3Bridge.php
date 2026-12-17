@@ -150,7 +150,7 @@ class AO3Bridge extends BridgeAbstract
             $item = [];
 
             $title = $element->find('div h4 a', 0);
-            if (!isset($title)) {
+            if (! isset($title)) {
                 continue; // discard deleted works
             }
             $item['title'] = $title->plaintext;

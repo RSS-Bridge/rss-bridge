@@ -97,7 +97,7 @@ class FDroidRepoBridge extends BridgeAbstract
 
             // Adding Content
             $icon = $app['icon'] ?? '';
-            if (!empty($icon)) {
+            if (! empty($icon)) {
                 $icon = $this->getURI() . '/icons-320/' . $icon;
                 $item['enclosures'] = [$icon];
                 $icon = '<img src="' . $icon . '">';
@@ -128,7 +128,7 @@ EOD;
 
     private function getPackage($package): void
     {
-        if (!isset($this->repo['packages'][$package])) {
+        if (! isset($this->repo['packages'][$package])) {
             throw new \Exception('Invalid Package Name');
         }
         $package = $this->repo['packages'][$package];

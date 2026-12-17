@@ -84,7 +84,7 @@ class GBAtempBridge extends BridgeAbstract
     {
         $html = getSimpleHTMLDOMCached($uri);
         $var = $html->find('#review_main', 0);
-        if (!$var) {
+        if (! $var) {
             $var = $html->find('div.message-userContent article.message-body', 0);
         }
         return $this->cleanupPostContent($var->innertext);
@@ -98,7 +98,7 @@ class GBAtempBridge extends BridgeAbstract
         $item['author'] = $author;
         $item['timestamp'] = $timestamp;
         $item['content'] = $content;
-        if (!empty($thumbnail)) {
+        if (! empty($thumbnail)) {
             $item['enclosures'] = [$thumbnail];
         }
         return $item;
@@ -136,7 +136,7 @@ class GBAtempBridge extends BridgeAbstract
         if ($paramPos !== false) {
             $img = substr($img, 0, $paramPos);
         }
-        if (!str_ends_with($img, '.png') && !str_ends_with($img, '.jpg')) {
+        if (! str_ends_with($img, '.png') && ! str_ends_with($img, '.jpg')) {
             $img .= '#.image';
         }
         return urljoin(self::URI, $img);

@@ -16,7 +16,7 @@ class Container implements \ArrayAccess
     #[\ReturnTypeWillChange]
     public function offsetGet($offset): mixed
     {
-        if (!isset($this->values[$offset])) {
+        if (! isset($this->values[$offset])) {
             throw new \Exception(sprintf('Unknown container key: "%s"', $offset));
         }
         $this->resolved[$offset] ??= $this->values[$offset]($this);

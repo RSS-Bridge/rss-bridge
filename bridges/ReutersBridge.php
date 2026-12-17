@@ -207,7 +207,7 @@ class ReutersBridge extends BridgeAbstract
 
             // Some article cause unexpected behaviour like redirect to another site not API.
             // Attempt to check article source type to avoid this.
-            if (!$this->useWireAPI && $source_type != 'Package') { // Only Reuters PF api have this, Wire don't.
+            if (! $this->useWireAPI && $source_type != 'Package') { // Only Reuters PF api have this, Wire don't.
                 $author = $this->handleAuthorName($story['authors'] ?? []);
                 $timestamp = $story['published_time'];
                 $image_placeholder = '';
@@ -410,12 +410,12 @@ class ReutersBridge extends BridgeAbstract
             $authorlist = $rawData['result']['authors'];
             $category = [$rawData['result']['taxonomy']['ads_primary_section']['name']];
             $image_list = [];
-            if (!empty($rawData['result']['related_content']['galleries'])) {
+            if (! empty($rawData['result']['related_content']['galleries'])) {
                 $galleries = $rawData['result']['related_content']['galleries'];
                 foreach ($galleries as $gallery) {
                     $image_list = array_merge($image_list, $gallery['content_elements']);
                 }
-            } elseif (!empty($rawData['result']['related_content']['images'])) {
+            } elseif (! empty($rawData['result']['related_content']['images'])) {
                 $image_list = $rawData['result']['related_content']['images'];
             }
             $published_at = $rawData['result']['published_time'];
@@ -549,7 +549,7 @@ EOD;
                     }
                     $rows = $content['rows'];
                     foreach ($rows as $row) {
-                        if (!is_array($row)) {
+                        if (! is_array($row)) {
                             // some rows are null
                             continue;
                         }

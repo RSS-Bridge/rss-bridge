@@ -282,7 +282,7 @@ class BadDragonBridge extends BridgeAbstract
                                 $contentHTML .= '<h3>' . $block->text . '</h3>';
                                 break;
                             case 'unordered-list-item':
-                                if (!$ul) {
+                                if (! $ul) {
                                     $contentHTML .= '<ul>';
                                     $ul = true;
                                 }

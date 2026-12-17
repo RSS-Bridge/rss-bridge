@@ -45,7 +45,7 @@ class HackerNewsUserThreadsBridge extends BridgeAbstract
             $item['title'] = $title;
             $item['timestamp'] = $element->find('span[class*="age"]', 0)->find('a', 0)->innertext;
             $contentDiv = $element->find('div[class*="commtext"]', 0);
-            if (!empty($contentDiv)) {
+            if (! empty($contentDiv)) {
                 $item['content'] = $contentDiv->innertext;
             }
 

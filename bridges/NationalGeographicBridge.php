@@ -234,7 +234,7 @@ class NationalGeographicBridge extends BridgeAbstract
             case 'image':
             case 'imagegroup':
                 $image = $image_module['image'] ?? null;
-                if (!$image) {
+                if (! $image) {
                     return '';
                 }
                 $image_src = $image['src'];

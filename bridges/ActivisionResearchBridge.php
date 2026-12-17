@@ -16,7 +16,7 @@ class ActivisionResearchBridge extends BridgeAbstract
     {
         $dom = getSimpleHTMLDOM(static::URI);
         $dom = $dom->find('div[id="home-blog-feed"]', 0);
-        if (!$dom) {
+        if (! $dom) {
             throw new \Exception(sprintf('Unable to find css selector on `%s`', static::URI));
         }
         $dom = defaultLinkTo($dom, $this->getURI());

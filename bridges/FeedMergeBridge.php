@@ -100,7 +100,7 @@ class FeedMergeBridge extends FeedExpander
             $this->collectExpandableDatas($feed, 10);
         }
 
-        if (!$this->items) {
+        if (! $this->items) {
             throw new Exception('Found zero items');
         }
 

@@ -286,7 +286,7 @@ EOD;
                     break;
                 }
             }
-            if (!$exists) {
+            if (! $exists) {
                 $this->items[] = $item;
             }
         }
@@ -332,15 +332,15 @@ EOD;
         $len = strlen($json);
         for ($l = $c = $i = 0; $i < $len; $i++) {
             if ($json[$i] == '"' && ($i > 0 ? $json[$i - 1] : '') !== '\\') {
-                $q = !$q;
+                $q = ! $q;
             }
-            if (!$q && in_array($json[$i], [' ', "\r", "\n", "\t"], true)) {
+            if (! $q && in_array($json[$i], [' ', "\r", "\n", "\t"], true)) {
                 continue;
             }
-            if (in_array($json[$i], ['{', '['], true) && !$q) {
+            if (in_array($json[$i], ['{', '['], true) && ! $q) {
                 $l++;
             }
-            if (in_array($json[$i], ['}', ']'], true) && !$q) {
+            if (in_array($json[$i], ['}', ']'], true) && ! $q) {
                 $l--;
             }
             $objects[$c] = ($objects[$c] ?? '') . $json[$i];

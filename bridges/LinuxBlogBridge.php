@@ -19,7 +19,7 @@ class LinuxBlogBridge extends BridgeAbstract
         $dom = getSimpleHTMLDOM(self::URI);
         $articles = $dom->find('ul.display-posts-listing li.listing-item');
 
-        if (!$articles) {
+        if (! $articles) {
             throwServerException('Failed to retrieve articles');
         }
 
@@ -30,7 +30,7 @@ class LinuxBlogBridge extends BridgeAbstract
 
             $element = $article->find('a.title', 0);
 
-            if (!$element || empty($element->plaintext) || empty($element->href)) {
+            if (! $element || empty($element->plaintext) || empty($element->href)) {
                 continue;
             }
 
@@ -59,7 +59,7 @@ class LinuxBlogBridge extends BridgeAbstract
         $dom = getSimpleHTMLDOMCached($url);
         $article = $dom->find('section.entry.fix', 0);
 
-        if (!$article) {
+        if (! $article) {
             return 'Content Not Found';
         }
 

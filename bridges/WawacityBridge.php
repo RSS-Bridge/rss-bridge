@@ -183,7 +183,7 @@ class WawacityBridge extends BridgeAbstract
 
     private function collectHomepageData(string $widget): void
     {
-        if ($widget !== '' && !array_key_exists($widget, self::HOMEPAGE_WIDGETS)) {
+        if ($widget !== '' && ! array_key_exists($widget, self::HOMEPAGE_WIDGETS)) {
             throwServerException(
                 'Sous-catégorie inconnue pour "Derniers ajouts (accueil)": ' . $widget
                 . '. Valeurs possibles: ' . implode(', ', array_keys(self::HOMEPAGE_WIDGETS)) . '.'
@@ -196,7 +196,7 @@ class WawacityBridge extends BridgeAbstract
         $blocksDom = $html->find('#wa-mid-blocks .wa-block');
         foreach ($blocksDom as $blockDom) {
             $blockTitleDom = $blockDom->find('.wa-block-title', 0);
-            if (!$blockTitleDom) {
+            if (! $blockTitleDom) {
                 continue;
             }
             $blockTitle = html_entity_decode(trim($blockTitleDom->plaintext), ENT_QUOTES);

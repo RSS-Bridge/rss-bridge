@@ -35,12 +35,12 @@ class LegifranceJOBridge extends BridgeAbstract
                 foreach ($origins as $origin) {
                     $this->items[] = $this->extractItem($section, $subsection, $origin);
                 }
-                if (!empty($origins)) {
+                if (! empty($origins)) {
                     continue;
                 }
                 $this->items[] = $this->extractItem($section, $subsection);
             }
-            if (!empty($subsections)) {
+            if (! empty($subsections)) {
                 continue;
             }
             $this->items[] = $this->extractItem($section);

@@ -94,7 +94,7 @@ class FuturaSciencesBridge extends FeedExpander
         $dom = getSimpleHTMLDOMCached($item['uri']);
         $item['content'] = $this->extractArticleContent($dom);
         $author = $this->extractAuthor($dom);
-        if (!empty($author)) {
+        if (! empty($author)) {
             $item['author'] = $author;
         }
         return $item;
@@ -105,7 +105,7 @@ class FuturaSciencesBridge extends FeedExpander
         $contents = $article->find('div.article-text', 0);
 
         foreach ($contents->find('img') as $img) {
-            if (!empty($img->getAttribute('data-src'))) {
+            if (! empty($img->getAttribute('data-src'))) {
                 $img->src = $img->getAttribute('data-src');
             }
         }
@@ -139,7 +139,7 @@ class FuturaSciencesBridge extends FeedExpander
                         $keep_div = true;
                     }
                 }
-                if (!$keep_div) {
+                if (! $keep_div) {
                     $div->outertext = '';
                 }
             }

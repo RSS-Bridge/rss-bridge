@@ -117,23 +117,23 @@ class AnidexBridge extends BridgeAbstract
         $search_url = self::ALTERNATE_URI . '?s=upload_timestamp&o=desc';
         foreach (['id', 'lang_id', 'group_id'] as $param_name) {
             $param = $this->getInput($param_name);
-            if (!empty($param) && intval($param) !== 0 && ctype_digit(str_replace(',', '', $param))) {
+            if (! empty($param) && intval($param) !== 0 && ctype_digit(str_replace(',', '', $param))) {
                 $search_url .= '&' . $param_name . '=' . $param;
             }
         }
         foreach (['r', 'b', 'a'] as $param_name) {
             $param = $this->getInput($param_name);
-            if (!empty($param)) {
+            if (! empty($param)) {
                 $search_url .= '&' . $param_name . '=1';
             }
         }
         $query = $this->getInput('q');
-        if (!empty($query)) {
+        if (! empty($query)) {
             $search_url .= '&q=' . urlencode($query);
         }
         $opt = [];
         $h = $this->getInput('h');
-        if (!empty($h) && intval($h) !== 0 && ctype_digit($h)) {
+        if (! empty($h) && intval($h) !== 0 && ctype_digit($h)) {
             $opt[CURLOPT_COOKIE] = 'anidex_h_toggle=' . $h;
         }
 
@@ -150,7 +150,7 @@ class AnidexBridge extends BridgeAbstract
         $links = $html->find('a');
         $results = [];
         foreach ($links as $link) {
-            if (str_starts_with($link->href, '/torrent/') && !in_array($link->href, $results)) {
+            if (str_starts_with($link->href, '/torrent/') && ! in_array($link->href, $results)) {
                 $results[] = $link->href;
             }
         }
@@ -193,7 +193,7 @@ class AnidexBridge extends BridgeAbstract
                 if ($desc_title_found) {
                     // Retrieve image for thumbnail or generic logo fallback
                     foreach ($item_desc->find('img') as $img) {
-                        if (!str_contains($img->src, 'prez')) {
+                        if (! str_contains($img->src, 'prez')) {
                             $item_image = $img->src;
                             break;
                         }

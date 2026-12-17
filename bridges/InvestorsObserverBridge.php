@@ -26,7 +26,7 @@ class InvestorsObserverBridge extends BridgeAbstract
             $url = trim((string) $entry['loc']);
             $lastmod = trim((string) $entry['lastmod']);
 
-            if (!$url) {
+            if (! $url) {
                 continue;
             }
 
@@ -39,7 +39,7 @@ class InvestorsObserverBridge extends BridgeAbstract
                 }
             }
 
-            if (!$title) {
+            if (! $title) {
                 continue;
             }
 
@@ -65,7 +65,7 @@ class InvestorsObserverBridge extends BridgeAbstract
 
         $article = $html->find('article', 0);
 
-        if (!$article) {
+        if (! $article) {
             return 'Unable to parse article content';
         }
 

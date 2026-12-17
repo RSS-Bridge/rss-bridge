@@ -115,7 +115,7 @@ class EdfPricesBridge extends BridgeAbstract
         }
         $contract = $contractKey ? self::CONTRACTS[$contractKey] : null;
 
-        if (!$contract) {
+        if (! $contract) {
             throwServerException('Contrat EDF inconnu: "' . $rawContract . '".');
         }
 
@@ -123,7 +123,7 @@ class EdfPricesBridge extends BridgeAbstract
         $html = getSimpleHTMLDOM(self::URI . $contract['path']);
 
         $headingDom = $html->find('#' . $contract['heading'], 0);
-        if (!$headingDom) {
+        if (! $headingDom) {
             throwServerException(
                 sprintf(
                     'Impossible de trouver la section "%s" sur la page EDF. Le site a probablement encore changé de structure.',
@@ -133,7 +133,7 @@ class EdfPricesBridge extends BridgeAbstract
         }
 
         $tableDom = $this->findPriceTableAfter($html, $headingDom);
-        if (!$tableDom instanceof \simple_html_dom_node) {
+        if (! $tableDom instanceof \simple_html_dom_node) {
             throwServerException(
                 sprintf(
                     'Impossible de trouver le tableau de tarifs pour "%s" sur la page EDF. Le site a probablement encore changé de structure.',
@@ -171,7 +171,7 @@ class EdfPricesBridge extends BridgeAbstract
 
         foreach ($tableDom->find('tbody tr') as $row) {
             $cells = $row->find('td');
-            if (!$cells) {
+            if (! $cells) {
                 continue;
             }
 
@@ -180,7 +180,7 @@ class EdfPricesBridge extends BridgeAbstract
             }
 
             foreach ($cells as $i => $cell) {
-                if ($i === 0 || !isset($headers[$i])) {
+                if ($i === 0 || ! isset($headers[$i])) {
                     continue;
                 }
 

@@ -69,13 +69,13 @@ class EpicgamesBridge extends BridgeAbstract
             $item['title'] = $value->title;
             $item['timestamp'] = $value->date;
             $item['author'] = 'Epic Games Store';
-            if (!empty($value->author)) {
+            if (! empty($value->author)) {
                 $item['author'] = $value->author;
             }
-            if (!empty($value->content)) {
+            if (! empty($value->content)) {
                 $item['content'] = defaultLinkTo($value->content, self::URI);
             }
-            if (!empty($value->image)) {
+            if (! empty($value->image)) {
                 $item['enclosures'][] = $value->image;
             }
             $item['uid'] = $value->_id;

@@ -122,7 +122,7 @@ class CrewbayBridge extends BridgeAbstract
             $detail = $annonce->find('.btn--profile', 0);
             $htmlDetail = getSimpleHTMLDOMCached($detail->href);
 
-            if (!empty($this->getInput('recreational_position')) || !empty($this->getInput('professional_position'))) {
+            if (! empty($this->getInput('recreational_position')) || ! empty($this->getInput('professional_position'))) {
                 if ($this->getInput('type') == 'boats') {
                     if ($this->getInput('status') == 'professional') {
                         $positions = [$annonce->find('.title .position', 0)->plaintext];
@@ -143,7 +143,7 @@ class CrewbayBridge extends BridgeAbstract
                     }
                 }
 
-                if (!$found) {
+                if (! $found) {
                     continue;
                 }
             }
@@ -173,7 +173,7 @@ class CrewbayBridge extends BridgeAbstract
             foreach ($sections as $section) {
                 if ($section->find('.viewer-section-title', 0)) {
                     $class = str_replace('viewer-', '', explode(' ', $section->getAttribute('class'))[0]);
-                    if (!in_array($class, ['apply', 'photos', 'reviews', 'contact', 'experience', 'qa'], true)) {
+                    if (! in_array($class, ['apply', 'photos', 'reviews', 'contact', 'experience', 'qa'], true)) {
                         // Basic sections
                         $content .= $section->find('.viewer-section-title h3', 0)->outertext;
                         $content .= $section->find('.viewer-section-content', 0)->innertext;
@@ -185,10 +185,10 @@ class CrewbayBridge extends BridgeAbstract
                 }
             }
 
-            if (!empty($this->getInput('keyword'))) {
+            if (! empty($this->getInput('keyword'))) {
                 $keyword = strtolower($this->getInput('keyword'));
-                if (!str_contains(strtolower($item['title']), $keyword)) {
-                    if (!str_contains(strtolower($content), $keyword)) {
+                if (! str_contains(strtolower($item['title']), $keyword)) {
+                    if (! str_contains(strtolower($content), $keyword)) {
                         continue;
                     }
                 }
@@ -200,7 +200,7 @@ class CrewbayBridge extends BridgeAbstract
             foreach ($tags as $tag) {
                 $item['categories'] ??= [];
                 $text = trim($tag->plaintext);
-                if (!in_array($text, $item['categories'], true)) {
+                if (! in_array($text, $item['categories'], true)) {
                     $item['categories'][] = $text;
                 }
             }

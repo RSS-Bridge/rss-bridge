@@ -39,7 +39,7 @@ class WeLiveSecurityBridge extends FeedExpander
 
         // Author
         $author = $html->find('.article-author', 0);
-        if ($author && !isset($item['author'])) {
+        if ($author && ! isset($item['author'])) {
             $item['author'] = trim($author->plaintext);
         }
 

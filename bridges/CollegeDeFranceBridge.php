@@ -64,7 +64,7 @@ class CollegeDeFranceBridge extends BridgeAbstract
                 $timezone
             );
 
-            if (!$d) {
+            if (! $d) {
                 $d = DateTime::createFromFormat(
                     '!d m Y',
                     trim(str_replace(

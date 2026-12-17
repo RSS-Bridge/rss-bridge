@@ -31,7 +31,7 @@ class CeskaTelevizeBridge extends BridgeAbstract
         $url = $this->getInput('url');
 
         $validUrl = '/^https:\/\/www\.ceskatelevize\.cz\/porady\/\d+-[a-z0-9-]+\/$/';
-        if (!preg_match($validUrl, $url)) {
+        if (! preg_match($validUrl, $url)) {
             throwServerException('Invalid url');
         }
 
@@ -117,7 +117,7 @@ class CeskaTelevizeBridge extends BridgeAbstract
         if (str_contains($string, 'včera')) {
             return strtotime('yesterday');
         }
-        if (!preg_match('/(\d+).(\d+).((\d+))?/', $string, $match)) {
+        if (! preg_match('/(\d+).(\d+).((\d+))?/', $string, $match)) {
             throwServerException('Could not get date from Česká televize string');
         }
 

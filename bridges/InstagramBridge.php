@@ -120,9 +120,9 @@ class InstagramBridge extends BridgeAbstract
         $cacheKey = 'InstagramBridge_' . $username;
         $pk = $this->cache->get($cacheKey);
 
-        if (!$pk) {
+        if (! $pk) {
             $data = $this->getContents(self::URI . 'web/search/topsearch/?query=' . $username);
-            if (!$data) {
+            if (! $data) {
                 foreach (json_decode($data)->users as $user) {
                     if (strtolower($user->user->username) === strtolower($username)) {
                         $pk = $user->user->pk;
@@ -138,11 +138,11 @@ class InstagramBridge extends BridgeAbstract
         $directLink = $this->getInput('direct_links') !== null && $this->getInput('direct_links');
 
         $data = $this->getInstagramJSON($this->getURI());
-        if (!$data) {
+        if (! $data) {
             return;
         }
 
-        if ($this->getInput('u') !== null && !$this->fallbackMode) {
+        if ($this->getInput('u') !== null && ! $this->fallbackMode) {
             $userMedia = $data->data->user->edge_owner_to_timeline_media->edges;
         } elseif ($this->getInput('u') !== null && $this->fallbackMode) {
             $userMedia = $data->context->graphql_media;
@@ -156,7 +156,7 @@ class InstagramBridge extends BridgeAbstract
 
         foreach ($userMedia as $media) {
             // The media is not in the same element if in fallback mode than not
-            if (!$this->fallbackMode) {
+            if (! $this->fallbackMode) {
                 $media = $media->node;
             } else {
                 $media = $media->shortcode_media;
@@ -164,7 +164,7 @@ class InstagramBridge extends BridgeAbstract
 
             switch ($this->getInput('media_type')) {
                 case 'video':
-                    if ($media->__typename != 'GraphVideo' || !$media->is_video) {
+                    if ($media->__typename != 'GraphVideo' || ! $media->is_video) {
                         continue 2;
                     }
                     break;
@@ -307,7 +307,7 @@ class InstagramBridge extends BridgeAbstract
                 $userId = $this->getInstagramUserId($this->getInput('u'));
 
                 // If the Userid is not null, try to load the data from the graphql
-                if (!$userId) {
+                if (! $userId) {
                     $data = $this->getContents(self::URI .
                                 'graphql/query/?query_hash=' .
                                  self::USER_QUERY_HASH .

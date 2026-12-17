@@ -85,7 +85,7 @@ class MaalaimalarBridge extends BridgeAbstract
 
         foreach ($articles as $article) {
             $titleElement = $article->find('h2.title a', 0);
-            if (!$titleElement) {
+            if (! $titleElement) {
                 continue;
             }
 

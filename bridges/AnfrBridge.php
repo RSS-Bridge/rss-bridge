@@ -190,20 +190,20 @@ class AnfrBridge extends BridgeAbstract
             'rows' => 10000,
         ];
 
-        if (!empty($this->getInput('departement'))) {
+        if (! empty($this->getInput('departement'))) {
             $urlParts['refine.sta_nm_dpt'] = urlencode($this->getInput('departement'));
         }
 
-        if (!empty($this->getInput('generation'))) {
+        if (! empty($this->getInput('generation'))) {
             $urlParts['refine.generation'] = $this->getInput('generation');
         }
 
-        if (!empty($this->getInput('operateur'))) {
+        if (! empty($this->getInput('operateur'))) {
             // http_build_query() already does urlencoding so this call is redundant
             $urlParts['refine.adm_lb_nom'] = urlencode($this->getInput('operateur'));
         }
 
-        if (!empty($this->getInput('statut'))) {
+        if (! empty($this->getInput('statut'))) {
             $urlParts['refine.statut'] = urlencode($this->getInput('statut'));
         }
 
@@ -215,7 +215,7 @@ class AnfrBridge extends BridgeAbstract
         $records = $data->records;
         $frequenciesByStation = [];
         foreach ($records as $record) {
-            if (!isset($frequenciesByStation[$record->fields->sta_nm_anfr])) {
+            if (! isset($frequenciesByStation[$record->fields->sta_nm_anfr])) {
                 $street = sprintf(
                     '%s %s %s',
                     $record->fields->adr_lb_add1 ?? '',

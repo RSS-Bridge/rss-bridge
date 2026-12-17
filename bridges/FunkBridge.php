@@ -31,7 +31,7 @@ class FunkBridge extends BridgeAbstract
         switch ($this->queriedContext) {
             case 'Channel':
                 $url = static::URI . 'data/videos/byChannelAlias/' . $this->getInput('channel') . '/';
-                if (!empty($this->getInput('max')) && $this->getInput('max') >= 0) {
+                if (! empty($this->getInput('max')) && $this->getInput('max') >= 0) {
                     $url .= '?size=' . $this->getInput('max');
                 }
 
@@ -86,7 +86,7 @@ class FunkBridge extends BridgeAbstract
     public function getName()
     {
         if ($this->queriedContext == 'Channel') {
-            if (!empty($this->getInput('channel'))) {
+            if (! empty($this->getInput('channel'))) {
                 return $this->getInput('channel');
             }
         }

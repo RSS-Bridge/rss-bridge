@@ -287,7 +287,7 @@ class MoinMoinBridge extends BridgeAbstract
                     break;
                 case '#': // it's an ID
                 default: // probably something like ? or &, skip empty ones
-                    if (!isset($anchor->href)) {
+                    if (! isset($anchor->href)) {
                         break;
                     }
                     $anchor->href = $source . $anchor->href;
@@ -303,7 +303,7 @@ class MoinMoinBridge extends BridgeAbstract
      */
     private function followAnchor($anchor): ?\simple_html_dom
     {
-        if (!str_contains($anchor, $this->findDomain($this->getInput('source')))) {
+        if (! str_contains($anchor, $this->findDomain($this->getInput('source')))) {
             return null;
         }
 

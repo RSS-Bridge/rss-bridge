@@ -643,17 +643,17 @@ class GithubTrendingBridge extends BridgeAbstract
         $dateRange = $this->getInput('date_range');
         $spokenLanguage = $this->getInput('spokenLanguage');
 
-        if (!empty($language)) {
+        if (! empty($language)) {
             $url .= '/' . $language;
         }
 
         $queryParams = [];
 
-        if (!empty($dateRange)) {
+        if (! empty($dateRange)) {
             $queryParams['since'] = $dateRange;
         }
 
-        if (!empty($spokenLanguage)) {
+        if (! empty($spokenLanguage)) {
             $queryParams['spoken_language_code'] = trim($spokenLanguage);
         }
 

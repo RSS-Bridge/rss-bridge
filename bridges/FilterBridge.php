@@ -85,7 +85,7 @@ class FilterBridge extends FeedExpander
     public function collectData(): void
     {
         $url = $this->getInput('url');
-        if (!Url::validate($url)) {
+        if (! Url::validate($url)) {
             throw new \Exception('The url parameter must either refer to http or https protocol.');
         }
         $this->collectExpandableDatas($this->getURI());
@@ -109,9 +109,9 @@ class FilterBridge extends FeedExpander
         }
 
         $filter = $this->getInput('filter');
-        if (!str_contains($filter, '#')) {
+        if (! str_contains($filter, '#')) {
             $delimiter = '#';
-        } elseif (!str_contains($filter, '/')) {
+        } elseif (! str_contains($filter, '/')) {
             $delimiter = '/';
         } else {
             throw new \Exception('Cannot use both / and # inside filter');
@@ -158,7 +158,7 @@ class FilterBridge extends FeedExpander
 
         // Reverse result? (keep everything but matching items)
         if ($this->getInput('filter_type') === 'block') {
-            $keep_item = !$keep_item;
+            $keep_item = ! $keep_item;
         }
 
         return $keep_item ? $item : null;

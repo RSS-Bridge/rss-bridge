@@ -134,7 +134,7 @@ class SpotifyBridge extends BridgeAbstract
         usort($entries, fn ($entry1, $entry2): int => $this->getDate($entry2) <=> $this->getDate($entry1));
 
         foreach ($entries as $entry) {
-            if (!isset($entry['type'])) {
+            if (! isset($entry['type'])) {
                 $item = $this->getTrackData($entry);
             } elseif ($entry['type'] === 'album') {
                 $item = $this->getAlbumData($entry);
@@ -232,7 +232,7 @@ class SpotifyBridge extends BridgeAbstract
                 'playlist' => 'track',
                 'show' => 'episode',
             ];
-            if (!isset($types[$type])) {
+            if (! isset($types[$type])) {
                 throw new \Exception(sprintf('Unsupported Spotify URI: %s', $uri));
             }
             $entry_type = $types[$type];
@@ -365,7 +365,7 @@ class SpotifyBridge extends BridgeAbstract
     {
         $spotifyUri = $this->getInput('spotifyuri');
 
-        if ($spotifyUri !== null && !str_contains($spotifyUri, ',')) {
+        if ($spotifyUri !== null && ! str_contains($spotifyUri, ',')) {
             $uris = explode(',', $spotifyUri);
             $firstUri = $uris[0];
             $type = explode(':', $firstUri)[1];

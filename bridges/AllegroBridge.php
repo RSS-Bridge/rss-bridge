@@ -37,11 +37,11 @@ class AllegroBridge extends BridgeAbstract
     public function getName()
     {
         $url = $this->getInput('url');
-        if (!$url) {
+        if (! $url) {
             return parent::getName();
         }
         $parsedUrl = parse_url($url, PHP_URL_QUERY);
-        if (!$parsedUrl) {
+        if (! $parsedUrl) {
             return parent::getName();
         }
         parse_str($parsedUrl, $fields);
@@ -61,7 +61,7 @@ class AllegroBridge extends BridgeAbstract
     public function getURI()
     {
         $url = $this->getInput('url');
-        if (!$url) {
+        if (! $url) {
             return parent::getURI();
         }
 
@@ -88,13 +88,13 @@ class AllegroBridge extends BridgeAbstract
         }
 
         foreach ($storeData['items']['elements'] as $elements) {
-            if (!array_key_exists('offerId', $elements)) {
+            if (! array_key_exists('offerId', $elements)) {
                 continue;
             }
-            if (!$this->getInput('includeSponsoredOffers') && $elements['isSponsored']) {
+            if (! $this->getInput('includeSponsoredOffers') && $elements['isSponsored']) {
                 continue;
             }
-            if (!$this->getInput('includePromotedOffers') && $elements['promoted']) {
+            if (! $this->getInput('includePromotedOffers') && $elements['promoted']) {
                 continue;
             }
 

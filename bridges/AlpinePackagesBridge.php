@@ -107,7 +107,7 @@ class AlpinePackagesBridge extends BridgeAbstract
         do {
             $strong = $td->find('strong[class=' . $strongClasses[$strongClass] . ']')[0];
             $strongClass++;
-        } while (!$strong && $strongClass < count($strongClasses));
+        } while (! $strong && $strongClass < count($strongClasses));
         $data['version'] = trim($strong->plaintext);
         return $data;
     }

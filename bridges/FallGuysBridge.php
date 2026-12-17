@@ -72,7 +72,7 @@ class FallGuysBridge extends BridgeAbstract
                 ]);
                 $newsItemData = null;
             }
-            if (!$newsItemData) {
+            if (! $newsItemData) {
                 $this->logger->error(sprintf('Failed to parse json data for news item "%s" (%s)', $newsItemTitle, $newsItemUrl));
             } else {
                 foreach ($newsItemData->props->pageProps->pageData->content->items as $contentItem) {

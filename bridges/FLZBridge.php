@@ -157,7 +157,7 @@ class FLZBridge extends BridgeAbstract
         $states = $this->refreshFeeds(array_merge($filterAds ? [self::AD_FEED] : [], array_keys($feeds)));
         $ads = $filterAds ? $this->collectAds($states[self::AD_FEED]['items'] ?? []) : [];
 
-        if (!array_filter(array_intersect_key($states, $feeds))) {
+        if (! array_filter(array_intersect_key($states, $feeds))) {
             throwServerException(sprintf('None of the %d selected flz.de feeds could be fetched', count($feeds)));
         }
 
@@ -165,7 +165,7 @@ class FLZBridge extends BridgeAbstract
         $items = [];
         foreach ($feeds as $path => $label) {
             foreach ($states[$path]['items'] ?? [] as $item) {
-                if (!isset($ads[$item['uid']])) {
+                if (! isset($ads[$item['uid']])) {
                     $items[$item['uid']] ??= $item + [
                         'categories' => [],
                     ];
@@ -376,7 +376,7 @@ class FLZBridge extends BridgeAbstract
             return $this->teaser($key, 'Volltext auf der Artikelseite nicht gefunden.', $item['content']);
         }
         // Without entitlement the page carries these markers; free articles have none.
-        if (!preg_match('~payWallContentPart|pw2-login-hint|"restricted":true~', $html)) {
+        if (! preg_match('~payWallContentPart|pw2-login-hint|"restricted":true~', $html)) {
             $this->saveCacheValue($key, $body, 3 * 86400);
             return $this->withImage($image, $body);
         }
@@ -436,14 +436,14 @@ class FLZBridge extends BridgeAbstract
             for ($hops = 0;; $hops++) {
                 $jar = $this->cookies($response, $jar);
                 $location = (string) $response->getHeader('location');
-                if ($location === '' || $hops === 5 || !$this->isFlzHost($url = urljoin($url, $location))) {
+                if ($location === '' || $hops === 5 || ! $this->isFlzHost($url = urljoin($url, $location))) {
                     break;
                 }
                 $response = $this->fetchWithoutRedirect($url, ['Cookie: ' . $jar]);
             }
             // The status answers 2000 when logged in and 2100 when not.
             $status = Json::decode(getContents(self::LOGON_STATUS_URI, ['Accept: application/json', 'Cookie: ' . $jar]));
-            if (!isset($status['code'])) {
+            if (! isset($status['code'])) {
                 throw new \Exception('Unexpected answer from the logon status');
             }
         } catch (Exception $e) {

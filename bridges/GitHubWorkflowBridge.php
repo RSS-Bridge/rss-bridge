@@ -79,7 +79,7 @@ class GithubWorkflowBridge extends BridgeAbstract
 
             $status_class = $row->find('svg.octicon', 0);
             $aria_label = $status_class ? $status_class->getAttribute('aria-label') : false;
-            if (!$aria_label) {
+            if (! $aria_label) {
                 continue; // only triggered on non-final statuses anyways
             }
             $raw_status = trim($aria_label); // had to use that syntax instead of `->` because `aria-label` has a hyphen, which is apparently not valid in PHP
@@ -92,7 +92,7 @@ class GithubWorkflowBridge extends BridgeAbstract
                 default => '',
             };
             // Filter out non-final statuses like 'importing' or 'starting'
-            if (!$status) {
+            if (! $status) {
                 continue;
             }
 
@@ -106,7 +106,7 @@ class GithubWorkflowBridge extends BridgeAbstract
             foreach ($content_dom->find('a') as $link) {
                 $href = $link->href;
 
-                if (str_starts_with($href, '/') && !str_starts_with($href, '//')) {
+                if (str_starts_with($href, '/') && ! str_starts_with($href, '//')) {
                     $link->href = 'https://github.com' . $href;
                 }
             }

@@ -88,7 +88,7 @@ class GolemBridge extends FeedExpander
             $item['uri'] = $articlePage->find('head meta[name="twitter:url"]', 0)->content;
 
             // extract categories
-            if (!array_key_exists('categories', $item)) {
+            if (! array_key_exists('categories', $item)) {
                 $categories = $articlePage->find('div.go-tag-list__tags a.go-tag');
                 foreach ($categories as $category) {
                     $trimmedcategories[] = trim(html_entity_decode($category->plaintext));
@@ -184,7 +184,7 @@ class GolemBridge extends FeedExpander
             $article->find('div.go-article-header__intro, p, h1, h2, h3, pre, ul, ol, .go-media img[src*="."], .go-media figcaption,
                     table, iframe, video, img') as $element
         ) {
-            if (!str_contains($prevcontent, $element)) {
+            if (! str_contains($prevcontent, $element)) {
                 $item .= $element;
             }
         }

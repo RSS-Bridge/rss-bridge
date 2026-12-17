@@ -66,7 +66,7 @@ class KitsuBridge extends BridgeAbstract
                 $urlApiAnime = self::URI . '/api/edge/anime?filter[text]=' . urlencode($this->getInput('name'));
             }
             $animeList = json_decode(getContents($urlApiAnime), true);
-            if ($animeList['meta']['count'] == 0 || !isset($animeList['data'][0]['id'])) {
+            if ($animeList['meta']['count'] == 0 || ! isset($animeList['data'][0]['id'])) {
                 throw new \Exception('show not found');
             }
             $urlApi = self::URI . '/api/edge/episodes?filter[mediaType]=Anime&filter[media_id]=' . $animeList['data'][0]['id']

@@ -102,7 +102,7 @@ class BugzillaBridge extends BridgeAbstract
         $json = self::getJSON($url);
 
         // Array of comments is here
-        if (!isset($json['bugs'][$this->bugid]['comments'])) {
+        if (! isset($json['bugs'][$this->bugid]['comments'])) {
             throwClientException('Cannot find REST endpoint');
         }
 
@@ -134,7 +134,7 @@ class BugzillaBridge extends BridgeAbstract
         $json = self::getJSON($url);
 
         // Array of changesets which contain an array of changes
-        if (!isset($json['bugs']['0']['history'])) {
+        if (! isset($json['bugs']['0']['history'])) {
             throwClientException('Cannot find REST endpoint');
         }
 

@@ -83,7 +83,7 @@ class TagesschauBridge extends FeedExpander
         $item['uid'] = $uid;
 
         $titleImage = '';
-        if (!empty($item['content'])) {
+        if (! empty($item['content'])) {
             $encoded = str_get_html($item['content']);
             if ($encoded) {
                 $img = $encoded->find('img', 0);
@@ -106,7 +106,7 @@ class TagesschauBridge extends FeedExpander
         }
 
         $content = $article->find('article', 0);
-        if (!$content) {
+        if (! $content) {
             return $item;
         }
 
@@ -158,7 +158,7 @@ class TagesschauBridge extends FeedExpander
                 return getSimpleHTMLDOM($url);
             } catch (HttpException $e) {
                 $location = $e->response->getHeader('location');
-                if (!in_array($e->getCode(), [301, 302, 303], true) || !$location) {
+                if (! in_array($e->getCode(), [301, 302, 303], true) || ! $location) {
                     throw $e;
                 }
                 $url = urljoin($url, $location);
@@ -184,7 +184,7 @@ class TagesschauBridge extends FeedExpander
 
         $description = $page->find('meta[property=og:description]', 0) ?? $page->find('meta[name=description]', 0);
         $text = $description ? $description->content : null;
-        if (!is_string($text) || trim($text) === '') {
+        if (! is_string($text) || trim($text) === '') {
             return $item;
         }
 

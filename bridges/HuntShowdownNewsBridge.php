@@ -27,7 +27,7 @@ class HuntShowdownNewsBridge extends BridgeAbstract
             $article_cover = $article->find('img', 0)->src;
 
             // If there is a cover, add it to the content
-            if (!empty($article_cover)) {
+            if (! empty($article_cover)) {
                 $article_cover = '<img src="' . $article_cover . '" alt="' . $article_title . '"> <br/> <br/>';
                 $article_content = $article_cover . $article_content;
             }

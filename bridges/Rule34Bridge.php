@@ -29,7 +29,7 @@ class Rule34Bridge extends GelbooruBridge
         $content .= '<br>';
         $content .= '<b>Tags:</b> ' . htmlspecialchars($element->tags);
 
-        if (isset($element->source) && !empty($element->source)) {
+        if (isset($element->source) && ! empty($element->source)) {
             $content .= '<br><br><b>Source: </b><a href="' . htmlspecialchars($element->source) . '">'
                       . htmlspecialchars($element->source) . '</a>';
         }

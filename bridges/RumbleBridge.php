@@ -40,7 +40,7 @@ class RumbleBridge extends BridgeAbstract
         $type = $this->getInput('type');
         $url = self::getURI();
 
-        if (!preg_match('#^[\w\-_.@]+$#', $account) || strlen($account) > 64) {
+        if (! preg_match('#^[\w\-_.@]+$#', $account) || strlen($account) > 64) {
             throw new \Exception('Invalid target account.');
         }
 
@@ -64,7 +64,7 @@ class RumbleBridge extends BridgeAbstract
 
         $dom = getSimpleHTMLDOM($url);
         $grid = $dom->find('rum-videos-grid script', 0);
-        if (!$grid) {
+        if (! $grid) {
             throwClientException('Failed to find data items in javascript');
         }
         $js = $grid->innertext();

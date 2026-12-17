@@ -86,7 +86,7 @@ class AmazonPriceTrackerBridge extends BridgeAbstract
     {
         $titleTag = $html->find('#productTitle', 0);
 
-        if (!$titleTag) {
+        if (! $titleTag) {
             return $this->getDefaultTitle();
         }
         return trim(html_entity_decode($titleTag->innertext, ENT_QUOTES));
@@ -186,7 +186,7 @@ EOT;
             }
         }
 
-        if (!$priceDiv) {
+        if (! $priceDiv) {
             return $default;
         }
 
@@ -229,7 +229,7 @@ EOT;
         // render
         $content = '';
         $price = $data['displayPrice'];
-        if (!$price) {
+        if (! $price) {
             $price = sprintf('%s %s', $data['price'], $data['currency']);
         }
         $content .= sprintf('%s<br>Price: %s', $image, $price);

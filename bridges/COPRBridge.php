@@ -63,7 +63,7 @@ class COPRBridge extends BridgeAbstract
                 'canceled',
             ];
             // Side note: `needle` and `haystack` are just perfect input names lmao
-            if (!in_array($status, $valid_statuses, true)) {
+            if (! in_array($status, $valid_statuses, true)) {
                 continue;
             }
 
@@ -72,7 +72,7 @@ class COPRBridge extends BridgeAbstract
             foreach ($content_dom->find('a') as $link) {
                 $href = $link->href;
 
-                if (str_starts_with($href, '/') && !str_starts_with($href, '//')) {
+                if (str_starts_with($href, '/') && ! str_starts_with($href, '//')) {
                     $link->href = 'https://copr.fedorainfracloud.org' . $href;
                 }
             }

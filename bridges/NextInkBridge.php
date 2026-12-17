@@ -160,13 +160,13 @@ class NextInkBridge extends FeedExpander
             $postimg = $article_content->find('div.thumbnail', 0);
             if (empty($item['enclosures']) && is_object($postimg)) {
                 $postimg = $postimg->find('img', 0);
-                if (!empty($postimg->src)) {
+                if (! empty($postimg->src)) {
                     $item['enclosures'] = [$postimg->src];
                 }
             }
             // Timestamp
             $published_time = $html->find('meta[property=article:published_time]', 0);
-            if (!isset($item['timestamp']) && is_object($published_time)) {
+            if (! isset($item['timestamp']) && is_object($published_time)) {
                 $item['timestamp'] = strtotime($published_time->content);
             }
             // Paywall

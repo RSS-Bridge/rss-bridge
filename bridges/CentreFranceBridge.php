@@ -100,7 +100,7 @@ class CentreFranceBridge extends BridgeAbstract
             }
 
             // If news are filtered for a specific locality, filter out article for other localities
-            if ($localitySlug !== '' && !str_contains($articleURI, $localitySlug)) {
+            if ($localitySlug !== '' && ! str_contains($articleURI, $localitySlug)) {
                 continue;
             }
 
@@ -239,13 +239,13 @@ class CentreFranceBridge extends BridgeAbstract
         }
 
         $newspaperNameByDomain = array_flip(self::PARAMETERS['global']['newspaper']['values']);
-        if (!isset($newspaperNameByDomain[$this->getInput('newspaper')])) {
+        if (! isset($newspaperNameByDomain[$this->getInput('newspaper')])) {
             return static::NAME;
         }
 
         $completeTitle = $newspaperNameByDomain[$this->getInput('newspaper')];
 
-        if (!empty($this->getInput('locality-slug'))) {
+        if (! empty($this->getInput('locality-slug'))) {
             $localityName = explode('-', $this->getInput('locality-slug'));
             array_pop($localityName);
             $completeTitle .= ' ' . ucfirst(implode('-', $localityName));
@@ -272,7 +272,7 @@ class CentreFranceBridge extends BridgeAbstract
             return null;
         }
 
-        if (!in_array($urlMatches[3], self::PARAMETERS['global']['newspaper']['values'], true)) {
+        if (! in_array($urlMatches[3], self::PARAMETERS['global']['newspaper']['values'], true)) {
             return null;
         }
 

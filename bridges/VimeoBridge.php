@@ -73,7 +73,7 @@ class VimeoBridge extends BridgeAbstract
             foreach (explode("\n", $script) as $line) {
                 $line = trim($line);
 
-                if (!str_starts_with($line, 'vimeo.config')) {
+                if (! str_starts_with($line, 'vimeo.config')) {
                     continue;
                 }
 

@@ -263,7 +263,7 @@ class NasestrechaBridge extends BridgeAbstract
             // This is important to ensure that the format matches the ENTIRE string.
             if ($dateTime !== false) {
                 $errors = DateTime::getLastErrors();
-                if (!($errors)) {
+                if (! ($errors)) {
                     // Success! We found a valid format for the entire string.
                     return $dateTime;
                 }

@@ -35,7 +35,7 @@ class SchweinfurtBuergerinformationenBridge extends BridgeAbstract
     {
         // Get number of pages to retrieve. One page is the minimum.
         $pages = $this->getInput('pages');
-        if (!is_int($pages) || $pages < 1) {
+        if (! is_int($pages) || $pages < 1) {
             $pages = 1;
         }
 

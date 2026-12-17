@@ -31,7 +31,7 @@ class StreamCzBridge extends BridgeAbstract
         $url = $this->getInput('url');
 
         $validUrl = '/^(https:\/\/www.stream.cz\/[a-z0-9-]+)(\/[a-z0-9-]+-\d+)?$/';
-        if (!preg_match($validUrl, $url, $match)) {
+        if (! preg_match($validUrl, $url, $match)) {
             throwServerException('Invalid url');
         }
 
@@ -55,16 +55,16 @@ class StreamCzBridge extends BridgeAbstract
         }
 
         $showData = $data['fetchable']['tag']['show']['data'];
-        if (!is_array($showData)) {
+        if (! is_array($showData)) {
             throwServerException('Show not found in metadata');
         }
         $this->feedName = $showData['name'];
         $episodes = $showData['allEpisodesConnection']['edges'];
-        if (!is_array($episodes)) {
+        if (! is_array($episodes)) {
             throwServerException('Episodes not found in metadata');
         }
         foreach ($episodes as $episode) {
-            if (!$episode['node']) {
+            if (! $episode['node']) {
                 continue;
             }
             $episodeUrl = $episode['node']['urlName'];

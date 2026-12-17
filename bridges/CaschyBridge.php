@@ -40,7 +40,7 @@ class CaschyBridge extends FeedExpander
 
     protected function parseItem(array $item)
     {
-        if (!str_starts_with($item['uri'], 'https://stadt-bremerhaven.de/')) {
+        if (! str_starts_with($item['uri'], 'https://stadt-bremerhaven.de/')) {
             return $item;
         }
 

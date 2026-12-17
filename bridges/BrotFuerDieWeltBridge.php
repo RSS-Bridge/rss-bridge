@@ -70,7 +70,7 @@ class BrotFuerDieWeltBridge extends BridgeAbstract
                 $articleHTML = getSimpleHTMLDOMCached($item['uri'], 86400);
                 $description = $articleHTML->find('body div.intro-box p', 0);
 
-                if (!$description) {
+                if (! $description) {
                     $description = $article->find('div.teaser-text div p', 0)->plaintext;
                 };
 
@@ -99,7 +99,7 @@ class BrotFuerDieWeltBridge extends BridgeAbstract
                     $articleHTML = getSimpleHTMLDOMCached($item['uri'], 86400);
                     $description = $articleHTML->find('body article.article-section div.news-text-wrap', 0);
 
-                    if (!$description) {
+                    if (! $description) {
                         $description = $article->find('div.teaser-text div p', 0)->plaintext;
                     };
                 };

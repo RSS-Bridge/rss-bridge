@@ -113,7 +113,7 @@ final readonly class FrontpageAction implements ActionInterface
                     $contextParameters = array_merge($contextParameters, $parameters['global']);
                 }
 
-                if (!is_numeric($contextName)) {
+                if (! is_numeric($contextName)) {
                     // This is a named context
                     $card .= '<h5>' . $contextName . "</h5>\n";
                 }
@@ -164,7 +164,7 @@ final readonly class FrontpageAction implements ActionInterface
             ]) . "\n";
         }
 
-        if (!empty($contextName)) {
+        if (! empty($contextName)) {
             $form .= html_input([
                 'type'  => 'hidden',
                 'name'  => 'context',
@@ -186,7 +186,7 @@ final readonly class FrontpageAction implements ActionInterface
             ]) . "\n";
 
             if (
-                !isset($parameter['type'])
+                ! isset($parameter['type'])
                 || $parameter['type'] === 'text'
             ) {
                 $form .= self::getTextInput($parameter, $idArg, $id) . "\n";

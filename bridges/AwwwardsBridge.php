@@ -54,7 +54,7 @@ class AwwwardsBridge extends BridgeAbstract
         $sites = getSimpleHTMLDOM(self::SITESURI);
         foreach ($sites->find('.grid-sites li') as $li) {
             $encodedJson = $li->attr['data-collectable-model-value'] ?? null;
-            if (!$encodedJson) {
+            if (! $encodedJson) {
                 continue;
             }
             $json = html_entity_decode($encodedJson, ENT_QUOTES, 'utf-8');

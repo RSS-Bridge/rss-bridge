@@ -92,7 +92,7 @@ class CraigslistBridge extends BridgeAbstract
             $item['content'] = sprintf('%s %s', $price, $location);
 
             $images = $queryResultsImages[$i] ?? [];
-            if (!empty($images)) {
+            if (! empty($images)) {
                 $item['content'] .= '<br>';
                 foreach ($images as $imageUrl) {
                     $item['content'] .= '<img src="' . $imageUrl . '">';

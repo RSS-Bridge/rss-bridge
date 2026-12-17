@@ -88,7 +88,7 @@ class VkVideoBridge extends BridgeAbstract
         $html = $this->fetchHtml($this->getURI());
 
         $gallery = $this->extractVideoGallery($html);
-        if (!$gallery) {
+        if (! $gallery) {
             throwServerException('Could not find video data on the page');
         }
 
@@ -109,7 +109,7 @@ class VkVideoBridge extends BridgeAbstract
         $items = [];
         foreach ($gallery['video'] as $video) {
             $uri = $video['contentUrl'] ?? null;
-            if (!$uri || isset($items[$uri])) {
+            if (! $uri || isset($items[$uri])) {
                 continue;
             }
             $items[$uri] = $this->buildItem($video, $uri);
@@ -130,7 +130,7 @@ class VkVideoBridge extends BridgeAbstract
 
         $items = [];
         foreach ($gallery['video'] as $i => $video) {
-            if (!isset($hrefs[$i])) {
+            if (! isset($hrefs[$i])) {
                 continue;
             }
             $uri = urljoin(self::URI, $hrefs[$i]);
@@ -171,7 +171,7 @@ class VkVideoBridge extends BridgeAbstract
             $content .= '<p>' . implode(' | ', $stats) . '</p>';
         }
 
-        if (!empty($video['description'])) {
+        if (! empty($video['description'])) {
             $content .= '<p>' . $video['description'] . '</p>';
         }
 
@@ -196,7 +196,7 @@ class VkVideoBridge extends BridgeAbstract
      */
     private function formatDuration(string $duration): ?string
     {
-        if (!preg_match('#^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$#', $duration, $matches) || $duration === 'PT') {
+        if (! preg_match('#^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$#', $duration, $matches) || $duration === 'PT') {
             return null;
         }
         $hours = (int) ($matches[1] ?? 0);
@@ -214,14 +214,14 @@ class VkVideoBridge extends BridgeAbstract
     private function extractViewCount(array $video): ?int
     {
         $statistics = $video['interactionStatistic'] ?? [];
-        if (!is_array($statistics)) {
+        if (! is_array($statistics)) {
             return null;
         }
         if (isset($statistics['@type'])) {
             $statistics = [$statistics];
         }
         foreach ($statistics as $statistic) {
-            if (!is_array($statistic)) {
+            if (! is_array($statistic)) {
                 continue;
             }
             if (str_ends_with($statistic['interactionType'] ?? '', 'WatchAction') && isset($statistic['userInteractionCount'])) {
@@ -236,7 +236,7 @@ class VkVideoBridge extends BridgeAbstract
         $html = getContents($url, [], [
             CURLOPT_USERAGENT => self::USER_AGENT,
         ]);
-        if (!preg_match('//u', $html)) {
+        if (! preg_match('//u', $html)) {
             $html = iconv('windows-1251', 'UTF-8//IGNORE', $html);
         }
         return $html;
@@ -244,12 +244,12 @@ class VkVideoBridge extends BridgeAbstract
 
     private function extractVideoGallery(string $html): ?array
     {
-        if (!preg_match_all('#<script type="application/ld\+json">(.*?)</script>#s', $html, $matches)) {
+        if (! preg_match_all('#<script type="application/ld\+json">(.*?)</script>#s', $html, $matches)) {
             return null;
         }
         foreach ($matches[1] as $json) {
             $data = json_decode($json, true);
-            if (($data['@type'] ?? null) === 'VideoGallery' && !empty($data['video'])) {
+            if (($data['@type'] ?? null) === 'VideoGallery' && ! empty($data['video'])) {
                 return $data;
             }
         }

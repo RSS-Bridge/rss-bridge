@@ -20,7 +20,7 @@ class HytaleBridge extends BridgeAbstract
     {
         $siteDOM = getSimpleHTMLDOM(self::URI);
         $articlesContainer = $siteDOM->find('div.' . self::_CLASS_WITH_ARTICLES, 0);
-        if (!$articlesContainer) {
+        if (! $articlesContainer) {
             return;
         }
         foreach ($articlesContainer->find('article') as $article) {
@@ -33,7 +33,7 @@ class HytaleBridge extends BridgeAbstract
         $item = [];
 
         $link = $blogPost->find('h4 a', 0);
-        if (!$link) {
+        if (! $link) {
             return;
         }
 

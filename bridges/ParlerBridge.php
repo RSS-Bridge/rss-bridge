@@ -32,7 +32,7 @@ final class ParlerBridge extends BridgeAbstract
         $json = getContents(sprintf('https://api.parler.com/v0/public/user/%s/feed/?page=1&limit=20&media_only=0', $user));
         $response = Json::decode($json, false);
         $data = $response->data ?? null;
-        if (!$data) {
+        if (! $data) {
             throw new \Exception('The returned data is empty');
         }
         foreach ($data as $post) {

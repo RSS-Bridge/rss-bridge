@@ -49,9 +49,9 @@ class FSecureBlogBridge extends BridgeAbstract
         $this->oldest = strtotime($this->getInput('oldest_date')) ?: 0;
 
         $categories = $this->getInput('categories');
-        if (!empty($categories)) {
+        if (! empty($categories)) {
             foreach (explode(',', $categories) as $cat) {
-                if (!empty($cat)) {
+                if (! empty($cat)) {
                     $this->collectCategory($cat);
                 }
             }
@@ -89,7 +89,7 @@ class FSecureBlogBridge extends BridgeAbstract
 
         foreach ($items as $item) {
             $url = $item->getAttribute('data-url');
-            if (!$this->collectArticle($url)) {
+            if (! $this->collectArticle($url)) {
                 return null; // Too old, stop collecting
             }
         }

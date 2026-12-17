@@ -46,7 +46,7 @@ class WaggaCouncilBridge extends BridgeAbstract
             $linkElement = $container->find('a', 0);
             $timeElement = $container->find('small.text-muted', 0);
 
-            if (!$titleElement || !$linkElement || !$timeElement) {
+            if (! $titleElement || ! $linkElement || ! $timeElement) {
                 continue;
             }
 

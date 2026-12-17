@@ -62,7 +62,7 @@ class EtsyBridge extends BridgeAbstract
 
             $image = $result->find('img.wt-display-block', 0)->src;
 
-            if (!$this->getInput('hideimage')) {
+            if (! $this->getInput('hideimage')) {
                 $item['content'] .= '<img src="' . $image . '">';
             }
 

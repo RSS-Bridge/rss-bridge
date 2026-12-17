@@ -196,7 +196,7 @@ class RedditBridge extends BridgeAbstract
             $parsedJson = Json::decode($response->getBody(), false);
 
             foreach ($parsedJson->data->children as $post) {
-                if ($post->kind == 't1' && !$comments) {
+                if ($post->kind == 't1' && ! $comments) {
                     continue;
                 }
 

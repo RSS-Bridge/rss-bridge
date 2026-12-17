@@ -71,7 +71,7 @@ class DobinDomBridge extends BridgeAbstract
                     $content .= '</ul>';
                 }
 
-                if (!empty($video['has_broadcast_text']) && isset($video['schedule_id'])) {
+                if (! empty($video['has_broadcast_text']) && isset($video['schedule_id'])) {
                     $text = $this->fetchBroadcastText($token, $video['schedule_id']);
                     if ($text) {
                         $content .= '<hr>';
@@ -102,7 +102,7 @@ class DobinDomBridge extends BridgeAbstract
     {
         $cacheKey = 'token_' . hash('sha256', $this->getInput('login'));
 
-        if (!$forceRefresh) {
+        if (! $forceRefresh) {
             $token = $this->loadCacheValue($cacheKey);
             if ($token) {
                 return $token;

@@ -87,7 +87,7 @@ class GovTrackBridge extends FeedExpander
             ];
 
             foreach ($event->find('.event_title, .event_type span') as $tag) {
-                if (!$tag->find('a', 0)) {
+                if (! $tag->find('a', 0)) {
                     $item['categories'][] = $tag->plaintext;
                 }
             }

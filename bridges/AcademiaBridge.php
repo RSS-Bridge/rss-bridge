@@ -49,7 +49,7 @@ class AcademiaBridge extends BridgeAbstract
         $sort = $this->getInput('sort') ?? 'Newest';
 
         $url = self::URI . '/Documents/in/' . $topic;
-        if (!filter_var($url, FILTER_VALIDATE_URL)) {
+        if (! filter_var($url, FILTER_VALIDATE_URL)) {
             throwServerException('Invalid topic name: ' . $topic);
         }
 
@@ -60,14 +60,14 @@ class AcademiaBridge extends BridgeAbstract
         $dom = getSimpleHTMLDOM($url);
 
         $json = $dom->find('script[type="application/ld+json"]', 0);
-        if (!$json) {
+        if (! $json) {
             throwServerException('Unable to parse content');
         }
 
         $data = Json::decode($json->innertext);
 
         $articles = $data['subjectOf'] ?? null;
-        if (!is_array($articles) || $articles === []) {
+        if (! is_array($articles) || $articles === []) {
             throwServerException('Invalid or empty content');
         }
 
@@ -79,7 +79,7 @@ class AcademiaBridge extends BridgeAbstract
             }
 
             $articleUrl = $article['url'] ?? '';
-            if (!filter_var($articleUrl, FILTER_VALIDATE_URL)) {
+            if (! filter_var($articleUrl, FILTER_VALIDATE_URL)) {
                 continue;
             }
 
@@ -100,7 +100,7 @@ class AcademiaBridge extends BridgeAbstract
 
         foreach ($dom->find('.work-card-container') as $card) {
             $a = $card->find('.title a', 0);
-            if (!$a) {
+            if (! $a) {
                 continue;
             }
 

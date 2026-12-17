@@ -86,7 +86,7 @@ class YorushikaBridge extends BridgeAbstract
 
             // Get article category and check the filters
             $art_category = $art->find('.category', 0)->plaintext;
-            if (!in_array('all', $categories) && !in_array($art_category, $categories)) {
+            if (! in_array('all', $categories) && ! in_array($art_category, $categories)) {
                 // Filtering is enabled and the category is not selected, skipping
                 continue;
             }

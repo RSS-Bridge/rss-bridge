@@ -167,7 +167,7 @@ class GlassdoorBridge extends BridgeAbstract
          * redirection and strange naming conventions.
          */
         if (
-            !filter_var(
+            ! filter_var(
                 $uri,
                 FILTER_VALIDATE_URL,
                 FILTER_FLAG_PATH_REQUIRED
@@ -198,7 +198,7 @@ class GlassdoorBridge extends BridgeAbstract
             'en'    => 'Reviews',
         ];
 
-        if (!in_array($parts[1], $allowed_strings, true)) {
+        if (! in_array($parts[1], $allowed_strings, true)) {
             throwClientException('Please specify a URL pointing to the companies review page!');
         }
 

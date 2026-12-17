@@ -57,11 +57,11 @@ class GithubPackagesBridge extends BridgeAbstract
 
     private function getPackageUri(): string
     {
-        if (!empty($this->getInput('organization')) && !empty($this->getInput('repository')) && !empty($this->getInput('packagename'))) {
+        if (! empty($this->getInput('organization')) && ! empty($this->getInput('repository')) && ! empty($this->getInput('packagename'))) {
             if ($this->getInput('packagetype') === 'all') {
                 throwClientException('Do not provide package type as "all" when specifying a package name.');
             }
-        } elseif (!empty($this->getInput('organization')) && empty($this->getInput('repository')) && !empty($this->getInput('packagename'))) {
+        } elseif (! empty($this->getInput('organization')) && empty($this->getInput('repository')) && ! empty($this->getInput('packagename'))) {
             throwClientException('Provide a repository when providing a package name or do not provide the package name.');
         } elseif (empty($this->getInput('organization'))) {
             throwClientException('Provide at least an organization.');
@@ -112,14 +112,14 @@ class GithubPackagesBridge extends BridgeAbstract
             $divs = $dom->find('div[class=col-10 d-flex flex-auto flex-column]');
             foreach ($divs as $div) {
                 $a = ($div->find('a[class=Label mr-1 mb-2 text-normal]'))[0];
-                if (!$a) {
+                if (! $a) {
                     $a = ($div->find('a[class=Link--primary text-bold f4]'))[0];
                 }
-                if (!$a) {
+                if (! $a) {
                     $a = ($div->find('a[class=Label Label--success mr-1 mb-2]'))[0];
                 }
                 $published = ($div->find('small[class=color-fg-muted]'))[0];
-                if (!$published) {
+                if (! $published) {
                     $published = ($div->find('div[class=f6 color-fg-muted]'))[0];
                 }
                 if (preg_match('/[0-9]+ (hour|hours|day|days|week|weeks|month|months|year|years) ago/', $published->plaintext, $ago)) {

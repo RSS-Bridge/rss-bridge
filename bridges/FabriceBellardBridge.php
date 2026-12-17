@@ -27,7 +27,7 @@ class FabriceBellardBridge extends BridgeAbstract
             }
 
             /* try to make sure the link is valid */
-            if ($link_uri[-1] !== '/' && !str_contains($link_uri, '/')) {
+            if ($link_uri[-1] !== '/' && ! str_contains($link_uri, '/')) {
                 $link_uri .= '/';
             }
 
