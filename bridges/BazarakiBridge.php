@@ -122,12 +122,12 @@ class BazarakiBridge extends BridgeAbstract
      */
     private function convertRelativeTime($timeString)
     {
-        if (strpos($timeString, 'Yesterday') !== false) {
+        if (str_contains($timeString, 'Yesterday')) {
             // Replace "Yesterday" with actual date
             $time = str_replace('Yesterday', date('Y-m-d', strtotime('-1 day')), $timeString);
             return date('Y-m-d H:i:s', strtotime($time));
         }
-        if (strpos($timeString, 'Today') !== false) {
+        if (str_contains($timeString, 'Today')) {
             // Replace "Today" with actual date
             $time = str_replace('Today', date('Y-m-d'), $timeString);
             return date('Y-m-d H:i:s', strtotime($time));

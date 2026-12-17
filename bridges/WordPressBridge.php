@@ -87,7 +87,7 @@ class WordPressBridge extends FeedExpander
         if (is_object($article_image) && !empty($article_image->src)) {
             $article_image = $article_image->src;
             $mime_type = parse_mime_type($article_image);
-            if (strpos($mime_type, 'image') === false) {
+            if (!str_contains($mime_type, 'image')) {
                 $article_image .= '#.image'; // force image
             }
             if (empty($item['enclosures'])) {

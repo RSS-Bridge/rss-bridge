@@ -261,8 +261,8 @@ class GiteaBridge extends BridgeAbstract
 
         foreach ($comments as $comment) {
             if (
-                strpos($comment->getAttribute('class'), 'form') !== false
-                || strpos($comment->getAttribute('class'), 'merge') !== false
+                str_contains($comment->getAttribute('class'), 'form')
+                || str_contains($comment->getAttribute('class'), 'merge')
             ) {
                 // Ignore comment form and merge information
                 continue;

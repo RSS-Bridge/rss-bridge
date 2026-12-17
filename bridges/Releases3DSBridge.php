@@ -23,7 +23,7 @@ class Releases3DSBridge extends BridgeAbstract
                 break;
             }
 
-            if (strpos($element, '</release>') === false) {
+            if (!str_contains($element, '</release>')) {
                 continue;
             }
 

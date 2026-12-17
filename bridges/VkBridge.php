@@ -103,7 +103,7 @@ class VkBridge extends BridgeAbstract
             defaultLinkTo($post, self::URI);
 
             $is_pinned_post = false;
-            if (strpos($post->getAttribute('class'), 'post_fixed') !== false) {
+            if (str_contains($post->getAttribute('class'), 'post_fixed')) {
                 $is_pinned_post = true;
             }
 
@@ -150,7 +150,7 @@ class VkBridge extends BridgeAbstract
             // looking for article
             $article = $post->find('a.article_snippet', 0);
             if (is_object($article)) {
-                if (strpos($article->getAttribute('class'), 'article_snippet_mini') !== false) {
+                if (str_contains($article->getAttribute('class'), 'article_snippet_mini')) {
                     $article_title_selector = 'div.article_snippet_mini_title';
                     $article_author_selector = 'div.article_snippet_mini_info > .mem_link,
 						div.article_snippet_mini_info > .group_link';
@@ -483,9 +483,9 @@ class VkBridge extends BridgeAbstract
 
         $date = date_parse($strdate);
         if (!$date['year']) {
-            if (strstr($strdate, 'today') !== false) {
+            if (str_contains($strdate, 'today')) {
                 $strdate = date('d-m-Y') . ' ' . $strdate;
-            } elseif (strstr($strdate, 'yesterday ') !== false) {
+            } elseif (str_contains($strdate, 'yesterday ')) {
                 $time = time() - 60 * 60 * 24;
                 $strdate = date('d-m-Y', $time) . ' ' . $strdate;
             } elseif ($date['month'] && intval(date('m')) < $date['month']) {

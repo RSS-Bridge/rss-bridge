@@ -467,7 +467,7 @@ EOD
 
             // Get external link info
             $extURL = null;
-            if (isset($tweet->entities->urls) && strpos($tweet->entities->urls[0]->expanded_url, 'twitter.com') === false) {
+            if (isset($tweet->entities->urls) && !str_contains($tweet->entities->urls[0]->expanded_url, 'twitter.com')) {
                 $extURL = $tweet->entities->urls[0]->expanded_url;
                 $extDisplayURL = $tweet->entities->urls[0]->display_url;
                 $extTitle = $tweet->entities->urls[0]->title;

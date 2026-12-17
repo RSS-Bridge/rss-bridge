@@ -133,7 +133,7 @@ class CrewbayBridge extends BridgeAbstract
                 $found = false;
                 $keyword = $this->getInput('status') == 'professional' ? 'professional_position' : 'recreational_position';
                 foreach ($positions as $position) {
-                    if (strpos(trim($position), (string) $this->getInput($keyword)) !== false) {
+                    if (str_contains(trim($position), (string) $this->getInput($keyword))) {
                         $found = true;
                         break;
                     }
@@ -183,8 +183,8 @@ class CrewbayBridge extends BridgeAbstract
 
             if (!empty($this->getInput('keyword'))) {
                 $keyword = strtolower($this->getInput('keyword'));
-                if (strpos(strtolower($item['title']), $keyword) === false) {
-                    if (strpos(strtolower($content), $keyword) === false) {
+                if (!str_contains(strtolower($item['title']), $keyword)) {
+                    if (!str_contains(strtolower($content), $keyword)) {
                         continue;
                     }
                 }

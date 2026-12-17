@@ -49,7 +49,7 @@ class BooruprojectBridge extends DanbooruBridge
 
         // Remove statistics from the tags list (identified by colon)
         foreach ($tags as $key => $tag) {
-            if (strpos($tag, ':') !== false) {
+            if (str_contains($tag, ':')) {
                 unset($tags[$key]);
             }
         }

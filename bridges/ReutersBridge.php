@@ -323,7 +323,7 @@ class ReutersBridge extends BridgeAbstract
                 return $base_url . 'article-by-id-or-url-v1?query=' . $json_query;
             case 'section':
                 if ($this->useWireAPI) {
-                    if (strpos($endpoint, 'chan:') !== false) {
+                    if (str_contains($endpoint, 'chan:')) {
                         // Now checking whether that feed has unique ID or not.
                         $feed_uri = "/feed/rapp/us/wirefeed/$endpoint";
                     } else {

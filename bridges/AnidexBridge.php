@@ -182,7 +182,7 @@ class AnidexBridge extends BridgeAbstract
                 //Check for description-less torrent andn optionally extract image
                 $desc_title_found = false;
                 foreach ($item_html->find('h3.panel-title') as $h3) {
-                    if (strpos($h3, 'Description') !== false) {
+                    if (str_contains($h3, 'Description')) {
                         $desc_title_found = true;
                         break;
                     }
@@ -190,7 +190,7 @@ class AnidexBridge extends BridgeAbstract
                 if ($desc_title_found) {
                     //Retrieve image for thumbnail or generic logo fallback
                     foreach ($item_desc->find('img') as $img) {
-                        if (strpos($img->src, 'prez') === false) {
+                        if (!str_contains($img->src, 'prez')) {
                             $item_image = $img->src;
                             break;
                         }

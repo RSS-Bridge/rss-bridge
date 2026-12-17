@@ -435,7 +435,7 @@ function convertLazyLoading($dom)
  */
 function extractFromDelimiters($string, $start, $end)
 {
-    if (strpos($string, $start) !== false) {
+    if (str_contains($string, $start)) {
         $section_retrieved = substr($string, strpos($string, $start) + strlen($start));
         return substr($section_retrieved, 0, strpos($section_retrieved, $end));
     }
@@ -452,7 +452,7 @@ function extractFromDelimiters($string, $start, $end)
  */
 function stripWithDelimiters($string, $start, $end)
 {
-    while (strpos($string, $start) !== false) {
+    while (str_contains($string, $start)) {
         $section_to_remove = substr($string, strpos($string, $start));
         $section_to_remove = substr($section_to_remove, 0, strpos($section_to_remove, $end) + strlen($end));
         $string = str_replace($section_to_remove, '', $string);
@@ -488,7 +488,7 @@ function stripRecursiveHTMLSection($string, $tag_name, $tag_start)
     // Make sure the provided $tag_start argument matches the provided $tag_name argument
     if (strpos($tag_start, $open_tag) === 0) {
         // While tag_start is present, there is at least one remaining section to remove
-        while (strpos($string, $tag_start) !== false) {
+        while (str_contains($string, $tag_start)) {
             // In order to locate the end of the section, we attempt each closing tag until we find the right one
             // We know we found the right one when the amount of "<tag" is the same as amount of "</tag"
             // When the attempted "</tag" is not the correct one, we increase $search_offset to skip it

@@ -106,10 +106,10 @@ class CeskaTelevizeBridge extends BridgeAbstract
 
     private function getUploadTimeFromString(string $string)
     {
-        if (strpos($string, 'dnes') !== false) {
+        if (str_contains($string, 'dnes')) {
             return strtotime('today');
         }
-        if (strpos($string, 'včera') !== false) {
+        if (str_contains($string, 'včera')) {
             return strtotime('yesterday');
         }
         if (!preg_match('/(\d+).(\d+).((\d+))?/', $string, $match)) {

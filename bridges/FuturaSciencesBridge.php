@@ -132,7 +132,7 @@ class FuturaSciencesBridge extends FeedExpander
                     'didyouknow'
                     ] as $div_class_dont_remove
                 ) {
-                    if (strpos($div->getAttribute('class'), $div_class_dont_remove) !== false) {
+                    if (str_contains($div->getAttribute('class'), $div_class_dont_remove)) {
                         $keep_div = true;
                     }
                 }

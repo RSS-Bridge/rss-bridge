@@ -154,7 +154,7 @@ class WikipediaBridge extends BridgeAbstract
         // the string '...' in most wikis ('full article ...')
         $target = $element->find('p a', $anchorFallbackIndex);
         foreach ($element->find('//a') as $anchor) {
-            if (strpos($anchor->innertext, $anchorText) !== false) {
+            if (str_contains($anchor->innertext, $anchorText)) {
                 $target = $anchor;
                 break;
             }

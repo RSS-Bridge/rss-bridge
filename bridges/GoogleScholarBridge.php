@@ -193,7 +193,7 @@ class GoogleScholarBridge extends BridgeAbstract
                     $articleTitle = $articleTitleElement->plaintext;
 
                     // Break the loop if 'Check for Updates' is found in the article title
-                    if (strpos($articleTitle, 'Check for updates') !== false) {
+                    if (str_contains($articleTitle, 'Check for updates')) {
                         break;
                     }
 
@@ -225,7 +225,7 @@ class GoogleScholarBridge extends BridgeAbstract
                             if ($bottomRowElement) {
                                 $anchorTags = $bottomRowElement->find('a');
                                 foreach ($anchorTags as $anchorTag) {
-                                    if (strpos($anchorTag->plaintext, 'Cited') !== false) {
+                                    if (str_contains($anchorTag->plaintext, 'Cited')) {
                                         $parts = explode('Cited by ', $anchorTag->plaintext);
                                         if (isset($parts[1])) {
                                             $citedBy = (int)$parts[1];

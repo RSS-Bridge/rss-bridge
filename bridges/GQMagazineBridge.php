@@ -52,7 +52,7 @@ class GQMagazineBridge extends BridgeAbstract
         if (empty($domain)) {
             $domain = self::DEFAULT_DOMAIN;
         }
-        if (strpos($domain, '://') === false) {
+        if (!str_contains($domain, '://')) {
             $domain = 'https://' . $domain;
         }
         return $domain;
