@@ -90,4 +90,3 @@ class PaulGrahamBridge extends BridgeAbstract
         }
     }
 }
-

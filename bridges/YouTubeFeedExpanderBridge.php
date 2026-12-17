@@ -77,4 +77,3 @@ class YouTubeFeedExpanderBridge extends FeedExpander
         return $item;
     }
 }
-
