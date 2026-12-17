@@ -28,11 +28,11 @@ class GoogleGroupsBridge extends XPathAbstract
     const TEST_DETECT_PARAMETERS = [
         'https://groups.google.com/a/mozilla.org/g/announce' => [
             'account' => 'mozilla.org',
-    'group' => 'announce',
+            'group' => 'announce',
         ],
         'https://groups.google.com/g/ansible-project' => [
             'account' => null,
-        'group' => 'ansible-project',
+            'group' => 'ansible-project',
         ],
     ];
 

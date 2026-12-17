@@ -165,9 +165,9 @@ class NineteenHzBridge extends BridgeAbstract
                 $content = '<p><strong>' . htmlspecialchars($title) . '</strong></p><p>' . htmlspecialchars($when) . '</p>';
                 foreach (
                     [
-                    'Genres' => $tags,
-                    'Price / age' => $admission,
-                    'Organizers' => $organizers,
+                        'Genres' => $tags,
+                        'Price / age' => $admission,
+                        'Organizers' => $organizers,
                     ] as $label => $value
                 ) {
                     if ($value !== '') {

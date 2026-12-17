@@ -612,9 +612,9 @@ class YoutubeBridge extends BridgeAbstract
         $wrapper->videoId = $videoId;
         $wrapper->title = (object) [
             'runs' => [
-        (object) [
-                'text' => $title,
-            ]],
+                (object) [
+                    'text' => $title,
+                ]],
         ];
         $wrapper->thumbnailOverlays = [];
 

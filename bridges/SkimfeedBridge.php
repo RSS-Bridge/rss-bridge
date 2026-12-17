@@ -22,7 +22,7 @@ class SkimfeedBridge extends BridgeAbstract
 
     const PARAMETERS = [
         self::CONTEXT_NEWS_BOX => [
-// auto-generated (see below)
+            // auto-generated (see below)
             'box_channel' => [
                 'name' => 'Channel',
                 'type' => 'list',
@@ -72,7 +72,7 @@ class SkimfeedBridge extends BridgeAbstract
         ],
         self::CONTEXT_HOT_TOPICS => [],
         self::CONTEXT_TECH_NEWS => [
-// auto-generated (see below)
+            // auto-generated (see below)
             'tech_channel' => [
                 'name' => 'Tech channel',
                 'type' => 'list',

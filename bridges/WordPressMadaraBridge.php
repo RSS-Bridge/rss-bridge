@@ -70,8 +70,8 @@ The default URI shows the Madara demo page.';
         $headers = [];
         $opts = [
             CURLOPT_POSTFIELDS => [
-            'action' => 'manga_get_chapters',
-            'manga' => $mangaInfo['id'],
+                'action' => 'manga_get_chapters',
+                'manga' => $mangaInfo['id'],
             ],
         ];
         return str_get_html(getContents($uri, $headers, $opts));

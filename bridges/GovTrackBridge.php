@@ -64,8 +64,8 @@ class GovTrackBridge extends FeedExpander
         preg_match('/var selected_feed = "(.*)";/', $html, $preg);
         $opt = [
             CURLOPT_POSTFIELDS => [
-            'count' => $limit,
-            'feed' => $preg[1],
+                'count' => $limit,
+                'feed' => $preg[1],
             ],
         ];
 

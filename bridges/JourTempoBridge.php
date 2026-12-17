@@ -42,8 +42,8 @@ class JourTempoBridge extends BridgeAbstract
 
         foreach (
             [
-            'aujourdhui' => "Aujourd'hui",
-            'demain' => 'Demain',
+                'aujourdhui' => "Aujourd'hui",
+                'demain' => 'Demain',
             ] as $key => $label
         ) {
             $day = $data[$key] ?? null;

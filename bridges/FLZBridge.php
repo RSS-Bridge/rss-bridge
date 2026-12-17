@@ -426,10 +426,10 @@ class FLZBridge extends BridgeAbstract
             ], [
                 CURLOPT_POST => true,
                 CURLOPT_POSTFIELDS => http_build_query([
-                'username' => $username,
-                'password' => $password,
-                'remember_me' => '1',
-                'logon' => 'Anmeldung',
+                    'username' => $username,
+                    'password' => $password,
+                    'remember_me' => '1',
+                    'logon' => 'Anmeldung',
                 ]),
             ]);
             $url = self::SSO_URI;
