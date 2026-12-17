@@ -127,7 +127,7 @@ class OnVaSortirBridge extends FeedExpander
     {
         $dom = getSimpleHTMLDOMCached($item['uri']);
         $text = $dom->find('div.corpsMax', 0)->innertext;
-        $item['content'] = utf8_encode($text);
+        $item['content'] = mb_convert_encoding($text, 'UTF-8', 'ISO-8859-1');
         return $item;
     }
 }

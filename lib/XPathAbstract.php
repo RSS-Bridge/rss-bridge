@@ -631,7 +631,7 @@ abstract class XPathAbstract extends BridgeAbstract
      */
     protected function fixEncoding($input)
     {
-        return $this->getParam('fix_encoding') ? utf8_decode($input) : $input;
+        return $this->getParam('fix_encoding') ? mb_convert_encoding($input, 'ISO-8859-1', 'UTF-8') : $input;
     }
 
     /**

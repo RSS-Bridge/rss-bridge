@@ -11,7 +11,7 @@ class KoreusBridge extends FeedExpander
     {
         $html = getSimpleHTMLDOMCached($item['uri']);
         $text = $html->find('p.itemText', 0)->innertext;
-        $item['content'] = utf8_encode($text);
+        $item['content'] = mb_convert_encoding($text, 'UTF-8', 'ISO-8859-1');
 
         return $item;
     }
