@@ -36,7 +36,7 @@ class ViadeoCompanyBridge extends BridgeAbstract
             $item['uri'] = $url;
             $item['title'] = mb_substr($element->find('p', 0)->innertext, 0, 100);
             $item['content'] = $element->find('p', 0)->innertext;
-            ;
+
             $this->items[] = $item;
         }
     }
