@@ -20,7 +20,7 @@ class HttpException extends \Exception
         $this->response = $response ?? new Response('', 0);
     }
 
-    public static function fromResponse(Response $response, string $url): HttpException
+    public static function fromResponse(Response $response, string $url): self
     {
         $message = sprintf(
             '%s resulted in %s %s',
@@ -31,7 +31,7 @@ class HttpException extends \Exception
         if (CloudFlareException::isCloudFlareResponse($response)) {
             return new CloudFlareException($message, $response->getCode(), $response);
         }
-        return new HttpException(trim($message), $response->getCode(), $response);
+        return new self(trim($message), $response->getCode(), $response);
     }
 }
 

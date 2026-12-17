@@ -236,7 +236,7 @@ class YoutubeBridge extends BridgeAbstract
 
     private function fetchVideoDetails($videoId, ?string &$author, &$description, ?int &$timestamp): void
     {
-        $url = self::URI . "/watch?v=$videoId";
+        $url = self::URI . "/watch?v={$videoId}";
         $html = $this->fetch($url, true);
 
         // Skip unavailable videos
@@ -245,12 +245,12 @@ class YoutubeBridge extends BridgeAbstract
         }
 
         $elAuthor = $html->find('span[itemprop=author] > link[itemprop=name]', 0);
-        if (!is_null($elAuthor)) {
+        if ($elAuthor !== null) {
             $author = $elAuthor->getAttribute('content');
         }
 
         $elDatePublished = $html->find('meta[itemprop=datePublished]', 0);
-        if (!is_null($elDatePublished)) {
+        if ($elDatePublished !== null) {
             $timestamp = strtotime($elDatePublished->getAttribute('content')) ?: null;
         }
 
@@ -339,7 +339,7 @@ class YoutubeBridge extends BridgeAbstract
         foreach (array_reverse($commandRuns) as $commandRun) {
             $endPosition = $commandRun->startIndex + $commandRun->length;
             if ($endPosition < $prevStartPosition) {
-                $totalLength += 1;
+                ++$totalLength;
             }
             $totalLength += $commandRun->length;
             $maxPositionByStartIndex[$commandRun->startIndex] = $totalLength;
@@ -408,7 +408,7 @@ class YoutubeBridge extends BridgeAbstract
             // $commandRun->length sometimes incorrectly includes the newline as last char
             $lastChar = mb_substr($descriptionContent, $enhancement['pos'] + $enhancement['len'] - 1, 1);
             if ($lastChar === "\n") {
-                $enhancement['len'] -= 1;
+                --$enhancement['len'];
             }
 
             $commandUrl = parse_url($commandMetadata->url);
@@ -647,7 +647,7 @@ class YoutubeBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('p'))) {
+        if ($this->getInput('p') !== null) {
             return static::URI . '/playlist?list=' . $this->getInput('p');
         }
         if ($this->feeduri) {

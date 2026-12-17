@@ -35,7 +35,7 @@ class TriabolosNewsBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('category'))) {
+        if ($this->getInput('category') !== null) {
             return sprintf('%s/news/%s', static::URI, $this->getInput('category'));
         }
 
@@ -44,7 +44,7 @@ class TriabolosNewsBridge extends BridgeAbstract
 
     public function getDescription()
     {
-        if (!is_null($this->getInput('category'))) {
+        if ($this->getInput('category') !== null) {
             return sprintf('%s - %s', static::DESCRIPTION, array_search($this->getInput('category'), self::CATEGORIES, true));
         }
 
@@ -53,7 +53,7 @@ class TriabolosNewsBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('category'))) {
+        if ($this->getInput('category') !== null) {
             return sprintf('%s - %s', static::NAME, array_search($this->getInput('category'), self::CATEGORIES, true));
         }
 
@@ -74,7 +74,7 @@ class TriabolosNewsBridge extends BridgeAbstract
                 'content' => $content->plaintext,
                 'timestamp' => $time->datetime,
                 'categories' => [$category->plaintext],
-                'enclosure' => is_null($enclosure) ? [] : [self::URI . $enclosure->src],
+                'enclosure' => $enclosure === null ? [] : [self::URI . $enclosure->src],
                 'uri' => self::URI . $a->href,
             ];
         }

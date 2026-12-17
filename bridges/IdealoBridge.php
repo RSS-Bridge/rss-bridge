@@ -195,7 +195,7 @@ class IdealoBridge extends BridgeAbstract
             // Generate Content
             if (isset($PriceNew) && $this->convertPriceToFloat($PriceNew) > 0) {
                 $content .= sprintf('<p><b>Price New:</b><br>%s %s</p>', $PriceNew, $this->getPriceTrend($PriceNew, $OldPriceNew));
-                $content .= "<p><b>Price New before:</b><br>$OldPriceNew</p>";
+                $content .= "<p><b>Price New before:</b><br>{$OldPriceNew}</p>";
             }
 
             if ($this->getInput('MaxPriceNew') != '') {
@@ -204,14 +204,14 @@ class IdealoBridge extends BridgeAbstract
 
             if (isset($PriceUsed) && $this->convertPriceToFloat($PriceUsed) > 0) {
                 $content .= sprintf('<p><b>Price Used:</b><br>%s %s</p>', $PriceUsed, $this->getPriceTrend($PriceUsed, $OldPriceUsed));
-                $content .= "<p><b>Price Used before:</b><br>$OldPriceUsed</p>";
+                $content .= "<p><b>Price Used before:</b><br>{$OldPriceUsed}</p>";
             }
 
             if ($this->getInput('MaxPriceUsed') != '') {
                 $content .= sprintf('<p><b>Max Price Used:</b><br>%s,00 €</p>', $this->getInput('MaxPriceUsed'));
             }
 
-            $content .= "<img src=$image>";
+            $content .= "<img src={$image}>";
 
             $now = date('d/m/Y H:i');
 

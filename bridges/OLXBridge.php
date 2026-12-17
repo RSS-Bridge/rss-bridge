@@ -202,12 +202,12 @@ EOF;
     <tbody>
       <tr>
         <td>
-          <p>$location</p>
-          <p><span style="font-weight:bold">$price</span> $negotiable <span><img src="$shippingOffered"</img></span></p>
+          <p>{$location}</p>
+          <p><span style="font-weight:bold">{$price}</span> {$negotiable} <span><img src="{$shippingOffered}"</img></span></p>
         </td>
       </tr>
       <tr>
-        <td>$descriptionHtml</td>
+        <td>{$descriptionHtml}</td>
       </tr>
     </tbody>
 </table>

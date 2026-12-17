@@ -69,7 +69,7 @@ class AmazonPriceTrackerBridge extends BridgeAbstract
      */
     public function getURI()
     {
-        if (!is_null($this->getInput('asin'))) {
+        if ($this->getInput('asin') !== null) {
             return $this->getDomainName() . '/dp/' . $this->getInput('asin');
         }
         return parent::getURI();
@@ -130,7 +130,7 @@ class AmazonPriceTrackerBridge extends BridgeAbstract
         }
 
         return <<<EOT
-<img width="300" style="max-width:300;max-height:300" src="$image" alt="{$this->title}" />
+<img width="300" style="max-width:300;max-height:300" src="{$image}" alt="{$this->title}" />
 EOT;
     }
 

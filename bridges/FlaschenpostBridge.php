@@ -237,25 +237,25 @@ class FlaschenpostBridge extends BridgeAbstract
             $imageUrl = 'https://image.flaschenpost.de/cdn-cgi/image/width=120,height=120,q=50/articles/small/'
                 . $article->articleId . '.png';
             $pricePerUnit = str_replace(['(', ')'], '', $article->pricePerUnit);
-            $deposit = $article->deposit ? "Pfand: $article->deposit" : 'Pfandfrei';
+            $deposit = $article->deposit ? "Pfand: {$article->deposit}" : 'Pfandfrei';
             $alcohol = $product->alcoholInfo ? str_replace(['enthält', 'Vol.-', 'Alkohol'], '', $product->alcoholInfo)
                 . ' Alkohol' : '';
             $description = <<<EOD
 <div style="padding: 20px; display: flex;">
 <img src="{$imageUrl}" alt="{$name}" style="float: left; margin-right: 35px;"/>
 <p style="display: inline-block; align-self: center; line-height: 1.5rem;">
-$pricePerUnit
+{$pricePerUnit}
 <br>
 {$article->shortDescription}
 <br>
-$deposit
+{$deposit}
 <br>
-$alcohol
+{$alcohol}
 </p>
 </div>
 EOD;
 
-            $item['title'] = "$name: $discountPriceString statt $regularPriceString (-$discount\u{2009}%)";
+            $item['title'] = "{$name}: {$discountPriceString} statt {$regularPriceString} (-{$discount}\u{2009}%)";
             $item['content'] = $description;
 
             // use current date (@midnight) as timestamp

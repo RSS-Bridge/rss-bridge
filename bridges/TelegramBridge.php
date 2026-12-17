@@ -274,7 +274,7 @@ EOD;
         $pollOptions .= '</ul>';
 
         return <<<EOD
-			{$title}<br><small>$type</small><br>{$pollOptions}
+			{$title}<br><small>{$type}</small><br>{$pollOptions}
 EOD;
     }
 

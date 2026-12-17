@@ -28,7 +28,7 @@ class SubstackProfileBridge extends BridgeAbstract
         $this->icon = $profile['photo_url'];
 
         $id = $profile['id'];
-        $json = getContents(parent::getURI() . "api/v1/reader/feed/profile/$id");
+        $json = getContents(parent::getURI() . "api/v1/reader/feed/profile/{$id}");
         foreach (json_decode($json, true)['items'] as $element) {
             $this->items[] = $this->processAttachment($element);
         }
@@ -102,7 +102,7 @@ class SubstackProfileBridge extends BridgeAbstract
 
     private function fetchPost(string $id)
     {
-        $json = getContents(parent::getURI() . "api/v1/posts/by-id/$id");
+        $json = getContents(parent::getURI() . "api/v1/posts/by-id/{$id}");
         $json = json_decode($json, true)['post'];
         $html = str_get_html($json['body_html']);
         $body = $html->root;
@@ -195,7 +195,7 @@ class SubstackProfileBridge extends BridgeAbstract
     {
         $name = parent::getName();
         if ($this->name !== null) {
-            $name .= " - $this->name";
+            $name .= " - {$this->name}";
         }
         return $name;
     }

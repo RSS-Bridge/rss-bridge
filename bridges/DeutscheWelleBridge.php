@@ -89,7 +89,7 @@ class DeutscheWelleBridge extends FeedExpander
         }
 
         $teaser = $article->find('.teaser-text', 0);
-        if (!is_null($teaser)) {
+        if ($teaser !== null) {
             $item['content'] = $teaser->outertext();
         } else {
             $item['content'] = '';
@@ -140,10 +140,10 @@ class DeutscheWelleBridge extends FeedExpander
         $port = isset($parsed_url['port']) ? ':' . $parsed_url['port'] : '';
         $user = $parsed_url['user'] ?? '';
         $pass = $parsed_url['pass'] ?? '';
-        $pass = ($user || $pass) ? "$pass@" : '';
+        $pass = ($user || $pass) ? "{$pass}@" : '';
         $path = $parsed_url['path'] ?? '';
         $query = isset($parsed_url['query']) ? '?' . $parsed_url['query'] : '';
         $fragment = isset($parsed_url['fragment']) ? '#' . $parsed_url['fragment'] : '';
-        return "$scheme$user$pass$host$port$path$query$fragment";
+        return "{$scheme}{$user}{$pass}{$host}{$port}{$path}{$query}{$fragment}";
     }
 }

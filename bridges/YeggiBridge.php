@@ -87,7 +87,7 @@ class YeggiBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('query'))) {
+        if ($this->getInput('query') !== null) {
             $uri = self::URI . '/q/' . urlencode($this->getInput('query')) . '/';
             $uri .= '?o_f=' . $this->getInput('show');
             $uri .= '&o_s=' . $this->getInput('sortby');

@@ -69,7 +69,7 @@ class FirefoxAddonsBridge extends BridgeAbstract
 <p><strong>License</strong></p>
 <p>{$license}</p>
 <p><strong>Download</strong></p>
-<p><a href="{$downloadlink}">{$xpiFilename}</a> ($size)</p>
+<p><a href="{$downloadlink}">{$xpiFilename}</a> ({$size})</p>
 EOD;
 
             $this->items[] = $item;
@@ -78,7 +78,7 @@ EOD;
 
     public function getURI()
     {
-        if (!is_null($this->getInput('id'))) {
+        if ($this->getInput('id') !== null) {
             return self::URI . 'en-US/firefox/addon/' . $this->getInput('id') . '/versions/';
         }
 

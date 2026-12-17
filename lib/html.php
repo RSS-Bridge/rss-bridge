@@ -124,7 +124,7 @@ function html_tag(
         'selected',
     ];
 
-    $s = "<$name";
+    $s = "<{$name}";
 
     foreach ($attributes as $k => $v) {
         if (in_array($k, $strings, true)) {
@@ -535,7 +535,7 @@ function markdownToHtml($string, $config = [])
         } elseif ($option === 'urlsLinked') {
             $Parsedown->setUrlsLinked($value);
         } else {
-            throw new \InvalidArgumentException("Invalid Parsedown option \"$option\"");
+            throw new \InvalidArgumentException("Invalid Parsedown option \"{$option}\"");
         }
     }
     return $Parsedown->text($string);

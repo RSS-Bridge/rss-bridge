@@ -381,7 +381,7 @@ EOD
 
                 $quotedUser = $this->getTweetUser($quotedTweet, $retweetedUsers, $includesUsers);
             }
-            if ($isRetweet || is_null($user)) {
+            if ($isRetweet || $user === null) {
                 // Replace tweet object with original retweeted object
                 if ($isRetweet) {
                     foreach ($includesTweets as $includesTweet) {
@@ -513,7 +513,7 @@ EOD;
                         $extMediaURL = $extMediaScaled;
                     }
                     $ext_media_html = <<<EOD
-<a href="$extURL"><img referrerpolicy="no-referrer" src="$extMediaURL" /></a>
+<a href="{$extURL}"><img referrerpolicy="no-referrer" src="{$extMediaURL}" /></a>
 EOD;
                 }
             }
@@ -536,10 +536,10 @@ EOD;
                 $quote_html = <<<QUOTE
 <div style="display: table; border-style: solid; border-width: 1px; border-radius: 5px; padding: 5px;">
 									
-	<p><b>$quotedUser->name</b> @$quotedUser->username · 
-	<a href="$quotedTweetURI">$quotedTweet->created_at</a></p>
-	$cleanedQuotedTweet
-	$quoted_media_html
+	<p><b>{$quotedUser->name}</b> @{$quotedUser->username} · 
+	<a href="{$quotedTweetURI}">{$quotedTweet->created_at}</a></p>
+	{$cleanedQuotedTweet}
+	{$quoted_media_html}
 </div>
 QUOTE;
                 $this->item['content'] .= $quote_html;
@@ -549,10 +549,10 @@ QUOTE;
             if (isset($extURL) && !$this->getInput('noexternallink')) {
                 $ext_html = <<<EXTERNAL
 <div style="display: table; border-style: solid; border-width: 1px; border-radius: 5px; padding: 5px;">
-    $ext_media_html<br>
-    <a href="$extURL">$extDisplayURL</a><br>
-    <b>$extTitle</b><br>
-    $extDesc
+    {$ext_media_html}<br>
+    <a href="{$extURL}">{$extDisplayURL}</a><br>
+    <b>{$extTitle}</b><br>
+    {$extDesc}
 </div>
 EXTERNAL;
                 $this->item['content'] .= $ext_html;

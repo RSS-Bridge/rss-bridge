@@ -108,7 +108,7 @@ class GameBananaBridge extends BridgeAbstract
     {
         $name = parent::getName();
         if ($this->title !== null) {
-            $name .= " - $this->title";
+            $name .= " - {$this->title}";
         }
         return $name;
     }

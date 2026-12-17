@@ -111,7 +111,7 @@ class DailymotionBridge extends BridgeAbstract
             case 'From search results':
                 $uri .= 'search/' . urlencode($this->getInput('s'));
 
-                if (!is_null($this->getInput('pa'))) {
+                if ($this->getInput('pa') !== null) {
                     $pa = $this->getInput('pa');
 
                     if ($this->getInput('pa') < 1) {

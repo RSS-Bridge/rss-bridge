@@ -96,8 +96,8 @@ EOD
 
         return <<<EOD
 { "filters": {
-	 "idea_phase": [ "$phase" ],
-	 "support_value": [ $minSupporters, 10000 ]
+	 "idea_phase": [ "{$phase}" ],
+	 "support_value": [ {$minSupporters}, 10000 ]
 },
 "sort": [ "most_recent:desc" ]
 }

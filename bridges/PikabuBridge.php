@@ -230,7 +230,7 @@ class PikabuBridge extends BridgeAbstract
             $time = $post->find('time.story__datetime', 0);
             $title_element = $post->find('.story__title-link', 0);
             $content = $post->find('.story__content-inner', 0);
-            if (is_null($time) || is_null($title_element) || is_null($content)) {
+            if ($time === null || $title_element === null || $content === null) {
                 continue;
             }
             if (str_contains($title_element->href, 'from=cpm')) {

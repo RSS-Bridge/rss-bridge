@@ -34,7 +34,7 @@ class AllocineFRBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('category'))) {
+        if ($this->getInput('category') !== null) {
             $categories = [
                 'faux-raccord' => '/video/programme-12284/',
                 'fanzone' => '/video/programme-12298/',
@@ -72,7 +72,7 @@ class AllocineFRBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('category'))) {
+        if ($this->getInput('category') !== null) {
             return self::NAME . ' : ' . $this->getKey('category');
         }
 

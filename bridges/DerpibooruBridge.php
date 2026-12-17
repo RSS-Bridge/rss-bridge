@@ -55,7 +55,7 @@ class DerpibooruBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('q'))) {
+        if ($this->getInput('q') !== null) {
             return 'Derpibooru search for: '
                 . $this->getInput('q');
         }
@@ -64,7 +64,7 @@ class DerpibooruBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('f')) && !is_null($this->getInput('q'))) {
+        if ($this->getInput('f') !== null && $this->getInput('q') !== null) {
             return self::URI
             . 'search?filter_id='
             . urlencode($this->getInput('f'))

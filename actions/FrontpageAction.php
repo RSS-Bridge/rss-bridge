@@ -79,7 +79,7 @@ final readonly class FrontpageAction implements ActionInterface
                 class="bridge-card"
                 id="bridge-{$bridgeClassName}"
                 data-ref="{$name}"
-                data-short-name="$shortName"
+                data-short-name="{$shortName}"
             >
 
             <a style="position: absolute; top: 10px; left: 10px" href="#bridge-{$bridgeClassName}">
@@ -124,7 +124,7 @@ final readonly class FrontpageAction implements ActionInterface
 
         $card .= html_tag('label', 'Show less', [
                 'class' => 'showless',
-                'for'   => "showmore-$bridgeClassName",
+                'for'   => "showmore-{$bridgeClassName}",
             ]) . "\n";
 
         if (Configuration::getConfig('admin', 'donations') && $bridge->getDonationURI()) {

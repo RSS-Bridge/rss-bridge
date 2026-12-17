@@ -44,7 +44,7 @@ class Vk2Bridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('u'))) {
+        if ($this->getInput('u') !== null) {
             return urljoin(static::URI, urlencode($this->getInput('u')));
         }
 
@@ -98,7 +98,7 @@ class Vk2Bridge extends BridgeAbstract
         // change all linebreak to HTML compatible <br />
         $ret = nl2br($ret);
 
-        $ret = "<p>$ret</p>";
+        $ret = "<p>{$ret}</p>";
 
         // find URLs
         $ret = preg_replace(
@@ -218,7 +218,7 @@ class Vk2Bridge extends BridgeAbstract
         }
 
         // getting owner id from API
-        if (is_null($ownerId)) {
+        if ($ownerId === null) {
             $r = $this->api('groups.getById', [
                 'group_ids' => $u,
             ], [100]);
@@ -234,7 +234,7 @@ class Vk2Bridge extends BridgeAbstract
             }
         }
 
-        if (is_null($ownerId)) {
+        if ($ownerId === null) {
             throwServerException('Could not detect owner id');
         }
 
@@ -278,7 +278,7 @@ class Vk2Bridge extends BridgeAbstract
                 }
                 $originalPostAuthorURI = 'https://vk.com/' . $originalPostAuthorScreenName;
                 $originalPostAuthorName = $this->ownerNames[$originalPost['from_id']];
-                $originalPostAuthor = "<a href='$originalPostAuthorURI'>$originalPostAuthorName</a>";
+                $originalPostAuthor = "<a href='{$originalPostAuthorURI}'>{$originalPostAuthorName}</a>";
                 $content .= '<p>Репост (<a href="';
                 $content .= $this->getPostURI($originalPost);
                 $content .= '">Пост</a> от ';

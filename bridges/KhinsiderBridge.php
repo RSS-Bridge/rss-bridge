@@ -25,7 +25,7 @@ class KhinsiderBridge extends BridgeAbstract
             $content = '<ul>';
             foreach ($trs as $tr) {
                 $td = $tr->find('td', 1);
-                if (null !== $td) {
+                if ($td !== null) {
                     $link = $td->find('a', 0);
                     $content .= sprintf('<li><a href="%s">%s</a></li>', $link->href, $link->plaintext);
                 }

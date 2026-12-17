@@ -42,7 +42,7 @@ class WiredBridge extends FeedExpander
             } else {
                 $feed_url .= 'tag/';
             }
-            $feed_url .= "$feed/latest/";
+            $feed_url .= "{$feed}/latest/";
         }
         $feed_url .= 'rss';
 

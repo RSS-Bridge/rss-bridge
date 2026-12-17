@@ -35,7 +35,7 @@ class ZDFMediathekBridge extends BridgeAbstract
             $image = $episode_node['teaser']['imageWithoutLogo']['layouts']['dim1920X1080'];
             $image_desc = $episode_node['teaser']['imageWithoutLogo']['altText'];
 
-            $item['content'] = "<img src='{$image}' alt='$image_desc' /><p>{$description}</p>";
+            $item['content'] = "<img src='{$image}' alt='{$image_desc}' /><p>{$description}</p>";
 
             $this->items[] = $item;
         }

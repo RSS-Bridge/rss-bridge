@@ -141,7 +141,7 @@ class GBAtempBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('type'))) {
+        if ($this->getInput('type') !== null) {
             return 'GBAtemp ' . $this->getKey('type');
         }
 

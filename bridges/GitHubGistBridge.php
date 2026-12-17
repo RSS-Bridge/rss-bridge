@@ -62,7 +62,7 @@ class GitHubGistBridge extends BridgeAbstract
 
         $comments = $html->find('div[class~="TimelineItem"]');
 
-        if (is_null($comments)) { // no comments yet
+        if ($comments === null) { // no comments yet
             return;
         }
 

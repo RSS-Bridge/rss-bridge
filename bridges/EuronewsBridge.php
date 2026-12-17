@@ -138,7 +138,7 @@ class EuronewsBridge extends BridgeAbstract
             foreach ($article_content->children() as $element) {
                 if ($element->tag == 'p') {
                     $scribble_live = $element->find('#scribblelive-items', 0);
-                    if (is_null($scribble_live)) {
+                    if ($scribble_live === null) {
                         // A normal paragraph
                         $content .= '<p>' . $element->innertext . '</p>';
                     } else {
@@ -178,7 +178,7 @@ class EuronewsBridge extends BridgeAbstract
         }
 
         // Video article
-        if (is_null($article_content)) {
+        if ($article_content === null) {
             $image = $html->find('.c-article-media__img', 0);
             if ($image) {
                 $content .= '<figure>';

@@ -88,7 +88,7 @@ function html_find_seo_metadata($html): array
             } else if ($field === 'time') {
                 $element = $html->find('time[datetime]');
             } else {
-                $element = $html->find("meta[property=$field], meta[name=$field]");
+                $element = $html->find("meta[property={$field}], meta[name={$field}]");
             }
             // Found something? Extract the value and populate Entry field
             if (!empty($element)) {
@@ -240,7 +240,7 @@ function html_find_seo_metadata($html): array
     }
 
     // Attempt to resolve ld+json author if all we have is nothing or Twitter @username
-    if ((!isset($item['author']) || $item['author'][0] === '@') && !is_null($ldjson_author_id) && isset($ldjson_author_mappings[$ldjson_author_id])) {
+    if ((!isset($item['author']) || $item['author'][0] === '@') && $ldjson_author_id !== null && isset($ldjson_author_mappings[$ldjson_author_id])) {
         $item['author'] = $ldjson_author_mappings[$ldjson_author_id];
     }
 

@@ -137,7 +137,7 @@ EOD;
 
     public function getURI()
     {
-        if (!is_null($this->getInput('country'))) {
+        if ($this->getInput('country') !== null) {
             return self::URI . '/' . $this->getInput('country');
         }
 
@@ -146,7 +146,7 @@ EOD;
 
     public function getName()
     {
-        if (!is_null($this->getInput('country'))) {
+        if ($this->getInput('country') !== null) {
             return $this->getKey('country') . ' - TwitScoop';
         }
 

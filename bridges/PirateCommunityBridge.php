@@ -51,7 +51,7 @@ class PirateCommunityBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('t'))) {
+        if ($this->getInput('t') !== null) {
             return self::URI
                 . 'forum/viewtopic.php?t='
                 . $this->getInput('t')

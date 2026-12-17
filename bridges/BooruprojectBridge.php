@@ -59,7 +59,7 @@ class BooruprojectBridge extends DanbooruBridge
 
     public function getURI()
     {
-        if (!is_null($this->getInput('i'))) {
+        if ($this->getInput('i') !== null) {
             return 'https://' . $this->getInput('i') . '.booru.org/';
         }
 
@@ -68,7 +68,7 @@ class BooruprojectBridge extends DanbooruBridge
 
     public function getName()
     {
-        if (!is_null($this->getInput('i'))) {
+        if ($this->getInput('i') !== null) {
             return static::NAME . ' ' . $this->getInput('i');
         }
 

@@ -53,8 +53,8 @@ class GovTrackBridge extends FeedExpander
         $html = getSimpleHTMLDOMCached($uri);
         preg_match('/"csrfmiddlewaretoken" value="(.*)"/', $html, $preg);
         $header = [
-            "cookie: csrftoken=$preg[1]",
-            "x-csrftoken: $preg[1]",
+            "cookie: csrftoken={$preg[1]}",
+            "x-csrftoken: {$preg[1]}",
             'referer: ' . parent::getURI(),
         ];
         preg_match('/var selected_feed = "(.*)";/', $html, $preg);

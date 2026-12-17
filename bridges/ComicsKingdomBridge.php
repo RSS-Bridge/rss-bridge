@@ -50,7 +50,7 @@ class ComicsKingdomBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('comicname'))) {
+        if ($this->getInput('comicname') !== null) {
             $params = [
                 'ck_feature'        => $this->getInput('comicname'),
                 'per_page'          => $this->getInput('limit'),

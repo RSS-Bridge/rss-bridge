@@ -45,27 +45,27 @@ class WordPressBridge extends FeedExpander
                 // custom contect selector (manually specified by user)
                 $article = $dom->find($this->getInput('content-selector'), 0);
                 break;
-            case !is_null($dom->find('[itemprop=articleBody]', 0)):
+            case $dom->find('[itemprop=articleBody]', 0) !== null:
                 // highest priority content div (used for SEO)
                 $article = $dom->find('[itemprop=articleBody]', 0);
                 break;
-            case !is_null($dom->find('.article-content', 0)):
+            case $dom->find('.article-content', 0) !== null:
                 // more precise than article when present
                 $article = $dom->find('.article-content', 0);
                 break;
-            case !is_null($dom->find('article', 0)):
+            case $dom->find('article', 0) !== null:
                 // most common content div
                 $article = $dom->find('article', 0);
                 break;
-            case !is_null($dom->find('.single-content', 0)):
+            case $dom->find('.single-content', 0) !== null:
                 // another common content div
                 $article = $dom->find('.single-content', 0);
                 break;
-            case !is_null($dom->find('.post-content', 0)):
+            case $dom->find('.post-content', 0) !== null:
                 // another common content div
                 $article = $dom->find('.post-content', 0);
                 break;
-            case !is_null($dom->find('.post', 0)):
+            case $dom->find('.post', 0) !== null:
                 // for old WordPress themes without HTML5
                 $article = $dom->find('.post', 0);
                 break;
@@ -102,7 +102,7 @@ class WordPressBridge extends FeedExpander
             $figure->outertext = $figure->innertext;
         }
 
-        if (!is_null($article)) {
+        if ($article !== null) {
             $item['content'] = $this->cleanContent($article->innertext);
             $item['content'] = defaultLinkTo($item['content'], $item['uri']);
         }

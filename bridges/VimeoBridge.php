@@ -80,7 +80,7 @@ class VimeoBridge extends BridgeAbstract
             }
         }
 
-        if (is_null($json)) {
+        if ($json === null) {
             throwClientException('No results for this query!');
         }
 

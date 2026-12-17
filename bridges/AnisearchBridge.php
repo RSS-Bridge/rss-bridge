@@ -69,7 +69,7 @@ class AnisearchBridge extends BridgeAbstract
                     $trailer = $trailersite->find('div#video > iframe', 0);
                     $trailer = $trailer->{'data-xsrc'};
                     $ytlink = <<<EOT
-                        <br /><iframe width="560" height="315" src="$trailer" title="YouTube video player"
+                        <br /><iframe width="560" height="315" src="{$trailer}" title="YouTube video player"
                         frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         referrerpolicy="strict-origin" allowfullscreen></iframe>
                     EOT;

@@ -35,11 +35,11 @@ class PicukiBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('u'))) {
+        if ($this->getInput('u') !== null) {
             return urljoin(self::URI, '/profile/' . $this->getInput('u'));
         }
 
-        if (!is_null($this->getInput('h'))) {
+        if ($this->getInput('h') !== null) {
             return urljoin(self::URI, '/tag/' . trim($this->getInput('h'), '#'));
         }
 
@@ -116,11 +116,11 @@ class PicukiBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('u'))) {
+        if ($this->getInput('u') !== null) {
             return $this->getInput('u') . ' - Picuki';
         }
 
-        if (!is_null($this->getInput('h'))) {
+        if ($this->getInput('h') !== null) {
             return $this->getInput('h') . ' - Picuki';
         }
 

@@ -42,16 +42,16 @@ class RumbleBridge extends BridgeAbstract
 
         switch ($type) {
             case 'user':
-                $url .= "user/$account";
+                $url .= "user/{$account}";
                 break;
             case 'channel':
-                $url .= "c/$account";
+                $url .= "c/{$account}";
                 break;
             case 'channel-videos':
-                $url .= "c/$account/videos";
+                $url .= "c/{$account}/videos";
                 break;
             case 'channel-livestream':
-                $url .= "c/$account/livestreams";
+                $url .= "c/{$account}/livestreams";
                 break;
             default:
                 // Shouldn't ever happen.
@@ -86,14 +86,14 @@ class RumbleBridge extends BridgeAbstract
                 'timestamp'     => $publishedAt->getTimestamp(),
                 'author'        => $account . '@rumble.com',
                 'content'       => <<<HTML
-                    <a href="$url">
-                        <img src="$image">
+                    <a href="{$url}">
+                        <img src="{$image}">
                     </a> <br><br>
 
-                <b>Duration:</b> $durationMinutes minutes <br>
-                <b>Views:</b> $views <br>
-                <b>Short:</b> $shortText <br>
-                <b>Live:</b> $liveText <br>
+                <b>Duration:</b> {$durationMinutes} minutes <br>
+                <b>Views:</b> {$views} <br>
+                <b>Short:</b> {$shortText} <br>
+                <b>Live:</b> {$liveText} <br>
                 HTML,
 
                 'duration'      => $duration,

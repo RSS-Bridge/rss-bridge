@@ -225,7 +225,7 @@ class CssSelectorBridge extends BridgeAbstract
             }
             if ($link->tag != 'a') {
                 $link = $link->find('a', 0);
-                if (is_null($link)) {
+                if ($link === null) {
                     continue;
                 }
             }

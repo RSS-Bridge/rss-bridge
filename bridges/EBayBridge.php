@@ -173,12 +173,12 @@ class EBayBridge extends BridgeAbstract
 
             // Build the final item's content to display and add the item onto the list.
             $item['content'] = <<<CONTENT
-<p>$sellerInfo $location</p>
-<p><strong>$price</strong> $obo ($listingTypeDetails)
-    $discountLine
-    <br /><small>$shippingFree $localDelivery $logisticsCost</small></p>
+<p>{$sellerInfo} {$location}</p>
+<p><strong>{$price}</strong> {$obo} ({$listingTypeDetails})
+    {$discountLine}
+    <br /><small>{$shippingFree} {$localDelivery} {$logisticsCost}</small></p>
 <p>{$subtitle}</p>
-$searchLink
+{$searchLink}
 CONTENT;
 
             $this->items[] = $item;

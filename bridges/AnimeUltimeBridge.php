@@ -53,7 +53,7 @@ class AnimeUltimeBridge extends BridgeAbstract
                 $release = $daySection->next_sibling()->next_sibling()->first_child();
 
                 //Process each release of that day, ignoring first table row: contains table headers
-                while (!is_null($release = $release->next_sibling())) {
+                while (null !== ($release = $release->next_sibling())) {
                     if (count($release->find('td')) > 0) {
                         //Retrieve metadata from table columns
                         $item_link_element = $release->find('td', 0)->find('a', 0);
@@ -116,7 +116,7 @@ class AnimeUltimeBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('type'))) {
+        if ($this->getInput('type') !== null) {
             return 'Latest ' . $this->getKey('type') . ' - Anime-Ultime';
         }
 

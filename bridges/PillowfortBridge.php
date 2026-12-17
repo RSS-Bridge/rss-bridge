@@ -68,7 +68,7 @@ class PillowfortBridge extends BridgeAbstract
 
     public function getName()
     {
-        $name = $this -> getUsername();
+        $name = $this->getUsername();
         if ($name != '') {
             return $name . ' - ' . self::NAME;
         }
@@ -77,7 +77,7 @@ class PillowfortBridge extends BridgeAbstract
 
     public function getURI()
     {
-        $name = $this -> getUsername();
+        $name = $this->getUsername();
         if ($name != '') {
             return self::URI . '/' . $name;
         }
@@ -86,17 +86,17 @@ class PillowfortBridge extends BridgeAbstract
 
     protected function getJSONURI(): string
     {
-        return $this -> getURI() . '/json/?p=1';
+        return $this->getURI() . '/json/?p=1';
     }
 
     protected function getUsername()
     {
-        return $this -> getInput('username');
+        return $this->getInput('username');
     }
 
     protected function genAvatarText($author, $avatar_url, $title): string
     {
-        $noava = $this -> getInput('noava');
+        $noava = $this->getInput('noava');
 
         if ($noava) {
             return '';
@@ -114,7 +114,7 @@ EOD;
 
     protected function genImagesText($media): string
     {
-        $dimensions = $this -> getInput('image');
+        $dimensions = $this->getInput('image');
         $text = '';
 
         //preg_replace used for images with spaces in the url
@@ -178,7 +178,7 @@ EOD;
             $embPost = true;
         }
 
-        if ($this -> getInput('noreblog') && $embPost) {
+        if ($this->getInput('noreblog') && $embPost) {
             return [];
         }
 
@@ -214,17 +214,17 @@ EOD;
          */
         $item['categories'] = $post['tags'];
         if ($embPost) {
-            if ($this -> getInput('noretags') || ($post['tags'] == null)) {
+            if ($this->getInput('noretags') || ($post['tags'] == null)) {
                 $item['categories'] = $post['original_post']['tag_list'];
             }
         }
 
-        $avatarText = $this -> genAvatarText(
+        $avatarText = $this->genAvatarText(
             $item['author'],
             $post['avatar_url'],
             $item['title']
         );
-        $imagesText = $this -> genImagesText($post['media']);
+        $imagesText = $this->genImagesText($post['media']);
 
         $item['content'] = <<<EOD
 <div style="display: inline-block; vertical-align: top;">

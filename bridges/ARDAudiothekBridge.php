@@ -90,7 +90,7 @@ class ARDAudiothekBridge extends BridgeAbstract
         $offset = 0;
         $numberOfElements = 1;
 
-        while ($answerLength !== 0 && $offset < $numberOfElements && (is_null($limit) || $offset < $limit)) {
+        while ($answerLength !== 0 && $offset < $numberOfElements && ($limit === null || $offset < $limit)) {
             $json2 = getContents($url . '?offset=' . $offset);
             $data2 = Json::decode($json2, false);
             $processedJSON = $data2->data->programSet;

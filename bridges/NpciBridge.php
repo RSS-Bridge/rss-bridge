@@ -63,7 +63,7 @@ class NpciBridge extends BridgeAbstract
     {
         $html = getSimpleHTMLDOMCached($this->getURI());
         $year = date('Y');
-        $elements = $html->find("div[id=year$year] .pdf-item");
+        $elements = $html->find("div[id=year{$year}] .pdf-item");
 
         foreach ($elements as $element) {
             $title = $element->find('p', 0)->innertext;

@@ -97,7 +97,7 @@ class ParuVenduImmoBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('minarea'))) {
+        if ($this->getInput('minarea') !== null) {
             $request = '';
             $minarea = $this->getInput('minarea');
             if (!empty($minarea)) {

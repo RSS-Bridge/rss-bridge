@@ -65,7 +65,7 @@ class AsahiShimbunAJWBridge extends BridgeAbstract
             $e_video = $element->find('span.EnVideo', 0);
             if ($e_video) {
                 $e_video->outertext = '';
-                $element->innertext = "VIDEO: $element->innertext";
+                $element->innertext = "VIDEO: {$element->innertext}";
             }
             $e_title = $element->find('.title', 0);
             if ($e_title) {

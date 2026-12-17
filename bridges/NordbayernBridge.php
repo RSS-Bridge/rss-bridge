@@ -270,7 +270,7 @@ class NordbayernBridge extends BridgeAbstract
             }
 
             // skip empty articles
-            if (is_null($article->find('a', 0))) {
+            if ($article->find('a', 0) === null) {
                 continue;
             }
 

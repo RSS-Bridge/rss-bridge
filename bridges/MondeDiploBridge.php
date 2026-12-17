@@ -25,7 +25,7 @@ class MondeDiploBridge extends BridgeAbstract
             }
             $title = $titleElement->plaintext;
             $datesAuteursElement = $element->find('div.dates_auteurs', 0);
-            $datesAuteurs = is_null($datesAuteursElement) ? '' : $element->find('div.dates_auteurs', 0)->plaintext;
+            $datesAuteurs = $datesAuteursElement === null ? '' : $element->find('div.dates_auteurs', 0)->plaintext;
             $item = [];
             $item['uri'] = urljoin(self::URI, $element->href);
             $item['title'] = $this->getItemTitle($title, $datesAuteurs);

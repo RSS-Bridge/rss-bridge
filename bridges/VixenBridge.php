@@ -47,7 +47,7 @@ class VixenBridge extends BridgeAbstract
 
             $item = [
                 'title' => $n['title'],
-                'uri' => "$videosURL/$n[slug]",
+                'uri' => "{$videosURL}/{$n['slug']}",
                 'uid' => $n['videoId'],
                 'timestamp' => strtotime($n['releaseDate']),
                 'enclosures' => [ $imageURL ],
@@ -77,7 +77,7 @@ class VixenBridge extends BridgeAbstract
     public function getURI(): string
     {
         $param = $this->getInput('site');
-        return $param ? "https://www.$param.com" : self::URI;
+        return $param ? "https://www.{$param}.com" : self::URI;
     }
 
     /**
@@ -86,19 +86,19 @@ class VixenBridge extends BridgeAbstract
     public function getName(): string
     {
         $param = $this->getInput('site');
-        return $param ? "$param Bridge" : self::NAME;
+        return $param ? "{$param} Bridge" : self::NAME;
     }
 
     private function makeLink(string $URI, $text): string
     {
-        return "<a href=\"$URI\">$text</a>";
+        return "<a href=\"{$URI}\">{$text}</a>";
     }
 
     private function generateContent($imageURI, $description, $models): string
     {
-        $content = "<img src=\"$imageURI\" referrerpolicy=\"no-referrer\"/><p>$description</p>";
+        $content = "<img src=\"{$imageURI}\" referrerpolicy=\"no-referrer\"/><p>{$description}</p>";
         $modelLinks = array_map(
-            fn(array $model): string => $this->makeLink($this->getURI() . "/models/$model[slugged]", $model['name']),
+            fn(array $model): string => $this->makeLink($this->getURI() . "/models/{$model['slugged']}", $model['name']),
             $models
         );
         return $content . '<p>Starring: ' . implode(' & ', $modelLinks) . '</p>';

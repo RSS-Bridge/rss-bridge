@@ -71,15 +71,15 @@ class GettrBridge extends BridgeAbstract
             if ($isRepost) {
                 $content .= 'Reposted by ' . $this->getInput('user') . '@gettr.com<br><br>';
             }
-            $content .= "$post->txt <br><br>";
+            $content .= "{$post->txt} <br><br>";
         }
 
         // Preview image
         if (isset($post->previmg)) {
             $content .= <<<HTML
-<a href="$post->prevsrc" target="_blank">
+<a href="{$post->prevsrc}" target="_blank">
     <img
-        src='$post->previmg'
+        src='{$post->previmg}'
         alt='Unable to load image'
         loading='lazy'
     >
@@ -92,7 +92,7 @@ HTML;
         foreach ($post->imgs ?? [] as $imageUrl) {
             $content .= <<<HTML
 <img
-    src='https://media.gettr.com/$imageUrl'
+    src='https://media.gettr.com/{$imageUrl}'
     alt='Unable to load image'
     target='_blank'
 >
@@ -109,9 +109,9 @@ HTML;
     style="max-width: 100%"
     controls
     preload="none"
-    poster="https://media.gettr.com/$mainImage"
+    poster="https://media.gettr.com/{$mainImage}"
 >
-  <source src="https://media.gettr.com/$post->ovid" type="video/mp4">
+  <source src="https://media.gettr.com/{$post->ovid}" type="video/mp4">
   Your browser does not support the video element. Kindly update it to latest version.
 </video >
 HTML;

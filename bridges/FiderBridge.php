@@ -48,7 +48,7 @@ class FiderBridge extends BridgeAbstract
         $html = getSimpleHTMLDOMCached($this->instance);
         $name = $html->find('title', 0)->innertext;
 
-        $this->title = "$title - $name";
+        $this->title = "{$title} - {$name}";
     }
 
     protected function getItem($post, $response = false, $first = false): array
@@ -62,7 +62,7 @@ class FiderBridge extends BridgeAbstract
         if ($response) {
             $item['uid'] = 'response';
             $item['content'] = $post->text;
-            $item['title'] = "{$item['author']} marked as $post->status {$datetime->format('M d, Y')}";
+            $item['title'] = "{$item['author']} marked as {$post->status} {$datetime->format('M d, Y')}";
         } elseif ($first) {
             $item['uid'] = 'post';
             $item['content'] = $post->description;
@@ -95,9 +95,9 @@ class FiderBridge extends BridgeAbstract
         $this->instance = rtrim($this->getInput('instance'), '/');
 
         $num = $this->getInput('num');
-        $this->posturi = "$this->instance/posts/$num";
+        $this->posturi = "{$this->instance}/posts/{$num}";
 
-        $post_api_uri = "$this->instance/api/v1/posts/$num";
+        $post_api_uri = "{$this->instance}/api/v1/posts/{$num}";
         $post = json_decode(getContents($post_api_uri));
 
         $this->setTitle($post->title);
@@ -113,7 +113,7 @@ class FiderBridge extends BridgeAbstract
         }
 
         // collect comments
-        $comment_api_uri = "$post_api_uri/comments";
+        $comment_api_uri = "{$post_api_uri}/comments";
         $comments = json_decode(getContents($comment_api_uri));
 
         foreach ($comments as $post) {

@@ -325,9 +325,9 @@ class ReutersBridge extends BridgeAbstract
                 if ($this->useWireAPI) {
                     if (str_contains($endpoint, 'chan:')) {
                         // Now checking whether that feed has unique ID or not.
-                        $feed_uri = "/feed/rapp/us/wirefeed/$endpoint";
+                        $feed_uri = "/feed/rapp/us/wirefeed/{$endpoint}";
                     } else {
-                        $feed_uri = "/feed/rapp/us/tabbar/feeds/$endpoint";
+                        $feed_uri = "/feed/rapp/us/tabbar/feeds/{$endpoint}";
                     }
                     return $wire_url . $feed_uri;
                 }
@@ -434,9 +434,9 @@ class ReutersBridge extends BridgeAbstract
             $image_url = $image['url'];
             $image_caption = $image['caption'] ?? $image['alt_text'] ?? $image['subtitle'] ?? '';
             $image_alt_text = $image['alt_text'] ?? $image_caption;
-            $img = "<img src=\"$image_url\" alt=\"$image_alt_text\">";
-            $img_caption = "<figcaption style=\"text-align: center;\"><i>$image_caption</i></figcaption>";
-            $figure = "<figure>$img \t $img_caption</figure>";
+            $img = "<img src=\"{$image_url}\" alt=\"{$image_alt_text}\">";
+            $img_caption = "<figcaption style=\"text-align: center;\"><i>{$image_caption}</i></figcaption>";
+            $figure = "<figure>{$img} \t {$img_caption}</figure>";
             $img_placeholder .= $figure;
         }
 
@@ -470,13 +470,13 @@ class ReutersBridge extends BridgeAbstract
             }
             switch ($content['type']) {
                 case 'paragraph':
-                    $description .= "<p>$data</p>";
+                    $description .= "<p>{$data}</p>";
                     break;
                 case 'heading':
-                    $description .= "<h3>$data</h3>";
+                    $description .= "<h3>{$data}</h3>";
                     break;
                 case 'infographics':
-                    $description .= "<img src=\"$data\">";
+                    $description .= "<img src=\"{$data}\">";
                     break;
                 case 'inline_items':
                     $item_list = $content['items'];
@@ -500,7 +500,7 @@ class ReutersBridge extends BridgeAbstract
                     switch ($media_type) {
                         case 'tweet':
                             try {
-                                $tweet_url = "https://twitter.com/dummyname/statuses/$cid";
+                                $tweet_url = "https://twitter.com/dummyname/statuses/{$cid}";
                                 $get_embed_url = 'https://publish.twitter.com/oembed?url='
                                                                  . urlencode($tweet_url) .
                                                                 '&partner=&hide_thread=false';
@@ -513,11 +513,11 @@ class ReutersBridge extends BridgeAbstract
                             }
                             break;
                         case 'instagram':
-                            $url = "https://instagram.com/p/$cid/media/?size=l";
+                            $url = "https://instagram.com/p/{$cid}/media/?size=l";
                             $embed .= <<<EOD
 <img 
 	src="{$url}"
-	alt="instagram-image-$cid"
+	alt="instagram-image-{$cid}"
 >
 EOD;
                             break;

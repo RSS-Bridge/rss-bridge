@@ -19,7 +19,7 @@ class NovelUpdatesBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('n'))) {
+        if ($this->getInput('n') !== null) {
             return static::URI . '/series/' . $this->getInput('n') . '/';
         }
 

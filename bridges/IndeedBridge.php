@@ -152,7 +152,7 @@ class IndeedBridge extends BridgeAbstract
                 $comment = $review->find('span[itemprop="reviewBody"]', 0)->innertext;
 
                 $item['uri'] = $review->find('a[data-tn-element="individualReviewLink"]', 0)->href;
-                $item['title'] = "$title | ($rating)";
+                $item['title'] = "{$title} | ({$rating})";
                 $item['author'] = $review->find('span > meta[itemprop="name"]', 0)->getAttribute('content');
                 $item['content'] = $comment;
 

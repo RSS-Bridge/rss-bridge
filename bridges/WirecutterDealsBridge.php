@@ -95,7 +95,7 @@ class WirecutterDealsBridge extends BridgeAbstract
         $content .= "<p><strong>\${$deal->price}</strong> <del>\${$deal->streetPrice}</del></p>";
 
         foreach ($deal->buyButtons as $buy) {
-            $content .= "<p>Buy from <a href=\"{$buy->url}\">$buy->merchant</a>";
+            $content .= "<p>Buy from <a href=\"{$buy->url}\">{$buy->merchant}</a>";
             if ($buy->promo->effect) {
                 $content .= " {$buy->promo->effect}";
             }

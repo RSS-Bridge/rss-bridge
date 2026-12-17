@@ -40,7 +40,7 @@ class ParameterValidator
                 }
 
                 if (
-                    is_null($input[$name])
+                    $input[$name] === null
                     && isset($contextParameters[$name]['required'])
                     && $contextParameters[$name]['required']
                 ) {
@@ -108,7 +108,7 @@ class ParameterValidator
                     return $input['context'];
                 }
                 foreach ($queriedContexts as $context2 => $queried) {
-                    if (is_null($queried)) {
+                    if ($queried === null) {
                         return $context2;
                     }
                 }
@@ -123,7 +123,7 @@ class ParameterValidator
 
     private function validateTextValue($value, $pattern = null)
     {
-        if (is_null($pattern)) {
+        if ($pattern === null) {
             // No filtering taking place
             $filteredValue = filter_var($value);
         } else {

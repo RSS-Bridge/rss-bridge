@@ -46,14 +46,14 @@ class ErowallBridge extends BridgeAbstract
 
                 # The href has format "/w/1234/" so we just remove all non-numeric
                 $uid = preg_replace('/[^0-9]/', '', $n->href);
-                $imageURL = self::URI . "/wallpapers/original/$uid.jpg";
+                $imageURL = self::URI . "/wallpapers/original/{$uid}.jpg";
 
                 $item = [
-                    'title' => "Wallpaper $uid",
+                    'title' => "Wallpaper {$uid}",
                     'uri' => self::URI . $n->href,
-                    'uid' => "$uid",
+                    'uid' => "{$uid}",
                     'enclosures' => [ $imageURL ],
-                    'content' => "<img src=\"$imageURL\"/>",
+                    'content' => "<img src=\"{$imageURL}\"/>",
                 ];
 
                 $tags = basename($n->title, ' wallpaper');
@@ -80,7 +80,7 @@ class ErowallBridge extends BridgeAbstract
 
     private function getPagedURI(int|float $pgnum): string
     {
-        return $this->getURI() . "/page/$pgnum";
+        return $this->getURI() . "/page/{$pgnum}";
     }
 
     public function getURI(): string
@@ -116,7 +116,7 @@ class ErowallBridge extends BridgeAbstract
                 break;
             case 'By tag':
                 $tag = $this->getInput('tag');
-                $ret .= "$count latest " . $tag;
+                $ret .= "{$count} latest " . $tag;
                 break;
             default:
         }

@@ -38,7 +38,7 @@ class VkBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('u'))) {
+        if ($this->getInput('u') !== null) {
             return static::URI . urlencode($this->getInput('u'));
         }
 
@@ -130,7 +130,7 @@ class VkBridge extends BridgeAbstract
                         continue;
                     }
                     parse_str($parsed_url['query'], $parsed_query);
-                    $content_suffix .= "<br>External link: <a href='" . $parsed_query['to'] . "'>$innertext</a>";
+                    $content_suffix .= "<br>External link: <a href='" . $parsed_query['to'] . "'>{$innertext}</a>";
                 }
             }
 
@@ -168,7 +168,7 @@ class VkBridge extends BridgeAbstract
                 if (count($matches) > 0) {
                     $content_suffix .= "<br><img src='" . $matches[1] . "'>";
                 }
-                $content_suffix .= "<br>Article: <a href='$article_link'>$article_title ($article_author)</a>";
+                $content_suffix .= "<br>Article: <a href='{$article_link}'>{$article_title} ({$article_author})</a>";
                 $article->outertext = '';
             }
 
@@ -191,7 +191,7 @@ class VkBridge extends BridgeAbstract
                     continue;
                 }
                 $a->outertext = '';
-                $content_suffix .= "<br>$result";
+                $content_suffix .= "<br>{$result}";
             }
 
             // get albums
@@ -200,7 +200,7 @@ class VkBridge extends BridgeAbstract
                 $album_title = $a->find('.page_album_title_text', 0)->getAttribute('title');
                 $album_link = $a->getAttribute('href');
                 $el->outertext = '';
-                $content_suffix .= "<br>Album: <a href='$album_link'>$album_title</a>";
+                $content_suffix .= "<br>Album: <a href='{$album_link}'>{$album_title}</a>";
             }
 
             // get photo documents
@@ -211,10 +211,10 @@ class VkBridge extends BridgeAbstract
 
                 if (is_object($doc_gif_label_element)) {
                     $gif_preview_img = backgroundToImg($a->find('.page_doc_photo', 0));
-                    $content_suffix .= "<br>Gif: <a href='$doc_link'>$gif_preview_img</a>";
+                    $content_suffix .= "<br>Gif: <a href='{$doc_link}'>{$gif_preview_img}</a>";
                 } elseif (is_object($doc_title_element)) {
                     $doc_title = $doc_title_element->innertext;
-                    $content_suffix .= "<br>Doc: <a href='$doc_link'>$doc_title</a>";
+                    $content_suffix .= "<br>Doc: <a href='{$doc_link}'>{$doc_title}</a>";
                 } else {
                     continue;
                 }
@@ -229,7 +229,7 @@ class VkBridge extends BridgeAbstract
                 if (is_object($doc_title_element)) {
                     $doc_title = $doc_title_element->innertext;
                     $doc_link = $doc_title_element->getAttribute('href');
-                    $content_suffix .= "<br>Doc: <a href='$doc_link'>$doc_title</a>";
+                    $content_suffix .= "<br>Doc: <a href='{$doc_link}'>{$doc_title}</a>";
                 } else {
                     continue;
                 }
@@ -240,7 +240,7 @@ class VkBridge extends BridgeAbstract
             // get polls
             foreach ($post->find('div.page_media_poll_wrap') as $div) {
                 $poll_title = $div->find('.page_media_poll_title', 0)->innertext;
-                $content_suffix .= "<br>Poll: $poll_title";
+                $content_suffix .= "<br>Poll: {$poll_title}";
                 foreach ($div->find('div.page_poll_text') as $poll_stat_title) {
                     $content_suffix .= '<br>- ' . $poll_stat_title->innertext;
                 }
@@ -309,11 +309,11 @@ class VkBridge extends BridgeAbstract
                 if (is_object($second_copy_quote)) {
                     $second_copy_quote_author = $second_copy_quote->find('a.copy_author', 0)->outertext;
                     $second_copy_quote_content = $second_copy_quote->find('div.copy_post_date', 0)->outertext;
-                    $second_copy_quote->outertext = "<br>Reposted ($second_copy_quote_author): $second_copy_quote_content";
+                    $second_copy_quote->outertext = "<br>Reposted ({$second_copy_quote_author}): {$second_copy_quote_content}";
                 }
                 $copy_quote_author = $copy_quote->find('a.copy_author', 0)->outertext;
                 $copy_quote_content = $copy_quote->innertext;
-                $copy_quote->outertext = "<br>Reposted ($copy_quote_author): <br>$copy_quote_content";
+                $copy_quote->outertext = "<br>Reposted ({$copy_quote_author}): <br>{$copy_quote_content}";
             }
 
             foreach ($post->find('.PrimaryAttachment .PhotoPrimaryAttachment') as $pa) {
@@ -335,14 +335,14 @@ class VkBridge extends BridgeAbstract
                     $doc_title = $sa->find('.SecondaryAttachment__childrenText', 0)->innertext;
                     $doc_size = $sa->find('.SecondaryAttachmentSubhead', 0)->innertext;
                     $doc_link = $sa_href;
-                    $content_suffix .= "<br>Doc: <a href='$doc_link'>$doc_title</a> ($doc_size)";
+                    $content_suffix .= "<br>Doc: <a href='{$doc_link}'>{$doc_title}</a> ({$doc_size})";
                     $sa->outertext = '';
                 } else if (str_starts_with($sa_href, 'https://vk.com/@')) {
                     // article
                     $article_title = $sa->find('.SecondaryAttachment__childrenText', 0)->innertext;
                     $article_author = explode('Article · from ', $sa->find('.SecondaryAttachmentSubhead', 0)->innertext)[1];
                     $article_link = $sa_href;
-                    $content_suffix .= "<br>Article: <a href='$article_link'>$article_title ($article_author)</a>";
+                    $content_suffix .= "<br>Article: <a href='{$article_link}'>{$article_title} ({$article_author})</a>";
                     $sa->outertext = '';
                 } else if ($sa_task_click == 'SecondaryAttachment/playAudio') {
                     // audio
@@ -350,13 +350,13 @@ class VkBridge extends BridgeAbstract
                     $audio_link = $audio_json->url;
                     $audio_title = $sa->find('.SecondaryAttachment__childrenText', 0)->innertext;
                     $audio_author = $sa->find('.SecondaryAttachmentSubhead', 0)->innertext;
-                    $content_suffix .= "<br>Audio: <a href='$audio_link'>$audio_title ($audio_author)</a>";
+                    $content_suffix .= "<br>Audio: <a href='{$audio_link}'>{$audio_title} ({$audio_author})</a>";
                     $sa->outertext = '';
                 } else if ($sa_task_click == 'SecondaryAttachment/playPlaylist') {
                     // playlist link
                     $playlist_title = $sa->find('.SecondaryAttachment__childrenText', 0)->innertext;
                     $playlist_link = $sa->find('.SecondaryAttachment__link', 0)->getAttribute('href');
-                    $content_suffix .= "<br>Playlist: <a href='$playlist_link'>$playlist_title</a>";
+                    $content_suffix .= "<br>Playlist: <a href='{$playlist_link}'>{$playlist_title}</a>";
                     $sa->outertext = '';
                 }
             }
@@ -411,7 +411,7 @@ class VkBridge extends BridgeAbstract
             }
         }
 
-        if (!is_null($pinned_post_item)) {
+        if ($pinned_post_item !== null) {
             if (count($this->items) === 0) {
                 $this->items[] = $pinned_post_item;
             } elseif ($last_post_id < $pinned_post_item['post_id']) {
@@ -453,7 +453,7 @@ class VkBridge extends BridgeAbstract
         }
 
         if ($original) {
-            return "<a href='$original'><img src='$thumb'></a>";
+            return "<a href='{$original}'><img src='{$thumb}'></a>";
         }
         return backgroundToImg($a);
     }

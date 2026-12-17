@@ -51,7 +51,7 @@ class ABolaBridge extends BridgeAbstract
 
     public function getName(): string
     {
-        return !is_null($this->getKey('feed')) ? self::NAME . ' | ' . $this->getKey('feed') : self::NAME;
+        return $this->getKey('feed') !== null ? self::NAME . ' | ' . $this->getKey('feed') : self::NAME;
     }
 
     public function getURI(): string
@@ -87,11 +87,11 @@ class ABolaBridge extends BridgeAbstract
             $image = preg_replace('/\/\/bola/', 'www.abola', $image);
             //Timestamp
             $date = date('Y/m/d');
-            if (!is_null($article->find("span#body_Todas1_rptNoticiasTodas_lblData_$key", 0))) {
-                $date = $article->find("span#body_Todas1_rptNoticiasTodas_lblData_$key", 0)->plaintext;
+            if ($article->find("span#body_Todas1_rptNoticiasTodas_lblData_{$key}", 0) !== null) {
+                $date = $article->find("span#body_Todas1_rptNoticiasTodas_lblData_{$key}", 0)->plaintext;
                 $date = preg_replace('/\./', '/', $date);
             }
-            $time = $article->find("span#body_Todas1_rptNoticiasTodas_lblHora_$key", 0)->plaintext;
+            $time = $article->find("span#body_Todas1_rptNoticiasTodas_lblHora_{$key}", 0)->plaintext;
             $date = explode('/', $date);
             $time = explode(':', $time);
             $year = $date[0];

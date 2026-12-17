@@ -272,8 +272,8 @@ class RedditBridge extends BridgeAbstract
                     $images = [];
                     foreach ($data->gallery_data->items as $media) {
                         $id = $media->media_id;
-                        $type = $data->media_metadata->$id->m == 'image/gif' ? 'gif' : 'u';
-                        $src = $data->media_metadata->$id->s->$type;
+                        $type = $data->media_metadata->{$id}->m == 'image/gif' ? 'gif' : 'u';
+                        $src = $data->media_metadata->{$id}->s->{$type};
                         $images[] = '<figure><img src="' . $src . '"/></figure><br>';
                     }
 
@@ -369,8 +369,8 @@ class RedditBridge extends BridgeAbstract
     private function createVideoContent(\stdClass $video): string
     {
         return <<<HTML
-            <video width="$video->width" height="$video->height" controls>
-                <source src="$video->fallback_url" type="video/mp4">
+            <video width="{$video->width}" height="{$video->height}" controls>
+                <source src="{$video->fallback_url}" type="video/mp4">
                 Your browser does not support the video tag.
             </video>
         HTML;

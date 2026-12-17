@@ -184,7 +184,7 @@ class NPRBridge extends FeedExpander
         // clean up related articles, duplicate image credit and enlarged versions
         $ads = 'aside.ad-wrap, span.credit, .bucket.img';
         $enlarge = '.enlarge-options, .enlarge_measure, .enlarge_html';
-        foreach ($text->find("$ads, $enlarge") as $ad) {
+        foreach ($text->find("{$ads}, {$enlarge}") as $ad) {
             $ad->remove();
         }
 

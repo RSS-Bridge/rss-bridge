@@ -87,7 +87,7 @@ class CNETBridge extends SitemapBridge
             $content = $content->innertext;
 
             if ($enclosure) {
-                $content = "<div><img src=\"$enclosure\" /></div>" . $content;
+                $content = "<div><img src=\"{$enclosure}\" /></div>" . $content;
             }
 
             if ($headline) {
@@ -104,11 +104,11 @@ class CNETBridge extends SitemapBridge
 
             $item['content'] = $content;
 
-            if (!is_null($date)) {
+            if ($date !== null) {
                 $item['timestamp'] = $date;
             }
 
-            if (!is_null($enclosure)) {
+            if ($enclosure !== null) {
                 $item['enclosures'] = [$enclosure];
             }
 

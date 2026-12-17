@@ -61,7 +61,7 @@ class InvidiousHTMLBridge extends BridgeAbstract
         foreach ($html->find('.pure-u-md-1-4') as $yt_item) {
             if ($max_releases == null || $i < $max_releases) {
                 $this->collectVideoData($yt_item);
-                $i += 1;
+                ++$i;
             }
         }
     }
@@ -147,7 +147,7 @@ class InvidiousHTMLBridge extends BridgeAbstract
 
       // Match pattern: "Shared X unit(s) ago"
         if (!preg_match('/shared\s+(\d+)\s+(second|minute|hour|day|week|month|year)s?\s+ago/i', $relativeTime, $matches)) {
-            throw new InvalidArgumentException("Cannot parse: '$relativeTime'");
+            throw new InvalidArgumentException("Cannot parse: '{$relativeTime}'");
         }
 
         $value = (int) $matches[1];

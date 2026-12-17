@@ -44,7 +44,7 @@ class DemosBerlinBridge extends BridgeAbstract
                 $item['content'] = <<<HTML
                 <h1>{$entry['thema']}</h1>
                 <p>📅 <time datetime="{$item['timestamp']}">{$entry['datum']} {$entry['von']} - {$entry['bis']}</time></p>
-                <a href="https://www.openstreetmap.org/search?$locationQuery">
+                <a href="https://www.openstreetmap.org/search?{$locationQuery}">
                 📍 {$location}
                 </a>
                 <p>{$entry['aufzugsstrecke']}</p>
