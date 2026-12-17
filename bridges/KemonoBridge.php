@@ -59,17 +59,17 @@ class KemonoBridge extends BridgeAbstract
         $api = $this->baseURI() . 'api/v1/' . $this->getInput('service');
         $header = [ 'Accept: text/css' ]; // Required by API
 
-        $api_response = getContents("$api$endpoint", $header);
+        $api_response = getContents("{$api}{$endpoint}", $header);
         return Json::decode($api_response);
     }
 
     public function collectData(): void
     {
         $user = '/user/' . $this->getInput('user');
-        $profile = $this->getJson("$user/profile");
+        $profile = $this->getJson("{$user}/profile");
         $this->author = ucfirst($profile['name']);
 
-        $json = $this->getJson("$user/posts?q=" . urlencode($this->getInput('q')));
+        $json = $this->getJson("{$user}/posts?q=" . urlencode($this->getInput('q')));
         $elements = array_slice($json, 0, $this->getInput('limit'));
 
         foreach ($elements as $element) {

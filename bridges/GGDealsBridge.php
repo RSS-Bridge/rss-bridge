@@ -69,7 +69,7 @@ class GGDealsBridge extends BridgeAbstract
 
         foreach ($types as $type) {
             $low = false;
-            foreach ($html->find("#$type .game-item") as $deal) {
+            foreach ($html->find("#{$type} .game-item") as $deal) {
                 $item = [
                     'author' => $deal->getAttribute('data-shop-name'),
                     'categories' => [ $deal->find('.tag-drm svg, time', 0)->getAttribute('title'),
@@ -88,7 +88,7 @@ class GGDealsBridge extends BridgeAbstract
                 // First entry for type is always the lowest
                 if (!$low || $item['title'] === $low) {
                     $low = $item['title'];
-                    $item['title'] .= " ($type low)";
+                    $item['title'] .= " ({$type} low)";
                     $item['categories'][] = 'Low Price';
                 }
 

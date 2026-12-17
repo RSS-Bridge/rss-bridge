@@ -39,7 +39,7 @@ class GoodreadsBridge extends BridgeAbstract
 
         $authorSlug = $matches[1];
 
-        $authorListUrl = "https://www.goodreads.com/author/list/$authorSlug?sort=original_publication_year";
+        $authorListUrl = "https://www.goodreads.com/author/list/{$authorSlug}?sort=original_publication_year";
 
         $html = getSimpleHTMLDOMCached($authorListUrl, self::CACHE_TIMEOUT);
 

@@ -935,7 +935,7 @@ class FurAffinityBridge extends BridgeAbstract
             );
             $item['author'] = $figure->find('figcaption p a[href*=/user/]', 0)->title;
 
-            $item['content'] = "<a href=\"$submissionURL\"> <img src=\"{$imgURL}\" referrerpolicy=\"no-referrer\"/></a>";
+            $item['content'] = "<a href=\"{$submissionURL}\"> <img src=\"{$imgURL}\" referrerpolicy=\"no-referrer\"/></a>";
 
             if ($this->getInput('full') === true) {
                 $submissionHTML = $this->getFASimpleHTMLDOM($submissionURL, $cache);
@@ -970,7 +970,7 @@ class FurAffinityBridge extends BridgeAbstract
                         $description = '';
                     }
 
-                    $item['content'] = "<a href=\"$submissionURL\"> <img src=\"{$imgURL}\" referrerpolicy=\"no-referrer\"/></a><p>{$description}</p>";
+                    $item['content'] = "<a href=\"{$submissionURL}\"> <img src=\"{$imgURL}\" referrerpolicy=\"no-referrer\"/></a><p>{$description}</p>";
                 }
             }
 

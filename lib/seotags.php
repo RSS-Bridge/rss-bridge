@@ -88,7 +88,7 @@ function html_find_seo_metadata($html): array
             } else if ($field === 'time') {
                 $element = $html->find('time[datetime]');
             } else {
-                $element = $html->find("meta[property=$field], meta[name=$field]");
+                $element = $html->find("meta[property={$field}], meta[name={$field}]");
             }
             // Found something? Extract the value and populate Entry field
             if (!empty($element)) {

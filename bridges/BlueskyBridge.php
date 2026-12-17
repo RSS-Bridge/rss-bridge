@@ -101,12 +101,12 @@ class BlueskyBridge extends BridgeAbstract
         if (preg_match('/http(|s):\/\/media\.tenor\.com/', $externalUri)) {
             //tenor gif embed
             $tenorInterstitial = str_replace('media.tenor.com', 'media1.tenor.com/m', $externalUri);
-            $description .= "<figure><a href=\"$tenorInterstitial\"><img src=\"$externalUri\"/></a><figcaption>$externalTitle</figcaption></figure>";
+            $description .= "<figure><a href=\"{$tenorInterstitial}\"><img src=\"{$externalUri}\"/></a><figcaption>{$externalTitle}</figcaption></figure>";
         } else {
             //link embed preview
             $host = parse_url($externalUri)['host'];
             $thumbDesc = $thumb ? ('<img src="https://cdn.bsky.app/img/feed_thumbnail/plain/' . $did . '/' . $thumb['ref']['$link'] . '@jpeg"/>') : '';
-            $externalDescription = $externalDescription !== '' ? "<figcaption>($host) $externalDescription</figcaption>" : '';
+            $externalDescription = $externalDescription !== '' ? "<figcaption>({$host}) {$externalDescription}</figcaption>" : '';
             $description .= '<br><blockquote><b><a href="' . $externalUri . '">' . $externalTitle . '</a></b>';
             $description .= '<figure>' . $thumbDesc . $externalDescription . '</figure></blockquote>';
         }
@@ -506,9 +506,9 @@ class BlueskyBridge extends BridgeAbstract
         //https://video.bsky.app/watch/$did/$cid/thumbnail.jpg
         $videoCID = $video['ref']['$link'];
         $videoMime = $video['mimeType'];
-        $thumbnail = "poster=\"https://video.bsky.app/watch/$authorDID/$videoCID/thumbnail.jpg\"";
-        $videoURL = "https://bsky.social/xrpc/com.atproto.sync.getBlob?did=$authorDID&cid=$videoCID";
-        return "<figure><video loop $thumbnail preload=\"none\" controls src=\"$videoURL\" type=\"$videoMime\"/></figure>";
+        $thumbnail = "poster=\"https://video.bsky.app/watch/{$authorDID}/{$videoCID}/thumbnail.jpg\"";
+        $videoURL = "https://bsky.social/xrpc/com.atproto.sync.getBlob?did={$authorDID}&cid={$videoCID}";
+        return "<figure><video loop {$thumbnail} preload=\"none\" controls src=\"{$videoURL}\" type=\"{$videoMime}\"/></figure>";
     }
 
     /**
@@ -519,7 +519,7 @@ class BlueskyBridge extends BridgeAbstract
         $thumbnailUrl = $image['thumb'] ?? $image['thumbnail'];
         $fullsizeUrl = $image['fullsize'];
         $alt = (string) $image['alt'] !== '' ? '<figcaption>' . e($image['alt']) . '</figcaption>' : '';
-        return "<figure><a href=\"$fullsizeUrl\"><img src=\"$thumbnailUrl\"></a>$alt</figure>";
+        return "<figure><a href=\"{$fullsizeUrl}\"><img src=\"{$thumbnailUrl}\"></a>{$alt}</figure>";
     }
 
     /**
@@ -536,15 +536,15 @@ class BlueskyBridge extends BridgeAbstract
         if ($type === 'quote') {
             // Quoted post/reply from bbb @bbb.com:
             $postType = isset($postRecord['reply']) ? 'reply' : 'post';
-            $description .= "<a href=\"$postUri\">Quoted $postType</a> from <b>$postDisplayName</b> $postAuthorHandle:<br>";
+            $description .= "<a href=\"{$postUri}\">Quoted {$postType}</a> from <b>{$postDisplayName}</b> {$postAuthorHandle}:<br>";
         } elseif ($type === 'reply') {
             // Replying to aaa @aaa.com's post/reply:
             $postType = isset($postRecord['reply']) ? 'reply' : 'post';
-            $description .= "Replying to <b>$postDisplayName</b> $postAuthorHandle's <a href=\"$postUri\">$postType</a>:<br>";
+            $description .= "Replying to <b>{$postDisplayName}</b> {$postAuthorHandle}'s <a href=\"{$postUri}\">{$postType}</a>:<br>";
         } else {
             // aaa @aaa.com posted/replied:
             $postType = isset($postRecord['reply']) ? 'replied' : 'posted';
-            $description .= "<b>$postDisplayName</b> $postAuthorHandle <a href=\"$postUri\">$postType</a>:<br>";
+            $description .= "<b>{$postDisplayName}</b> {$postAuthorHandle} <a href=\"{$postUri}\">{$postType}</a>:<br>";
         }
         $description .= $this->textToDescription($postRecord);
         return $description;

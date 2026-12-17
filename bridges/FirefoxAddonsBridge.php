@@ -69,7 +69,7 @@ class FirefoxAddonsBridge extends BridgeAbstract
 <p><strong>License</strong></p>
 <p>{$license}</p>
 <p><strong>Download</strong></p>
-<p><a href="{$downloadlink}">{$xpiFilename}</a> ($size)</p>
+<p><a href="{$downloadlink}">{$xpiFilename}</a> ({$size})</p>
 EOD;
 
             $this->items[] = $item;

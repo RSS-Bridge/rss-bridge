@@ -18,7 +18,7 @@ class TomsToucheBridge extends BridgeAbstract
         $image = $html->find('img[alt="tom des tages"]');
 
         $item = [];
-        $item['title'] = "Toms Touché - $date";
+        $item['title'] = "Toms Touché - {$date}";
         $item['uri'] = 'https://taz.de/#!tom=tomdestages';
         $item['timestamp'] = mktime(0, 0, 0, (int) $month, (int) $day, (int) $year);
         $item['content'] = $image[0] . '</img>'; // This isn't good HTML style, but at least syntactically correct

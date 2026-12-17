@@ -80,7 +80,7 @@ EOT);
             $postImage = $post->image ?? null;
             $item['content'] = $post->text;
             if ($postImage) {
-                $item['content'] .= "<br /><img src='$postImage' />";
+                $item['content'] .= "<br /><img src='{$postImage}' />";
                 $item['enclosures'] = [$postImage];
             }
 

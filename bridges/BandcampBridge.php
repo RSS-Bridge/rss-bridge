@@ -244,7 +244,7 @@ class BandcampBridge extends BridgeAbstract
             'uri' => $url,
             'author' => $full_artist,
             'title' => $full_title,
-            'content' => "<img src='$small_img' /><br/>$full_title",
+            'content' => "<img src='{$small_img}' /><br/>{$full_title}",
             'enclosures' => [$img],
         ];
     }
@@ -291,17 +291,17 @@ class BandcampBridge extends BridgeAbstract
         // Give articles a unique UID depending on its track list
         // Releases should then show up as new articles when tracks are added
         if ($this->getInput('type') === 'changes') {
-            $item['uid'] = "bandcamp/$band_data->band_id/$tralbum_data->id/";
+            $item['uid'] = "bandcamp/{$band_data->band_id}/{$tralbum_data->id}/";
             foreach ($tralbum_data->tracks as $track) {
                 $item['uid'] .= $track->track_id;
             }
         }
 
-        $item['content'] = "<img src='$small_img' /><br/>$full_title<br/>";
+        $item['content'] = "<img src='{$small_img}' /><br/>{$full_title}<br/>";
         if ($tralbum_data->type === 'a') {
             $item['content'] .= '<ol>';
             foreach ($tralbum_data->tracks as $track) {
-                $item['content'] .= "<li>$track->title</li>";
+                $item['content'] .= "<li>{$track->title}</li>";
             }
             $item['content'] .= '</ol>';
         }

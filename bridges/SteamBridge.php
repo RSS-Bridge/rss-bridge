@@ -69,7 +69,7 @@ class SteamBridge extends BridgeAbstract
             $picturesPath = pathinfo($coverUrl)['dirname'] . '/';
 
             $item = [];
-            $item['uri'] = "http://store.steampowered.com/app/$id/";
+            $item['uri'] = "http://store.steampowered.com/app/{$id}/";
             $item['title'] = $element->name;
             $item['type'] = $appType;
             $item['cover'] = $coverUrl;

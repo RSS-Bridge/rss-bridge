@@ -33,7 +33,7 @@ function get_home_page_url(): string
         $uri = substr($uri, 0, $pos);
     }
     $scheme = $https === 'on' ? 'https' : 'http';
-    return "$scheme://$host$uri";
+    return "{$scheme}://{$host}{$uri}";
 }
 
 /**
@@ -45,7 +45,7 @@ function get_current_url(): string
     $host = $_SERVER['HTTP_HOST'] ?? '';
     $uri = $_SERVER['REQUEST_URI'] ?? '';
     $scheme = $https === 'on' ? 'https' : 'http';
-    return "$scheme://$host$uri";
+    return "{$scheme}://{$host}{$uri}";
 }
 
 function create_sane_exception_message(\Throwable $e): string
@@ -139,7 +139,7 @@ function sanitize_root(string $filePath): string
 function _sanitize_path_name(string $s, string $pathName): string
 {
     // Remove all occurrences of $pathName in the string
-    return str_replace(["$pathName/", $pathName], '', $s);
+    return str_replace(["{$pathName}/", $pathName], '', $s);
 }
 
 /**

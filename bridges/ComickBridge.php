@@ -118,7 +118,7 @@ class ComickBridge extends BridgeAbstract
         $opts = [
             CURLOPT_USERAGENT => 'rss-bridge (https://github.com/RSS-Bridge/rss-bridge)',
         ];
-        $content = getContents("$API/$url", [], $opts);
+        $content = getContents("{$API}/{$url}", [], $opts);
         return json_decode($content, true);
     }
 
@@ -128,10 +128,10 @@ class ComickBridge extends BridgeAbstract
         $lang = $this->getInput('lang');
         $limit = $this->getInput('limit');
 
-        $manga = $this->getComick("comic/$slug");
+        $manga = $this->getComick("comic/{$slug}");
         $hid = $manga['comic']['hid'];
         $this->title = $manga['comic']['title'];
-        $manga = $this->getComick("comic/$hid/chapters?lang=$lang&limit=$limit");
+        $manga = $this->getComick("comic/{$hid}/chapters?lang={$lang}&limit={$limit}");
 
         foreach ($manga['chapters'] as $chapter) {
             $hid = $chapter['hid'];
@@ -152,7 +152,7 @@ class ComickBridge extends BridgeAbstract
 
 
             if ($this->getInput('fetch') != 'n') {
-                $chapter = $this->getComick("chapter/$hid");
+                $chapter = $this->getComick("chapter/{$hid}");
                 if (isset($chapter['chapter']['md_images'])) {
                     $item['content'] = '';
                     foreach ($chapter['chapter']['md_images'] as $image) {

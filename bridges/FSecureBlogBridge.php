@@ -33,7 +33,7 @@ class FSecureBlogBridge extends BridgeAbstract
         if ($lang === 'en') {
             return self::URI;
         }
-        return self::URI . "/$lang";
+        return self::URI . "/{$lang}";
     }
 
     public function collectData(): void
@@ -66,7 +66,7 @@ class FSecureBlogBridge extends BridgeAbstract
 
     private function collectCategory(string $category): void
     {
-        $url = $this->getURI() . "/category/$category/";
+        $url = $this->getURI() . "/category/{$category}/";
         while ($url) {
             //Limit total amount of requests
             if (count($this->items) >= 20) {

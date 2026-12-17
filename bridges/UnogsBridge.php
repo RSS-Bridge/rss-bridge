@@ -136,9 +136,9 @@ class UnogsBridge extends BridgeAbstract
 
         $item['content'] = <<<EOD
 <img src={$image_url}>
-$expired_warning
-<p>$netflix_synopsis</p>
-<p>Details: <a href={$unogs_url}>$unogs_url</a></p>
+{$expired_warning}
+<p>{$netflix_synopsis}</p>
+<p>Details: <a href={$unogs_url}>{$unogs_url}</a></p>
 EOD;
         $this->items[] = $item;
     }

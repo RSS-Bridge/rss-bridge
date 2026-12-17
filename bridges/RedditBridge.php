@@ -369,8 +369,8 @@ class RedditBridge extends BridgeAbstract
     private function createVideoContent(\stdClass $video): string
     {
         return <<<HTML
-            <video width="$video->width" height="$video->height" controls>
-                <source src="$video->fallback_url" type="video/mp4">
+            <video width="{$video->width}" height="{$video->height}" controls>
+                <source src="{$video->fallback_url}" type="video/mp4">
                 Your browser does not support the video tag.
             </video>
         HTML;

@@ -326,7 +326,7 @@ class AuctionetBridge extends BridgeAbstract
                 'title' => $title,
                 'uri' => self::URI . $relative_url,
                 'uid' => $id,
-                'content' => count($images) > 0 ? "<img src='$images[0]'/><br/>$title" : $title,
+                'content' => count($images) > 0 ? "<img src='{$images[0]}'/><br/>{$title}" : $title,
                 'enclosures' => array_slice($images, 1),
             ];
         }

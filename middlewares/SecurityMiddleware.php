@@ -12,7 +12,7 @@ class SecurityMiddleware implements Middleware
         foreach ($request->toArray() as $key => $value) {
             if (!is_string($value)) {
                 return new Response(render(__DIR__ . '/../templates/error.html.php', [
-                    'message' => "Query parameter \"$key\" is not a string.",
+                    'message' => "Query parameter \"{$key}\" is not a string.",
                 ]), 400);
             }
         }

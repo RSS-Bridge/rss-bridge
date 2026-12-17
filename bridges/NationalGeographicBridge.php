@@ -256,7 +256,7 @@ class NationalGeographicBridge extends BridgeAbstract
         return <<<EOD
 <figure>
 <img src="{$image_src}" alt="{$image_alt}">
-<figcaption>$image_caption</figcaption>
+<figcaption>{$image_caption}</figcaption>
 </figure>
 EOD;
     }
@@ -355,9 +355,9 @@ EOD;
                             $content .= <<<EOD
 <figure>
 <blockquote>
-<p>$quote</p>
+<p>{$quote}</p>
 </blockquote>
-<figcaption>$author_name</figcaption>
+<figcaption>{$author_name}</figcaption>
 </figure>
 EOD;
                             break;

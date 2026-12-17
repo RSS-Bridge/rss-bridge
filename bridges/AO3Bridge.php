@@ -171,7 +171,7 @@ class AO3Bridge extends BridgeAbstract
             // bookmarked series and external works do not have a chapters count
             $chapters = (isset($chapters) ? $chapters->plaintext : 0);
             if ($this->getInput('unique')) {
-                $item['uid'] = $item['uri'] . "/$strdate/$chapters";
+                $item['uid'] = $item['uri'] . "/{$strdate}/{$chapters}";
             } else {
                 $item['uid'] = $item['uri'];
             }
@@ -251,7 +251,7 @@ class AO3Bridge extends BridgeAbstract
             $strdate = str_replace(')', '', $strdate);
             $item['timestamp'] = strtotime($strdate);
 
-            $item['uid'] = $item['uri'] . "/$strdate";
+            $item['uid'] = $item['uri'] . "/{$strdate}";
 
             $this->items[] = $item;
         }
@@ -261,9 +261,9 @@ class AO3Bridge extends BridgeAbstract
 
     public function getName(): string
     {
-        $name = parent::getName() . " $this->queriedContext";
+        $name = parent::getName() . " {$this->queriedContext}";
         if ($this->title !== null) {
-            $name .= " - $this->title";
+            $name .= " - {$this->title}";
         }
         return $name;
     }

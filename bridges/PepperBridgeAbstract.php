@@ -162,7 +162,7 @@ HEREDOC;
             'X-Pepper-Txn: threads.show',
             'X-Request-Type: application/vnd.pepper.v1+json',
             'X-Requested-With: XMLHttpRequest',
-            "Cookie: $cookiesHeaderValue",
+            "Cookie: {$cookiesHeaderValue}",
         ];
         // CURL Options
         $opts = [

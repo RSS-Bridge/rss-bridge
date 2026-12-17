@@ -139,7 +139,7 @@ class ScribbleHubBridge extends FeedExpander
                 }
                 throw $e;
             }
-            $item['content'] .= "<hr><h3><a href=\"$read_url\">";
+            $item['content'] .= "<hr><h3><a href=\"{$read_url}\">";
             $item['content'] .= $read_html->find('.chapter-title', 0);
             $item['content'] .= '</a></h3>';
             $item['content'] .= $read_html->find('#chp_raw', 0);
@@ -195,7 +195,7 @@ class ScribbleHubBridge extends FeedExpander
 
     public function getName(): string
     {
-        $name = parent::getName() . " $this->queriedContext";
+        $name = parent::getName() . " {$this->queriedContext}";
         switch ($this->queriedContext) {
             case 'Author':
                 $title = $this->author;
@@ -210,7 +210,7 @@ class ScribbleHubBridge extends FeedExpander
                 break;
         }
         if (isset($title)) {
-            $name .= " - $title";
+            $name .= " - {$title}";
         }
         return $name;
     }

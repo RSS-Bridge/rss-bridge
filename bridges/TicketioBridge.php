@@ -65,10 +65,10 @@ class TicketioBridge extends BridgeAbstract
             $item['title'] = $eventTitle;
             $item['uri'] = $eventLink;
             $item['content'] = "
-            <p><a href='$eventLink'>
-            <img src='$image'>
+            <p><a href='{$eventLink}'>
+            <img src='{$image}'>
             </a></p>
-            <p><a href='$eventLink'>More details</a></p>
+            <p><a href='{$eventLink}'>More details</a></p>
             ";
 
             $this->items[] = $item;

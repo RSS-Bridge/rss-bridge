@@ -257,7 +257,7 @@ class InstructablesBridge extends BridgeAbstract
         $url = $api . '?' . http_build_query($params);
         /* phpcs:ignore */
         $key = 'TUIxY0xkNjdHV09KaFV1dEVxYVRHNGs1QW1sbzlNVVZBaVZKV2VrODc0VT02ZWFYeyJleGNsdWRlX2ZpZWxkcyI6WyJvdXRfb2YiLCJzZWFyY2hfdGltZV9tcyIsInN0ZXBCb2R5Il0sInBlcl9wYWdlIjo2MH0=';
-        $json = getContents($url, ["x-typesense-api-key: $key"]);
+        $json = getContents($url, ["x-typesense-api-key: {$key}"]);
         $data = Json::decode($json, false);
 
         foreach ($data->hits as $hit) {

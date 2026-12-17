@@ -44,8 +44,8 @@ class NewOnNetflixBridge extends BridgeAbstract
             $summary = <<<EOD
 				<img src="{$img->lazy_src}" loading="lazy">
 				<div>{$title->title}</div>
-				<div><strong>Added on:</strong>$from</div>
-				<div><strong>Removed on:</strong>$to</div>
+				<div><strong>Added on:</strong>{$from}</div>
+				<div><strong>Removed on:</strong>{$to}</div>
 EOD;
 
             $item = [];

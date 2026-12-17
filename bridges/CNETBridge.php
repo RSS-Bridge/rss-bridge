@@ -87,7 +87,7 @@ class CNETBridge extends SitemapBridge
             $content = $content->innertext;
 
             if ($enclosure) {
-                $content = "<div><img src=\"$enclosure\" /></div>" . $content;
+                $content = "<div><img src=\"{$enclosure}\" /></div>" . $content;
             }
 
             if ($headline) {

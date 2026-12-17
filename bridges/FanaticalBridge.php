@@ -63,7 +63,7 @@ class FanaticalBridge extends BridgeAbstract
                 $count = $tier['quantity'];
                 $price = round($tier['price']['USD'] / 100, 2);
                 $per = round($price / $count, 2);
-                $item['categories'][] = "$count at $per for $price total";
+                $item['categories'][] = "{$count} at {$per} for {$price} total";
             }
 
             $item['content'] .= '</ul>';

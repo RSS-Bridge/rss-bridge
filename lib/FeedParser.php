@@ -91,7 +91,7 @@ final class FeedParser
     {
         // Remove Unicode BOM
         $bom = pack('H*', 'EFBBBF');
-        $xmlString = preg_replace("/^$bom/", '', $xmlString);
+        $xmlString = preg_replace("/^{$bom}/", '', $xmlString);
 
         $problematicStrings = [
             '&nbsp;',

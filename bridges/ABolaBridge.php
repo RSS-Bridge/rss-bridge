@@ -87,11 +87,11 @@ class ABolaBridge extends BridgeAbstract
             $image = preg_replace('/\/\/bola/', 'www.abola', $image);
             //Timestamp
             $date = date('Y/m/d');
-            if ($article->find("span#body_Todas1_rptNoticiasTodas_lblData_$key", 0) !== null) {
-                $date = $article->find("span#body_Todas1_rptNoticiasTodas_lblData_$key", 0)->plaintext;
+            if ($article->find("span#body_Todas1_rptNoticiasTodas_lblData_{$key}", 0) !== null) {
+                $date = $article->find("span#body_Todas1_rptNoticiasTodas_lblData_{$key}", 0)->plaintext;
                 $date = preg_replace('/\./', '/', $date);
             }
-            $time = $article->find("span#body_Todas1_rptNoticiasTodas_lblHora_$key", 0)->plaintext;
+            $time = $article->find("span#body_Todas1_rptNoticiasTodas_lblHora_{$key}", 0)->plaintext;
             $date = explode('/', $date);
             $time = explode(':', $time);
             $year = $date[0];

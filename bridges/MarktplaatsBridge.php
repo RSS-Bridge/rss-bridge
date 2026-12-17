@@ -165,7 +165,7 @@ class MarktplaatsBridge extends BridgeAbstract
                 }
                 if ($this->getInput('r') !== null) {
                     if ($this->getInput('r')) {
-                        $item['content'] .= "<br />\n<br />\n<br />\n<pre>" . Json::encode($listing) . "</pre><br />$url";
+                        $item['content'] .= "<br />\n<br />\n<br />\n<pre>" . Json::encode($listing) . "</pre><br />{$url}";
                     }
                 }
                 $item['content'] .= "<br>\n<br>\nPrice: " . $listing->priceInfo->priceCents / 100;

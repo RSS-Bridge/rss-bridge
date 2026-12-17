@@ -39,7 +39,7 @@ class AtmoNouvelleAquitaineBridge extends BridgeAbstract
         $item['uri'] = $airUri;
         $today = date('d/m/Y');
 
-        $item['title'] = "Bulletin de l'air du $today pour la région Nouvelle Aquitaine.";
+        $item['title'] = "Bulletin de l'air du {$today} pour la région Nouvelle Aquitaine.";
         $item['title'] .= " Retrouvez plus d'informations en allant sur atmo-nouvelleaquitaine.org #QualiteAir. " . $message;
         $item['author'] = self::MAINTAINER;
         $item['content'] = $message;
@@ -105,9 +105,9 @@ class AtmoNouvelleAquitaineBridge extends BridgeAbstract
             $name = $this->cleanText(str_replace($codeDom ? $codeDom->outertext : '', '', $titleDom->innertext));
             $code = $codeDom ? trim($codeDom->plaintext) : '';
 
-            $label = $code !== '' ? "$name ($code)" : $name;
+            $label = $code !== '' ? "{$name} ({$code})" : $name;
             $qualificatif = $this->cleanText($qualificatifDom->plaintext);
-            $parts[] = "$label : $qualificatif";
+            $parts[] = "{$label} : {$qualificatif}";
         }
 
         return $parts !== [] ? implode('; ', $parts) . '.' : '';
@@ -154,10 +154,10 @@ class AtmoNouvelleAquitaineBridge extends BridgeAbstract
         $label = $code !== null ? ($legend[$code]['qualificatif'] ?? null) : null;
 
         if (!$label) {
-            return "$when, le niveau de pollens est inconnu pour le moment.";
+            return "{$when}, le niveau de pollens est inconnu pour le moment.";
         }
 
-        $message = "$when, le niveau de pollens $verb : $label.";
+        $message = "{$when}, le niveau de pollens {$verb} : {$label}.";
 
         // Detail every pollen type the site tracks (Graminées, Ambroisie,
         // Armoise, Aulne, Bouleau, Olivier...), not just the overall index.
@@ -166,7 +166,7 @@ class AtmoNouvelleAquitaineBridge extends BridgeAbstract
             $taxonLabel = $taxons[$taxon['taxon_id']]['label'] ?? null;
             $taxonQualif = $legend[(string) $taxon['indice_pollen']]['qualificatif'] ?? null;
             if ($taxonLabel && $taxonQualif) {
-                $taxonParts[] = "$taxonLabel : $taxonQualif";
+                $taxonParts[] = "{$taxonLabel} : {$taxonQualif}";
             }
         }
         if ($taxonParts !== []) {
@@ -227,7 +227,7 @@ class AtmoNouvelleAquitaineBridge extends BridgeAbstract
         if (count($matches) > 1) {
             $options = [];
             foreach ($matches as $code => $nom) {
-                $options[] = "$nom/$code";
+                $options[] = "{$nom}/{$code}";
             }
             throwServerException(
                 sprintf(

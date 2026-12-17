@@ -358,17 +358,17 @@ class ItakuBridge extends BridgeAbstract
 
         if (count($opt['optional_tags']) > 0) {
             foreach ($opt['optional_tags'] as $tag) {
-                $url .= "&optional_tags=$tag";
+                $url .= "&optional_tags={$tag}";
             }
         }
         if (count($opt['negative_tags']) > 0) {
             foreach ($opt['negative_tags'] as $tag) {
-                $url .= "&negative_tags=$tag";
+                $url .= "&negative_tags={$tag}";
             }
         }
         if (count($opt['required_tags']) > 0) {
             foreach ($opt['required_tags'] as $tag) {
-                $url .= "&required_tags=$tag";
+                $url .= "&required_tags={$tag}";
             }
         }
         if ($opt['rating_s']) {
@@ -395,17 +395,17 @@ class ItakuBridge extends BridgeAbstract
 
         if (count($opt['optional_tags']) > 0) {
             foreach ($opt['optional_tags'] as $tag) {
-                $url .= "&optional_tags=$tag";
+                $url .= "&optional_tags={$tag}";
             }
         }
         if (count($opt['negative_tags']) > 0) {
             foreach ($opt['negative_tags'] as $tag) {
-                $url .= "&negative_tags=$tag";
+                $url .= "&negative_tags={$tag}";
             }
         }
         if (count($opt['required_tags']) > 0) {
             foreach ($opt['required_tags'] as $tag) {
-                $url .= "&required_tags=$tag";
+                $url .= "&required_tags={$tag}";
             }
         }
         if ($opt['rating_s']) {

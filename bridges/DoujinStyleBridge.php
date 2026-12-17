@@ -69,7 +69,7 @@ class DoujinStyleBridge extends BridgeAbstract
                 $cover = $cover->href;
             }
 
-            $item['content'] = "<img src='$cover'/>";
+            $item['content'] = "<img src='{$cover}'/>";
 
             $keys = [];
             foreach ($content->find('.pageWrap .pageSpan1') as $key) {
@@ -85,8 +85,8 @@ class DoujinStyleBridge extends BridgeAbstract
                 switch ($key) {
                     case 'Artist':
                         $artist = $value->find('a', 0)->plaintext;
-                        $item['title'] = "$artist - $title";
-                        $item['content'] .= "<br>Artist: $artist";
+                        $item['title'] = "{$artist} - {$title}";
+                        $item['content'] .= "<br>Artist: {$artist}";
                         break;
                     case 'Tags:':
                         $item['categories'] = [];
@@ -98,7 +98,7 @@ class DoujinStyleBridge extends BridgeAbstract
                         $item['content'] .= '<br>Tags: ' . implode(', ', $item['categories']);
                         break;
                     case 'Format:':
-                        $item['content'] .= "<br>Format: $value->plaintext";
+                        $item['content'] .= "<br>Format: {$value->plaintext}";
                         break;
                     case 'Date Added:':
                         $item['timestamp'] = $value->plaintext;

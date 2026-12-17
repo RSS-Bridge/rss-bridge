@@ -79,7 +79,7 @@ class RadioFranceBridge extends BridgeAbstract
             $processedJSON = json_decode($rawJSON);
             $model_content = $processedJSON->content;
             if (empty($model_content->manifestations)) {
-                error_log("Seems like $uri has no manifestation");
+                error_log("Seems like {$uri} has no manifestation");
             } else {
                 $item['enclosures'] = [ $model_content->manifestations[0]->url ];
 
@@ -139,7 +139,7 @@ class RadioFranceBridge extends BridgeAbstract
                 return "{$childText}{$valueText}";
             case 'heading':
                 $level = $jsonElement->level;
-                return "<h$level>{$childText}{$valueText}</h$level>";
+                return "<h{$level}>{$childText}{$valueText}</h{$level}>";
             case 'list':
                 $tag = 'ul';
                 if (isset($jsonElement->ordered)) {
@@ -147,7 +147,7 @@ class RadioFranceBridge extends BridgeAbstract
                         $tag = 'ol';
                     }
                 }
-                return "<$tag>\n" . $childText . "</$tag>\n";
+                return "<{$tag}>\n" . $childText . "</{$tag}>\n";
             case 'list_item':
                 return "<li>{$childText}{$valueText}</li>\n";
             case 'bounce':
