@@ -34,7 +34,8 @@ class CdactionBridge extends BridgeAbstract
                     'Szpile' => 'szpile',
                 ],
             ],
-        ]],
+        ]
+    ],
     ];
 
     public function collectData(): void

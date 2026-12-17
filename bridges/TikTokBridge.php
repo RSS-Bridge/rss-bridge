@@ -18,7 +18,8 @@ class TikTokBridge extends BridgeAbstract
                 'required' => true,
                 'exampleValue' => '@tiktok',
             ],
-        ]];
+        ]
+    ];
 
     const TEST_DETECT_PARAMETERS = [
         'https://www.tiktok.com/@tiktok' => [

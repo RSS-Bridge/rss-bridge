@@ -16,7 +16,8 @@ class AstrophysicsDataSystemBridge extends BridgeAbstract
                 'exampleValue' => 'author:"huchra, john"',
                 'required' => true,
             ],
-        ]];
+        ]
+    ];
 
     private ?string $feedTitle = null;
 

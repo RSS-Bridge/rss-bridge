@@ -432,7 +432,8 @@ class NintendoBridge extends XPathAbstract
     ];
 
     private const FOREIGN_MONTH_NAMES = [
-        'nl' => ['01' => 'januari',
+        'nl' => [
+    '01' => 'januari',
     '02' => 'februari',
     '03' => 'maart',
     '04' => 'april',
@@ -443,8 +444,10 @@ class NintendoBridge extends XPathAbstract
             '09' => 'september',
     '10' => 'oktober',
     '11' => 'november',
-    '12' => 'december'],
-        'fr' => ['01' => 'janvier',
+    '12' => 'december'
+        ],
+        'fr' => [
+        '01' => 'janvier',
         '02' => 'février',
         '03' => 'mars',
         '04' => 'avril',
@@ -455,8 +458,10 @@ class NintendoBridge extends XPathAbstract
             '09' => 'septembre',
         '10' => 'octobre',
         '11' => 'novembre',
-        '12' => 'décembre'],
-        'de' => ['01' => 'Januar',
+        '12' => 'décembre'
+        ],
+        'de' => [
+        '01' => 'Januar',
         '02' => 'Februar',
         '03' => 'März',
         '04' => 'April',
@@ -467,8 +472,10 @@ class NintendoBridge extends XPathAbstract
             '09' => 'September',
         '10' => 'Oktober',
         '11' => 'November',
-        '12' => 'Dezember'],
-        'es' => ['01' => 'enero',
+        '12' => 'Dezember'
+        ],
+        'es' => [
+        '01' => 'enero',
         '02' => 'febrero',
         '03' => 'marzo',
         '04' => 'abril',
@@ -479,8 +486,10 @@ class NintendoBridge extends XPathAbstract
             '09' => 'septiembre',
         '10' => 'octubre',
         '11' => 'noviembre',
-        '12' => 'diciembre'],
-        'it' => ['01' => 'gennaio',
+        '12' => 'diciembre'
+        ],
+        'it' => [
+        '01' => 'gennaio',
         '02' => 'febbraio',
         '03' => 'marzo',
         '04' => 'aprile',
@@ -491,8 +500,10 @@ class NintendoBridge extends XPathAbstract
             '09' => 'settembre',
         '10' => 'ottobre',
         '11' => 'novembre',
-        '12' => 'dicembre'],
-        'pt' => ['01' => 'janeiro',
+        '12' => 'dicembre'
+        ],
+        'pt' => [
+        '01' => 'janeiro',
         '02' => 'fevereiro',
         '03' => 'março',
         '04' => 'abril',
@@ -503,8 +514,10 @@ class NintendoBridge extends XPathAbstract
             '09' => 'setembro',
         '10' => 'outubro',
         '11' => 'novembro',
-        '12' => 'dezembro'],
-        'en' => ['01' => 'January',
+        '12' => 'dezembro'
+        ],
+        'en' => [
+        '01' => 'January',
         '02' => 'February',
         '03' => 'March',
         '04' => 'April',
@@ -515,7 +528,8 @@ class NintendoBridge extends XPathAbstract
             '09' => 'September',
         '10' => 'October',
         '11' => 'November',
-        '12' => 'December'],
+        '12' => 'December'
+        ],
     ];
 
     private const COUNTRY_LOCALE = [

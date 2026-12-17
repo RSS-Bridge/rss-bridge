@@ -258,7 +258,8 @@ class AnnasArchiveBridge extends BridgeAbstract
 
     public function getURI(): string
     {
-        $params = array_filter([ // Filter to remove non-provided parameters
+        $params = array_filter([
+// Filter to remove non-provided parameters
             'q' => $this->getInput('q'),
             'ext' => $this->getInput('ext'),
             'lang' => $this->getInput('lang'),
