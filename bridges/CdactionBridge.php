@@ -10,7 +10,7 @@ class CdactionBridge extends BridgeAbstract
 
     const MAINTAINER = 'tomaszkane';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'category' => [
             'name' => 'Kategoria',
             'type' => 'list',
@@ -34,7 +34,8 @@ class CdactionBridge extends BridgeAbstract
                     'Szpile' => 'szpile',
                 ],
             ],
-        ]],
+        ]
+    ],
     ];
 
     public function collectData(): void

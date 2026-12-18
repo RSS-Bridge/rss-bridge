@@ -12,13 +12,13 @@ class ExplosmBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 60 * 60 * 2; // 2 hours
     const PARAMETERS = [[
-            'limit' => [
-                'name' => 'Limit',
-                'type' => 'number',
-                'title' => 'The number of recent comics to get.',
-                'defaultValue' => 5,
-            ],
+        'limit' => [
+            'name' => 'Limit',
+            'type' => 'number',
+            'title' => 'The number of recent comics to get.',
+            'defaultValue' => 5,
         ],
+    ],
     ];
 
     public function getIcon(): string

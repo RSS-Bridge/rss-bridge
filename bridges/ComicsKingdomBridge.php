@@ -12,7 +12,7 @@ class ComicsKingdomBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 21600; // 6h
     const DESCRIPTION = 'Comics Kingdom Unofficial RSS';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'comicname' => [
             'name' => 'Name of comic',
             'type' => 'text',

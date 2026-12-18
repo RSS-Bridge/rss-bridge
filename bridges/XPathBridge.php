@@ -13,7 +13,6 @@ class XPathBridge extends XPathAbstract
 
     const PARAMETERS = [
         '' => [
-
             'url' => [
                 'name' => 'Enter web page URL',
                 'title' => <<<'EOL'
@@ -163,7 +162,6 @@ EOL,
                 'type' => 'checkbox',
                 'required' => false,
             ],
-
         ],
     ];
 

@@ -43,7 +43,10 @@ final class FormatTest extends TestCase
         ];
         $this->assertEquals($expected, $sut->getFeed());
 
-        $sut->setFeed(['foo' => 'bar', 'foo2' => 'bar2']);
+        $sut->setFeed([
+            'foo' => 'bar',
+            'foo2' => 'bar2',
+        ]);
         $expected = [
             'name'          => '',
             'uri'           => '',
@@ -68,6 +71,8 @@ class TestBridge extends \BridgeAbstract
 {
     public function collectData(): void
     {
-        $this->items[] = ['title' => 'kek'];
+        $this->items[] = [
+            'title' => 'kek',
+        ];
     }
 }

@@ -12,25 +12,25 @@ class NotAlwaysBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 1800; // 30 minutes
 
-    const PARAMETERS = [ [
-                'filter' => [
-                        'type' => 'list',
-                        'name' => 'Filter',
-                        'values' => [
-                                'All' => '',
-                                'Right' => 'right',
-                                'Working' => 'working',
-                                'Romantic' => 'romantic',
-                                'Related' => 'related',
-                                'Learning' => 'learning',
-                                'Hopeless' => 'hopeless',
-                                'Healthy' => 'healthy',
-                                'Legal' => 'legal',
-                                'Friendly' => 'friendly',
-                                'Unfiltered' => 'unfiltered',
-                        ],
-                ],
-        ]];
+    const PARAMETERS = [[
+        'filter' => [
+            'type' => 'list',
+            'name' => 'Filter',
+            'values' => [
+                'All' => '',
+                'Right' => 'right',
+                'Working' => 'working',
+                'Romantic' => 'romantic',
+                'Related' => 'related',
+                'Learning' => 'learning',
+                'Hopeless' => 'hopeless',
+                'Healthy' => 'healthy',
+                'Legal' => 'legal',
+                'Friendly' => 'friendly',
+                'Unfiltered' => 'unfiltered',
+            ],
+        ],
+    ]];
 
     public function getIcon(): string
     {

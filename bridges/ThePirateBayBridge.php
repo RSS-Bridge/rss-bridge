@@ -16,7 +16,7 @@ class ThePirateBayBridge extends BridgeAbstract
  show"). Category based search needs the category number as input. User based
  search takes the Uploader name. Search can be done in a specified category';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'q' => [
             'name' => 'keywords/username/category, separated by semicolons',
             'exampleValue' => 'simpsons',

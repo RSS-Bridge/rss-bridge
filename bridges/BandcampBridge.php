@@ -130,7 +130,9 @@ class BandcampBridge extends BridgeAbstract
                 $json = json_decode($content);
 
                 if (!isset($json->results) || !is_array($json->results)) {
-                    $this->logger->info('Invalid bandcamp response', ['response' => mb_substr($content, 0, 500)]);
+                    $this->logger->info('Invalid bandcamp response', [
+                        'response' => mb_substr($content, 0, 500),
+                    ]);
                     throwServerException('Invalid response');
                 }
 
@@ -160,7 +162,7 @@ class BandcampBridge extends BridgeAbstract
                     case 'By band':
                     case 'By label':
                         $query_data = [
-                        'band_id' => $band_id,
+                            'band_id' => $band_id,
                         ];
                         $band_data = $this->apiGet('mobile/22/band_details', $query_data);
 
@@ -172,9 +174,9 @@ class BandcampBridge extends BridgeAbstract
                             $tralbum_type = substr($album_basic_data->item_type, 0, 1);
 
                             $query_data = [
-                            'band_id' => $band_id,
-                            'tralbum_type' => $tralbum_type,
-                            'tralbum_id' => $album_basic_data->item_id,
+                                'band_id' => $band_id,
+                                'tralbum_type' => $tralbum_type,
+                                'tralbum_id' => $album_basic_data->item_id,
                             ];
                             $tralbums[] = $this->apiGet('mobile/22/tralbum_details', $query_data);
                         }
@@ -187,9 +189,9 @@ class BandcampBridge extends BridgeAbstract
                         $album_id = $matches[1];
 
                         $query_data = [
-                        'band_id' => $band_id,
-                        'tralbum_type' => 'a',
-                        'tralbum_id' => $album_id,
+                            'band_id' => $band_id,
+                            'tralbum_type' => 'a',
+                            'tralbum_id' => $album_id,
                         ];
                         $tralbums[] = $this->apiGet('mobile/22/tralbum_details', $query_data);
 
@@ -200,9 +202,9 @@ class BandcampBridge extends BridgeAbstract
                     if ($tralbum_data->type === 'a' && $this->getInput('type') === 'tracks') {
                         foreach ($tralbum_data->tracks as $track) {
                             $query_data = [
-                            'band_id' => $band_id,
-                            'tralbum_type' => 't',
-                            'tralbum_id' => $track->track_id,
+                                'band_id' => $band_id,
+                                'tralbum_type' => 't',
+                                'tralbum_id' => $track->track_id,
                             ];
                             $track_data = $this->apiGet('mobile/22/tralbum_details', $query_data);
 

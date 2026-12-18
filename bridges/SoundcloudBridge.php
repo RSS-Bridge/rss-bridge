@@ -168,14 +168,18 @@ HTML;
 
     private function getUser($username): mixed
     {
-        $parameters = ['url' => self::URI . $username];
+        $parameters = [
+            'url' => self::URI . $username,
+        ];
 
         return $this->getApi('resolve', $parameters);
     }
 
     private function getUserItems($userId, $type): mixed
     {
-        $parameters = ['limit' => 10];
+        $parameters = [
+            'limit' => 10,
+        ];
         $endpoint = 'users/' . $userId . '/' . $type;
 
         if ($type === 'playlists') {
@@ -222,7 +226,9 @@ HTML;
 
         $apiItems = $this->getApi(
             'tracks',
-            ['ids' => $trackids]
+            [
+                'ids' => $trackids,
+            ]
         );
 
         $list = '';

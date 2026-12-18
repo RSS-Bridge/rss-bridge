@@ -53,22 +53,36 @@ class CodebergBridge extends BridgeAbstract
 
     const TEST_DETECT_PARAMETERS = [
         'https://codeberg.org/Codeberg/Community/issues/507' => [
-            'context' => 'Issue Comments', 'username' => 'Codeberg', 'repo' => 'Community', 'issueId' => '507',
+            'context' => 'Issue Comments',
+            'username' => 'Codeberg',
+            'repo' => 'Community',
+            'issueId' => '507',
         ],
         'https://codeberg.org/Codeberg/Community/issues' => [
-            'context' => 'Issues', 'username' => 'Codeberg', 'repo' => 'Community',
+            'context' => 'Issues',
+            'username' => 'Codeberg',
+            'repo' => 'Community',
         ],
         'https://codeberg.org/Codeberg/Community/pulls' => [
-            'context' => 'Pull Requests', 'username' => 'Codeberg', 'repo' => 'Community',
+            'context' => 'Pull Requests',
+            'username' => 'Codeberg',
+            'repo' => 'Community',
         ],
         'https://codeberg.org/Codeberg/Community/releases' => [
-            'context' => 'Releases', 'username' => 'Codeberg', 'repo' => 'Community',
+            'context' => 'Releases',
+            'username' => 'Codeberg',
+            'repo' => 'Community',
         ],
         'https://codeberg.org/Codeberg/Community/commits/branch/master' => [
-            'context' => 'Commits', 'username' => 'Codeberg', 'repo' => 'Community', 'branch' => 'master',
+            'context' => 'Commits',
+            'username' => 'Codeberg',
+            'repo' => 'Community',
+            'branch' => 'master',
         ],
         'https://codeberg.org/Codeberg/Community/commits' => [
-            'context' => 'Commits', 'username' => 'Codeberg', 'repo' => 'Community',
+            'context' => 'Commits',
+            'username' => 'Codeberg',
+            'repo' => 'Community',
         ],
     ];
 

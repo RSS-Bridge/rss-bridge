@@ -37,14 +37,14 @@ class SeznamZpravyBridge extends BridgeAbstract
             case 'By Author':
                 $url = 'https://www.seznamzpravy.cz/autor/';
                 $selectors = [
-                'breadcrumbs' => 'div[data-dot=ogm-breadcrumb-navigation]',
-                'articleList' => 'ul.ogm-document-timeline-page li article[data-dot=mol-timeline-item]',
-                'articleTitle' => 'a[data-dot=mol-article-card-title]',
-                'articleDM' => 'span.mol-formatted-date__date',
-                'articleTime' => 'span.mol-formatted-date__time',
-                'articleContent' => 'div[data-dot=ogm-article-content]',
-                'articleImage' => 'div[data-dot=ogm-main-media] img',
-                'articleParagraphs' => 'div[data-dot=mol-paragraph]',
+                    'breadcrumbs' => 'div[data-dot=ogm-breadcrumb-navigation]',
+                    'articleList' => 'ul.ogm-document-timeline-page li article[data-dot=mol-timeline-item]',
+                    'articleTitle' => 'a[data-dot=mol-article-card-title]',
+                    'articleDM' => 'span.mol-formatted-date__date',
+                    'articleTime' => 'span.mol-formatted-date__time',
+                    'articleContent' => 'div[data-dot=ogm-article-content]',
+                    'articleImage' => 'div[data-dot=ogm-main-media] img',
+                    'articleParagraphs' => 'div[data-dot=mol-paragraph]',
                 ];
 
                 $html = getSimpleHTMLDOMCached($url . $this->getInput('author'), $ONE_DAY);
@@ -109,12 +109,12 @@ class SeznamZpravyBridge extends BridgeAbstract
 
                     // Add article to items, potentially with header image as enclosure
                     $item = [
-                    'title' => $titleLink->plaintext,
-                    'uri' => $titleLink->href,
-                    'timestamp' => strtotime($articleDMY . ' ' . $articleTime),
-                    'author' => $author,
-                    'content' => $contentText,
-                    'categories' => $categories,
+                        'title' => $titleLink->plaintext,
+                        'uri' => $titleLink->href,
+                        'timestamp' => strtotime($articleDMY . ' ' . $articleTime),
+                        'author' => $author,
+                        'content' => $contentText,
+                        'categories' => $categories,
                     ];
                     if (isset($articleImageElem)) {
                         $item['enclosures'] = ['https:' . $articleImageElem->src];

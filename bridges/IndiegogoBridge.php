@@ -89,7 +89,9 @@ class IndiegogoBridge extends BridgeAbstract
         $data_array = $this->getCategories();
 
         $header = ['Content-type: application/json'];
-        $opts = [CURLOPT_POSTFIELDS => json_encode($data_array)];
+        $opts = [
+            CURLOPT_POSTFIELDS => json_encode($data_array),
+        ];
         $html = getContents($url, $header, $opts);
         $html_response = json_decode($html, true);
 

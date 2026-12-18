@@ -11,35 +11,35 @@ class BrutBridge extends BridgeAbstract
     const MAINTAINER = 'VerifiedJoseph';
 
     const PARAMETERS = [[
-            'category' => [
-                'name' => 'Category',
-                'type' => 'list',
-                'values' => [
-                    'News' => 'news',
-                    'International' => 'international',
-                    'Economy' => 'economy',
-                    'Science and Technology' => 'science-and-technology',
-                    'Entertainment' => 'entertainment',
-                    'Sports' => 'sport',
-                    'Nature' => 'nature',
-                    'Health' => 'health',
-                ],
-                'defaultValue' => 'news',
+        'category' => [
+            'name' => 'Category',
+            'type' => 'list',
+            'values' => [
+                'News' => 'news',
+                'International' => 'international',
+                'Economy' => 'economy',
+                'Science and Technology' => 'science-and-technology',
+                'Entertainment' => 'entertainment',
+                'Sports' => 'sport',
+                'Nature' => 'nature',
+                'Health' => 'health',
             ],
-            'edition' => [
-                'name' => ' Edition',
-                'type' => 'list',
-                    'values' => [
-                        'United States' => 'us',
-                        'United Kingdom' => 'uk',
-                        'France' => 'fr',
-                        'Spain' => 'es',
-                        'India' => 'in',
-                        'Mexico' => 'mx',
-                ],
-                'defaultValue' => 'us',
-            ],
+            'defaultValue' => 'news',
         ],
+        'edition' => [
+            'name' => ' Edition',
+            'type' => 'list',
+            'values' => [
+                'United States' => 'us',
+                'United Kingdom' => 'uk',
+                'France' => 'fr',
+                'Spain' => 'es',
+                'India' => 'in',
+                'Mexico' => 'mx',
+            ],
+            'defaultValue' => 'us',
+        ],
+    ],
     ];
 
     public function collectData(): void

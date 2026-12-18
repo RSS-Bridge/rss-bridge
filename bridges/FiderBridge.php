@@ -82,7 +82,9 @@ class FiderBridge extends BridgeAbstract
         $item['uid'] .= $item['author'] . $item['timestamp'];
 
         // parse markdown with implicit line breaks
-        $item['content'] = markdownToHtml($item['content'], ['breaksEnabled' => true]);
+        $item['content'] = markdownToHtml($item['content'], [
+            'breaksEnabled' => true,
+        ]);
 
         if (property_exists($post, 'editedAt')) {
             $item['title'] .= ' (edited)';

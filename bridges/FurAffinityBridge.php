@@ -15,7 +15,6 @@ class FurAffinityBridge extends BridgeAbstract
         'aCookie' => [
             'required' => false,
             'defaultValue' => 'ca6e4566-9d81-4263-9444-653b142e35f8',
-
         ],
         'bCookie' => [
             'required' => false,
@@ -463,7 +462,6 @@ class FurAffinityBridge extends BridgeAbstract
                 'type' => 'checkbox',
                 'defaultValue' => 'checked',
             ],
-
         ],
         'Journals' => [
             'username-journals' => [
@@ -478,7 +476,6 @@ class FurAffinityBridge extends BridgeAbstract
                 'defaultValue' => -1,
                 'title' => 'Limit number of journals to return. -1 for unlimited.',
             ],
-
         ],
         'Single Journal' => [
             'journal-id' => [
@@ -768,19 +765,19 @@ class FurAffinityBridge extends BridgeAbstract
         switch ($this->queriedContext) {
             case 'Search':
                 $data = [
-                'q' => $this->getInput('q'),
-                'perpage' => 72,
-                'rating-general' => ($this->getInput('rating-general') === true ? 'on' : 0),
-                'rating-mature' => ($this->getInput('rating-mature') === true ? 'on' : 0),
-                'rating-adult' => ($this->getInput('rating-adult') === true ? 'on' : 0),
-                'range' => $this->getInput('range'),
-                'type-art' => ($this->getInput('type-art') === true ? 'on' : 0),
-                'type-flash' => ($this->getInput('type-flash') === true ? 'on' : 0),
-                'type-photo' => ($this->getInput('type-photo') === true ? 'on' : 0),
-                'type-music' => ($this->getInput('type-music') === true ? 'on' : 0),
-                'type-story' => ($this->getInput('type-story') === true ? 'on' : 0),
-                'type-poetry' => ($this->getInput('type-poetry') === true ? 'on' : 0),
-                'mode' => $this->getInput('mode'),
+                    'q' => $this->getInput('q'),
+                    'perpage' => 72,
+                    'rating-general' => ($this->getInput('rating-general') === true ? 'on' : 0),
+                    'rating-mature' => ($this->getInput('rating-mature') === true ? 'on' : 0),
+                    'rating-adult' => ($this->getInput('rating-adult') === true ? 'on' : 0),
+                    'range' => $this->getInput('range'),
+                    'type-art' => ($this->getInput('type-art') === true ? 'on' : 0),
+                    'type-flash' => ($this->getInput('type-flash') === true ? 'on' : 0),
+                    'type-photo' => ($this->getInput('type-photo') === true ? 'on' : 0),
+                    'type-music' => ($this->getInput('type-music') === true ? 'on' : 0),
+                    'type-story' => ($this->getInput('type-story') === true ? 'on' : 0),
+                    'type-poetry' => ($this->getInput('type-poetry') === true ? 'on' : 0),
+                    'mode' => $this->getInput('mode'),
                 ];
                 $html = $this->postFASimpleHTMLDOM($data);
                 $limit = (is_int($this->getInput('limit')) ? $this->getInput('limit') : 10);
@@ -788,14 +785,14 @@ class FurAffinityBridge extends BridgeAbstract
                 break;
             case 'Browse':
                 $data = [
-                'cat' => $this->getInput('cat'),
-                'atype' => $this->getInput('atype'),
-                'species' => $this->getInput('species'),
-                'gender' => $this->getInput('gender'),
-                'perpage' => 72,
-                'rating_general' => ($this->getInput('rating_general') === true ? 'on' : 0),
-                'rating_mature' => ($this->getInput('rating_mature') === true ? 'on' : 0),
-                'rating_adult' => ($this->getInput('rating_adult') === true ? 'on' : 0),
+                    'cat' => $this->getInput('cat'),
+                    'atype' => $this->getInput('atype'),
+                    'species' => $this->getInput('species'),
+                    'gender' => $this->getInput('gender'),
+                    'perpage' => 72,
+                    'rating_general' => ($this->getInput('rating_general') === true ? 'on' : 0),
+                    'rating_mature' => ($this->getInput('rating_mature') === true ? 'on' : 0),
+                    'rating_adult' => ($this->getInput('rating_adult') === true ? 'on' : 0),
                 ];
                 $html = $this->postFASimpleHTMLDOM($data);
                 $limit = (is_int($this->getInput('limit-browse')) ? $this->getInput('limit-browse') : 10);
@@ -827,14 +824,14 @@ class FurAffinityBridge extends BridgeAbstract
     private function postFASimpleHTMLDOM(array $data)
     {
         $opts = [
-                CURLOPT_CUSTOMREQUEST => 'POST',
-                CURLOPT_POSTFIELDS => http_build_query($data),
-            ];
+            CURLOPT_CUSTOMREQUEST => 'POST',
+            CURLOPT_POSTFIELDS => http_build_query($data),
+        ];
         $header = [
-                'Host: ' . parse_url(self::URI, PHP_URL_HOST),
-                'Content-Type: application/x-www-form-urlencoded',
-                'Cookie: ' . $this->FA_AUTH_COOKIE,
-            ];
+            'Host: ' . parse_url(self::URI, PHP_URL_HOST),
+            'Content-Type: application/x-www-form-urlencoded',
+            'Cookie: ' . $this->FA_AUTH_COOKIE,
+        ];
 
         $html = getSimpleHTMLDOM($this->getURI(), $header, $opts);
         $html = defaultLinkTo($html, $this->getURI());
@@ -845,8 +842,8 @@ class FurAffinityBridge extends BridgeAbstract
     private function getFASimpleHTMLDOM($url, bool $cache = false)
     {
         $header = [
-                'Cookie: ' . $this->FA_AUTH_COOKIE,
-            ];
+            'Cookie: ' . $this->FA_AUTH_COOKIE,
+        ];
 
         if ($cache) {
             $html = getSimpleHTMLDOMCached($url, 86400, $header); // 24 hours

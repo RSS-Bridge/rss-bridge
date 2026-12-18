@@ -12,7 +12,9 @@ class LeBonCoinBridge extends BridgeAbstract
 
     const PARAMETERS = [
         [
-            'keywords' => ['name' => 'Mots-Clés'],
+            'keywords' => [
+                'name' => 'Mots-Clés',
+            ],
             'region' => [
                 'name' => 'Région',
                 'type' => 'list',

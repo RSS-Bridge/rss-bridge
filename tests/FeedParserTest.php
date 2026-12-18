@@ -173,7 +173,9 @@ final class FeedParserTest extends TestCase
 
         $this->assertSame(['https://example.com/1.mp3'], $feed['items'][0]['enclosures']);
 
-        $this->assertSame(['duration' => '30:05'], $feed['items'][0]['itunes']);
+        $this->assertSame([
+            'duration' => '30:05',
+        ], $feed['items'][0]['itunes']);
     }
 
     public function testYoutubeMediaModule(): void

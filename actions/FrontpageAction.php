@@ -123,9 +123,9 @@ final readonly class FrontpageAction implements ActionInterface
         }
 
         $card .= html_tag('label', 'Show less', [
-                'class' => 'showless',
-                'for'   => "showmore-{$bridgeClassName}",
-            ]) . "\n";
+            'class' => 'showless',
+            'for'   => "showmore-{$bridgeClassName}",
+        ]) . "\n";
 
         if (Configuration::getConfig('admin', 'donations') && $bridge->getDonationURI()) {
             $card .= sprintf(
@@ -134,7 +134,9 @@ final readonly class FrontpageAction implements ActionInterface
                 $bridge->getDonationURI()
             );
         } else {
-            $card .= html_tag('p', $bridge->getMaintainer(), ['class' => 'maintainer']) . "\n";
+            $card .= html_tag('p', $bridge->getMaintainer(), [
+                'class' => 'maintainer',
+            ]) . "\n";
         }
         $card .= "</section>\n\n";
 
@@ -156,18 +158,18 @@ final readonly class FrontpageAction implements ActionInterface
 
         if (Configuration::getConfig('authentication', 'token') && $token) {
             $form .= html_input([
-                    'type'  => 'hidden',
-                    'name'  => 'token',
-                    'value' => $token,
-                ]) . "\n";
+                'type'  => 'hidden',
+                'name'  => 'token',
+                'value' => $token,
+            ]) . "\n";
         }
 
         if (!empty($contextName)) {
             $form .= html_input([
-                    'type'  => 'hidden',
-                    'name'  => 'context',
-                    'value' => $contextName,
-                ]) . "\n";
+                'type'  => 'hidden',
+                'name'  => 'context',
+                'value' => $contextName,
+            ]) . "\n";
         }
 
         $form .= '<div class="parameters">' . "\n";
@@ -179,7 +181,9 @@ final readonly class FrontpageAction implements ActionInterface
 
             $idArg = 'arg-' . urlencode($bridgeClassName) . '-' . urlencode($contextName) . '-' . urlencode($id);
 
-            $form .= html_tag('label', $parameter['name'], ['for' => $idArg]) . "\n";
+            $form .= html_tag('label', $parameter['name'], [
+                'for' => $idArg,
+            ]) . "\n";
 
             if (
                 !isset($parameter['type'])
@@ -216,18 +220,20 @@ final readonly class FrontpageAction implements ActionInterface
             if ($params !== []) {
                 $form .= html_tag('i', 'i', $params) . "\n";
             } else {
-                $form .= html_tag('i', ' ', ['class' => 'no-info']) . "\n";
+                $form .= html_tag('i', ' ', [
+                    'class' => 'no-info',
+                ]) . "\n";
             }
         }
 
         $form .= "</div>\n\n";
 
         $form .= html_tag('button', 'Generate feed', [
-                'type'          => 'submit',
-                'name'          => 'format',
-                'value'         => 'Html',
-                'formtarget'    => '_blank',
-            ]) . "\n";
+            'type'          => 'submit',
+            'name'          => 'format',
+            'value'         => 'Html',
+            'formtarget'    => '_blank',
+        ]) . "\n";
 
         return $form . "</form>\n\n";
     }

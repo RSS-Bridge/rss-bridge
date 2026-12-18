@@ -159,6 +159,9 @@ class YGGTorrentBridge extends BridgeAbstract
         $page = defaultLinkTo(getSimpleHTMLDOMCached($url), self::URI);
         $author = $page->find('.informations tr', 5)->find('td', 1)->plaintext;
         $content = $page->find('.default', 1);
-        return ['author' => $author, 'content' => $content];
+        return [
+            'author' => $author,
+            'content' => $content,
+        ];
     }
 }

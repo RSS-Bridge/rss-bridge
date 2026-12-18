@@ -27,15 +27,42 @@ class FeedMergeBridge extends FeedExpander
                 'required' => true,
                 'exampleValue' => 'https://lorem-rss.herokuapp.com/feed?unit=day',
             ],
-            'feed_2' => ['name' => 'Feed url', 'type' => 'text'],
-            'feed_3' => ['name' => 'Feed url', 'type' => 'text'],
-            'feed_4' => ['name' => 'Feed url', 'type' => 'text'],
-            'feed_5' => ['name' => 'Feed url', 'type' => 'text'],
-            'feed_6' => ['name' => 'Feed url', 'type' => 'text'],
-            'feed_7' => ['name' => 'Feed url', 'type' => 'text'],
-            'feed_8' => ['name' => 'Feed url', 'type' => 'text'],
-            'feed_9' => ['name' => 'Feed url', 'type' => 'text'],
-            'feed_10' => ['name' => 'Feed url', 'type' => 'text'],
+            'feed_2' => [
+                'name' => 'Feed url',
+                'type' => 'text',
+            ],
+            'feed_3' => [
+                'name' => 'Feed url',
+                'type' => 'text',
+            ],
+            'feed_4' => [
+                'name' => 'Feed url',
+                'type' => 'text',
+            ],
+            'feed_5' => [
+                'name' => 'Feed url',
+                'type' => 'text',
+            ],
+            'feed_6' => [
+                'name' => 'Feed url',
+                'type' => 'text',
+            ],
+            'feed_7' => [
+                'name' => 'Feed url',
+                'type' => 'text',
+            ],
+            'feed_8' => [
+                'name' => 'Feed url',
+                'type' => 'text',
+            ],
+            'feed_9' => [
+                'name' => 'Feed url',
+                'type' => 'text',
+            ],
+            'feed_10' => [
+                'name' => 'Feed url',
+                'type' => 'text',
+            ],
             'limit' => self::LIMIT,
 
             'dedup_exclude_host' => [

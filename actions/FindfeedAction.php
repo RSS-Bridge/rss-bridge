@@ -63,18 +63,24 @@ class FindfeedAction implements ActionInterface
                 'bridgeParams' => $bridgeParams,
                 'bridgeData' => $bridgeData,
                 'bridgeMeta' => [
-                        'name' => $bridge::NAME,
-                        'description' => $bridge::DESCRIPTION,
-                        'parameters' => $bridge::PARAMETERS,
-                        'icon' => $bridge->getIcon(),
-                    ],
+                    'name' => $bridge::NAME,
+                    'description' => $bridge::DESCRIPTION,
+                    'parameters' => $bridge::PARAMETERS,
+                    'icon' => $bridge->getIcon(),
+                ],
             ];
             $results[] = $content;
         }
         if ($results === []) {
-            return new Response(Json::encode(['message' => 'No bridge found for given url']), 404, ['content-type' => 'application/json']);
+            return new Response(Json::encode([
+                'message' => 'No bridge found for given url',
+            ]), 404, [
+                'content-type' => 'application/json',
+            ]);
         }
-        return new Response(Json::encode($results), 200, ['content-type' => 'application/json']);
+        return new Response(Json::encode($results), 200, [
+            'content-type' => 'application/json',
+        ]);
     }
 
     // Get parameter name in the actual context, or in the global parameter

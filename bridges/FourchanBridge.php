@@ -11,7 +11,7 @@ class FourchanBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 300; // 5min
     const DESCRIPTION = 'Returns posts from the specified thread';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'c' => [
             'name' => 'Thread category',
             'required' => true,

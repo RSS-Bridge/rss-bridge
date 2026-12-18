@@ -16,36 +16,21 @@ class GolemBridge extends FeedExpander
             'name' => 'Category',
             'type' => 'list',
             'values' => [
-                'Alle News'
-                => 'https://rss.golem.de/rss.php?feed=ATOM1.0',
-                'Audio/Video'
-                => 'https://rss.golem.de/rss.php?ms=audio-video&feed=ATOM1.0',
-                'Auto'
-                => 'https://rss.golem.de/rss.php?ms=auto&feed=ATOM1.0',
-                'Foto'
-                => 'https://rss.golem.de/rss.php?ms=foto&feed=ATOM1.0',
-                'Games'
-                => 'https://rss.golem.de/rss.php?ms=games&feed=ATOM1.0',
-                'Handy'
-                => 'https://rss.golem.de/rss.php?ms=handy&feed=ATOM1.0',
-                'Internet'
-                => 'https://rss.golem.de/rss.php?ms=internet&feed=ATOM1.0',
-                'Mobil'
-                => 'https://rss.golem.de/rss.php?ms=mobil&feed=ATOM1.0',
-                'Open Source'
-                => 'https://rss.golem.de/rss.php?ms=open-source&feed=ATOM1.0',
-                'Politik/Recht'
-                => 'https://rss.golem.de/rss.php?ms=politik-recht&feed=ATOM1.0',
-                'Security'
-                => 'https://rss.golem.de/rss.php?ms=security&feed=ATOM1.0',
-                'Desktop-Applikationen'
-                => 'https://rss.golem.de/rss.php?ms=desktop-applikationen&feed=ATOM1.0',
-                'Software-Entwicklung'
-                => 'https://rss.golem.de/rss.php?ms=softwareentwicklung&feed=ATOM1.0',
-                'Wirtschaft'
-                => 'https://rss.golem.de/rss.php?ms=wirtschaft&feed=ATOM1.0',
-                'Wissenschaft'
-                => 'https://rss.golem.de/rss.php?ms=wissenschaft&feed=ATOM1.0',
+                'Alle News' => 'https://rss.golem.de/rss.php?feed=ATOM1.0',
+                'Audio/Video' => 'https://rss.golem.de/rss.php?ms=audio-video&feed=ATOM1.0',
+                'Auto' => 'https://rss.golem.de/rss.php?ms=auto&feed=ATOM1.0',
+                'Foto' => 'https://rss.golem.de/rss.php?ms=foto&feed=ATOM1.0',
+                'Games' => 'https://rss.golem.de/rss.php?ms=games&feed=ATOM1.0',
+                'Handy' => 'https://rss.golem.de/rss.php?ms=handy&feed=ATOM1.0',
+                'Internet' => 'https://rss.golem.de/rss.php?ms=internet&feed=ATOM1.0',
+                'Mobil' => 'https://rss.golem.de/rss.php?ms=mobil&feed=ATOM1.0',
+                'Open Source' => 'https://rss.golem.de/rss.php?ms=open-source&feed=ATOM1.0',
+                'Politik/Recht' => 'https://rss.golem.de/rss.php?ms=politik-recht&feed=ATOM1.0',
+                'Security' => 'https://rss.golem.de/rss.php?ms=security&feed=ATOM1.0',
+                'Desktop-Applikationen' => 'https://rss.golem.de/rss.php?ms=desktop-applikationen&feed=ATOM1.0',
+                'Software-Entwicklung' => 'https://rss.golem.de/rss.php?ms=softwareentwicklung&feed=ATOM1.0',
+                'Wirtschaft' => 'https://rss.golem.de/rss.php?ms=wirtschaft&feed=ATOM1.0',
+                'Wissenschaft' => 'https://rss.golem.de/rss.php?ms=wissenschaft&feed=ATOM1.0',
             ],
         ],
         'limit' => [

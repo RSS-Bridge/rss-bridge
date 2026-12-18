@@ -16,8 +16,7 @@ class CaschyBridge extends FeedExpander
             'name' => 'Category',
             'type' => 'list',
             'values' => [
-                'Alle News'
-                => 'https://stadt-bremerhaven.de/feed/',
+                'Alle News' => 'https://stadt-bremerhaven.de/feed/',
             ],
         ],
         'limit' => [

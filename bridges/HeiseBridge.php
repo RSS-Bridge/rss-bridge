@@ -17,69 +17,41 @@ class HeiseBridge extends FeedExpander
             'type' => 'list',
             'values' => [
                 // source: https://www.heise.de/news-extern/news.html
-                'heise online News'
-                => 'https://www.heise.de/rss/heise-atom.xml',
-                'heise online IT'
-                => 'https://www.heise.de/rss/heise-Rubrik-IT-atom.xml',
-                'heise online Wissen'
-                => 'https://www.heise.de/rss/heise-Rubrik-Wissen-atom.xml',
-                'heise online Mobiles'
-                => 'https://www.heise.de/rss/heise-Rubrik-Mobiles-atom.xml',
-                'heise online Entertainment'
-                => 'https://www.heise.de/rss/heise-Rubrik-Entertainment-atom.xml',
-                'heise online Netzpolitik'
-                => 'https://www.heise.de/rss/heise-Rubrik-Netzpolitik-atom.xml',
-                'heise online Wirtschaft'
-                => 'https://www.heise.de/rss/heise-Rubrik-Wirtschaft-atom.xml',
-                'heise online Journal'
-                => 'https://www.heise.de/rss/heise-Rubrik-Journal-atom.xml',
+                'heise online News' => 'https://www.heise.de/rss/heise-atom.xml',
+                'heise online IT' => 'https://www.heise.de/rss/heise-Rubrik-IT-atom.xml',
+                'heise online Wissen' => 'https://www.heise.de/rss/heise-Rubrik-Wissen-atom.xml',
+                'heise online Mobiles' => 'https://www.heise.de/rss/heise-Rubrik-Mobiles-atom.xml',
+                'heise online Entertainment' => 'https://www.heise.de/rss/heise-Rubrik-Entertainment-atom.xml',
+                'heise online Netzpolitik' => 'https://www.heise.de/rss/heise-Rubrik-Netzpolitik-atom.xml',
+                'heise online Wirtschaft' => 'https://www.heise.de/rss/heise-Rubrik-Wirtschaft-atom.xml',
+                'heise online Journal' => 'https://www.heise.de/rss/heise-Rubrik-Journal-atom.xml',
                 // → https://www.heise.de/thema
-                'heise online > Thema > Open Source'
-                => 'https://www.heise.de/thema/Open-Source.xml',
-                'heise online > Thema > Raumfahrt'
-                => 'https://www.heise.de/thema/Raumfahrt.xml',
-                'heise online Top-News'
-                => 'https://www.heise.de/rss/heise-top-atom.xml',
+                'heise online > Thema > Open Source' => 'https://www.heise.de/thema/Open-Source.xml',
+                'heise online > Thema > Raumfahrt' => 'https://www.heise.de/thema/Raumfahrt.xml',
+                'heise online Top-News' => 'https://www.heise.de/rss/heise-top-atom.xml',
                 // 'iMonitor – Internet-Störungen'
                 // => 'https://www.heise.de/netze/netzwerk-tools/imonitor-internet-stoerungen/feed/aktuelle-meldungen/',
                 // 'heise tipps+tricks 🦄💻📱'
                 // => 'https://www.heise.de/rss/tipps-und-tricks-atom.xml',
-                'Alle Inhalte von heise+'
-                => 'https://www.heise.de/rss/heiseplus-atom.xml',
-                'heise Autos News'
-                => 'https://www.heise.de/autos/feed.xml',
-                'heise Developer - Neueste Meldungen'
-                => 'https://www.heise.de/developer/feed.xml',
-                'Der Dotnet-Doktor'
-                => 'https://www.heise.de/thema/Der-Dotnet-Doktor.xml',
-                'the next big thing'
-                => 'https://www.heise.de/thema/the-next-big-thing.xml',
-                'Continuous Architecture'
-                => 'https://www.heise.de/thema/Continuous-Architecture.xml',
-                'Der Pragmatische Architekt'
-                => 'https://www.heise.de/thema/Der-Pragmatische-Architekt.xml',
-                'Modernes C++'
-                => 'https://www.heise.de/thema/Modernes-Cplusplus.xml',
-                '"Ich roll\' dann mal aus"'
-                => 'https://www.heise.de/thema/Ich-roll-dann-mal-aus.xml',
-                'Neuigkeiten von der Insel'
-                => 'https://www.heise.de/thema/Neuigkeiten-von-der-Insel.xml',
-                'heise Foto'
-                => 'https://www.heise.de/foto/feed.xml',
+                'Alle Inhalte von heise+' => 'https://www.heise.de/rss/heiseplus-atom.xml',
+                'heise Autos News' => 'https://www.heise.de/autos/feed.xml',
+                'heise Developer - Neueste Meldungen' => 'https://www.heise.de/developer/feed.xml',
+                'Der Dotnet-Doktor' => 'https://www.heise.de/thema/Der-Dotnet-Doktor.xml',
+                'the next big thing' => 'https://www.heise.de/thema/the-next-big-thing.xml',
+                'Continuous Architecture' => 'https://www.heise.de/thema/Continuous-Architecture.xml',
+                'Der Pragmatische Architekt' => 'https://www.heise.de/thema/Der-Pragmatische-Architekt.xml',
+                'Modernes C++' => 'https://www.heise.de/thema/Modernes-Cplusplus.xml',
+                '"Ich roll\' dann mal aus"' => 'https://www.heise.de/thema/Ich-roll-dann-mal-aus.xml',
+                'Neuigkeiten von der Insel' => 'https://www.heise.de/thema/Neuigkeiten-von-der-Insel.xml',
+                'heise Foto' => 'https://www.heise.de/foto/feed.xml',
                 // 'Top-Programme bei heise Download'
                 // => 'https://www.heise.de/download/feed/top',
-                'heise Security'
-                => 'https://www.heise.de/security/feed.xml',
-                'Security-Alert Meldungen'
-                => 'https://www.heise.de/security/Alerts/feed.xml',
-                "c't-Themen"
-                => 'https://www.heise.de/ct/feed.xml',
-                'Make - Neueste Meldungen'
-                => 'https://www.heise.de/make/feed.xml',
-                'iX News'
-                => 'https://www.heise.de/ix/feed.xml',
-                'Mac & i'
-                => 'https://www.heise.de/mac-and-i/feed.xml',
+                'heise Security' => 'https://www.heise.de/security/feed.xml',
+                'Security-Alert Meldungen' => 'https://www.heise.de/security/Alerts/feed.xml',
+                "c't-Themen" => 'https://www.heise.de/ct/feed.xml',
+                'Make - Neueste Meldungen' => 'https://www.heise.de/make/feed.xml',
+                'iX News' => 'https://www.heise.de/ix/feed.xml',
+                'Mac & i' => 'https://www.heise.de/mac-and-i/feed.xml',
                 // 'Telepolis'
                 // => 'https://www.heise.de/tp/news-atom.xml',
                 // 'Aktuelle News von TechStage'

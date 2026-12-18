@@ -10,14 +10,31 @@ final class CacheTest extends TestCase
 {
     public function testConfig(): void
     {
-        $sut = new \FileCache(new \NullLogger(), ['path' => '/tmp/']);
-        $this->assertSame(['path' => '/tmp/', 'enable_purge' => true], $sut->getConfig());
+        $sut = new \FileCache(new \NullLogger(), [
+            'path' => '/tmp/',
+        ]);
+        $this->assertSame([
+            'path' => '/tmp/',
+            'enable_purge' => true,
+        ], $sut->getConfig());
 
-        $sut = new \FileCache(new \NullLogger(), ['path' => '/', 'enable_purge' => false]);
-        $this->assertSame(['path' => '/', 'enable_purge' => false], $sut->getConfig());
+        $sut = new \FileCache(new \NullLogger(), [
+            'path' => '/',
+            'enable_purge' => false,
+        ]);
+        $this->assertSame([
+            'path' => '/',
+            'enable_purge' => false,
+        ], $sut->getConfig());
 
-        $sut = new \FileCache(new \NullLogger(), ['path' => '/tmp', 'enable_purge' => true]);
-        $this->assertSame(['path' => '/tmp/', 'enable_purge' => true], $sut->getConfig());
+        $sut = new \FileCache(new \NullLogger(), [
+            'path' => '/tmp',
+            'enable_purge' => true,
+        ]);
+        $this->assertSame([
+            'path' => '/tmp/',
+            'enable_purge' => true,
+        ], $sut->getConfig());
     }
 
     public function testFileCache(): void

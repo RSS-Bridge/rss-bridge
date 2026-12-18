@@ -17,56 +17,31 @@ class DeutscheWelleBridge extends FeedExpander
             'name' => 'feed',
             'type' => 'list',
             'values' => [
-                'All Top Stories and News Updates'
-                => 'http://rss.dw.com/atom/rss-en-all',
-                'Top Stories'
-                => 'http://rss.dw.com/atom/rss-en-top',
-                'Germany'
-                => 'http://rss.dw.com/atom/rss-en-ger',
-                'World'
-                => 'http://rss.dw.com/atom/rss-en-world',
-                'Europe'
-                => 'http://rss.dw.com/atom/rss-en-eu',
-                'Business'
-                => 'http://rss.dw.com/atom/rss-en-bus',
-                'Science'
-                => 'http://rss.dw.com/atom/rss_en_science',
-                'Environment'
-                => 'http://rss.dw.com/atom/rss_en_environment',
-                'Culture & Lifestyle'
-                => 'http://rss.dw.com/atom/rss-en-cul',
-                'Sports'
-                => 'http://rss.dw.de/atom/rss-en-sports',
-                'Visit Germany'
-                => 'http://rss.dw.com/atom/rss-en-visitgermany',
-                'Asia'
-                => 'http://rss.dw.com/atom/rss-en-asia',
-                'Deutsche Welle Gesamt'
-                => 'http://rss.dw.com/atom/rss-de-all',
-                'Themen des Tages'
-                => 'http://rss.dw.com/atom/rss-de-top',
-                'Nachrichten'
-                => 'http://rss.dw.com/atom/rss-de-news',
-                'Wissenschaft'
-                => 'http://rss.dw.com/atom/rss-de-wissenschaft',
-                'Sport'
-                => 'http://rss.dw.com/atom/rss-de-sport',
-                'Deutschland entdecken'
-                => 'http://rss.dw.com/atom/rss-de-deutschlandentdecken',
-                'Presse'
-                => 'http://rss.dw.com/atom/presse',
-                'Politik'
-                => 'http://rss.dw.com/atom/rss_de_politik',
-                'Wirtschaft'
-                => 'http://rss.dw.com/atom/rss-de-eco',
-                'Kultur & Leben'
-                => 'http://rss.dw.com/atom/rss-de-cul',
-                'Kultur & Leben: Buch'
-                => 'http://rss.dw.com/atom/rss-de-cul-buch',
-                'Kultur & Leben: Film'
-                => 'http://rss.dw.com/atom/rss-de-cul-film',
-                'Kultur & Leben: Musik'
-                => 'http://rss.dw.com/atom/rss-de-cul-musik',
+                'All Top Stories and News Updates' => 'http://rss.dw.com/atom/rss-en-all',
+                'Top Stories' => 'http://rss.dw.com/atom/rss-en-top',
+                'Germany' => 'http://rss.dw.com/atom/rss-en-ger',
+                'World' => 'http://rss.dw.com/atom/rss-en-world',
+                'Europe' => 'http://rss.dw.com/atom/rss-en-eu',
+                'Business' => 'http://rss.dw.com/atom/rss-en-bus',
+                'Science' => 'http://rss.dw.com/atom/rss_en_science',
+                'Environment' => 'http://rss.dw.com/atom/rss_en_environment',
+                'Culture & Lifestyle' => 'http://rss.dw.com/atom/rss-en-cul',
+                'Sports' => 'http://rss.dw.de/atom/rss-en-sports',
+                'Visit Germany' => 'http://rss.dw.com/atom/rss-en-visitgermany',
+                'Asia' => 'http://rss.dw.com/atom/rss-en-asia',
+                'Deutsche Welle Gesamt' => 'http://rss.dw.com/atom/rss-de-all',
+                'Themen des Tages' => 'http://rss.dw.com/atom/rss-de-top',
+                'Nachrichten' => 'http://rss.dw.com/atom/rss-de-news',
+                'Wissenschaft' => 'http://rss.dw.com/atom/rss-de-wissenschaft',
+                'Sport' => 'http://rss.dw.com/atom/rss-de-sport',
+                'Deutschland entdecken' => 'http://rss.dw.com/atom/rss-de-deutschlandentdecken',
+                'Presse' => 'http://rss.dw.com/atom/presse',
+                'Politik' => 'http://rss.dw.com/atom/rss_de_politik',
+                'Wirtschaft' => 'http://rss.dw.com/atom/rss-de-eco',
+                'Kultur & Leben' => 'http://rss.dw.com/atom/rss-de-cul',
+                'Kultur & Leben: Buch' => 'http://rss.dw.com/atom/rss-de-cul-buch',
+                'Kultur & Leben: Film' => 'http://rss.dw.com/atom/rss-de-cul-film',
+                'Kultur & Leben: Musik' => 'http://rss.dw.com/atom/rss-de-cul-musik',
             ],
         ],
     ]];

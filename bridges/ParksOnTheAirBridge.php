@@ -16,7 +16,9 @@ class ParksOnTheAirBridge extends BridgeAbstract
     public function collectData(): void
     {
         $header = ['Content-type:application/json'];
-        $opts = [CURLOPT_HTTPGET => 1];
+        $opts = [
+            CURLOPT_HTTPGET => 1,
+        ];
         $json = getContents(self::API_URI, $header, $opts);
 
         $spots = json_decode($json, true);

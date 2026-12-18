@@ -11,7 +11,9 @@ final class ParameterValidatorTest extends TestCase
     public function test1(): void
     {
         $sut = new \ParameterValidator();
-        $input = ['user' => 'joe'];
+        $input = [
+            'user' => 'joe',
+        ];
         $parameters = [
             [
                 'user' => [
@@ -26,7 +28,9 @@ final class ParameterValidatorTest extends TestCase
     public function test2(): void
     {
         $sut = new \ParameterValidator();
-        $input = ['username' => 'joe'];
+        $input = [
+            'username' => 'joe',
+        ];
         $parameters = [
             [
                 'user' => [

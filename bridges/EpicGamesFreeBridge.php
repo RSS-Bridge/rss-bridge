@@ -10,7 +10,7 @@ class EpicGamesFreeBridge extends BridgeAbstract
 
     const DESCRIPTION = 'Returns the latest free games from Epic Games';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'locale' => [
             'name' => 'Language',
             'type' => 'list',

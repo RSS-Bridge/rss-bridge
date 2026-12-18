@@ -11,7 +11,7 @@ class GiphyBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 60 * 60 * 8; // 8h
     const DESCRIPTION = 'Bridge for giphy.com';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         's' => [
             'name' => 'search tag',
             'exampleValue' => 'bird',

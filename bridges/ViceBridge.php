@@ -12,7 +12,7 @@ class ViceBridge extends FeedExpander
 
     const DESCRIPTION = 'RSS feed for vice publications like Vice News, Munchies, Motherboard, etc.';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'feed' => [
             'name' => 'Feed',
             'type' => 'list',

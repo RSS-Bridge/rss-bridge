@@ -10,7 +10,7 @@ class LaCentraleBridge extends BridgeAbstract
 
     const DESCRIPTION = 'Returns most recent vehicules ads from LaCentrale';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'type' => [
             'name' => 'Type de véhicule',
             'type' => 'list',

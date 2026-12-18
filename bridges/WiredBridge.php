@@ -10,7 +10,7 @@ class WiredBridge extends FeedExpander
 
     const DESCRIPTION = 'Returns the newest articles from WIRED';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'feed' => [
             'name' => 'Feed',
             'type' => 'list',
@@ -90,13 +90,13 @@ class WiredBridge extends FeedExpander
 
         foreach (
             [
-            '<div class="content-header',
-            '<div class="mid-banner-wrap',
-            '<div class="related',
-            '<div class="social-icons',
-            '<div class="recirc-most-popular',
-            '<div class="grid--item article-related-video',
-            '<div class="row full-bleed-ad',
+                '<div class="content-header',
+                '<div class="mid-banner-wrap',
+                '<div class="related',
+                '<div class="social-icons',
+                '<div class="recirc-most-popular',
+                '<div class="grid--item article-related-video',
+                '<div class="row full-bleed-ad',
             ] as $div_start
         ) {
             $content = stripRecursiveHTMLSection($content, 'div', $div_start);

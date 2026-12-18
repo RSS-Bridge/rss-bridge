@@ -149,7 +149,9 @@ class DobinDomBridge extends BridgeAbstract
 
     private function fetchBroadcastText(string $token, int $scheduleId): ?string
     {
-        $url = self::API_BASE . '/kinescope/cabinet-text/' . $scheduleId . '/state/?' . http_build_query(['format' => 'json']);
+        $url = self::API_BASE . '/kinescope/cabinet-text/' . $scheduleId . '/state/?' . http_build_query([
+            'format' => 'json',
+        ]);
         $response = getContents($url, $this->authHeaders($token));
         $data = Json::decode($response);
 

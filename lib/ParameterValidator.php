@@ -44,12 +44,18 @@ class ParameterValidator
                     && isset($contextParameters[$name]['required'])
                     && $contextParameters[$name]['required']
                 ) {
-                    $errors[] = ['name' => $name, 'reason' => 'Parameter is invalid!'];
+                    $errors[] = [
+                        'name' => $name,
+                        'reason' => 'Parameter is invalid!',
+                    ];
                 }
             }
 
             if (!$registered) {
-                $errors[] = ['name' => $name, 'reason' => 'Parameter is not registered!'];
+                $errors[] = [
+                    'name' => $name,
+                    'reason' => 'Parameter is not registered!',
+                ];
             }
         }
 
@@ -127,7 +133,11 @@ class ParameterValidator
             // No filtering taking place
             $filteredValue = filter_var($value);
         } else {
-            $filteredValue = filter_var($value, FILTER_VALIDATE_REGEXP, ['options' => ['regexp' => '/^' . $pattern . '$/']]);
+            $filteredValue = filter_var($value, FILTER_VALIDATE_REGEXP, [
+                'options' => [
+                    'regexp' => '/^' . $pattern . '$/',
+                ],
+            ]);
         }
         if ($filteredValue === false) {
             return null;

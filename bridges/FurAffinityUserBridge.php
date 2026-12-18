@@ -34,7 +34,9 @@ class FurAffinityUserBridge extends BridgeAbstract
 
     public function collectData(): void
     {
-        $opt = [CURLOPT_COOKIE => 'b=' . $this->getInput('bCookie') . '; a=' . $this->getInput('aCookie')];
+        $opt = [
+            CURLOPT_COOKIE => 'b=' . $this->getInput('bCookie') . '; a=' . $this->getInput('aCookie'),
+        ];
 
         $url = self::URI . '/gallery/' . $this->getInput('searchUsername');
 

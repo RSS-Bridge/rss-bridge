@@ -13,9 +13,13 @@ $container = require __DIR__ . '/lib/dependencies.php';
 $logger = $container['logger'];
 
 set_exception_handler(function (\Throwable $e) use ($logger): void {
-    $response = new Response(render(__DIR__ . '/templates/exception.html.php', ['e' => $e]), 500);
+    $response = new Response(render(__DIR__ . '/templates/exception.html.php', [
+        'e' => $e,
+    ]), 500);
     $response->send();
-    $logger->error('Uncaught Exception', ['e' => $e]);
+    $logger->error('Uncaught Exception', [
+        'e' => $e,
+    ]);
 });
 
 set_error_handler(function ($code, $message, $file, $line) use ($logger) {

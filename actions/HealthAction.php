@@ -10,6 +10,8 @@ class HealthAction implements ActionInterface
             'code' => 200,
             'message' => 'all is good',
         ];
-        return new Response(Json::encode($response), 200, ['content-type' => 'application/json']);
+        return new Response(Json::encode($response), 200, [
+            'content-type' => 'application/json',
+        ]);
     }
 }

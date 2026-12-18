@@ -10,7 +10,7 @@ class WorldOfTanksBridge extends FeedExpander
 
     const DESCRIPTION = 'News about the tank slaughter game.';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'lang' => [
             'name' => 'Langue',
             'type' => 'list',

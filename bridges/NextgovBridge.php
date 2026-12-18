@@ -10,7 +10,7 @@ class NextgovBridge extends FeedExpander
 
     const DESCRIPTION = 'USA Federal technology news, best practices, and web 2.0 tools.';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'category' => [
             'name' => 'Category',
             'type' => 'list',

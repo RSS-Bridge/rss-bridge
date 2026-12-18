@@ -40,7 +40,12 @@ class JourTempoBridge extends BridgeAbstract
         $json = getContents(self::API . $signal . '.json', ['Accept: application/json']);
         $data = Json::decode($json);
 
-        foreach (['aujourdhui' => "Aujourd'hui", 'demain' => 'Demain'] as $key => $label) {
+        foreach (
+            [
+                'aujourdhui' => "Aujourd'hui",
+                'demain' => 'Demain',
+            ] as $key => $label
+        ) {
             $day = $data[$key] ?? null;
             if (!is_array($day) || !isset($day['date'], $day['code'])) {
                 continue;

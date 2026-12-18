@@ -13,31 +13,31 @@ class FlashbackBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 10800; // 3h
 
     const PARAMETERS = [
-    'Category' => [
-    'c' => [
+        'Category' => [
+            'c' => [
                 'name' => 'Category number',
                 'type' => 'number',
                 'exampleValue' => '249',
                 'required' => true,
-                ],
-    ],
-    'Tag' => [
-    'a' => [
+            ],
+        ],
+        'Tag' => [
+            'a' => [
                 'name' => 'Tag',
                 'type' => 'text',
                 'exampleValue' => 'stockholm',
                 'required' => true,
-                ],
-    ],
-    'Thread' => [
-    't' => [
+            ],
+        ],
+        'Thread' => [
+            't' => [
                 'name' => 'Thread number',
                 'type' => 'number',
                 'exampleValue' => '1420554',
                 'required' => true,
-                ],
-    ],
-    /*'User' => array(
+            ],
+        ],
+        /*'User' => array(
     'u' => array(
                 'name' => 'User number',
                 'type' => 'text',
@@ -45,14 +45,14 @@ class FlashbackBridge extends BridgeAbstract
                 'required' => true
                 )
     ),*/
-    'Search string' => [
-    's' => [
+        'Search string' => [
+            's' => [
                 'name' => 'Words',
                 'type' => 'text',
                 'exampleValue' => 'sök',
                 'required' => true,
-                ],
-    'type' => [
+            ],
+            'type' => [
                 'name' => 'Type of search',
                 'type' => 'list',
                 'defaultValue' => 'Posts',
@@ -60,8 +60,8 @@ class FlashbackBridge extends BridgeAbstract
                     'Posts' => 'posts',
                     'Subjects' => 'subjects',
                 ],
-    ],
-    ],
+            ],
+        ],
     ];
 
     public function getName(): string

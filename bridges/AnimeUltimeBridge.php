@@ -11,15 +11,15 @@ class AnimeUltimeBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 10800; // 3h
     const DESCRIPTION = 'Returns the newest releases posted on Anime-Ultime.';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'type' => [
-        'name' => 'Type',
-        'type' => 'list',
-        'values' => [
-            'Everything' => '',
-            'Anime' => 'A',
-            'Drama' => 'D',
-            'Tokusatsu' => 'T',
+            'name' => 'Type',
+            'type' => 'list',
+            'values' => [
+                'Everything' => '',
+                'Anime' => 'A',
+                'Drama' => 'D',
+                'Tokusatsu' => 'T',
             ],
         ],
     ]];

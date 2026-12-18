@@ -12,7 +12,7 @@ class ViadeoCompanyBridge extends BridgeAbstract
     const DESCRIPTION = 'Returns most recent actus from Company on Viadeo.
  (http://www.viadeo.com/fr/company/<strong style="font-weight:bold;">apple</strong>)';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'c' => [
             'name' => 'Company name',
             'exampleValue' => 'apple',

@@ -14,9 +14,13 @@ class ExceptionMiddleware implements Middleware
         try {
             return $next($request);
         } catch (\Throwable $e) {
-            $this->logger->error('Exception in ExceptionMiddleware', ['e' => $e]);
+            $this->logger->error('Exception in ExceptionMiddleware', [
+                'e' => $e,
+            ]);
 
-            return new Response(render(__DIR__ . '/../templates/exception.html.php', ['e' => $e]), 500);
+            return new Response(render(__DIR__ . '/../templates/exception.html.php', [
+                'e' => $e,
+            ]), 500);
         }
     }
 }

@@ -31,7 +31,7 @@ class DevToBridge extends BridgeAbstract
                 'required' => false,
                 'title' => 'Enable to receive the full article for each item',
             ],
-            ],
+        ],
         self::CONTEXT_BY_USER => [
             'user' => [
                 'name' => 'User',

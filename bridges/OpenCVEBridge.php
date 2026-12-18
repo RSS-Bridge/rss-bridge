@@ -147,7 +147,9 @@ class OpenCVEBridge extends BridgeAbstract
 
         foreach ($queries as $queryName => $query) {
             for ($i = 1; $i <= $this->getInput('pages'); $i++) {
-                $queryPaginated = array_merge($query, ['page' => $i]);
+                $queryPaginated = array_merge($query, [
+                    'page' => $i,
+                ]);
                 $url = $instance . '/api/cve?' . http_build_query($queryPaginated);
 
                 $response = getContents($url, [$authHeader]);
@@ -351,14 +353,44 @@ class OpenCVEBridge extends BridgeAbstract
         }
 
         $readableNames = [
-            'AV' => ['N' => 'Network', 'A' => 'Adjacent', 'L' => 'Local', 'P' => 'Physical'],
-            'AC' => ['L' => 'Low', 'H' => 'High'],
-            'PR' => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
-            'UI' => ['N' => 'None', 'R' => 'Required'],
-            'S'  => ['U' => 'Unchanged', 'C' => 'Changed'],
-            'C'  => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
-            'I'  => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
-            'A'  => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
+            'AV' => [
+                'N' => 'Network',
+                'A' => 'Adjacent',
+                'L' => 'Local',
+                'P' => 'Physical',
+            ],
+            'AC' => [
+                'L' => 'Low',
+                'H' => 'High',
+            ],
+            'PR' => [
+                'N' => 'None',
+                'L' => 'Low',
+                'H' => 'High',
+            ],
+            'UI' => [
+                'N' => 'None',
+                'R' => 'Required',
+            ],
+            'S'  => [
+                'U' => 'Unchanged',
+                'C' => 'Changed',
+            ],
+            'C'  => [
+                'N' => 'None',
+                'L' => 'Low',
+                'H' => 'High',
+            ],
+            'I'  => [
+                'N' => 'None',
+                'L' => 'Low',
+                'H' => 'High',
+            ],
+            'A'  => [
+                'N' => 'None',
+                'L' => 'Low',
+                'H' => 'High',
+            ],
         ];
 
         $data = new stdClass();
@@ -407,21 +439,69 @@ class OpenCVEBridge extends BridgeAbstract
         }
 
         $readableNames = [
-            'AV' => ['L' => 'Local', 'A' => 'Adjacent Network', 'N' => 'Network'],
-            'AC' => ['H' => 'High', 'M' => 'Medium', 'L' => 'Low'],
-            'Au' => ['M' => 'Multiple', 'S' => 'Single', 'N' => 'None'],
-            'C'  => ['N' => 'None', 'P' => 'Partial', 'C' => 'Complete'],
-            'I'  => ['N' => 'None', 'P' => 'Partial', 'C' => 'Complete'],
-            'A'  => ['N' => 'None', 'P' => 'Partial', 'C' => 'Complete'],
+            'AV' => [
+                'L' => 'Local',
+                'A' => 'Adjacent Network',
+                'N' => 'Network',
+            ],
+            'AC' => [
+                'H' => 'High',
+                'M' => 'Medium',
+                'L' => 'Low',
+            ],
+            'Au' => [
+                'M' => 'Multiple',
+                'S' => 'Single',
+                'N' => 'None',
+            ],
+            'C'  => [
+                'N' => 'None',
+                'P' => 'Partial',
+                'C' => 'Complete',
+            ],
+            'I'  => [
+                'N' => 'None',
+                'P' => 'Partial',
+                'C' => 'Complete',
+            ],
+            'A'  => [
+                'N' => 'None',
+                'P' => 'Partial',
+                'C' => 'Complete',
+            ],
         ];
 
         $metricValues = [
-            'AV' => ['L' => 0.395, 'A' => 0.646, 'N' => 1.0],
-            'AC' => ['H' => 0.35, 'M' => 0.61, 'L' => 0.71],
-            'Au' => ['M' => 0.45, 'S' => 0.56, 'N' => 0.704],
-            'C'  => ['N' => 0, 'P' => 0.275, 'C' => 0.660],
-            'I'  => ['N' => 0, 'P' => 0.275, 'C' => 0.660],
-            'A'  => ['N' => 0, 'P' => 0.275, 'C' => 0.660],
+            'AV' => [
+                'L' => 0.395,
+                'A' => 0.646,
+                'N' => 1.0,
+            ],
+            'AC' => [
+                'H' => 0.35,
+                'M' => 0.61,
+                'L' => 0.71,
+            ],
+            'Au' => [
+                'M' => 0.45,
+                'S' => 0.56,
+                'N' => 0.704,
+            ],
+            'C'  => [
+                'N' => 0,
+                'P' => 0.275,
+                'C' => 0.660,
+            ],
+            'I'  => [
+                'N' => 0,
+                'P' => 0.275,
+                'C' => 0.660,
+            ],
+            'A'  => [
+                'N' => 0,
+                'P' => 0.275,
+                'C' => 0.660,
+            ],
         ];
 
         $confImpact = $metricValues['C'][$vectorComponents['C']] ?? 0;
@@ -491,17 +571,60 @@ class OpenCVEBridge extends BridgeAbstract
         }
 
         $readableNames = [
-            'AV' => ['N' => 'Network', 'A' => 'Adjacent', 'L' => 'Local', 'P' => 'Physical'],
-            'AC' => ['L' => 'Low', 'H' => 'High'],
-            'AT' => ['N' => 'None', 'P' => 'Present'],
-            'PR' => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
-            'UI' => ['N' => 'None', 'P' => 'Passive', 'A' => 'Active'],
-            'VC' => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
-            'VI' => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
-            'VA' => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
-            'SC' => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
-            'SI' => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
-            'SA' => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
+            'AV' => [
+                'N' => 'Network',
+                'A' => 'Adjacent',
+                'L' => 'Local',
+                'P' => 'Physical',
+            ],
+            'AC' => [
+                'L' => 'Low',
+                'H' => 'High',
+            ],
+            'AT' => [
+                'N' => 'None',
+                'P' => 'Present',
+            ],
+            'PR' => [
+                'N' => 'None',
+                'L' => 'Low',
+                'H' => 'High',
+            ],
+            'UI' => [
+                'N' => 'None',
+                'P' => 'Passive',
+                'A' => 'Active',
+            ],
+            'VC' => [
+                'N' => 'None',
+                'L' => 'Low',
+                'H' => 'High',
+            ],
+            'VI' => [
+                'N' => 'None',
+                'L' => 'Low',
+                'H' => 'High',
+            ],
+            'VA' => [
+                'N' => 'None',
+                'L' => 'Low',
+                'H' => 'High',
+            ],
+            'SC' => [
+                'N' => 'None',
+                'L' => 'Low',
+                'H' => 'High',
+            ],
+            'SI' => [
+                'N' => 'None',
+                'L' => 'Low',
+                'H' => 'High',
+            ],
+            'SA' => [
+                'N' => 'None',
+                'L' => 'Low',
+                'H' => 'High',
+            ],
         ];
 
         $data = new stdClass();

@@ -299,7 +299,11 @@ class PixivBridge extends BridgeAbstract
         if (array_key_exists('set-cookie', $headers)) {
             foreach ($headers['set-cookie'] as $value) {
                 if (str_starts_with($value, 'PHPSESSID=')) {
-                    parse_str(strtr($value, ['&' => '%26', '+' => '%2B', ';' => '&']), $cookie);
+                    parse_str(strtr($value, [
+                        '&' => '%26',
+                        '+' => '%2B',
+                        ';' => '&',
+                    ]), $cookie);
                     if ($cookie['PHPSESSID'] != $this->getCookie()) {
                         $this->saveCacheValue('cookie', $cookie['PHPSESSID']);
                     }

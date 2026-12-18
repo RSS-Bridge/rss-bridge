@@ -80,10 +80,10 @@ class AlfaBankByBridge extends BridgeAbstract
     {
         $ruMonths = [
             'Января', 'Февраля', 'Марта', 'Апреля', 'Мая', 'Июня',
-            'Июля', 'Августа', 'Сентября', 'Октября', 'Ноября', 'Декабря' ];
+            'Июля', 'Августа', 'Сентября', 'Октября', 'Ноября', 'Декабря'];
         $enMonths = [
             'January', 'February', 'March', 'April', 'May', 'June',
-            'July', 'August', 'September', 'October', 'November', 'December' ];
+            'July', 'August', 'September', 'October', 'November', 'December'];
         return str_replace($ruMonths, $enMonths, $date);
     }
 }

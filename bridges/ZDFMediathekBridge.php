@@ -13,14 +13,14 @@ class ZDFMediathekBridge extends BridgeAbstract
     const MAINTAINER = 'nabakolu';
 
     const PARAMETERS = [
-    [
-      'path' => [
-        'name' => 'ZDF Show URL',
-        'type' => 'text',
-        'required' => true,
-        'exampleValue' => 'https://www.zdf.de/magazine/zdfheute-live-102',
-      ],
-    ],
+        [
+            'path' => [
+                'name' => 'ZDF Show URL',
+                'type' => 'text',
+                'required' => true,
+                'exampleValue' => 'https://www.zdf.de/magazine/zdfheute-live-102',
+            ],
+        ],
     ];
 
     public function collectData(): void

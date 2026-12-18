@@ -39,7 +39,9 @@ class FirefoxReleaseNotesBridge extends BridgeAbstract
         $input = $this->getInput('platform');
         $url = self::URI . ($input ? $input . '/' : '') . 'notes/';
         try {
-            getContents($url, [], [CURLOPT_FOLLOWLOCATION => false]);
+            getContents($url, [], [
+                CURLOPT_FOLLOWLOCATION => false,
+            ]);
             throw new \Exception('Expected a redirect from ' . $url);
         } catch (HttpException $e) {
             $location = $e->response->getHeader('location');

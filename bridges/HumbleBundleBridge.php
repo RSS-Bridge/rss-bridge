@@ -20,8 +20,8 @@ class HumbleBundleBridge extends BridgeAbstract
                 'Books' => 'books',
                 'Games' => 'games',
                 'Software' => 'software',
-                ],
             ],
+        ],
     ]];
 
     public function collectData(): void
@@ -215,7 +215,11 @@ class HumbleBundleBridge extends BridgeAbstract
                     }
                 }
             }
-            return ['content' => $content, 'hasItems' => (bool) $seen, 'timestamp' => $bundle['startDate'] ?? null];
+            return [
+                'content' => $content,
+                'hasItems' => (bool) $seen,
+                'timestamp' => $bundle['startDate'] ?? null,
+            ];
         }
         return [];
     }

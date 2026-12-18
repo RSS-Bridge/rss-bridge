@@ -13,7 +13,7 @@ class GithubSearchBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 600; // 10min
     const DESCRIPTION = 'Returns a specified repositories search (sorted by recently updated)';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         's' => [
             'type' => 'text',
             'required' => true,

@@ -13,15 +13,15 @@ class RaiPlaySoundBridge extends BridgeAbstract
     const MAINTAINER = 'giodi';
 
     const PARAMETERS = [
-    [
-      'path' => [
-        'name' => 'URL',
-        'required' => true,
-        'title' => 'Insert the URL to the page of a show.',
-        'exampleValue' => 'https://www.raiplaysound.it/programmi/ilfalso',
-      ],
-      'limit' => self::LIMIT,
-    ],
+        [
+            'path' => [
+                'name' => 'URL',
+                'required' => true,
+                'title' => 'Insert the URL to the page of a show.',
+                'exampleValue' => 'https://www.raiplaysound.it/programmi/ilfalso',
+            ],
+            'limit' => self::LIMIT,
+        ],
     ];
 
     /**

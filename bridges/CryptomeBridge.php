@@ -11,7 +11,7 @@ class CryptomeBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 21600; // 6h
     const DESCRIPTION = 'Returns the N most recent documents.';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'n' => [
             'name' => 'number of elements',
             'type' => 'number',

@@ -11,14 +11,15 @@ class PirateCommunityBridge extends BridgeAbstract
 
     const MAINTAINER = 'Roliga';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         't' => [
             'name' => 'Topic ID',
             'type' => 'number',
             'exampleValue' => '12651',
             'title' => 'Topic ID from topic URL. If the URL contains t=12 the ID is 12.',
             'required' => true,
-        ]]];
+        ]
+    ]];
 
     private $feedName = '';
 
@@ -38,7 +39,9 @@ class PirateCommunityBridge extends BridgeAbstract
             $parsed_url['path'] === '/forum/viewtopic.php'
             && array_key_exists('t', $parsed_query)
         ) {
-            return ['t' => $parsed_query['t']];
+            return [
+                't' => $parsed_query['t'],
+            ];
         }
 
         return null;

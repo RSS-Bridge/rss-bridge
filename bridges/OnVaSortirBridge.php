@@ -11,7 +11,7 @@ class OnVaSortirBridge extends FeedExpander
     const DESCRIPTION = 'Returns the newest events from OnVaSortir (full text)';
 
     const PARAMETERS = [
-            [
+        [
             'city' => [
                 'name' => 'City',
                 'type' => 'list',
@@ -118,7 +118,7 @@ class OnVaSortirBridge extends FeedExpander
                     'Zurich' => 'zurich',
                 ],
             ],
-            ],
+        ],
     ];
 
     public function collectData(): void

@@ -30,6 +30,6 @@ class SpottschauBridge extends BridgeAbstract
             'enclosures' => [$src],
             'author' => 'Christoph Härringer',
             'uid' => $src,
-            ];
+        ];
     }
 }

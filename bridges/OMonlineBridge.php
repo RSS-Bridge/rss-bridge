@@ -11,48 +11,48 @@ class OMonlineBridge extends BridgeAbstract
     const MAINTAINER = 'jummo4@yahoo.de';
 
     const PARAMETERS = [
-    [
-        'ort' => [
-            'name' => 'Ort',
-            'type' => 'list',
-            'title' => 'Ort auswählen',
-            'values' => [
-                'Alle Orte' => [
-                    'Alle Orte' => null,
-                ],
-                'Gebiet Cloppenburg' => [
-                    'Barßel' => 'landkreis-cloppenburg/barssel',
-                    'Cappeln' => 'landkreis-cloppenburg/cappeln',
-                    'Emstek' => 'landkreis-cloppenburg/emstek',
-                    'Friesoythe' => 'landkreis-cloppenburg/friesoythe',
-                    'Lastrup' => 'landkreis-cloppenburg/lastrup',
-                    'Löningen' => 'landkreis-cloppenburg/loeningen',
-                    'Saterland' => 'landkreis-cloppenburg/saterland',
-                    'Bösel' => 'landkreis-cloppenburg/boesel',
-                    'Cloppenburg' => 'landkreis-cloppenburg/cloppenburg',
-                    'Essen' => 'landkreis-cloppenburg/essen',
-                    'Garrel' => 'landkreis-cloppenburg/garrel',
-                    'Lindern' => 'landkreis-cloppenburg/lindern',
-                    'Molbergen' => 'landkreis-cloppenburg/molbergen',
-                ],
-                'Gebiet Vechta' => [
-                    'Bakum' => 'landkreis-vechta/bakum',
-                    'Dinklage' => 'landkreis-vechta/dinklage',
-                    'Holdorf' => 'landkreis-vechta/holdorf',
-                    'Neuenkirchen-Vörden' => 'landkreis-vechta/neuenkirchen-voerden',
-                    'Vechta' => 'landkreis-vechta/vechta',
-                    'Damme' => 'landkreis-vechta/damme',
-                    'Goldenstedt' => 'landkreis-vechta/goldenstedt',
-                    'Lohne' => 'landkreis-vechta/lohne',
-                    'Steinfeld' => 'landkreis-vechta/steinfeld',
-                    'Visbek' => 'landkreis-vechta/visbek',
-                ],
-                'Nachbarschaft' => [
-                    'Nachbarschaft' => 'nachbarschaft',
+        [
+            'ort' => [
+                'name' => 'Ort',
+                'type' => 'list',
+                'title' => 'Ort auswählen',
+                'values' => [
+                    'Alle Orte' => [
+                        'Alle Orte' => null,
+                    ],
+                    'Gebiet Cloppenburg' => [
+                        'Barßel' => 'landkreis-cloppenburg/barssel',
+                        'Cappeln' => 'landkreis-cloppenburg/cappeln',
+                        'Emstek' => 'landkreis-cloppenburg/emstek',
+                        'Friesoythe' => 'landkreis-cloppenburg/friesoythe',
+                        'Lastrup' => 'landkreis-cloppenburg/lastrup',
+                        'Löningen' => 'landkreis-cloppenburg/loeningen',
+                        'Saterland' => 'landkreis-cloppenburg/saterland',
+                        'Bösel' => 'landkreis-cloppenburg/boesel',
+                        'Cloppenburg' => 'landkreis-cloppenburg/cloppenburg',
+                        'Essen' => 'landkreis-cloppenburg/essen',
+                        'Garrel' => 'landkreis-cloppenburg/garrel',
+                        'Lindern' => 'landkreis-cloppenburg/lindern',
+                        'Molbergen' => 'landkreis-cloppenburg/molbergen',
+                    ],
+                    'Gebiet Vechta' => [
+                        'Bakum' => 'landkreis-vechta/bakum',
+                        'Dinklage' => 'landkreis-vechta/dinklage',
+                        'Holdorf' => 'landkreis-vechta/holdorf',
+                        'Neuenkirchen-Vörden' => 'landkreis-vechta/neuenkirchen-voerden',
+                        'Vechta' => 'landkreis-vechta/vechta',
+                        'Damme' => 'landkreis-vechta/damme',
+                        'Goldenstedt' => 'landkreis-vechta/goldenstedt',
+                        'Lohne' => 'landkreis-vechta/lohne',
+                        'Steinfeld' => 'landkreis-vechta/steinfeld',
+                        'Visbek' => 'landkreis-vechta/visbek',
+                    ],
+                    'Nachbarschaft' => [
+                        'Nachbarschaft' => 'nachbarschaft',
+                    ],
                 ],
             ],
         ],
-    ],
     ];
 
     public function collectData(): void

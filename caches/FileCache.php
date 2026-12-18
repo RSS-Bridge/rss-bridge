@@ -77,7 +77,11 @@ class FileCache implements CacheInterface
     {
         foreach (scandir($this->config['path']) as $filename) {
             $cacheFile = $this->config['path'] . $filename;
-            $excluded = ['.' => true, '..' => true, '.gitkeep' => true];
+            $excluded = [
+                '.' => true,
+                '..' => true,
+                '.gitkeep' => true,
+            ];
             if (isset($excluded[$filename]) || !is_file($cacheFile)) {
                 continue;
             }
@@ -92,7 +96,11 @@ class FileCache implements CacheInterface
         }
         foreach (scandir($this->config['path']) as $filename) {
             $cacheFile = $this->config['path'] . $filename;
-            $excluded = ['.' => true, '..' => true, '.gitkeep' => true];
+            $excluded = [
+                '.' => true,
+                '..' => true,
+                '.gitkeep' => true,
+            ];
             if (isset($excluded[$filename]) || !is_file($cacheFile)) {
                 continue;
             }

@@ -53,9 +53,18 @@ class AssociatedPressNewsBridge extends BridgeAbstract
     ];
 
     const TEST_DETECT_PARAMETERS = [
-        'https://apnews.com/' => ['context' => 'Standard Category', 'category' => '/'],
-        'https://apnews.com/health' => ['context' => 'Standard Category', 'category' => '/health'],
-        'https://apnews.com/hub/animals' => ['context' => 'Custom Category', 'category' => '/hub/animals'],
+        'https://apnews.com/' => [
+            'context' => 'Standard Category',
+            'category' => '/',
+        ],
+        'https://apnews.com/health' => [
+            'context' => 'Standard Category',
+            'category' => '/health',
+        ],
+        'https://apnews.com/hub/animals' => [
+            'context' => 'Custom Category',
+            'category' => '/hub/animals',
+        ],
     ];
 
     const GRAPHQL_ENDPOINT = 'https://apnews.com/graphql/delivery/ap/v1';
@@ -68,11 +77,17 @@ class AssociatedPressNewsBridge extends BridgeAbstract
 
         $standardPaths = array_values(self::PARAMETERS['Standard Category']['category']['values']);
         if (in_array($path, $standardPaths, true)) {
-            return ['context' => 'Standard Category', 'category' => $path];
+            return [
+                'context' => 'Standard Category',
+                'category' => $path,
+            ];
         }
 
         if (str_starts_with($url, self::URI)) {
-            return ['context' => 'Custom Category', 'category' => $path];
+            return [
+                'context' => 'Custom Category',
+                'category' => $path,
+            ];
         }
 
         return null;
@@ -93,7 +108,9 @@ class AssociatedPressNewsBridge extends BridgeAbstract
 
         $url = self::GRAPHQL_ENDPOINT . '?' . http_build_query([
             'operationName' => 'ContentPageQuery',
-            'variables' => json_encode(['path' => $path], JSON_UNESCAPED_SLASHES),
+            'variables' => json_encode([
+                'path' => $path,
+            ], JSON_UNESCAPED_SLASHES),
             'extensions' => json_encode([
                 'persistedQuery' => [
                     'version' => 1,

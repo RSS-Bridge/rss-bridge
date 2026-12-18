@@ -11,7 +11,7 @@ class ParuVenduImmoBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 10800; // 3h
     const DESCRIPTION = 'Returns the ads from the first page of search result.';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'minarea' => [
             'name' => 'Minimal surface m²',
             'type' => 'number',

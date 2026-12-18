@@ -11,13 +11,13 @@ class TelegramBridge extends BridgeAbstract
     const MAINTAINER = 'VerifiedJoseph';
 
     const PARAMETERS = [[
-            'username' => [
-                'name' => 'Username',
-                'type' => 'text',
-                'required' => true,
-                'exampleValue' => '@rssbridge',
-            ],
+        'username' => [
+            'name' => 'Username',
+            'type' => 'text',
+            'required' => true,
+            'exampleValue' => '@rssbridge',
         ],
+    ],
     ];
 
     const CONFIGURATION = [
@@ -28,14 +28,30 @@ class TelegramBridge extends BridgeAbstract
     ];
 
     const TEST_DETECT_PARAMETERS = [
-        'https://t.me/s/rssbridge' => ['username' => 'rssbridge'],
-        'https://t.me/rssbridge' => ['username' => 'rssbridge'],
-        'http://t.me/rssbridge' => ['username' => 'rssbridge'],
-        'https://telegram.me/s/rssbridge' => ['username' => 'rssbridge'],
-        'https://telegram.me/rssbridge' => ['username' => 'rssbridge'],
-        'http://telegram.me/rssbridge' => ['username' => 'rssbridge'],
-        'http://rssbridge.t.me/' => ['username' => 'rssbridge'],
-        'https://rssbridge.t.me/' => ['username' => 'rssbridge'],
+        'https://t.me/s/rssbridge' => [
+            'username' => 'rssbridge',
+        ],
+        'https://t.me/rssbridge' => [
+            'username' => 'rssbridge',
+        ],
+        'http://t.me/rssbridge' => [
+            'username' => 'rssbridge',
+        ],
+        'https://telegram.me/s/rssbridge' => [
+            'username' => 'rssbridge',
+        ],
+        'https://telegram.me/rssbridge' => [
+            'username' => 'rssbridge',
+        ],
+        'http://telegram.me/rssbridge' => [
+            'username' => 'rssbridge',
+        ],
+        'http://rssbridge.t.me/' => [
+            'username' => 'rssbridge',
+        ],
+        'https://rssbridge.t.me/' => [
+            'username' => 'rssbridge',
+        ],
     ];
 
     const CACHE_TIMEOUT = 60 * 60; // 1h

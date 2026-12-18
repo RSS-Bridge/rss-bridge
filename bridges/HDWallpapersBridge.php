@@ -11,7 +11,7 @@ class HDWallpapersBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 43200; // 12h
     const DESCRIPTION = 'Returns the latests wallpapers from HDWallpapers';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'c' => [
             'name' => 'category',
             'required' => true,

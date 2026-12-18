@@ -14,7 +14,9 @@ final readonly class RssBridge
         $actionName = implode('', array_map(ucfirst(...), explode('-', $actionName)));
         $filePath = __DIR__ . '/../actions/' . $actionName . '.php';
         if (!file_exists($filePath)) {
-            return new Response(render(__DIR__ . '/../templates/error.html.php', ['message' => 'Invalid action']), 400);
+            return new Response(render(__DIR__ . '/../templates/error.html.php', [
+                'message' => 'Invalid action',
+            ]), 400);
         }
 
         $handler = $this->container[$actionName];

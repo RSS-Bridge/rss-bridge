@@ -8,7 +8,7 @@ class GoogleGroupsBridge extends XPathAbstract
 
     const URI = 'https://groups.google.com';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'group' => [
             'name' => 'Group id',
             'title' => 'The string that follows /g/ in the URL',
@@ -27,10 +27,12 @@ class GoogleGroupsBridge extends XPathAbstract
 
     const TEST_DETECT_PARAMETERS = [
         'https://groups.google.com/a/mozilla.org/g/announce' => [
-            'account' => 'mozilla.org', 'group' => 'announce',
+            'account' => 'mozilla.org',
+            'group' => 'announce',
         ],
         'https://groups.google.com/g/ansible-project' => [
-            'account' => null, 'group' => 'ansible-project',
+            'account' => null,
+            'group' => 'ansible-project',
         ],
     ];
 

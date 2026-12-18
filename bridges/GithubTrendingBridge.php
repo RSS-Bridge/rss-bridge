@@ -14,7 +14,7 @@ class GithubTrendingBridge extends BridgeAbstract
     const DESCRIPTION = 'See what the GitHub community is most excited repos.';
 
     const PARAMETERS = [
-    // If you are changing context and/or parameter names, change them also in getName().
+        // If you are changing context and/or parameter names, change them also in getName().
         'By language' => [
             'language' => [
                 'name' => 'Select language',

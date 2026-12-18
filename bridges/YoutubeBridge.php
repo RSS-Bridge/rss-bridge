@@ -148,7 +148,10 @@ class YoutubeBridge extends BridgeAbstract
                     // Only cache the data if it was successfully extracted
                     // Otherwise a single unexpected response could block future attempts to fetch the feed
                     if ($url_feed && $this->feedIconUrl) {
-                        $customFeedRssData = ['url_feed' => $url_feed, 'feed_icon_url' => $this->feedIconUrl];
+                        $customFeedRssData = [
+                            'url_feed' => $url_feed,
+                            'feed_icon_url' => $this->feedIconUrl,
+                        ];
                         $this->cache->set($customFeedCacheKey, $customFeedRssData, 30 * 24 * 60 * 60);
                     }
                 }
@@ -607,7 +610,12 @@ class YoutubeBridge extends BridgeAbstract
 
         $wrapper = new \stdClass();
         $wrapper->videoId = $videoId;
-        $wrapper->title = (object) ['runs' => [(object) ['text' => $title]]];
+        $wrapper->title = (object) [
+            'runs' => [
+                (object) [
+                    'text' => $title,
+                ]],
+        ];
         $wrapper->thumbnailOverlays = [];
 
         // Duration sits on a thumbnail badge such as "12:07".
@@ -615,7 +623,9 @@ class YoutubeBridge extends BridgeAbstract
             foreach ($overlay->thumbnailBottomOverlayViewModel->badges ?? [] as $badge) {
                 $text = $badge->thumbnailBadgeViewModel->text ?? null;
                 if (is_string($text) && preg_match('/^\d{1,2}(:\d{2}){1,2}$/', $text)) {
-                    $wrapper->lengthText = (object) ['simpleText' => $text];
+                    $wrapper->lengthText = (object) [
+                        'simpleText' => $text,
+                    ];
                     break 2;
                 }
             }

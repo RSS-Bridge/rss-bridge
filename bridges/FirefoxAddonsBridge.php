@@ -11,13 +11,13 @@ class FirefoxAddonsBridge extends BridgeAbstract
     const MAINTAINER = 'VerifiedJoseph';
 
     const PARAMETERS = [[
-            'id' => [
-                'name' => 'Add-on ID',
-                'type' => 'text',
-                'required' => true,
-                'exampleValue' => 'save-to-the-wayback-machine',
-            ],
+        'id' => [
+            'name' => 'Add-on ID',
+            'type' => 'text',
+            'required' => true,
+            'exampleValue' => 'save-to-the-wayback-machine',
         ],
+    ],
     ];
 
     const CACHE_TIMEOUT = 3600;

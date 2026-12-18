@@ -25,8 +25,7 @@ class YorushikaBridge extends BridgeAbstract
                 ],
             ],
         ],
-        'All categories' => [
-        ],
+        'All categories' => [],
         'Only selected categories' => [
             'yorushika' => [
                 'name' => 'Yorushika',

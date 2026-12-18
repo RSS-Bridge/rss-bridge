@@ -53,7 +53,7 @@ Exemple : Si l\'URL du groupe affichées dans le navigateur est :
 https://www.dealabs.com/groupe/abonnements-internet?sortBy=lowest_price
 Il faut alors saisir :
 abonnements-internet',
-                ],
+            ],
             'subgroups' => [
                 'name' => 'Catégorie',
                 'type' => 'text',
@@ -63,7 +63,7 @@ Exemple : Si l\'URL du groupe affichées dans le navigateur est :
 https://www.dealabs.com/groupe/telecommunications?groups=1071%2C1070&sortBy=new
 Il faut alors saisir :
 1071%2C1070',
-                ],
+            ],
             'order' => [
                 'name' => 'Trier par',
                 'type' => 'list',
@@ -81,17 +81,15 @@ Il faut alors saisir :
                 'required' => true,
                 'title' => 'URL discussion à surveiller: https://www.dealabs.com/discussions/titre-1234',
                 'exampleValue' => 'https://www.dealabs.com/discussions/jeux-steam-gratuits-gleam-woobox-etc-1071415',
-                ],
+            ],
 
             'only_with_url' => [
                 'name' => 'Exclure les commentaires sans URL',
                 'type' => 'checkbox',
                 'title' => "Exclure les commentaires ne contenant pas d'URL dans le flux",
                 'defaultValue' => false,
-                ],
-
             ],
-
+        ],
     ];
 
     public $lang = [

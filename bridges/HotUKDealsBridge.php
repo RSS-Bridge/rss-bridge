@@ -81,15 +81,14 @@ Then enter :
                 'required' => true,
                 'title' => 'Discussion URL to monitor. Ex: https://www.hotukdeals.com/discussions/title-123',
                 'exampleValue' => 'https://www.hotukdeals.com/discussions/the-hukd-lego-thread-3599357',
-                ],
+            ],
             'only_with_url' => [
                 'name' => 'Exclude comments without URL',
                 'type' => 'checkbox',
                 'title' => 'Exclude comments that does not contains URL in the feed',
                 'defaultValue' => false,
-                ],
             ],
-
+        ],
     ];
 
     public $lang = [

@@ -11,7 +11,7 @@ class ZDNetBridge extends FeedExpander
     const DESCRIPTION = 'Technology News, Analysis, Comments and Product Reviews for IT Professionals.';
 
     // http://www.zdnet.com/zdnet.opml
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'feed' => [
             'name' => 'Feed',
             'type' => 'list',
@@ -189,14 +189,14 @@ class ZDNetBridge extends FeedExpander
         $contents = $articleTag->innertext;
         foreach (
             [
-            '<div class="shareBar"',
-            '<div class="shortcodeGalleryWrapper"',
-            '<div class="relatedContent',
-            '<div class="downloadNow',
-            '<div data-shortcode',
-            '<div id="sharethrough',
-            '<div id="inpage-video',
-            '<div class="share-bar-wrapper"',
+                '<div class="shareBar"',
+                '<div class="shortcodeGalleryWrapper"',
+                '<div class="relatedContent',
+                '<div class="downloadNow',
+                '<div data-shortcode',
+                '<div id="sharethrough',
+                '<div id="inpage-video',
+                '<div class="share-bar-wrapper"',
             ] as $div_start
         ) {
             $contents = stripRecursiveHtmlSection($contents, 'div', $div_start);

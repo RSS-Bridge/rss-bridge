@@ -13,37 +13,37 @@ class AmazonPriceTrackerBridge extends BridgeAbstract
 
     const PARAMETERS = [
         [
-        'asin' => [
-            'name'          => 'ASIN',
-            'required'      => true,
-            'exampleValue'  => 'B0923XT6K7',
-            // https://stackoverflow.com/a/12827734
-            'pattern'       => 'B[\dA-Z]{9}|\d{9}(X|\d)',
-        ],
-        'tld' => [
-            'name' => 'Country',
-            'type' => 'list',
-            'values' => [
-                'Australia'         => 'com.au',
-                'Brazil'        => 'com.br',
-                'Canada'        => 'ca',
-                'China'         => 'cn',
-                'France'        => 'fr',
-                'Germany'       => 'de',
-                'India'         => 'in',
-                'Italy'         => 'it',
-                'Japan'         => 'co.jp',
-                'Mexico'        => 'com.mx',
-                'Netherlands'       => 'nl',
-                'Poland'        => 'pl',
-                'Spain'         => 'es',
-                'Sweden'        => 'se',
-                'Turkey'        => 'com.tr',
-                'United Kingdom'    => 'co.uk',
-                'United States'     => 'com',
+            'asin' => [
+                'name'          => 'ASIN',
+                'required'      => true,
+                'exampleValue'  => 'B0923XT6K7',
+                // https://stackoverflow.com/a/12827734
+                'pattern'       => 'B[\dA-Z]{9}|\d{9}(X|\d)',
             ],
-            'defaultValue' => 'com',
-        ],
+            'tld' => [
+                'name' => 'Country',
+                'type' => 'list',
+                'values' => [
+                    'Australia'         => 'com.au',
+                    'Brazil'        => 'com.br',
+                    'Canada'        => 'ca',
+                    'China'         => 'cn',
+                    'France'        => 'fr',
+                    'Germany'       => 'de',
+                    'India'         => 'in',
+                    'Italy'         => 'it',
+                    'Japan'         => 'co.jp',
+                    'Mexico'        => 'com.mx',
+                    'Netherlands'       => 'nl',
+                    'Poland'        => 'pl',
+                    'Spain'         => 'es',
+                    'Sweden'        => 'se',
+                    'Turkey'        => 'com.tr',
+                    'United Kingdom'    => 'co.uk',
+                    'United States'     => 'com',
+                ],
+                'defaultValue' => 'com',
+            ],
         ]];
 
     const PRICE_SELECTORS = [

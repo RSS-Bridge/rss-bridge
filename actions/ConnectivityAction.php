@@ -59,6 +59,8 @@ class ConnectivityAction implements ActionInterface
         } catch (\Exception) {
         }
 
-        return new Response(Json::encode($result), 200, ['content-type' => 'text/json']);
+        return new Response(Json::encode($result), 200, [
+            'content-type' => 'text/json',
+        ]);
     }
 }

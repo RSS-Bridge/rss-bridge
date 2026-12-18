@@ -32,7 +32,9 @@ class CacheMiddleware implements Middleware
                 // TODO: \DateTimeImmutable can be compared directly
                 if ($lastModifiedTimestamp <= $modifiedSince) {
                     $modificationTimeGMT = gmdate('D, d M Y H:i:s ', $lastModifiedTimestamp);
-                    return new Response('', 304, ['last-modified' => $modificationTimeGMT . 'GMT']);
+                    return new Response('', 304, [
+                        'last-modified' => $modificationTimeGMT . 'GMT',
+                    ]);
                 }
             }
             return $cachedResponse;
