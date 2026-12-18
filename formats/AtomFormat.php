@@ -111,7 +111,7 @@ class AtomFormat extends FormatAbstract
                 $entryTitle = str_replace("\n", ' ', strip_tags($entryContent));
                 if (strlen($entryTitle) > 140) {
                     $wrapPos = strpos(wordwrap($entryTitle, 140), "\n");
-                    $entryTitle = substr($entryTitle, 0, $wrapPos) . '...';
+                    $entryTitle = mb_strcut($entryTitle, 0, $wrapPos === false ? 140 : $wrapPos) . '...';
                 }
             }
 
