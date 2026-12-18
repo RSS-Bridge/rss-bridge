@@ -85,7 +85,7 @@ class RedditClient
 
         $data = Json::decode($response, false);
         $token = $data->access_token;
-        if (!isset($token)) {
+        if (! isset($token)) {
             throw new \Exception('Failed to obtain Reddit OAuth access token: ' . $response);
         }
         $expiresIn = $data->expires_in ?? 3600;

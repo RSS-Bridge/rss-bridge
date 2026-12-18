@@ -158,7 +158,7 @@ class AssociatedPressNewsBridge extends BridgeAbstract
                     $id = $promo['id'] ?? null;
                     $url = $promo['url'] ?? null;
 
-                    if (!$url || !$id || isset($seen[$id])) {
+                    if (! $url || ! $id || isset($seen[$id])) {
                         continue;
                     }
                     $seen[$id] = true;

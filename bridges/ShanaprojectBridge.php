@@ -123,7 +123,7 @@ class ShanaprojectBridge extends BridgeAbstract
     {
         $timestamp = $anime->find('span.header_info_block', 1);
 
-        if (!$timestamp) {
+        if (! $timestamp) {
             return null;
         }
 
@@ -135,7 +135,7 @@ class ShanaprojectBridge extends BridgeAbstract
     {
         $author = $anime->find('span.header_info_block', 2);
 
-        if (!$author) {
+        if (! $author) {
             return null; // Sometimes the studio is unknown, so leave empty
         }
 

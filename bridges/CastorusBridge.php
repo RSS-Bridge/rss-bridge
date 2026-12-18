@@ -38,7 +38,7 @@ class CastorusBridge extends BridgeAbstract
     {
         $title = $activity->find('a', 0);
 
-        if (!$title) {
+        if (! $title) {
             throwServerException('Cannot find title!');
         }
 
@@ -50,7 +50,7 @@ class CastorusBridge extends BridgeAbstract
     {
         $url = $activity->find('a', 0);
 
-        if (!$url) {
+        if (! $url) {
             throwServerException('Cannot find url!');
         }
 
@@ -64,7 +64,7 @@ class CastorusBridge extends BridgeAbstract
         // so we have to clear all child nodes first
         $nodes = $activity->find('*');
 
-        if (!$nodes) {
+        if (! $nodes) {
             throwServerException('Cannot find nodes!');
         }
 
@@ -80,7 +80,7 @@ class CastorusBridge extends BridgeAbstract
     {
         $price = $activity->find('span', 1);
 
-        if (!$price) {
+        if (! $price) {
             throwServerException('Cannot find price!');
         }
 
@@ -96,7 +96,7 @@ class CastorusBridge extends BridgeAbstract
 
         $activities = $html->find('div#activite > li');
 
-        if (!$activities) {
+        if (! $activities) {
             throwServerException('Failed to find activities!');
         }
 
@@ -115,7 +115,7 @@ class CastorusBridge extends BridgeAbstract
             . '</p>';
 
             if (
-                !str_starts_with($item['title'], $zip_filter)
+                ! str_starts_with($item['title'], $zip_filter)
             ) {
                 continue; // Skip this item
             }

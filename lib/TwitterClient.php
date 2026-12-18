@@ -41,7 +41,7 @@ class TwitterClient
         $timestamp = null,
         $oauth_nonce = null
     ): string {
-        if (!$url) {
+        if (! $url) {
             return '';
         }
         $method = strtoupper($method);
@@ -108,7 +108,7 @@ class TwitterClient
             $instructions = $result->timeline->instructions;
         }
 
-        if (!isset($result) && !isset($instructions)) {
+        if (! isset($result) && ! isset($instructions)) {
             throw new \Exception('Unable to fetch user/list timeline');
         }
 
@@ -117,7 +117,7 @@ class TwitterClient
             'TimelineClearCache',
             'TimelinePinEntry', // unclear purpose, maybe pinned tweet?
         ];
-        if (!isset($instructions[1]) && isset($timeline->data->user)) {
+        if (! isset($instructions[1]) && isset($timeline->data->user)) {
             throw new \Exception('The account exists but has not tweeted yet?');
         }
 
@@ -134,7 +134,7 @@ class TwitterClient
                 break;
             }
         }
-        if (!$entries) {
+        if (! $entries) {
             throw new \Exception(sprintf('Unable to find time line tweets in: %s', implode(',', array_column($instructions, 'type'))));
         }
 
@@ -152,7 +152,7 @@ class TwitterClient
             }
 
             if (isset($timeline->data->user)) {
-                if (!isset($entry->content->itemContent->tweet_results->result)) {
+                if (! isset($entry->content->itemContent->tweet_results->result)) {
                     continue;
                 }
 
@@ -164,7 +164,7 @@ class TwitterClient
 
                 $userIds[] = $entry->content->itemContent->tweet_results->result->core->user_results->result;
             } else {
-                if (!isset($entry->content->content->tweetResult->result->legacy)) {
+                if (! isset($entry->content->content->tweetResult->result->legacy)) {
                     continue;
                 }
 
@@ -199,7 +199,7 @@ class TwitterClient
                 throw $e;
             }
         }
-        if (!$userInfo) {
+        if (! $userInfo) {
             return (object) [
                 'user_info' => [],
                 'tweets' => [],
@@ -304,7 +304,7 @@ class TwitterClient
             // Grab the first error message
             throwClientException(sprintf('From twitter api: "%s"', $response->errors[0]->message));
         }
-        if (!isset($response->data->user)) {
+        if (! isset($response->data->user)) {
             return null;
         }
         $userInfo = $response->data->user;

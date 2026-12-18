@@ -129,7 +129,7 @@ class BandcampBridge extends BridgeAbstract
 
                 $json = json_decode($content);
 
-                if (!isset($json->results) || !is_array($json->results)) {
+                if (! isset($json->results) || ! is_array($json->results)) {
                     $this->logger->info('Invalid bandcamp response', [
                         'response' => mb_substr($content, 0, 500),
                     ]);
@@ -314,7 +314,7 @@ class BandcampBridge extends BridgeAbstract
             }
             $item['content'] .= '</ol>';
         }
-        if (!empty($tralbum_data->about)) {
+        if (! empty($tralbum_data->about)) {
             $item['content'] .= '<p>'
                 . nl2br($tralbum_data->about)
                 . '</p>';

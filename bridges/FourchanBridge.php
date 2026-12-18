@@ -47,16 +47,16 @@ class FourchanBridge extends BridgeAbstract
 
             $file = $element->find('.file', 0);
 
-            if (!empty($file)) {
+            if (! empty($file)) {
                 $var = $element->find('.file a', 0);
                 $item['image'] = $var->href ?? '';
                 $item['imageThumb'] = $element->find('.file img', 0)->src;
-                if (!isset($item['imageThumb']) && str_contains($item['image'], '.swf')) {
+                if (! isset($item['imageThumb']) && str_contains($item['image'], '.swf')) {
                     $item['imageThumb'] = 'http://i.imgur.com/eO0cxf9.jpg';
                 }
             }
 
-            if (!empty($element->find('span.subject', 0)->innertext)) {
+            if (! empty($element->find('span.subject', 0)->innertext)) {
                 $item['subject'] = $element->find('span.subject', 0)->innertext;
             }
 

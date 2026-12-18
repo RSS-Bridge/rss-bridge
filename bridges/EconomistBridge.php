@@ -188,7 +188,7 @@ class EconomistBridge extends FeedExpander
             $svelte->parent->removeChild($svelte);
         }
         foreach ($elem->find('img') as $strange_img) {
-            if (!str_contains($strange_img->src, 'economist.com')) {
+            if (! str_contains($strange_img->src, 'economist.com')) {
                 $strange_img->src = 'https://economist.com' . $strange_img->src;
             }
         }
@@ -199,7 +199,7 @@ class EconomistBridge extends FeedExpander
             $ds_img->style = 'max-width: min(100%, 700px); overflow: hidden; margin: 2rem auto;';
             $g_artboard = null;
             foreach ($ds_img->find('div.g-artboard') as $g_artboard_cand) {
-                if (!str_contains($g_artboard_cand->style, 'display: none')) {
+                if (! str_contains($g_artboard_cand->style, 'display: none')) {
                     $g_artboard = $g_artboard_cand;
                 }
             }

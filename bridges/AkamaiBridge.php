@@ -41,7 +41,7 @@ class AkamaiBridge extends FeedExpander
         $page = defaultLinkTo($page, $item['uri']);
 
         $article = $page->find('section.main-content', 0);
-        if (!$article) {
+        if (! $article) {
             return $item;
         }
 

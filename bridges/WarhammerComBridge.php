@@ -42,7 +42,7 @@ class WarhammerComBridge extends BridgeAbstract
                 // Fall back to the excerpt below if the article page can't be fetched
             }
 
-            if (!$content && !empty($article->excerpt)) {
+            if (! $content && ! empty($article->excerpt)) {
                 $content = $article->excerpt;
             }
 
@@ -72,7 +72,7 @@ class WarhammerComBridge extends BridgeAbstract
         $path = '/' . trim($article->uri, '/') . '/';
         $locale = $article->site ?? 'en-gb';
 
-        if (!preg_match('#^/[a-z]{2}-[a-z]{2}/#', $path)) {
+        if (! preg_match('#^/[a-z]{2}-[a-z]{2}/#', $path)) {
             $path = '/' . $locale . $path;
         }
 

@@ -44,7 +44,7 @@ class AlternativesEconomiquesBlogsBridge extends BridgeAbstract
 
         foreach ($html->find('article') as $article) {
             $titleElement = $article->find('h2', 0);
-            if (!$titleElement) {
+            if (! $titleElement) {
                 continue;
             }
             $publishedDate = DateTime::createFromFormat('d/m/Y', trim($article->find('time', 0)->plaintext));

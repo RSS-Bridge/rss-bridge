@@ -71,7 +71,7 @@ class DacksnackBridge extends BridgeAbstract
 
             $article_text = '';
             foreach ($article_content->find('div') as $div) {
-                if (!$div->hasAttribute('class')) {
+                if (! $div->hasAttribute('class')) {
                     $article_text = $div;
                 }
             }

@@ -20,7 +20,7 @@ class CourrierInternationalBridge extends FeedExpander
     {
         $articlePage = getSimpleHTMLDOMCached($item['uri']);
         $content = $articlePage->find('.article-text, depeche-text', 0);
-        if (!$content) {
+        if (! $content) {
             return $item;
         }
         $item['content'] = sanitize($content);

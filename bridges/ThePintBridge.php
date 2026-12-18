@@ -49,7 +49,7 @@ class ThePintBridge extends BridgeAbstract
 
             $url = urljoin(self::URI, $href);
 
-            if (!preg_match('#/p/[a-z0-9\\-]+#i', $url)) {
+            if (! preg_match('#/p/[a-z0-9\\-]+#i', $url)) {
                 continue;
             }
 
@@ -71,7 +71,7 @@ class ThePintBridge extends BridgeAbstract
     {
         $html = getContents($url);
 
-        if (!$html || trim($html) === '') {
+        if (! $html || trim($html) === '') {
             throwServerException('Empty response from article page: ' . $url);
         }
 

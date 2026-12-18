@@ -46,7 +46,7 @@ class NurembergerNachrichtenBridge extends BridgeAbstract
     public function collectData(): void
     {
         $region = $this->getInput('region');
-        if (!in_array($region, ['erlangen', 'fuerth', 'nuernberg'], true)) {
+        if (! in_array($region, ['erlangen', 'fuerth', 'nuernberg'], true)) {
             $region = 'region/' . $region;
         }
         $url = self::URI . '/' . $region;
@@ -146,8 +146,8 @@ class NurembergerNachrichtenBridge extends BridgeAbstract
                 $content .= $this->getUseFullContent($element);
             } elseif (
                 $element->tag === 'div' &&
-                !str_contains($element->class, 'article__infobox') &&
-                !str_contains($element->class, 'authorinfo')
+                ! str_contains($element->class, 'article__infobox') &&
+                ! str_contains($element->class, 'authorinfo')
             ) {
                 $content .= $this->getUseFullContent($element);
             } elseif (
@@ -170,7 +170,7 @@ class NurembergerNachrichtenBridge extends BridgeAbstract
         $img = $picture->find('img', 0);
         if ($img) {
             $imgUrl = $img->src;
-            if (!preg_match('#/logo-.*\.png#', $imgUrl)) {
+            if (! preg_match('#/logo-.*\.png#', $imgUrl)) {
                 return '<br><img src="' . $imgUrl . '">';
             }
         }

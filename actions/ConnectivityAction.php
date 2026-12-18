@@ -24,11 +24,11 @@ class ConnectivityAction implements ActionInterface
         }
 
         $bridgeName = $request->get('bridge');
-        if (!$bridgeName) {
+        if (! $bridgeName) {
             return new Response(render_template('connectivity.html.php'));
         }
         $bridgeClassName = $this->bridgeFactory->createBridgeClassName($bridgeName);
-        if (!$bridgeClassName) {
+        if (! $bridgeClassName) {
             return new Response('Bridge not found', 404);
         }
         return $this->reportBridgeConnectivity($bridgeClassName);
@@ -36,7 +36,7 @@ class ConnectivityAction implements ActionInterface
 
     private function reportBridgeConnectivity(string $bridgeClassName): Response
     {
-        if (!$this->bridgeFactory->isEnabled($bridgeClassName)) {
+        if (! $this->bridgeFactory->isEnabled($bridgeClassName)) {
             throw new \Exception('Bridge is not whitelisted!');
         }
 

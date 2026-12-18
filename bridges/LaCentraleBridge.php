@@ -420,7 +420,7 @@ class LaCentraleBridge extends BridgeAbstract
     public function collectData(): void
     {
         if (
-            !empty($this->getInput('distance'))
+            ! empty($this->getInput('distance'))
             && $this->getInput('location') === null
         ) {
             throwClientException('You need a place ("CP ou département") to search arround.');

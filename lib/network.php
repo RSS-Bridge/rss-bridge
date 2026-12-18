@@ -26,7 +26,7 @@ class Ipv4Address implements \Stringable
 
     public static function fromString(string $ip): self
     {
-        if (!static::validate($ip)) {
+        if (! static::validate($ip)) {
             throw new Exception('Not a valid ipv4 address: ' . $ip);
         }
 
@@ -44,7 +44,7 @@ class Ipv4Address implements \Stringable
     public function isPublic(): bool
     {
         // TODO: migrate to FILTER_FLAG_GLOBAL_RANGE in php 8.2
-        return !$this->isPrivate() && !$this->isReserved();
+        return ! $this->isPrivate() && ! $this->isReserved();
     }
 
     public function isPrivate(): bool

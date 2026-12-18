@@ -169,15 +169,15 @@ class BodaccBridge extends BridgeAbstract
         ];
 
         $where = [];
-        if (!empty($this->getInput('departement'))) {
+        if (! empty($this->getInput('departement'))) {
             $where[] = 'numerodepartement="' . $this->getInput('departement') . '"';
         }
 
-        if (!empty($this->getInput('famille'))) {
+        if (! empty($this->getInput('famille'))) {
             $where[] = 'familleavis="' . $this->getInput('famille') . '"';
         }
 
-        if (!empty($this->getInput('type'))) {
+        if (! empty($this->getInput('type'))) {
             $where[] = 'typeavis="' . $this->getInput('type') . '"';
         }
 
@@ -191,7 +191,7 @@ class BodaccBridge extends BridgeAbstract
 
         foreach ($data->results as $result) {
             if (
-                !isset(
+                ! isset(
                     $result->id,
                     $result->dateparution,
                     $result->typeavis_lib,

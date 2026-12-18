@@ -59,7 +59,7 @@ class EZTVBridge extends BridgeAbstract
             $url = sprintf('%s/api/get-torrents?imdb_id=%s', $eztv_uri, $id);
             $json = getContents($url);
             $data = json_decode($json);
-            if (!isset($data->torrents)) {
+            if (! isset($data->torrents)) {
                 // No results
                 continue;
             }

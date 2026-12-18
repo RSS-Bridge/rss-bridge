@@ -57,7 +57,7 @@ class GoodreadsBridge extends BridgeAbstract
                 // but we can't pick a dynamic date either to keep clients from getting
                 // confused. So we pick a guaranteed date of 1st-Jan instead.
                 $date = $matches[1] . '-01-01';
-            } elseif (!$this->getInput('published_only')) {
+            } elseif (! $this->getInput('published_only')) {
                 // We can return unpublished books as well
                 $date = date('Y-01-01');
             } else {

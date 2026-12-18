@@ -22,7 +22,7 @@ class EngadgetBridge extends FeedExpander
     protected function parseItem(array $item): array
     {
         $itemUrl = trim($item['uri']);
-        if (!$itemUrl) {
+        if (! $itemUrl) {
             return $item;
         }
         // todo: remove querystring tracking

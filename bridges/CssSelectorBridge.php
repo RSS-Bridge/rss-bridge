@@ -84,7 +84,7 @@ class CssSelectorBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!empty($this->feedName)) {
+        if (! empty($this->feedName)) {
             return $this->feedName;
         }
         return parent::getName();
@@ -137,7 +137,7 @@ class CssSelectorBridge extends BridgeAbstract
      */
     protected function filterUrlList($links, $url_pattern, $limit = 0)
     {
-        if (!empty($url_pattern)) {
+        if (! empty($url_pattern)) {
             $url_pattern = '/' . str_replace('/', '\/', $url_pattern) . '/';
             $links = array_filter($links, fn ($url): bool => preg_match($url_pattern, $url) === 1);
         }
@@ -170,7 +170,7 @@ class CssSelectorBridge extends BridgeAbstract
      */
     protected function titleCleanup($title, $title_cleanup)
     {
-        if (!empty($title) && !empty($title_cleanup)) {
+        if (! empty($title) && ! empty($title_cleanup)) {
             return trim(str_replace($title_cleanup, '', $title));
         }
         return $title;
@@ -189,7 +189,7 @@ class CssSelectorBridge extends BridgeAbstract
             $content = str_get_html($content);
         }
 
-        if (!empty($cleanup_selector)) {
+        if (! empty($cleanup_selector)) {
             foreach ($content->find($cleanup_selector) as $item_to_clean) {
                 $item_to_clean->outertext = '';
             }
@@ -288,7 +288,7 @@ class CssSelectorBridge extends BridgeAbstract
 
         if (empty($item['title'])) {
             $article_title = $this->getPageTitle($entry_html);
-            if (!empty($title_default) && (empty($article_title) || $article_title === $this->feedName)) {
+            if (! empty($title_default) && (empty($article_title) || $article_title === $this->feedName)) {
                 $article_title = $title_default;
             }
             $item['title'] = $article_title;
@@ -298,13 +298,13 @@ class CssSelectorBridge extends BridgeAbstract
 
         $article_content = $entry_html->find($content_selector);
 
-        if (!empty($article_content)) {
+        if (! empty($article_content)) {
             $article_content = $article_content[0];
             $article_content = convertLazyLoading($article_content);
             $article_content = defaultLinkTo($article_content, $entry_url);
             $article_content = $this->cleanArticleContent($article_content, $content_cleanup);
             $item['content'] = $article_content;
-        } elseif (!empty($item['content'])) {
+        } elseif (! empty($item['content'])) {
             $item['content'] .= '<br /><p><em>Could not extract full content, selector may need to be updated.</em></p>';
         }
 

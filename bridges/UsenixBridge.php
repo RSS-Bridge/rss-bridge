@@ -58,7 +58,7 @@ final class UsenixBridge extends BridgeAbstract
         $html = getSimpleHTMLDOMCached($uri);
         $content = $html->find('.paragraphs-items-full', 0)->innertext;
         $extra = $html->find('fieldset', 0);
-        if (!empty($extra)) {
+        if (! empty($extra)) {
             $content .= $extra->innertext;
         }
 

@@ -235,7 +235,7 @@ class AnnasArchiveBridge extends BridgeAbstract
                 $item['content'] .= $item_html->find('main img', 0);
                 $item['content'] .= $item_html->find('main .mt-4', 0); // Summary
                 foreach ($item_html->find('main ul.mb-4 > li > a.js-download-link') as $file) {
-                    if (!str_contains($file->href, 'fast_download')) {
+                    if (! str_contains($file->href, 'fast_download')) {
                         $item['enclosures'][] = $file->href;
                     }
                 }

@@ -164,7 +164,7 @@ class BlueskyBridge extends BridgeAbstract
         $authorFeed = $this->getAuthorFeed($did, $filter);
 
         foreach ($authorFeed['feed'] as $post) {
-            if (!$includeReposts && isset($post['reason']) && str_contains($post['reason']['$type'], 'reasonRepost')) {
+            if (! $includeReposts && isset($post['reason']) && str_contains($post['reason']['$type'], 'reasonRepost')) {
                 continue;
             }
             $postRecord = $post['post']['record'];
@@ -701,7 +701,7 @@ END;
      */
     private function getStarterPackDescription(array $record): string
     {
-        if (!isset($record['record'])) {
+        if (! isset($record['record'])) {
             return 'Failed to get starter pack information.';
         }
         $starterpackRecord = $record['record'];

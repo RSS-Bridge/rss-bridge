@@ -21,12 +21,12 @@ class SkyArteBridge extends BridgeAbstract
         foreach ($urls as $url) {
             $loc = $url['loc'];
 
-            if (!$loc) {
+            if (! $loc) {
                 continue;
             }
 
             $json = $this->getJson($loc);
-            if (!$json) {
+            if (! $json) {
                 continue;
             }
 
@@ -53,7 +53,7 @@ class SkyArteBridge extends BridgeAbstract
         $html = getSimpleHTMLDOMCached($url, 259200); // 3 days cache
 
         $script = $html->find('script#__NEXT_DATA__', 0);
-        if (!$script) {
+        if (! $script) {
             return null;
         }
 
@@ -82,7 +82,7 @@ class SkyArteBridge extends BridgeAbstract
         $artist = $info['artist']['text'] ?? '';
 
         $curators = [];
-        if (!empty($info['curators']) && is_array($info['curators'])) {
+        if (! empty($info['curators']) && is_array($info['curators'])) {
             foreach ($info['curators'] as $c) {
                 $curators[] = $c['text'] ?? '';
             }
@@ -92,7 +92,7 @@ class SkyArteBridge extends BridgeAbstract
         $location = '';
         $dates = '';
 
-        if (!empty($card['informations']) && is_array($card['informations'])) {
+        if (! empty($card['informations']) && is_array($card['informations'])) {
             foreach ($card['informations'] as $block) {
                 $icon = $block['iconRight']['Icon'] ?? '';
                 if ($icon === 'SvgLocation') {
@@ -103,14 +103,14 @@ class SkyArteBridge extends BridgeAbstract
                     $dates = $block['textRight']['text'] ?? '';
                 }
 
-                if (!empty($block['badge']['label']['text'])) {
+                if (! empty($block['badge']['label']['text'])) {
                     $event['categories'][] = $block['badge']['label']['text'];
                 }
             }
         }
 
         // Enclosure (image)
-        if (!empty($card['image']['src'])) {
+        if (! empty($card['image']['src'])) {
             $event['enclosures'][] = $card['image']['src'];
         }
 

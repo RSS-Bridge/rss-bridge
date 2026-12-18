@@ -91,7 +91,7 @@ class CubariProxyBridge extends BridgeAbstract
             }
 
             if ($this->getInput('fetch') != 'n') {
-                if (!is_array($pages)) {
+                if (! is_array($pages)) {
                     $api = parent::getURI() . $pages;
                     $item['comments'] = $api;
                     try {

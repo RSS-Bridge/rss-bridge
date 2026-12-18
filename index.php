@@ -1,6 +1,6 @@
 <?php
 
-if (!extension_loaded('curl')) {
+if (! extension_loaded('curl')) {
     http_response_code(500);
     exit("RSS-Bridge requires curl (apt install php-curl)\n");
 }

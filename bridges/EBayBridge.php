@@ -45,7 +45,7 @@ class EBayBridge extends BridgeAbstract
     public function getName()
     {
         $url = $this->getInput('url');
-        if (!$url) {
+        if (! $url) {
             return parent::getName();
         }
         $urlQueries = explode('&', parse_url($url, PHP_URL_QUERY));
@@ -92,7 +92,7 @@ class EBayBridge extends BridgeAbstract
             $find = fn ($query, $altText = '') => $listing->find($query, 0)->plaintext ?? $altText;
 
             $item['title'] = $find('.s-card__title');
-            if (!$item['title']) {
+            if (! $item['title']) {
                 // Skip entries where the title cannot be found (for w/e reason).
                 continue;
             }

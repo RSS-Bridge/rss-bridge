@@ -12,19 +12,19 @@ class DetectAction implements ActionInterface
         $url = $request->get('url');
         $format = $request->get('format');
 
-        if (!$url) {
+        if (! $url) {
             return new Response(render(__DIR__ . '/../templates/error.html.php', [
                 'message' => 'You must specify a url',
             ]));
         }
-        if (!$format) {
+        if (! $format) {
             return new Response(render(__DIR__ . '/../templates/error.html.php', [
                 'message' => 'You must specify a format',
             ]));
         }
 
         foreach ($this->bridgeFactory->getBridgeClassNames() as $bridgeClassName) {
-            if (!$this->bridgeFactory->isEnabled($bridgeClassName)) {
+            if (! $this->bridgeFactory->isEnabled($bridgeClassName)) {
                 continue;
             }
 
@@ -32,7 +32,7 @@ class DetectAction implements ActionInterface
 
             $bridgeParams = $bridge->detectParameters($url);
 
-            if (!$bridgeParams) {
+            if (! $bridgeParams) {
                 continue;
             }
 

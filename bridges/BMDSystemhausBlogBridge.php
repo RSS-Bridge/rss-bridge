@@ -152,7 +152,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
             return null;
         }
 
-        if (!in_array($parsedUrl->getHost(), ['www.bmd.com', 'bmd.com'], true)) {
+        if (! in_array($parsedUrl->getHost(), ['www.bmd.com', 'bmd.com'], true)) {
             return null;
         }
 

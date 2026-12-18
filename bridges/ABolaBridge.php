@@ -73,7 +73,7 @@ class ABolaBridge extends BridgeAbstract
         } else {
             $dom = $dom->find('div#body_NoticiasMercado_upNoticiasTodas', 0);
         }
-        if (!$dom) {
+        if (! $dom) {
             throw new \Exception(sprintf('Unable to find css selector on `%s`', $url));
         }
         $dom = defaultLinkTo($dom, $this->getURI());

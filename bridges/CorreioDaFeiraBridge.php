@@ -55,7 +55,7 @@ class CorreioDaFeiraBridge extends BridgeAbstract
         $url = sprintf('https://www.correiodafeira.pt/categoria/%s', $this->getInput('feed'));
         $dom = getSimpleHTMLDOM($url);
         $dom = $dom->find('main', 0);
-        if (!$dom) {
+        if (! $dom) {
             throw new \Exception(sprintf('Unable to find css selector on `%s`', $url));
         }
         $dom = defaultLinkTo($dom, $this->getURI());

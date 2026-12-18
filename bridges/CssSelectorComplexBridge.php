@@ -141,7 +141,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!empty($this->feedName)) {
+        if (! empty($this->feedName)) {
             return $this->feedName;
         }
         return parent::getName();
@@ -154,7 +154,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
     {
         $headers = [];
         $cookie = $this->getInput('cookie');
-        if (!empty($cookie)) {
+        if (! empty($cookie)) {
             $headers[] = 'Cookie: ' . $cookie;
         }
 
@@ -229,7 +229,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
      */
     protected function filterUrlList($links, $url_pattern, $limit = 0)
     {
-        if (!empty($url_pattern)) {
+        if (! empty($url_pattern)) {
             $url_pattern = '/' . str_replace('/', '\/', $url_pattern) . '/';
             $links = array_filter($links, fn ($url): bool => preg_match($url_pattern, $url) === 1);
         }
@@ -253,7 +253,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
             $page = getSimpleHTMLDOMCached($page, 86400, $this->getHeaders());
         }
         $title = html_entity_decode($page->find('title', 0)->plaintext);
-        if (!empty($title)) {
+        if (! empty($title)) {
             $title = trim(str_replace($title_cleanup, '', $title));
         }
 
@@ -273,7 +273,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
             $content = str_get_html($content);
         }
 
-        if (!empty($cleanup_selector)) {
+        if (! empty($cleanup_selector)) {
             foreach ($content->find($cleanup_selector) as $item_to_clean) {
                 $item_to_clean->outertext = '';
             }

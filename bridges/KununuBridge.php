@@ -140,7 +140,7 @@ class KununuBridge extends BridgeAbstract
             $retVal .= '<h4>' . $text['id'] . '</h4><p>' . $text['text'] . '</p>';
         }
 
-        if ($this->getInput('include_ratings') && !empty($json['ratings'])) {
+        if ($this->getInput('include_ratings') && ! empty($json['ratings'])) {
             $retVal .= (empty($retVal) ? '' : '<hr>') . '<table>';
             foreach ($json['ratings'] as $rating) {
                 $retVal .= <<<EOD

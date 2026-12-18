@@ -56,7 +56,7 @@ class SteamCommunityBridge extends BridgeAbstract
 
         $titleItem = $html->find('div.apphub_AppName', 0);
 
-        if (!$titleItem) {
+        if (! $titleItem) {
             return self::NAME;
         }
 

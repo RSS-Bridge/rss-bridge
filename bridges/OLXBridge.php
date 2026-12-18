@@ -59,7 +59,7 @@ EOF;
     public function getName()
     {
         $url = $this->getInput('url');
-        if (!$url) {
+        if (! $url) {
             return parent::getName();
         }
 
@@ -103,12 +103,12 @@ EOF;
         foreach ($results as $post) {
             $item = [];
 
-            if (!$this->getInput('includeFeaturedPosts') && $post->find('div[data-testid="adCard-featured"]', 0)) {
+            if (! $this->getInput('includeFeaturedPosts') && $post->find('div[data-testid="adCard-featured"]', 0)) {
                 continue;
             }
 
             $price = $post->find('p[data-testid="ad-price"]', 0)->plaintext ?? '';
-            if (!$this->getInput('includePostsWithoutPricetag') && !$price) {
+            if (! $this->getInput('includePostsWithoutPricetag') && ! $price) {
                 continue;
             }
 
@@ -135,7 +135,7 @@ EOF;
             $articleHTMLContent = defaultLinkTo($articleHTMLContent, $this->getHostname());
 
             $shippingOffered = $articleHTMLContent->find('img[alt="Safety Badge"]', 0)->src ?? false;
-            if ($this->getInput('shippingOfferedOnly') && !$shippingOffered) {
+            if ($this->getInput('shippingOfferedOnly') && ! $shippingOffered) {
                 continue;
             }
 
@@ -171,7 +171,7 @@ EOF;
             }
 
             $descriptionHtml = $articleHTMLContent->find('div[data-cy="ad_description"] div', 0)->innertext ?? false;
-            if (!$descriptionHtml) {
+            if (! $descriptionHtml) {
                 $descriptionHtml = $articleHTMLContent->find('div[id="description"] div[data-read-more]', 0)->innertext ?? false;
             }
 

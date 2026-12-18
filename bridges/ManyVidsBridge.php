@@ -31,7 +31,7 @@ class ManyVidsBridge extends BridgeAbstract
     public function collectData(): void
     {
         $profile = $this->getInput('profile');
-        if (!$profile) {
+        if (! $profile) {
             throw new \Exception("No value for 'profile' was provided.");
         }
 
@@ -56,7 +56,7 @@ class ManyVidsBridge extends BridgeAbstract
             $content = '';
 
             $title = $element->find('span[class^="VideoCardUI_videoTitle__"] > a', 0);
-            if (!$title) {
+            if (! $title) {
                 continue;
             }
 
@@ -104,7 +104,7 @@ class ManyVidsBridge extends BridgeAbstract
     {
         if ($this->htmlDom instanceof \simple_html_dom) {
             $profileNameElement = $this->htmlDom->find('[class^="ProfileAboutMeUI_stageName__"]', 0);
-            if (!$profileNameElement) {
+            if (! $profileNameElement) {
                 return parent::getName();
             }
 

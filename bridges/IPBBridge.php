@@ -49,7 +49,7 @@ class IPBBridge extends FeedExpander
     {
         // The URI cannot be the mainpage (or anything related)
         $path = parse_url($this->getInput('uri'), PHP_URL_PATH);
-        if (!$path || $path === '/index.php') {
+        if (! $path || $path === '/index.php') {
             throwClientException('Provided URI is invalid!');
         }
 
@@ -156,7 +156,7 @@ class IPBBridge extends FeedExpander
     private function collectTopicHistory(\simple_html_dom $html, $limit, string $callback): void
     {
         // Make sure the callback is valid!
-        if (!method_exists($this, $callback)) {
+        if (! method_exists($this, $callback)) {
             throwServerException("Unknown function ('" . $callback . "')!");
         }
 

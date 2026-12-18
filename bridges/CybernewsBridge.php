@@ -23,7 +23,7 @@ class CybernewsBridge extends BridgeAbstract
             $url = $entry['loc'];
             $lastmod = $entry['lastmod'];
 
-            if (!$url) {
+            if (! $url) {
                 continue;
             }
 
@@ -44,7 +44,7 @@ class CybernewsBridge extends BridgeAbstract
                 }
             }
 
-            if (!$title) {
+            if (! $title) {
                 continue;
             }
 
@@ -68,7 +68,7 @@ class CybernewsBridge extends BridgeAbstract
         $html = getSimpleHTMLDOMCached($url);
 
         $article = $html->find('article', 0);
-        if (!$article) {
+        if (! $article) {
             return 'Unable to parse article content';
         }
 
@@ -89,7 +89,7 @@ class CybernewsBridge extends BridgeAbstract
 
         // Handle lazy-loaded images
         foreach ($article->find('img') as $img) {
-            if (!empty($img->{'data-src'})) {
+            if (! empty($img->{'data-src'})) {
                 $img->src = $img->{'data-src'};
                 unset($img->{'data-src'});
             }

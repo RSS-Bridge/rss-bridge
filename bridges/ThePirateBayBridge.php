@@ -150,7 +150,7 @@ class ThePirateBayBridge extends BridgeAbstract
             // This is the check for whether to include results from Trusted or VIP users
             if (
                 $this->getInput('trusted')
-                && !in_array($torrent->status, ['vip', 'trusted'])
+                && ! in_array($torrent->status, ['vip', 'trusted'])
             ) {
                 continue;
             }

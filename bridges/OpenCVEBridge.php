@@ -341,7 +341,7 @@ class OpenCVEBridge extends BridgeAbstract
         $vectorComponents = [];
         $parts = explode('/', $cvssVector);
 
-        if (!preg_match('/^CVSS:3\.[01]/', $parts[0])) {
+        if (! preg_match('/^CVSS:3\.[01]/', $parts[0])) {
             return 'Error: Not a valid CVSS v3.0 or v3.1 vector';
         }
 
@@ -559,7 +559,7 @@ class OpenCVEBridge extends BridgeAbstract
         $vectorComponents = [];
         $parts = explode('/', $cvssVector);
 
-        if (!preg_match('/^CVSS:4\.0/', $parts[0])) {
+        if (! preg_match('/^CVSS:4\.0/', $parts[0])) {
             return 'Error: Not a valid CVSS v4.0 vector';
         }
 
@@ -682,13 +682,13 @@ class OpenCVEBridge extends BridgeAbstract
             $pieces = explode('$PRODUCT$', $vendor_str);
             if (count($pieces) === 1) {
                 $vendor = $pieces[0];
-                if (!array_key_exists($vendor, $vendor_data)) {
+                if (! array_key_exists($vendor, $vendor_data)) {
                     $vendor_data[$vendor] = [];
                 }
             } else {
                 $vendor = $pieces[0];
                 $product = $pieces[1];
-                if (!array_key_exists($vendor, $vendor_data)) {
+                if (! array_key_exists($vendor, $vendor_data)) {
                     $vendor_data[$vendor] = [];
                 }
                 $vendor_data[$vendor][] = $product;

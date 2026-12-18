@@ -35,7 +35,7 @@ class UberEngineeringBridge extends BridgeAbstract
             $item['title'] = self::decode($title);
             $item['uri'] = $uri;
 
-            if (!empty($article['publishedAt'])) {
+            if (! empty($article['publishedAt'])) {
                 $timestamp = strtotime($article['publishedAt']);
                 $item['timestamp'] = $timestamp !== false ? $timestamp : $article['publishedAt'];
             }
@@ -45,7 +45,7 @@ class UberEngineeringBridge extends BridgeAbstract
                 $item['content'] = $content;
             }
 
-            if (!empty($article['ogImageURL'])) {
+            if (! empty($article['ogImageURL'])) {
                 $item['enclosures'][] = $article['ogImageURL'];
             }
 
@@ -58,7 +58,7 @@ class UberEngineeringBridge extends BridgeAbstract
         $scriptId = '__LOCAL_REDUX_STATE_Newsroom_Article Feed Store_' . rawurlencode($path) . '__';
         $pattern = '#<script type="application/json" id="' . preg_quote($scriptId, '#') . '">\s*(.*?)\s*</script>#s';
 
-        if (!preg_match($pattern, $html, $matches)) {
+        if (! preg_match($pattern, $html, $matches)) {
             throw new \Exception('Unable to find article feed data');
         }
 
@@ -66,7 +66,7 @@ class UberEngineeringBridge extends BridgeAbstract
         $data = Json::decode($payload);
         $articles = $data['relatedPages']['relatedPages'] ?? null;
 
-        if (!is_array($articles)) {
+        if (! is_array($articles)) {
             throw new \Exception('Unable to parse article feed data');
         }
 
@@ -123,7 +123,7 @@ class UberEngineeringBridge extends BridgeAbstract
         }
 
         $description = $html->find('meta[name=description], meta[property=og:description]', 0);
-        if ($description === null || !isset($description->content)) {
+        if ($description === null || ! isset($description->content)) {
             return '';
         }
 

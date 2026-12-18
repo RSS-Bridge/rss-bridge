@@ -1421,7 +1421,7 @@ EOT;
         if ($this->getInput('include_online')) {
             return true;
         }
-        return !$this->isEventOnline($event);
+        return ! $this->isEventOnline($event);
     }
 
     /**

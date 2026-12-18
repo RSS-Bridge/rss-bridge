@@ -192,7 +192,7 @@ class IdealoBridge extends BridgeAbstract
         }
 
         // Only continue if a price has changed and there exists a New, Used or Alternative price (sometimes no new Price _and_ Used Price are shown)
-        if (!($ActualNewPrice === null && $ActualUsedPrice === null && $altPrice === null) && ($PriceNew != $OldPriceNew || $PriceUsed != $OldPriceUsed)) {
+        if (! ($ActualNewPrice === null && $ActualUsedPrice === null && $altPrice === null) && ($PriceNew != $OldPriceNew || $PriceUsed != $OldPriceUsed)) {
             // Get Product Image
             $image = $html->find('.datasheet-cover-image', 0)->src;
 
@@ -255,16 +255,16 @@ class IdealoBridge extends BridgeAbstract
             if ($this->getInput('MaxPriceUsed') == '' && $this->getInput('MaxPriceNew') == '') {
                 // check if a relevant pricechange happened
                 if (
-                    (!$this->getInput('ExcludeNew') && $PriceNew != $OldPriceNew) ||
-                    (!$this->getInput('ExcludeUsed') && $PriceUsed != $OldPriceUsed)
+                    (! $this->getInput('ExcludeNew') && $PriceNew != $OldPriceNew) ||
+                    (! $this->getInput('ExcludeUsed') && $PriceUsed != $OldPriceUsed)
                 ) {
                     $title = 'Priceupdate! ';
 
-                    if (!$this->getInput('ExcludeNew') && isset($PriceNew)) {
+                    if (! $this->getInput('ExcludeNew') && isset($PriceNew)) {
                         $title .= 'NEW' . $this->getPriceTrend($PriceNew, $OldPriceNew) . ' ';
                     }
 
-                    if (!$this->getInput('ExcludeUsed') && isset($PriceUsed)) {
+                    if (! $this->getInput('ExcludeUsed') && isset($PriceUsed)) {
                         $title .= 'USED' . $this->getPriceTrend($PriceUsed, $OldPriceUsed) . ' ';
                     }
                     $title .= $Productname;

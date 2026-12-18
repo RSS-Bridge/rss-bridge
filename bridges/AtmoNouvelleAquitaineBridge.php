@@ -58,7 +58,7 @@ class AtmoNouvelleAquitaineBridge extends BridgeAbstract
         $html = getSimpleHTMLDOM($uri);
 
         $gaugeDom = $html->find('#indice-gauge .c-gauge-title', 0);
-        if (!$gaugeDom) {
+        if (! $gaugeDom) {
             throwServerException(
                 "Impossible de trouver l'indice de qualité de l'air pour cette ville. Le site a probablement changé de structure."
             );
@@ -79,7 +79,7 @@ class AtmoNouvelleAquitaineBridge extends BridgeAbstract
         $html = getSimpleHTMLDOM($uri . '?date=' . $tomorrow);
 
         $gaugeDom = $html->find('#indice-gauge .c-gauge-title', 0);
-        if (!$gaugeDom) {
+        if (! $gaugeDom) {
             throwServerException(
                 "Impossible de trouver l'indice de qualité de l'air de demain pour cette ville. Le site a probablement changé de structure."
             );
@@ -100,7 +100,7 @@ class AtmoNouvelleAquitaineBridge extends BridgeAbstract
         foreach ($html->find('.c-indice-polluant') as $polluant) {
             $titleDom = $polluant->find('.c-indice-polluant-title', 0);
             $qualificatifDom = $polluant->find('.home-map-legend-item span', 0);
-            if (!$titleDom || !$qualificatifDom) {
+            if (! $titleDom || ! $qualificatifDom) {
                 continue;
             }
 
@@ -128,7 +128,7 @@ class AtmoNouvelleAquitaineBridge extends BridgeAbstract
         $html = getSimpleHTMLDOM($uri);
 
         $scriptDom = $html->find('script[data-drupal-selector=drupal-settings-json]', 0);
-        if (!$scriptDom) {
+        if (! $scriptDom) {
             return '';
         }
         $settings = json_decode($scriptDom->innertext, true);
@@ -158,7 +158,7 @@ class AtmoNouvelleAquitaineBridge extends BridgeAbstract
         $code = $dayData ? (string) $dayData['indice_pollen'] : null;
         $label = $code !== null ? ($legend[$code]['qualificatif'] ?? null) : null;
 
-        if (!$label) {
+        if (! $label) {
             return "{$when}, le niveau de pollens est inconnu pour le moment.";
         }
 

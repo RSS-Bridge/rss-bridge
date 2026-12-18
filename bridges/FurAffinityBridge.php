@@ -941,7 +941,7 @@ class FurAffinityBridge extends BridgeAbstract
 
             if ($this->getInput('full') === true) {
                 $submissionHTML = $this->getFASimpleHTMLDOM($submissionURL, $cache);
-                if (!$this->isHiddenSubmission($submissionHTML)) {
+                if (! $this->isHiddenSubmission($submissionHTML)) {
                     $popupDate = $submissionHTML->find('section .popup_date', 0);
                     if ($popupDate) {
                         $item['timestamp'] = strtotime($popupDate->title);

@@ -33,7 +33,7 @@ class BazarakiBridge extends BridgeAbstract
     public function collectData(): void
     {
         $url = $this->getInput('url');
-        if (!str_starts_with($url, 'https://www.bazaraki.com/')) {
+        if (! str_starts_with($url, 'https://www.bazaraki.com/')) {
             throw new \Exception('Nope');
         }
 

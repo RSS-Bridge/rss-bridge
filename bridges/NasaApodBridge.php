@@ -18,14 +18,14 @@ class NasaApodBridge extends FeedExpander
 
     protected function parseItem(array $item): ?array
     {
-        if (!isset($item['apod'])) {
+        if (! isset($item['apod'])) {
             return null;
         }
         $apod = $item['apod'];
 
         // Prepare image hyperlink, if present
         $media = '';
-        if (!empty($apod['hdurl'])) {
+        if (! empty($apod['hdurl'])) {
             $imageUri = e($apod['hdurl']);
             $imageAlt = e($apod['alt'] ?? '');
             $media = sprintf(

@@ -93,8 +93,8 @@ class DiscogsBridge extends BridgeAbstract
             $headers = ['Authorization: Discogs token=' . $this->getOption('personal_access_token')];
         }
 
-        if (!empty($this->getInput('artistid')) || !empty($this->getInput('labelid'))) {
-            if (!empty($this->getInput('artistid'))) {
+        if (! empty($this->getInput('artistid')) || ! empty($this->getInput('labelid'))) {
+            if (! empty($this->getInput('artistid'))) {
                 $url = 'https://api.discogs.com/artists/'
                 . $this->getInput('artistid')
                 . '/releases?sort=year&sort_order=desc';
@@ -132,8 +132,8 @@ class DiscogsBridge extends BridgeAbstract
 
                 $this->items[] = $item;
             }
-        } elseif (!empty($this->getInput('username_wantlist')) || !empty($this->getInput('username_folder'))) {
-            if (!empty($this->getInput('username_wantlist'))) {
+        } elseif (! empty($this->getInput('username_wantlist')) || ! empty($this->getInput('username_folder'))) {
+            if (! empty($this->getInput('username_wantlist'))) {
                 $url = 'https://api.discogs.com/users/'
                 . $this->getInput('username_wantlist')
                 . '/wants?sort=added&sort_order=desc';

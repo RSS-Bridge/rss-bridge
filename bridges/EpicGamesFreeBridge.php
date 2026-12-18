@@ -57,7 +57,7 @@ class EpicGamesFreeBridge extends BridgeAbstract
         foreach ($data as $element) {
             $promo = $element['promotions']['promotionalOffers'][0]['promotionalOffers'][0] ?? false;
             if (
-                !$promo ||
+                ! $promo ||
                 $promo['discountSetting']['discountType'] !== 'PERCENTAGE' ||
                 $promo['discountSetting']['discountPercentage'] !== 0
             ) {

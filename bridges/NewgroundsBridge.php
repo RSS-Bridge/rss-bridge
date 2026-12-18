@@ -26,7 +26,7 @@ class NewgroundsBridge extends BridgeAbstract
     public function collectData(): void
     {
         $username = $this->getInput('username');
-        if (!preg_match('/^\w+$/', $username)) {
+        if (! preg_match('/^\w+$/', $username)) {
             throw new \Exception('Illegal username');
         }
 

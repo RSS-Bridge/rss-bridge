@@ -66,7 +66,7 @@ final class BridgeFactory
         $name = self::normalizeBridgeName($bridgeName);
         $namesLoweredCase = array_map(strtolower(...), $this->bridgeClassNames);
         $nameLoweredCase = strtolower($name);
-        if (!in_array($nameLoweredCase, $namesLoweredCase)) {
+        if (! in_array($nameLoweredCase, $namesLoweredCase)) {
             return null;
         }
         $index = array_search($nameLoweredCase, $namesLoweredCase, true);
@@ -78,7 +78,7 @@ final class BridgeFactory
         if (preg_match('/(.+)(?:\.php)/', $name, $matches)) {
             $name = $matches[1];
         }
-        if (!preg_match('/(Bridge)$/i', $name)) {
+        if (! preg_match('/(Bridge)$/i', $name)) {
             $name = sprintf('%sBridge', $name);
         }
         return $name;

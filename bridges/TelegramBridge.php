@@ -79,13 +79,13 @@ class TelegramBridge extends BridgeAbstract
 
             $dom = getSimpleHTMLDOM($url);
 
-            if (!$this->feedName) {
+            if (! $this->feedName) {
                 $channelTitle = $dom->find('div.tgme_channel_info_header_title span', 0)->plaintext ?? '';
                 $channelTitle = htmlspecialchars_decode($channelTitle, ENT_QUOTES);
                 $this->feedName = $channelTitle . ' (@' . $this->normalizeUsername() . ')';
             }
 
-            if (!$this->feedIcon) {
+            if (! $this->feedIcon) {
                 $photoImg = $dom->find('i.tgme_page_photo_image img', 0);
                 if ($photoImg) {
                     $this->feedIcon = $photoImg->src;
@@ -93,7 +93,7 @@ class TelegramBridge extends BridgeAbstract
             }
 
             $messages = $dom->find('div.tgme_widget_message_wrap.js-widget_message_wrap');
-            if (!$channelTitle && !$messages) {
+            if (! $channelTitle && ! $messages) {
                 throwClientException('Unable to find channel. The channel is non-existing or non-public.');
             }
 
@@ -250,7 +250,7 @@ EOD;
 
     private function processSticker($messageDiv)
     {
-        if (!$this->itemTitle) {
+        if (! $this->itemTitle) {
             $this->itemTitle = '@' . $this->normalizeUsername() . ' posted a sticker';
         }
 
@@ -283,7 +283,7 @@ EOD;
         $title = $poll->find('div.tgme_widget_message_poll_question', 0)->plaintext;
         $type = $poll->find('div.tgme_widget_message_poll_type', 0)->plaintext;
 
-        if (!$this->itemTitle) {
+        if (! $this->itemTitle) {
             $this->itemTitle = $title;
         }
 
@@ -340,7 +340,7 @@ EOD;
 
     private function processVideo($messageDiv): string
     {
-        if (!$this->itemTitle) {
+        if (! $this->itemTitle) {
             $this->itemTitle = '@' . $this->normalizeUsername() . ' posted a video';
         }
 
@@ -367,7 +367,7 @@ EOD;
 
     private function processPhoto($messageDiv): string
     {
-        if (!$this->itemTitle) {
+        if (! $this->itemTitle) {
             $this->itemTitle = '@' . $this->normalizeUsername() . ' posted a photo';
         }
 
@@ -385,7 +385,7 @@ EOD;
 
     private function processNotSupported($messageDiv): string
     {
-        if (!$this->itemTitle) {
+        if (! $this->itemTitle) {
             $this->itemTitle = '@' . $this->normalizeUsername() . ' posted a video';
         }
 
@@ -410,7 +410,7 @@ EOD;
     {
         $attachments = 'File attachments:<br>';
 
-        if (!$this->itemTitle) {
+        if (! $this->itemTitle) {
             $this->itemTitle = '@' . $this->normalizeUsername() . ' posted an attachment';
         }
 
@@ -426,7 +426,7 @@ EOD;
 
     private function processLocation($messageDiv): string
     {
-        if (!$this->itemTitle) {
+        if (! $this->itemTitle) {
             $this->itemTitle = '@' . $this->normalizeUsername() . ' posted a location';
         }
 

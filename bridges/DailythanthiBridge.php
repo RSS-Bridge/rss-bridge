@@ -55,7 +55,7 @@ class DailythanthiBridge extends BridgeAbstract
         foreach ($dom->find('div.ListingNewsWithMEDImage') as $element) {
             $slug = $element->find('a', 1);
             $title = $element->find('h3', 0);
-            if (!$slug || !$title) {
+            if (! $slug || ! $title) {
                 continue;
             }
 
@@ -78,7 +78,7 @@ class DailythanthiBridge extends BridgeAbstract
         $dom = getSimpleHTMLDOMCached($url);
 
         $article = $dom->find('div.details-content-story', 0);
-        if (!$article) {
+        if (! $article) {
             return 'Content Not Found';
         }
 

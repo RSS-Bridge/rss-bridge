@@ -63,7 +63,7 @@ class BundBridge extends BridgeAbstract
             }
 
             $anchor = $article->find('a.m-content-dashboardbox--anchor', 0);
-            if (!$anchor) {
+            if (! $anchor) {
                 continue;
             }
 
@@ -104,7 +104,7 @@ class BundBridge extends BridgeAbstract
             }
 
             $content = '';
-            if (!empty($image)) {
+            if (! empty($image)) {
                 $content .= '<p><img src="' . htmlspecialchars($image) . '" alt="' . htmlspecialchars($title) . '" /></p>';
             }
             $content .= $bodyContent;

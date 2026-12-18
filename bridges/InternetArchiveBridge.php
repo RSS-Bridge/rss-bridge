@@ -158,7 +158,7 @@ class InternetArchiveBridge extends BridgeAbstract
 
     private function processUsername()
     {
-        if (!str_starts_with($this->getInput('username'), '@')) {
+        if (! str_starts_with($this->getInput('username'), '@')) {
             return '@' . $this->getInput('username');
         }
 
@@ -268,7 +268,7 @@ EOD;
 
             $topics = trim($detailsDiv->find('div.C234', 0)->plaintext);
 
-            if (!empty($topics)) {
+            if (! empty($topics)) {
                 $topics = trim($detailsDiv->find('div.C234', 0)->plaintext);
                 $topics = trim(substr($topics, 7));
 

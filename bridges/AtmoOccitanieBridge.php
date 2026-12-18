@@ -30,7 +30,7 @@ class AtmoOccitanieBridge extends BridgeAbstract
 
         $generalMessage = $this->cleanText($html->find('.landing-ville .city-banner .iqa-avertissement', 0)->innertext);
         $recommendationsDom = $html->find('.recommandations', 0);
-        if (!$recommendationsDom) {
+        if (! $recommendationsDom) {
             throwServerException('Impossible de trouver les recommandations pour cette ville. Le site a probablement changé de structure.');
         }
         $recommendationsItemDom = $recommendationsDom->find('.recommandation-item .label');
@@ -85,7 +85,7 @@ class AtmoOccitanieBridge extends BridgeAbstract
     private function getForecastMessage(simple_html_dom $html): string
     {
         $scriptDom = $html->find('script[data-drupal-selector=drupal-settings-json]', 0);
-        if (!$scriptDom) {
+        if (! $scriptDom) {
             return '';
         }
         $settings = json_decode($scriptDom->innertext, true);
@@ -145,7 +145,7 @@ class AtmoOccitanieBridge extends BridgeAbstract
         $legend = [];
         foreach ($html->find('.indice-container') as $container) {
             $titleDom = $container->find('.title', 0);
-            if (!$titleDom || trim($titleDom->plaintext) !== $title) {
+            if (! $titleDom || trim($titleDom->plaintext) !== $title) {
                 continue;
             }
             foreach ($container->find('.indice-item') as $item) {

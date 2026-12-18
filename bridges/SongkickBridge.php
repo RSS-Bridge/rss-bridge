@@ -34,7 +34,7 @@ class SongkickBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!empty($this->name)) {
+        if (! empty($this->name)) {
             return $this->name . ' - ' . parent::getName();
         }
         return parent::getName();
@@ -59,7 +59,7 @@ class SongkickBridge extends BridgeAbstract
 
         $dom = $dom->find('div.container > div.row > div.primary', 0);
 
-        if (!$dom) {
+        if (! $dom) {
             throw new Exception(sprintf('Unable to find css selector on `%s`', $url));
         }
         $dom = defaultLinkTo($dom, $this->getURI());

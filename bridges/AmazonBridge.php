@@ -74,7 +74,7 @@ class AmazonBridge extends BridgeAbstract
             $item = [];
 
             $title = $element->find('h2', 0);
-            if (!$title) {
+            if (! $title) {
                 continue;
             }
 

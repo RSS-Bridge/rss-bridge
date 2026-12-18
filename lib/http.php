@@ -367,7 +367,7 @@ final class Response
     {
         $name = mb_strtolower($name);
         $header = $this->headers[$name] ?? null;
-        if (!$header) {
+        if (! $header) {
             return null;
         }
         if ($all) {

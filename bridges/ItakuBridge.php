@@ -437,7 +437,7 @@ class ItakuBridge extends BridgeAbstract
             $url .= "&owner={$ownerID}";
         }
 
-        if (!$opt['reshares']) {
+        if (! $opt['reshares']) {
             $url .= '&hide_reshares=true';
         }
         if ($opt['rating_s']) {
@@ -688,7 +688,7 @@ class ItakuBridge extends BridgeAbstract
         if ($getJSON) { // get JSON object
             if ($cache) {
                 $data = $this->loadCacheValue($url);
-                if (!$data) {
+                if (! $data) {
                     $data = getContents($url, $httpHeaders, $curlOptions);
                     $this->saveCacheValue($url, $data);
                 }

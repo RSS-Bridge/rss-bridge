@@ -213,7 +213,7 @@ class DeveloppezDotComBridge extends FeedExpander
 
         // Now we can look for the blog writer/creator
         $author = $articleHTMLContent->find('[itemprop="creator"]', 0);
-        if (!empty($author)) {
+        if (! empty($author)) {
             $item['author'] = $author->outertext;
         }
 
@@ -226,7 +226,7 @@ class DeveloppezDotComBridge extends FeedExpander
     private function getRssUrl(): string
     {
         $domain = $this->getInput('domain');
-        if (!empty($domain)) {
+        if (! empty($domain)) {
             return 'https://' . $domain . self::DOMAIN . self::RSS_URL;
         }
 
@@ -293,7 +293,7 @@ class DeveloppezDotComBridge extends FeedExpander
     {
         // First we check if this paragraph is a video
         $videoUrl = $this->getVideoUrl($p);
-        if (!empty($videoUrl)) {
+        if (! empty($videoUrl)) {
             // If this is a video, we just return a link to the video
             // &#128250; => 🎞️
             return '<p>
@@ -320,7 +320,7 @@ class DeveloppezDotComBridge extends FeedExpander
 
         // We should not trim the strings to avoid the <a> to be glued to the
         // text like: the software<a href="...">started</a>to...
-        if (!empty($decodedTxt)) {
+        if (! empty($decodedTxt)) {
             // We manage to decode the text, so we take the decoded version
             return $this->formatParagraph($decodedTxt);
         }

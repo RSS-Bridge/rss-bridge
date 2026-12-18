@@ -17,16 +17,16 @@ class FindfeedAction implements ActionInterface
         $url = $request->get('url');
         $format = $request->get('format');
 
-        if (!$url) {
+        if (! $url) {
             return new Response('You must specify a url', 400);
         }
-        if (!$format) {
+        if (! $format) {
             return new Response('You must specify a format', 400);
         }
 
         $results = [];
         foreach ($this->bridgeFactory->getBridgeClassNames() as $bridgeClassName) {
-            if (!$this->bridgeFactory->isEnabled($bridgeClassName)) {
+            if (! $this->bridgeFactory->isEnabled($bridgeClassName)) {
                 continue;
             }
 

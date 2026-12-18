@@ -52,12 +52,12 @@ class BAEBridge extends BridgeAbstract
             $item['author'] = $htmlDetail->find('aside.membre > h2', 0)->innertext;
 
             $content = $htmlDetail->find('article > p', 0)->innertext;
-            if (!empty($this->getInput('keyword'))) {
+            if (! empty($this->getInput('keyword'))) {
                 $keyword = $this->removeAccents(strtolower($this->getInput('keyword')));
                 $cleanTitle = $this->removeAccents(strtolower($item['title']));
-                if (!str_contains($cleanTitle, $keyword)) {
+                if (! str_contains($cleanTitle, $keyword)) {
                     $cleanContent = $this->removeAccents(strtolower($content));
-                    if (!str_contains($cleanContent, $keyword)) {
+                    if (! str_contains($cleanContent, $keyword)) {
                         continue;
                     }
                 }
@@ -92,7 +92,7 @@ class BAEBridge extends BridgeAbstract
     public function getURI()
     {
         $uri = parent::getURI();
-        if (!empty($this->getInput('type'))) {
+        if (! empty($this->getInput('type'))) {
             if ($this->getInput('type') == 'boat') {
                 $uri .= '/navigations.html';
             } elseif ($this->getInput('type') == 'skipper') {

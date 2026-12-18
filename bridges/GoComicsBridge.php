@@ -75,10 +75,10 @@ class GoComicsBridge extends BridgeAbstract
             }
         }
 
-        if (!$comicFound) { // fallback if both methods failed (assumes daily comic)
+        if (! $comicFound) { // fallback if both methods failed (assumes daily comic)
             $prevbutton = $landingpage->find('a[class*="ComicNavigation-module-scss-module__"]', 0);
 
-            if (!$prevbutton || empty($prevbutton->href)) {
+            if (! $prevbutton || empty($prevbutton->href)) {
                 throw new \Exception('Could not find the previous comic URL. Please create a new GitHub issue.');
             }
             if (preg_match('/(\d{4}\/\d{2}\/\d{2})/', $prevbutton->href, $nclmatches)) {
@@ -119,7 +119,7 @@ class GoComicsBridge extends BridgeAbstract
             $this->items[] = $item;
 
             $button_previous = $html->find('a[class*="__controls__button_previous"]', 0);
-            if (!$button_previous) {
+            if (! $button_previous) {
                 break;
             }
             $link = rtrim(self::URI, '/') . $button_previous->href;

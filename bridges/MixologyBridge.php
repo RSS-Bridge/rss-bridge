@@ -62,12 +62,12 @@ class MixologyBridge extends BridgeAbstract
         $article = getSimpleHTMLDOMCached($item['uri']);
 
         $authorLink = $article->find('.beitrag-author a', 0);
-        if (!empty($authorLink)) {
+        if (! empty($authorLink)) {
             $item['author'] = $authorLink->plaintext;
         }
 
         $timeElement = $article->find('.beitrag-date time', 0);
-        if (!empty($timeElement)) {
+        if (! empty($timeElement)) {
             $item['timestamp'] = strtotime($timeElement->datetime);
         }
 

@@ -133,11 +133,11 @@ class MarktplaatsBridge extends BridgeAbstract
             $query .= '&PriceCentsTo=' . $this->getInput('t');
         }
         if ($this->getInput('s') !== null) {
-            if (!$this->getInput('s')) {
+            if (! $this->getInput('s')) {
                 $excludeGlobal = true;
             }
         }
-        if (!empty($this->getInput('c'))) {
+        if (! empty($this->getInput('c'))) {
             $query .= '&l1CategoryId=' . $this->getInput('c');
         }
         if ($this->getInput('sc') !== null) {
@@ -148,7 +148,7 @@ class MarktplaatsBridge extends BridgeAbstract
         $jsonObj = Json::decode($jsonString, false);
 
         foreach ($jsonObj->listings as $listing) {
-            if (!$excludeGlobal || $listing->location->distanceMeters >= 0) {
+            if (! $excludeGlobal || $listing->location->distanceMeters >= 0) {
                 $item = [];
                 $item['uri'] = 'https://marktplaats.nl' . $listing->vipUrl;
                 $item['title'] = $listing->title;
@@ -157,7 +157,7 @@ class MarktplaatsBridge extends BridgeAbstract
                 $item['content'] = $listing->description;
                 $item['categories'] = $listing->verticals;
                 $item['uid'] = $listing->itemId;
-                if ($this->getInput('i') !== null && !empty($listing->imageUrls)) {
+                if ($this->getInput('i') !== null && ! empty($listing->imageUrls)) {
                     $item['enclosures'] = $listing->imageUrls;
                     if (is_array($listing->imageUrls)) {
                         foreach ($listing->imageUrls as $imgurl) {
@@ -174,7 +174,7 @@ class MarktplaatsBridge extends BridgeAbstract
                 }
                 $item['content'] .= "<br>\n<br>\nPrice: " . $listing->priceInfo->priceCents / 100;
                 $item['content'] .= '&nbsp;&nbsp;(' . $listing->priceInfo->priceType . ')';
-                if (!empty($listing->location->cityName)) {
+                if (! empty($listing->location->cityName)) {
                     $item['content'] .= "<br><br>\n" . $listing->location->cityName;
                 }
                 if ($this->getInput('r') !== null) {

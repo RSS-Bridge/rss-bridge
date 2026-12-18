@@ -146,7 +146,7 @@ class Arte7Bridge extends BridgeAbstract
             $item['timestamp'] = strtotime($element['videoRightsBegin']);
             $item['title'] = $element['title'];
 
-            if (!empty($element['subtitle'])) {
+            if (! empty($element['subtitle'])) {
                 $item['title'] = $element['title'] . ' | ' . $element['subtitle'];
             }
 

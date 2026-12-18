@@ -49,7 +49,7 @@ function getContents(
 
     $url = Url::normalizeScheme($url);
 
-    if (!Url::validate($url)) {
+    if (! Url::validate($url)) {
         throw new \Exception(sprintf('Invalid URL: %s', $url));
     }
 
@@ -106,7 +106,7 @@ function getContents(
         $config['max_filesize'] = $maxFileSize * 2 ** 20;
     }
 
-    if (Configuration::getConfig('proxy', 'url') && !defined('NOPROXY')) {
+    if (Configuration::getConfig('proxy', 'url') && ! defined('NOPROXY')) {
         $config['proxy'] = Configuration::getConfig('proxy', 'url');
     }
 
@@ -124,11 +124,11 @@ function getContents(
         ];
     }
 
-    if (!Configuration::getConfig('http', 'allow_private_addresses') && $ip->isPrivate()) {
+    if (! Configuration::getConfig('http', 'allow_private_addresses') && $ip->isPrivate()) {
         throw new Exception(sprintf('Private addresses disallowed: %s (%s)', $ip, $host));
     }
 
-    if (!Configuration::getConfig('http', 'allow_reserved_addresses') && $ip->isReserved()) {
+    if (! Configuration::getConfig('http', 'allow_reserved_addresses') && $ip->isReserved()) {
         throw new Exception(sprintf('Reserved addresses disallowed: %s (%s)', $ip, $host));
     }
 
@@ -265,7 +265,7 @@ function getSimpleHTMLDOMCached(
 
     $cacheKey = 'pages_' . $url;
     $content = $cache->get($cacheKey);
-    if (!$content) {
+    if (! $content) {
         $content = getContents($url, $header ?? [], $opts ?? []);
         $cache->set($cacheKey, $content, $ttl);
     }

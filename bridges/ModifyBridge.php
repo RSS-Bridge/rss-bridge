@@ -88,7 +88,7 @@ class ModifyBridge extends FeedExpander
     public function collectData(): void
     {
         $url = $this->getInput('url');
-        if (!Url::validate($url)) {
+        if (! Url::validate($url)) {
             throw new \Exception('The url parameter must either refer to http or https protocol.');
         }
         $this->collectExpandableDatas($this->getURI());
@@ -153,9 +153,9 @@ class ModifyBridge extends FeedExpander
 
     private function buildPattern($pattern): string
     {
-        if (!str_contains($pattern, '#')) {
+        if (! str_contains($pattern, '#')) {
             $delimiter = '#';
-        } elseif (!str_contains($pattern, '/')) {
+        } elseif (! str_contains($pattern, '/')) {
             $delimiter = '/';
         } else {
             throw new \Exception('Cannot use both / and # inside filter');

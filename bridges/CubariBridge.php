@@ -23,7 +23,7 @@ class CubariBridge extends BridgeAbstract
 
     public function getName(): string
     {
-        if (!empty($this->mangaTitle)) {
+        if (! empty($this->mangaTitle)) {
             return $this->mangaTitle . ' - ' . self::NAME;
         }
         return self::NAME;

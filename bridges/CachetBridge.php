@@ -76,7 +76,7 @@ class CachetBridge extends BridgeAbstract
     public function collectData(): void
     {
         $ping = getContents(urljoin($this->getURI(), '/api/v1/ping'));
-        if (!$this->validatePing($ping)) {
+        if (! $this->validatePing($ping)) {
             throwClientException('Provided URI is invalid!');
         }
 

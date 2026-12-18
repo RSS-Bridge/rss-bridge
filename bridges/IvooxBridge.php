@@ -52,7 +52,7 @@ class IvooxBridge extends BridgeAbstract
 
         foreach ($html->find('div.flip-container') as $flipper) {
             $linkcount = 0;
-            if (!empty($flipper->find('div.modulo-type-banner'))) {
+            if (! empty($flipper->find('div.modulo-type-banner'))) {
                 // ad
                 continue;
             }
@@ -127,7 +127,7 @@ class IvooxBridge extends BridgeAbstract
         foreach ($originalLocales as $localeSetting) {
             if (str_contains($localeSetting, '=')) {
                 [$category, $locale] = explode('=', $localeSetting);
-                if (!defined($category)) {
+                if (! defined($category)) {
                     continue;
                 }
                 $category = constant($category);

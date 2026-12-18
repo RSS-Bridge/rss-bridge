@@ -129,7 +129,7 @@ EOD;
 
             $contentTags = $video->contentTags ?? [];
             foreach ($contentTags as $tag) {
-                if (!$tag->isLanguageTag) {
+                if (! $tag->isLanguageTag) {
                     $item['categories'][] = $tag->localizedName;
                 }
             }

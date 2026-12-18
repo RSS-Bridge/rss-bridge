@@ -24,7 +24,7 @@ class StorytelBridge extends BridgeAbstract
     {
         $url = $this->getInput('url');
 
-        if (!preg_match('/^https:\/\/www\.storytel\.com/', $url)) {
+        if (! preg_match('/^https:\/\/www\.storytel\.com/', $url)) {
             throwServerException('Invalid URL: Only Storytel URLs are allowed.');
         }
 

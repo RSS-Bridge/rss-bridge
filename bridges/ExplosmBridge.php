@@ -40,7 +40,7 @@ class ExplosmBridge extends BridgeAbstract
             $html = getSimpleHTMLDOM($url);
 
             $element = $html->find('[class*=ComicImage]', 0);
-            if (!$element) {
+            if (! $element) {
                 break; // skip, if element was not found
             }
             $date = $element->find('[class^=Author__Right] p', 0)->plaintext;
@@ -67,12 +67,12 @@ class ExplosmBridge extends BridgeAbstract
     {
         $html = getSimpleHTMLDOM(self::URI);
         $script = $html->find('script#__NEXT_DATA__', 0);
-        if (!$script) {
+        if (! $script) {
             throwServerException('Could not find latest Explosm comic');
         }
         $data = Json::decode($script->innertext);
         foreach ($data['props']['pageProps']['urqlState'] ?? [] as $entry) {
-            if (!is_string($entry['data'] ?? null)) {
+            if (! is_string($entry['data'] ?? null)) {
                 continue;
             }
             $entryData = Json::decode($entry['data']);

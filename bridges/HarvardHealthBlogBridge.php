@@ -33,7 +33,7 @@ class HarvardHealthBlogBridge extends BridgeAbstract
             }
 
             $data = $element->find('a[class="hover:text-red transition-colors duration-200"]', 0);
-            if (!$data) {
+            if (! $data) {
                 continue;
             }
 
@@ -56,12 +56,12 @@ class HarvardHealthBlogBridge extends BridgeAbstract
         $dom = getSimpleHTMLDOMCached($url);
 
         $article = $dom->find('div[class*="content-repository-content"]', 0);
-        if (!$article) {
+        if (! $article) {
             return 'Content Not Found';
         }
 
         // remove article image
-        if (!$this->getInput('image')) {
+        if (! $this->getInput('image')) {
             $image = $article->find('p', 0);
             $image->remove();
         }

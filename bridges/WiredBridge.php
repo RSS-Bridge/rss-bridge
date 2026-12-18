@@ -34,7 +34,7 @@ class WiredBridge extends FeedExpander
     public function collectData(): void
     {
         $feed = $this->getInput('feed');
-        if (empty($feed) || !ctype_alpha(str_replace('-', '', $feed))) {
+        if (empty($feed) || ! ctype_alpha(str_replace('-', '', $feed))) {
             throwClientException('Invalid feed, please check the "feed" parameter.');
         }
 
@@ -61,12 +61,12 @@ class WiredBridge extends FeedExpander
         $item['content'] = $this->extractArticleContent($article);
 
         $headline = $originalContent;
-        if (!empty($headline)) {
+        if (! empty($headline)) {
             $item['content'] = '<p><b>' . $headline . '</b></p>' . $item['content'];
         }
 
         $item_image = $article->find('meta[property="og:image"]', 0);
-        if (!empty($item_image)) {
+        if (! empty($item_image)) {
             $item['enclosures'] = [$item_image->content];
             $item['content'] = '<p><img src="' . $item_image->content . '" /></p>' . $item['content'];
         }
@@ -84,7 +84,7 @@ class WiredBridge extends FeedExpander
             $truncate = false;
         }
 
-        if (!empty($content)) {
+        if (! empty($content)) {
             $content = $content->innertext;
         }
 

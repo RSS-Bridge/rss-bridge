@@ -253,7 +253,7 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
                 $voddate = ($this->getInput('language') === 'en') ? $vod_to->format('F j, Y') : $vod_to->format('Y-m-d');
                 $spantag = '<span dir="' . (in_array($this->getInput('language'), self::$rtlLanguages) ? 'rtl' : 'ltr') . '">';
 
-                if (!is_numeric($movielength)) {
+                if (! is_numeric($movielength)) {
                     $movielength = 'Unknown length';
                 } else {
                     $mov_secondsraw = (int) floor((float) $movielength);
