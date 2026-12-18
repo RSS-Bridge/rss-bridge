@@ -3,11 +3,14 @@
 class GBAtempBridge extends BridgeAbstract
 {
     const MAINTAINER = 'ORelio';
+
     const NAME = 'GBAtemp';
+
     const URI = 'https://gbatemp.net/';
+
     const DESCRIPTION = 'GBAtemp is a user friendly underground video game community.';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'type' => [
             'name' => 'Type',
             'type' => 'list',
@@ -15,12 +18,12 @@ class GBAtempBridge extends BridgeAbstract
                 'News' => 'N',
                 'Reviews' => 'R',
                 'Tutorials' => 'T',
-                'Forum' => 'F'
-            ]
-        ]
+                'Forum' => 'F',
+            ],
+        ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
 
@@ -32,7 +35,7 @@ class GBAtempBridge extends BridgeAbstract
                     $time = $this->findItemDate($newsItem);
                     $author = $newsItem->find('a.username', 0)->plaintext;
                     $title = $this->decodeHtmlEntities($newsItem->find('h2.news_title', 0)->plaintext);
-                    $content = $this->fetchPostContent($url, self::URI);
+                    $content = $this->fetchPostContent($url);
                     $this->items[] = $this->buildItem($url, $title, $author, $time, $img, $content);
                     unset($newsItem); // Some items are heavy, freeing the item proactively helps saving memory
                 }
@@ -47,7 +50,7 @@ class GBAtempBridge extends BridgeAbstract
                     $time = $this->findItemDate($content);
                     $intro = '<p><b>' . ($content->find('div#review_introduction', 0)->plaintext) . '</b></p>';
                     $review = $content->find('div#review_main', 0)->innertext;
-                    $content = $this->cleanupPostContent($intro . $review, self::URI);
+                    $content = $this->cleanupPostContent($intro . $review);
                     $this->items[] = $this->buildItem($url, $title, $author, $time, $img, $content);
                     unset($reviewItem); // Free up memory
                 }
@@ -58,7 +61,7 @@ class GBAtempBridge extends BridgeAbstract
                     $title = $this->decodeHtmlEntities($tutorialItem->find('a', 1)->plaintext);
                     $time = $this->findItemDate($tutorialItem);
                     $author = $tutorialItem->find('a.username', 0)->plaintext;
-                    $content = $this->fetchPostContent($url, self::URI);
+                    $content = $this->fetchPostContent($url);
                     $this->items[] = $this->buildItem($url, $title, $author, $time, null, $content);
                     unset($tutorialItem); // Free up memory
                 }
@@ -69,7 +72,7 @@ class GBAtempBridge extends BridgeAbstract
                     $title = $this->decodeHtmlEntities($postItem->find('a', 1)->plaintext);
                     $time = $this->findItemDate($postItem);
                     $author = $postItem->find('a.username', 0)->plaintext;
-                    $content = $this->fetchPostContent($url, self::URI);
+                    $content = $this->fetchPostContent($url);
                     $this->items[] = $this->buildItem($url, $title, $author, $time, null, $content);
                     unset($postItem); // Free up memory
                 }
@@ -77,20 +80,17 @@ class GBAtempBridge extends BridgeAbstract
         }
     }
 
-    private function fetchPostContent($uri, $site_url)
+    private function fetchPostContent($uri): string
     {
         $html = getSimpleHTMLDOMCached($uri);
-        if (!$html) {
-            return 'Could not request GBAtemp: ' . $uri;
-        }
         $var = $html->find('#review_main', 0);
-        if (!$var) {
+        if (! $var) {
             $var = $html->find('div.message-userContent article.message-body', 0);
         }
-        return $this->cleanupPostContent($var->innertext, $site_url);
+        return $this->cleanupPostContent($var->innertext);
     }
 
-    private function buildItem($uri, $title, $author, $timestamp, $thumbnail, $content)
+    private function buildItem($uri, string $title, $author, int|false $timestamp, $thumbnail, string $content): array
     {
         $item = [];
         $item['uri'] = $uri;
@@ -98,20 +98,20 @@ class GBAtempBridge extends BridgeAbstract
         $item['author'] = $author;
         $item['timestamp'] = $timestamp;
         $item['content'] = $content;
-        if (!empty($thumbnail)) {
+        if (! empty($thumbnail)) {
             $item['enclosures'] = [$thumbnail];
         }
         return $item;
     }
 
-    private function decodeHtmlEntities($text)
+    private function decodeHtmlEntities($text): string
     {
         $text = html_entity_decode($text);
         $convmap = [0x0, 0x2FFFF, 0, 0xFFFF];
         return trim(mb_decode_numericentity($text, $convmap, 'UTF-8'));
     }
 
-    private function cleanupPostContent($content, $site_url)
+    private function cleanupPostContent($content): string
     {
         $content = defaultLinkTo($content, self::URI);
         $content = stripWithDelimiters($content, '<script', '</script>');
@@ -120,32 +120,31 @@ class GBAtempBridge extends BridgeAbstract
         return $this->decodeHtmlEntities($content);
     }
 
-    private function findItemDate($item)
+    private function findItemDate($item): int|false
     {
-        $time = 0;
         $dateField = $item->find('time', 0);
         if (is_object($dateField)) {
-            $time = strtotime($dateField->datetime);
+            return strtotime($dateField->datetime);
         }
-        return $time;
+        return 0;
     }
 
-    private function findItemImage($item, $selector)
+    private function findItemImage($item, string $selector)
     {
         $img = extractFromDelimiters($item->find($selector, 0)->style, 'url(', ')');
         $paramPos = strpos($img, '?');
         if ($paramPos !== false) {
             $img = substr($img, 0, $paramPos);
         }
-        if (!str_ends_with($img, '.png') && !str_ends_with($img, '.jpg')) {
-            $img = $img . '#.image';
+        if (! str_ends_with($img, '.png') && ! str_ends_with($img, '.jpg')) {
+            $img .= '#.image';
         }
         return urljoin(self::URI, $img);
     }
 
     public function getName()
     {
-        if (!is_null($this->getInput('type'))) {
+        if ($this->getInput('type') !== null) {
             return 'GBAtemp ' . $this->getKey('type');
         }
 

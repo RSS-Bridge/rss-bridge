@@ -3,30 +3,34 @@
 class CaschyBridge extends FeedExpander
 {
     const MAINTAINER = 'Tone866';
+
     const NAME = 'Caschys Blog';
+
     const URI = 'https://stadt-bremerhaven.de/';
+
     const CACHE_TIMEOUT = 1800; // 30min
     const DESCRIPTION = 'Returns the full articles instead of only the intro';
+
     const PARAMETERS = [[
         'category' => [
             'name' => 'Category',
             'type' => 'list',
             'values' => [
-                'Alle News'
-                => 'https://stadt-bremerhaven.de/feed/'
-            ]
+                'Alle News' => 'https://stadt-bremerhaven.de/feed/',
+            ],
         ],
         'limit' => [
             'name' => 'Limit',
             'type' => 'number',
             'required' => false,
             'title' => 'Specify number of full articles to return',
-            'defaultValue' => 5
-        ]
+            'defaultValue' => 5,
+        ],
     ]];
+
     const LIMIT = 5;
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas(
             $this->getInput('category'),
@@ -36,21 +40,21 @@ class CaschyBridge extends FeedExpander
 
     protected function parseItem(array $item)
     {
-        if (strpos($item['uri'], 'https://stadt-bremerhaven.de/') !== 0) {
+        if (! str_starts_with($item['uri'], 'https://stadt-bremerhaven.de/')) {
             return $item;
         }
 
         $article = getSimpleHTMLDOMCached($item['uri']);
 
-        if ($article) {
-            $article = defaultLinkTo($article, $item['uri']);
-            $item = $this->addArticleToItem($item, $article);
-        }
+        $article = defaultLinkTo($article, $item['uri']);
 
-        return $item;
+        return $this->addArticleToItem($item, $article);
     }
 
-    private function addArticleToItem($item, $article)
+    /**
+     * @param array<string, mixed> $item
+     */
+    private function addArticleToItem(array $item, $article): array
     {
         // remove unwanted stuff
         foreach (

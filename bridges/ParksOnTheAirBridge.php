@@ -3,16 +3,22 @@
 class ParksOnTheAirBridge extends BridgeAbstract
 {
     const MAINTAINER = 's0lesurviv0r';
+
     const NAME = 'Parks On The Air Spots';
+
     const URI = 'https://pota.app/#';
+
     const API_URI = 'https://api.pota.app/spot/activator';
+
     const CACHE_TIMEOUT = 60; // 1m
     const DESCRIPTION = 'Parks On The Air Activator Spots';
 
-    public function collectData()
+    public function collectData(): void
     {
         $header = ['Content-type:application/json'];
-        $opts = [CURLOPT_HTTPGET => 1];
+        $opts = [
+            CURLOPT_HTTPGET => 1,
+        ];
         $json = getContents(self::API_URI, $header, $opts);
 
         $spots = json_decode($json, true);
@@ -35,7 +41,7 @@ EOL;
                 'uri' => $park_link,
                 'title' => $title,
                 'content' => $content,
-                'timestamp' => $spot['spotTime']
+                'timestamp' => $spot['spotTime'],
             ];
         }
     }

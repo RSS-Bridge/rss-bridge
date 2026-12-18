@@ -5,9 +5,13 @@ declare(strict_types=1);
 class MagicTheGatheringBridge extends BridgeAbstract
 {
     const NAME = 'Magic: The Gathering';
+
     const URI = 'https://magic.wizards.com/en/news/';
+
     const DESCRIPTION = 'Daily MTG - MTG News, Announcements, and Podcasts';
+
     const MAINTAINER = 'thefranke';
+
     const CACHE_TIMEOUT = 86400;
 
     const PARAMETERS = [
@@ -25,12 +29,12 @@ class MagicTheGatheringBridge extends BridgeAbstract
                     'Magic Story' => 'magic-story',
                     'Making Magic' => 'making-magic',
                     'MTG Arena' => 'mtg-arena',
-                ]
-            ]
-        ]
+                ],
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = static::URI . $this->getInput('category');
 

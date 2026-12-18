@@ -3,11 +3,14 @@
 class GOGBridge extends BridgeAbstract
 {
     const NAME = 'GOGBridge';
+
     const MAINTAINER = 'teromene';
+
     const URI = 'https://gog.com';
+
     const DESCRIPTION = 'Returns the latest releases from GOG.com';
 
-    public function collectData()
+    public function collectData(): void
     {
         $values = getContents('https://catalog.gog.com/v1/catalog?limit=48&order=desc%3AstoreReleaseDate');
         $decodedValues = json_decode($values);
@@ -26,15 +29,15 @@ class GOGBridge extends BridgeAbstract
             }
 
             $this->items[] = $item;
-            $limit += 1;
+            ++$limit;
 
-            if ($limit == 10) {
+            if ($limit === 10) {
                 break;
             }
         }
     }
 
-    private function buildGameContentPage($game)
+    private function buildGameContentPage($game): string
     {
         $gameDescriptionText = getContents('https://api.gog.com/products/' . $game->id . '?expand=description');
 

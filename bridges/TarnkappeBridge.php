@@ -3,10 +3,14 @@
 class TarnkappeBridge extends FeedExpander
 {
     const MAINTAINER = 'Tone866';
+
     const NAME = 'tarnkappe';
+
     const URI = 'https://tarnkappe.info/';
+
     const CACHE_TIMEOUT = 1800; // 30min
     const DESCRIPTION = 'Returns the full articles instead of only the intro';
+
     const PARAMETERS = [[
         'category' => [
             'name' => 'Category',
@@ -22,12 +26,13 @@ class TarnkappeBridge extends FeedExpander
             'type' => 'number',
             'required' => false,
             'title' => 'Specify number of full articles to return',
-            'defaultValue' => 10
-        ]
+            'defaultValue' => 10,
+        ],
     ]];
+
     const LIMIT = 10;
 
-    public function collectData()
+    public function collectData(): void
     {
         if (empty($this->getInput('category'))) {
             $category = 'https://tarnkappe.info/feed';
@@ -43,21 +48,21 @@ class TarnkappeBridge extends FeedExpander
 
     protected function parseItem(array $item)
     {
-        if (strpos($item['uri'], 'https://tarnkappe.info/') !== 0) {
+        if (! str_starts_with($item['uri'], 'https://tarnkappe.info/')) {
             return $item;
         }
 
         $article = getSimpleHTMLDOMCached($item['uri']);
 
-        if ($article) {
-            $article = defaultLinkTo($article, $item['uri']);
-            $item = $this->addArticleToItem($item, $article);
-        }
+        $article = defaultLinkTo($article, $item['uri']);
 
-        return $item;
+        return $this->addArticleToItem($item, $article);
     }
 
-    private function addArticleToItem($item, $article)
+    /**
+     * @param array<string, mixed> $item
+     */
+    private function addArticleToItem(array $item, $article): array
     {
         $item['content'] = $article->find('a.image-header', 0);
 

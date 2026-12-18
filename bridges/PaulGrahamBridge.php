@@ -3,24 +3,28 @@
 class PaulGrahamBridge extends BridgeAbstract
 {
     const NAME = 'Paul Graham Essays';
+
     const URI = 'https://www.paulgraham.com/articles.html';
+
     const DESCRIPTION = 'Returns the latest Paul Graham essays in display order';
+
     const MAINTAINER = 'Claire (for Stéphane)';
+
     const CACHE_TIMEOUT = 3600;
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
 
-    // Navigate to the right TD
-    // /html/body/table/tbody/tr/td[3]
+        // Navigate to the right TD
+        // /html/body/table/tbody/tr/td[3]
         $tables = $html->find('body table');
-        if (!isset($tables[0])) {
+        if (! isset($tables[0])) {
             return;
         }
 
         $tds = $tables[0]->find('td');
-        if (!isset($tds[2])) {
+        if (! isset($tds[2])) {
             return;
         }
 
@@ -28,27 +32,27 @@ class PaulGrahamBridge extends BridgeAbstract
 
         // Find all inner tables (each one holds a single essay link)
         $essayTables = $contentTd->find('table');
-        if (!isset($essayTables[1])) {
+        if (! isset($essayTables[1])) {
             return;
         }
 
         $essayTable = $essayTables[1];
 
-    // /html/body/table/tbody/tr/td[3]/table[2]/tbody/tr[2]/td/font/a
+        // /html/body/table/tbody/tr/td[3]/table[2]/tbody/tr[2]/td/font/a
 
         $links = $essayTable->find('font');
 
         $essayLinks = [];
         foreach ($links as $t) {
             $link = $t->find('a', 0);
-            if (!$link) {
+            if (! $link) {
                 continue;
             }
 
             $href = trim($link->href);
             $title = trim($link->plaintext);
 
-            if (empty($href) || strpos($href, 'http') === 0 || !preg_match('/\.html$/', $href)) {
+            if (empty($href) || str_starts_with($href, 'http') || ! preg_match('/\.html$/', $href)) {
                 continue;
             }
 
@@ -70,21 +74,19 @@ class PaulGrahamBridge extends BridgeAbstract
             ];
 
             $essayHtml = getSimpleHTMLDOMCached($essay['url']);
-            if ($essayHtml) {
-                $essayTables = $essayHtml->find('body table');
-                if (isset($essayTables[0])) {
-                    $essayTds = $essayTables[0]->find('td');
-                    if (isset($essayTds[2])) {
-                        $mainContent = $essayTds[2]->innertext;
-                        $mainDom = str_get_html($mainContent);
+            $essayTables = $essayHtml->find('body table');
+            if (isset($essayTables[0])) {
+                $essayTds = $essayTables[0]->find('td');
+                if (isset($essayTds[2])) {
+                    $mainContent = $essayTds[2]->innertext;
+                    $mainDom = str_get_html($mainContent);
 
-                        // Strip unwanted layout elements
-                        foreach ($mainDom->find('map, img, script') as $el) {
-                            $el->outertext = '';
-                        }
-
-                        $item['content'] = $mainDom->save();
+                    // Strip unwanted layout elements
+                    foreach ($mainDom->find('map, img, script') as $el) {
+                        $el->outertext = '';
                     }
+
+                    $item['content'] = $mainDom->save();
                 }
             }
 
@@ -92,4 +94,3 @@ class PaulGrahamBridge extends BridgeAbstract
         }
     }
 }
-

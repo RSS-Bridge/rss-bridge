@@ -1,13 +1,10 @@
 <?php
 
-final class FrontpageAction implements ActionInterface
+final readonly class FrontpageAction implements ActionInterface
 {
-    private BridgeFactory $bridgeFactory;
-
     public function __construct(
-        BridgeFactory $bridgeFactory
+        private BridgeFactory $bridgeFactory
     ) {
-        $this->bridgeFactory = $bridgeFactory;
     }
 
     public function __invoke(Request $request): Response
@@ -22,7 +19,7 @@ final class FrontpageAction implements ActionInterface
         foreach ($this->bridgeFactory->getMissingEnabledBridges() as $missingEnabledBridge) {
             $messages[] = [
                 'body' => sprintf('Warning : Bridge "%s" not found', $missingEnabledBridge),
-                'level' => 'warning'
+                'level' => 'warning',
             ];
         }
 
@@ -35,7 +32,8 @@ final class FrontpageAction implements ActionInterface
             }
         }
 
-        $response = new Response(render(__DIR__ . '/../templates/frontpage.html.php', [
+        // TODO: The rendered template could be cached, but beware config changes that changes the html
+        return new Response(render(__DIR__ . '/../templates/frontpage.html.php', [
             'messages'          => $messages,
             'admin_email'       => Configuration::getConfig('admin', 'email'),
             'admin_telegram'    => Configuration::getConfig('admin', 'telegram'),
@@ -43,9 +41,6 @@ final class FrontpageAction implements ActionInterface
             'active_bridges'    => $activeBridges,
             'total_bridges'     => count($bridgeClassNames),
         ]));
-
-        // TODO: The rendered template could be cached, but beware config changes that changes the html
-        return $response;
     }
 
     public static function render(
@@ -55,7 +50,6 @@ final class FrontpageAction implements ActionInterface
     ): string {
         $uri = $bridge->getURI();
         $name = $bridge->getName();
-        $icon = $bridge->getIcon();
         $description = $bridge->getDescription();
         $parameters = $bridge->getParameters();
 
@@ -75,7 +69,7 @@ final class FrontpageAction implements ActionInterface
             $parameters['global']['_cache_timeout'] = [
                 'name' => 'Cache timeout in seconds',
                 'type' => 'number',
-                'defaultValue' => $bridge->getCacheTimeout()
+                'defaultValue' => $bridge->getCacheTimeout(),
             ];
         }
 
@@ -85,7 +79,7 @@ final class FrontpageAction implements ActionInterface
                 class="bridge-card"
                 id="bridge-{$bridgeClassName}"
                 data-ref="{$name}"
-                data-short-name="$shortName"
+                data-short-name="{$shortName}"
             >
 
             <a style="position: absolute; top: 10px; left: 10px" href="#bridge-{$bridgeClassName}">
@@ -119,7 +113,7 @@ final class FrontpageAction implements ActionInterface
                     $contextParameters = array_merge($contextParameters, $parameters['global']);
                 }
 
-                if (!is_numeric($contextName)) {
+                if (! is_numeric($contextName)) {
                     // This is a named context
                     $card .= '<h5>' . $contextName . "</h5>\n";
                 }
@@ -129,9 +123,9 @@ final class FrontpageAction implements ActionInterface
         }
 
         $card .= html_tag('label', 'Show less', [
-                'class' => 'showless',
-                'for'   => "showmore-$bridgeClassName",
-            ]) . "\n";
+            'class' => 'showless',
+            'for'   => "showmore-{$bridgeClassName}",
+        ]) . "\n";
 
         if (Configuration::getConfig('admin', 'donations') && $bridge->getDonationURI()) {
             $card .= sprintf(
@@ -140,7 +134,9 @@ final class FrontpageAction implements ActionInterface
                 $bridge->getDonationURI()
             );
         } else {
-            $card .= html_tag('p', $bridge->getMaintainer(), ['class' => 'maintainer']) . "\n";
+            $card .= html_tag('p', $bridge->getMaintainer(), [
+                'class' => 'maintainer',
+            ]) . "\n";
         }
         $card .= "</section>\n\n";
 
@@ -162,37 +158,35 @@ final class FrontpageAction implements ActionInterface
 
         if (Configuration::getConfig('authentication', 'token') && $token) {
             $form .= html_input([
-                    'type'  => 'hidden',
-                    'name'  => 'token',
-                    'value' => $token,
-                ]) . "\n";
+                'type'  => 'hidden',
+                'name'  => 'token',
+                'value' => $token,
+            ]) . "\n";
         }
 
-        if (!empty($contextName)) {
+        if (! empty($contextName)) {
             $form .= html_input([
-                    'type'  => 'hidden',
-                    'name'  => 'context',
-                    'value' => $contextName,
-                ]) . "\n";
+                'type'  => 'hidden',
+                'name'  => 'context',
+                'value' => $contextName,
+            ]) . "\n";
         }
 
         $form .= '<div class="parameters">' . "\n";
 
         foreach ($parameters as $id => $parameter) {
-            if (!isset($parameter['exampleValue'])) {
-                $parameter['exampleValue'] = '';
-            }
+            $parameter['exampleValue'] ??= '';
 
-            if (!isset($parameter['defaultValue'])) {
-                $parameter['defaultValue'] = '';
-            }
+            $parameter['defaultValue'] ??= '';
 
             $idArg = 'arg-' . urlencode($bridgeClassName) . '-' . urlencode($contextName) . '-' . urlencode($id);
 
-            $form .= html_tag('label', $parameter['name'], ['for' => $idArg]) . "\n";
+            $form .= html_tag('label', $parameter['name'], [
+                'for' => $idArg,
+            ]) . "\n";
 
             if (
-                !isset($parameter['type'])
+                ! isset($parameter['type'])
                 || $parameter['type'] === 'text'
             ) {
                 $form .= self::getTextInput($parameter, $idArg, $id) . "\n";
@@ -223,25 +217,30 @@ final class FrontpageAction implements ActionInterface
                 ];
             }
 
-            if ($params) {
+            if ($params !== []) {
                 $form .= html_tag('i', 'i', $params) . "\n";
             } else {
-                $form .= html_tag('i', ' ', ['class' => 'no-info']) . "\n";
+                $form .= html_tag('i', ' ', [
+                    'class' => 'no-info',
+                ]) . "\n";
             }
         }
 
         $form .= "</div>\n\n";
 
         $form .= html_tag('button', 'Generate feed', [
-                'type'          => 'submit',
-                'name'          => 'format',
-                'value'         => 'Html',
-                'formtarget'    => '_blank',
-            ]) . "\n";
+            'type'          => 'submit',
+            'name'          => 'format',
+            'value'         => 'Html',
+            'formtarget'    => '_blank',
+        ]) . "\n";
 
         return $form . "</form>\n\n";
     }
 
+    /**
+     * @param array<string, mixed> $parameter
+     */
     public static function getTextInput(array $parameter, string $id, string $name): string
     {
         $pattern = $parameter['pattern'] ?? null;
@@ -260,6 +259,9 @@ final class FrontpageAction implements ActionInterface
         ]);
     }
 
+    /**
+     * @param array<string, mixed> $parameter
+     */
     public static function getNumberInput(array $parameter, string $id, string $name): string
     {
         $pattern = $parameter['pattern'] ?? null;
@@ -278,6 +280,9 @@ final class FrontpageAction implements ActionInterface
         ]);
     }
 
+    /**
+     * @param array<string, mixed> $parameter
+     */
     public static function getCheckboxInput(array $parameter, string $id, string $name): string
     {
         return html_input([
@@ -288,6 +293,9 @@ final class FrontpageAction implements ActionInterface
         ]);
     }
 
+    /**
+     * @param array<string, mixed> $parameter
+     */
     public static function getListInput(array $parameter, string $id, string $name): string
     {
         $list = sprintf('<select id="%s" name="%s">', $id, $name) . "\n";

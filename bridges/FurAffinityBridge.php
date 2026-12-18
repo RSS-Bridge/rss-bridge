@@ -3,21 +3,25 @@
 class FurAffinityBridge extends BridgeAbstract
 {
     const NAME = 'FurAffinity';
+
     const URI = 'https://www.furaffinity.net';
+
     const CACHE_TIMEOUT = 300; // 5min
     const DESCRIPTION = 'Returns posts from various sections of FurAffinity';
+
     const MAINTAINER = 'Roliga, mruac';
+
     const CONFIGURATION = [
         'aCookie' => [
             'required' => false,
-            'defaultValue' => 'ca6e4566-9d81-4263-9444-653b142e35f8'
-
+            'defaultValue' => 'ca6e4566-9d81-4263-9444-653b142e35f8',
         ],
         'bCookie' => [
             'required' => false,
-            'defaultValue' => '4ce65691-b50f-4742-a990-bf28d6de16ee'
-        ]
+            'defaultValue' => '4ce65691-b50f-4742-a990-bf28d6de16ee',
+        ],
     ];
+
     const PARAMETERS = [
         'Search' => [
             'q' => [
@@ -28,7 +32,7 @@ class FurAffinityBridge extends BridgeAbstract
             'rating-general' => [
                 'name' => 'General',
                 'type' => 'checkbox',
-                'defaultValue' => 'checked'
+                'defaultValue' => 'checked',
             ],
             'rating-mature' => [
                 'name' => 'Mature',
@@ -46,39 +50,39 @@ class FurAffinityBridge extends BridgeAbstract
                     '3 Days' => '3days',
                     'A Week' => 'week',
                     'A Month' => 'month',
-                    'All time' => 'all'
+                    'All time' => 'all',
                 ],
-                'defaultValue' => 'all'
+                'defaultValue' => 'all',
             ],
             'type-art' => [
                 'name' => 'Art',
                 'type' => 'checkbox',
-                'defaultValue' => 'checked'
+                'defaultValue' => 'checked',
             ],
             'type-flash' => [
                 'name' => 'Flash',
                 'type' => 'checkbox',
-                'defaultValue' => 'checked'
+                'defaultValue' => 'checked',
             ],
             'type-photo' => [
                 'name' => 'Photography',
                 'type' => 'checkbox',
-                'defaultValue' => 'checked'
+                'defaultValue' => 'checked',
             ],
             'type-music' => [
                 'name' => 'Music',
                 'type' => 'checkbox',
-                'defaultValue' => 'checked'
+                'defaultValue' => 'checked',
             ],
             'type-story' => [
                 'name' => 'Story',
                 'type' => 'checkbox',
-                'defaultValue' => 'checked'
+                'defaultValue' => 'checked',
             ],
             'type-poetry' => [
                 'name' => 'Poetry',
                 'type' => 'checkbox',
-                'defaultValue' => 'checked'
+                'defaultValue' => 'checked',
             ],
             'mode' => [
                 'name' => 'Match mode',
@@ -86,29 +90,29 @@ class FurAffinityBridge extends BridgeAbstract
                 'values' => [
                     'All of the words' => 'all',
                     'Any of the words' => 'any',
-                    'Extended' => 'extended'
+                    'Extended' => 'extended',
                 ],
-                'defaultValue' => 'extended'
+                'defaultValue' => 'extended',
             ],
             'limit' => [
                 'name' => 'Limit',
                 'type' => 'number',
                 'required' => true,
                 'defaultValue' => 10,
-                'title' => 'Limit number of submissions to return. -1 for unlimited.'
+                'title' => 'Limit number of submissions to return. -1 for unlimited.',
             ],
             'full' => [
                 'name' => 'Full view',
                 'title' => 'Include description, tags, date and larger image in article. Uses more bandwidth.',
                 'type' => 'checkbox',
-                'defaultValue' => 'checked'
+                'defaultValue' => 'checked',
             ],
             'cache' => [
                 'name' => 'Cache submission pages',
                 'title' => 'Reduces requests to FA when Full view is enabled. Changes to submission details may be delayed.',
                 'type' => 'checkbox',
-                'defaultValue' => 'checked'
-            ]
+                'defaultValue' => 'checked',
+            ],
         ],
         'Browse' => [
             'cat' => [
@@ -127,21 +131,21 @@ class FurAffinityBridge extends BridgeAbstract
                         'Icons' => 9,
                         'Mosaics' => 10,
                         'Photography' => 11,
-                        'Sculpting' => 12
+                        'Sculpting' => 12,
                     ],
                     'Readable Art' => [
                         'Story' => 13,
                         'Poetry' => 14,
-                        'Prose' => 15
+                        'Prose' => 15,
                     ],
                     'Audio Art' => [
                         'Music' => 16,
-                        'Podcasts' => 17
+                        'Podcasts' => 17,
                     ],
                     'Downloadable' => [
                         'Skins' => 18,
                         'Handhelds' => 19,
-                        'Resources' => 20
+                        'Resources' => 20,
                     ],
                     'Other Stuff' => [
                         'Adoptables' => 21,
@@ -154,10 +158,10 @@ class FurAffinityBridge extends BridgeAbstract
                         'Scraps' => 28,
                         'Wallpaper' => 29,
                         'YCH / Sale' => 30,
-                        'Other' => 31
-                    ]
+                        'Other' => 31,
+                    ],
                 ],
-                'defaultValue' => 1
+                'defaultValue' => 1,
             ],
             'atype' => [
                 'name' => 'Type',
@@ -177,7 +181,7 @@ class FurAffinityBridge extends BridgeAbstract
                         'Scenery' => 11,
                         'Still Life' => 12,
                         'Tutorials' => 13,
-                        'Miscellaneous' => 14
+                        'Miscellaneous' => 14,
                     ],
                     'Fetish / Furry specialty' => [
                         'Baby fur' => 101,
@@ -199,7 +203,7 @@ class FurAffinityBridge extends BridgeAbstract
                         'Transformation' => 116,
                         'Vore' => 117,
                         'Water Sports' => 118,
-                        'General Furry Art' => 100
+                        'General Furry Art' => 100,
                     ],
                     'Music' => [
                         'Techno' => 201,
@@ -216,10 +220,10 @@ class FurAffinityBridge extends BridgeAbstract
                         'Pop' => 212,
                         'Rap' => 213,
                         'Industrial' => 214,
-                        'Other Music' => 200
-                    ]
+                        'Other Music' => 200,
+                    ],
                 ],
-                'defaultValue' => 1
+                'defaultValue' => 1,
             ],
             'species' => [
                 'name' => 'Species',
@@ -230,7 +234,7 @@ class FurAffinityBridge extends BridgeAbstract
                         'Frog' => 1001,
                         'Newt' => 1002,
                         'Salamander' => 1003,
-                        'Amphibian (Other)' => 1000
+                        'Amphibian (Other)' => 1000,
                     ],
                     'Aquatic' => [
                         'Cephalopod' => 2001,
@@ -240,7 +244,7 @@ class FurAffinityBridge extends BridgeAbstract
                         'Seal' => 6068,
                         'Shark' => 2006,
                         'Whale' => 2003,
-                        'Aquatic (Other)' => 2000
+                        'Aquatic (Other)' => 2000,
                     ],
                     'Avian' => [
                         'Corvid' => 3001,
@@ -254,14 +258,14 @@ class FurAffinityBridge extends BridgeAbstract
                         'Owl' => 3009,
                         'Phoenix' => 3010,
                         'Swan' => 3011,
-                        'Avian (Other)' => 3000
+                        'Avian (Other)' => 3000,
                     ],
                     'Bears &amp; Ursines' => [
-                        'Bear' => 6002
+                        'Bear' => 6002,
                     ],
                     'Camelids' => [
                         'Camel' => 6074,
-                        'Llama' => 6036
+                        'Llama' => 6036,
                     ],
                     'Canines &amp; Lupines' => [
                         'Coyote' => 6008,
@@ -272,17 +276,17 @@ class FurAffinityBridge extends BridgeAbstract
                         'Jackal' => 6013,
                         'Husky' => 6014,
                         'Wolf' => 6016,
-                        'Canine (Other)' => 6017
+                        'Canine (Other)' => 6017,
                     ],
                     'Cervines' => [
-                        'Cervine (Other)' => 6018
+                        'Cervine (Other)' => 6018,
                     ],
                     'Cows &amp; Bovines' => [
                         'Antelope' => 6004,
                         'Cows' => 6003,
                         'Gazelle' => 6005,
                         'Goat' => 6006,
-                        'Bovines (General)' => 6007
+                        'Bovines (General)' => 6007,
                     ],
                     'Dragons' => [
                         'Eastern Dragon' => 4001,
@@ -290,13 +294,13 @@ class FurAffinityBridge extends BridgeAbstract
                         'Serpent' => 4003,
                         'Western Dragon' => 4004,
                         'Wyvern' => 4005,
-                        'Dragon (Other)' => 4000
+                        'Dragon (Other)' => 4000,
                     ],
                     'Equestrians' => [
                         'Donkey' => 6019,
                         'Horse' => 6034,
                         'Pony' => 6073,
-                        'Zebra' => 6071
+                        'Zebra' => 6071,
                     ],
                     'Exotic &amp; Mythicals' => [
                         'Argonian' => 5002,
@@ -323,7 +327,7 @@ class FurAffinityBridge extends BridgeAbstract
                         'Unicorn' => 5023,
                         'Xenomorph' => 5024,
                         'Alien (Other)' => 5001,
-                        'Exotic (Other)' => 5000
+                        'Exotic (Other)' => 5000,
                     ],
                     'Felines' => [
                         'Domestic Cat' => 6020,
@@ -336,13 +340,13 @@ class FurAffinityBridge extends BridgeAbstract
                         'Ocelot' => 6027,
                         'Panther' => 6028,
                         'Tiger' => 6029,
-                        'Feline (Other)' => 6030
+                        'Feline (Other)' => 6030,
                     ],
                     'Insects' => [
                         'Arachnid' => 8000,
                         'Mantid' => 8004,
                         'Scorpion' => 8005,
-                        'Insect (Other)' => 8003
+                        'Insect (Other)' => 8003,
                     ],
                     'Mammals (Other)' => [
                         'Bat' => 6001,
@@ -358,7 +362,7 @@ class FurAffinityBridge extends BridgeAbstract
                         'Meerkat' => 6043,
                         'Mongoose' => 6044,
                         'Rhinoceros' => 6063,
-                        'Mammals (Other)' => 6000
+                        'Mammals (Other)' => 6000,
                     ],
                     'Marsupials' => [
                         'Opossum' => 6037,
@@ -366,7 +370,7 @@ class FurAffinityBridge extends BridgeAbstract
                         'Koala' => 6039,
                         'Quoll' => 6040,
                         'Wallaby' => 6041,
-                        'Marsupial (Other)' => 6042
+                        'Marsupial (Other)' => 6042,
                     ],
                     'Mustelids' => [
                         'Badger' => 6045,
@@ -375,14 +379,14 @@ class FurAffinityBridge extends BridgeAbstract
                         'Otter' => 6047,
                         'Skunk' => 6069,
                         'Weasel' => 6049,
-                        'Mustelid (Other)' => 6051
+                        'Mustelid (Other)' => 6051,
                     ],
                     'Primates' => [
                         'Gorilla' => 6054,
                         'Human' => 6055,
                         'Lemur' => 6056,
                         'Monkey' => 6057,
-                        'Primate (Other)' => 6058
+                        'Primate (Other)' => 6058,
                     ],
                     'Reptillian' => [
                         'Alligator &amp; Crocodile' => 7001,
@@ -391,26 +395,26 @@ class FurAffinityBridge extends BridgeAbstract
                         'Lizard' => 7005,
                         'Snakes &amp; Serpents' => 7006,
                         'Turtle' => 7007,
-                        'Reptilian (Other)' => 7000
+                        'Reptilian (Other)' => 7000,
                     ],
                     'Rodents' => [
                         'Beaver' => 6064,
                         'Mouse' => 6065,
                         'Rat' => 6061,
                         'Squirrel' => 6070,
-                        'Rodent (Other)' => 6067
+                        'Rodent (Other)' => 6067,
                     ],
                     'Vulpines' => [
                         'Fennec' => 6072,
                         'Fox' => 6075,
-                        'Vulpine (Other)' => 6015
+                        'Vulpine (Other)' => 6015,
                     ],
                     'Other' => [
                         'Dinosaur' => 8001,
-                        'Wolverine' => 6050
-                    ]
+                        'Wolverine' => 6050,
+                    ],
                 ],
-                'defaultValue' => 1
+                'defaultValue' => 1,
             ],
             'gender' => [
                 'name' => 'Gender',
@@ -422,14 +426,14 @@ class FurAffinityBridge extends BridgeAbstract
                     'Herm' => 4,
                     'Transgender' => 5,
                     'Multiple characters' => 6,
-                    'Other / Not Specified' => 7
+                    'Other / Not Specified' => 7,
                 ],
-                'defaultValue' => 0
+                'defaultValue' => 0,
             ],
             'rating_general' => [
                 'name' => 'General',
                 'type' => 'checkbox',
-                'defaultValue' => 'checked'
+                'defaultValue' => 'checked',
             ],
             'rating_mature' => [
                 'name' => 'Mature',
@@ -444,36 +448,34 @@ class FurAffinityBridge extends BridgeAbstract
                 'type' => 'number',
                 'required' => true,
                 'defaultValue' => 10,
-                'title' => 'Limit number of submissions to return. -1 for unlimited.'
+                'title' => 'Limit number of submissions to return. -1 for unlimited.',
             ],
             'full' => [
                 'name' => 'Full view',
                 'title' => 'Include description, tags, date and larger image in article. Uses more bandwidth.',
                 'type' => 'checkbox',
-                'defaultValue' => 'checked'
+                'defaultValue' => 'checked',
             ],
             'cache' => [
                 'name' => 'Cache submission pages',
                 'title' => 'Reduces requests to FA when Full view is enabled. Changes to submission details may be delayed.',
                 'type' => 'checkbox',
-                'defaultValue' => 'checked'
-            ]
-
+                'defaultValue' => 'checked',
+            ],
         ],
         'Journals' => [
             'username-journals' => [
                 'name' => 'Username',
                 'required' => true,
                 'exampleValue' => 'dhw',
-                'title' => 'Lowercase username as seen in URLs'
+                'title' => 'Lowercase username as seen in URLs',
             ],
             'limit' => [
                 'name' => 'Limit',
                 'type' => 'number',
                 'defaultValue' => -1,
-                'title' => 'Limit number of journals to return. -1 for unlimited.'
-            ]
-
+                'title' => 'Limit number of journals to return. -1 for unlimited.',
+            ],
         ],
         'Single Journal' => [
             'journal-id' => [
@@ -481,133 +483,133 @@ class FurAffinityBridge extends BridgeAbstract
                 'required' => true,
                 'exampleValue' => '10008853',
                 'type' => 'number',
-                'title' => 'Number seen in journal URL'
-            ]
+                'title' => 'Number seen in journal URL',
+            ],
         ],
         'Gallery' => [
             'username-gallery' => [
                 'name' => 'Username',
                 'required' => true,
                 'exampleValue' => 'dhw',
-                'title' => 'Lowercase username as seen in URLs'
+                'title' => 'Lowercase username as seen in URLs',
             ],
             'limit' => [
                 'name' => 'Limit',
                 'type' => 'number',
                 'required' => true,
                 'defaultValue' => 10,
-                'title' => 'Limit number of submissions to return. -1 for unlimited.'
+                'title' => 'Limit number of submissions to return. -1 for unlimited.',
             ],
             'full' => [
                 'name' => 'Full view',
                 'title' => 'Include description, tags, date and larger image in article. Uses more bandwidth.',
                 'type' => 'checkbox',
-                'defaultValue' => 'checked'
+                'defaultValue' => 'checked',
             ],
             'cache' => [
                 'name' => 'Cache submission pages',
                 'title' => 'Reduces requests to FA when Full view is enabled. Changes to submission details may be delayed.',
                 'type' => 'checkbox',
-                'defaultValue' => 'checked'
-            ]
+                'defaultValue' => 'checked',
+            ],
         ],
         'Scraps' => [
             'username-scraps' => [
                 'name' => 'Username',
                 'required' => true,
                 'exampleValue' => 'dhw',
-                'title' => 'Lowercase username as seen in URLs'
+                'title' => 'Lowercase username as seen in URLs',
             ],
             'limit' => [
                 'name' => 'Limit',
                 'type' => 'number',
                 'required' => true,
                 'defaultValue' => 10,
-                'title' => 'Limit number of submissions to return. -1 for unlimited.'
+                'title' => 'Limit number of submissions to return. -1 for unlimited.',
             ],
             'full' => [
                 'name' => 'Full view',
                 'title' => 'Include description, tags, date and larger image in article. Uses more bandwidth.',
                 'type' => 'checkbox',
-                'defaultValue' => 'checked'
+                'defaultValue' => 'checked',
             ],
             'cache' => [
                 'name' => 'Cache submission pages',
                 'title' => 'Reduces requests to FA when Full view is enabled. Changes to submission details may be delayed.',
                 'type' => 'checkbox',
-                'defaultValue' => 'checked'
-            ]
+                'defaultValue' => 'checked',
+            ],
         ],
         'Favorites' => [
             'username-favorites' => [
                 'name' => 'Username',
                 'required' => true,
                 'exampleValue' => 'dhw',
-                'title' => 'Lowercase username as seen in URLs'
+                'title' => 'Lowercase username as seen in URLs',
             ],
             'limit' => [
                 'name' => 'Limit',
                 'type' => 'number',
                 'required' => true,
                 'defaultValue' => 10,
-                'title' => 'Limit number of submissions to return. -1 for unlimited.'
+                'title' => 'Limit number of submissions to return. -1 for unlimited.',
             ],
             'full' => [
                 'name' => 'Full view',
                 'title' => 'Include description, tags, date and larger image in article. Uses more bandwidth.',
                 'type' => 'checkbox',
-                'defaultValue' => 'checked'
+                'defaultValue' => 'checked',
             ],
             'cache' => [
                 'name' => 'Cache submission pages',
                 'title' => 'Reduces requests to FA when Full view is enabled. Changes to submission details may be delayed.',
                 'type' => 'checkbox',
-                'defaultValue' => 'checked'
-            ]
+                'defaultValue' => 'checked',
+            ],
         ],
         'Gallery Folder' => [
             'username-folder' => [
                 'name' => 'Username',
                 'required' => true,
                 'exampleValue' => 'kopk',
-                'title' => 'Lowercase username as seen in URLs'
+                'title' => 'Lowercase username as seen in URLs',
             ],
             'folder-id' => [
                 'name' => 'Folder ID',
                 'required' => true,
                 'exampleValue' => '1031990',
                 'type' => 'number',
-                'title' => 'Number seen in folder URL'
+                'title' => 'Number seen in folder URL',
             ],
             'limit' => [
                 'name' => 'Limit',
                 'type' => 'number',
                 'required' => true,
                 'defaultValue' => 10,
-                'title' => 'Limit number of submissions to return. -1 for unlimited.'
+                'title' => 'Limit number of submissions to return. -1 for unlimited.',
             ],
             'full' => [
                 'name' => 'Full view',
                 'title' => 'Include description, tags, date and larger image in article. Uses more bandwidth.',
                 'type' => 'checkbox',
-                'defaultValue' => 'checked'
+                'defaultValue' => 'checked',
             ],
             'cache' => [
                 'name' => 'Cache submission pages',
                 'title' => 'Reduces requests to FA when Full view is enabled. Changes to submission details may be delayed.',
                 'type' => 'checkbox',
-                'defaultValue' => 'checked'
-            ]
-        ]
+                'defaultValue' => 'checked',
+            ],
+        ],
     ];
 
     /*
      * This was aquired by creating a new user on FA then
      * extracting the cookie from the browsers dev console.
      */
-    private $FA_AUTH_COOKIE;
+    private ?string $FA_AUTH_COOKIE = null;
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $params = [];
 
@@ -670,14 +672,14 @@ class FurAffinityBridge extends BridgeAbstract
                 return $this->getInput('username-favorites');
             case 'Gallery Folder':
                 return $this->getInput('username-folder')
-                . '\'s Folder '
+                . "'s Folder "
                 . $this->getInput('folder-id');
             default:
                 $name = parent::getName();
                 if ($this->getOption('aCookie') !== null) {
                     $username = $this->loadCacheValue('username');
                     if ($username) {
-                        $name = $username . '\'s ' . parent::getName();
+                        $name = $username . "'s " . parent::getName();
                     }
                 }
                 return $name;
@@ -757,25 +759,25 @@ class FurAffinityBridge extends BridgeAbstract
         }
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->FA_AUTH_COOKIE = 'b=' . $this->getOption('bCookie') . '; a=' . $this->getOption('aCookie');
         switch ($this->queriedContext) {
             case 'Search':
                 $data = [
-                'q' => $this->getInput('q'),
-                'perpage' => 72,
-                'rating-general' => ($this->getInput('rating-general') === true ? 'on' : 0),
-                'rating-mature' => ($this->getInput('rating-mature') === true ? 'on' : 0),
-                'rating-adult' => ($this->getInput('rating-adult') === true ? 'on' : 0),
-                'range' => $this->getInput('range'),
-                'type-art' => ($this->getInput('type-art') === true ? 'on' : 0),
-                'type-flash' => ($this->getInput('type-flash') === true ? 'on' : 0),
-                'type-photo' => ($this->getInput('type-photo') === true ? 'on' : 0),
-                'type-music' => ($this->getInput('type-music') === true ? 'on' : 0),
-                'type-story' => ($this->getInput('type-story') === true ? 'on' : 0),
-                'type-poetry' => ($this->getInput('type-poetry') === true ? 'on' : 0),
-                'mode' => $this->getInput('mode')
+                    'q' => $this->getInput('q'),
+                    'perpage' => 72,
+                    'rating-general' => ($this->getInput('rating-general') === true ? 'on' : 0),
+                    'rating-mature' => ($this->getInput('rating-mature') === true ? 'on' : 0),
+                    'rating-adult' => ($this->getInput('rating-adult') === true ? 'on' : 0),
+                    'range' => $this->getInput('range'),
+                    'type-art' => ($this->getInput('type-art') === true ? 'on' : 0),
+                    'type-flash' => ($this->getInput('type-flash') === true ? 'on' : 0),
+                    'type-photo' => ($this->getInput('type-photo') === true ? 'on' : 0),
+                    'type-music' => ($this->getInput('type-music') === true ? 'on' : 0),
+                    'type-story' => ($this->getInput('type-story') === true ? 'on' : 0),
+                    'type-poetry' => ($this->getInput('type-poetry') === true ? 'on' : 0),
+                    'mode' => $this->getInput('mode'),
                 ];
                 $html = $this->postFASimpleHTMLDOM($data);
                 $limit = (is_int($this->getInput('limit')) ? $this->getInput('limit') : 10);
@@ -783,14 +785,14 @@ class FurAffinityBridge extends BridgeAbstract
                 break;
             case 'Browse':
                 $data = [
-                'cat' => $this->getInput('cat'),
-                'atype' => $this->getInput('atype'),
-                'species' => $this->getInput('species'),
-                'gender' => $this->getInput('gender'),
-                'perpage' => 72,
-                'rating_general' => ($this->getInput('rating_general') === true ? 'on' : 0),
-                'rating_mature' => ($this->getInput('rating_mature') === true ? 'on' : 0),
-                'rating_adult' => ($this->getInput('rating_adult') === true ? 'on' : 0)
+                    'cat' => $this->getInput('cat'),
+                    'atype' => $this->getInput('atype'),
+                    'species' => $this->getInput('species'),
+                    'gender' => $this->getInput('gender'),
+                    'perpage' => 72,
+                    'rating_general' => ($this->getInput('rating_general') === true ? 'on' : 0),
+                    'rating_mature' => ($this->getInput('rating_mature') === true ? 'on' : 0),
+                    'rating_adult' => ($this->getInput('rating_adult') === true ? 'on' : 0),
                 ];
                 $html = $this->postFASimpleHTMLDOM($data);
                 $limit = (is_int($this->getInput('limit-browse')) ? $this->getInput('limit-browse') : 10);
@@ -816,17 +818,20 @@ class FurAffinityBridge extends BridgeAbstract
         }
     }
 
-    private function postFASimpleHTMLDOM($data)
+    /**
+     * @param array<string, mixed> $data
+     */
+    private function postFASimpleHTMLDOM(array $data)
     {
         $opts = [
-                CURLOPT_CUSTOMREQUEST => 'POST',
-                CURLOPT_POSTFIELDS => http_build_query($data)
-            ];
+            CURLOPT_CUSTOMREQUEST => 'POST',
+            CURLOPT_POSTFIELDS => http_build_query($data),
+        ];
         $header = [
-                'Host: ' . parse_url(self::URI, PHP_URL_HOST),
-                'Content-Type: application/x-www-form-urlencoded',
-                'Cookie: ' . $this->FA_AUTH_COOKIE
-            ];
+            'Host: ' . parse_url(self::URI, PHP_URL_HOST),
+            'Content-Type: application/x-www-form-urlencoded',
+            'Cookie: ' . $this->FA_AUTH_COOKIE,
+        ];
 
         $html = getSimpleHTMLDOM($this->getURI(), $header, $opts);
         $html = defaultLinkTo($html, $this->getURI());
@@ -834,11 +839,11 @@ class FurAffinityBridge extends BridgeAbstract
         return $html;
     }
 
-    private function getFASimpleHTMLDOM($url, $cache = false)
+    private function getFASimpleHTMLDOM($url, bool $cache = false)
     {
         $header = [
-                'Cookie: ' . $this->FA_AUTH_COOKIE
-            ];
+            'Cookie: ' . $this->FA_AUTH_COOKIE,
+        ];
 
         if ($cache) {
             $html = getSimpleHTMLDOMCached($url, 86400, $header); // 24 hours
@@ -846,12 +851,11 @@ class FurAffinityBridge extends BridgeAbstract
             $html = getSimpleHTMLDOM($url, $header);
         }
         $this->saveLoggedInUser($html);
-        $html = defaultLinkTo($html, $url);
 
-        return $html;
+        return defaultLinkTo($html, $url);
     }
 
-    private function saveLoggedInUser($html)
+    private function saveLoggedInUser($html): void
     {
         $current_user = $html->find('#my-username', 0);
         if ($current_user !== null) {
@@ -863,7 +867,7 @@ class FurAffinityBridge extends BridgeAbstract
         }
     }
 
-    private function itemsFromJournalList($html, $limit)
+    private function itemsFromJournalList($html, int $limit): void
     {
         foreach ($html->find('table[id^=jid:]') as $journal) {
             # allows limit = -1 to mean 'unlimited'
@@ -889,7 +893,7 @@ class FurAffinityBridge extends BridgeAbstract
         }
     }
 
-    private function itemsFromJournal($html)
+    private function itemsFromJournal($html): void
     {
         $this->setReferrerPolicy($html);
         $item = [];
@@ -910,7 +914,7 @@ class FurAffinityBridge extends BridgeAbstract
         $this->items[] = $item;
     }
 
-    private function itemsFromSubmissionList($html, $limit)
+    private function itemsFromSubmissionList($html, int $limit): void
     {
         $cache = ($this->getInput('cache') === true);
 
@@ -933,11 +937,11 @@ class FurAffinityBridge extends BridgeAbstract
             );
             $item['author'] = $figure->find('figcaption p a[href*=/user/]', 0)->title;
 
-            $item['content'] = "<a href=\"$submissionURL\"> <img src=\"{$imgURL}\" referrerpolicy=\"no-referrer\"/></a>";
+            $item['content'] = "<a href=\"{$submissionURL}\"> <img src=\"{$imgURL}\" referrerpolicy=\"no-referrer\"/></a>";
 
             if ($this->getInput('full') === true) {
                 $submissionHTML = $this->getFASimpleHTMLDOM($submissionURL, $cache);
-                if (!$this->isHiddenSubmission($submissionHTML)) {
+                if (! $this->isHiddenSubmission($submissionHTML)) {
                     $popupDate = $submissionHTML->find('section .popup_date', 0);
                     if ($popupDate) {
                         $item['timestamp'] = strtotime($popupDate->title);
@@ -968,7 +972,7 @@ class FurAffinityBridge extends BridgeAbstract
                         $description = '';
                     }
 
-                    $item['content'] = "<a href=\"$submissionURL\"> <img src=\"{$imgURL}\" referrerpolicy=\"no-referrer\"/></a><p>{$description}</p>";
+                    $item['content'] = "<a href=\"{$submissionURL}\"> <img src=\"{$imgURL}\" referrerpolicy=\"no-referrer\"/></a><p>{$description}</p>";
                 }
             }
 
@@ -976,7 +980,7 @@ class FurAffinityBridge extends BridgeAbstract
         }
     }
 
-    private function setReferrerPolicy(&$html)
+    private function setReferrerPolicy(&$html): void
     {
         foreach ($html->find('img') as $img) {
             /*
@@ -989,10 +993,10 @@ class FurAffinityBridge extends BridgeAbstract
         }
     }
 
-    private function isHiddenSubmission($html)
+    private function isHiddenSubmission($html): bool
     {
-        //Disabled accounts prevents their userpage, gallery, favorites and journals from being viewed.
-        //Submissions can require maturity limit or logged-in account.
+        // Disabled accounts prevents their userpage, gallery, favorites and journals from being viewed.
+        // Submissions can require maturity limit or logged-in account.
         $system_message = $html->find('.section-body.alignleft', 0);
         $system_message = $system_message ? $system_message->plaintext : '';
 

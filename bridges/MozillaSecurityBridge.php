@@ -3,13 +3,17 @@
 class MozillaSecurityBridge extends BridgeAbstract
 {
     const MAINTAINER = 'm0le.net';
+
     const NAME = 'Mozilla Security Advisories';
+
     const URI = 'https://www.mozilla.org/en-US/security/advisories/';
+
     const CACHE_TIMEOUT = 7200; // 2h
     const DESCRIPTION = 'Mozilla Security Advisories';
+
     const WEBROOT = 'https://www.mozilla.org';
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
 
@@ -19,7 +23,7 @@ class MozillaSecurityBridge extends BridgeAbstract
         $articles = $html->find('div[id="main-content"] h2');
 
         foreach ($articles as $element) {
-            //Limit total amount of requests
+            // Limit total amount of requests
             if (count($this->items) >= 20) {
                 break;
             }

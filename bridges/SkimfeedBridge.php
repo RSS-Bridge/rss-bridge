@@ -3,18 +3,26 @@
 class SkimfeedBridge extends BridgeAbstract
 {
     const CONTEXT_NEWS_BOX = 'News box';
+
     const CONTEXT_HOT_TOPICS = 'Hot topics';
+
     const CONTEXT_TECH_NEWS = 'Tech news';
+
     const CONTEXT_CUSTOM = 'Custom feed';
 
     const NAME = 'Skimfeed';
+
     const URI = 'https://skimfeed.com';
+
     const DESCRIPTION = 'Returns feeds from Skimfeed, also supports custom feeds!';
+
     const MAINTAINER = 'logmanoriginal';
+
     const CACHE_TIMEOUT = 3600;
 
     const PARAMETERS = [
-        self::CONTEXT_NEWS_BOX => [ // auto-generated (see below)
+        self::CONTEXT_NEWS_BOX => [
+            // auto-generated (see below)
             'box_channel' => [
                 'name' => 'Channel',
                 'type' => 'list',
@@ -59,11 +67,12 @@ class SkimfeedBridge extends BridgeAbstract
                     'Venture Beat' => '/news/venture-beat.html',
                     'ReadWriteWeb' => '/news/readwriteweb.html',
                     'High Scalability' => '/news/high-scalability.html',
-                ]
-            ]
+                ],
+            ],
         ],
         self::CONTEXT_HOT_TOPICS => [],
-        self::CONTEXT_TECH_NEWS => [ // auto-generated (see below)
+        self::CONTEXT_TECH_NEWS => [
+            // auto-generated (see below)
             'tech_channel' => [
                 'name' => 'Tech channel',
                 'type' => 'list',
@@ -78,7 +87,6 @@ class SkimfeedBridge extends BridgeAbstract
                         'Mashable' => '/news/mashable.html',
                         'Ad Week' => '/news/ad-week.html',
                         'The Chive' => '/news/the-chive.html',
-                        'BoingBoing' => '/news/boingboing.html',
                         'Vice' => '/news/vice.html',
                         'ClientsFromHell' => '/news/clientsfromhell.html',
                         'How Stuff Works' => '/news/how-stuff-works.html',
@@ -394,7 +402,7 @@ class SkimfeedBridge extends BridgeAbstract
                         'Austin Evans' => '/news/austin-evans.html',
                         'NCIX' => '/news/ncix.html',
                     ],
-                ]
+                ],
             ],
         ],
         self::CONTEXT_CUSTOM => [
@@ -403,17 +411,17 @@ class SkimfeedBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => true,
                 'title' => 'Enter feed numbers from Skimfeed! e.g: 5,8,2,l,p,9,23',
-                'exampleValue' => '5'
-            ]
+                'exampleValue' => '5',
+            ],
         ],
         'global' => [
             'limit' => [
                 'name' => 'Limit',
                 'type' => 'number',
                 'title' => 'Limits the number of returned items in the feed',
-                'exampleValue' => 10
-            ]
-        ]
+                'exampleValue' => 10,
+            ],
+        ],
     ];
 
     public function getURI()
@@ -449,9 +457,9 @@ class SkimfeedBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
-        if (0 !== strpos($url, static::URI)) {
+        if (! str_starts_with($url, (string) static::URI)) {
             return null;
         }
 
@@ -479,7 +487,8 @@ class SkimfeedBridge extends BridgeAbstract
 
                 $title = array_search(
                     $channel,
-                    static::PARAMETERS[self::CONTEXT_NEWS_BOX]['box_channel']['values']
+                    static::PARAMETERS[self::CONTEXT_NEWS_BOX]['box_channel']['values'],
+                    true
                 );
 
                 return $title . ' - ' . static::NAME;
@@ -496,7 +505,7 @@ class SkimfeedBridge extends BridgeAbstract
                     $titles = array_merge($titles, $ch);
                 }
 
-                $title = array_search($channel, $titles);
+                $title = array_search($channel, $titles, true);
 
                 return $title . ' - ' . static::NAME;
 
@@ -507,7 +516,7 @@ class SkimfeedBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         // enable to export parameter lists
         // $this->exportBoxChannels(); die;
@@ -521,7 +530,8 @@ class SkimfeedBridge extends BridgeAbstract
             case self::CONTEXT_NEWS_BOX:
                 $author = array_search(
                     $this->getInput('box_channel'),
-                    static::PARAMETERS[self::CONTEXT_NEWS_BOX]['box_channel']['values']
+                    static::PARAMETERS[self::CONTEXT_NEWS_BOX]['box_channel']['values'],
+                    true
                 );
 
                 $author = '<a href="'
@@ -547,7 +557,7 @@ class SkimfeedBridge extends BridgeAbstract
                 $author = '<a href="'
                 . $this->getURI()
                 . '">'
-                . array_search($this->getInput('tech_channel'), $authors)
+                . array_search($this->getInput('tech_channel'), $authors, true)
                 . '</a>';
 
                 $this->extractFeed($html, $author);
@@ -559,7 +569,7 @@ class SkimfeedBridge extends BridgeAbstract
         }
     }
 
-    private function extractFeed($html, $author)
+    private function extractFeed(\simple_html_dom $html, string $author): void
     {
         $articles = $html->find('li')
             or throwServerException('Could not find articles!');
@@ -597,7 +607,7 @@ class SkimfeedBridge extends BridgeAbstract
         }
     }
 
-    private function extractHotTopics($html)
+    private function extractHotTopics(\simple_html_dom $html): void
     {
         $topics = $html->find('#popbox ul li')
             or throwServerException('Could not find topics!');
@@ -621,7 +631,7 @@ class SkimfeedBridge extends BridgeAbstract
         }
     }
 
-    private function extractCustomFeed($html)
+    private function extractCustomFeed(\simple_html_dom $html): void
     {
         $boxes = $html->find('#boxx .boxes')
             or throwServerException('Could not find boxes!');
@@ -631,7 +641,7 @@ class SkimfeedBridge extends BridgeAbstract
                 or throwServerException('Could not find box anchor!');
 
             $author = '<a href="' . $anchor->href . '">' . trim($anchor->plaintext) . '</a>';
-            $uri    = $anchor->href;
+            $uri = $anchor->href;
 
             $box_html = getSimpleHTMLDOM($uri);
 
@@ -639,7 +649,7 @@ class SkimfeedBridge extends BridgeAbstract
         }
     }
 
-    private function getTarget($anchor)
+    private function getTarget($anchor): ?string
     {
         // Anchors are linked to Skimfeed, luckily the target URI is encoded
         // in that URI via '&u=<URI>':
@@ -654,158 +664,6 @@ class SkimfeedBridge extends BridgeAbstract
 
             return urldecode($value);
         }
-    }
-
-    /**
-     * dev-mode!
-     * Requires '&format=Html'
-     *
-     * Returns the 'box' array from the source site
-     */
-    private function exportBoxChannels()
-    {
-        $html = getSimpleHTMLDOMCached(static::URI);
-
-        if (!$this->isCompatible($html)) {
-            throwServerException('Skimfeed version is not compatible!');
-        }
-
-        $boxes = $html->find('#boxx .boxes')
-            or throwServerException('Could not find boxes!');
-
-        // begin of 'channel' list
-        $message = <<<EOD
-'box_channel' => array(
-	'name' => 'Channel',
-	'type' => 'list',
-	'required' => true,
-	'title' => 'Select your channel',
-	'values' => array(
-
-EOD;
-
-        foreach ($boxes as $box) {
-            $anchor = $box->find('span.boxtitles a', 0)
-                or throwServerException('Could not find box anchor!');
-
-            $title  = trim($anchor->plaintext);
-            $uri    = $anchor->href;
-
-            // add value
-            $message .= "\t\t'{$title}' => '{$uri}', \n";
-        }
-
-        // end of 'box' list
-        $message .= <<<EOD
-	)
-),
-EOD;
-
-        echo <<<EOD
-<!DOCTYPE html>
-
-<html>
-	<body>
-		<code style="white-space: pre-wrap;">{$message}</code>
-	</body>
-</html>
-EOD;
-    }
-
-    /**
-     * dev-mode!
-     * Requires '&format=Html'
-     *
-     * Returns the 'techs' array from the source site
-     */
-    private function exportTechChannels()
-    {
-        $html = getSimpleHTMLDOMCached(static::URI);
-
-        if (!$this->isCompatible($html)) {
-            throwServerException('Skimfeed version is not compatible!');
-        }
-
-        $channels = $html->find('#menubar a')
-            or throwServerException('Could not find channels!');
-
-        // begin of 'tech_channel' list
-        $message = <<<EOD
-'tech_channel' => array(
-	'name' => 'Tech channel',
-	'type' => 'list',
-	'required' => true,
-	'title' => 'Select your tech channel',
-	'values' => array(
-
-EOD;
-
-        foreach ($channels as $channel) {
-            if (
-                $channel->href === '#'
-                || $channel->class === 'homelink'
-                || $channel->plaintext === 'Twitter'
-                || $channel->plaintext === 'Weather'
-                || $channel->plaintext === '+Custom'
-            ) {
-                continue;
-            }
-
-            $title  = trim($channel->plaintext);
-            $uri    = '/' . $channel->href;
-
-            $message .= "\t\t'{$title}' => array(\n";
-
-            $channel_html = getSimpleHTMLDOMCached(static::URI . $uri);
-
-            $boxes = $channel_html->find('#boxx .boxes')
-                or throwServerException('Could not find boxes!');
-
-            foreach ($boxes as $box) {
-                $anchor = $box->find('span.boxtitles a', 0)
-                    or throwServerException('Could not find box anchor!');
-
-                $boxtitle   = trim($anchor->plaintext);
-                $boxuri     = $anchor->href;
-
-                $message .= "\t\t\t'{$boxtitle}' => '{$boxuri}', \n";
-            }
-
-            $message .= "\t\t),\n";
-        }
-
-        // end of 'box' list
-        $message .= <<<EOD
-	)
-),
-EOD;
-
-        echo <<<EOD
-<!DOCTYPE html>
-
-<html>
-	<body>
-		<code style="white-space: pre-wrap;">{$message}</code>
-	</body>
-</html>
-EOD;
-    }
-
-    /**
-     * Checks if the reported skimfeed version is compatible
-     */
-    private function isCompatible($html)
-    {
-        $title = $html->find('title', 0);
-
-        if (!$title) {
-            return false;
-        }
-
-        if ($title->plaintext === 'Skimfeed V5.5 - Tech News') {
-            return true;
-        }
-
-        return false;
+        return null;
     }
 }

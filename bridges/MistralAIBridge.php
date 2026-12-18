@@ -3,7 +3,9 @@
 class MistralAIBridge extends BridgeAbstract
 {
     const MAINTAINER = 'sqrtminusone';
+
     const NAME = 'Mistral AI';
+
     const URI = 'https://mistral.ai/';
 
     const CACHE_TIMEOUT = 3600; // 1 hour
@@ -15,12 +17,12 @@ class MistralAIBridge extends BridgeAbstract
                 'name' => 'Limit',
                 'type' => 'number',
                 'required' => true,
-                'defaultValue' => 10
+                'defaultValue' => 10,
             ],
-        ]
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI . 'news/');
         $limit = $this->getInput('limit');
@@ -33,7 +35,7 @@ class MistralAIBridge extends BridgeAbstract
         }
     }
 
-    private function parsePage($url)
+    private function parsePage(string $url): void
     {
         $html = getSimpleHTMLDOMCached($url, 7 * 24 * 60 * 60);
         $title = $html->find('h1.hero-title', 0)->plaintext;

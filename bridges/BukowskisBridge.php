@@ -3,9 +3,13 @@
 class BukowskisBridge extends BridgeAbstract
 {
     const NAME = 'Bukowskis';
+
     const URI = 'https://www.bukowskis.com';
+
     const DESCRIPTION = 'Fetches info about auction objects from Bukowskis auction house';
+
     const MAINTAINER = 'Qluxzz';
+
     const PARAMETERS = [[
         'category' => [
             'name' => 'Category',
@@ -139,7 +143,7 @@ class BukowskisBridge extends BridgeAbstract
                     'Bags & Trunks' => 'vintage-fashion.bags-trunks',
                     'Clothes' => 'vintage-fashion.clothes',
                 ],
-            ]
+            ],
         ],
         'sort_order' => [
             'name' => 'Sort order',
@@ -162,16 +166,16 @@ class BukowskisBridge extends BridgeAbstract
             'values' => [
                 'English' => 'en',
                 'Swedish' => 'sv',
-                'Finnish' => 'fi'
+                'Finnish' => 'fi',
             ],
         ],
     ]];
 
     const CACHE_TIMEOUT = 3600; // 1 hour
 
-    private $title;
+    private ?string $title = null;
 
-    public function collectData()
+    public function collectData(): void
     {
         $baseUrl = 'https://www.bukowskis.com';
         $category = $this->getInput('category');
@@ -208,7 +212,7 @@ class BukowskisBridge extends BridgeAbstract
                 'title' => $title . ' ' . $artist,
                 'uri' => $baseUrl . $relative_url,
                 'uid' => $relative_url,
-                'content' => count($images) > 0 ? "<img src='$images[0]'/><br/>$title" : $title,
+                'content' => count($images) > 0 ? "<img src='{$images[0]}'/><br/>{$title}" : $title,
                 'enclosures' => array_slice($images, 1),
             ];
         }

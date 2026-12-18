@@ -3,13 +3,16 @@
 class EDDHPiRepsBridge extends BridgeAbstract
 {
     const NAME = 'EDDH.de PIREPs';
-    const URI = 'https://eddh.de/info/pireps_08days.php';
-    const DESCRIPTION = 'Erfahrungen und Tipps von Piloten für Piloten: Die Einträge der letzten 8 Tage';
-    const MAINTAINER = 'hleskien';
-    //const PARAMETERS = [];
-    //const CACHE_TIMEOUT = 3600;
 
-    public function collectData()
+    const URI = 'https://eddh.de/info/pireps_08days.php';
+
+    const DESCRIPTION = 'Erfahrungen und Tipps von Piloten für Piloten: Die Einträge der letzten 8 Tage';
+
+    const MAINTAINER = 'hleskien';
+    // const PARAMETERS = [];
+    // const CACHE_TIMEOUT = 3600;
+
+    public function collectData(): void
     {
         $dom = getSimpleHTMLDOM(self::URI);
         foreach ($dom->find('table table table td') as $itemnode) {
@@ -21,17 +24,17 @@ class EDDHPiRepsBridge extends BridgeAbstract
                 'title' => $this->formatItemTitle($texts),
                 'uri' => $this->formatItemUri($uri),
                 'author' => $this->formatItemAuthor($texts),
-                'content' => $this->formatItemContent($texts)
+                'content' => $this->formatItemContent($texts),
             ];
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://eddh.de/favicon.ico';
     }
 
-    private function extractTexts($nodes)
+    private function extractTexts($nodes): array
     {
         $texts = [];
         $i = 0;
@@ -39,7 +42,7 @@ class EDDHPiRepsBridge extends BridgeAbstract
             $text = trim($node->outertext());
             if ($node->tag == 'br') {
                 $texts[$i++] = "\n";
-            } elseif (($node->tag == 'text') && ($text != '')) {
+            } elseif (($node->tag == 'text') && ($text !== '')) {
                 $text = iconv('Windows-1252', 'UTF-8', $text);
                 $text = str_replace('&nbsp;', '', $text);
                 $texts[$i++] = $text;
@@ -48,16 +51,16 @@ class EDDHPiRepsBridge extends BridgeAbstract
         return $texts;
     }
 
-    protected function formatItemAuthor($texts)
+    protected function formatItemAuthor(array $texts)
     {
-        $pos = array_search('Name:', $texts);
+        $pos = array_search('Name:', $texts, true);
         return $texts[$pos + 1];
     }
 
-    protected function formatItemContent($texts)
+    protected function formatItemContent(array $texts): string
     {
-        $pos1 = array_search('Bemerkungen:', $texts);
-        $pos2 = array_search('Bewertung:', $texts);
+        $pos1 = array_search('Bemerkungen:', $texts, true);
+        $pos2 = array_search('Bewertung:', $texts, true);
         $content = '';
         for ($i = $pos1 + 1; $i < $pos2; $i++) {
             $content .= $texts[$i];
@@ -65,20 +68,20 @@ class EDDHPiRepsBridge extends BridgeAbstract
         return trim($content);
     }
 
-    protected function formatItemTitle($texts)
+    protected function formatItemTitle($texts): string
     {
         $texts[5] = ltrim($texts[5], '(');
         return implode(' ', [$texts[1], $texts[2], $texts[3], $texts[5]]);
     }
 
-    protected function formatItemTimestamp($value)
+    protected function formatItemTimestamp($value): int|false
     {
         $value = str_replace('Eintrag vom', '', $value);
         $value = trim($value);
         return strtotime($value);
     }
 
-    protected function formatItemUri($value)
+    protected function formatItemUri($value): string
     {
         return 'https://eddh.de/info/' . $value;
     }

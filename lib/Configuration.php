@@ -9,19 +9,19 @@ final class Configuration
 {
     private const VERSION = '2025-08-05';
 
-    private static $config = [];
+    private static array $config = [];
 
     private function __construct()
     {
     }
 
-    public static function loadConfiguration(array $customConfig = [], array $env = [])
+    public static function loadConfiguration(array $customConfig = [], array $env = []): void
     {
-        if (!file_exists(__DIR__ . '/../config.default.ini.php')) {
+        if (! file_exists(__DIR__ . '/../config.default.ini.php')) {
             throw new \Exception('The default configuration file is missing');
         }
         $config = parse_ini_file(__DIR__ . '/../config.default.ini.php', true, INI_SCANNER_TYPED);
-        if (!$config) {
+        if (! $config) {
             throw new \Exception('Error parsing ini config');
         }
         foreach ($config as $header => $section) {
@@ -48,7 +48,7 @@ final class Configuration
             if ($enabledBridges === '*') {
                 self::setConfig('system', 'enabled_bridges', ['*']);
             } else {
-                self::setConfig('system', 'enabled_bridges', array_filter(array_map('trim', explode("\n", $enabledBridges))));
+                self::setConfig('system', 'enabled_bridges', array_filter(array_map(trim(...), explode("\n", $enabledBridges))));
             }
         }
 
@@ -70,7 +70,7 @@ final class Configuration
                 // Handle this specifically because it's an array
                 if ($key === 'enabled_bridges') {
                     $envValue = explode(',', $envValue);
-                    $envValue = array_map('trim', $envValue);
+                    $envValue = array_map(trim(...), $envValue);
                 }
 
                 if ($envValue === 'true' || $envValue === 'false') {
@@ -81,74 +81,74 @@ final class Configuration
             }
         }
 
-        if (!in_array(self::getConfig('system', 'env'), ['dev', 'prod'])) {
+        if (! in_array(self::getConfig('system', 'env'), ['dev', 'prod'])) {
             self::throwConfigError('system', 'env', 'Must be dev or prod');
         }
 
-        if (!is_array(self::getConfig('system', 'enabled_bridges'))) {
+        if (! is_array(self::getConfig('system', 'enabled_bridges'))) {
             self::throwConfigError('system', 'enabled_bridges', 'Is not an array');
         }
 
         if (
-            !is_string(self::getConfig('system', 'timezone'))
-            || !in_array(self::getConfig('system', 'timezone'), timezone_identifiers_list(DateTimeZone::ALL_WITH_BC))
+            ! is_string(self::getConfig('system', 'timezone'))
+            || ! in_array(self::getConfig('system', 'timezone'), timezone_identifiers_list(DateTimeZone::ALL_WITH_BC), true)
         ) {
             self::throwConfigError('system', 'timezone');
         }
 
-        if (!is_string(self::getConfig('proxy', 'url'))) {
+        if (! is_string(self::getConfig('proxy', 'url'))) {
             self::throwConfigError('proxy', 'url', 'Is not a valid string');
         }
 
-        if (!is_bool(self::getConfig('proxy', 'by_bridge'))) {
+        if (! is_bool(self::getConfig('proxy', 'by_bridge'))) {
             self::throwConfigError('proxy', 'by_bridge', 'Is not a valid Boolean');
         }
 
-        if (!is_string(self::getConfig('proxy', 'name'))) {
+        if (! is_string(self::getConfig('proxy', 'name'))) {
             /** Name of the proxy server */
             self::throwConfigError('proxy', 'name', 'Is not a valid string');
         }
 
-        if (!is_string(self::getConfig('cache', 'type'))) {
+        if (! is_string(self::getConfig('cache', 'type'))) {
             self::throwConfigError('cache', 'type', 'Is not a valid string');
         }
 
-        if (!is_bool(self::getConfig('cache', 'custom_timeout'))) {
+        if (! is_bool(self::getConfig('cache', 'custom_timeout'))) {
             self::throwConfigError('cache', 'custom_timeout', 'Is not a valid Boolean');
         }
 
-        if (!is_bool(self::getConfig('authentication', 'enable'))) {
+        if (! is_bool(self::getConfig('authentication', 'enable'))) {
             self::throwConfigError('authentication', 'enable', 'Is not a valid Boolean');
         }
 
-        if (!is_string(self::getConfig('authentication', 'username'))) {
+        if (! is_string(self::getConfig('authentication', 'username'))) {
             self::throwConfigError('authentication', 'username', 'Is not a valid string');
         }
 
-        if (!is_string(self::getConfig('authentication', 'password'))) {
+        if (! is_string(self::getConfig('authentication', 'password'))) {
             self::throwConfigError('authentication', 'password', 'Is not a valid string');
         }
 
         if (
-            !empty(self::getConfig('admin', 'email'))
-            && !filter_var(self::getConfig('admin', 'email'), FILTER_VALIDATE_EMAIL)
+            ! empty(self::getConfig('admin', 'email'))
+            && ! filter_var(self::getConfig('admin', 'email'), FILTER_VALIDATE_EMAIL)
         ) {
             self::throwConfigError('admin', 'email', 'Is not a valid email address');
         }
 
-        if (!is_bool(self::getConfig('admin', 'donations'))) {
+        if (! is_bool(self::getConfig('admin', 'donations'))) {
             self::throwConfigError('admin', 'donations', 'Is not a valid Boolean');
         }
 
-        if (!is_string(self::getConfig('error', 'output'))) {
+        if (! is_string(self::getConfig('error', 'output'))) {
             self::throwConfigError('error', 'output', 'Is not a valid String');
         }
-        if (!in_array(self::getConfig('error', 'output'), ['feed', 'http', 'none'])) {
+        if (! in_array(self::getConfig('error', 'output'), ['feed', 'http', 'none'], true)) {
             self::throwConfigError('error', 'output', 'Invalid output');
         }
 
         if (
-            !is_numeric(self::getConfig('error', 'report_limit'))
+            ! is_numeric(self::getConfig('error', 'report_limit'))
             || self::getConfig('error', 'report_limit') < 1
         ) {
             self::throwConfigError('admin', 'report_limit', 'Value is invalid');
@@ -171,7 +171,7 @@ final class Configuration
         self::$config[strtolower($section)][strtolower($key)] = $value;
     }
 
-    public static function getVersion()
+    public static function getVersion(): string
     {
         $headFile = __DIR__ . '/../.git/HEAD';
 
@@ -189,10 +189,10 @@ final class Configuration
         return self::VERSION;
     }
 
-    private static function throwConfigError($section, $key, $message = '')
+    private static function throwConfigError(string $section, string $key, string $message = ''): never
     {
         http_response_code(500);
-        print ("Config [$section] => [$key] is invalid. $message");
+        print "Config [{$section}] => [{$key}] is invalid. {$message}";
         exit(1);
     }
 }

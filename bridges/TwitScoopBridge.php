@@ -3,9 +3,13 @@
 class TwitScoopBridge extends BridgeAbstract
 {
     const NAME = 'TwitScoop';
+
     const URI = 'https://www.twitscoop.com';
+
     const DESCRIPTION = 'Returns trending Twitter topics by country';
+
     const MAINTAINER = 'VerifiedJoseph';
+
     const PARAMETERS = [
         [
             'country' => [
@@ -75,20 +79,20 @@ class TwitScoopBridge extends BridgeAbstract
                     'United States' => 'united-states',
                     'Venezuela' => 'venezuela',
                     'Vietnam' => 'vietnam',
-                ]
+                ],
             ],
             'limit' => [
                 'name' => 'Topics',
                 'type' => 'number',
                 'title' => 'Number of trending topics to return. Max 50',
                 'defaultValue' => 20,
-            ]
-        ]
+            ],
+        ],
     ];
 
     const CACHE_TIMEOUT = 900; // 15 mins
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
 
@@ -137,7 +141,7 @@ EOD;
 
     public function getURI()
     {
-        if (!is_null($this->getInput('country'))) {
+        if ($this->getInput('country') !== null) {
             return self::URI . '/' . $this->getInput('country');
         }
 
@@ -146,7 +150,7 @@ EOD;
 
     public function getName()
     {
-        if (!is_null($this->getInput('country'))) {
+        if ($this->getInput('country') !== null) {
             return $this->getKey('country') . ' - TwitScoop';
         }
 

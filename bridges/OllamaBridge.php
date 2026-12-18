@@ -3,7 +3,9 @@
 class OllamaBridge extends BridgeAbstract
 {
     const MAINTAINER = 'sqrtminusone';
+
     const NAME = 'Ollama Blog';
+
     const URI = 'https://ollama.com';
 
     const CACHE_TIMEOUT = 3600; // 1 hour
@@ -15,12 +17,12 @@ class OllamaBridge extends BridgeAbstract
                 'name' => 'Limit',
                 'type' => 'number',
                 'required' => true,
-                'defaultValue' => 10
+                'defaultValue' => 10,
             ],
-        ]
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI . '/blog/');
         $limit = $this->getInput('limit');
@@ -37,12 +39,12 @@ class OllamaBridge extends BridgeAbstract
                 'title' => $title,
                 'timestamp' => $timestamp,
                 'content' => $this->parsePage($uri),
-                'uid' => $uri
+                'uid' => $uri,
             ];
         }
     }
 
-    private function parsePage($uri)
+    private function parsePage(string $uri)
     {
         $html = getSimpleHTMLDOMCached(
             $uri,

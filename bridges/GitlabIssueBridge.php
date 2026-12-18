@@ -3,8 +3,11 @@
 class GitlabIssueBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Mynacol';
+
     const NAME = 'Gitlab Issue/Merge Request/Epic';
+
     const URI = 'https://gitlab.com/';
+
     const CACHE_TIMEOUT = 1800; // 30min
     const DESCRIPTION = 'Returns  comments of an issue/MR/Epic of a gitlab project';
 
@@ -14,44 +17,43 @@ class GitlabIssueBridge extends BridgeAbstract
                 'name' => 'Gitlab instance host name',
                 'exampleValue' => 'gitlab.com',
                 'defaultValue' => 'gitlab.com',
-                'required' => true
+                'required' => true,
             ],
             'u' => [
                 'name' => 'User/Organization name',
                 'exampleValue' => 'gitlab-org',
-                'required' => true
+                'required' => true,
             ],
             'p' => [
                 'name' => 'Project name',
                 'exampleValue' => 'gitlab-foss',
-                'required' => true
-            ]
-
+                'required' => true,
+            ],
         ],
         'Issue comments' => [
             'i' => [
                 'name' => 'Issue number',
                 'type' => 'number',
                 'exampleValue' => '1',
-                'required' => true
-            ]
+                'required' => true,
+            ],
         ],
         'Merge Request comments' => [
             'i' => [
                 'name' => 'Merge Request number',
                 'type' => 'number',
                 'exampleValue' => '1',
-                'required' => true
-            ]
+                'required' => true,
+            ],
         ],
         'Epic comments' => [
             'i' => [
                 'name' => 'Epic number',
                 'type' => 'number',
                 'exampleValue' => '1',
-                'required' => true
-            ]
-        ]
+                'required' => true,
+            ],
+        ],
     ];
 
     public function getName()
@@ -73,7 +75,7 @@ class GitlabIssueBridge extends BridgeAbstract
         return $name;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $host = $this->getInput('h') ?? 'gitlab.com';
         $uri = 'https://' . $host . '/' . $this->getInput('u') . '/'
@@ -95,12 +97,12 @@ class GitlabIssueBridge extends BridgeAbstract
         return $uri;
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://' . $this->getInput('h') . '/favicon.ico';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         switch ($this->queriedContext) {
             case 'Issue comments':
@@ -166,7 +168,7 @@ class GitlabIssueBridge extends BridgeAbstract
         }
     }
 
-    private function parseIssueDescription()
+    private function parseIssueDescription(): array
     {
         $description_uri = $this->getURI() . '.json';
         $description = getContents($description_uri);
@@ -184,7 +186,7 @@ class GitlabIssueBridge extends BridgeAbstract
         return $item;
     }
 
-    private function parseMergeRequestDescription()
+    private function parseMergeRequestDescription(): array
     {
         $description_uri = $this->getURI() . '/cached_widget.json';
         $description = getContents($description_uri);
@@ -220,7 +222,7 @@ class GitlabIssueBridge extends BridgeAbstract
         return $html;
     }
 
-    private function parseAuthor($description_html)
+    private function parseAuthor(\simple_html_dom $description_html)
     {
         $description_html = $this->fixImgSrc($description_html);
 
@@ -231,11 +233,11 @@ class GitlabIssueBridge extends BridgeAbstract
             return null;
         }
 
-        $authors = array_map(fn($author): string => $author->plaintext, $authors);
-        $editors = array_map(fn($author): string => $author->plaintext, $editors);
+        $authors = array_map(fn ($author): string => $author->plaintext, $authors);
+        $editors = array_map(fn ($author): string => $author->plaintext, $editors);
 
         $author_str = implode(' ', $authors);
-        if ($editors) {
+        if ($editors !== []) {
             $author_str .= ', ' . implode(' ', $editors);
         }
         return defaultLinkTo($author_str, 'https://' . $this->getInput('h') . '/');

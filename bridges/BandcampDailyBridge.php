@@ -3,9 +3,13 @@
 class BandcampDailyBridge extends BridgeAbstract
 {
     const NAME = 'Bandcamp Daily';
+
     const URI = 'https://daily.bandcamp.com';
+
     const DESCRIPTION = 'Returns newest articles';
+
     const MAINTAINER = 'VerifiedJoseph';
+
     const PARAMETERS = [
         'Latest articles' => [],
         'Best of' => [
@@ -15,7 +19,7 @@ class BandcampDailyBridge extends BridgeAbstract
                 'values' => [
                     'Best Ambient' => 'best-ambient',
                     'Best Beat Tapes' => 'best-beat-tapes',
-                    'Best Dance 12\'s' => 'best-dance-12s',
+                    "Best Dance 12's" => 'best-dance-12s',
                     'Best Contemporary Classical' => 'best-contemporary-classical',
                     'Best Electronic' => 'best-electronic',
                     'Best Experimental' => 'best-experimental',
@@ -86,12 +90,12 @@ class BandcampDailyBridge extends BridgeAbstract
                 ],
                 'defaultValue' => 'lists',
             ],
-        ]
+        ],
     ];
 
     const CACHE_TIMEOUT = 3600; // 1 hour
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
 
@@ -99,7 +103,7 @@ class BandcampDailyBridge extends BridgeAbstract
 
         $articles = $html->find('articles-list', 0);
 
-        foreach ($articles->find('div.list-article') as $index => $article) {
+        foreach ($articles->find('div.list-article') as $article) {
             $item = [];
 
             $articlePath = $article->find('a.title', 0)->href;

@@ -5,10 +5,14 @@ declare(strict_types=1);
 class AlternativesEconomiquesBlogsBridge extends BridgeAbstract
 {
     const MAINTAINER = 'simounet';
+
     const NAME = "Les blogs d'Alternatives Economiques";
+
     const URI = 'https://blogs.alternatives-economiques.fr/';
+
     const FAVICON = 'https://www.alternatives-economiques.fr/themes/custom/front/favicon.ico';
-    const CACHE_TIMEOUT = 4800; //2hours
+
+    const CACHE_TIMEOUT = 4800; // 2hours
     const DESCRIPTION = 'Returns the newest articles';
 
     const BLOG_NAME_PARAMETER = 'blogname';
@@ -18,14 +22,14 @@ class AlternativesEconomiquesBlogsBridge extends BridgeAbstract
             self::BLOG_NAME_PARAMETER => [
                 'name' => self::BLOG_NAME_PARAMETER,
                 'exampleValue' => 'eco-presidentielle',
-                'required' => true
-            ]
-        ]
+                'required' => true,
+            ],
+        ],
     ];
 
     public function getName(): string
     {
-        if (!is_null($this->getInput(self::BLOG_NAME_PARAMETER))) {
+        if ($this->getInput(self::BLOG_NAME_PARAMETER) !== null) {
             return $this->getInput(self::BLOG_NAME_PARAMETER) . ' - ' . self::NAME;
         }
 
@@ -40,14 +44,13 @@ class AlternativesEconomiquesBlogsBridge extends BridgeAbstract
 
         foreach ($html->find('article') as $article) {
             $titleElement = $article->find('h2', 0);
-            if (!$titleElement) {
+            if (! $titleElement) {
                 continue;
             }
             $publishedDate = DateTime::createFromFormat('d/m/Y', trim($article->find('time', 0)->plaintext));
             $publishedDate->setTime(0, 0, 0, 0);
             $url = urljoin($baseUrl, $article->find('a', 0)->href);
             $content = getSimpleHTMLDOM($url)->find('.c-blogs-post__body', 0);
-
 
             $item = [];
             $item['uri'] = $url;
@@ -67,7 +70,7 @@ class AlternativesEconomiquesBlogsBridge extends BridgeAbstract
 
     public function getURI(): string
     {
-        if (!is_null($this->getInput(self::BLOG_NAME_PARAMETER))) {
+        if ($this->getInput(self::BLOG_NAME_PARAMETER) !== null) {
             return self::URI . urlencode($this->getInput(self::BLOG_NAME_PARAMETER)) . '/';
         }
 

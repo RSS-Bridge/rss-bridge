@@ -3,16 +3,19 @@
 class InternationalInstituteForStrategicStudiesBridge extends BridgeAbstract
 {
     const MAINTAINER = 'sqrtminusone';
+
     const NAME = 'International Institute For Strategic Studies';
+
     const URI = 'https://www.iiss.org';
 
     const CACHE_TIMEOUT = 3600; // 1 hour
     const DESCRIPTION = 'Returns the latest blog posts from the IISS';
 
     const TEMPLATE_ID = ['BlogArticlePage', 'BlogPage'];
+
     const COMPONENT_ID = '9b0c6919-c78b-4910-9be9-d73e6ee40e50';
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = 'https://www.iiss.org/api/filteredlist/filter';
         $opts = [
@@ -22,11 +25,11 @@ class InternationalInstituteForStrategicStudiesBridge extends BridgeAbstract
                 'componentId' => self::COMPONENT_ID,
                 'page' => '1',
                 'amount' => 1,
-                'filter' => (object)[],
+                'filter' => (object) [],
                 'tags' => null,
                 'sortType' => 'Newest',
-                'restrictionType' => 'Any'
-            ])
+                'restrictionType' => 'Any',
+            ]),
         ];
         $headers = [
             'Accept: application/json, text/plain, */*',
@@ -41,17 +44,18 @@ class InternationalInstituteForStrategicStudiesBridge extends BridgeAbstract
                 'uri' => self::URI . $record->Link,
                 'title' => $record->Heading,
                 'categories' => [$record->Topic],
-                'author' => join(', ', array_map(function ($author) {
-                    return $author->Name;
-                }, $record->Authors)),
+                'author' => implode(', ', array_map(fn ($author) => $author->Name, $record->Authors)),
                 'timestamp' => DateTime::createFromFormat('jS F Y', $record->Date)->format('U'),
                 'content' => $content,
-                'enclosures' => $enclosures
+                'enclosures' => $enclosures,
             ];
         }
     }
 
-    private function getContents($uri)
+    /**
+     * @return array<int, list<string>|string>
+     */
+    private function getContents(string $uri): array
     {
         $html = getSimpleHTMLDOMCached($uri);
         $body = $html->find('body', 0);
@@ -80,7 +84,7 @@ class InternationalInstituteForStrategicStudiesBridge extends BridgeAbstract
                     if ($item->Url != null) {
                         $match = preg_match('/\\"(.*)\\"/', $item->Url, $matches);
                         if ($match > 0) {
-                            array_push($enclosures, self::URI . $matches[1]);
+                            $enclosures[] = self::URI . $matches[1];
                         }
                     }
                 }
@@ -89,7 +93,7 @@ class InternationalInstituteForStrategicStudiesBridge extends BridgeAbstract
         return [$result, $enclosures];
     }
 
-    private function getRenderArguments($script_text)
+    private function getRenderArguments($script_text): mixed
     {
         $matches = [];
         preg_match('/React\.createElement\(Components\.\w+, {(.*)}\),/', $script_text, $matches);

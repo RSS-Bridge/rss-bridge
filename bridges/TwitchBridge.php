@@ -3,17 +3,21 @@
 class TwitchBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Roliga';
+
     const NAME = 'Twitch';
+
     const URI = 'https://twitch.tv/';
+
     const CACHE_TIMEOUT = 300; // 5min
     const DESCRIPTION = 'Twitch channel videos';
-    const PARAMETERS = [ [
+
+    const PARAMETERS = [[
         'channel' => [
             'name' => 'Channel',
             'type' => 'text',
             'required' => true,
             'exampleValue' => 'criticalrole',
-            'title' => 'Lowercase channel name as seen in channel URL'
+            'title' => 'Lowercase channel name as seen in channel URL',
         ],
         'type' => [
             'name' => 'Type',
@@ -24,10 +28,10 @@ class TwitchBridge extends BridgeAbstract
                 'Highlights' => 'highlight',
                 'Uploads' => 'upload',
                 'Past Premieres' => 'past_premiere',
-                'Premiere Uploads' => 'premiere_upload'
+                'Premiere Uploads' => 'premiere_upload',
             ],
-            'defaultValue' => 'archive'
-        ]
+            'defaultValue' => 'archive',
+        ],
     ]];
 
     const BROADCAST_TYPES = [
@@ -36,16 +40,16 @@ class TwitchBridge extends BridgeAbstract
             'HIGHLIGHT',
             'UPLOAD',
             'PAST_PREMIERE',
-            'PREMIERE_UPLOAD'
+            'PREMIERE_UPLOAD',
         ],
         'archive' => 'ARCHIVE',
         'highlight' => 'HIGHLIGHT',
         'upload' => 'UPLOAD',
         'past_premiere' => 'PAST_PREMIERE',
-        'premiere_upload' => 'PREMIERE_UPLOAD'
+        'premiere_upload' => 'PREMIERE_UPLOAD',
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $query = <<<'EOD'
 query VODList($channel: String!, $types: [BroadcastType!]) {
@@ -88,7 +92,7 @@ EOD;
         $type = $this->getInput('type');
         $variables = [
             'channel' => $channel,
-            'types' => self::BROADCAST_TYPES[$type]
+            'types' => self::BROADCAST_TYPES[$type],
         ];
         $response = $this->apiRequest($query, $variables);
         $data = $response->data;
@@ -99,7 +103,9 @@ EOD;
         $user = $data->user;
         if ($user->videos === null) {
             // twitch regularly does this for unknown reasons
-            $this->logger->debug('Twitch returned empty set of videos', ['data' => $data]);
+            $this->logger->debug('Twitch returned empty set of videos', [
+                'data' => $data,
+            ]);
             return;
         }
 
@@ -117,13 +123,13 @@ EOD;
 
             // Add categories for tags and played game
             $item['categories'] = $video->tags;
-            if (!is_null($video->game)) {
+            if ($video->game !== null) {
                 $item['categories'][] = $video->game->displayName;
             }
 
             $contentTags = $video->contentTags ?? [];
             foreach ($contentTags as $tag) {
-                if (!$tag->isLanguageTag) {
+                if (! $tag->isLanguageTag) {
                     $item['categories'][] = $tag->localizedName;
                 }
             }
@@ -194,7 +200,7 @@ EOD;
     }
 
     // e.g. 01:53:27
-    private function formatTimestampTime($seconds)
+    private function formatTimestampTime($seconds): string
     {
         $floor = floor($seconds / 3600);
         $i = intval($seconds / 60) % 60;
@@ -204,7 +210,7 @@ EOD;
     }
 
     // e.g. 01h53m27s
-    private function formatQueryTime($seconds)
+    private function formatQueryTime(int|float $seconds): string
     {
         $floor = floor($seconds / 3600);
         $i = intval($seconds / 60) % 60;
@@ -219,8 +225,10 @@ EOD;
      *
      * Official instructions for obtaining your own client ID can be found here:
      * https://dev.twitch.tv/docs/v5/#getting-a-client-id
+     *
+     * @param array<string, mixed> $variables
      */
-    private function apiRequest($query, $variables)
+    private function apiRequest(string $query, array $variables): mixed
     {
         $request = [
             'query'     => $query,
@@ -234,13 +242,12 @@ EOD;
             CURLOPT_POSTFIELDS => json_encode($request),
         ];
         $json = getContents('https://gql.twitch.tv/gql', $headers, $opts);
-        $result = Json::decode($json, false);
-        return $result;
+        return Json::decode($json, false);
     }
 
     public function getName()
     {
-        if (!is_null($this->getInput('channel'))) {
+        if ($this->getInput('channel') !== null) {
             return $this->getInput('channel') . ' twitch videos';
         }
 
@@ -249,14 +256,14 @@ EOD;
 
     public function getURI()
     {
-        if (!is_null($this->getInput('channel'))) {
+        if ($this->getInput('channel') !== null) {
             return self::URI . $this->getInput('channel');
         }
 
         return parent::getURI();
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $params = [];
 

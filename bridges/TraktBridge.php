@@ -3,14 +3,16 @@
 class TraktBridge extends BridgeAbstract
 {
     const NAME = 'Trakt';
+
     const DESCRIPTION = "Returns a user's watch history";
+
     const URI = 'https://www.trakt.tv';
 
     const PARAMETERS = [
         [
             'username' => [
                 'name' => 'username',
-                'required' => true
+                'required' => true,
             ],
             'hide_shows' => [
                 'name' => 'Hide shows',
@@ -21,17 +23,21 @@ class TraktBridge extends BridgeAbstract
         ],
     ];
 
-    public function detectParameters($url)
+    private ?string $feedName = null;
+
+    private ?string $iconURL = null;
+
+    public function detectParameters($url): ?array
     {
         if (preg_match('/trakt\.tv\/users\/(.*?)\//', $url, $matches) > 0) {
             return [
-                'username' => $matches[1]
+                'username' => $matches[1],
             ];
         }
         return null;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $username = $this->getInput('username');
         $dom = getSimpleHTMLDOMCached(self::URI . '/users/' . $username . '/history');
@@ -51,20 +57,20 @@ class TraktBridge extends BridgeAbstract
             $this->items[] = $item;
         }
     }
+
     public function getName()
     {
         if (empty($this->feedName)) {
             return parent::getName();
-        } else {
-            return $this->feedName;
         }
+        return $this->feedName;
     }
+
     public function getIcon()
     {
         if (empty($this->iconURL)) {
             return parent::getIcon();
-        } else {
-            return $this->iconURL;
         }
+        return $this->iconURL;
     }
 }

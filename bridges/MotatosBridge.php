@@ -3,10 +3,14 @@
 class MotatosBridge extends BridgeAbstract
 {
     const NAME = 'Motatos / Matsmart';
+
     const URI = 'https://www.motatos.de/neu-im-shop';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'New articles in the Motatos / Matsmart online shop';
+
     const MAINTAINER = 'knrdl';
+
     const PARAMETERS = [[
         'region' => [
             'name' => 'Region',
@@ -22,17 +26,14 @@ class MotatosBridge extends BridgeAbstract
         ],
     ]];
 
-    public function getName()
+    public function getName(): string
     {
         switch ($this->getInput('region')) {
             case 'at':
-                return 'Motatos';
             case 'dk':
-                return 'Motatos';
             case 'de':
                 return 'Motatos';
             case 'fi':
-                return 'Matsmart';
             case 'se':
                 return 'Matsmart';
             default:
@@ -40,7 +41,7 @@ class MotatosBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         switch ($this->getInput('region')) {
             case 'at':
@@ -58,12 +59,12 @@ class MotatosBridge extends BridgeAbstract
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.motatos.de/favicon.ico';
     }
 
-    private function getApiUrl()
+    private function getApiUrl(): ?string
     {
         switch ($this->getInput('region')) {
             case 'at':
@@ -77,9 +78,10 @@ class MotatosBridge extends BridgeAbstract
             case 'se':
                 return 'https://api.findify.io/v4/3ae86b36-a1bd-4442-a3d9-2af6845908e6/smart-collection/new-arrivals';
         }
+        return null;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         // motatos uses this api to dynamically load more items on page scroll
         $json = getContents($this->getApiUrl() . '?t_client=0&user={%22uid%22:%220%22,%22sid%22:%220%22}');

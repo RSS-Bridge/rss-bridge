@@ -3,11 +3,14 @@
 class SafebooruBridge extends GelbooruBridge
 {
     const MAINTAINER = 'mitsukarenai';
+
     const NAME = 'Safebooru';
+
     const URI = 'https://safebooru.org/';
+
     const DESCRIPTION = 'Returns images from given page';
 
-    protected function buildThumbnailURI($element)
+    protected function buildThumbnailURI($element): string
     {
         $regex = '/\.\w+$/';
         return $this->getURI() . 'thumbnails/' . $element->directory

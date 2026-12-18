@@ -3,30 +3,34 @@
 class ComicsKingdomBridge extends BridgeAbstract
 {
     const MAINTAINER = 'TReKiE';
+
     // const MAINTAINER = 'stjohnjohnson';
     const NAME = 'Comics Kingdom Unofficial RSS';
+
     const URI = 'https://wp.comicskingdom.com/wp-json/wp/v2/ck_comic';
+
     const CACHE_TIMEOUT = 21600; // 6h
     const DESCRIPTION = 'Comics Kingdom Unofficial RSS';
-    const PARAMETERS = [ [
+
+    const PARAMETERS = [[
         'comicname' => [
             'name' => 'Name of comic',
             'type' => 'text',
             'exampleValue' => 'mutts',
             'title' => 'The name of the comic in the URL after https://comicskingdom.com/',
-            'required' => true
+            'required' => true,
         ],
         'limit' => [
             'name' => 'Limit',
             'type' => 'number',
             'title' => 'The number of recent comics to get',
-            'defaultValue' => 10
-        ]
+            'defaultValue' => 10,
+        ],
     ]];
 
     protected $comicName;
 
-    public function collectData()
+    public function collectData(): void
     {
         $json = getContents($this->getURI());
         $data = json_decode($json, false);
@@ -50,14 +54,14 @@ class ComicsKingdomBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('comicname'))) {
+        if ($this->getInput('comicname') !== null) {
             $params = [
                 'ck_feature'        => $this->getInput('comicname'),
                 'per_page'          => $this->getInput('limit'),
                 'date_inclusive'    => 'true',
                 'order'             => 'desc',
                 'page'              => '1',
-                '_embed'            => 'true'
+                '_embed'            => 'true',
             ];
 
             return self::URI . '?' . http_build_query($params);

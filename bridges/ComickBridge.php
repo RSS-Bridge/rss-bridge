@@ -3,16 +3,20 @@
 class ComickBridge extends BridgeAbstract
 {
     const MAINTAINER = 'phantop';
+
     const NAME = 'Comick';
+
     const URI = 'https://comick.io/';
+
     const DESCRIPTION = 'Returns the latest chapters for a manga on comick.io.';
+
     const PARAMETERS = [[
         'slug' => [
             'name' => 'Manga Slug',
             'type' => 'text',
             'required' => true,
             'title' => 'The part of the URL after /comic/',
-            'exampleValue' => '00-kusuriya-no-hitorigoto-maomao-no-koukyuu-nazotoki-techou'
+            'exampleValue' => '00-kusuriya-no-hitorigoto-maomao-no-koukyuu-nazotoki-techou',
         ],
         'lang' => [
             'name' => 'Language',
@@ -84,7 +88,7 @@ class ComickBridge extends BridgeAbstract
                 'Afrikaans' => 'af',
                 'Latvian' => 'lv',
             ],
-            'defaultValue' => 'en'
+            'defaultValue' => 'en',
         ],
         'fetch' => [
             'name' => 'Fetch chapter page images',
@@ -94,41 +98,44 @@ class ComickBridge extends BridgeAbstract
             'values' => [
                 'None' => 'n',
                 'Content' => 'c',
-                'Enclosure' => 'e'
-            ]
+                'Enclosure' => 'e',
+            ],
         ],
         'limit' => [
             'name' => 'Limit',
             'type' => 'number',
             'title' => 'Maximum number of chapters to return',
-            'defaultValue' => 10
-        ]
+            'defaultValue' => 10,
+        ],
     ]];
 
     private $title;
 
-    private function getComick($url)
+    /**
+     * @return array<string, mixed>
+     */
+    private function getComick(string $url): mixed
     {
         $API = 'https://api.comick.fun';
 
         // Need a non-cURL UA, otherwise we get Cloudflare 403'd
         $opts = [
-            CURLOPT_USERAGENT => 'rss-bridge (https://github.com/RSS-Bridge/rss-bridge)'
+            CURLOPT_USERAGENT => 'rss-bridge (https://github.com/RSS-Bridge/rss-bridge)',
         ];
-        $content = getContents("$API/$url", [], $opts);
+        $content = getContents("{$API}/{$url}", [], $opts);
         return json_decode($content, true);
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $slug = $this->getInput('slug');
         $lang = $this->getInput('lang');
         $limit = $this->getInput('limit');
 
-        $manga = $this->getComick("comic/$slug");
+        $manga = $this->getComick("comic/{$slug}");
         $hid = $manga['comic']['hid'];
         $this->title = $manga['comic']['title'];
-        $manga = $this->getComick("comic/$hid/chapters?lang=$lang&limit=$limit");
+        $manga = $this->getComick("comic/{$hid}/chapters?lang={$lang}&limit={$limit}");
 
         foreach ($manga['chapters'] as $chapter) {
             $hid = $chapter['hid'];
@@ -147,9 +154,8 @@ class ComickBridge extends BridgeAbstract
                 $item['title'] .= ' - ' . $chapter['title'];
             }
 
-
             if ($this->getInput('fetch') != 'n') {
-                $chapter = $this->getComick("chapter/$hid");
+                $chapter = $this->getComick("chapter/{$hid}");
                 if (isset($chapter['chapter']['md_images'])) {
                     $item['content'] = '';
                     foreach ($chapter['chapter']['md_images'] as $image) {

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use PHPUnit\Framework\TestCase;
 
-class UberEngineeringBridgeTest extends TestCase
+final class UberEngineeringBridgeTest extends TestCase
 {
     public function testExtractArticleFeedFromHtml(): void
     {

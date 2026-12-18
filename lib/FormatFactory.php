@@ -2,6 +2,9 @@
 
 class FormatFactory
 {
+    /**
+     * @var string[]
+     */
     private array $formatNames = [];
 
     public function __construct()
@@ -21,13 +24,16 @@ class FormatFactory
             throw new \InvalidArgumentException('Format name invalid!');
         }
         $sanitizedName = $this->sanitizeName($name);
-        if (!$sanitizedName) {
+        if (! $sanitizedName) {
             throw new \InvalidArgumentException(sprintf('Unknown format given `%s`', $name));
         }
         $className = '\\' . $sanitizedName . 'Format';
         return new $className();
     }
 
+    /**
+     * @return string[]
+     */
     public function getFormatNames(): array
     {
         return $this->formatNames;

@@ -3,9 +3,13 @@
 class FanaticalBridge extends BridgeAbstract
 {
     const NAME = 'Fanatical';
+
     const MAINTAINER = 'phantop';
+
     const URI = 'https://www.fanatical.com/en/';
+
     const DESCRIPTION = 'Returns bundles from Fanatical.';
+
     const PARAMETERS = [[
         'type' => [
             'name' => 'Bundle type',
@@ -17,13 +21,13 @@ class FanaticalBridge extends BridgeAbstract
                 'ELearning' => 'elearning-',
                 'Games' => 'game',
                 'Software' => 'software-',
-            ]
-        ]
+            ],
+        ],
     ]];
 
-
     const IMGURL = 'https://fanatical.imgix.net/product/original/';
-    public function collectData()
+
+    public function collectData(): void
     {
         $api = 'https://www.fanatical.com/api/all/en';
         $json = json_decode(getContents($api), true)['pickandmix'];
@@ -63,7 +67,7 @@ class FanaticalBridge extends BridgeAbstract
                 $count = $tier['quantity'];
                 $price = round($tier['price']['USD'] / 100, 2);
                 $per = round($price / $count, 2);
-                $item['categories'][] = "$count at $per for $price total";
+                $item['categories'][] = "{$count} at {$per} for {$price} total";
             }
 
             $item['content'] .= '</ul>';
@@ -71,7 +75,7 @@ class FanaticalBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         $name = parent::getName();
         $name .= $this->getKey('type') ? ' - ' . $this->getKey('type') : '';
@@ -91,7 +95,7 @@ class FanaticalBridge extends BridgeAbstract
         return $uri;
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://cdn.fanatical.com/production/icons/fanatical-icon-android-chrome-192x192.png';
     }

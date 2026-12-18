@@ -3,8 +3,11 @@
 class PornhubBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Mitsukarenai';
+
     const NAME = 'Pornhub';
+
     const URI = 'https://www.pornhub.com/';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Returns videos from specified user,model,pornstar';
 
@@ -43,14 +46,14 @@ class PornhubBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('type')) && !is_null($this->getInput('q'))) {
+        if ($this->getInput('type') !== null && $this->getInput('q') !== null) {
             return 'PornHub ' . $this->getInput('type') . ':' . $this->getInput('q');
         }
 
         return parent::getName();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $uri = 'https://www.pornhub.com/' . $this->getInput('type') . '/';
         switch ($this->getInput('type')) {   // select proper permalink format per user type...
@@ -68,7 +71,7 @@ class PornhubBridge extends BridgeAbstract
         $show_images = $this->getInput('show_images');
 
         $html = getSimpleHTMLDOM($uri, [
-            'cookie: accessAgeDisclaimerPH=1'
+            'cookie: accessAgeDisclaimerPH=1',
         ]);
 
         foreach ($html->find('div.videoUList ul.videos li.videoblock') as $element) {
@@ -78,7 +81,7 @@ class PornhubBridge extends BridgeAbstract
 
             // Title
             $title = $element->find('a', 0)->getAttribute('title');
-            if (is_null($title)) {
+            if ($title === null) {
                 continue;
             }
             $item['title'] = $title;

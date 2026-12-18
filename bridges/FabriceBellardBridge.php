@@ -3,11 +3,14 @@
 class FabriceBellardBridge extends BridgeAbstract
 {
     const NAME = 'Fabrice Bellard';
+
     const URI = 'https://bellard.org/';
+
     const DESCRIPTION = "Fabrice Bellard's Home Page";
+
     const MAINTAINER = 'somini';
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
 
@@ -24,8 +27,8 @@ class FabriceBellardBridge extends BridgeAbstract
             }
 
             /* try to make sure the link is valid */
-            if ($link_uri[-1] !== '/' && strpos($link_uri, '/') === false) {
-                $link_uri = $link_uri . '/';
+            if ($link_uri[-1] !== '/' && ! str_contains($link_uri, '/')) {
+                $link_uri .= '/';
             }
 
             $item['title'] = strip_tags($obj->innertext);

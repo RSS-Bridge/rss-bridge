@@ -3,25 +3,84 @@
 class PikabuBridge extends BridgeAbstract
 {
     const NAME = 'Пикабу';
+
     const URI = 'https://pikabu.ru';
+
     const DESCRIPTION = 'Посты Пикабу по тегу, сообществу, пользователю или теме';
+
     const MAINTAINER = 'em92';
 
     const TEST_DETECT_PARAMETERS = [
-        'https://pikabu.ru/tag/IT' => ['context' => 'По тегу', 'tag' => 'IT', 'filter' => 'new'],
-        'https://pikabu.ru/tag/IT/hot' => ['context' => 'По тегу', 'tag' => 'IT', 'filter' => 'new'],
-        'https://pikabu.ru/tag/IT/best' => ['context' => 'По тегу', 'tag' => 'IT', 'filter' => 'best'],
-        'https://pikabu.ru/tag/IT?st=2&r=1' => ['context' => 'По тегу', 'tag' => 'IT', 'filter' => 'best'],
-        'https://m.pikabu.ru/tag/%D0%9A%D0%BE%D1%82/' => ['context' => 'По тегу', 'tag' => 'Кот', 'filter' => 'new'],
-        'https://pikabu.ru/community/debriefing' => ['context' => 'По сообществу', 'community' => 'debriefing', 'filter' => 'new'],
-        'https://pikabu.ru/community/debriefing/hot' => ['context' => 'По сообществу', 'community' => 'debriefing', 'filter' => 'hot'],
-        'https://pikabu.ru/community/debriefing/best' => ['context' => 'По сообществу', 'community' => 'debriefing', 'filter' => 'best'],
-        'https://pikabu.ru/@balisangre' => ['context' => 'По пользователю', 'user' => 'balisangre', 'user_filter' => 'time'],
-        'https://pikabu.ru/@balisangre/rating' => ['context' => 'По пользователю', 'user' => 'balisangre', 'user_filter' => 'rating'],
-        'https://pikabu.ru/@balisangre/mine' => ['context' => 'По пользователю', 'user' => 'balisangre', 'user_filter' => 'mine'],
-        'https://pikabu.ru/themes/animals' => ['context' => 'По теме', 'theme' => 'animals', 'theme_filter' => 'hot'],
-        'https://pikabu.ru/themes/animals?feed=new' => ['context' => 'По теме', 'theme' => 'animals', 'theme_filter' => 'new'],
-        'https://pikabu.ru/themes/animals?feed=best' => ['context' => 'По теме', 'theme' => 'animals', 'theme_filter' => 'best'],
+        'https://pikabu.ru/tag/IT' => [
+            'context' => 'По тегу',
+            'tag' => 'IT',
+            'filter' => 'new',
+        ],
+        'https://pikabu.ru/tag/IT/hot' => [
+            'context' => 'По тегу',
+            'tag' => 'IT',
+            'filter' => 'new',
+        ],
+        'https://pikabu.ru/tag/IT/best' => [
+            'context' => 'По тегу',
+            'tag' => 'IT',
+            'filter' => 'best',
+        ],
+        'https://pikabu.ru/tag/IT?st=2&r=1' => [
+            'context' => 'По тегу',
+            'tag' => 'IT',
+            'filter' => 'best',
+        ],
+        'https://m.pikabu.ru/tag/%D0%9A%D0%BE%D1%82/' => [
+            'context' => 'По тегу',
+            'tag' => 'Кот',
+            'filter' => 'new',
+        ],
+        'https://pikabu.ru/community/debriefing' => [
+            'context' => 'По сообществу',
+            'community' => 'debriefing',
+            'filter' => 'new',
+        ],
+        'https://pikabu.ru/community/debriefing/hot' => [
+            'context' => 'По сообществу',
+            'community' => 'debriefing',
+            'filter' => 'hot',
+        ],
+        'https://pikabu.ru/community/debriefing/best' => [
+            'context' => 'По сообществу',
+            'community' => 'debriefing',
+            'filter' => 'best',
+        ],
+        'https://pikabu.ru/@balisangre' => [
+            'context' => 'По пользователю',
+            'user' => 'balisangre',
+            'user_filter' => 'time',
+        ],
+        'https://pikabu.ru/@balisangre/rating' => [
+            'context' => 'По пользователю',
+            'user' => 'balisangre',
+            'user_filter' => 'rating',
+        ],
+        'https://pikabu.ru/@balisangre/mine' => [
+            'context' => 'По пользователю',
+            'user' => 'balisangre',
+            'user_filter' => 'mine',
+        ],
+        'https://pikabu.ru/themes/animals' => [
+            'context' => 'По теме',
+            'theme' => 'animals',
+            'theme_filter' => 'hot',
+        ],
+        'https://pikabu.ru/themes/animals?feed=new' => [
+            'context' => 'По теме',
+            'theme' => 'animals',
+            'theme_filter' => 'new',
+        ],
+        'https://pikabu.ru/themes/animals?feed=best' => [
+            'context' => 'По теме',
+            'theme' => 'animals',
+            'theme_filter' => 'best',
+        ],
         'https://pikabu.ru/community/debriefing/search' => null,
         'https://pikabu.ru/story/post_123' => null,
         'https://example.com/tag/IT' => null,
@@ -41,7 +100,7 @@ class PikabuBridge extends BridgeAbstract
             'tag' => [
                 'name' => 'Тег',
                 'exampleValue' => 'it',
-                'required' => true
+                'required' => true,
             ],
             'filter' => [
                 'name' => 'Сортировка',
@@ -51,13 +110,13 @@ class PikabuBridge extends BridgeAbstract
                     'Лучшее' => 'best',
                 ],
                 'defaultValue' => 'new',
-            ]
+            ],
         ],
         'По сообществу' => [
             'community' => [
                 'name' => 'Сообщество',
                 'exampleValue' => 'linux',
-                'required' => true
+                'required' => true,
             ],
             'filter' => [
                 'name' => 'Сортировка',
@@ -68,13 +127,13 @@ class PikabuBridge extends BridgeAbstract
                     'Лучшее' => 'best',
                 ],
                 'defaultValue' => 'new',
-            ]
+            ],
         ],
         'По пользователю' => [
             'user' => [
                 'name' => 'Пользователь',
                 'exampleValue' => 'balisangre',
-                'required' => true
+                'required' => true,
             ],
             'user_filter' => [
                 'name' => 'Сортировка',
@@ -85,13 +144,13 @@ class PikabuBridge extends BridgeAbstract
                     '[Моё]' => 'mine',
                 ],
                 'defaultValue' => 'time',
-            ]
+            ],
         ],
         'По теме' => [
             'theme' => [
                 'name' => 'Тема',
                 'exampleValue' => 'animals',
-                'required' => true
+                'required' => true,
             ],
             'theme_filter' => [
                 'name' => 'Сортировка',
@@ -102,8 +161,8 @@ class PikabuBridge extends BridgeAbstract
                     'Лучшее' => 'best',
                 ],
                 'defaultValue' => 'hot',
-            ]
-        ]
+            ],
+        ],
     ];
 
     public function getURI()
@@ -140,7 +199,7 @@ class PikabuBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://cs.pikabu.ru/assets/images/apple-touch-icon-152x152.png';
     }
@@ -162,9 +221,9 @@ class PikabuBridge extends BridgeAbstract
         return parent::getName() . ' - ' . $name;
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
-        if (!in_array(parse_url($url, PHP_URL_HOST), ['pikabu.ru', 'www.pikabu.ru', 'm.pikabu.ru'])) {
+        if (! in_array(parse_url($url, PHP_URL_HOST), ['pikabu.ru', 'www.pikabu.ru', 'm.pikabu.ru'], true)) {
             return null;
         }
         $path = rtrim(rawurldecode(parse_url($url, PHP_URL_PATH) ?? ''), '/');
@@ -172,52 +231,104 @@ class PikabuBridge extends BridgeAbstract
 
         if (preg_match('#^/tag/([^/]+)$#', $path, $matches)) {
             if (($query['st'] ?? '') == '2') {
-                return ['context' => 'По тегу', 'tag' => $matches[1], 'filter' => 'best'];
+                return [
+                    'context' => 'По тегу',
+                    'tag' => $matches[1],
+                    'filter' => 'best',
+                ];
             }
-            return ['context' => 'По тегу', 'tag' => $matches[1], 'filter' => 'new'];
+            return [
+                'context' => 'По тегу',
+                'tag' => $matches[1],
+                'filter' => 'new',
+            ];
         }
         if (preg_match('#^/tag/([^/]+)/hot$#', $path, $matches)) {
             // tag pages have no separate "hot" order
-            return ['context' => 'По тегу', 'tag' => $matches[1], 'filter' => 'new'];
+            return [
+                'context' => 'По тегу',
+                'tag' => $matches[1],
+                'filter' => 'new',
+            ];
         }
         if (preg_match('#^/tag/([^/]+)/best$#', $path, $matches)) {
-            return ['context' => 'По тегу', 'tag' => $matches[1], 'filter' => 'best'];
+            return [
+                'context' => 'По тегу',
+                'tag' => $matches[1],
+                'filter' => 'best',
+            ];
         }
 
         if (preg_match('#^/community/([^/]+)$#', $path, $matches)) {
-            return ['context' => 'По сообществу', 'community' => $matches[1], 'filter' => 'new'];
+            return [
+                'context' => 'По сообществу',
+                'community' => $matches[1],
+                'filter' => 'new',
+            ];
         }
         if (preg_match('#^/community/([^/]+)/hot$#', $path, $matches)) {
-            return ['context' => 'По сообществу', 'community' => $matches[1], 'filter' => 'hot'];
+            return [
+                'context' => 'По сообществу',
+                'community' => $matches[1],
+                'filter' => 'hot',
+            ];
         }
         if (preg_match('#^/community/([^/]+)/best$#', $path, $matches)) {
-            return ['context' => 'По сообществу', 'community' => $matches[1], 'filter' => 'best'];
+            return [
+                'context' => 'По сообществу',
+                'community' => $matches[1],
+                'filter' => 'best',
+            ];
         }
 
         if (preg_match('#^/@([^/]+)$#', $path, $matches)) {
-            return ['context' => 'По пользователю', 'user' => $matches[1], 'user_filter' => 'time'];
+            return [
+                'context' => 'По пользователю',
+                'user' => $matches[1],
+                'user_filter' => 'time',
+            ];
         }
         if (preg_match('#^/@([^/]+)/rating$#', $path, $matches)) {
-            return ['context' => 'По пользователю', 'user' => $matches[1], 'user_filter' => 'rating'];
+            return [
+                'context' => 'По пользователю',
+                'user' => $matches[1],
+                'user_filter' => 'rating',
+            ];
         }
         if (preg_match('#^/@([^/]+)/mine$#', $path, $matches)) {
-            return ['context' => 'По пользователю', 'user' => $matches[1], 'user_filter' => 'mine'];
+            return [
+                'context' => 'По пользователю',
+                'user' => $matches[1],
+                'user_filter' => 'mine',
+            ];
         }
 
         if (preg_match('#^/themes/([^/]+)$#', $path, $matches)) {
             if (($query['feed'] ?? '') == 'new') {
-                return ['context' => 'По теме', 'theme' => $matches[1], 'theme_filter' => 'new'];
+                return [
+                    'context' => 'По теме',
+                    'theme' => $matches[1],
+                    'theme_filter' => 'new',
+                ];
             }
             if (($query['feed'] ?? '') == 'best') {
-                return ['context' => 'По теме', 'theme' => $matches[1], 'theme_filter' => 'best'];
+                return [
+                    'context' => 'По теме',
+                    'theme' => $matches[1],
+                    'theme_filter' => 'best',
+                ];
             }
-            return ['context' => 'По теме', 'theme' => $matches[1], 'theme_filter' => 'hot'];
+            return [
+                'context' => 'По теме',
+                'theme' => $matches[1],
+                'theme_filter' => 'hot',
+            ];
         }
 
         return null;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $text_html = $this->getContentsFollowingRedirects($this->getURI());
         // pages may contain stray UTF-8 bytes (e.g. in the footer of theme pages),
@@ -230,7 +341,7 @@ class PikabuBridge extends BridgeAbstract
             $time = $post->find('time.story__datetime', 0);
             $title_element = $post->find('.story__title-link', 0);
             $content = $post->find('.story__content-inner', 0);
-            if (is_null($time) || is_null($title_element) || is_null($content)) {
+            if ($time === null || $title_element === null || $content === null) {
                 continue;
             }
             if (str_contains($title_element->href, 'from=cpm')) {
@@ -265,7 +376,7 @@ class PikabuBridge extends BridgeAbstract
 
             // external links go through a redirect: https://pikabu.ru/story/...?u=<url>&t=...&h=...
             foreach ($post->find('a') as $a) {
-                if (!str_starts_with($a->href, self::URI . '/')) {
+                if (! str_starts_with($a->href, self::URI . '/')) {
                     continue;
                 }
                 parse_str(parse_url($a->href, PHP_URL_QUERY) ?? '', $query);
@@ -277,7 +388,7 @@ class PikabuBridge extends BridgeAbstract
             foreach ($post->find('img') as $img) {
                 // full size image, then lazy loaded one
                 $src = $img->getAttribute('data-large-image') ?: $img->getAttribute('data-src') ?: $img->getAttribute('src');
-                if (!$src) {
+                if (! $src) {
                     continue;
                 }
                 $img->outertext = '<img src="' . $src . '">';
@@ -305,7 +416,7 @@ class PikabuBridge extends BridgeAbstract
             if ($theme) {
                 $categories[] = trim($theme->plaintext);
             }
-            $categories = array_values(array_unique(array_map('html_entity_decode', $categories)));
+            $categories = array_values(array_unique(array_map(html_entity_decode(...), $categories)));
 
             $item = [];
             $item['categories'] = $categories;
@@ -328,7 +439,7 @@ class PikabuBridge extends BridgeAbstract
         }
     }
 
-    private function videoLink($src, $thumbnail)
+    private function videoLink($src, $thumbnail): string
     {
         if ($thumbnail) {
             return '<p><a href="' . $src . '"><img src="' . $thumbnail . '"></a></p>';
@@ -338,17 +449,17 @@ class PikabuBridge extends BridgeAbstract
 
     // tag pages redirect to the tag's canonical case (e.g. /tag/it -> /tag/IT),
     // so follow redirects that stay on pikabu.ru
-    private function getContentsFollowingRedirects($url, $max_redirects = 1)
+    private function getContentsFollowingRedirects($url, int|float $max_redirects = 1)
     {
         try {
             return getContents($url);
         } catch (HttpException $e) {
             $location = $e->response->getHeader('location');
-            if (!in_array($e->getCode(), [301, 302, 303], true) || !$location || $max_redirects <= 0) {
+            if (! in_array($e->getCode(), [301, 302, 303], true) || ! $location || $max_redirects <= 0) {
                 throw $e;
             }
             $location = urljoin($url, $location);
-            if (!str_starts_with($location, self::URI . '/')) {
+            if (! str_starts_with($location, self::URI . '/')) {
                 throw $e;
             }
             return $this->getContentsFollowingRedirects($location, $max_redirects - 1);

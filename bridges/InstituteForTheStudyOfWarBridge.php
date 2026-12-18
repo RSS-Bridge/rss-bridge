@@ -3,7 +3,9 @@
 class InstituteForTheStudyOfWarBridge extends BridgeAbstract
 {
     const MAINTAINER = 'sqrtminusone';
+
     const NAME = 'Institute for the Study of War';
+
     const URI = 'https://understandingwar.org';
 
     const CACHE_TIMEOUT = 3600; // 1 hour
@@ -14,19 +16,19 @@ class InstituteForTheStudyOfWarBridge extends BridgeAbstract
             'searchURL' => [
                 'name' => 'Filter URL',
                 'required' => false,
-                'title' => 'Set a filter on https://www.understandingwar.org/research and copy the URL parameters.'
+                'title' => 'Set a filter on https://www.understandingwar.org/research and copy the URL parameters.',
             ],
             'limit' => [
                 'name' => 'Limit',
                 'type' => 'number',
                 'required' => true,
                 'defaultValue' => 5,
-                'exampleValue' => 5
-            ]
-        ]
+                'exampleValue' => 5,
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $filter = $this->getInput('searchURL');
         $limit = $this->getInput('limit');
@@ -41,7 +43,10 @@ class InstituteForTheStudyOfWarBridge extends BridgeAbstract
         }
     }
 
-    private function processEntry($entry)
+    /**
+     * @return array<string, mixed>
+     */
+    private function processEntry($entry): array
     {
         $h3 = $entry->find('h3.research-card-title', 0);
         $title = $h3->plaintext;
@@ -51,7 +56,7 @@ class InstituteForTheStudyOfWarBridge extends BridgeAbstract
         $date = DateTime::createFromFormat('F d, Y', trim($date_p->plaintext));
 
         $tags = array_map(
-            fn($tag) => html_entity_decode($tag->plaintext, ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+            fn ($tag): string => html_entity_decode($tag->plaintext, ENT_QUOTES | ENT_HTML5, 'UTF-8'),
             $entry->find('p.tag-cloud-on-cards')
         );
 
@@ -63,15 +68,13 @@ class InstituteForTheStudyOfWarBridge extends BridgeAbstract
             $script->parent->removeChild($script);
         }
 
-        $item = [
+        return [
             'uri' => $uri,
             'title' => $title,
             'uid' => $uri,
             'timestamp' => $date->getTimestamp(),
             'categories' => $tags,
-            'content' => $content->innertext
+            'content' => $content->innertext,
         ];
-
-        return $item;
     }
 }

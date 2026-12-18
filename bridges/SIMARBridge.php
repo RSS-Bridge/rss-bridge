@@ -3,20 +3,24 @@
 class SIMARBridge extends BridgeAbstract
 {
     const NAME = 'SIMAR';
+
     const URI = 'http://www.simar-louresodivelas.pt/';
+
     const DESCRIPTION = 'Verificar estado da rede SIMAR';
+
     const MAINTAINER = 'somini';
+
     const PARAMETERS = [
         'Público' => [
             'interventions' => [
                 'type' => 'checkbox',
                 'name' => 'Incluir Intervenções?',
                 'defaultValue' => 'checked',
-            ]
-        ]
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
         $e_home = $html->find('#home', 0)
@@ -45,17 +49,15 @@ class SIMARBridge extends BridgeAbstract
 
                 /* Try to get the actual contents for this kind of item */
                 $item_html = getSimpleHTMLDOMCached($item['uri']);
-                if ($item_html) {
-                    $e_item = $item_html->find('.auto-style59', 0);
-                    foreach ($e_item->find('p') as $paragraph) {
-                        /* Remove empty paragraphs */
-                        if (preg_match('/^(\W|&nbsp;)+$/', $paragraph->innertext) == 1) {
-                            $paragraph->outertext = '';
-                        }
+                $e_item = $item_html->find('.auto-style59', 0);
+                foreach ($e_item->find('p') as $paragraph) {
+                    /* Remove empty paragraphs */
+                    if (preg_match('/^(\W|&nbsp;)+$/', $paragraph->innertext) == 1) {
+                        $paragraph->outertext = '';
                     }
-                    if ($e_item) {
-                        $item['content'] = $e_item->innertext;
-                    }
+                }
+                if ($e_item) {
+                    $item['content'] = $e_item->innertext;
                 }
 
                 $this->items[] = $item;

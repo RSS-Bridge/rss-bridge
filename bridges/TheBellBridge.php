@@ -5,8 +5,11 @@ declare(strict_types=1);
 class TheBellBridge extends BridgeAbstract
 {
     const NAME = 'The Bell';
+
     const URI = 'https://thebell.io';
+
     const DESCRIPTION = 'Returns latest articles from news site The Bell';
+
     const MAINTAINER = 'anlar';
 
     const API_URL = 'https://thebell.io/api/v2/graphql';
@@ -29,7 +32,7 @@ class TheBellBridge extends BridgeAbstract
                 'Расследование' => 'rassledovanie',
                 'The Bell объясняет' => 'the-bell-obyasnyaet',
                 'Это Осетинская' => 'eto-osetinskaya',
-            ]
+            ],
         ],
         'limit' => self::LIMIT + [
             // default number of articles in API itself - 20
@@ -38,22 +41,23 @@ class TheBellBridge extends BridgeAbstract
     ]];
 
     const TEST_DETECT_PARAMETERS = [
-        'https://thebell.io/category/exclusive' => ['category' => 'exclusive'],
+        'https://thebell.io/category/exclusive' => [
+            'category' => 'exclusive',
+        ],
         'https://thebell.io/' => [],
     ];
 
-    public function getName()
+    public function getName(): string
     {
         $category = $this->getInput('category');
         if ($category) {
-            $labels = array_flip(self::PARAMETERS[0]['category']['values']);
-            $label = $labels[$category] ?? $category;
+            $label = $this->getKey('category') ?? $category;
             return self::NAME . ' - ' . $label;
         }
         return self::NAME;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $limit = (int) $this->getInput('limit');
 
@@ -104,7 +108,7 @@ GQL;
                 'variables' => array_filter([
                     'first'    => $limit,
                     'category' => $category ?: null,
-                ], fn($v) => $v !== null),
+                ], fn ($v): bool => $v !== null),
             ]),
         ];
 
@@ -120,12 +124,10 @@ GQL;
         foreach ($edges as $edge) {
             $node = $edge['node'];
 
-            $authors = array_map(function ($a) {
-                return $a['name_ru'] !== '' ? $a['name_ru'] : $a['name_en'];
-            }, $node['authors'] ?? []);
+            $authors = array_map(fn (array $a) => $a['name_ru'] !== '' ? $a['name_ru'] : $a['name_en'], $node['authors'] ?? []);
 
-            $categories = array_map(fn($c) => $c['title'], $node['categories'] ?? []);
-            $tags = array_map(fn($t) => $t['title'], $node['tags'] ?? []);
+            $categories = array_map(fn (array $c) => $c['title'], $node['categories'] ?? []);
+            $tags = array_map(fn (array $t) => $t['title'], $node['tags'] ?? []);
 
             $this->items[] = [
                 'uid'        => (string) $node['id'],
@@ -140,10 +142,12 @@ GQL;
         }
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         if (preg_match('/^https?:\/\/thebell\.io\/category\/([\w-]+)/i', $url, $m)) {
-            return ['category' => $m[1]];
+            return [
+                'category' => $m[1],
+            ];
         }
         if (preg_match('/^https?:\/\/thebell\.io(\/|$)/i', $url)) {
             return [];

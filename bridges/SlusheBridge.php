@@ -3,8 +3,11 @@
 class SlusheBridge extends BridgeAbstract
 {
     const MAINTAINER = 'quickwick';
+
     const NAME = 'Slushe';
+
     const URI = 'https://slushe.com';
+
     const DESCRIPTION = 'Returns latest posts from Slushe';
 
     const PARAMETERS = [
@@ -13,8 +16,8 @@ class SlusheBridge extends BridgeAbstract
                 'name' => 'Artist name',
                 'required' => true,
                 'exampleValue' => 'lexx228',
-                'title' => 'Enter an artist name'
-            ]
+                'title' => 'Enter an artist name',
+            ],
         ],
         'Category' => [
             'category' => [
@@ -50,38 +53,35 @@ class SlusheBridge extends BridgeAbstract
                     'Solo' => '66',
                     'Threesome' => '38',
                     'TV & Film Fan Art' => '34',
-                    'Western Fan Art' => '33'
-                ]
-            ]
+                    'Western Fan Art' => '33',
+                ],
+            ],
         ],
         'Search' => [
             'search_term' => [
                 'name' => 'Search term(s)',
                 'required' => true,
                 'exampleValue' => 'pole dance',
-                'title' => 'Enter one or more search terms, separated by spaces'
-            ]
-        ]
+                'title' => 'Enter one or more search terms, separated by spaces',
+            ],
+        ],
     ];
 
-    public function getName()
+    public function getName(): string
     {
         switch ($this->queriedContext) {
             case 'Artist':
                 return 'Slushe Artist: ' . $this->getInput('artist_name');
-                break;
             case 'Category':
                 return 'Slushe Category: ' . $this->getInput('category');
-                break;
             case 'Search':
                 return 'Slushe Search: ' . $this->getInput('search_term');
-                break;
             default:
                 return self::NAME;
         }
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         switch ($this->queriedContext) {
             case 'Artist':
@@ -95,6 +95,8 @@ class SlusheBridge extends BridgeAbstract
                 $uri = self::URI . '/search/posts/' . $this->getInput('search_term') .
                     '?s=1';
                 break;
+            default:
+                throwServerException('Unknown context: ' . $this->queriedContext);
         }
 
         $headers = [
@@ -107,18 +109,18 @@ class SlusheBridge extends BridgeAbstract
             'sec-fetch-mode: navigate',
             'sec-fetch-site: same-origin',
             'sec-fetch-user: ?1',
-            'upgrade-insecure-requests: 1'
+            'upgrade-insecure-requests: 1',
         ];
         // Add user-agent string to headers with implode, due to line length limit
         $user_agent_string = [
             'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/',
-            '537.36(KHTML, like Gecko) Chrome/100.0.4896.147 Safari/537.36'
+            '537.36(KHTML, like Gecko) Chrome/100.0.4896.147 Safari/537.36',
         ];
         $headers[] = implode('', $user_agent_string);
 
         $html = getSimpleHTMLDOM($uri, $headers);
 
-        //Loop on each entry
+        // Loop on each entry
         foreach ($html->find('div.blog-item') as $element) {
             $title = $element->find('h3.title', 0)->first_child()->innertext;
             $article_uri = $element->find('h3.title', 0)->first_child()->href;

@@ -3,24 +3,27 @@
 class RainbowSixSiegeBridge extends BridgeAbstract
 {
     const MAINTAINER = 'corenting';
+
     const NAME = 'Rainbow Six Siege News';
+
     const URI = 'https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates';
+
     const CACHE_TIMEOUT = 7200; // 2h
     const DESCRIPTION = 'Latest news about Rainbow Six Siege';
 
     // API key to call Ubisoft API, extracted from the React frontend
     const NIMBUS_API_KEY = '3b5a8be6dde511ec9d640242ac120002';
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://static-dm.akamaized.net/siege/prod/favicon.ico';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $dlUrl = 'https://nimbus.ubisoft.com/api/v1/items?categoriesFilter=all';
-        $dlUrl = $dlUrl . '&limit=6&mediaFilter=all&skip=0&startIndex=0&tags=BR-rainbow-six%20GA-siege';
-        $dlUrl = $dlUrl . '&locale=en-us&fallbackLocale=en-us&environment=master';
+        $dlUrl .= '&limit=6&mediaFilter=all&skip=0&startIndex=0&tags=BR-rainbow-six%20GA-siege';
+        $dlUrl .= '&locale=en-us&fallbackLocale=en-us&environment=master';
         $jsonString = getContents($dlUrl, [
             'Authorization: ' . self::NIMBUS_API_KEY,
         ]);
@@ -33,7 +36,7 @@ class RainbowSixSiegeBridge extends BridgeAbstract
             $jsonItem = $json[$i];
 
             $uri = 'https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates';
-            $uri = $uri . $jsonItem['button']['buttonUrl'];
+            $uri .= $jsonItem['button']['buttonUrl'];
 
             $thumbnail = '<img src="' . $jsonItem['thumbnail']['url'] . '" alt="Thumbnail" />';
             $content = $thumbnail . '<br />' . markdownToHtml($jsonItem['content']);

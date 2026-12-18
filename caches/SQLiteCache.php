@@ -8,10 +8,13 @@ declare(strict_types=1);
  */
 class SQLiteCache implements CacheInterface
 {
-    private Logger $logger;
-    private array $config;
+    private readonly Logger $logger;
+    private readonly array $config;
     private \SQLite3 $db;
 
+    /**
+     * @param array<string, mixed> $config
+     */
     public function __construct(
         Logger $logger,
         array $config
@@ -128,7 +131,7 @@ class SQLiteCache implements CacheInterface
         $this->db->query('DELETE FROM storage');
     }
 
-    private function createCacheKey($key)
+    private function createCacheKey(string $key): string
     {
         return hash('sha1', $key, true);
     }

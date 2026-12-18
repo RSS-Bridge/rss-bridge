@@ -4,9 +4,19 @@ declare(strict_types=1);
 
 class TwitterClient
 {
-    private CacheInterface $cache;
-    private string $authorization;
+    private readonly CacheInterface $cache;
+
+    private readonly string $authorization;
+
     private $data;
+
+    private readonly string $tw_consumer_key;
+
+    private readonly string $tw_consumer_secret;
+
+    private readonly string $oauth_token;
+
+    private readonly string $oauth_token_secret;
 
     public function __construct(CacheInterface $cache)
     {
@@ -18,20 +28,20 @@ class TwitterClient
         $this->authorization = 'AAAAAAAAAAAAAAAAAAAAAGHtAgAAAAAA%2Bx7ILXNILCqkSGIzy6faIHZ9s3Q%3DQy97w6SIrzE7lQwPJEYQBsArEE2fC25caFwRBvAGi456G09vGR';
         $this->tw_consumer_key = '3nVuSoBZnx6U4vzUxf5w';
         $this->tw_consumer_secret = 'Bcs59EFbbsdF6Sl9Ng71smgStWEGwXXKSjYvPVt7qys';
-        $this->oauth_token = ''; //Fill here
-        $this->oauth_token_secret = ''; //Fill here
+        $this->oauth_token = ''; // Fill here
+        $this->oauth_token_secret = ''; // Fill here
     }
 
     private function getOauthAuthorization(
-        $oauth_token,
-        $oauth_token_secret,
-        $method = 'GET',
-        $url = '',
+        string $oauth_token,
+        string $oauth_token_secret,
+        string $method = 'GET',
+        string $url = '',
         $body = '',
         $timestamp = null,
         $oauth_nonce = null
-    ) {
-        if (!$url) {
+    ): string {
+        if (! $url) {
             return '';
         }
         $method = strtoupper($method);
@@ -47,8 +57,8 @@ class TwitterClient
             'oauth_signature_method' => 'HMAC-SHA1',
             'oauth_consumer_key' => $this->tw_consumer_key,
             'oauth_token' => $oauth_token,
-            'oauth_nonce' => $oauth_nonce ? $oauth_nonce : implode('', array_fill(0, 3, strval(time()))),
-            'oauth_timestamp' => $timestamp ? $timestamp : time(),
+            'oauth_nonce' => $oauth_nonce ?: implode('', array_fill(0, 3, strval(time()))),
+            'oauth_timestamp' => $timestamp ?: time(),
         ];
         $payload = array_merge($payload, $query_params);
         ksort($payload);
@@ -78,8 +88,9 @@ class TwitterClient
         return 'OAuth realm="http://api.twitter.com/", ' . implode(', ', $header_values);
     }
 
-    private function extractTweetAndUsersFromGraphQL($timeline)
+    private function extractTweetAndUsersFromGraphQL($timeline): object
     {
+        $instructions = null;
         if (isset($timeline->data->user)) {
             $result = $timeline->data->user->result;
             $instructions = $result->timeline_v2->timeline->instructions;
@@ -97,7 +108,7 @@ class TwitterClient
             $instructions = $result->timeline->instructions;
         }
 
-        if (!isset($result) && !isset($instructions)) {
+        if (! isset($result) && ! isset($instructions)) {
             throw new \Exception('Unable to fetch user/list timeline');
         }
 
@@ -106,13 +117,12 @@ class TwitterClient
             'TimelineClearCache',
             'TimelinePinEntry', // unclear purpose, maybe pinned tweet?
         ];
-        if (!isset($instructions[1]) && isset($timeline->data->user)) {
+        if (! isset($instructions[1]) && isset($timeline->data->user)) {
             throw new \Exception('The account exists but has not tweeted yet?');
         }
 
         $entries = null;
         foreach ($instructions as $instruction) {
-            $instructionType = '';
             if (isset($instruction->type)) {
                 $instructionType = $instruction->type;
             } else {
@@ -124,15 +134,13 @@ class TwitterClient
                 break;
             }
         }
-        if (!$entries) {
+        if (! $entries) {
             throw new \Exception(sprintf('Unable to find time line tweets in: %s', implode(',', array_column($instructions, 'type'))));
         }
 
         $tweets = [];
         $userIds = [];
         foreach ($entries as $entry) {
-            $entryType = '';
-
             if (isset($entry->content->entryType)) {
                 $entryType = $entry->content->entryType;
             } else {
@@ -144,7 +152,7 @@ class TwitterClient
             }
 
             if (isset($timeline->data->user)) {
-                if (!isset($entry->content->itemContent->tweet_results->result)) {
+                if (! isset($entry->content->itemContent->tweet_results->result)) {
                     continue;
                 }
 
@@ -156,7 +164,7 @@ class TwitterClient
 
                 $userIds[] = $entry->content->itemContent->tweet_results->result->core->user_results->result;
             } else {
-                if (!isset($entry->content->content->tweetResult->result->legacy)) {
+                if (! isset($entry->content->content->tweetResult->result->legacy)) {
                     continue;
                 }
 
@@ -175,11 +183,6 @@ class TwitterClient
             'userIds' => $userIds,
             'tweets' => $tweets,
         ];
-    }
-
-    private function extractTweetFromSearch($searchResult)
-    {
-        return $searchResult->statuses;
     }
 
     public function fetchUserTweets(string $screenName): \stdClass
@@ -225,7 +228,10 @@ class TwitterClient
         ];
     }
 
-    public function fetchListTweets($query, $operation = '')
+    /**
+     * @param array<string, mixed> $query
+     */
+    public function fetchListTweets(array $query, $operation = ''): object
     {
         $id = '';
         $this->fetchGuestToken();
@@ -243,7 +249,7 @@ class TwitterClient
                     throw $e;
                 }
             }
-        } else if ($operation == 'By list ID') {
+        } elseif ($operation == 'By list ID') {
             $id = $query['listId'];
         } else {
             throw new \Exception('Unknown operation to make list tweets');
@@ -261,9 +267,7 @@ class TwitterClient
             }
         }
 
-        $data = $this->extractTweetAndUsersFromGraphQL($timeline);
-
-        return $data;
+        return $this->extractTweetAndUsersFromGraphQL($timeline);
     }
 
     private function fetchGuestToken(): void
@@ -272,7 +276,9 @@ class TwitterClient
             return;
         }
         $url = 'https://api.twitter.com/1.1/guest/activate.json';
-        $response = getContents($url, $this->createHttpHeaders(), [CURLOPT_POST => true]);
+        $response = getContents($url, $this->createHttpHeaders(), [
+            CURLOPT_POST => true,
+        ]);
         $guest_token = json_decode($response)->guest_token;
         $this->data['guest_token'] = $guest_token;
 
@@ -286,7 +292,7 @@ class TwitterClient
         }
         $variables = [
             'screen_name' => $screenName,
-            'withHighlightedLabel' => true
+            'withHighlightedLabel' => true,
         ];
         $url = sprintf(
             'https://twitter.com/i/api/graphql/hc-pka9A7gyS3xODIafnrQ/UserByScreenName?variables=%s',
@@ -308,7 +314,7 @@ class TwitterClient
         return $userInfo;
     }
 
-    private function fetchTimeline($userId)
+    private function fetchTimeline($userId): mixed
     {
         $variables = [
             'autoplay_enabled' => true,
@@ -318,7 +324,7 @@ class TwitterClient
             'includeHasBirdwatchNotes' => false,
             'includeTweetImpression' => true,
             'includeTweetVisibilityNudge' => true,
-            'rest_id' => $userId
+            'rest_id' => $userId,
         ];
         $features = [
             'android_graphql_skip_api_media_color_palette' => true,
@@ -344,30 +350,17 @@ class TwitterClient
             urlencode(json_encode($features))
         );
         $oauth = $this->getOauthAuthorization($this->oauth_token, $this->oauth_token_secret, 'GET', $url);
-        $response = Json::decode(getContents($url, $this->createHttpHeaders($oauth)), false);
-        return $response;
+        return Json::decode(getContents($url, $this->createHttpHeaders($oauth)), false);
     }
 
-    private function fetchTimelineUsingSearch($screenName)
+    public function search($queryParam): mixed
     {
-        $params = [
-            'q' => 'from:' . $screenName,
-            'modules' => 'status',
-            'result_type' => 'recent'
-        ];
-        $response = $this->search($params);
-        return $response;
-    }
-
-    public function search($queryParam)
-    {
-         $url = sprintf(
-             'https://api.twitter.com/1.1/search/tweets.json?%s',
-             http_build_query($queryParam)
-         );
+        $url = sprintf(
+            'https://api.twitter.com/1.1/search/tweets.json?%s',
+            http_build_query($queryParam)
+        );
         $oauth = $this->getOauthAuthorization($this->oauth_token, $this->oauth_token_secret, 'GET', $url);
-        $response = Json::decode(getContents($url, $this->createHttpHeaders($oauth)), false);
-        return $response;
+        return Json::decode(getContents($url, $this->createHttpHeaders($oauth)), false);
     }
 
     private function fetchListInfoBySlug($screenName, $listSlug)
@@ -416,11 +409,11 @@ class TwitterClient
             'unified_cards_ad_metadata_container_dynamic_card_content_query_enabled' => false,
             'verified_phone_label_enabled' => false,
             'vibe_api_enabled' => false,
-            'view_counts_everywhere_api_enabled' => false
+            'view_counts_everywhere_api_enabled' => false,
         ];
         $variables = [
             'screenName' => $screenName,
-            'listSlug' => $listSlug
+            'listSlug' => $listSlug,
         ];
 
         $url = sprintf(
@@ -441,7 +434,7 @@ class TwitterClient
         return $listInfo;
     }
 
-    private function fetchListTimeline($listId)
+    private function fetchListTimeline($listId): mixed
     {
         $features = [
             'android_graphql_skip_api_media_color_palette' => false,
@@ -483,11 +476,11 @@ class TwitterClient
             'unified_cards_ad_metadata_container_dynamic_card_content_query_enabled' => false,
             'verified_phone_label_enabled' => false,
             'vibe_api_enabled' => false,
-            'view_counts_everywhere_api_enabled' => false
+            'view_counts_everywhere_api_enabled' => false,
         ];
         $variables = [
             'rest_id' => $listId,
-            'count' => 20
+            'count' => 20,
         ];
 
         $url = sprintf(
@@ -496,8 +489,7 @@ class TwitterClient
             urlencode(json_encode($features))
         );
         $oauth = $this->getOauthAuthorization($this->oauth_token, $this->oauth_token_secret, 'GET', $url);
-        $response = Json::decode(getContents($url, $this->createHttpHeaders($oauth)), false);
-        return $response;
+        return Json::decode(getContents($url, $this->createHttpHeaders($oauth)), false);
     }
 
     private function createHttpHeaders($oauth = null): array

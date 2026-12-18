@@ -3,11 +3,15 @@
 class TheGuardianBridge extends FeedExpander
 {
     const MAINTAINER = 'IceWreck';
+
     const NAME = 'The Guardian';
+
     const URI = 'https://www.theguardian.com/';
+
     const CACHE_TIMEOUT = 600; // This is a news site, so don't cache for more than 10 mins
     const DESCRIPTION = 'RSS feed for The Guardian';
-    const PARAMETERS = [ [
+
+    const PARAMETERS = [[
         'feed' => [
             'name' => 'Feed',
             'type' => 'list',
@@ -23,9 +27,9 @@ class TheGuardianBridge extends FeedExpander
                 'Opinion' => '/uk/commentisfree/rss',
                 'Lifestyle' => '/uk/lifeandstyle/rss',
                 'Culture' => '/uk/culture/rss',
-                'Sports' => '/uk/sport/rss'
-            ]
-        ]
+                'Sports' => '/uk/sport/rss',
+            ],
+        ],
 
         /*
 
@@ -46,24 +50,23 @@ class TheGuardianBridge extends FeedExpander
 
         */
 
-
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $feed = $this->getInput('feed');
         $url = 'https://feeds.theguardian.com/theguardian/' . $feed;
         $this->collectExpandableDatas($url, 10);
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $articlePage = getSimpleHTMLDOM($item['uri']);
         // figure contain's the main article image
         $article = $articlePage->find('figure', 0);
         // content__article-body has the actual article
         foreach ($articlePage->find('#maincontent') as $element) {
-            $article = $article . $element;
+            $article .= $element;
         }
 
         // --- Fixing ugly elements ---

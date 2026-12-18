@@ -3,8 +3,11 @@
 class FunkBridge extends BridgeAbstract
 {
     const MAINTAINER = 'µKöff';
+
     const NAME = 'Funk';
+
     const URI = 'https://www.funk.net/';
+
     const DESCRIPTION = 'Videos per channel of German public video-on-demand service Funk';
 
     const PARAMETERS = [
@@ -13,22 +16,22 @@ class FunkBridge extends BridgeAbstract
                 'name' => 'Slug',
                 'type' => 'text',
                 'required' => true,
-                'exampleValue' => 'game-two-856'
+                'exampleValue' => 'game-two-856',
             ],
             'max' => [
                 'name' => 'Maximum',
                 'type' => 'number',
-                'defaultValue' => '-1'
-            ]
-        ]
+                'defaultValue' => '-1',
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         switch ($this->queriedContext) {
             case 'Channel':
                 $url = static::URI . 'data/videos/byChannelAlias/' . $this->getInput('channel') . '/';
-                if (!empty($this->getInput('max')) && $this->getInput('max') >= 0) {
+                if (! empty($this->getInput('max')) && $this->getInput('max') >= 0) {
                     $url .= '?size=' . $this->getInput('max');
                 }
 
@@ -44,47 +47,48 @@ class FunkBridge extends BridgeAbstract
         }
     }
 
-    private function collectArticle($element)
+    /**
+     * @param array<string, mixed> $element
+     * @return array<string, mixed>
+     */
+    private function collectArticle(array $element): array
     {
-        $item = [];
-        $item['uri'] = static::URI . 'channel/' . $element['channelAlias'] . '/' . $element['alias'];
-        $item['title'] = $element['title'];
-        $item['timestamp'] = $element['publicationDate'];
-        $item['author'] = str_replace('-' . $element['channelId'], '', $element['channelAlias']);
-        $item['content'] = $element['shortDescription'];
-        $item['enclosures'] = [
-            'https://www.funk.net/api/v4.0/thumbnails/' . $element['imageLandscape']
+        return [
+            'uri' => static::URI . 'channel/' . $element['channelAlias'] . '/' . $element['alias'],
+            'title' => $element['title'],
+            'timestamp' => $element['publicationDate'],
+            'author' => str_replace('-' . $element['channelId'], '', $element['channelAlias']),
+            'content' => $element['shortDescription'],
+            'enclosures' => [
+                'https://www.funk.net/api/v4.0/thumbnails/' . $element['imageLandscape'],
+            ],
+            'uid' => $element['entityId'],
         ];
-        $item['uid'] = $element['entityId'];
-        return $item;
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $regex = '/^https?:\/\/(?:www\.)?funk\.net\/channel\/([^\/]+).*$/';
         if (preg_match($regex, $url, $urlMatches) > 0) {
             return [
                 'context' => 'Channel',
-                'channel' => $urlMatches[1]
+                'channel' => $urlMatches[1],
             ];
-        } else {
-            return null;
         }
+        return null;
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.funk.net/img/favicons/favicon-192x192.png';
     }
 
     public function getName()
     {
-        switch ($this->queriedContext) {
-            case 'Channel':
-                if (!empty($this->getInput('channel'))) {
-                    return $this->getInput('channel');
-                }
-                break;
+        if ($this->queriedContext == 'Channel') {
+            if (! empty($this->getInput('channel'))) {
+                return $this->getInput('channel');
+            }
         }
         return parent::getName();
     }

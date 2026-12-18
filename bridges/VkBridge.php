@@ -6,39 +6,59 @@ class VkBridge extends BridgeAbstract
     // const MAINTAINER = 'pmaziere';
     // const MAINTAINER = 'ahiles3005';
     const NAME = 'VK.com';
+
     const URI = 'https://vk.com/';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Does not work anymore';
+
     const PARAMETERS = [
         [
             'u' => [
                 'name' => 'Group or user name',
                 'exampleValue' => 'elonmusk_tech',
-                'required' => true
+                'required' => true,
             ],
             'hide_reposts' => [
                 'name' => 'Hide reposts',
                 'type' => 'checkbox',
-            ]
-        ]
+            ],
+        ],
     ];
+
     const TEST_DETECT_PARAMETERS = [
-        'https://vk.com/id1' => ['u' => 'id1'],
-        'https://vk.com/groupname' => ['u' => 'groupname'],
-        'https://m.vk.com/groupname' => ['u' => 'groupname'],
-        'https://vk.com/groupname/anythingelse' => ['u' => 'groupname'],
-        'https://vk.com/groupname?w=somethingelse' => ['u' => 'groupname'],
-        'https://vk.com/with_underscore' => ['u' => 'with_underscore'],
-        'https://vk.com/vk.cats' => ['u' => 'vk.cats'],
+        'https://vk.com/id1' => [
+            'u' => 'id1',
+        ],
+        'https://vk.com/groupname' => [
+            'u' => 'groupname',
+        ],
+        'https://m.vk.com/groupname' => [
+            'u' => 'groupname',
+        ],
+        'https://vk.com/groupname/anythingelse' => [
+            'u' => 'groupname',
+        ],
+        'https://vk.com/groupname?w=somethingelse' => [
+            'u' => 'groupname',
+        ],
+        'https://vk.com/with_underscore' => [
+            'u' => 'with_underscore',
+        ],
+        'https://vk.com/vk.cats' => [
+            'u' => 'vk.cats',
+        ],
     ];
 
     protected $pageName;
+
     protected $tz = 0;
-    private $urlRegex = '/vk\.com\/([\w.]+)/';
+
+    private string $urlRegex = '/vk\.com\/([\w.]+)/';
 
     public function getURI()
     {
-        if (!is_null($this->getInput('u'))) {
+        if ($this->getInput('u') !== null) {
             return static::URI . urlencode($this->getInput('u'));
         }
 
@@ -54,16 +74,18 @@ class VkBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         if (preg_match($this->urlRegex, $url, $matches)) {
-            return ['u' => $matches[1]];
+            return [
+                'u' => $matches[1],
+            ];
         }
 
         return null;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         return;
         $text_html = $this->getContents();
@@ -103,7 +125,7 @@ class VkBridge extends BridgeAbstract
             defaultLinkTo($post, self::URI);
 
             $is_pinned_post = false;
-            if (strpos($post->getAttribute('class'), 'post_fixed') !== false) {
+            if (str_contains($post->getAttribute('class'), 'post_fixed')) {
                 $is_pinned_post = true;
             }
 
@@ -126,11 +148,11 @@ class VkBridge extends BridgeAbstract
                     $a = $post->find($sel, 0);
                     $innertext = $a->innertext;
                     $parsed_url = parse_url($a->getAttribute('href'));
-                    if (strpos($parsed_url['path'], '/away.php') !== 0) {
+                    if (! str_starts_with($parsed_url['path'], '/away.php')) {
                         continue;
                     }
                     parse_str($parsed_url['query'], $parsed_query);
-                    $content_suffix .= "<br>External link: <a href='" . $parsed_query['to'] . "'>$innertext</a>";
+                    $content_suffix .= "<br>External link: <a href='" . $parsed_query['to'] . "'>{$innertext}</a>";
                 }
             }
 
@@ -150,7 +172,7 @@ class VkBridge extends BridgeAbstract
             // looking for article
             $article = $post->find('a.article_snippet', 0);
             if (is_object($article)) {
-                if (strpos($article->getAttribute('class'), 'article_snippet_mini') !== false) {
+                if (str_contains($article->getAttribute('class'), 'article_snippet_mini')) {
                     $article_title_selector = 'div.article_snippet_mini_title';
                     $article_author_selector = 'div.article_snippet_mini_info > .mem_link,
 						div.article_snippet_mini_info > .group_link';
@@ -168,7 +190,7 @@ class VkBridge extends BridgeAbstract
                 if (count($matches) > 0) {
                     $content_suffix .= "<br><img src='" . $matches[1] . "'>";
                 }
-                $content_suffix .= "<br>Article: <a href='$article_link'>$article_title ($article_author)</a>";
+                $content_suffix .= "<br>Article: <a href='{$article_link}'>{$article_title} ({$article_author})</a>";
                 $article->outertext = '';
             }
 
@@ -191,7 +213,7 @@ class VkBridge extends BridgeAbstract
                     continue;
                 }
                 $a->outertext = '';
-                $content_suffix .= "<br>$result";
+                $content_suffix .= "<br>{$result}";
             }
 
             // get albums
@@ -200,7 +222,7 @@ class VkBridge extends BridgeAbstract
                 $album_title = $a->find('.page_album_title_text', 0)->getAttribute('title');
                 $album_link = $a->getAttribute('href');
                 $el->outertext = '';
-                $content_suffix .= "<br>Album: <a href='$album_link'>$album_title</a>";
+                $content_suffix .= "<br>Album: <a href='{$album_link}'>{$album_title}</a>";
             }
 
             // get photo documents
@@ -211,10 +233,10 @@ class VkBridge extends BridgeAbstract
 
                 if (is_object($doc_gif_label_element)) {
                     $gif_preview_img = backgroundToImg($a->find('.page_doc_photo', 0));
-                    $content_suffix .= "<br>Gif: <a href='$doc_link'>$gif_preview_img</a>";
+                    $content_suffix .= "<br>Gif: <a href='{$doc_link}'>{$gif_preview_img}</a>";
                 } elseif (is_object($doc_title_element)) {
                     $doc_title = $doc_title_element->innertext;
-                    $content_suffix .= "<br>Doc: <a href='$doc_link'>$doc_title</a>";
+                    $content_suffix .= "<br>Doc: <a href='{$doc_link}'>{$doc_title}</a>";
                 } else {
                     continue;
                 }
@@ -229,7 +251,7 @@ class VkBridge extends BridgeAbstract
                 if (is_object($doc_title_element)) {
                     $doc_title = $doc_title_element->innertext;
                     $doc_link = $doc_title_element->getAttribute('href');
-                    $content_suffix .= "<br>Doc: <a href='$doc_link'>$doc_title</a>";
+                    $content_suffix .= "<br>Doc: <a href='{$doc_link}'>{$doc_title}</a>";
                 } else {
                     continue;
                 }
@@ -240,7 +262,7 @@ class VkBridge extends BridgeAbstract
             // get polls
             foreach ($post->find('div.page_media_poll_wrap') as $div) {
                 $poll_title = $div->find('.page_media_poll_title', 0)->innertext;
-                $content_suffix .= "<br>Poll: $poll_title";
+                $content_suffix .= "<br>Poll: {$poll_title}";
                 foreach ($div->find('div.page_poll_text') as $poll_stat_title) {
                     $content_suffix .= '<br>- ' . $poll_stat_title->innertext;
                 }
@@ -268,9 +290,9 @@ class VkBridge extends BridgeAbstract
                 $hashtag_prefix = '/feed?section=search&q=%23';
                 $hashtag = null;
 
-                if ($href && substr($href, 0, strlen($hashtag_prefix)) === $hashtag_prefix) {
+                if ($href && str_starts_with($href, $hashtag_prefix)) {
                     $hashtag = urldecode(substr($href, strlen($hashtag_prefix)));
-                } elseif (substr($innertext, 0, 1) == '#') {
+                } elseif (str_starts_with($innertext, '#')) {
                     $hashtag = $innertext;
                 }
 
@@ -286,7 +308,7 @@ class VkBridge extends BridgeAbstract
                     continue;
                 }
 
-                if (strpos($parsed_url['path'], '/away.php') === 0) {
+                if (str_starts_with($parsed_url['path'], '/away.php')) {
                     parse_str($parsed_url['query'], $parsed_query);
                     $a->setAttribute('href', iconv(
                         'windows-1251',
@@ -309,11 +331,11 @@ class VkBridge extends BridgeAbstract
                 if (is_object($second_copy_quote)) {
                     $second_copy_quote_author = $second_copy_quote->find('a.copy_author', 0)->outertext;
                     $second_copy_quote_content = $second_copy_quote->find('div.copy_post_date', 0)->outertext;
-                    $second_copy_quote->outertext = "<br>Reposted ($second_copy_quote_author): $second_copy_quote_content";
+                    $second_copy_quote->outertext = "<br>Reposted ({$second_copy_quote_author}): {$second_copy_quote_content}";
                 }
                 $copy_quote_author = $copy_quote->find('a.copy_author', 0)->outertext;
                 $copy_quote_content = $copy_quote->innertext;
-                $copy_quote->outertext = "<br>Reposted ($copy_quote_author): <br>$copy_quote_content";
+                $copy_quote->outertext = "<br>Reposted ({$copy_quote_author}): <br>{$copy_quote_content}";
             }
 
             foreach ($post->find('.PrimaryAttachment .PhotoPrimaryAttachment') as $pa) {
@@ -325,7 +347,7 @@ class VkBridge extends BridgeAbstract
 
             foreach ($post->find('.SecondaryAttachment') as $sa) {
                 $sa_href = $sa->getAttribute('href');
-                if (!$sa_href) {
+                if (! $sa_href) {
                     $sa_href = '';
                 }
                 $sa_task_click = $sa->getAttribute('data-task-click');
@@ -335,28 +357,28 @@ class VkBridge extends BridgeAbstract
                     $doc_title = $sa->find('.SecondaryAttachment__childrenText', 0)->innertext;
                     $doc_size = $sa->find('.SecondaryAttachmentSubhead', 0)->innertext;
                     $doc_link = $sa_href;
-                    $content_suffix .= "<br>Doc: <a href='$doc_link'>$doc_title</a> ($doc_size)";
+                    $content_suffix .= "<br>Doc: <a href='{$doc_link}'>{$doc_title}</a> ({$doc_size})";
                     $sa->outertext = '';
-                } else if (str_starts_with($sa_href, 'https://vk.com/@')) {
+                } elseif (str_starts_with($sa_href, 'https://vk.com/@')) {
                     // article
                     $article_title = $sa->find('.SecondaryAttachment__childrenText', 0)->innertext;
                     $article_author = explode('Article · from ', $sa->find('.SecondaryAttachmentSubhead', 0)->innertext)[1];
                     $article_link = $sa_href;
-                    $content_suffix .= "<br>Article: <a href='$article_link'>$article_title ($article_author)</a>";
+                    $content_suffix .= "<br>Article: <a href='{$article_link}'>{$article_title} ({$article_author})</a>";
                     $sa->outertext = '';
-                } else if ($sa_task_click == 'SecondaryAttachment/playAudio') {
+                } elseif ($sa_task_click == 'SecondaryAttachment/playAudio') {
                     // audio
                     $audio_json = json_decode(html_entity_decode($sa->getAttribute('data-audio')));
                     $audio_link = $audio_json->url;
                     $audio_title = $sa->find('.SecondaryAttachment__childrenText', 0)->innertext;
                     $audio_author = $sa->find('.SecondaryAttachmentSubhead', 0)->innertext;
-                    $content_suffix .= "<br>Audio: <a href='$audio_link'>$audio_title ($audio_author)</a>";
+                    $content_suffix .= "<br>Audio: <a href='{$audio_link}'>{$audio_title} ({$audio_author})</a>";
                     $sa->outertext = '';
-                } else if ($sa_task_click == 'SecondaryAttachment/playPlaylist') {
+                } elseif ($sa_task_click == 'SecondaryAttachment/playPlaylist') {
                     // playlist link
                     $playlist_title = $sa->find('.SecondaryAttachment__childrenText', 0)->innertext;
                     $playlist_link = $sa->find('.SecondaryAttachment__link', 0)->getAttribute('href');
-                    $content_suffix .= "<br>Playlist: <a href='$playlist_link'>$playlist_title</a>";
+                    $content_suffix .= "<br>Playlist: <a href='{$playlist_link}'>{$playlist_title}</a>";
                     $sa->outertext = '';
                 }
             }
@@ -364,7 +386,7 @@ class VkBridge extends BridgeAbstract
             $item = [];
             $content = strip_tags(backgroundToImg($post->find('div.wall_text', 0)->innertext), '<a><br><img>');
             $content .= $content_suffix;
-            if (!$content) {
+            if (! $content) {
                 $content = '(empty post)';
             }
             $content = str_get_html($content);
@@ -373,7 +395,7 @@ class VkBridge extends BridgeAbstract
 
                 // unblur images (case of impf)
                 // get original images instead of thumbnails (case of impg)
-                $imgPrefix = array_reduce(['/impf/', '/impg/'], function ($a, $c) use ($parsed_src) {
+                $imgPrefix = array_reduce(['/impf/', '/impg/'], function (string $a, string $c) use ($parsed_src): string {
                     if ($a) {
                         return $a;
                     }
@@ -411,14 +433,12 @@ class VkBridge extends BridgeAbstract
             }
         }
 
-        if (!is_null($pinned_post_item)) {
-            if (count($this->items) == 0) {
+        if ($pinned_post_item !== null) {
+            if (count($this->items) === 0) {
                 $this->items[] = $pinned_post_item;
             } elseif ($last_post_id < $pinned_post_item['post_id']) {
                 $this->items[] = $pinned_post_item;
-                usort($this->items, function ($item1, $item2) {
-                    return $item2['post_id'] - $item1['post_id'];
-                });
+                usort($this->items, fn (array $item1, array $item2): int|float => $item2['post_id'] - $item1['post_id']);
             }
         }
     }
@@ -427,26 +447,26 @@ class VkBridge extends BridgeAbstract
     {
         $onclick = $a->getAttribute('onclick');
         preg_match('/return showPhoto\(.+?({.*})/', $onclick, $preg_match_result);
-        if (count($preg_match_result) == 0) {
-            return;
+        if (count($preg_match_result) === 0) {
+            return null;
         }
 
         $arg = htmlspecialchars_decode(str_replace('queue:1', '"queue":1', $preg_match_result[1]));
         $data = json_decode($arg, true);
         if ($data == null) {
-            return;
+            return null;
         }
 
         $thumb = $data['temp']['base'] . $data['temp']['x_'][0];
         $original = '';
         foreach (['y_', 'z_', 'w_'] as $key) {
-            if (!isset($data['temp'][$key])) {
+            if (! isset($data['temp'][$key])) {
                 continue;
             }
-            if (!isset($data['temp'][$key][0])) {
+            if (! isset($data['temp'][$key][0])) {
                 continue;
             }
-            if (substr($data['temp'][$key][0], 0, 4) == 'http') {
+            if (str_starts_with($data['temp'][$key][0], 'http')) {
                 $base = '';
             } else {
                 $base = $data['temp']['base'];
@@ -455,18 +475,17 @@ class VkBridge extends BridgeAbstract
         }
 
         if ($original) {
-            return "<a href='$original'><img src='$thumb'></a>";
-        } else {
-            return backgroundToImg($a);
+            return "<a href='{$original}'><img src='{$thumb}'></a>";
         }
+        return backgroundToImg($a);
     }
 
-    private function getTitle($content)
+    private function getTitle($content): string
     {
         $content = explode('<br>', $content)[0];
         $content = strip_tags($content);
         preg_match('/^[:\,"\w\ \p{L}\(\)\?#«»\-\–\—||&\.%\\₽\/+\;\!]+/mu', htmlspecialchars_decode($content), $result);
-        if (count($result) == 0) {
+        if (count($result) === 0) {
             return 'untitled';
         }
         return $result[0];
@@ -477,33 +496,32 @@ class VkBridge extends BridgeAbstract
         $accurateDateElement = $post->find('span.rel_date', 0);
         if ($accurateDateElement) {
             return $accurateDateElement->getAttribute('time');
-        } else {
-            $strdate = $post->find('time.PostHeaderSubtitle__item', 0)->plaintext ?? null;
-            if (!$strdate) {
-                return 0;
+        }
+        $strdate = $post->find('time.PostHeaderSubtitle__item', 0)->plaintext ?? null;
+        if (! $strdate) {
+            return 0;
+        }
+        $strdate = preg_replace('/[\x00-\x1F\x7F-\xFF]/', ' ', $strdate);
+
+        $date = date_parse($strdate);
+        if (! $date['year']) {
+            if (str_contains($strdate, 'today')) {
+                $strdate = date('d-m-Y') . ' ' . $strdate;
+            } elseif (str_contains($strdate, 'yesterday ')) {
+                $time = time() - 60 * 60 * 24;
+                $strdate = date('d-m-Y', $time) . ' ' . $strdate;
+            } elseif ($date['month'] && intval(date('m')) < $date['month']) {
+                $strdate = $strdate . ' ' . (date('Y') - 1);
+            } else {
+                $strdate = $strdate . ' ' . date('Y');
             }
-            $strdate = preg_replace('/[\x00-\x1F\x7F-\xFF]/', ' ', $strdate);
 
             $date = date_parse($strdate);
-            if (!$date['year']) {
-                if (strstr($strdate, 'today') !== false) {
-                    $strdate = date('d-m-Y') . ' ' . $strdate;
-                } elseif (strstr($strdate, 'yesterday ') !== false) {
-                    $time = time() - 60 * 60 * 24;
-                    $strdate = date('d-m-Y', $time) . ' ' . $strdate;
-                } elseif ($date['month'] && intval(date('m')) < $date['month']) {
-                    $strdate = $strdate . ' ' . (date('Y') - 1);
-                } else {
-                    $strdate = $strdate . ' ' . date('Y');
-                }
-
-                $date = date_parse($strdate);
-            } elseif ($date['hour'] === false) {
-                $date['hour'] = $date['minute'] = '00';
-            }
-            return strtotime($date['day'] . '-' . $date['month'] . '-' . $date['year'] . ' ' .
-                $date['hour'] . ':' . $date['minute']) - $this->tz;
+        } elseif ($date['hour'] === false) {
+            $date['hour'] = $date['minute'] = '00';
         }
+        return strtotime($date['day'] . '-' . $date['month'] . '-' . $date['year'] . ' ' .
+            $date['hour'] . ':' . $date['minute']) - $this->tz;
     }
 
     private function getContents()
@@ -516,7 +534,9 @@ class VkBridge extends BridgeAbstract
         $uri = $this->getURI();
 
         while ($redirects < 2) {
-            $response = getContents($uri, $httpHeaders, [CURLOPT_FOLLOWLOCATION => false], true);
+            $response = getContents($uri, $httpHeaders, [
+                CURLOPT_FOLLOWLOCATION => false,
+            ], true);
 
             if (in_array($response->getCode(), [200, 304])) {
                 return $response->getBody();
@@ -529,7 +549,7 @@ class VkBridge extends BridgeAbstract
                 throwRateLimitException();
             }
 
-            if (!preg_match('#^https?://vk.com/#', $uri)) {
+            if (! preg_match('#^https?://vk.com/#', $uri)) {
                 throwServerException('Unexpected redirect location: ' . $uri);
             }
 
@@ -537,11 +557,12 @@ class VkBridge extends BridgeAbstract
         }
 
         throwServerException('Too many redirects, while retreving content from VK');
+        return null;
     }
 
-    protected function appendVideo($video_title, $video_link, $previewImg, &$content_suffix)
+    protected function appendVideo($video_title, $video_link, $previewImg, &$content_suffix): void
     {
-        if (!$video_title) {
+        if (! $video_title) {
             $video_title = '(empty)';
         }
 

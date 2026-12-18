@@ -3,30 +3,36 @@
 class TwitterBridge extends BridgeAbstract
 {
     const NAME = 'Twitter';
+
     const URI = 'https://twitter.com/';
+
     const API_URI = 'https://api.twitter.com';
+
     const GUEST_TOKEN_USES = 100;
+
     const GUEST_TOKEN_EXPIRY = 10800; // 3hrs
     const CACHE_TIMEOUT = 60 * 15; // 15min
     const DESCRIPTION = 'returns tweets';
+
     const MAINTAINER = 'arnd-s';
+
     const PARAMETERS = [
         'global' => [
             'nopic' => [
                 'name' => 'Hide profile pictures',
                 'type' => 'checkbox',
-                'title' => 'Activate to hide profile pictures in content'
+                'title' => 'Activate to hide profile pictures in content',
             ],
             'noimg' => [
                 'name' => 'Hide images in tweets',
                 'type' => 'checkbox',
-                'title' => 'Activate to hide images in tweets'
+                'title' => 'Activate to hide images in tweets',
             ],
             'noimgscaling' => [
                 'name' => 'Disable image scaling',
                 'type' => 'checkbox',
-                'title' => 'Activate to disable image scaling in tweets (keeps original image)'
-            ]
+                'title' => 'Activate to disable image scaling in tweets (keeps original image)',
+            ],
         ],
         'By keyword or hashtag' => [
             'q' => [
@@ -58,75 +64,72 @@ Example: `#rss-bridge OR #rssbridge`
 
 Example: `#rss-bridge OR #rssbridge -release`
 EOD
-            ]
+            ],
         ],
         'By username' => [
             'u' => [
                 'name' => 'username',
                 'required' => true,
                 'exampleValue' => 'sebsauvage',
-                'title' => 'Insert a user name'
+                'title' => 'Insert a user name',
             ],
             'norep' => [
                 'name' => 'Without replies',
                 'type' => 'checkbox',
-                'title' => 'Only return initial tweets'
+                'title' => 'Only return initial tweets',
             ],
             'noretweet' => [
                 'name' => 'Without retweets',
                 'required' => false,
                 'type' => 'checkbox',
-                'title' => 'Hide retweets'
+                'title' => 'Hide retweets',
             ],
             'nopinned' => [
                 'name' => 'Without pinned tweet',
                 'required' => false,
                 'type' => 'checkbox',
-                'title' => 'Hide pinned tweet'
-            ]
+                'title' => 'Hide pinned tweet',
+            ],
         ],
         'By list' => [
             'user' => [
                 'name' => 'User',
                 'required' => true,
                 'exampleValue' => 'Scobleizer',
-                'title' => 'Insert a user name'
+                'title' => 'Insert a user name',
             ],
             'list' => [
                 'name' => 'List',
                 'required' => true,
                 'exampleValue' => 'Tech-News',
-                'title' => 'Insert the list name'
+                'title' => 'Insert the list name',
             ],
             'filter' => [
                 'name' => 'Filter',
                 'exampleValue' => '#rss-bridge',
                 'required' => false,
-                'title' => 'Specify term to search for'
-            ]
+                'title' => 'Specify term to search for',
+            ],
         ],
         'By list ID' => [
             'listid' => [
                 'name' => 'List ID',
                 'exampleValue' => '31748',
                 'required' => true,
-                'title' => 'Insert the list id'
+                'title' => 'Insert the list id',
             ],
             'filter' => [
                 'name' => 'Filter',
                 'exampleValue' => '#rss-bridge',
                 'required' => false,
-                'title' => 'Specify term to search for'
-            ]
-        ]
+                'title' => 'Specify term to search for',
+            ],
+        ],
     ];
 
-    private $apiKey     = null;
-    private $guestToken = null;
-    private $authHeaders = [];
     private ?string $feedIconUrl = null;
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $params = [];
 
@@ -198,8 +201,8 @@ EOD
             case 'By username':
                 return self::URI
             . urlencode($this->getInput('u'));
-            // Always return without replies!
-            // . ($this->getInput('norep') ? '' : '/with_replies');
+                // Always return without replies!
+                // . ($this->getInput('norep') ? '' : '/with_replies');
             case 'By list':
                 return self::URI
             . urlencode($this->getInput('user'))
@@ -214,7 +217,7 @@ EOD
         }
     }
 
-    private function getFullText($id)
+    private function getFullText($id): mixed
     {
         $url = sprintf(
             'https://cdn.syndication.twimg.com/tweet-result?id=%s&lang=en&token=449yf2pc4g',
@@ -224,12 +227,10 @@ EOD
         return json_decode(getContents($url), false);
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         // $data will contain an array of all found tweets (unfiltered)
         $data = null;
-        // Contains user data (when in by username context)
-        $user = null;
         // Array of all found tweets
         $tweets = [];
 
@@ -256,7 +257,7 @@ EOD
 
                 $tweets = $api->search($params)->statuses;
                 $data = (object) [
-                    'tweets' => $tweets
+                    'tweets' => $tweets,
                 ];
                 break;
 
@@ -269,7 +270,7 @@ EOD
                 // ];
                 $query = [
                     'screenName' => strtolower($this->getInput('user')),
-                    'listSlug' => strtolower($this->getInput('list'))
+                    'listSlug' => strtolower($this->getInput('list')),
                 ];
 
                 $data = $api->fetchListTweets($query, $this->queriedContext);
@@ -283,26 +284,13 @@ EOD
                 // ];
 
                 $query = [
-                    'listId' => $this->getInput('listid')
+                    'listId' => $this->getInput('listid'),
                 ];
 
                 $data = $api->fetchListTweets($query, $this->queriedContext);
                 break;
             default:
                 throwServerException('Invalid query context !');
-        }
-
-        if (!$data) {
-            switch ($this->queriedContext) {
-                case 'By keyword or hashtag':
-                    throwServerException('twitter: No results for this query.');
-                    // fall-through
-                case 'By username':
-                    throwServerException('Requested username can\'t be found.');
-                    // fall-through
-                case 'By list':
-                    throwServerException('Requested username or list can\'t be found');
-            }
         }
 
         $hidePictures = $this->getInput('nopic');
@@ -319,7 +307,7 @@ EOD
         $tweetIds = [];
         // Filter out unwanted tweets
         foreach ($data->tweets as $tweet) {
-            if (!$tweet) {
+            if (! $tweet) {
                 continue;
             }
 
@@ -332,8 +320,8 @@ EOD
             // Filter out retweets to remove possible duplicates of original tweet
             switch ($this->queriedContext) {
                 case 'By keyword or hashtag':
-		    // phpcs:ignore
-                    if ((isset($legacy_info->retweeted_status) || isset($legacy_info->retweeted_status_result)) && substr($legacy_info->full_text, 0, 4) === 'RT @') {
+                    // phpcs:ignore
+                    if ((isset($legacy_info->retweeted_status) || isset($legacy_info->retweeted_status_result)) && str_starts_with($legacy_info->full_text, 'RT @')) {
                         continue 2;
                     }
                     break;
@@ -342,12 +330,13 @@ EOD
             // Skip own Retweets...
             if (isset($legacy_info->retweeted_status) && $legacy_info->retweeted_status->user->id_str === $tweet->user->id_str) {
                 continue;
+            }
             // phpcs:ignore
-            } elseif (isset($legacy_info->retweeted_status_result) && $tweet->retweeted_status_result->result->legacy->user_id_str === $legacy_info->user_id_str) {
+            if (isset($legacy_info->retweeted_status_result) && $tweet->retweeted_status_result->result->legacy->user_id_str === $legacy_info->user_id_str) {
                 continue;
             }
 
-            $tweetId = (isset($legacy_info->id_str) ? $legacy_info->id_str : $tweet->rest_id);
+            $tweetId = ($legacy_info->id_str ?? $tweet->rest_id);
             // Skip pinned tweet
             if ($hidePinned && ($tweetId === $pinnedTweetId)) {
                 continue;
@@ -369,7 +358,7 @@ EOD
             $item = [];
 
             $realtweet = $tweet;
-            $tweetId = (isset($tweetIds[$i]) ? $tweetIds[$i] : $realtweet->conversation_id_str);
+            $tweetId = ($tweetIds[$i] ?? $realtweet->conversation_id_str);
             if (isset($tweet->retweeted_status)) {
                 // Tweet is a Retweet, so set author based on original tweet and set realtweet for reference to the right content
                 $realtweet = $tweet->retweeted_status;
@@ -381,12 +370,12 @@ EOD
             if (isset($realtweet->truncated) && $realtweet->truncated) {
                 try {
                     $realtweet = $this->getFullText($realtweet->id_str);
-                } catch (HttpException $e) {
+                } catch (HttpException) {
                     $realtweet = $tweet;
                 }
             }
 
-            if (!$realtweet) {
+            if (! $realtweet) {
                 $realtweet = $tweet;
             }
 
@@ -395,29 +384,29 @@ EOD
                     if ($this->getInput('norep') && isset($tweet->in_reply_to_status_id)) {
                         continue 2;
                     }
-                    $item['username']  = $data->user_info->legacy->screen_name;
-                    $item['fullname']  = $data->user_info->legacy->name;
-                    $item['avatar']    = $data->user_info->legacy->profile_image_url_https;
-                    $item['id']        = (isset($realtweet->id_str) ? $realtweet->id_str : $tweetId);
+                    $item['username'] = $data->user_info->legacy->screen_name;
+                    $item['fullname'] = $data->user_info->legacy->name;
+                    $item['avatar'] = $data->user_info->legacy->profile_image_url_https;
+                    $item['id'] = ($realtweet->id_str ?? $tweetId);
                     break;
                 case 'By list':
                 case 'By list ID':
-                    $item['username']  = $data->userIds[$i]->legacy->screen_name;
-                    $item['fullname']  = $data->userIds[$i]->legacy->name;
-                    $item['avatar']    = $data->userIds[$i]->legacy->profile_image_url_https;
-                    $item['id']        = $realtweet->conversation_id_str;
+                    $item['username'] = $data->userIds[$i]->legacy->screen_name;
+                    $item['fullname'] = $data->userIds[$i]->legacy->name;
+                    $item['avatar'] = $data->userIds[$i]->legacy->profile_image_url_https;
+                    $item['id'] = $realtweet->conversation_id_str;
                     break;
                 case 'By keyword or hashtag':
-                    $item['username']  = $realtweet->user->screen_name;
-                    $item['fullname']  = $realtweet->user->name;
-                    $item['avatar']    = $realtweet->user->profile_image_url_https;
-                    $item['id']        = $realtweet->id_str;
+                    $item['username'] = $realtweet->user->screen_name;
+                    $item['fullname'] = $realtweet->user->name;
+                    $item['avatar'] = $realtweet->user->profile_image_url_https;
+                    $item['id'] = $realtweet->id_str;
                     break;
             }
 
             $item['timestamp'] = $realtweet->created_at;
-            $item['uri']       = self::URI . $item['username'] . '/status/' . $item['id'];
-            $item['author']    = ((isset($tweet->retweeted_status) || (isset($tweet->retweeted_status_result))) ? 'RT: ' : '')
+            $item['uri'] = self::URI . $item['username'] . '/status/' . $item['id'];
+            $item['author'] = ((isset($tweet->retweeted_status) || (isset($tweet->retweeted_status_result))) ? 'RT: ' : '')
                          . $item['fullname']
                          . ' (@'
                          . $item['username'] . ')';
@@ -432,7 +421,7 @@ EOD
 
             $foundUrls = false;
 
-            if (substr($cleanedTweet, 0, 4) === 'RT @') {
+            if (str_starts_with($cleanedTweet, 'RT @')) {
                 $cleanedTweet = substr($cleanedTweet, 3);
             }
 
@@ -472,7 +461,7 @@ EOD
 
             // Add avatar
             $picture_html = '';
-            if (!$hidePictures) {
+            if (! $hidePictures) {
                 $picture_html = <<<EOD
 <a href="https://twitter.com/{$item['username']}">
 <img
@@ -487,13 +476,13 @@ EOD;
             $medias = [];
             if (isset($realtweet->extended_entities->media)) {
                 $medias = $realtweet->extended_entities->media;
-            } else if (isset($realtweet->mediaDetails)) {
+            } elseif (isset($realtweet->mediaDetails)) {
                 $medias = $realtweet->mediaDetails;
             }
 
             // Get images
             $media_html = '';
-            if (!$this->getInput('noimg')) {
+            if (! $this->getInput('noimg')) {
                 foreach ($medias as $media) {
                     switch ($media->type) {
                         case 'photo':
@@ -525,7 +514,7 @@ EOD;
                                         $video = $variant->url;
                                     }
                                 }
-                                if (!is_null($video)) {
+                                if ($video !== null) {
                                     // add enclosures
                                     $item['enclosures'][] = $video;
                                     $item['enclosures'][] = $poster;
@@ -551,13 +540,13 @@ EOD;
                 case 'By list ID':
                     // Check if filter applies to list (using raw content)
                     if ($this->getInput('filter')) {
-                        if (stripos($cleanedTweet, $this->getInput('filter')) === false) {
+                        if (stripos($cleanedTweet, (string) $this->getInput('filter')) === false) {
                             continue 2; // switch + for-loop!
                         }
                     }
                     break;
                 case 'By username':
-                    if ($this->getInput('noretweet') && strtolower($item['username']) != strtolower($this->getInput('u'))) {
+                    if ($this->getInput('noretweet') && strtolower($item['username']) !== strtolower($this->getInput('u'))) {
                         continue 2; // switch + for-loop!
                     }
                     break;
@@ -581,7 +570,7 @@ EOD;
             $this->items[] = $item;
         }
 
-        usort($this->items, ['TwitterBridge', 'compareTweetId']);
+        usort($this->items, [self::class, 'compareTweetId']);
     }
 
     public function getIcon()
@@ -589,8 +578,12 @@ EOD;
         return $this->feedIconUrl ?? parent::getIcon();
     }
 
-    private static function compareTweetId($tweet1, $tweet2)
+    /**
+     * @param array<string, mixed> $tweet1
+     * @param array<string, mixed> $tweet2
+     */
+    private static function compareTweetId(array $tweet1, array $tweet2): int
     {
-        return (intval($tweet1['id']) < intval($tweet2['id']) ? 1 : -1);
+        return intval($tweet1['id']) < intval($tweet2['id']) ? 1 : -1;
     }
 }

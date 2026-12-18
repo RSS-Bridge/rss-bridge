@@ -3,9 +3,13 @@
 class MixCloudBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Alexis CHEMEL';
+
     const NAME = 'MixCloud';
+
     const URI = 'https://www.mixcloud.com';
+
     const API_URI = 'https://api.mixcloud.com/';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Returns latest musics on user stream';
 
@@ -14,24 +18,28 @@ class MixCloudBridge extends BridgeAbstract
             'name' => 'username',
             'required' => true,
             'exampleValue' => 'DJJazzyJeff',
-        ]
+        ],
     ]];
 
     public function getName()
     {
-        if (!is_null($this->getInput('u'))) {
+        if ($this->getInput('u') !== null) {
             return 'MixCloud - ' . $this->getInput('u');
         }
 
         return parent::getName();
     }
 
-    private static function compareDate($stream1, $stream2)
+    /**
+     * @param array<string, mixed> $stream1
+     * @param array<string, mixed> $stream2
+     */
+    private static function compareDate(array $stream1, array $stream2): int
     {
-        return (strtotime($stream1['timestamp']) < strtotime($stream2['timestamp']) ? 1 : -1);
+        return strtotime($stream1['timestamp']) < strtotime($stream2['timestamp']) ? 1 : -1;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $user = urlencode($this->getInput('u'));
         // Get Cloudcasts
@@ -59,6 +67,6 @@ class MixCloudBridge extends BridgeAbstract
         }
 
         // Sort items by date
-        usort($this->items, ['MixCloudBridge', 'compareDate']);
+        usort($this->items, [self::class, 'compareDate']);
     }
 }

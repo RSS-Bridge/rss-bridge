@@ -3,14 +3,18 @@
 class TeefuryBridge extends BridgeAbstract
 {
     const NAME = 'Teefury';
+
     const URI = 'https://www.teefury.com';
+
     const DESCRIPTION = 'Returns the daily designs';
+
     const MAINTAINER = 'Bockiii';
+
     const PARAMETERS = [];
 
     const CACHE_TIMEOUT = 60 * 60 * 3; // 3 hours
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
         $html = defaultLinkTo($html, self::URI);

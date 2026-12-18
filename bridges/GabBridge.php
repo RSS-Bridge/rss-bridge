@@ -3,9 +3,13 @@
 final class GabBridge extends BridgeAbstract
 {
     const NAME = 'Gab';
+
     const URI = 'https://gab.com/';
+
     const DESCRIPTION = 'Gab is an American alt-tech microblogging and social networking service';
+
     const MAINTAINER = 'dvikan';
+
     const PARAMETERS = [
         [
             'username' => [
@@ -13,10 +17,10 @@ final class GabBridge extends BridgeAbstract
                 'type' => 'text',
                 'defaultValue' => 'realdonaldtrump',
             ],
-        ]
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $username = $this->getUsername();
         $response = json_decode(getContents(sprintf('https://gab.com/api/v1/account_by_username/%s', $username)));
@@ -36,12 +40,12 @@ final class GabBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         return 'Gab - ' . $this->getUsername();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return 'https://gab.com/' . $this->getUsername();
     }

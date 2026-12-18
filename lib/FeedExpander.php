@@ -7,9 +7,9 @@ abstract class FeedExpander extends BridgeAbstract
 {
     private array $feed;
 
-    public function collectExpandableDatas(string $url, $maxItems = -1, $headers = [])
+    public function collectExpandableDatas(string $url, $maxItems = -1, $headers = []): void
     {
-        if (!$url) {
+        if (! $url) {
             throw new \Exception('There is no $url for this RSS expander');
         }
         $maxItems = (int) $maxItems;
@@ -28,7 +28,7 @@ abstract class FeedExpander extends BridgeAbstract
             $this->feed = $feedParser->parseFeed($xmlString);
         } catch (\Exception $e) {
             // FeedMergeBridge relies on this string
-            throw new \Exception(sprintf('Failed to parse xml from %s: %s', $url, create_sane_exception_message($e)));
+            throw new \Exception(sprintf('Failed to parse xml from %s: %s', $url, create_sane_exception_message($e)), $e->getCode(), $e);
         }
 
         $items = array_slice($this->feed['items'], 0, $maxItems);
@@ -45,13 +45,12 @@ abstract class FeedExpander extends BridgeAbstract
     /**
      * This method is overridden by bridges
      *
-     * @return array
+     * @return array|null
      */
     protected function parseItem(array $item)
     {
         return $item;
     }
-
 
     public function getURI()
     {

@@ -3,18 +3,22 @@
 class TheOatmealBridge extends FeedExpander
 {
     const NAME = 'The Oatmeal';
+
     const URI = 'https://theoatmeal.com/';
+
     const DESCRIPTION = 'Fetch the entire comic image';
+
     const MAINTAINER = 't0stiman';
+
     const DONATION_URI = 'https://ko-fi.com/tostiman';
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = self::URI . 'feed/rss';
         $this->collectExpandableDatas($url, 10);
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $page = getSimpleHTMLDOMCached($item['uri']);
         $comicImage = $page->find('#comic > p > img', 0);

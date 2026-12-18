@@ -3,12 +3,16 @@
 class ZenodoBridge extends BridgeAbstract
 {
     const MAINTAINER = 'theradialactive';
+
     const NAME = 'Zenodo';
+
     const URI = 'https://zenodo.org';
+
     const CACHE_TIMEOUT = 10;
+
     const DESCRIPTION = 'Returns the newest content of Zenodo';
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
 
@@ -35,7 +39,7 @@ class ZenodoBridge extends BridgeAbstract
             $raw_date = $element->find('small.text-muted', 0)->innertext;
             $clean_date = str_replace('Uploaded on ', '', $raw_date);
 
-            $content = $content . $raw_date;
+            $content .= $raw_date;
 
             $item['timestamp'] = $clean_date;
 

@@ -6,8 +6,11 @@ use Facebook\WebDriver\WebDriverExpectedCondition;
 class ScalableCapitalBlogBridge extends WebDriverAbstract
 {
     const NAME = 'Scalable Capital Blog';
+
     const URI = 'https://de.scalable.capital/blog';
+
     const DESCRIPTION = 'Alle Artikel';
+
     const MAINTAINER = 'hleskien';
 
     /**
@@ -28,7 +31,7 @@ class ScalableCapitalBlogBridge extends WebDriverAbstract
      * @throws Facebook\WebDriver\Exception\NoSuchElementException
      * @throws Facebook\WebDriver\Exception\TimeoutException
      */
-    public function collectData()
+    public function collectData(): void
     {
         parent::collectData();
 
@@ -66,10 +69,10 @@ class ScalableCapitalBlogBridge extends WebDriverAbstract
     /**
      * Converts the given date (dd.mm.yyyy) into a timestamp.
      *
-     * @param $value string
+     * @param string $value
      * @return int
      */
-    protected function formatItemTimestamp($value)
+    protected function formatItemTimestamp($value): int|float|false
     {
         $formatter = new IntlDateFormatter('de', IntlDateFormatter::LONG, IntlDateFormatter::NONE);
         return $formatter->parse($value);

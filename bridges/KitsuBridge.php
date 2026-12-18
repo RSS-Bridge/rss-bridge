@@ -3,9 +3,12 @@
 class KitsuBridge extends BridgeAbstract
 {
     const NAME = 'Kitsu Episode Updates';
+
     const URI = 'https://kitsu.io';
+
     const DESCRIPTION = 'Lists latest upcoming episodes';
-    //const PARAMETERS = array();
+
+    // const PARAMETERS = array();
     const CACHE_TIMEOUT = 3600;
 
     const PARAMETERS = [
@@ -16,36 +19,36 @@ class KitsuBridge extends BridgeAbstract
                 'type' => 'number',
                 'title' => 'Specify the id of the anime show as provided by the api',
                 'exampleValue' => '43806',
-                'required' => true
-            ]
+                'required' => true,
+            ],
         ],
         'By show name' => [
             'name' => [
                 'name' => 'Show name',
                 'title' => 'Copy & paste the exact name from show URL',
                 'exampleValue' => 'Chainsaw Man',
-                'required' => true
-            ]
+                'required' => true,
+            ],
         ],
         'By show url path' => [
             'url_path' => [
                 'name' => 'Show URL path',
                 'title' => 'Copy & paste the exact name from show URL',
                 'exampleValue' => 'chainsaw-man',
-                'required' => true
-            ]
+                'required' => true,
+            ],
         ],
         'global' => [
             'number_of_items' => [
                 'name' => 'Number of items',
                 'type' => 'number',
                 'title' => 'Specify the number of items in the resulting feed (max 20)',
-                'exampleValue' => 20
-            ]
-        ]
+                'exampleValue' => 20,
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         if ($this->getInput('number_of_items') > 0 && $this->getInput('number_of_items') < 20) {
             $pageSize = $this->getInput('number_of_items');
@@ -63,7 +66,7 @@ class KitsuBridge extends BridgeAbstract
                 $urlApiAnime = self::URI . '/api/edge/anime?filter[text]=' . urlencode($this->getInput('name'));
             }
             $animeList = json_decode(getContents($urlApiAnime), true);
-            if ($animeList['meta']['count'] == 0 || !isset($animeList['data'][0]['id'])) {
+            if ($animeList['meta']['count'] == 0 || ! isset($animeList['data'][0]['id'])) {
                 throw new \Exception('show not found');
             }
             $urlApi = self::URI . '/api/edge/episodes?filter[mediaType]=Anime&filter[media_id]=' . $animeList['data'][0]['id']
@@ -78,14 +81,14 @@ class KitsuBridge extends BridgeAbstract
 
         foreach ($feedContent['included'] as $included) {
             if ($included['type'] === 'anime') {
-                $animeList[(int)$included['id']] = $included['attributes'];
+                $animeList[(int) $included['id']] = $included['attributes'];
             }
         }
 
         foreach ($feedContent['data'] as $episode) {
             $item = [];
 
-            $item['title'] = $animeList[(int)$episode['relationships']['media']['data']['id']]['canonicalTitle']
+            $item['title'] = $animeList[(int) $episode['relationships']['media']['data']['id']]['canonicalTitle']
              . ': Episode ' . $episode['attributes']['number'];
             $item['content'] = $episode['attributes']['canonicalTitle'];
             if ($episode['attributes']['description']) {
@@ -93,7 +96,7 @@ class KitsuBridge extends BridgeAbstract
                  . $episode['attributes']['description'];
             }
             $item['content'] .= '<br/><br/>Airdate: ' . $episode['attributes']['airdate'];
-            $item['uri'] = 'https://kitsu.io/anime/' . $animeList[(int)$episode['relationships']['media']['data']['id']]['slug']
+            $item['uri'] = 'https://kitsu.io/anime/' . $animeList[(int) $episode['relationships']['media']['data']['id']]['slug']
              . '/episodes/' . $episode['attributes']['number'];
             $item['author'] = $episode['attributes']['canonicalTitle'];
             $item['timestamp'] = strtotime($episode['attributes']['createdAt']);
@@ -106,8 +109,6 @@ class KitsuBridge extends BridgeAbstract
             $this->items[] = $item;
         }
 
-        usort($this->items, function ($item1, $item2) {
-            return $item2['timestamp'] <=> $item1['timestamp'];
-        });
+        usort($this->items, fn (array $item1, array $item2): int => $item2['timestamp'] <=> $item1['timestamp']);
     }
 }

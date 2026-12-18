@@ -5,11 +5,15 @@ declare(strict_types=1);
 class WawacityBridge extends BridgeAbstract
 {
     const NAME = 'Wawacity';
+
     // Last known-good mirror, used only as a fallback if the domain can't be
     // resolved dynamically (see resolveBaseUri())
     const URI = 'https://www.wawacity.poker';
+
     const DESCRIPTION = 'Fetches the latest on wawacity';
+
     const MAINTAINER = 'floviolleau';
+
     const PARAMETERS = [
         'categorie' => [
             'categorie' => [
@@ -28,7 +32,7 @@ class WawacityBridge extends BridgeAbstract
                     'Mobiles' => 'mobiles',
                     'Autres vidéos' => 'autres-videos',
                     'Divers' => 'divers',
-                ]
+                ],
             ],
             'sous_categorie' => [
                 'name' => 'Sous-catégorie',
@@ -42,9 +46,10 @@ class WawacityBridge extends BridgeAbstract
                     EOT,
                 'exampleValue' => 'series-vostfr',
                 'required' => false,
-            ]
-        ]
+            ],
+        ],
     ];
+
     const CACHE_TIMEOUT = 18000; // every 5h
 
     // wawacity is behind Cloudflare, which returns a 520 error to
@@ -80,12 +85,14 @@ class WawacityBridge extends BridgeAbstract
     // mirror through its #manual-redirect button, so we resolve the real
     // domain from there instead of hard-coding it.
     const INFO_URI = 'https://wawacity-info.com/';
+
     const BASE_URI_CACHE_KEY = 'base_uri';
+
     const BASE_URI_CACHE_TTL = 18000; // re-check every 5h
 
     private string $baseUri;
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->baseUri = $this->resolveBaseUri();
 
@@ -125,14 +132,14 @@ class WawacityBridge extends BridgeAbstract
                 $this->saveCacheValue(self::BASE_URI_CACHE_KEY, $resolved, self::BASE_URI_CACHE_TTL);
                 return $resolved;
             }
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             // Fall through to the cached/hard-coded fallback below.
         }
 
         return $cached ?? self::URI;
     }
 
-    private function collectCatalogueData($categorie, $sousCategorie)
+    private function collectCatalogueData($categorie, string $sousCategorie): void
     {
         $query = 'p=' . rawurlencode($categorie);
         if ($sousCategorie !== '') {
@@ -140,7 +147,7 @@ class WawacityBridge extends BridgeAbstract
         }
         $url = $this->baseUri . '/?' . $query;
 
-        $html = getSimpleHTMLDOM($url, self::REQUEST_HEADERS) or throwServerException('Could not request ' . $url);
+        $html = getSimpleHTMLDOM($url, self::REQUEST_HEADERS);
 
         $elementsDom = $html->find('#wa-mid-blocks .wa-post-detail-item');
         foreach ($elementsDom as $elementDom) {
@@ -174,9 +181,9 @@ class WawacityBridge extends BridgeAbstract
         }
     }
 
-    private function collectHomepageData($widget)
+    private function collectHomepageData(string $widget): void
     {
-        if ($widget !== '' && !array_key_exists($widget, self::HOMEPAGE_WIDGETS)) {
+        if ($widget !== '' && ! array_key_exists($widget, self::HOMEPAGE_WIDGETS)) {
             throwServerException(
                 'Sous-catégorie inconnue pour "Derniers ajouts (accueil)": ' . $widget
                 . '. Valeurs possibles: ' . implode(', ', array_keys(self::HOMEPAGE_WIDGETS)) . '.'
@@ -184,12 +191,12 @@ class WawacityBridge extends BridgeAbstract
         }
 
         $url = $this->baseUri;
-        $html = getSimpleHTMLDOM($url, self::REQUEST_HEADERS) or throwServerException('Could not request ' . $url);
+        $html = getSimpleHTMLDOM($url, self::REQUEST_HEADERS);
 
         $blocksDom = $html->find('#wa-mid-blocks .wa-block');
         foreach ($blocksDom as $blockDom) {
             $blockTitleDom = $blockDom->find('.wa-block-title', 0);
-            if (!$blockTitleDom) {
+            if (! $blockTitleDom) {
                 continue;
             }
             $blockTitle = html_entity_decode(trim($blockTitleDom->plaintext), ENT_QUOTES);
@@ -237,8 +244,8 @@ class WawacityBridge extends BridgeAbstract
         }
     }
 
-    private function toAbsoluteUri($link)
+    private function toAbsoluteUri($link): string
     {
-        return $this->baseUri . (substr($link, 0, 1) === '/' ? $link : '/' . $link);
+        return $this->baseUri . (str_starts_with($link, '/') ? $link : '/' . $link);
     }
 }

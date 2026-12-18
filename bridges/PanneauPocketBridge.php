@@ -5,9 +5,13 @@ declare(strict_types=1);
 class PanneauPocketBridge extends BridgeAbstract
 {
     const NAME = 'Panneau Pocket';
+
     const URI = 'https://app.panneaupocket.com';
+
     const DESCRIPTION = 'Fetches the latest infos from Panneau Pocket';
+
     const MAINTAINER = 'floviolleau';
+
     const PARAMETERS = [
         [
             'city' => [
@@ -17,21 +21,22 @@ class PanneauPocketBridge extends BridgeAbstract
             ],
         ],
     ];
+
     const CACHE_TIMEOUT = 7200; // 2h
 
-    private $cityName = '';
+    private string $cityName = '';
 
-    public function getName()
+    public function getName(): string
     {
         return $this->cityName !== '' ? $this->cityName : self::NAME;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $citySlug = $this->getInput('city');
         $cityUrl = self::URI . '/ville/' . $citySlug;
 
-        if (!filter_var($cityUrl, FILTER_VALIDATE_URL)) {
+        if (! filter_var($cityUrl, FILTER_VALIDATE_URL)) {
             throwServerException('Invalid city slug: ' . $citySlug);
         }
 
@@ -40,7 +45,7 @@ class PanneauPocketBridge extends BridgeAbstract
         $this->cityName = $this->extractCityName($dom);
 
         $notices = $dom->find('div.sign-carousel--item');
-        if (!is_array($notices)) {
+        if (! is_array($notices)) {
             throwServerException('Invalid or empty content');
         }
 
@@ -48,7 +53,7 @@ class PanneauPocketBridge extends BridgeAbstract
             $a = $notice->find('button.dropdown-item', 0);
             $url = $a->href ?? '';
 
-            if (empty($url) || !filter_var($url, FILTER_VALIDATE_URL)) {
+            if (empty($url) || ! filter_var($url, FILTER_VALIDATE_URL)) {
                 continue;
             }
 
@@ -66,10 +71,10 @@ class PanneauPocketBridge extends BridgeAbstract
         }
     }
 
-    private function extractCityName($dom)
+    private function extractCityName(\simple_html_dom $dom): string
     {
         $city = $dom->find('.sign-preview__title .infos .city', 0);
-        if (!$city) {
+        if (! $city) {
             return '';
         }
 
@@ -89,20 +94,20 @@ class PanneauPocketBridge extends BridgeAbstract
         return $cityName;
     }
 
-    private function extractDate($text)
+    private function extractDate($text): string|int|false
     {
         $text = trim($text);
 
-        if (!preg_match('~(\d{2})/(\d{2})/(\d{4})$~', $text, $match)) {
+        if (! preg_match('~(\d{2})/(\d{2})/(\d{4})$~', $text, $match)) {
             return '';
         }
 
         [, $day, $month, $year] = $match;
 
-        if (!checkdate((int)$month, (int)$day, (int)$year)) {
+        if (! checkdate((int) $month, (int) $day, (int) $year)) {
             return '';
         }
 
-        return mktime(0, 0, 0, (int)$month, (int)$day, (int)$year);
+        return mktime(0, 0, 0, (int) $month, (int) $day, (int) $year);
     }
 }

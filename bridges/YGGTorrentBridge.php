@@ -6,8 +6,11 @@
 class YGGTorrentBridge extends BridgeAbstract
 {
     const MAINTAINER = 'teromene';
+
     const NAME = 'Yggtorrent';
+
     const URI = 'https://www3.yggtorrent.qa';
+
     const DESCRIPTION = 'Returns torrent search from Yggtorrent';
 
     const PARAMETERS = [
@@ -56,35 +59,35 @@ class YGGTorrentBridge extends BridgeAbstract
                     'GPS - Toutes les sous-catégories' => '2141.all',
                     'GPS - Applications' => '2141.2168',
                     'GPS - Cartes' => '2141.2169',
-                    'GPS - Divers' => '2141.2170'
-                ]
+                    'GPS - Divers' => '2141.2170',
+                ],
             ],
             'nom' => [
                 'name' => 'Nom',
                 'description' => 'Nom du torrent',
                 'type' => 'text',
-                'exampleValue' => 'matrix'
+                'exampleValue' => 'matrix',
             ],
             'description' => [
                 'name' => 'Description',
                 'description' => 'Description du torrent',
-                'type' => 'text'
+                'type' => 'text',
             ],
             'fichier' => [
                 'name' => 'Fichier',
                 'description' => 'Fichier du torrent',
-                'type' => 'text'
+                'type' => 'text',
             ],
             'uploader' => [
                 'name' => 'Uploader',
                 'description' => 'Uploader du torrent',
-                'type' => 'text'
+                'type' => 'text',
             ],
 
-        ]
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $catInfo = explode('.', $this->getInput('cat'));
         $category = $catInfo[0];
@@ -106,16 +109,16 @@ class YGGTorrentBridge extends BridgeAbstract
 
         $count = 0;
         $results = $html->find('.results', 0);
-        if (!$results) {
+        if (! $results) {
             return;
         }
 
         foreach ($results->find('tr') as $row) {
             $count++;
-            if ($count == 1) {
+            if ($count === 1) {
                 continue; // Skip table header
             }
-            if ($count == 22) {
+            if ($count === 22) {
                 break; // Stop processing after 21 items (20 + 1 table header)
             }
             $item = [];
@@ -134,7 +137,7 @@ class YGGTorrentBridge extends BridgeAbstract
     /**
      * Convert special characters like é to %C3%A9 in the url
      */
-    private function processLink($url)
+    private function processLink($url): string
     {
         $url = explode('/', $url);
         foreach ($url as $index => $value) {
@@ -148,11 +151,17 @@ class YGGTorrentBridge extends BridgeAbstract
         return implode('/', $url);
     }
 
-    private function collectTorrentData($url)
+    /**
+     * @return array<string, mixed>
+     */
+    private function collectTorrentData(string $url): array
     {
         $page = defaultLinkTo(getSimpleHTMLDOMCached($url), self::URI);
         $author = $page->find('.informations tr', 5)->find('td', 1)->plaintext;
         $content = $page->find('.default', 1);
-        return ['author' => $author, 'content' => $content];
+        return [
+            'author' => $author,
+            'content' => $content,
+        ];
     }
 }

@@ -4,21 +4,24 @@
  * This bridge currently parses only chapter lists, but it can be further
  * extended to extract a list of manga titles using the implementation in this
  * project as a reference: https://github.com/manga-download/hakuneko
-*/
+ */
 class WordPressMadaraBridge extends BridgeAbstract
 {
     const URI = 'https://live.mangabooth.com/';
+
     const NAME = 'WordPress Madara';
+
     const DESCRIPTION = 'Returns latest chapters published through the Madara Manga theme.
 The default URI shows the Madara demo page.';
+
     const PARAMETERS = [
         'Manga Chapters' => [
             'url' => [
                 'name' => 'Manga URL',
                 'exampleValue' => 'https://live.mangabooth.com/manga/manga-text-chapter/',
-                'required' => true
-            ]
-        ]
+                'required' => true,
+            ],
+        ],
     ];
 
     public function getName()
@@ -37,7 +40,7 @@ The default URI shows the Madara demo page.';
         return $this->getInput('url') ?? self::URI;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = $this->queryAjaxChapters();
 
@@ -54,7 +57,9 @@ The default URI shows the Madara demo page.';
     {
         $uri = rtrim($this->getInput('url'), '/') . '/ajax/chapters/';
         $headers = [];
-        $opts = [CURLOPT_POST => 1];
+        $opts = [
+            CURLOPT_POST => 1,
+        ];
         return str_get_html(getContents($uri, $headers, $opts));
     }
 
@@ -63,10 +68,12 @@ The default URI shows the Madara demo page.';
         $mangaInfo = $this->getMangaInfo($this->getInput('url'));
         $uri = rtrim($mangaInfo['root'], '/') . '/wp-admin/admin-ajax.php';
         $headers = [];
-        $opts = [CURLOPT_POSTFIELDS => [
-            'action' => 'manga_get_chapters',
-            'manga' => $mangaInfo['id']
-        ]];
+        $opts = [
+            CURLOPT_POSTFIELDS => [
+                'action' => 'manga_get_chapters',
+                'manga' => $mangaInfo['id'],
+            ],
+        ];
         return str_get_html(getContents($uri, $headers, $opts));
     }
 
@@ -75,12 +82,11 @@ The default URI shows the Madara demo page.';
         $new = $this->queryAjaxChaptersNew();
         if ($new->find('.wp-manga-chapter')) {
             return $new;
-        } else {
-            return $this->queryAjaxChaptersOld();
         }
+        return $this->queryAjaxChaptersOld();
     }
 
-    protected function parseVolumes($volumes)
+    protected function parseVolumes($volumes): void
     {
         foreach ($volumes->children(-1) as $volume) {
             $volume_name = trim($volume->find('a.has-child', 0)->plaintext);
@@ -88,7 +94,7 @@ The default URI shows the Madara demo page.';
         }
     }
 
-    protected function parseChapterList($chapters, $volume)
+    protected function parseChapterList($chapters, $volume): void
     {
         $mangaInfo = $this->getMangaInfo($this->getInput('url'));
         foreach ($chapters->find('li.wp-manga-chapter') as $chap) {
@@ -111,7 +117,6 @@ The default URI shows the Madara demo page.';
      * The 'id' key contains the manga title id, used for the old ajax api.
      * The 'root' key contains the website root.
      *
-     * @param $url
      * @return array
      */
     protected function getMangaInfo($url)
@@ -127,11 +132,11 @@ The default URI shows the Madara demo page.';
 
         $info['title'] = html_entity_decode($html->find('*[property=og:title]', 0)->content);
         $author = $html->find('.author-content', 0);
-        if (!is_null($author)) {
+        if ($author !== null) {
             $info['author'] = trim($author->plaintext);
         }
         $cats = $html->find('.genres-content', 0);
-        if (!is_null($cats)) {
+        if ($cats !== null) {
             $info['categories'] = explode(', ', trim($cats->plaintext));
         }
 

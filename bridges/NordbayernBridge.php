@@ -5,10 +5,15 @@ declare(strict_types=1);
 class NordbayernBridge extends BridgeAbstract
 {
     const MAINTAINER = 'schabi.org';
+
     const NAME = 'Nordbayern';
+
     const CACHE_TIMEOUT = 3600;
+
     const URI = 'https://www.nordbayern.de';
+
     const DESCRIPTION = 'Bridge for Bavarian regional news site nordbayern.de';
+
     const PARAMETERS = [
         [
             'region' => [
@@ -33,68 +38,68 @@ class NordbayernBridge extends BridgeAbstract
                     'Regensburg' => 'regensburg',
                     'Roth' => 'roth',
                     'Schwabach' => 'schwabach',
-                    'Weißenburg-Gunzenhausen' => 'weissenburg-gunzenhausen'
-                ]
+                    'Weißenburg-Gunzenhausen' => 'weissenburg-gunzenhausen',
+                ],
             ],
             'hideGenussShopping' => [
                 'name' => 'Hide Genuss & Shopping',
                 'type' => 'checkbox',
                 'exampleValue' => 'unchecked',
-                'title' => 'Hide articles categorized as Genuss & Shopping'
+                'title' => 'Hide articles categorized as Genuss & Shopping',
             ],
             'hideSport' => [
                 'name' => 'Hide Sport',
                 'type' => 'checkbox',
                 'exampleValue' => 'unchecked',
-                'title' => 'Hide articles categorized as Sport'
+                'title' => 'Hide articles categorized as Sport',
             ],
             'hidePromiesTrends' => [
                 'name' => 'Hide Promies & Trends',
                 'type' => 'checkbox',
                 'exampleValue' => 'unchecked',
-                'title' => 'Hide articles categorized as Promies & Trends'
+                'title' => 'Hide articles categorized as Promies & Trends',
             ],
             'hideService' => [
                 'name' => 'Hide Service',
                 'type' => 'checkbox',
                 'exampleValue' => 'unchecked',
-                'title' => 'Hide articles categorized as Service'
+                'title' => 'Hide articles categorized as Service',
             ],
             'hideFranken' => [
                 'name' => 'Hide Franken',
                 'type' => 'checkbox',
                 'exampleValue' => 'unchecked',
-                'title' => 'Hide articles categorized as Franken'
+                'title' => 'Hide articles categorized as Franken',
             ],
             'hideBayern' => [
                 'name' => 'Hide Bayern',
                 'type' => 'checkbox',
                 'exampleValue' => 'unchecked',
-                'title' => 'Hide articles categorized as Bayern'
+                'title' => 'Hide articles categorized as Bayern',
             ],
             'hidePanorama' => [
                 'name' => 'Hide Panorama',
                 'type' => 'checkbox',
                 'exampleValue' => 'unchecked',
-                'title' => 'Hide articles categorized as Panorama'
+                'title' => 'Hide articles categorized as Panorama',
             ],
             'hidePolizeiberichte' => [
                 'name' => 'Hide Polizeiberichte',
                 'type' => 'checkbox',
                 'exampleValue' => 'unchecked',
-                'title' => 'Hide articles categorized as Polizeiberichte'
+                'title' => 'Hide articles categorized as Polizeiberichte',
             ],
             'hideNN' => [
                 'name' => 'Hide Nürnberger Nachrichten',
                 'type' => 'checkbox',
                 'exampleValue' => 'checked',
                 'defaultValue' => 'checked',
-                'title' => 'Hide articles hosted on www.nn.de'
-            ]
-        ]
+                'title' => 'Hide articles hosted on www.nn.de',
+            ],
+        ],
     ];
 
-    public function setInput(array $input)
+    public function setInput(array $input): void
     {
         // Translate legacy parameter names so existing feed URLs keep working.
         if (isset($input['hideNNPlus'])) {
@@ -102,7 +107,7 @@ class NordbayernBridge extends BridgeAbstract
             unset($input['hideNNPlus']);
         }
         if (isset($input['policeReports'])) {
-            if (!filter_var($input['policeReports'], FILTER_VALIDATE_BOOLEAN)) {
+            if (! filter_var($input['policeReports'], FILTER_VALIDATE_BOOLEAN)) {
                 $input['hidePolizeiberichte'] = 'on';
             }
             unset($input['policeReports']);
@@ -110,10 +115,10 @@ class NordbayernBridge extends BridgeAbstract
         parent::setInput($input);
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $region = $this->getInput('region');
-        if ($region !== 'nurnberg' && $region !== 'fuerth' && $region !== 'erlangen') {
+        if (! in_array($region, ['nurnberg', 'fuerth', 'erlangen'], true)) {
             $region = 'region/' . $region;
         }
         $url = self::URI . '/' . $region;
@@ -127,7 +132,7 @@ class NordbayernBridge extends BridgeAbstract
         $img = $picture->find('img', 0);
         if ($img) {
             $imgUrl = $img->src;
-            if (!preg_match('#/logo-.*\.png#', $imgUrl)) {
+            if (! preg_match('#/logo-.*\.png#', $imgUrl)) {
                 return '<br><img src="' . $imgUrl . '">';
             }
         }
@@ -149,8 +154,8 @@ class NordbayernBridge extends BridgeAbstract
                 $content .= $this->getUseFullContent($element);
             } elseif (
                 $element->tag === 'div' &&
-                !str_contains((string) $element->class, 'article__infobox') &&
-                !str_contains((string) $element->class, 'authorinfo')
+                ! str_contains((string) $element->class, 'article__infobox') &&
+                ! str_contains((string) $element->class, 'authorinfo')
             ) {
                 $content .= $this->getUseFullContent($element);
             } elseif (
@@ -178,8 +183,7 @@ class NordbayernBridge extends BridgeAbstract
         }
         $teaser = $teaser->plaintext;
         $teaser = preg_replace('/[ ]{2,}/', ' ', $teaser);
-        $teaser = '<p class="article__teaser">' . $teaser . '</p>';
-        return $teaser;
+        return '<p class="article__teaser">' . $teaser . '</p>';
     }
 
     private function getArticle(string $link): array
@@ -245,9 +249,9 @@ class NordbayernBridge extends BridgeAbstract
         return null;
     }
 
-    private function isInsideSection($article, $section): bool
+    private function isInsideSection($article, ?\simple_html_dom_node $section): bool
     {
-        if ($section === null) {
+        if (! $section instanceof \simple_html_dom_node) {
             return false;
         }
         $ancestor = $article->parent;
@@ -260,7 +264,7 @@ class NordbayernBridge extends BridgeAbstract
         return false;
     }
 
-    private function handleNewsblock($listSite): void
+    private function handleNewsblock(\simple_html_dom $listSite): void
     {
         $main = $listSite->find('main', 0);
         $meistgelesenSection = $this->findMostReadSection($main);
@@ -271,12 +275,12 @@ class NordbayernBridge extends BridgeAbstract
             }
 
             // skip empty articles
-            if (is_null($article->find('a', 0))) {
+            if ($article->find('a', 0) === null) {
                 continue;
             }
 
             $url = $article->find('a', 0)->href;
-            if (!isset($url) || $url == '') {
+            if (! isset($url) || $url == '') {
                 continue;
             }
 

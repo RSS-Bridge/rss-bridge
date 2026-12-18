@@ -3,9 +3,13 @@
 class NyaaTorrentsBridge extends BridgeAbstract
 {
     const MAINTAINER = 'ORelio & Jisagi';
+
     const NAME = 'NyaaTorrents';
+
     const URI = 'https://nyaa.si/';
+
     const DESCRIPTION = 'Returns the newest torrents, with optional search criteria.';
+
     const PARAMETERS = [
         [
             'f' => [
@@ -14,8 +18,8 @@ class NyaaTorrentsBridge extends BridgeAbstract
                 'values' => [
                     'No filter' => '0',
                     'No remakes' => '1',
-                    'Trusted only' => '2'
-                ]
+                    'Trusted only' => '2',
+                ],
             ],
             'c' => [
                 'name' => 'Category',
@@ -45,22 +49,22 @@ class NyaaTorrentsBridge extends BridgeAbstract
                     'Software' => '6_0',
                     'Software - Apps' => '6_1',
                     'Software - Games' => '6_2',
-                ]
+                ],
             ],
             'q' => [
                 'name' => 'Keyword',
                 'description' => 'Keyword(s)',
-                'type' => 'text'
+                'type' => 'text',
             ],
             'u' => [
                 'name' => 'User',
                 'description' => 'User',
-                'type' => 'text'
-            ]
-        ]
+                'type' => 'text',
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $feedParser = new FeedParser();
         $feed = $feedParser->parseFeed(getContents($this->getURI()));
@@ -71,16 +75,14 @@ class NyaaTorrentsBridge extends BridgeAbstract
             $item['uri'] = str_replace('/download/', '/view/', $item['uri']);
             $item['id'] = str_replace('https://nyaa.si/view/', '', $item['uri']);
             $dom = getSimpleHTMLDOMCached($item['uri']);
-            if ($dom) {
-                $description = $dom->find('#torrent-description', 0)->innertext ?? '';
-                $item['content'] = markdownToHtml(html_entity_decode($description));
+            $description = $dom->find('#torrent-description', 0)->innertext ?? '';
+            $item['content'] = markdownToHtml(html_entity_decode($description));
 
-                $magnet = $dom->find('div.panel-footer.clearfix > a', 1)->href;
-                // can't put raw magnet link in enclosure, this gives information on
-                // magnet contents and works a way to sent magnet value
-                $magnet = 'https://torrent.parts/#' . html_entity_decode($magnet);
-                array_push($item['enclosures'], $magnet);
-            }
+            $magnet = $dom->find('div.panel-footer.clearfix > a', 1)->href;
+            // can't put raw magnet link in enclosure, this gives information on
+            // magnet contents and works a way to sent magnet value
+            $magnet = 'https://torrent.parts/#' . html_entity_decode($magnet);
+            $item['enclosures'][] = $magnet;
             $this->items[] = $item;
             if (count($this->items) >= 10) {
                 break;
@@ -88,7 +90,7 @@ class NyaaTorrentsBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         $name = parent::getName();
         $name .= $this->getInput('u') ? ' - ' . $this->getInput('u') : '';
@@ -97,12 +99,12 @@ class NyaaTorrentsBridge extends BridgeAbstract
         return $name;
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::URI . 'static/favicon.png';
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $params = [
             'f' => $this->getInput('f'),

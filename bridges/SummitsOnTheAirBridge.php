@@ -3,8 +3,11 @@
 class SummitsOnTheAirBridge extends BridgeAbstract
 {
     const MAINTAINER = 's0lesurviv0r';
+
     const NAME = 'Summits On The Air Spots';
+
     const URI = 'https://api2.sota.org.uk/api/spots/';
+
     const CACHE_TIMEOUT = 60; // 1m
     const DESCRIPTION = 'Summits On The Air Activator Spots';
 
@@ -13,12 +16,12 @@ class SummitsOnTheAirBridge extends BridgeAbstract
             'c' => [
                 'name' => 'count',
                 'required' => true,
-                'defaultValue' => 10
-            ]
-        ]
+                'defaultValue' => 10,
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $header = [
             'Content-type:application/json',
@@ -48,7 +51,7 @@ EOL;
                 'uri' => 'https://sotawatch.sota.org.uk/en/',
                 'title' => $title,
                 'content' => $content,
-                'timestamp' => $spot['timeStamp']
+                'timestamp' => $spot['timeStamp'],
             ];
         }
     }

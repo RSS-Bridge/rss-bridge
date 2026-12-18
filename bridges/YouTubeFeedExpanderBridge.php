@@ -5,9 +5,13 @@ declare(strict_types=1);
 class YouTubeFeedExpanderBridge extends FeedExpander
 {
     const NAME = 'YouTube Feed Expander';
+
     const MAINTAINER = 'phantop';
+
     const URI = 'https://www.youtube.com/';
+
     const DESCRIPTION = 'Returns the latest videos from a YouTube channel';
+
     const PARAMETERS = [[
         'channel' => [
             'name' => 'Channel ID',
@@ -29,30 +33,25 @@ class YouTubeFeedExpanderBridge extends FeedExpander
         'nocookie' => [
             'name' => 'Use nocookie embed page',
             'type' => 'checkbox',
-            'title' => 'Use nocookie embed page'
+            'title' => 'Use nocookie embed page',
         ],
         'hideshorts' => [
             'name' => 'Hide shorts',
             'type' => 'checkbox',
-            'title' => 'Hide shorts'
-        ]
+            'title' => 'Hide shorts',
+        ],
     ]];
 
-    public function getIcon()
-    {
-        return parent::getIcon();
-    }
-
-    public function collectData()
+    public function collectData(): void
     {
         $url = 'https://www.youtube.com/feeds/videos.xml?channel_id=' . $this->getInput('channel');
         $this->collectExpandableDatas($url);
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): ?array
     {
         if ($this->getInput('hideshorts') && str_contains($item['uri'], '/shorts/')) {
-            return;
+            return null;
         }
 
         $id = $item['yt']['videoId'];
@@ -82,4 +81,3 @@ class YouTubeFeedExpanderBridge extends FeedExpander
         return $item;
     }
 }
-

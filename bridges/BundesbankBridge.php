@@ -5,12 +5,17 @@ class BundesbankBridge extends BridgeAbstract
     const PARAM_LANG = 'lang';
 
     const LANG_EN = 'en';
+
     const LANG_DE = 'de';
 
     const NAME = 'Bundesbank';
+
     const URI = 'https://www.bundesbank.de/';
+
     const DESCRIPTION = 'Returns the latest studies of the Bundesbank (Germany)';
+
     const MAINTAINER = 'logmanoriginal';
+
     const CACHE_TIMEOUT = 86400; // 24 hours
 
     const PARAMETERS = [
@@ -21,13 +26,13 @@ class BundesbankBridge extends BridgeAbstract
                 'defaultValue' => self::LANG_DE,
                 'values' => [
                     'English' => self::LANG_EN,
-                    'Deutsch' => self::LANG_DE
-                ]
-            ]
-        ]
+                    'Deutsch' => self::LANG_DE,
+                ],
+            ],
+        ],
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::URI . 'resource/crblob/1890/a7f48ee0ae35348748121770ba3ca009/mL/favicon-ico-data.ico';
     }
@@ -44,7 +49,7 @@ class BundesbankBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
 
@@ -80,7 +85,7 @@ class BundesbankBridge extends BridgeAbstract
             // Downloads and older studies don't have images
             if ($study->find('.teasable__image', 0)) {
                 $item['enclosures'] = [
-                    $study->find('.teasable__image img', 0)->src
+                    $study->find('.teasable__image img', 0)->src,
                 ];
             }
 

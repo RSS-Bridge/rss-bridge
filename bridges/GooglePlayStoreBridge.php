@@ -3,25 +3,27 @@
 class GooglePlayStoreBridge extends BridgeAbstract
 {
     const NAME = 'Google Play Store';
+
     const URI = 'https://play.google.com/store/apps';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Returns the most recent version of an app with its changelog';
 
     const TEST_DETECT_PARAMETERS = [
         'https://play.google.com/store/apps/details?id=com.ichi2.anki' => [
-            'id' => 'com.ichi2.anki'
-        ]
+            'id' => 'com.ichi2.anki',
+        ],
     ];
 
     const PARAMETERS = [[
         'id' => [
             'name' => 'Application ID',
             'exampleValue' => 'com.ichi2.anki',
-            'required' => true
-        ]
+            'required' => true,
+        ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $id = $this->getInput('id');
         $url = 'https://play.google.com/store/apps/details?id=' . $id;
@@ -40,7 +42,7 @@ class GooglePlayStoreBridge extends BridgeAbstract
         $this->items[] = $item;
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         // Example: https://play.google.com/store/apps/details?id=com.ichi2.anki
 

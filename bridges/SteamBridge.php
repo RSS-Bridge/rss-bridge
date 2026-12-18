@@ -3,10 +3,14 @@
 class SteamBridge extends BridgeAbstract
 {
     const NAME = 'Steam';
+
     const URI = 'https://store.steampowered.com/';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Returns apps list';
+
     const MAINTAINER = 'jacknumber';
+
     const PARAMETERS = [
         'Wishlist' => [
             'userid' => [
@@ -19,11 +23,11 @@ class SteamBridge extends BridgeAbstract
             'only_discount' => [
                 'name' => 'Only discount',
                 'type' => 'checkbox',
-            ]
-        ]
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $userid = $this->getInput('userid');
 
@@ -60,7 +64,7 @@ class SteamBridge extends BridgeAbstract
                     continue;
                 }
 
-                if (isset($element->free) && $element->free = 1) {
+                if (isset($element->free) && $element->free == 1) {
                     $appIsFree = 1;
                 }
             }
@@ -69,7 +73,7 @@ class SteamBridge extends BridgeAbstract
             $picturesPath = pathinfo($coverUrl)['dirname'] . '/';
 
             $item = [];
-            $item['uri'] = "http://store.steampowered.com/app/$id/";
+            $item['uri'] = "http://store.steampowered.com/app/{$id}/";
             $item['title'] = $element->name;
             $item['type'] = $appType;
             $item['cover'] = $coverUrl;

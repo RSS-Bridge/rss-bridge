@@ -3,10 +3,15 @@
 class NineGagBridge extends BridgeAbstract
 {
     const NAME = '9gag';
+
     const URI = 'https://9gag.com/';
+
     const DESCRIPTION = 'Returns latest quotes from 9gag.';
+
     const MAINTAINER = 'ZeNairolf';
+
     const CACHE_TIMEOUT = 3600;
+
     const PARAMETERS = [
         'Popular' => [
             'd' => [
@@ -126,11 +131,12 @@ class NineGagBridge extends BridgeAbstract
     ];
 
     const MIN_NBR_PAGE = 1;
+
     const MAX_NBR_PAGE = 6;
 
-    protected $p = null;
+    protected $p;
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = sprintf(
             '%sv1/group-posts/group/%s/type/%s?',
@@ -166,7 +172,7 @@ class NineGagBridge extends BridgeAbstract
                     break;
             }
 
-            if (!$AvoidElement) {
+            if (! $AvoidElement) {
                 $item['uri'] = preg_replace('/^http:/i', 'https:', $post['url']);
                 $item['title'] = $post['title'];
                 $item['content'] = self::getContent($post);
@@ -180,7 +186,7 @@ class NineGagBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('d')) {
             $name = sprintf('%s - %s', '9GAG', $this->getKey('d'));
@@ -190,14 +196,14 @@ class NineGagBridge extends BridgeAbstract
                 $name = sprintf('%s [%s]', $name, $this->getKey('t'));
             }
         }
-        if (!empty($name)) {
+        if (! empty($name)) {
             return $name;
         }
 
         return self::NAME;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $uri = $this->getInput('g');
         if ($uri === 'default') {
@@ -229,7 +235,7 @@ class NineGagBridge extends BridgeAbstract
     {
         if ($this->p === null) {
             $value = (int) $this->getInput('p');
-            $value = ($value < self::MIN_NBR_PAGE) ? self::MIN_NBR_PAGE : $value;
+            $value = max(self::MIN_NBR_PAGE, $value);
             $value = ($value > self::MAX_NBR_PAGE) ? self::MAX_NBR_PAGE : $value;
 
             $this->p = $value;
@@ -238,7 +244,10 @@ class NineGagBridge extends BridgeAbstract
         return $this->p;
     }
 
-    protected static function getContent($post)
+    /**
+     * @param array<string, mixed> $post
+     */
+    protected static function getContent(array $post): string
     {
         if ($post['type'] === 'Animated') {
             $content = self::getAnimated($post);
@@ -251,7 +260,10 @@ class NineGagBridge extends BridgeAbstract
         return $content;
     }
 
-    protected static function getPhoto($post)
+    /**
+     * @param array<string, mixed> $post
+     */
+    protected static function getPhoto(array $post): string
     {
         $image = $post['images']['image460'];
         $photo = '<picture>';
@@ -270,7 +282,10 @@ class NineGagBridge extends BridgeAbstract
         return $photo;
     }
 
-    protected static function getAnimated($post)
+    /**
+     * @param array<string, mixed> $post
+     */
+    protected static function getAnimated(array $post): string
     {
         $poster = $post['images']['image460']['url'];
         $sources = $post['images'];
@@ -296,52 +311,55 @@ class NineGagBridge extends BridgeAbstract
         return $video;
     }
 
-    protected static function getArticle($post)
+    /**
+     * @param array<string, mixed> $post
+     */
+    protected static function getArticle(array $post): string
     {
         $blocks = $post['article']['blocks'];
         $medias = $post['article']['medias'];
         $contents = [];
         foreach ($blocks as $block) {
-            if ('Media' === $block['type']) {
+            if ($block['type'] === 'Media') {
                 $mediaId = $block['mediaId'];
                 $contents[] = self::getContent($medias[$mediaId]);
-            } elseif ('RichText' === $block['type']) {
+            } elseif ($block['type'] === 'RichText') {
                 $contents[] = self::getRichText($block['content']);
             }
         }
 
-        $content = join('</div><div>', $contents);
-        $content = sprintf(
+        $content = implode('</div><div>', $contents);
+
+        return sprintf(
             '<%1$s>%2$s</%1$s>',
             'div',
             $content
         );
-
-        return $content;
     }
 
-    protected static function getRichText($text = '')
+    protected static function getRichText($text = ''): string
     {
         $text = trim($text);
 
         if (preg_match('/^>\s(?<text>.*)/', $text, $matches)) {
-            $text = sprintf(
+            return sprintf(
                 '<%1$s>%2$s</%1$s>',
                 'blockquote',
                 $matches['text']
             );
-        } else {
-            $text = sprintf(
-                '<%1$s>%2$s</%1$s>',
-                'p',
-                $text
-            );
         }
 
-        return $text;
+        return sprintf(
+            '<%1$s>%2$s</%1$s>',
+            'p',
+            $text
+        );
     }
 
-    protected static function getCategories($post)
+    /**
+     * @param array<string, mixed> $post
+     */
+    protected static function getCategories(array $post)
     {
         $params = self::PARAMETERS;
         $sections = $params['Sections']['g']['values'];
@@ -355,7 +373,7 @@ class NineGagBridge extends BridgeAbstract
         }
 
         foreach ($postSections as $key => $section) {
-            $postSections[$key] = array_search($section, $sections);
+            $postSections[$key] = array_search($section, $sections, true);
         }
 
         return $postSections;

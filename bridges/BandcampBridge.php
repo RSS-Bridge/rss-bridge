@@ -3,18 +3,22 @@
 class BandcampBridge extends BridgeAbstract
 {
     const MAINTAINER = 'sebsauvage, Roliga';
+
     const NAME = 'Bandcamp';
+
     const URI = 'https://bandcamp.com/';
+
     const CACHE_TIMEOUT = 600; // 10min
     const DESCRIPTION = 'New bandcamp releases by tag, band or album';
+
     const PARAMETERS = [
         'By tag' => [
             'tag' => [
                 'name' => 'tag',
                 'type' => 'text',
                 'required' => true,
-                'exampleValue'  => 'hip-hop-rap'
-            ]
+                'exampleValue'  => 'hip-hop-rap',
+            ],
         ],
         'By band' => [
             'band' => [
@@ -22,7 +26,7 @@ class BandcampBridge extends BridgeAbstract
                 'type' => 'text',
                 'title' => 'Band name as seen in the band page URL',
                 'required' => true,
-                'exampleValue'  => 'aesoprock'
+                'exampleValue'  => 'aesoprock',
             ],
             'type' => [
                 'name' => 'Articles are',
@@ -30,24 +34,24 @@ class BandcampBridge extends BridgeAbstract
                 'values' => [
                     'Releases' => 'releases',
                     'Releases, new one when track list changes' => 'changes',
-                    'Individual tracks' => 'tracks'
+                    'Individual tracks' => 'tracks',
                 ],
-                'defaultValue' => 'changes'
+                'defaultValue' => 'changes',
             ],
             'limit' => [
                 'name' => 'limit',
                 'type' => 'number',
                 'required' => true,
                 'title' => 'Number of releases to return',
-                'defaultValue' => 5
-            ]
+                'defaultValue' => 5,
+            ],
         ],
         'By label' => [
             'label' => [
                 'name' => 'label',
                 'type' => 'text',
                 'title' => 'label name as seen in the label page URL',
-                'required' => true
+                'required' => true,
             ],
             'type' => [
                 'name' => 'Articles are',
@@ -55,16 +59,16 @@ class BandcampBridge extends BridgeAbstract
                 'values' => [
                     'Releases' => 'releases',
                     'Releases, new one when track list changes' => 'changes',
-                    'Individual tracks' => 'tracks'
+                    'Individual tracks' => 'tracks',
                 ],
-                'defaultValue' => 'changes'
+                'defaultValue' => 'changes',
             ],
             'limit' => [
                 'name' => 'limit',
                 'type' => 'number',
                 'title' => 'Number of releases to return',
-                'defaultValue' => 5
-            ]
+                'defaultValue' => 5,
+            ],
         ],
         'By album' => [
             'band' => [
@@ -72,14 +76,14 @@ class BandcampBridge extends BridgeAbstract
                 'type' => 'text',
                 'title' => 'Band name as seen in the album page URL',
                 'required' => true,
-                'exampleValue'  => 'aesoprock'
+                'exampleValue'  => 'aesoprock',
             ],
             'album' => [
                 'name' => 'album',
                 'type' => 'text',
                 'title' => 'Album name as seen in the album page URL',
                 'required' => true,
-                'exampleValue'  => 'appleseed'
+                'exampleValue'  => 'appleseed',
             ],
             'type' => [
                 'name' => 'Articles are',
@@ -87,24 +91,27 @@ class BandcampBridge extends BridgeAbstract
                 'values' => [
                     'Releases' => 'releases',
                     'Releases, new one when track list changes' => 'changes',
-                    'Individual tracks' => 'tracks'
+                    'Individual tracks' => 'tracks',
                 ],
-                'defaultValue' => 'tracks'
-            ]
-        ]
+                'defaultValue' => 'tracks',
+            ],
+        ],
     ];
+
     const IMGURI = 'https://f4.bcbits.com/';
+
     const IMGSIZE_300PX = 23;
+
     const IMGSIZE_700PX = 16;
 
     private $feedName;
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://s4.bcbits.com/img/bc_favicon.ico';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         switch ($this->queriedContext) {
             case 'By tag':
@@ -122,8 +129,10 @@ class BandcampBridge extends BridgeAbstract
 
                 $json = json_decode($content);
 
-                if (!isset($json->results) || !is_array($json->results)) {
-                    $this->logger->info('Invalid bandcamp response', ['response' => mb_substr($content, 0, 500)]);
+                if (! isset($json->results) || ! is_array($json->results)) {
+                    $this->logger->info('Invalid bandcamp response', [
+                        'response' => mb_substr($content, 0, 500),
+                    ]);
                     throwServerException('Invalid response');
                 }
 
@@ -153,7 +162,7 @@ class BandcampBridge extends BridgeAbstract
                     case 'By band':
                     case 'By label':
                         $query_data = [
-                        'band_id' => $band_id
+                            'band_id' => $band_id,
                         ];
                         $band_data = $this->apiGet('mobile/22/band_details', $query_data);
 
@@ -165,9 +174,9 @@ class BandcampBridge extends BridgeAbstract
                             $tralbum_type = substr($album_basic_data->item_type, 0, 1);
 
                             $query_data = [
-                            'band_id' => $band_id,
-                            'tralbum_type' => $tralbum_type,
-                            'tralbum_id' => $album_basic_data->item_id
+                                'band_id' => $band_id,
+                                'tralbum_type' => $tralbum_type,
+                                'tralbum_id' => $album_basic_data->item_id,
                             ];
                             $tralbums[] = $this->apiGet('mobile/22/tralbum_details', $query_data);
                         }
@@ -180,9 +189,9 @@ class BandcampBridge extends BridgeAbstract
                         $album_id = $matches[1];
 
                         $query_data = [
-                        'band_id' => $band_id,
-                        'tralbum_type' => 'a',
-                        'tralbum_id' => $album_id
+                            'band_id' => $band_id,
+                            'tralbum_type' => 'a',
+                            'tralbum_id' => $album_id,
                         ];
                         $tralbums[] = $this->apiGet('mobile/22/tralbum_details', $query_data);
 
@@ -193,9 +202,9 @@ class BandcampBridge extends BridgeAbstract
                     if ($tralbum_data->type === 'a' && $this->getInput('type') === 'tracks') {
                         foreach ($tralbum_data->tracks as $track) {
                             $query_data = [
-                            'band_id' => $band_id,
-                            'tralbum_type' => 't',
-                            'tralbum_id' => $track->track_id
+                                'band_id' => $band_id,
+                                'tralbum_type' => 't',
+                                'tralbum_id' => $track->track_id,
                             ];
                             $track_data = $this->apiGet('mobile/22/tralbum_details', $query_data);
 
@@ -209,7 +218,7 @@ class BandcampBridge extends BridgeAbstract
         }
     }
 
-    /*
+    /**
      * Builds a feed item from one entry of the discover_web API's "results" array.
      * Each $entry is a release object with the fields:
      *   item_url       string   public URL of the album/track
@@ -218,8 +227,10 @@ class BandcampBridge extends BridgeAbstract
      *   album_artist   ?string  artist name; null when it equals the band itself
      *   primary_image  ?object  cover art; ->image_id (int) builds the art URL
      *   result_type    string   'a' = album, 't' = track
+     *
+     * @return array<string, mixed>
      */
-    private function buildTagItem($entry)
+    private function buildTagItem($entry): array
     {
         $url = $entry->item_url;
         // album_artist is null when the release artist is the band itself
@@ -242,12 +253,12 @@ class BandcampBridge extends BridgeAbstract
             'uri' => $url,
             'author' => $full_artist,
             'title' => $full_title,
-            'content' => "<img src='$small_img' /><br/>$full_title",
+            'content' => "<img src='{$small_img}' /><br/>{$full_title}",
             'enclosures' => [$img],
         ];
     }
 
-    private function buildTralbumItem($tralbum_data)
+    private function buildTralbumItem($tralbum_data): array
     {
         $band_data = $tralbum_data->band;
 
@@ -278,7 +289,7 @@ class BandcampBridge extends BridgeAbstract
             'author' => $full_artist,
             'title' => $full_title,
             'enclosures' => [$img],
-            'timestamp' => $tralbum_data->release_date
+            'timestamp' => $tralbum_data->release_date,
         ];
 
         $item['categories'] = [];
@@ -289,21 +300,21 @@ class BandcampBridge extends BridgeAbstract
         // Give articles a unique UID depending on its track list
         // Releases should then show up as new articles when tracks are added
         if ($this->getInput('type') === 'changes') {
-            $item['uid'] = "bandcamp/$band_data->band_id/$tralbum_data->id/";
+            $item['uid'] = "bandcamp/{$band_data->band_id}/{$tralbum_data->id}/";
             foreach ($tralbum_data->tracks as $track) {
                 $item['uid'] .= $track->track_id;
             }
         }
 
-        $item['content'] = "<img src='$small_img' /><br/>$full_title<br/>";
+        $item['content'] = "<img src='{$small_img}' /><br/>{$full_title}<br/>";
         if ($tralbum_data->type === 'a') {
             $item['content'] .= '<ol>';
             foreach ($tralbum_data->tracks as $track) {
-                $item['content'] .= "<li>$track->title</li>";
+                $item['content'] .= "<li>{$track->title}</li>";
             }
             $item['content'] .= '</ol>';
         }
-        if (!empty($tralbum_data->about)) {
+        if (! empty($tralbum_data->about)) {
             $item['content'] .= '<p>'
                 . nl2br($tralbum_data->about)
                 . '</p>';
@@ -312,7 +323,7 @@ class BandcampBridge extends BridgeAbstract
         return $item;
     }
 
-    private function buildTagRequestJson()
+    private function buildTagRequestJson(): string|false
     {
         $requestJson = [
             'tag_norm_names' => [$this->getInput('tag')],
@@ -327,25 +338,27 @@ class BandcampBridge extends BridgeAbstract
         return json_encode($requestJson);
     }
 
-    private function getImageUrl($id, $size)
+    private function getImageUrl($id, int $size): string
     {
         return self::IMGURI . 'img/a' . $id . '_' . $size . '.jpg';
     }
 
-    private function apiGet($endpoint, $query_data)
+    /**
+     * @param array<string, mixed> $query_data
+     */
+    private function apiGet(string $endpoint, array $query_data): mixed
     {
         $url = self::URI . 'api/' . $endpoint . '?' . http_build_query($query_data);
         // todo: 429 Too Many Requests happens a lot
         $response = getContents($url);
-        $data = json_decode($response);
-        return $data;
+        return json_decode($response);
     }
 
     public function getURI()
     {
         switch ($this->queriedContext) {
             case 'By tag':
-                if (!is_null($this->getInput('tag'))) {
+                if ($this->getInput('tag') !== null) {
                     return self::URI
                     . 'tag/'
                     . urlencode($this->getInput('tag'))
@@ -353,21 +366,21 @@ class BandcampBridge extends BridgeAbstract
                 }
                 break;
             case 'By label':
-                if (!is_null($this->getInput('label'))) {
+                if ($this->getInput('label') !== null) {
                     return 'https://'
                     . $this->getInput('label')
                     . '.bandcamp.com/music';
                 }
                 break;
             case 'By band':
-                if (!is_null($this->getInput('band'))) {
+                if ($this->getInput('band') !== null) {
                     return 'https://'
                     . $this->getInput('band')
                     . '.bandcamp.com/music';
                 }
                 break;
             case 'By album':
-                if (!is_null($this->getInput('band')) && !is_null($this->getInput('album'))) {
+                if ($this->getInput('band') !== null && $this->getInput('album') !== null) {
                     return 'https://'
                     . $this->getInput('band')
                     . '.bandcamp.com/album/'
@@ -383,28 +396,31 @@ class BandcampBridge extends BridgeAbstract
     {
         switch ($this->queriedContext) {
             case 'By tag':
-                if (!is_null($this->getInput('tag'))) {
+                if ($this->getInput('tag') !== null) {
                     return $this->getInput('tag') . ' - Bandcamp Tag';
                 }
                 break;
             case 'By band':
-                if (isset($this->feedName)) {
+                if ($this->feedName !== null) {
                     return $this->feedName . ' - Bandcamp Band';
-                } elseif (!is_null($this->getInput('band'))) {
+                }
+                if ($this->getInput('band') !== null) {
                     return $this->getInput('band') . ' - Bandcamp Band';
                 }
                 break;
             case 'By label':
-                if (isset($this->feedName)) {
+                if ($this->feedName !== null) {
                     return $this->feedName . ' - Bandcamp Label';
-                } elseif (!is_null($this->getInput('label'))) {
+                }
+                if ($this->getInput('label') !== null) {
                     return $this->getInput('label') . ' - Bandcamp Label';
                 }
                 break;
             case 'By album':
-                if (isset($this->feedName)) {
+                if ($this->feedName !== null) {
                     return $this->feedName . ' - Bandcamp Album';
-                } elseif (!is_null($this->getInput('album'))) {
+                }
+                if ($this->getInput('album') !== null) {
                     return $this->getInput('album') . ' - Bandcamp Album';
                 }
                 break;
@@ -413,7 +429,7 @@ class BandcampBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $params = [];
 

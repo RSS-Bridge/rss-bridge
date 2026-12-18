@@ -3,14 +3,18 @@
 class WallmineNewsBridge extends BridgeAbstract
 {
     const NAME = 'Wallmine News';
+
     const URI = 'https://wallmine.com';
+
     const DESCRIPTION = 'Returns financial news';
+
     const MAINTAINER = 'VerifiedJoseph';
+
     const PARAMETERS = [];
 
     const CACHE_TIMEOUT = 900; // 15 mins
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI() . '/news/');
 

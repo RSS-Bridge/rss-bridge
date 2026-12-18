@@ -3,9 +3,13 @@
 class QwenBlogBridge extends FeedExpander
 {
     const NAME = 'Qwen Blog';
+
     const URI = 'https://qwenlm.github.io/blog/';
+
     const DESCRIPTION = 'Fetch the latest items from Qwen';
+
     const MAINTAINER = 'sqrtminusone';
+
     const CACHE_TIMEOUT = 3600;
 
     const PARAMETERS = [
@@ -14,17 +18,17 @@ class QwenBlogBridge extends FeedExpander
                 'name' => 'Limit',
                 'type' => 'number',
                 'required' => true,
-                'defaultValue' => 10
+                'defaultValue' => 10,
             ],
-        ]
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas(self::URI . 'index.xml', $this->getInput('limit'));
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $dom = getSimpleHTMLDOM($item['uri']);
         $content = $dom->find('div.post-content', 0);

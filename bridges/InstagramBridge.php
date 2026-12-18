@@ -4,7 +4,9 @@ class InstagramBridge extends BridgeAbstract
 {
     // const MAINTAINER = 'pauder';
     const NAME = 'Instagram';
+
     const URI = 'https://www.instagram.com/';
+
     const DESCRIPTION = 'Returns the newest images';
 
     const CONFIGURATION = [
@@ -24,22 +26,22 @@ class InstagramBridge extends BridgeAbstract
             'u' => [
                 'name' => 'username',
                 'exampleValue' => 'aesoprockwins',
-                'required' => true
-            ]
+                'required' => true,
+            ],
         ],
         'Hashtag' => [
             'h' => [
                 'name' => 'hashtag',
                 'exampleValue' => 'beautifulday',
-                'required' => true
-            ]
+                'required' => true,
+            ],
         ],
         'Location' => [
             'l' => [
                 'name' => 'location',
                 'exampleValue' => 'london',
-                'required' => true
-            ]
+                'required' => true,
+            ],
         ],
         'global' => [
             'media_type' => [
@@ -52,24 +54,34 @@ class InstagramBridge extends BridgeAbstract
                     'Picture' => 'picture',
                     'Multiple' => 'multiple',
                 ],
-                'defaultValue' => 'all'
+                'defaultValue' => 'all',
             ],
             'direct_links' => [
                 'name' => 'Use direct media links',
                 'type' => 'checkbox',
-            ]
-        ]
-
+            ],
+        ],
     ];
 
     const TEST_DETECT_PARAMETERS = [
-        'https://www.instagram.com/metaverse' => ['context' => 'Username', 'u' => 'metaverse'],
-        'https://instagram.com/metaverse' => ['context' => 'Username', 'u' => 'metaverse'],
-        'http://www.instagram.com/metaverse' => ['context' => 'Username', 'u' => 'metaverse'],
+        'https://www.instagram.com/metaverse' => [
+            'context' => 'Username',
+            'u' => 'metaverse',
+        ],
+        'https://instagram.com/metaverse' => [
+            'context' => 'Username',
+            'u' => 'metaverse',
+        ],
+        'http://www.instagram.com/metaverse' => [
+            'context' => 'Username',
+            'u' => 'metaverse',
+        ],
     ];
 
     const USER_QUERY_HASH = '58b6785bea111c67129decbe6a448951';
+
     const TAG_QUERY_HASH = '9b498c08113f1e09617a1703c22b2f32';
+
     const SHORTCODE_QUERY_HASH = '865589822932d1b43dfe312121dd353a';
 
     private bool $fallbackMode = false;
@@ -93,7 +105,7 @@ class InstagramBridge extends BridgeAbstract
         $headers[] = 'Accept-Language: en-US,en;q=0.9,ru;q=0.8';
         $headers[] = 'Accept-Encoding: gzip, deflate, br';
         $headers[] = 'Accept: */*';
-        if ($sessionId and $dsUserId) {
+        if ($sessionId && $dsUserId) {
             $headers[] = 'cookie: sessionid=' . $sessionId . '; ds_user_id=' . $dsUserId;
         }
         return getContents($uri, $headers);
@@ -108,9 +120,9 @@ class InstagramBridge extends BridgeAbstract
         $cacheKey = 'InstagramBridge_' . $username;
         $pk = $this->cache->get($cacheKey);
 
-        if (!$pk) {
+        if (! $pk) {
             $data = $this->getContents(self::URI . 'web/search/topsearch/?query=' . $username);
-            if (!$data) {
+            if (! $data) {
                 foreach (json_decode($data)->users as $user) {
                     if (strtolower($user->user->username) === strtolower($username)) {
                         $pk = $user->user->pk;
@@ -121,38 +133,38 @@ class InstagramBridge extends BridgeAbstract
         return $pk;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
-        $directLink = !is_null($this->getInput('direct_links')) && $this->getInput('direct_links');
+        $directLink = $this->getInput('direct_links') !== null && $this->getInput('direct_links');
 
         $data = $this->getInstagramJSON($this->getURI());
-        if (!$data) {
+        if (! $data) {
             return;
         }
 
-        if (!is_null($this->getInput('u')) && !$this->fallbackMode) {
+        if ($this->getInput('u') !== null && ! $this->fallbackMode) {
             $userMedia = $data->data->user->edge_owner_to_timeline_media->edges;
-        } elseif (!is_null($this->getInput('u')) && $this->fallbackMode) {
+        } elseif ($this->getInput('u') !== null && $this->fallbackMode) {
             $userMedia = $data->context->graphql_media;
-        } elseif (!is_null($this->getInput('h'))) {
+        } elseif ($this->getInput('h') !== null) {
             $userMedia = $data->data->hashtag->edge_hashtag_to_media->edges;
-        } elseif (!is_null($this->getInput('l'))) {
+        } elseif ($this->getInput('l') !== null) {
             $userMedia = $data->entry_data->LocationsPage[0]->graphql->location->edge_location_to_media->edges;
+        } else {
+            throwServerException('Unknown context: ' . $this->queriedContext);
         }
 
         foreach ($userMedia as $media) {
             // The media is not in the same element if in fallback mode than not
-            if (!$this->fallbackMode) {
+            if (! $this->fallbackMode) {
                 $media = $media->node;
             } else {
                 $media = $media->shortcode_media;
             }
 
             switch ($this->getInput('media_type')) {
-                case 'all':
-                    break;
                 case 'video':
-                    if ($media->__typename != 'GraphVideo' || !$media->is_video) {
+                    if ($media->__typename != 'GraphVideo' || ! $media->is_video) {
                         continue 2;
                     }
                     break;
@@ -166,6 +178,7 @@ class InstagramBridge extends BridgeAbstract
                         continue 2;
                     }
                     break;
+                case 'all':
                 default:
                     break;
             }
@@ -228,7 +241,10 @@ class InstagramBridge extends BridgeAbstract
     }
 
     // returns Sidecar(a post which has multiple media)'s contents and enclosures
-    protected function getInstagramSidecarData($uri, $postTitle, $mediaInfo, $textContent)
+    /**
+     * @return array<int, list|string>
+     */
+    protected function getInstagramSidecarData($uri, $postTitle, $mediaInfo, $textContent): array
     {
         $enclosures = [];
         $content = '';
@@ -257,7 +273,10 @@ class InstagramBridge extends BridgeAbstract
     }
 
     // returns Video post's contents and enclosures
-    protected function getInstagramVideoData($uri, $mediaURI, $mediaInfo, $textContent)
+    /**
+     * @return array<int, mixed[]|string>
+     */
+    protected function getInstagramVideoData($uri, $mediaURI, $mediaInfo, $textContent): array
     {
         $videoUrl = $mediaInfo->video_url ?? '';
 
@@ -270,26 +289,25 @@ class InstagramBridge extends BridgeAbstract
         return [$content, [$videoUrl]];
     }
 
-    protected function getTextContent($media)
+    protected function getTextContent($media): string
     {
-        $textContent = '(no text)';
-        //Process the first element, that isn't in the node graph
+        // Process the first element, that isn't in the node graph
         if (count($media->edge_media_to_caption->edges) > 0) {
-            $textContent = trim($media->edge_media_to_caption->edges[0]->node->text);
+            return trim($media->edge_media_to_caption->edges[0]->node->text);
         }
-        return $textContent;
+        return '(no text)';
     }
 
     protected function getInstagramJSON($uri)
     {
         // Sets fallbackMode to false
         $this->fallbackMode = false;
-        if (!is_null($this->getInput('u'))) {
+        if ($this->getInput('u') !== null) {
             try {
                 $userId = $this->getInstagramUserId($this->getInput('u'));
 
                 // If the Userid is not null, try to load the data from the graphql
-                if (!$userId) {
+                if (! $userId) {
                     $data = $this->getContents(self::URI .
                                 'graphql/query/?query_hash=' .
                                  self::USER_QUERY_HASH .
@@ -300,33 +318,32 @@ class InstagramBridge extends BridgeAbstract
                     // In case we did not get the UserId then we must go back to the fallback mode
                     $data = $this->getInstagramJSONFallback();
                 }
-            } catch (HttpException $e) {
+            } catch (HttpException) {
                 // Even if the UserId is not nul, the graphql request could go wrong, and then we should try to use the fallback mode
                 $data = $this->getInstagramJSONFallback();
             }
             return json_decode($data);
-        } elseif (!is_null($this->getInput('h'))) {
+        }
+        if ($this->getInput('h') !== null) {
             $data = $this->getContents(self::URI .
                     'graphql/query/?query_hash=' .
                      self::TAG_QUERY_HASH .
                      '&variables={"tag_name"%3A"' .
                     $this->getInput('h') .
                     '"%2C"first"%3A10}');
-
             return json_decode($data);
-        } else {
-            $html = getContents($uri);
-            $scriptRegex = '/window\._sharedData = (.*);<\/script>/';
-
-            $ret = preg_match($scriptRegex, $html, $matches, PREG_OFFSET_CAPTURE);
-            if ($ret) {
-                return json_decode($matches[1][0]);
-            }
-            return null;
         }
+        $html = getContents($uri);
+        $scriptRegex = '/window\._sharedData = (.*);<\/script>/';
+
+        $ret = preg_match($scriptRegex, $html, $matches, PREG_OFFSET_CAPTURE);
+        if ($ret) {
+            return json_decode($matches[1][0]);
+        }
+        return null;
     }
 
-    protected function getInstagramJSONFallback()
+    protected function getInstagramJSONFallback(): ?string
     {
         // If loading the data directly failed, we fall back to the "/embed" data loading
         // We are in the fallback mode : set a booolean to handle this specific case while collecting the content
@@ -355,7 +372,7 @@ class InstagramBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('u'))) {
+        if ($this->getInput('u') !== null) {
             return $this->getInput('u') . ' - Instagram';
         }
 
@@ -364,17 +381,19 @@ class InstagramBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('u'))) {
+        if ($this->getInput('u') !== null) {
             return self::URI . urlencode($this->getInput('u')) . '/';
-        } elseif (!is_null($this->getInput('h'))) {
+        }
+        if ($this->getInput('h') !== null) {
             return self::URI . 'explore/tags/' . urlencode($this->getInput('h'));
-        } elseif (!is_null($this->getInput('l'))) {
+        }
+        if ($this->getInput('l') !== null) {
             return self::URI . 'explore/locations/' . urlencode($this->getInput('l'));
         }
         return parent::getURI();
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $params = [];
 

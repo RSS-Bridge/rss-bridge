@@ -3,9 +3,12 @@
 class FilterBridge extends FeedExpander
 {
     const MAINTAINER = 'Frenzie, ORelio';
+
     const NAME = 'Filter';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Filters a feed of your choice';
+
     const URI = 'https://github.com/RSS-Bridge/rss-bridge';
 
     const PARAMETERS = [[
@@ -59,7 +62,7 @@ class FilterBridge extends FeedExpander
             'name' => 'Apply filter on title',
             'type' => 'checkbox',
             'required' => false,
-            'defaultValue' => 'checked'
+            'defaultValue' => 'checked',
         ],
         'target_uri' => [
             'name' => 'Apply filter on URI/URL',
@@ -79,16 +82,16 @@ class FilterBridge extends FeedExpander
         ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->getInput('url');
-        if (!Url::validate($url)) {
+        if (! Url::validate($url)) {
             throw new \Exception('The url parameter must either refer to http or https protocol.');
         }
         $this->collectExpandableDatas($this->getURI());
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): ?array
     {
         // Generate title from first 50 characters of content?
         if ($this->getInput('title_from_content') && array_key_exists('content', $item)) {
@@ -148,14 +151,14 @@ class FilterBridge extends FeedExpander
             }
             $keep_item |= boolval($result);
             if ($this->getInput('fix_encoding')) {
-                $keep_item |= boolval(preg_match($regex, utf8_decode($field)));
-                $keep_item |= boolval(preg_match($regex, utf8_encode($field)));
+                $keep_item |= boolval(preg_match($regex, mb_convert_encoding($field, 'ISO-8859-1', 'UTF-8')));
+                $keep_item |= boolval(preg_match($regex, mb_convert_encoding($field, 'UTF-8', 'ISO-8859-1')));
             }
         }
 
         // Reverse result? (keep everything but matching items)
         if ($this->getInput('filter_type') === 'block') {
-            $keep_item = !$keep_item;
+            $keep_item = ! $keep_item;
         }
 
         return $keep_item ? $item : null;

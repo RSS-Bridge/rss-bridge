@@ -5,10 +5,14 @@ declare(strict_types=1);
 class GitHubPullRequestBridge extends BridgeAbstract
 {
     const MAINTAINER = 'dvikan';
+
     const NAME = 'GitHub Pull Request';
+
     const URI = 'https://github.com/';
+
     const CACHE_TIMEOUT = 3600 * 24; // 24h
     const DESCRIPTION = 'Returns the pull request or comments of a pull request of a GitHub project';
+
     const CONFIGURATION = [
         'token' => [
             'required' => false,
@@ -20,35 +24,35 @@ class GitHubPullRequestBridge extends BridgeAbstract
             'u' => [
                 'name' => 'User name',
                 'exampleValue' => 'RSS-Bridge',
-                'required' => true
+                'required' => true,
             ],
             'p' => [
                 'name' => 'Project name',
                 'exampleValue' => 'rss-bridge',
-                'required' => true
-            ]
+                'required' => true,
+            ],
         ],
         'Project Pull Requests' => [
             'c' => [
                 'name' => 'Show Pull Request Comments',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'q' => [
                 'name' => 'NOT IN USE',
                 'required' => false,
-            ]
+            ],
         ],
         'Pull Request comments' => [
             'i' => [
                 'name' => 'Pull Request number',
                 'type' => 'number',
                 'exampleValue' => '2100',
-                'required' => true
-            ]
-        ]
+                'required' => true,
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $client = new GithubClient($this->cache, $this->logger, $this->getOption('token'));
 

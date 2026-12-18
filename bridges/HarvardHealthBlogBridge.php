@@ -3,10 +3,15 @@
 class HarvardHealthBlogBridge extends BridgeAbstract
 {
     const NAME = 'Harvard Health Blog';
+
     const URI = 'https://www.health.harvard.edu/blog';
+
     const DESCRIPTION = 'Retrieve articles from health.harvard.edu';
+
     const MAINTAINER = 'tillcash';
+
     const MAX_ARTICLES = 10;
+
     const PARAMETERS = [
         [
             'image' => [
@@ -17,7 +22,7 @@ class HarvardHealthBlogBridge extends BridgeAbstract
         ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $dom = getSimpleHTMLDOM(self::URI);
         $count = 0;
@@ -28,7 +33,7 @@ class HarvardHealthBlogBridge extends BridgeAbstract
             }
 
             $data = $element->find('a[class="hover:text-red transition-colors duration-200"]', 0);
-            if (!$data) {
+            if (! $data) {
                 continue;
             }
 
@@ -51,12 +56,12 @@ class HarvardHealthBlogBridge extends BridgeAbstract
         $dom = getSimpleHTMLDOMCached($url);
 
         $article = $dom->find('div[class*="content-repository-content"]', 0);
-        if (!$article) {
+        if (! $article) {
             return 'Content Not Found';
         }
 
         // remove article image
-        if (!$this->getInput('image')) {
+        if (! $this->getInput('image')) {
             $image = $article->find('p', 0);
             $image->remove();
         }

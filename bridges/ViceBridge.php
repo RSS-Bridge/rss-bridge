@@ -3,11 +3,16 @@
 class ViceBridge extends FeedExpander
 {
     const MAINTAINER = 'IceWreck';
+
     const NAME = 'Vice';
+
     const URI = 'https://www.vice.com/';
+
     const CACHE_TIMEOUT = 3600;
+
     const DESCRIPTION = 'RSS feed for vice publications like Vice News, Munchies, Motherboard, etc.';
-    const PARAMETERS = [ [
+
+    const PARAMETERS = [[
         'feed' => [
             'name' => 'Feed',
             'type' => 'list',
@@ -16,12 +21,12 @@ class ViceBridge extends FeedExpander
                 'Motherboard - Tech' => 'en_us/rss/topic/tech',
                 'Entertainment' => 'en_us/rss/topic/entertainment',
                 'Noisey - Music' => 'en_us/rss/topic/music',
-                'Munchies - Food' => 'en_us/rss/topic/food'
-            ]
-        ]
+                'Munchies - Food' => 'en_us/rss/topic/food',
+            ],
+        ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $feed = $this->getInput('feed');
         if ($feed === 'rss') {
@@ -32,7 +37,7 @@ class ViceBridge extends FeedExpander
         $this->collectExpandableDatas($feedURL, 10);
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $articlePage = getSimpleHTMLDOM($item['uri']);
         // text and embedded content

@@ -3,17 +3,21 @@
 class SleeperFantasyFootballBridge extends BridgeAbstract
 {
     const NAME = 'Sleeper.com Alerts';
+
     const URI = 'https://sleeper.com/topics/170000000000000000';
+
     const DESCRIPTION = 'Fantasy Football Alerts from Sleeper.com';
+
     const MAINTAINER = 'piyushpaliwal';
+
     const PARAMETERS = [];
 
     const CACHE_TIMEOUT = 3600; // 1 hour
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOMCached(self::URI, self::CACHE_TIMEOUT);
-        foreach ($html->find('div.content > div.latest-topics > a') as $index => $a) {
+        foreach ($html->find('div.content > div.latest-topics > a') as $a) {
             $content = $a->find('div.title > p', 0)->innertext;
             $meta = $this->processString($a->find('div.desc > div.username', 0)->innertext);
             $item['title'] = $content;
@@ -29,7 +33,10 @@ class SleeperFantasyFootballBridge extends BridgeAbstract
         }
     }
 
-    protected function processString($inputString)
+    /**
+     * @return array<string, bool|int|string>
+     */
+    protected function processString($inputString): array
     {
         $decodedString = str_replace(['&nbsp;', '&#8226;'], [' ', '|'], $inputString);
         $splitArray = explode(' | ', $decodedString);
@@ -38,7 +45,7 @@ class SleeperFantasyFootballBridge extends BridgeAbstract
         $timestamp = strtotime($timeString);
         return [
             'author' => $author,
-            'timestamp' => $timestamp
+            'timestamp' => $timestamp,
         ];
     }
 }

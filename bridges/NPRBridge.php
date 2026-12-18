@@ -3,9 +3,13 @@
 class NPRBridge extends FeedExpander
 {
     const MAINTAINER = 'phantop';
+
     const NAME = 'NPR';
+
     const URI = 'https://www.npr.org/';
+
     const DESCRIPTION = 'Returns the latest articles from NPR';
+
     const PARAMETERS = [[
         'section' => [
             'name' => 'Site section',
@@ -20,7 +24,7 @@ class NPRBridge extends FeedExpander
                 'Weekend Edition Saturday' => '7',
                 'Weekend Edition Sunday' => '10',
                 'Fresh Air' => '13',
-                'Wait Wait...Don\'t Tell Me!' => '35',
+                "Wait Wait...Don't Tell Me!" => '35',
                 'TED Radio Hour' => '57',
                 'News' => '1001',
                 'Home Page Top Stories' => '1002',
@@ -44,7 +48,7 @@ class NPRBridge extends FeedExpander
                 'Health Care' => '1027',
                 'On Aging' => '1028',
                 'Mental Health' => '1029',
-                'Children\'s Health' => '1030',
+                "Children's Health" => '1030',
                 'Global Health' => '1031',
                 'Books' => '1032',
                 'Author Interviews' => '1033',
@@ -104,7 +108,7 @@ class NPRBridge extends FeedExpander
                 'Sunday Puzzle' => '4473090',
                 'Simon Says' => '4495795',
                 'StoryCorps' => '4516989',
-                '\'Not My Job\'' => '5163715',
+                "'Not My Job'" => '5163715',
                 'Tiny Desk' => '92071316',
                 'Jazz' => '92756586',
                 'Pop Culture Happy Hour' => '93568166',
@@ -128,7 +132,7 @@ class NPRBridge extends FeedExpander
                 'Untangling Disinformation' => '973275370',
                 'Pride Month' => '1002248299',
                 'Planet Money Summer School' => '1015448333',
-                'What\'s Making Us Happy' => '1019281468',
+                "What's Making Us Happy" => '1019281468',
                 'Native American Heritage Month' => '1047406725',
                 'Podcast Recommendations' => '1068304478',
                 'Tiny Desk Contest' => '1072544367',
@@ -144,7 +148,7 @@ class NPRBridge extends FeedExpander
                 'Interview highlights' => '1200383155',
                 'Middle East Crisis — explained' => '1205445976',
                 'The Sunday Story from Up First' => '1213771050',
-                'Life Kit\'s guide to emergency preparedness' => '1217925264',
+                "Life Kit's guide to emergency preparedness" => '1217925264',
                 'Code Switch: Perspectives' => '1223739304',
                 'How to Thrive as You Age' => '1225474023',
                 'Time Machine: The Throughline History Quiz' => '1233646427',
@@ -155,24 +159,24 @@ class NPRBridge extends FeedExpander
                 'Campus protests over the Gaza war' => '1248184956',
                 'UAW Goes South' => '1250012704',
                 'Books We Love' => '1251857292',
-                'NPR\'s Embedded: Supermajority ' => '1254807812',
+                "NPR's Embedded: Supermajority " => '1254807812',
                 'Throughline: The Middle East Conflict' => '1255058395',
-            ]
-        ]
+            ],
+        ],
     ]];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://media.npr.org/chrome/favicon/favicon.ico';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = 'https://feeds.npr.org/' . $this->getInput('section') . '/rss.xml';
         $this->collectExpandableDatas($url, 10);
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $html = getSimpleHTMLDOMCached($item['uri']);
         $html = defaultLinkTo($html, self::URI);
@@ -184,7 +188,7 @@ class NPRBridge extends FeedExpander
         // clean up related articles, duplicate image credit and enlarged versions
         $ads = 'aside.ad-wrap, span.credit, .bucket.img';
         $enlarge = '.enlarge-options, .enlarge_measure, .enlarge_html';
-        foreach ($text->find("$ads, $enlarge") as $ad) {
+        foreach ($text->find("{$ads}, {$enlarge}") as $ad) {
             $ad->remove();
         }
 

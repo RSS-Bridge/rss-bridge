@@ -3,12 +3,15 @@
 class KhinsiderBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Chouchenos';
+
     const NAME = 'Khinsider';
+
     const URI = 'https://downloads.khinsider.com/';
+
     const CACHE_TIMEOUT = 14400; // 4 h
     const DESCRIPTION = 'Fetch daily game OST from Khinsider';
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
 
@@ -25,7 +28,7 @@ class KhinsiderBridge extends BridgeAbstract
             $content = '<ul>';
             foreach ($trs as $tr) {
                 $td = $tr->find('td', 1);
-                if (null !== $td) {
+                if ($td !== null) {
                     $link = $td->find('a', 0);
                     $content .= sprintf('<li><a href="%s">%s</a></li>', $link->href, $link->plaintext);
                 }

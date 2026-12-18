@@ -9,23 +9,27 @@ use PHPUnit\Framework\TestCase;
 
 final class ConfigurationTest extends TestCase
 {
-    public function testValueFromDefaultConfig()
+    public function testValueFromDefaultConfig(): void
     {
         Configuration::loadConfiguration();
-        $this->assertSame(null, Configuration::getConfig('foobar', ''));
-        $this->assertSame(null, Configuration::getConfig('foo', 'bar'));
+        $this->assertNull(Configuration::getConfig('foobar', ''));
+        $this->assertNull(Configuration::getConfig('foo', 'bar'));
         $this->assertSame('baz', Configuration::getConfig('foo', 'bar', 'baz'));
-        $this->assertSame(null, Configuration::getConfig('cache', ''));
+        $this->assertNull(Configuration::getConfig('cache', ''));
         $this->assertSame('UTC', Configuration::getConfig('system', 'timezone'));
     }
 
-    public function testValueFromCustomConfig()
+    public function testValueFromCustomConfig(): void
     {
-        Configuration::loadConfiguration(['system' => ['timezone' => 'Europe/Berlin']]);
+        Configuration::loadConfiguration([
+            'system' => [
+                'timezone' => 'Europe/Berlin',
+            ],
+        ]);
         $this->assertSame('Europe/Berlin', Configuration::getConfig('system', 'timezone'));
     }
 
-    public function testValueFromEnv()
+    public function testValueFromEnv(): void
     {
         $env = [
             'RSSBRIDGE_system_timezone' => 'Europe/Berlin',
@@ -37,7 +41,7 @@ final class ConfigurationTest extends TestCase
         Configuration::loadConfiguration([], $env);
         $this->assertSame('Europe/Berlin', Configuration::getConfig('system', 'timezone'));
         $this->assertSame('hello', Configuration::getConfig('system', 'message'));
-        $this->assertSame(true, Configuration::getConfig('system', 'enable_debug_mode'));
+        $this->assertTrue(Configuration::getConfig('system', 'enable_debug_mode'));
         $this->assertSame('/tmp/kek', Configuration::getConfig('FileCache', 'path'));
         $this->assertSame(['TwitterBridge', 'GettrBridge'], Configuration::getConfig('system', 'enabled_bridges'));
     }

@@ -3,31 +3,35 @@
 class AutoJMBridge extends BridgeAbstract
 {
     const NAME = 'AutoJM';
+
     const URI = 'https://www.autojm.fr/';
+
     const DESCRIPTION = 'Suivre les offres de véhicules proposés par AutoJM en fonction des critères de filtrages';
+
     const MAINTAINER = 'sysadminstory';
+
     const PARAMETERS = [
         'Afficher les offres de véhicules disponible sur la recheche AutoJM' => [
             'url' => [
                 'name' => 'URL de la page de recherche',
                 'type' => 'text',
                 'required' => true,
-                'title' => 'URL d\'une recherche avec filtre de véhicules sans le http://www.autojm.fr/',
-                'exampleValue' => 'recherche?brands[]=PEUGEOT&ranges[]=PEUGEOT 308'
+                'title' => "URL d'une recherche avec filtre de véhicules sans le http://www.autojm.fr/",
+                'exampleValue' => 'recherche?brands[]=PEUGEOT&ranges[]=PEUGEOT 308',
             ],
-        ]
+        ],
     ];
 
     const CACHE_TIMEOUT = 3600;
 
     const TEST_DETECT_PARAMETERS = [
-        'https://www.autojm.fr/recherche?brands%5B%5D=PEUGEOT&ranges%5B%5D=PEUGEOT%20308'
-            => ['url' => 'recherche?brands%5B%5D=PEUGEOT&ranges%5B%5D=PEUGEOT%20308',
-                'context' => 'Afficher les offres de véhicules disponible sur la recheche AutoJM'
-            ]
+        'https://www.autojm.fr/recherche?brands%5B%5D=PEUGEOT&ranges%5B%5D=PEUGEOT%20308' => [
+            'url' => 'recherche?brands%5B%5D=PEUGEOT&ranges%5B%5D=PEUGEOT%20308',
+            'context' => 'Afficher les offres de véhicules disponible sur la recheche AutoJM',
+        ],
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::URI . 'favicon.ico';
     }
@@ -37,31 +41,29 @@ class AutoJMBridge extends BridgeAbstract
         switch ($this->queriedContext) {
             case 'Afficher les offres de véhicules disponible sur la recheche AutoJM':
                 return 'AutoJM | Recherche de véhicules';
-            break;
             default:
                 return parent::getName();
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         switch ($this->queriedContext) {
             case 'Afficher les offres de véhicules disponible sur la recheche AutoJM':
                 return self::URI . $this->getInput('url');
-            break;
             default:
                 return self::URI;
         }
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         // Get the number of result for this search
         $search_url = self::URI . $this->getInput('url') . '&open=energy&onlyFilters=false';
 
         // Set the header 'X-Requested-With' like the website does it
         $header = [
-            'X-Requested-With: XMLHttpRequest'
+            'X-Requested-With: XMLHttpRequest',
         ];
 
         // Get the JSON content of the form
@@ -152,7 +154,7 @@ class AutoJMBridge extends BridgeAbstract
         return $html;
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $params = [];
         $regex = '/^(https?:\/\/)?(www\.|)autojm.fr\/(recherche\?.*|recherche\/[0-9]{1,10}\?.*)$/m';
@@ -164,5 +166,6 @@ class AutoJMBridge extends BridgeAbstract
 
             return $params;
         }
+        return null;
     }
 }

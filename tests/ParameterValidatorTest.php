@@ -6,34 +6,38 @@ namespace RssBridge\Tests;
 
 use PHPUnit\Framework\TestCase;
 
-class ParameterValidatorTest extends TestCase
+final class ParameterValidatorTest extends TestCase
 {
-    public function test1()
+    public function test1(): void
     {
         $sut = new \ParameterValidator();
-        $input = ['user' => 'joe'];
+        $input = [
+            'user' => 'joe',
+        ];
         $parameters = [
             [
                 'user' => [
                     'name' => 'User',
                     'type' => 'text',
                 ],
-            ]
+            ],
         ];
         $this->assertSame([], $sut->validateInput($input, $parameters));
     }
 
-    public function test2()
+    public function test2(): void
     {
         $sut = new \ParameterValidator();
-        $input = ['username' => 'joe'];
+        $input = [
+            'username' => 'joe',
+        ];
         $parameters = [
             [
                 'user' => [
                     'name' => 'User',
                     'type' => 'text',
                 ],
-            ]
+            ],
         ];
         $this->assertNotEmpty($sut->validateInput($input, $parameters));
     }

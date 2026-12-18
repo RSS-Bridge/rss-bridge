@@ -3,9 +3,13 @@
 class DockerHubBridge extends BridgeAbstract
 {
     const NAME = 'Docker Hub';
+
     const URI = 'https://hub.docker.com';
+
     const DESCRIPTION = 'Returns new images for a container';
+
     const MAINTAINER = 'VerifiedJoseph';
+
     const PARAMETERS = [
         'User Submitted Image' => [
             'user' => [
@@ -25,7 +29,7 @@ class DockerHubBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => false,
                 'exampleValue' => 'latest',
-            ]
+            ],
         ],
         'Official Image' => [
             'repo' => [
@@ -39,17 +43,19 @@ class DockerHubBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => false,
                 'exampleValue' => 'alpine3.17',
-            ]
-        ]
+            ],
+        ],
     ];
 
     const CACHE_TIMEOUT = 3600; // 1 hour
 
-    private $apiURL = 'https://hub.docker.com/v2/repositories/';
-    private $imageUrlRegex = '/hub\.docker\.com\/r\/([\w]+)\/([\w-]+)\/?/';
-    private $officialImageUrlRegex = '/hub\.docker\.com\/_\/([\w-]+)\/?/';
+    private string $apiURL = 'https://hub.docker.com/v2/repositories/';
 
-    public function detectParameters($url)
+    private string $imageUrlRegex = '/hub\.docker\.com\/r\/([\w]+)\/([\w-]+)\/?/';
+
+    private string $officialImageUrlRegex = '/hub\.docker\.com\/_\/([\w-]+)\/?/';
+
+    public function detectParameters($url): ?array
     {
         $params = [];
 
@@ -71,7 +77,7 @@ class DockerHubBridge extends BridgeAbstract
         return null;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $json = getContents($this->getApiUrl());
 
@@ -143,7 +149,7 @@ EOD;
         return $this->getInput('user') . '/' . $this->getInput('repo');
     }
 
-    private function getApiUrl()
+    private function getApiUrl(): string
     {
         $url = '';
 
@@ -162,7 +168,7 @@ EOD;
         return $url;
     }
 
-    private function getLayerUrl($name, $digest)
+    private function getLayerUrl($name, $digest): string
     {
         if ($this->queriedContext === 'Official Image') {
             return self::URI . '/layers/' . $this->getRepo() . '/library/' .
@@ -172,7 +178,7 @@ EOD;
         return self::URI . '/layers/' . $this->getRepo() . '/' . $name . '/images/' . $digest;
     }
 
-    private function getTagUrl($name)
+    private function getTagUrl($name): string
     {
         $url = '';
 
@@ -187,7 +193,7 @@ EOD;
         return $url . '/tags/?&name=' . $name;
     }
 
-    private function getImagesTable($result)
+    private function getImagesTable($result): string
     {
         $data = '';
 
@@ -220,7 +226,7 @@ EOD;
 EOD;
     }
 
-    private function getShortDigestId($digest)
+    private function getShortDigestId($digest): string
     {
         $parts = explode(':', $digest);
         return substr($parts[1], 0, 12);

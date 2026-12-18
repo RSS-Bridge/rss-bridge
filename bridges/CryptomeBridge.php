@@ -3,32 +3,34 @@
 class CryptomeBridge extends BridgeAbstract
 {
     const MAINTAINER = 'BoboTiG';
+
     const NAME = 'Cryptome';
+
     const URI = 'https://cryptome.org/';
+
     const CACHE_TIMEOUT = 21600; // 6h
     const DESCRIPTION = 'Returns the N most recent documents.';
-    const PARAMETERS = [ [
+
+    const PARAMETERS = [[
         'n' => [
             'name' => 'number of elements',
             'type' => 'number',
             'required' => true,
-            'exampleValue' => 10
-        ]
+            'exampleValue' => 10,
+        ],
     ]];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::URI . '/favicon.ico';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
 
         $number = $this->getInput('n');
-        if (!empty($number)) {
-            $num = min($number, 20);
-        }
+        $num = empty($number) ? 20 : min($number, 20);
         $i = 0;
         foreach ($html->find('pre', 1)->find('b') as $element) {
             foreach ($element->find('a') as $element1) {

@@ -1,22 +1,26 @@
 <?php
 
 /**
-* This class implements a bridge for http://www.instructables.com, supporting
-* general feeds and feeds by category.
-*
-* Remarks:
-* - For some reason it is very important to have the category URI end with a
-*   slash, otherwise the site defaults to the main category (i.e. Technology)!
-*   If you need to update the categories list, enable the 'listCategories'
-*   function (see comments below) and run the bridge with format=Html (see page
-*   source)
-*/
+ * This class implements a bridge for http://www.instructables.com, supporting
+ * general feeds and feeds by category.
+ *
+ * Remarks:
+ * - For some reason it is very important to have the category URI end with a
+ *   slash, otherwise the site defaults to the main category (i.e. Technology)!
+ *   If you need to update the categories list, enable the 'listCategories'
+ *   function (see comments below) and run the bridge with format=Html (see page
+ *   source)
+ */
 class InstructablesBridge extends BridgeAbstract
 {
     const NAME = 'Instructables';
+
     const URI = 'https://www.instructables.com';
+
     const DESCRIPTION = 'Returns general feeds and feeds by category';
+
     const MAINTAINER = 'logmanoriginal';
+
     const PARAMETERS = [
         'Category' => [
             'category' => [
@@ -217,7 +221,7 @@ class InstructablesBridge extends BridgeAbstract
                     ],
                 ],
                 'title' => 'Select your category (required)',
-                'defaultValue' => 'Circuits'
+                'defaultValue' => 'Circuits',
             ],
             'filter' => [
                 'name' => 'Filter',
@@ -227,26 +231,23 @@ class InstructablesBridge extends BridgeAbstract
                     'Recent' => 'recent/',
                     'Popular' => 'popular/',
                     'Views' => 'views/',
-                    'Contest Winners' => 'winners/'
+                    'Contest Winners' => 'winners/',
                 ],
                 'title' => 'Select a filter',
-                'defaultValue' => 'Featured'
-            ]
-        ]
+                'defaultValue' => 'Featured',
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
-        $category = $this->getInput('category');
-        $filter = $this->getInput('filter');
-
         $api = 'https://www.instructables.com/api_proxy/search/collections/projects/documents/search';
-        //$sortBy = 'views:desc';
+        // $sortBy = 'views:desc';
         $sortBy = 'publishDate:desc';
-        //$filterBy = 'featureFlag:=true && category:=Circuits && channel: [Apple,Linux]';
+        // $filterBy = 'featureFlag:=true && category:=Circuits && channel: [Apple,Linux]';
         $filterBy = 'featureFlag:=true && category:=Circuits';
-        //$filterBy = 'featureFlag:=true && teachers:=Teachers';
-        //$filterBy = 'featureFlag:=true && category:=Craft';
+        // $filterBy = 'featureFlag:=true && teachers:=Teachers';
+        // $filterBy = 'featureFlag:=true && category:=Craft';
         $params = [
             'q'                 => '*',
             'query_by'          => 'title,stepBody,screenName',
@@ -260,7 +261,7 @@ class InstructablesBridge extends BridgeAbstract
         $url = $api . '?' . http_build_query($params);
         /* phpcs:ignore */
         $key = 'TUIxY0xkNjdHV09KaFV1dEVxYVRHNGs1QW1sbzlNVVZBaVZKV2VrODc0VT02ZWFYeyJleGNsdWRlX2ZpZWxkcyI6WyJvdXRfb2YiLCJzZWFyY2hfdGltZV9tcyIsInN0ZXBCb2R5Il0sInBlcl9wYWdlIjo2MH0=';
-        $json = getContents($url, ["x-typesense-api-key: $key"]);
+        $json = getContents($url, ["x-typesense-api-key: {$key}"]);
         $data = Json::decode($json, false);
 
         foreach ($data->hits as $hit) {

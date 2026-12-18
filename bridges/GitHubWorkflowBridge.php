@@ -5,8 +5,11 @@ declare(strict_types=1);
 class GithubWorkflowBridge extends BridgeAbstract
 {
     const NAME = 'GitHub Workflow';
+
     const URI = 'https://github.com/';
+
     const DESCRIPTION = 'Returns the status of the latest workflows for a GitHub repo.';
+
     const MAINTAINER = 'AMA147000';
 
     const PARAMETERS = [
@@ -32,7 +35,7 @@ class GithubWorkflowBridge extends BridgeAbstract
         ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->getInput('workflow') ? sprintf(
             'https://github.com/%s/%s/actions/workflows/%s/',
@@ -76,29 +79,20 @@ class GithubWorkflowBridge extends BridgeAbstract
 
             $status_class = $row->find('svg.octicon', 0);
             $aria_label = $status_class ? $status_class->getAttribute('aria-label') : false;
-            if (!$aria_label) {
+            if (! $aria_label) {
                 continue; // only triggered on non-final statuses anyways
             }
             $raw_status = trim($aria_label); // had to use that syntax instead of `->` because `aria-label` has a hyphen, which is apparently not valid in PHP
-            switch ($raw_status) {
-                case 'completed successfully:':
-                    $status = 'succeeded';
-                    break;
-                case 'skipped:':
-                    $status = 'skipped';
-                    break;
-                case 'failed:':
-                    $status = 'failed';
-                    break;
-                case 'cancelled:': // I have no idea why GitHub uses the british spelling, but sure
-                    $status = 'canceled';
-                    break;
-                default:
-                    $status = '';
-                    break;
-            }
+            $status = match ($raw_status) {
+                'completed successfully:' => 'succeeded',
+                'skipped:' => 'skipped',
+                'failed:' => 'failed',
+                // I have no idea why GitHub uses the british spelling, but sure
+                'cancelled:' => 'canceled',
+                default => '',
+            };
             // Filter out non-final statuses like 'importing' or 'starting'
-            if (!$status) {
+            if (! $status) {
                 continue;
             }
 
@@ -112,7 +106,7 @@ class GithubWorkflowBridge extends BridgeAbstract
             foreach ($content_dom->find('a') as $link) {
                 $href = $link->href;
 
-                if (strpos($href, '/') === 0 && strpos($href, '//') !== 0) {
+                if (str_starts_with($href, '/') && ! str_starts_with($href, '//')) {
                     $link->href = 'https://github.com' . $href;
                 }
             }
@@ -139,7 +133,7 @@ class GithubWorkflowBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('user') && $this->getInput('repo')) {
             if ($this->getInput('workflow')) {
@@ -159,7 +153,7 @@ class GithubWorkflowBridge extends BridgeAbstract
         return self::NAME;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('user') && $this->getInput('repo')) {
             if ($this->getInput('workflow')) {
@@ -179,7 +173,7 @@ class GithubWorkflowBridge extends BridgeAbstract
         return self::URI;
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://github.githubassets.com/favicons/favicon.svg';
     }

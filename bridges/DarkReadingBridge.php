@@ -3,11 +3,14 @@
 class DarkReadingBridge extends FeedExpander
 {
     const MAINTAINER = 'ORelio';
+
     const NAME = 'Dark Reading';
+
     const URI = 'https://www.darkreading.com/';
+
     const DESCRIPTION = 'Returns the newest articles from Dark Reading';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'feed' => [
             'name' => 'Feed (NOT IN USE)',
             'type' => 'list',
@@ -34,23 +37,23 @@ class DarkReadingBridge extends FeedExpander
                 'Advanced Threats' => '662_Advanced%20Threats',
                 'Insider Threats' => '663_Insider%20Threats',
                 'Vulnerability Management' => '664_Vulnerability%20Management',
-            ]
+            ],
         ],
         'limit' => self::LIMIT,
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $feed_url = 'https://www.darkreading.com/rss.xml';
         $limit = $this->getInput('limit') ?? 10;
         $this->collectExpandableDatas($feed_url, $limit);
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $article = getSimpleHTMLDOMCached($item['uri']);
         $item['content'] = $this->extractArticleContent($article);
-        $item['enclosures'] = []; //remove author profile picture
+        $item['enclosures'] = []; // remove author profile picture
         $image = $article->find('meta[property="og:image"]', 0);
         if (is_object($image)) {
             $image = $image->content;
@@ -59,16 +62,16 @@ class DarkReadingBridge extends FeedExpander
         return $item;
     }
 
-    private function extractArticleContent($article)
+    private function extractArticleContent(\simple_html_dom $article)
     {
         $content = $article->find('div.ContentModule-Wrapper', 0)->innertext;
 
         foreach (
             [
-            '<div class="divsplitter',
-            '<div style="float: left; margin-right: 2px;',
-            '<div class="more-insights',
-            '<div id="more-insights',
+                '<div class="divsplitter',
+                '<div style="float: left; margin-right: 2px;',
+                '<div class="more-insights',
+                '<div id="more-insights',
             ] as $div_start
         ) {
             $content = stripRecursiveHTMLSection($content, 'div', $div_start);

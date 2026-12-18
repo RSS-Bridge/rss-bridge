@@ -5,16 +5,19 @@ declare(strict_types=1);
 final class PokemonNewsBridge extends BridgeAbstract
 {
     const NAME = 'Pokemon.com news';
+
     const URI = 'https://www.pokemon.com/us/pokemon-news';
+
     const DESCRIPTION = 'Fetches the latest news from pokemon.com';
+
     const MAINTAINER = 'dvikan';
 
-    public function collectData()
+    public function collectData(): void
     {
         // todo: parse json api instead: https://www.pokemon.com/api/1/us/news/get-news.json
         $url = 'https://www.pokemon.com/us/pokemon-news';
         $dom = getSimpleHTMLDOM($url);
-        $haystack = (string)$dom;
+        $haystack = (string) $dom;
         if (str_contains($haystack, 'Request unsuccessful. Incapsula incident')) {
             throw new \Exception('Blocked by anti-bot');
         }
@@ -29,7 +32,7 @@ final class PokemonNewsBridge extends BridgeAbstract
             $path = $item->find('a', 0)->href;
             $imagePath = $item->find('img', 0)->src;
             $tags = explode('&', $tagsString);
-            $tags = array_map('trim', $tags);
+            $tags = array_map(trim(...), $tags);
 
             $this->items[] = [
                 'title' => $title,

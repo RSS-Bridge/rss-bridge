@@ -1,18 +1,23 @@
 <?php
 
+declare(strict_types=1);
+
 class JohannesBlickBridge extends BridgeAbstract
 {
-    const NAME        = 'Johannes Blick';
-    const URI         = 'https://www.st-johannes-baptist.de/index.php/medien-und-downloads/archiv-johannesblick';
-    const DESCRIPTION = 'RSS feed for Johannes Blick';
-    const MAINTAINER  = 'jummo4@yahoo.de';
+    const NAME = 'Johannes Blick';
 
-    public function collectData()
+    const URI = 'https://www.st-johannes-baptist.de/index.php/medien-und-downloads/archiv-johannesblick';
+
+    const DESCRIPTION = 'RSS feed for Johannes Blick';
+
+    const MAINTAINER = 'jummo4@yahoo.de';
+
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
 
         $html = defaultLinkTo($html, self::URI);
-        foreach ($html->find('ul[class=easyfolderlisting] > li > a') as $index => $a) {
+        foreach ($html->find('ul[class=easyfolderlisting] > li > a') as $a) {
             $item = []; // Create an empty item
             $articlePath = $a->href;
             $item['title'] = $a->innertext;

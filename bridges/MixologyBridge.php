@@ -3,12 +3,15 @@
 class MixologyBridge extends BridgeAbstract
 {
     const MAINTAINER = 'swofl';
+
     const NAME = 'Mixology';
+
     const URI = 'https://mixology.eu';
+
     const CACHE_TIMEOUT = 6 * 60 * 60; // 6h
     const DESCRIPTION = 'Get latest blog posts from Mixology';
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
 
@@ -29,7 +32,7 @@ class MixologyBridge extends BridgeAbstract
         }
     }
 
-    protected function parseTeaser($teaser)
+    protected function parseTeaser($teaser): array
     {
         $result = [];
 
@@ -51,17 +54,20 @@ class MixologyBridge extends BridgeAbstract
         return $result;
     }
 
-    protected function parseItem(array $item)
+    /**
+     * @param array<string, mixed> $item
+     */
+    protected function parseItem(array $item): array
     {
         $article = getSimpleHTMLDOMCached($item['uri']);
 
         $authorLink = $article->find('.beitrag-author a', 0);
-        if (!empty($authorLink)) {
+        if (! empty($authorLink)) {
             $item['author'] = $authorLink->plaintext;
         }
 
         $timeElement = $article->find('.beitrag-date time', 0);
-        if (!empty($timeElement)) {
+        if (! empty($timeElement)) {
             $item['timestamp'] = strtotime($timeElement->datetime);
         }
 

@@ -3,22 +3,24 @@
 class ScoopItBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Pitchoule';
+
     const NAME = 'ScoopIt';
+
     const URI = 'https://www.scoop.it/';
+
     const CACHE_TIMEOUT = 21600; // 6h
     const DESCRIPTION = 'Returns most recent results from ScoopIt.';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'u' => [
             'name' => 'keyword',
             'exampleValue' => 'docker',
-            'required' => true
-        ]
+            'required' => true,
+        ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
-        $this->request = $this->getInput('u');
         $link = self::URI . 'search?q=' . urlencode($this->getInput('u'));
 
         $html = getSimpleHTMLDOM($link);

@@ -3,11 +3,14 @@
 class HanimeBridge extends BridgeAbstract
 {
     const NAME = 'Hanime';
+
     const URI = 'https://hanime.tv';
+
     const DESCRIPTION = 'Return recent Hanime.tv hentai video uploads';
+
     const MAINTAINER = 'Miicat_47';
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM('https://hanime.tv/')->find('.htv-carousel__scrolls', 0);
         $html = defaultLinkTo($html, $this->getURI());

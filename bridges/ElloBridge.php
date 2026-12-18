@@ -3,9 +3,12 @@
 class ElloBridge extends BridgeAbstract
 {
     const MAINTAINER = 'teromene';
+
     const NAME = 'Ello';
+
     const URI = 'https://ello.co/';
-    const CACHE_TIMEOUT = 4800; //2hours
+
+    const CACHE_TIMEOUT = 4800; // 2hours
     const DESCRIPTION = 'Returns the newest posts for Ello';
 
     const PARAMETERS = [
@@ -14,26 +17,26 @@ class ElloBridge extends BridgeAbstract
                 'name' => 'Username',
                 'required' => true,
                 'exampleValue' => 'zteph',
-                'title' => 'Username'
-            ]
+                'title' => 'Username',
+            ],
         ],
         'Search' => [
             's' => [
                 'name' => 'Search',
                 'required' => true,
                 'exampleValue' => 'bird',
-                'title' => 'Search'
-            ]
-        ]
+                'title' => 'Search',
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $header = [
-            'Authorization: Bearer ' . $this->getAPIKey()
+            'Authorization: Bearer ' . $this->getAPIKey(),
         ];
 
-        if (!empty($this->getInput('u'))) {
+        if (! empty($this->getInput('u'))) {
             $postData = getContents(self::URI . 'api/v2/users/~' . urlencode($this->getInput('u')) . '/posts', $header);
         } else {
             $postData = getContents(self::URI . 'api/v2/posts?terms=' . urlencode($this->getInput('s')), $header);
@@ -52,7 +55,7 @@ class ElloBridge extends BridgeAbstract
             $content = $post->body;
 
             $this->items[] = $item;
-            $count += 1;
+            ++$count;
         }
     }
 
@@ -67,7 +70,7 @@ class ElloBridge extends BridgeAbstract
         return '';
     }
 
-    private function getPostContent($path)
+    private function getPostContent($path): string
     {
         $content = '';
         foreach ($path as $summaryElement) {
@@ -85,7 +88,7 @@ class ElloBridge extends BridgeAbstract
         return $content;
     }
 
-    private function getEnclosures($post, $postData)
+    private function getEnclosures($post, $postData): array
     {
         $assets = [];
         foreach ($post->links->assets as $asset) {
@@ -107,6 +110,7 @@ class ElloBridge extends BridgeAbstract
                 return $user->username;
             }
         }
+        return null;
     }
 
     private function getAPIKey()
@@ -114,7 +118,7 @@ class ElloBridge extends BridgeAbstract
         $cacheKey = 'ElloBridge_key';
         $apiKey = $this->cache->get($cacheKey);
 
-        if (!$apiKey) {
+        if (! $apiKey) {
             $keyInfo = getContents(self::URI . 'api/webapp-token');
             $apiKey = json_decode($keyInfo)->token->access_token;
             $ttl = 60 * 60 * 20;
@@ -126,7 +130,7 @@ class ElloBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('u'))) {
+        if ($this->getInput('u') !== null) {
             return $this->getInput('u') . ' - Ello';
         }
 

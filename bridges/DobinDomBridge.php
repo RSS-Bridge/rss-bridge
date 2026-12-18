@@ -3,8 +3,11 @@
 class DobinDomBridge extends BridgeAbstract
 {
     const NAME = 'DobinDom (ДобинДом)';
+
     const URI = 'https://dobindom.ru';
+
     const DESCRIPTION = 'Broadcast recordings from DobinDom (ДобинДом), a Russian online platform for live-streamed psychology classes. Requires a subscriber account.';
+
     const MAINTAINER = 'anlar';
 
     const API_BASE = 'https://dobindom.ru/dobindom/backend';
@@ -22,7 +25,7 @@ class DobinDomBridge extends BridgeAbstract
         ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $token = $this->getToken();
         try {
@@ -68,7 +71,7 @@ class DobinDomBridge extends BridgeAbstract
                     $content .= '</ul>';
                 }
 
-                if (!empty($video['has_broadcast_text']) && isset($video['schedule_id'])) {
+                if (! empty($video['has_broadcast_text']) && isset($video['schedule_id'])) {
                     $text = $this->fetchBroadcastText($token, $video['schedule_id']);
                     if ($text) {
                         $content .= '<hr>';
@@ -89,7 +92,7 @@ class DobinDomBridge extends BridgeAbstract
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         // default location favicon.ico is broken
         return self::URI . '/favicon.svg';
@@ -99,7 +102,7 @@ class DobinDomBridge extends BridgeAbstract
     {
         $cacheKey = 'token_' . hash('sha256', $this->getInput('login'));
 
-        if (!$forceRefresh) {
+        if (! $forceRefresh) {
             $token = $this->loadCacheValue($cacheKey);
             if ($token) {
                 return $token;
@@ -146,13 +149,18 @@ class DobinDomBridge extends BridgeAbstract
 
     private function fetchBroadcastText(string $token, int $scheduleId): ?string
     {
-        $url = self::API_BASE . '/kinescope/cabinet-text/' . $scheduleId . '/state/?' . http_build_query(['format' => 'json']);
+        $url = self::API_BASE . '/kinescope/cabinet-text/' . $scheduleId . '/state/?' . http_build_query([
+            'format' => 'json',
+        ]);
         $response = getContents($url, $this->authHeaders($token));
         $data = Json::decode($response);
 
         return $data['content'] ?? null;
     }
 
+    /**
+     * @return array<int, string>
+     */
     private function authHeaders(string $token): array
     {
         return [

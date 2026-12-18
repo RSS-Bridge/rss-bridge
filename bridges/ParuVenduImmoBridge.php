@@ -3,37 +3,40 @@
 class ParuVenduImmoBridge extends BridgeAbstract
 {
     const MAINTAINER = 'polo2ro';
+
     const NAME = 'Paru Vendu Immobilier';
+
     const URI = 'https://www.paruvendu.fr';
+
     const CACHE_TIMEOUT = 10800; // 3h
     const DESCRIPTION = 'Returns the ads from the first page of search result.';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'minarea' => [
             'name' => 'Minimal surface m²',
-            'type' => 'number'
+            'type' => 'number',
         ],
         'maxprice' => [
             'name' => 'Max price',
-            'type' => 'number'
+            'type' => 'number',
         ],
         'pa' => [
             'name' => 'Country code',
-            'exampleValue' => 'FR'
+            'exampleValue' => 'FR',
         ],
         'lo' => [
-            'name' => 'department numbers or postal codes, comma-separated'
-        ]
+            'name' => 'department numbers or postal codes, comma-separated',
+        ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
 
         $elements = $html->find('#bloc_liste > div.ergov3-annonce a');
 
         foreach ($elements as $element) {
-            if (!$element->title) {
+            if (! $element->title) {
                 continue;
             }
 
@@ -68,7 +71,7 @@ class ParuVenduImmoBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $appartment = '&tbApp=1&tbDup=1&tbChb=1&tbLof=1&tbAtl=1&tbPla=1';
         $maison = '&tbMai=1&tbVil=1&tbCha=1&tbPro=1&tbHot=1&tbMou=1&tbFer=1';
@@ -97,14 +100,14 @@ class ParuVenduImmoBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('minarea'))) {
+        if ($this->getInput('minarea') !== null) {
             $request = '';
             $minarea = $this->getInput('minarea');
-            if (!empty($minarea)) {
+            if (! empty($minarea)) {
                 $request .= ' ' . $minarea . ' m2';
             }
             $location = $this->getInput('lo');
-            if (!empty($location)) {
+            if (! empty($location)) {
                 $request .= ' In: ' . $location;
             }
             return 'Paru Vendu Immobilier' . $request;

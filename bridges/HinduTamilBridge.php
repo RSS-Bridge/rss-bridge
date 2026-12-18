@@ -3,10 +3,15 @@
 class HinduTamilBridge extends FeedExpander
 {
     const NAME = 'HinduTamil';
+
     const URI = 'https://www.hindutamil.in';
+
     const FEED_BASE_URL = 'https://feeds.feedburner.com/Hindu_Tamil_';
+
     const DESCRIPTION = 'Retrieve full articles from hindutamil.in feeds';
+
     const MAINTAINER = 'tillcash';
+
     const PARAMETERS = [
         [
             'topic' => [
@@ -46,13 +51,13 @@ class HinduTamilBridge extends FeedExpander
         ],
     ];
 
-    public function getName()
+    public function getName(): string
     {
         $topic = $this->getKey('topic');
         return self::NAME . ($topic ? ' - ' . $topic : '');
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $limit = min(100, $this->getInput('limit'));
         $url = self::FEED_BASE_URL . $this->getInput('topic');
@@ -83,13 +88,13 @@ class HinduTamilBridge extends FeedExpander
         return $content->innertext;
     }
 
-    private function getTimestamp($dom): ?string
+    private function getTimestamp(\simple_html_dom $dom): ?string
     {
         $date = $dom->find('meta[property="article:published_time"]', 0);
         return $date ? $date->getAttribute('content') : null;
     }
 
-    private function getImage($dom): string
+    private function getImage(\simple_html_dom $dom): string
     {
         $image = $dom->find('meta[property="og:image"]', 0);
         return $image ? sprintf('<p><img src="%s"></p>', $image->getAttribute('content')) : '';

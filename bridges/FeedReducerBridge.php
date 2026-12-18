@@ -3,25 +3,30 @@
 class FeedReducerBridge extends FeedExpander
 {
     const MAINTAINER = 'mdemoss';
+
     const NAME = 'Feed Reducer';
+
     const URI = 'http://github.com/RSS-Bridge/rss-bridge/';
+
     const DESCRIPTION = 'Choose a percentage of a feed you want to see.';
-    const PARAMETERS = [ [
+
+    const PARAMETERS = [[
         'url' => [
             'name' => 'Feed URI',
             'exampleValue' => 'https://lorem-rss.herokuapp.com/feed?length=42',
-            'required' => true
+            'required' => true,
         ],
         'percentage' => [
             'name' => 'percentage',
             'type' => 'number',
             'exampleValue' => 50,
-            'required' => true
-        ]
+            'required' => true,
+        ],
     ]];
+
     const CACHE_TIMEOUT = 3600;
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->getInput('url');
         if (preg_match('#^http(s?)://#i', $url)) {
@@ -31,10 +36,10 @@ class FeedReducerBridge extends FeedExpander
         }
     }
 
-    public function getItems()
+    public function getItems(): array
     {
         $filteredItems = [];
-        $intPercentage = (int)preg_replace('/[^0-9]/', '', $this->getInput('percentage'));
+        $intPercentage = (int) preg_replace('/[^0-9]/', '', $this->getInput('percentage'));
 
         foreach ($this->items as $item) {
             // The URL is included in the hash:
@@ -57,7 +62,7 @@ class FeedReducerBridge extends FeedExpander
         return $filteredItems;
     }
 
-    public function getName()
+    public function getName(): string
     {
         $trimmedPercentage = preg_replace('/[^0-9]/', '', $this->getInput('percentage') ?? '');
         return parent::getName() . ' [' . $trimmedPercentage . '%]';

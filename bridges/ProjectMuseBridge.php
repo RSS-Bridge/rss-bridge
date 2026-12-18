@@ -4,10 +4,14 @@ declare(strict_types=1);
 
 class ProjectMuseBridge extends BridgeAbstract
 {
-    const NAME          = 'Project Muse';
-    const URI           = 'https://muse.jhu.edu';
-    const DESCRIPTION   = 'Returns the latest articles from a selected journal';
-    const MAINTAINER    = 'tillcash';
+    const NAME = 'Project Muse';
+
+    const URI = 'https://muse.jhu.edu';
+
+    const DESCRIPTION = 'Returns the latest articles from a selected journal';
+
+    const MAINTAINER = 'tillcash';
+
     const CACHE_TIMEOUT = 43200; // 12 hours
 
     const PARAMETERS = [
@@ -17,12 +21,12 @@ class ProjectMuseBridge extends BridgeAbstract
                 'type' => 'list',
                 'values' => [
                     'Technology and Culture' => '194',
-                ]
-            ]
-        ]
+                ],
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $journalId = $this->getInput('journal');
         $url = self::URI . '/journal/' . $journalId;
@@ -33,7 +37,7 @@ class ProjectMuseBridge extends BridgeAbstract
 
         foreach ($latestVolumeGroup->find('.volume') as $issue) {
             $issueLink = $issue->find('a', 0);
-            if (!$issueLink) {
+            if (! $issueLink) {
                 continue;
             }
 
@@ -44,7 +48,7 @@ class ProjectMuseBridge extends BridgeAbstract
 
             foreach ($issueHtml->find('#articles_list_wrap .card_text') as $article) {
                 $titleLink = $article->find('.title h3 a', 0);
-                if (!$titleLink) {
+                if (! $titleLink) {
                     continue;
                 }
 
@@ -57,7 +61,7 @@ class ProjectMuseBridge extends BridgeAbstract
                 $item['uid'] = $item['uri'];
 
                 $author = $article->find('.author span', 0);
-                if ($author && !empty(trim($author->plaintext))) {
+                if ($author && ! empty(trim($author->plaintext))) {
                     $item['author'] = trim($author->plaintext);
                 }
 

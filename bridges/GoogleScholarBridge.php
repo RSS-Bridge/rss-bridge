@@ -3,9 +3,13 @@
 class GoogleScholarBridge extends BridgeAbstract
 {
     const NAME = 'Google Scholar';
+
     const URI = 'https://scholar.google.com/';
+
     const DESCRIPTION = 'Search for publications or follow authors on Google Scholar.';
+
     const MAINTAINER = 'nicholasmccarthy';
+
     const CACHE_TIMEOUT = 86400; // 24h
 
     const PARAMETERS = [
@@ -13,15 +17,15 @@ class GoogleScholarBridge extends BridgeAbstract
             'userId' => [
                 'name' => 'User ID',
                 'exampleValue' => 'qc6CJjYAAAAJ',
-                'required' => true
-            ]
+                'required' => true,
+            ],
         ],
         'query' => [
             'q' => [
                 'name' => 'Search Query',
                 'title' => 'Search Query',
                 'required' => true,
-                'exampleValue' => 'machine learning'
+                'exampleValue' => 'machine learning',
             ],
             'cites' => [
                 'name' => 'Cites',
@@ -30,35 +34,35 @@ class GoogleScholarBridge extends BridgeAbstract
                 'exampleValue' => '1275980731835430123',
                 'title' => 'Parameter defines unique ID for an article to trigger Cited By searches. Usage of cites
                 will bring up a list of citing documents in Google Scholar. Example value: cites=1275980731835430123.
-                Usage of cites and q parameters triggers search within citing articles.'
+                Usage of cites and q parameters triggers search within citing articles.',
             ],
             'language' => [
                 'name' => 'Language',
                 'required' => false,
                 'default' => '',
                 'exampleValue' => 'en',
-                'title' => 'Parameter defines the language to use for the Google Scholar search. '
+                'title' => 'Parameter defines the language to use for the Google Scholar search. ',
             ],
             'minCitations' => [
                 'name' => 'Minimum Citations',
                 'required' => false,
                 'type' => 'number',
                 'default' => '0',
-                'title' => 'Parameter defines the minimum number of citations in order for the results to be included.'
+                'title' => 'Parameter defines the minimum number of citations in order for the results to be included.',
             ],
             'sinceYear' => [
                 'name' => 'Since Year',
                 'required' => false,
                 'type' => 'number',
                 'default' => '0',
-                'title' => 'Parameter defines the year from which you want the results to be included.'
+                'title' => 'Parameter defines the year from which you want the results to be included.',
             ],
             'untilYear' => [
                 'name' => 'Until Year',
                 'required' => false,
                 'type' => 'number',
                 'default' => '0',
-                'title' => 'Parameter defines the year until which you want the results to be included.'
+                'title' => 'Parameter defines the year until which you want the results to be included.',
             ],
             'sortBy' => [
                 'name' => 'Sort By Date',
@@ -92,18 +96,17 @@ class GoogleScholarBridge extends BridgeAbstract
                 'type' => 'number',
                 'default' => 10,
                 'exampleValue' => 10,
-                'title' => 'Number of results to return'
-            ]
+                'title' => 'Number of results to return',
+            ],
         ],
     ];
 
-
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://scholar.google.com/favicon.ico';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         switch ($this->queriedContext) {
             case 'user':
@@ -143,7 +146,7 @@ class GoogleScholarBridge extends BridgeAbstract
                         }
                     }
 
-                    $content = $content . $articleAbstract;
+                    $content .= $articleAbstract;
 
                     $item = [];
 
@@ -166,7 +169,7 @@ class GoogleScholarBridge extends BridgeAbstract
                 $language = $this->getInput('language');
                 $sinceYear = $this->getInput('sinceYear');
                 $untilYear = $this->getInput('untilYear');
-                $minCitations = (int)$this->getInput('minCitations');
+                $minCitations = (int) $this->getInput('minCitations');
                 $includeCitations = $this->getInput('includeCitations');
                 $includePatents = $this->getInput('includePatents');
                 $reviewArticles = $this->getInput('reviewArticles');
@@ -194,7 +197,7 @@ class GoogleScholarBridge extends BridgeAbstract
                     $articleTitle = $articleTitleElement->plaintext;
 
                     // Break the loop if 'Check for Updates' is found in the article title
-                    if (strpos($articleTitle, 'Check for updates') !== false) {
+                    if (str_contains($articleTitle, 'Check for updates')) {
                         break;
                     }
 
@@ -214,7 +217,7 @@ class GoogleScholarBridge extends BridgeAbstract
                         'uri' => $articleUrl,
                         'timestamp' => strtotime($articleDate),
                         'author' => $articleAuthor,
-                        'content' => $articleAbstract
+                        'content' => $articleAbstract,
                     ];
 
                     switch ($this->queriedContext) {
@@ -226,10 +229,10 @@ class GoogleScholarBridge extends BridgeAbstract
                             if ($bottomRowElement) {
                                 $anchorTags = $bottomRowElement->find('a');
                                 foreach ($anchorTags as $anchorTag) {
-                                    if (strpos($anchorTag->plaintext, 'Cited') !== false) {
+                                    if (str_contains($anchorTag->plaintext, 'Cited')) {
                                         $parts = explode('Cited by ', $anchorTag->plaintext);
                                         if (isset($parts[1])) {
-                                            $citedBy = (int)$parts[1];
+                                            $citedBy = (int) $parts[1];
                                         }
                                         break;
                                     }

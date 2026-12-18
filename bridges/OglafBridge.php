@@ -3,9 +3,13 @@
 class OglafBridge extends FeedExpander
 {
     const NAME = 'Oglaf';
+
     const URI = 'https://www.oglaf.com/';
+
     const DESCRIPTION = 'Fetch the entire comic image';
+
     const MAINTAINER = 'tillcash';
+
     const PARAMETERS = [
         [
             'limit' => [
@@ -13,11 +17,11 @@ class OglafBridge extends FeedExpander
                 'type' => 'number',
                 'defaultValue' => 10,
                 'required' => true,
-            ]
-        ]
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = self::URI . 'feeds/rss/';
         $limit = min(20, $this->getInput('limit'));

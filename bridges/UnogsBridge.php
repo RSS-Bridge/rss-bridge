@@ -3,9 +3,12 @@
 class UnogsBridge extends BridgeAbstract
 {
     const MAINTAINER = 'csisoap';
+
     const NAME = 'uNoGS';
+
     const URI = 'https://unogs.com';
-    const DESCRIPTION = 'Return what\'s new or removal on Netflix';
+
+    const DESCRIPTION = "Return what's new or removal on Netflix";
 
     const PARAMETERS = [
         'global' => [
@@ -14,9 +17,9 @@ class UnogsBridge extends BridgeAbstract
                 'type' => 'list',
                 'title' => 'Choose whether you want latest movies or removal on Netflix',
                 'values' => [
-                    'What\'s New' => 'new last 7 days',
-                    'Expiring' => 'expiring'
-                ]
+                    "What's New" => 'new last 7 days',
+                    'Expiring' => 'expiring',
+                ],
             ],
             'limit' => self::LIMIT,
         ],
@@ -64,13 +67,13 @@ class UnogsBridge extends BridgeAbstract
                     'Turkey' => 432,
                     'Ukraine' => 436,
                     'United Kingdom' => 46,
-                    'United States' => 78
-                ]
-            ]
-        ]
+                    'United States' => 78,
+                ],
+            ],
+        ],
     ];
 
-    public function getName()
+    public function getName(): string
     {
         $feedName = '';
         if ($this->queriedContext == 'Global') {
@@ -81,14 +84,17 @@ class UnogsBridge extends BridgeAbstract
         if ($this->getInput('feed') == 'expiring') {
             $feedName .= 'Expiring title';
         } elseif ($this->getInput('feed') == 'new last 7 days') {
-            $feedName .= 'What\'s New';
+            $feedName .= "What's New";
         } else {
             $feedName = self::NAME;
         }
         return $feedName;
     }
 
-    private function getJSON($url)
+    /**
+     * @return array<string, mixed>
+     */
+    private function getJSON(string $url): mixed
     {
         $header = [
             'Referer: https://unogs.com/',
@@ -103,19 +109,19 @@ class UnogsBridge extends BridgeAbstract
     {
         $url = self::URI . '/api/title/bgimages?netflixid=' . $nfid;
         $json = $this->getJSON($url);
-        $image_wrapper = '';
         if (isset($json['bo1280x448'])) {
             $image_wrapper = 'bo1280x448';
         } else {
             $image_wrapper = 'bo665x375';
         }
-        end($json[$image_wrapper]);
-        $position = key($json[$image_wrapper]);
-        $image_link = $json[$image_wrapper][$position]['url'];
-        return $image_link;
+        $position = array_key_last($json[$image_wrapper]);
+        return $json[$image_wrapper][$position]['url'];
     }
 
-    private function handleData($data)
+    /**
+     * @param array<string, mixed> $data
+     */
+    private function handleData(array $data): void
     {
         $item = [];
         $item['title'] = $data['title'] . ' - ' . $data['year'];
@@ -133,23 +139,20 @@ class UnogsBridge extends BridgeAbstract
 
         $item['content'] = <<<EOD
 <img src={$image_url}>
-$expired_warning
-<p>$netflix_synopsis</p>
-<p>Details: <a href={$unogs_url}>$unogs_url</a></p>
+{$expired_warning}
+<p>{$netflix_synopsis}</p>
+<p>Details: <a href={$unogs_url}>{$unogs_url}</a></p>
 EOD;
         $this->items[] = $item;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $feed = $this->getInput('feed');
-        $is_global = false;
         $country_code = '';
 
-        switch ($this->queriedContext) {
-            case 'Country':
-                $country_code = $this->getInput('country_code');
-                break;
+        if ($this->queriedContext == 'Country') {
+            $country_code = $this->getInput('country_code');
         }
 
         $limit = $this->getInput('limit') ?? 30;

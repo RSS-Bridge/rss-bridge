@@ -3,12 +3,15 @@
 class SuperSmashBlogBridge extends BridgeAbstract
 {
     const MAINTAINER = 'corenting';
+
     const NAME = 'Super Smash Blog';
+
     const URI = 'https://www.smashbros.com/en_US/blog/index.html';
+
     const CACHE_TIMEOUT = 7200; // 2h
     const DESCRIPTION = 'Latest articles from the Super Smash Blog blog';
 
-    public function collectData()
+    public function collectData(): void
     {
         $dlUrl = 'https://www.smashbros.com/data/bs/en_US/json/en_US.json';
 
@@ -18,14 +21,14 @@ class SuperSmashBlogBridge extends BridgeAbstract
         foreach ($json as $article) {
             // Build content
             $picture = $article['acf']['image1']['url'];
-            if (strlen($picture) != 0) {
+            if (strlen($picture) !== 0) {
                 $picture = str_get_html('<img src="https://www.smashbros.com/' . substr($picture, 8) . '"/>');
             } else {
                 $picture = '';
             }
 
             $video = $article['acf']['link_url'];
-            if (strlen($video) != 0) {
+            if (strlen($video) !== 0) {
                 $video = str_get_html('<a href="' . $video . '">Youtube video</a>');
             } else {
                 $video = '';

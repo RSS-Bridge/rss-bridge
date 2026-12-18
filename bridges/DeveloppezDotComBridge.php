@@ -3,14 +3,21 @@
 class DeveloppezDotComBridge extends FeedExpander
 {
     const MAINTAINER = 'Binnette';
+
     const NAME = 'Developpez.com Actus (FR)';
+
     const URI = 'https://www.developpez.com/';
+
     const DOMAIN = '.developpez.com/';
+
     const RSS_URL = 'index/rss';
+
     const CACHE_TIMEOUT = 1800; // 30min
     const DESCRIPTION = 'Returns complete posts from developpez.com';
+
     // Encodings used by Developpez.com in their articles body
     const ENCONDINGS = ['Windows-1252', 'UTF-8'];
+
     const PARAMETERS = [
         [
             'limit' => [
@@ -157,16 +164,16 @@ class DeveloppezDotComBridge extends FeedExpander
                     'word' => 'word',
                     'xhtml' => 'xhtml',
                     'xml' => 'xml',
-                    'zend-framework' => 'zend-framework'
+                    'zend-framework' => 'zend-framework',
                 ],
-            ]
-        ]
+            ],
+        ],
     ];
 
     /**
      * Grabs the RSS item from Developpez.com
      */
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->getRssUrl();
         $this->collectExpandableDatas($url, 20);
@@ -176,7 +183,7 @@ class DeveloppezDotComBridge extends FeedExpander
      * Parse the content of every RSS item. And will try to get the full article
      * pointed by the item URL intead of the default abstract.
      */
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): ?array
     {
         if (count($this->items) >= $this->getInput('limit')) {
             return null;
@@ -191,7 +198,7 @@ class DeveloppezDotComBridge extends FeedExpander
 
         // Here we call our custom parser
         $fullText = $this->extractFullText($articleHTMLContent);
-        if (!is_null($fullText)) {
+        if ($fullText !== null) {
             // if we manage to parse the page behind the url of the RSS item
             // then we set it as the new content. Otherwise we keep the default
             // content to avoid RSS Bridge to return an empty item
@@ -200,13 +207,13 @@ class DeveloppezDotComBridge extends FeedExpander
 
         // Now we will attach video url in item
         $videosUrl = $this->getAllVideoUrl($articleHTMLContent);
-        if (!empty($videosUrl)) {
+        if ($videosUrl !== []) {
             $item['enclosures'] = array_merge($item['enclosures'], $videosUrl);
         }
 
         // Now we can look for the blog writer/creator
         $author = $articleHTMLContent->find('[itemprop="creator"]', 0);
-        if (!empty($author)) {
+        if (! empty($author)) {
             $item['author'] = $author->outertext;
         }
 
@@ -216,10 +223,10 @@ class DeveloppezDotComBridge extends FeedExpander
     /**
      * Return the RSS url for selected domain
      */
-    private function getRssUrl()
+    private function getRssUrl(): string
     {
         $domain = $this->getInput('domain');
-        if (!empty($domain)) {
+        if (! empty($domain)) {
             return 'https://' . $domain . self::DOMAIN . self::RSS_URL;
         }
 
@@ -229,7 +236,7 @@ class DeveloppezDotComBridge extends FeedExpander
     /**
      * Replace '~?' by a proper coma ','
      */
-    private function fixComaInTitle($txt)
+    private function fixComaInTitle($txt): string
     {
         return str_replace('~?', ',', $txt);
     }
@@ -239,14 +246,14 @@ class DeveloppezDotComBridge extends FeedExpander
      * Since Developpez.com only provides a short abstract of the article, we
      * use the url to retrieve the complete article and return it as the content
      */
-    private function extractFullText($articleHTMLContent)
+    private function extractFullText(\simple_html_dom $articleHTMLContent): ?string
     {
         // All blog entry contains a div with the class 'content'. This div
         // contains the complete blog article. But the RSS can also return
         // announcement and not a blog article. So the next if, should take
         // care of the "non blog" entry
         $divArticleEntry = $articleHTMLContent->find('div.content', 0);
-        if (is_null($divArticleEntry)) {
+        if ($divArticleEntry === null) {
             // Didn't find the div with class content. It is probably not a blog
             // entry. It is probably just an announcement for an ebook, a PDF,
             // etc. So we can use the default RSS item content.
@@ -282,17 +289,14 @@ class DeveloppezDotComBridge extends FeedExpander
         return $fullText;
     }
 
-    /**
-     *
-     */
     private function decodeParagraph($p)
     {
         // First we check if this paragraph is a video
         $videoUrl = $this->getVideoUrl($p);
-        if (!empty($videoUrl)) {
+        if (! empty($videoUrl)) {
             // If this is a video, we just return a link to the video
             // &#128250; => 🎞️
-            return  '<p>
+            return '<p>
 						<b>&#128250; <a href="' . $videoUrl . '">Voir la vidéo</a></b>
 					</p>';
         }
@@ -316,20 +320,19 @@ class DeveloppezDotComBridge extends FeedExpander
 
         // We should not trim the strings to avoid the <a> to be glued to the
         // text like: the software<a href="...">started</a>to...
-        if (!empty($decodedTxt)) {
+        if (! empty($decodedTxt)) {
             // We manage to decode the text, so we take the decoded version
             return $this->formatParagraph($decodedTxt);
-        } else {
-            // Otherwise we take the non decoded version and hope it will
-            // be displayed not too ugly in the fulltext content
-            return $this->formatParagraph($pTxt);
         }
+        // Otherwise we take the non decoded version and hope it will
+        // be displayed not too ugly in the fulltext content
+        return $this->formatParagraph($pTxt);
     }
 
     /**
      * Return true in $txt is a HTML tag and not plain text
      */
-    private function isHtmlTagNotTxt($txt)
+    private function isHtmlTagNotTxt($txt): bool
     {
         if ($txt === '') {
             return false;
@@ -360,7 +363,7 @@ class DeveloppezDotComBridge extends FeedExpander
     /**
      * Retrieve all video url in the article
      */
-    private function getAllVideoUrl($item)
+    private function getAllVideoUrl(\simple_html_dom $item): array
     {
         // Array of video url
         $url = [];
@@ -384,7 +387,7 @@ class DeveloppezDotComBridge extends FeedExpander
      * Retrieve URL video. We have to check for the src of an iframe
      * Work for Youtube. Will have to test for other video platform
      */
-    private function getVideoUrl($p)
+    private function getVideoUrl($p): ?string
     {
         $divVideo = $p->find('div.video-container', 0);
         if (empty($divVideo)) {

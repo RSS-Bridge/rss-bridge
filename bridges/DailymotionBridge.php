@@ -3,8 +3,11 @@
 class DailymotionBridge extends BridgeAbstract
 {
     const MAINTAINER = 'mitsukarenai';
+
     const NAME = 'Dailymotion';
+
     const URI = 'https://www.dailymotion.com/';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Returns the 5 newest videos by username/playlist or search';
 
@@ -14,14 +17,14 @@ class DailymotionBridge extends BridgeAbstract
                 'name' => 'username',
                 'required' => true,
                 'exampleValue' => 'moviepilot',
-            ]
+            ],
         ],
         'By playlist id' => [
             'p' => [
                 'name' => 'playlist id',
                 'required' => true,
                 'exampleValue' => 'x6xyc6',
-            ]
+            ],
         ],
         'From search results' => [
             's' => [
@@ -33,27 +36,28 @@ class DailymotionBridge extends BridgeAbstract
                 'name' => 'Page',
                 'type' => 'number',
                 'defaultValue' => 1,
-            ]
-        ]
+            ],
+        ],
     ];
 
     private $feedName = '';
 
-    private $apiUrl = 'https://api.dailymotion.com';
-    private $apiFields = 'created_time,description,id,owner.screenname,tags,thumbnail_url,title,url';
+    private string $apiUrl = 'https://api.dailymotion.com';
 
-    public function getIcon()
+    private string $apiFields = 'created_time,description,id,owner.screenname,tags,thumbnail_url,title,url';
+
+    public function getIcon(): string
     {
         return 'https://static1.dmcdn.net/neon-user-ssr/prod/favicons/apple-icon-60x60.831b96ed0a8eca7f6539.png';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $apiJson = getContents($this->getApiUrl());
         $apiData = json_decode($apiJson, true);
 
         if ($this->queriedContext === 'By playlist id') {
-            $this->feedName = $this->getPlaylistTitle($this->getInput('p'));
+            $this->feedName = $this->getPlaylistTitle();
         }
 
         foreach ($apiData['list'] as $apiItem) {
@@ -111,7 +115,7 @@ class DailymotionBridge extends BridgeAbstract
             case 'From search results':
                 $uri .= 'search/' . urlencode($this->getInput('s'));
 
-                if (!is_null($this->getInput('pa'))) {
+                if ($this->getInput('pa') !== null) {
                     $pa = $this->getInput('pa');
 
                     if ($this->getInput('pa') < 1) {
@@ -127,27 +131,25 @@ class DailymotionBridge extends BridgeAbstract
         return $uri;
     }
 
-    private function getPlaylistTitle($id)
+    private function getPlaylistTitle()
     {
         $apiJson = getContents($this->apiUrl . '/playlist/' . $this->getInput('p'));
         $apiData = json_decode($apiJson, true);
         return $apiData['name'];
     }
 
-    private function getApiUrl()
+    private function getApiUrl(): ?string
     {
         switch ($this->queriedContext) {
             case 'By username':
                 return $this->apiUrl . '/user/' . $this->getInput('u')
                     . '/videos?fields=' . urlencode($this->apiFields) . '&availability=1&sort=recent&limit=5';
-                break;
             case 'By playlist id':
                 return $this->apiUrl . '/playlist/' . $this->getInput('p')
                     . '/videos?fields=' . urlencode($this->apiFields) . '&limit=5';
-                break;
             case 'From search results':
                 return $this->apiUrl . '/videos?search=' . $this->getInput('s') . '&fields=' . urlencode($this->apiFields) . '&limit=5';
-                break;
         }
+        return null;
     }
 }

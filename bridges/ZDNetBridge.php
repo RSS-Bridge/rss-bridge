@@ -3,12 +3,15 @@
 class ZDNetBridge extends FeedExpander
 {
     const MAINTAINER = 'ORelio';
+
     const NAME = 'ZDNet';
+
     const URI = 'https://www.zdnet.com/';
+
     const DESCRIPTION = 'Technology News, Analysis, Comments and Product Reviews for IT Professionals.';
 
-    //http://www.zdnet.com/zdnet.opml
-    const PARAMETERS = [ [
+    // http://www.zdnet.com/zdnet.opml
+    const PARAMETERS = [[
         'feed' => [
             'name' => 'Feed',
             'type' => 'list',
@@ -22,7 +25,7 @@ class ZDNetBridge extends FeedExpander
                     'Latest Australia Articles' => 'au',
                     'Latest UK Articles' => 'uk',
                     'Latest US Articles' => 'us',
-                    'Latest Asia Articles' => 'as'
+                    'Latest Asia Articles' => 'as',
                 ],
                 'Keep up with ZDNet Blogs RSS:' => [
                     'Transforming the Datacenter' => 'blog/transforming-datacenter',
@@ -36,7 +39,7 @@ class ZDNetBridge extends FeedExpander
                     'Post-PC Developments' => 'blog/post-pc',
                     'Benelux' => 'blog/benelux',
                     'Heat Sink' => 'blog/heat-sink',
-                    'Italy\'s got tech' => 'blog/italy',
+                    "Italy's got tech" => 'blog/italy',
                     'African Enterprise' => 'blog/african-enterprise',
                     'New Tech for Old India' => 'blog/new-india',
                     'Estonia Uncovered' => 'blog/estonia',
@@ -68,8 +71,8 @@ class ZDNetBridge extends FeedExpander
                     'iGeneration' => 'blog/igeneration',
                     'Internet of Everything' => 'blog/cisco',
                     'Beyond IT Failure' => 'blog/projectfailures',
-                    'Jamie\'s Mostly Linux Stuff' => 'blog/jamies-mostly-linux-stuff',
-                    'Jack\'s Blog' => 'blog/jacks-blog',
+                    "Jamie's Mostly Linux Stuff" => 'blog/jamies-mostly-linux-stuff',
+                    "Jack's Blog" => 'blog/jacks-blog',
                     'Laptops & Desktops' => 'blog/computers',
                     'Linux and Open Source' => 'blog/open-source',
                     'London Calling' => 'blog/london',
@@ -116,7 +119,7 @@ class ZDNetBridge extends FeedExpander
                     'ZDNet Government' => 'blog/government',
                     'ZDNet UK Book Reviews' => 'blog/zdnet-uk-book-reviews',
                     'ZDNet UK First Take' => 'blog/zdnet-uk-first-take',
-                    'Zero Day' => 'blog/security'
+                    'Zero Day' => 'blog/security',
                 ],
                 'ZDNet Hot Topics RSS:' => [
                     'Apple' => 'topic/apple',
@@ -141,7 +144,7 @@ class ZDNetBridge extends FeedExpander
                     'Processors' => 'topic/processors',
                     'Samsung' => 'topic/samsung',
                     'Security' => 'topic/security',
-                    'Small business: going big on mobility' => 'topic/small-business-going-big-on-mobility'
+                    'Small business: going big on mobility' => 'topic/small-business-going-big-on-mobility',
                 ],
                 'Product Blogs:' => [
                     'Digital Cameras & Camcorders' => 'blog/digitalcameras',
@@ -149,23 +152,23 @@ class ZDNetBridge extends FeedExpander
                     'Laptops and Desktops' => 'blog/computers',
                     'The Mobile Gadgeteer' => 'blog/mobile-gadgeteer',
                     'Smartphones and Cell Phones' => 'blog/cell-phones',
-                    'The ToyBox' => 'blog/gadgetreviews'
+                    'The ToyBox' => 'blog/gadgetreviews',
                 ],
                 'Vertical Blogs:' => [
                     'ZDNet Education' => 'blog/education',
                     'ZDNet Healthcare' => 'blog/healthcare',
-                    'ZDNet Government' => 'blog/government'
-                ]
-            ]
+                    'ZDNet Government' => 'blog/government',
+                ],
+            ],
         ],
         'limit' => self::LIMIT,
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $baseUri = static::URI;
         $feed = $this->getInput('feed');
-        if (strpos($feed, 'downloads!') !== false) {
+        if (str_contains($feed, 'downloads!')) {
             $feed = str_replace('downloads!', '', $feed);
             $baseUri = str_replace('www.', 'downloads.', $baseUri);
         }
@@ -174,30 +177,26 @@ class ZDNetBridge extends FeedExpander
         $this->collectExpandableDatas($url, $limit);
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $article = getSimpleHTMLDOMCached($item['uri']);
-        if (!$article) {
-            $this->logger->info('Unable to parse the dom from ' . $item['uri']);
-            return $item;
-        }
 
         $articleTag = $article->find('article', 0) ?? $article->find('.c-articleContent', 0);
-        if (!$articleTag) {
+        if (! $articleTag) {
             $this->logger->info('Unable to parse <article> tag in ' . $item['uri']);
             return $item;
         }
         $contents = $articleTag->innertext;
         foreach (
             [
-            '<div class="shareBar"',
-            '<div class="shortcodeGalleryWrapper"',
-            '<div class="relatedContent',
-            '<div class="downloadNow',
-            '<div data-shortcode',
-            '<div id="sharethrough',
-            '<div id="inpage-video',
-            '<div class="share-bar-wrapper"',
+                '<div class="shareBar"',
+                '<div class="shortcodeGalleryWrapper"',
+                '<div class="relatedContent',
+                '<div class="downloadNow',
+                '<div data-shortcode',
+                '<div id="sharethrough',
+                '<div id="inpage-video',
+                '<div class="share-bar-wrapper"',
             ] as $div_start
         ) {
             $contents = stripRecursiveHtmlSection($contents, 'div', $div_start);

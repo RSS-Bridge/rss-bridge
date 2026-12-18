@@ -3,13 +3,17 @@
 class HashnodeBridge extends BridgeAbstract
 {
     const MAINTAINER = 'liamka';
+
     const NAME = 'Hashnode';
+
     const URI = 'https://hashnode.com';
+
     const CACHE_TIMEOUT = 3600; // 1hr
     const DESCRIPTION = 'See trending or latest posts in Hashnode community.';
+
     const LATEST_POSTS = 'https://hashnode.com/api/stories/recent?page=';
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->items = [];
         for ($i = 0; $i < 5; $i++) {
@@ -32,16 +36,13 @@ class HashnodeBridge extends BridgeAbstract
                     } else {
                         $item['uri'] = sprintf('https://hashnode.com/post/%s', $post['slug']);
                     }
-                    if (!isset($item['uri'])) {
-                        continue;
-                    }
                     $this->items[] = $item;
                 }
             }
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         return self::NAME . ': Recent posts';
     }

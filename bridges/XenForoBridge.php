@@ -18,14 +18,20 @@ class XenForoBridge extends BridgeAbstract
 {
     // Bridge specific constants
     const CONTEXT_THREAD = 'Thread';
+
     const XENFORO_VERSION_1 = '1.0';
+
     const XENFORO_VERSION_2 = '2.0';
 
     // RSS-Bridge constants
     const NAME = 'XenForo';
+
     const URI = 'https://xenforo.com/';
+
     const DESCRIPTION = 'Generates feeds for threads in forums powered by XenForo';
+
     const MAINTAINER = 'logmanoriginal';
+
     const PARAMETERS = [
         self::CONTEXT_THREAD => [
             'url' => [
@@ -33,8 +39,8 @@ class XenForoBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => true,
                 'title' => 'Insert URL to the thread for which the feed should be generated',
-                'exampleValue' => 'https://xenforo.com/community/threads/guide-to-suggestions.2285/'
-            ]
+                'exampleValue' => 'https://xenforo.com/community/threads/guide-to-suggestions.2285/',
+            ],
         ],
         'global' => [
             'limit' => [
@@ -42,21 +48,23 @@ class XenForoBridge extends BridgeAbstract
                 'type' => 'number',
                 'required' => false,
                 'title' => 'Specify maximum number of elements to return in the feed',
-                'defaultValue' => 10
-            ]
-        ]
+                'defaultValue' => 10,
+            ],
+        ],
     ];
+
     const CACHE_TIMEOUT = 7200; // 10 minutes
 
     private $title = '';
-    private $threadurl = '';
-    private $version; // Holds the XenForo version
+
+    private string|false $threadurl = '';
+
+    private ?string $version = null; // Holds the XenForo version
 
     public function getName()
     {
-        switch ($this->queriedContext) {
-            case self::CONTEXT_THREAD:
-                return $this->title . ' - ' . static::NAME;
+        if ($this->queriedContext == self::CONTEXT_THREAD) {
+            return $this->title . ' - ' . static::NAME;
         }
 
         return parent::getName();
@@ -64,15 +72,14 @@ class XenForoBridge extends BridgeAbstract
 
     public function getURI()
     {
-        switch ($this->queriedContext) {
-            case self::CONTEXT_THREAD:
-                return $this->threadurl;
+        if ($this->queriedContext == self::CONTEXT_THREAD) {
+            return $this->threadurl;
         }
 
         return parent::getURI();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->threadurl = filter_var(
             $this->getInput('url'),
@@ -84,21 +91,19 @@ class XenForoBridge extends BridgeAbstract
             throwClientException('The URL you provided is invalid!');
         }
 
-        $urlparts = parse_url($this->threadurl, PHP_URL_SCHEME);
-
         // Scheme must be "http" or "https"
         if (preg_match('/http[s]{0,1}/', parse_url($this->threadurl, PHP_URL_SCHEME)) == false) {
-            throwClientException('The URL you provided doesn\'t specify a valid scheme (http or https)!');
+            throwClientException("The URL you provided doesn't specify a valid scheme (http or https)!");
         }
 
         // Path cannot be root (../)
         if (parse_url($this->threadurl, PHP_URL_PATH) === '/') {
-            throwClientException('The URL you provided doesn\'t link to a valid thread (root path)!');
+            throwClientException("The URL you provided doesn't link to a valid thread (root path)!");
         }
 
         // XenForo adds a thread ID to the URL, like "...-thread.454934283". It must be present
         if (preg_match('/.+\.\d+[\/]{0,1}/', parse_URL($this->threadurl, PHP_URL_PATH)) == false) {
-            throwClientException('The URL you provided doesn\'t link to a valid thread (ID missing)!');
+            throwClientException("The URL you provided doesn't link to a valid thread (ID missing)!");
         }
 
         // We want to start at the first page in the thread. XenForo uses "../page-n" syntax
@@ -148,9 +153,7 @@ class XenForoBridge extends BridgeAbstract
                 break;
         }
 
-        usort($this->items, function ($a, $b) {
-            return $b['timestamp'] <=> $a['timestamp'];
-        });
+        usort($this->items, fn (array $a, array $b): int => $b['timestamp'] <=> $a['timestamp']);
 
         $this->items = array_slice($this->items, 0, $this->getInput('limit'));
     }
@@ -160,7 +163,7 @@ class XenForoBridge extends BridgeAbstract
      * @param $html A simplehtmldom object
      * @param $url The url from which $html was loaded
      */
-    private function extractThreadPostsV1($html, $url)
+    private function extractThreadPostsV1($html, $url): void
     {
         $lang = $html->find('html', 0)->lang;
 
@@ -169,7 +172,7 @@ class XenForoBridge extends BridgeAbstract
             or throwServerException('Error finding message list!');
 
         foreach ($messageList as $post) {
-            if (!isset($post->attr['id'])) { // Skip ads
+            if (! isset($post->attr['id'])) { // Skip ads
                 continue;
             }
 
@@ -247,7 +250,7 @@ class XenForoBridge extends BridgeAbstract
         }
     }
 
-    private function extractThreadPostsV2($html, $url)
+    private function extractThreadPostsV2($html, $url): void
     {
         $lang = $html->find('html', 0)->lang;
 
@@ -255,7 +258,7 @@ class XenForoBridge extends BridgeAbstract
             or throwServerException('Error finding message list!');
 
         foreach ($messageList as $post) {
-            if (!isset($post->attr['id'])) { // Skip ads
+            if (! isset($post->attr['id'])) { // Skip ads
                 continue;
             }
 
@@ -282,16 +285,16 @@ class XenForoBridge extends BridgeAbstract
         }
     }
 
-    private function extractPagesV1($html)
+    private function extractPagesV1($html): void
     {
         // A navigation bar becomes available if the number of posts grows too
         // high. When this happens we need to load further pages (from last backwards)
         if (($pageNav = $html->find('div.PageNav', 0))) {
             $lastpage = $pageNav->{'data-last'};
-            $baseurl  = $pageNav->{'data-baseurl'};
+            $baseurl = $pageNav->{'data-baseurl'};
             $sentinel = $pageNav->{'data-sentinel'};
 
-            $hosturl  = parse_url($this->threadurl, PHP_URL_SCHEME)
+            $hosturl = parse_url($this->threadurl, PHP_URL_SCHEME)
             . '://'
             . parse_url($this->threadurl, PHP_URL_HOST)
             . '/';
@@ -318,14 +321,12 @@ class XenForoBridge extends BridgeAbstract
         }
     }
 
-    private function extractPagesV2($html)
+    private function extractPagesV2($html): void
     {
         // A navigation bar becomes available if the number of posts grows too
         // high. When this happens we need to load further pages (from last backwards)
         if (($pageNav = $html->find('div.pageNav', 0))) {
-            foreach ($pageNav->find('li') as $nav) {
-                $lastpage = $nav->plaintext;
-            }
+            $lastpage = $pageNav->find('li', -1)->plaintext;
 
             // Manually extract baseurl and inject sentinel
             $baseurl = $pageNav->find('li > a', -1)->href;
@@ -333,7 +334,7 @@ class XenForoBridge extends BridgeAbstract
 
             $sentinel = '{{sentinel}}';
 
-            $hosturl  = parse_url($this->threadurl, PHP_URL_SCHEME)
+            $hosturl = parse_url($this->threadurl, PHP_URL_SCHEME)
             . '://'
             . parse_url($this->threadurl, PHP_URL_HOST);
 
@@ -372,7 +373,7 @@ class XenForoBridge extends BridgeAbstract
      * We don't know the timezone, so just assume +00:00 (or whatever
      * DateTime chooses)
      */
-    private function fixDate($date, $lang = 'en-US')
+    private function fixDate($date, $lang = 'en-US'): string
     {
         $mnamesen = [
             'January',
@@ -386,7 +387,7 @@ class XenForoBridge extends BridgeAbstract
             'September',
             'October',
             'November',
-            'December'
+            'December',
         ];
 
         switch ($lang) {
@@ -407,7 +408,7 @@ class XenForoBridge extends BridgeAbstract
                     'September',
                     'Oktober',
                     'November',
-                    'Dezember'
+                    'Dezember',
                 ];
 
                 $mnamesdeshort = [
@@ -422,7 +423,7 @@ class XenForoBridge extends BridgeAbstract
                     'Sep.',
                     'Okt.',
                     'Nov.',
-                    'Dez.'
+                    'Dez.',
                 ];
 
                 $date = str_ireplace($mnamesde, $mnamesen, $date);
@@ -430,6 +431,9 @@ class XenForoBridge extends BridgeAbstract
 
                 $df = date_create_from_format('d M Y \u\m H:i \U\h\r', $date);
                 break;
+
+            default:
+                throwServerException('Unknown language: ' . $lang);
         }
 
         return date_format($df, 'U');

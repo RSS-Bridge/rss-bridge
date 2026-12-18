@@ -3,23 +3,27 @@
 class ItakuBridge extends BridgeAbstract
 {
     const NAME = 'Itaku.ee';
+
     const URI = 'https://itaku.ee';
+
     const CACHE_TIMEOUT = 900; // 15mn
     const MAINTAINER = 'mruac';
+
     const DESCRIPTION = 'Bridges for Itaku.ee';
+
     const PARAMETERS = [
         'Image Search' => [
             'text' => [
                 'name' => 'Text to search',
                 'title' => 'Search includes title, description and tags.',
                 'type' => 'text',
-                'exampleValue' => 'Text (incl. tags)'
+                'exampleValue' => 'Text (incl. tags)',
             ],
             'tags' => [
                 'name' => 'Tags to search',
                 'title' => 'Space seperated tags to include in search. Prepend with "-" to exclude, "~" for optional.',
                 'type' => 'text',
-                'exampleValue' => 'tag1 -tag2 ~tag3'
+                'exampleValue' => 'tag1 -tag2 ~tag3',
             ],
             'order' => [
                 'name' => 'Sort by',
@@ -29,9 +33,9 @@ class ItakuBridge extends BridgeAbstract
                     'Newest' => '-date_added',
                     'Oldest' => 'date_added',
                     'Top' => '-num_likes',
-                    'Bottom' => 'num_likes'
+                    'Bottom' => 'num_likes',
                 ],
-                'defaultValue' => '-date_added'
+                'defaultValue' => '-date_added',
             ],
             'range' => [
                 'name' => 'Date range',
@@ -43,33 +47,33 @@ class ItakuBridge extends BridgeAbstract
                     'Past week' => 'week',
                     'Past month' => '30_days',
                     'Past year' => '365_days',
-                    'All time' => ''
+                    'All time' => '',
                 ],
-                'defaultValue' => 'All time'
+                'defaultValue' => 'All time',
             ],
             'video_only' => [
                 'name' => 'Video only?',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'rating_s' => [
                 'name' => 'Include SFW',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'rating_q' => [
                 'name' => 'Include Questionable',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'rating_e' => [
                 'name' => 'Include NSFW',
-                'type' => 'checkbox'
-            ]
+                'type' => 'checkbox',
+            ],
         ],
         'Post Search' => [
             'tags' => [
                 'name' => 'Tags to search',
                 'title' => 'Space seperated tags to include in search. Prepend with "-" to exclude, "~" for optional.',
                 'type' => 'text',
-                'exampleValue' => 'tag1 -tag2 ~tag3'
+                'exampleValue' => 'tag1 -tag2 ~tag3',
             ],
             'order' => [
                 'name' => 'Sort by',
@@ -79,9 +83,9 @@ class ItakuBridge extends BridgeAbstract
                     'Newest' => '-date_added',
                     'Oldest' => 'date_added',
                     'Top' => '-num_likes',
-                    'Bottom' => 'num_likes'
+                    'Bottom' => 'num_likes',
                 ],
-                'defaultValue' => '-date_added'
+                'defaultValue' => '-date_added',
             ],
             'range' => [
                 'name' => 'Date range',
@@ -93,54 +97,54 @@ class ItakuBridge extends BridgeAbstract
                     'Past week' => 'week',
                     'Past month' => '30_days',
                     'Past year' => '365_days',
-                    'All time' => ''
+                    'All time' => '',
                 ],
-                'defaultValue' => 'All time'
+                'defaultValue' => 'All time',
             ],
             'text_only' => [
                 'name' => 'Only include posts with text?',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'rating_s' => [
                 'name' => 'Include SFW',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'rating_q' => [
                 'name' => 'Include Questionable',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'rating_e' => [
                 'name' => 'Include NSFW',
-                'type' => 'checkbox'
-            ]
+                'type' => 'checkbox',
+            ],
         ],
         'User profile' => [
             'user' => [
                 'name' => 'Username',
                 'type' => 'text',
-                'required' => true
+                'required' => true,
             ],
             'user_id' => [
                 'name' => 'User ID',
                 'type' => 'number',
-                'title' => 'User ID, if known.'
+                'title' => 'User ID, if known.',
             ],
             'reshares' => [
                 'name' => 'Include reshares',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'rating_s' => [
                 'name' => 'Include SFW',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'rating_q' => [
                 'name' => 'Include Questionable',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'rating_e' => [
                 'name' => 'Include NSFW',
-                'type' => 'checkbox'
-            ]
+                'type' => 'checkbox',
+            ],
         ],
         'Home feed' => [
             'order' => [
@@ -148,9 +152,9 @@ class ItakuBridge extends BridgeAbstract
                 'type' => 'list',
                 'values' => [
                     'Trending' => '-hotness_score',
-                    'Newest' => '-date_added'
+                    'Newest' => '-date_added',
                 ],
-                'defaultValue' => '-date_added'
+                'defaultValue' => '-date_added',
             ],
             'range' => [
                 'name' => 'Date range',
@@ -162,30 +166,30 @@ class ItakuBridge extends BridgeAbstract
                     'Past week' => 'week',
                     'Past month' => '30_days',
                     'Past year' => '365_days',
-                    'All time' => ''
+                    'All time' => '',
                 ],
-                'defaultValue' => 'All time'
+                'defaultValue' => 'All time',
             ],
             'reshares' => [
                 'name' => 'Include reshares',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'rating_s' => [
                 'name' => 'Include SFW',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'rating_q' => [
                 'name' => 'Include Questionable',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'rating_e' => [
                 'name' => 'Include NSFW',
-                'type' => 'checkbox'
-            ]
-        ]
+                'type' => 'checkbox',
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         if ($this->queriedContext === 'Image Search') {
             $opt = [
@@ -198,7 +202,7 @@ class ItakuBridge extends BridgeAbstract
                 'video_only' => $this->getInput('video_only'),
                 'rating_s' => $this->getInput('rating_s'),
                 'rating_q' => $this->getInput('rating_q'),
-                'rating_e' => $this->getInput('rating_e')
+                'rating_e' => $this->getInput('rating_e'),
             ];
 
             $tag_arr = explode(' ', $this->getInput('tags') ?? '');
@@ -236,7 +240,7 @@ class ItakuBridge extends BridgeAbstract
                 'text_only' => $this->getInput('text_only'),
                 'rating_s' => $this->getInput('rating_s'),
                 'rating_q' => $this->getInput('rating_q'),
-                'rating_e' => $this->getInput('rating_e')
+                'rating_e' => $this->getInput('rating_e'),
             ];
 
             $tag_arr = explode(' ', $this->getInput('tags'));
@@ -272,7 +276,7 @@ class ItakuBridge extends BridgeAbstract
                 'reshares' => $this->getInput('reshares'),
                 'rating_s' => $this->getInput('rating_s'),
                 'rating_q' => $this->getInput('rating_q'),
-                'rating_e' => $this->getInput('rating_e')
+                'rating_e' => $this->getInput('rating_e'),
             ];
 
             if ($this->queriedContext === 'User profile') {
@@ -295,7 +299,7 @@ class ItakuBridge extends BridgeAbstract
             foreach ($data['results'] as $record) {
                 switch ($record['content_type']) {
                     case 'reshare':
-                        //get type of reshare and its id
+                        // get type of reshare and its id
                         $id = $record['content_object']['content_object']['id'];
                         switch ($record['content_object']['content_type']) {
                             case 'galleryimage':
@@ -312,6 +316,9 @@ class ItakuBridge extends BridgeAbstract
                                 $item = $this->getPost($id, $record['content_object']['content_object']);
                                 $item['title'] = "{$record['owner_username']} shared: {$item['title']}";
                                 break;
+
+                            default:
+                                continue 3;
                         };
                         break;
                     case 'galleryimage':
@@ -325,6 +332,9 @@ class ItakuBridge extends BridgeAbstract
                     case 'post':
                         $item = $this->getPost($record['content_object']['id'], $record['content_object']);
                         break;
+
+                    default:
+                        continue 2;
                 }
 
                 $this->addItem($item);
@@ -332,16 +342,19 @@ class ItakuBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         return self::NAME;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return self::URI;
     }
 
+    /**
+     * @param array<string, mixed> $opt
+     */
     private function getImagesSearch(array $opt)
     {
         $url = self::URI . "/api/galleries/images/?by_following=false&date_range={$opt['range']}&ordering={$opt['order']}&is_video={$opt['video_only']}";
@@ -349,17 +362,17 @@ class ItakuBridge extends BridgeAbstract
 
         if (count($opt['optional_tags']) > 0) {
             foreach ($opt['optional_tags'] as $tag) {
-                $url .= "&optional_tags=$tag";
+                $url .= "&optional_tags={$tag}";
             }
         }
         if (count($opt['negative_tags']) > 0) {
             foreach ($opt['negative_tags'] as $tag) {
-                $url .= "&negative_tags=$tag";
+                $url .= "&negative_tags={$tag}";
             }
         }
         if (count($opt['required_tags']) > 0) {
             foreach ($opt['required_tags'] as $tag) {
-                $url .= "&required_tags=$tag";
+                $url .= "&required_tags={$tag}";
             }
         }
         if ($opt['rating_s']) {
@@ -375,7 +388,9 @@ class ItakuBridge extends BridgeAbstract
         return $this->getData($url, false, true);
     }
 
-
+    /**
+     * @param array<string, mixed> $opt
+     */
     private function getPostsSearch(array $opt)
     {
         $url = self::URI . "/api/posts/?by_following=false&date_range={$opt['range']}&ordering={$opt['order']}";
@@ -383,17 +398,17 @@ class ItakuBridge extends BridgeAbstract
 
         if (count($opt['optional_tags']) > 0) {
             foreach ($opt['optional_tags'] as $tag) {
-                $url .= "&optional_tags=$tag";
+                $url .= "&optional_tags={$tag}";
             }
         }
         if (count($opt['negative_tags']) > 0) {
             foreach ($opt['negative_tags'] as $tag) {
-                $url .= "&negative_tags=$tag";
+                $url .= "&negative_tags={$tag}";
             }
         }
         if (count($opt['required_tags']) > 0) {
             foreach ($opt['required_tags'] as $tag) {
-                $url .= "&required_tags=$tag";
+                $url .= "&required_tags={$tag}";
             }
         }
         if ($opt['rating_s']) {
@@ -409,17 +424,20 @@ class ItakuBridge extends BridgeAbstract
         return $this->getData($url, false, true);
     }
 
+    /**
+     * @param array<string, mixed> $opt
+     */
     private function getFeedData(array $opt, $ownerID = null)
     {
         $url = self::URI . "/api/feed/?date_range={$opt['range']}&ordering={$opt['order']}&page=1&page_size=30&format=json";
 
-        if (is_null($ownerID)) {
+        if ($ownerID === null) {
             $url .= '&visibility=PUBLIC&by_following=false';
         } else {
             $url .= "&owner={$ownerID}";
         }
 
-        if (!$opt['reshares']) {
+        if (! $opt['reshares']) {
             $url .= '&hide_reshares=true';
         }
         if ($opt['rating_s']) {
@@ -443,17 +461,20 @@ class ItakuBridge extends BridgeAbstract
         return $data['owner'];
     }
 
-    private function getPost($id, ?array $metadata = null)
+    /**
+     * @return array<string, mixed>
+     */
+    private function getPost($id, ?array $metadata = null): array
     {
         if (isset($metadata) && count($metadata['gallery_images']) < $metadata['num_images']) {
-            $metadata = null; //force re-fetch of metadata
+            $metadata = null; // force re-fetch of metadata
         }
         $uri = self::URI . '/posts/' . $id;
         $url = self::URI . '/api/posts/' . $id . '/?format=json';
         $data = $metadata ?? $this->getData($url, true, true);
 
         $content_str = nl2br($data['content']);
-        $content = "<p>{$content_str}</p><br/>"; //TODO: Add link and itaku user mention detection and convert into links.
+        $content = "<p>{$content_str}</p><br/>"; // TODO: Add link and itaku user mention detection and convert into links.
 
         if (array_key_exists('tags', $data) && count($data['tags']) > 0) {
             $tag_types = [
@@ -462,7 +483,7 @@ class ItakuBridge extends BridgeAbstract
                 'CHARACTER' => '',
                 'SPECIES' => '',
                 'GENERAL' => '',
-                'META' => ''
+                'META' => '',
             ];
             foreach ($data['tags'] as $tag) {
                 $url = self::URI . '/tags/' . $tag['id'];
@@ -471,7 +492,7 @@ class ItakuBridge extends BridgeAbstract
             }
 
             foreach ($tag_types as $type => $str) {
-                if (strlen($str) > 0) {
+                if ((string) $str !== '') {
                     $content .= "🏷 <b>{$type}:</b> {$str}<br/>";
                 }
             }
@@ -511,11 +532,14 @@ class ItakuBridge extends BridgeAbstract
             'author' => $data['owner_username'],
             'content' => $content,
             'categories' => ['post'],
-            'uid' => $uri
+            'uid' => $uri,
         ];
     }
 
-    private function getCommission($id, ?array $metadata = null)
+    /**
+     * @return array<string, mixed>
+     */
+    private function getCommission($id, ?array $metadata = null): array
     {
         $url = self::URI . '/api/commissions/' . $id . '/?format=json';
         $uri = self::URI . '/commissions/' . $id;
@@ -524,7 +548,7 @@ class ItakuBridge extends BridgeAbstract
 
         $content_str = nl2br($data['description']);
         $content = "<p>{$content_str}</p><br>";
-        //TODO: Add link and itaku user mention detection and convert into links.
+        // TODO: Add link and itaku user mention detection and convert into links.
 
         if (array_key_exists('tags', $data) && count($data['tags']) > 0) {
             // $content .= "🏷 Tag(s): ";
@@ -534,7 +558,7 @@ class ItakuBridge extends BridgeAbstract
                 'CHARACTER' => '',
                 'SPECIES' => '',
                 'GENERAL' => '',
-                'META' => ''
+                'META' => '',
             ];
             foreach ($data['tags'] as $tag) {
                 $url = self::URI . '/tags/' . $tag['id'];
@@ -543,7 +567,7 @@ class ItakuBridge extends BridgeAbstract
             }
 
             foreach ($tag_types as $type => $str) {
-                if (strlen($str) > 0) {
+                if ((string) $str !== '') {
                     $content .= "🏷 <b>{$type}:</b> {$str}<br/>";
                 }
             }
@@ -554,7 +578,7 @@ class ItakuBridge extends BridgeAbstract
             foreach ($data['folders'] as $folder) {
                 $url = self::URI . '/profile/' . $data['owner_username'] . '/gallery/' . $folder['id'];
                 $folder_name = $folder['title'];
-                if (!is_null($folder['group'])) {
+                if ($folder['group'] !== null) {
                     $folder_name = $folder['group']['title'] . '/' . $folder_name;
                 }
                 $content .= "<a href=\"{$url}\">#{$folder_name}</a> ";
@@ -562,7 +586,7 @@ class ItakuBridge extends BridgeAbstract
         }
 
         $content .= '<hr/>';
-        if (!is_null($data['thumbnail_detail'])) {
+        if ($data['thumbnail_detail'] !== null) {
             $content .= '<p>';
             $content .= "<a href=\"{$uri}\"><b>{$data['thumbnail_detail']['title']}</b></a><br/>";
             if ($data['thumbnail_detail']['is_thumbnail_for_video']) {
@@ -583,18 +607,21 @@ class ItakuBridge extends BridgeAbstract
             'author' => $data['owner_username'],
             'content' => $content,
             'categories' => ['commission', $data['comm_type']],
-            'uid' => $uri
+            'uid' => $uri,
         ];
     }
 
-    private function getImage($id /* array $metadata = null */) //$metadata disabled due to no essential information available in ./api/feed/ or ./api/galleries/images/ results.
+    /**
+     * @return array<string, mixed>
+     */
+    private function getImage($id /* array $metadata = null */): array // $metadata disabled due to no essential information available in ./api/feed/ or ./api/galleries/images/ results.
     {
         $uri = self::URI . '/images/' . $id;
         $url = self::URI . '/api/galleries/images/' . $id . '/?format=json';
         $data = /* $metadata ?? */ $this->getData($url, true, true);
 
         $content_str = nl2br($data['description']);
-        $content = "<p>{$content_str}</p><br/>"; //TODO: Add link and itaku user mention detection and convert into links.
+        $content = "<p>{$content_str}</p><br/>"; // TODO: Add link and itaku user mention detection and convert into links.
 
         if (array_key_exists('tags', $data) && count($data['tags']) > 0) {
             // $content .= "🏷 Tag(s): ";
@@ -604,7 +631,7 @@ class ItakuBridge extends BridgeAbstract
                 'CHARACTER' => '',
                 'SPECIES' => '',
                 'GENERAL' => '',
-                'META' => ''
+                'META' => '',
             ];
             foreach ($data['tags'] as $tag) {
                 $url = self::URI . '/tags/' . $tag['id'];
@@ -613,7 +640,7 @@ class ItakuBridge extends BridgeAbstract
             }
 
             foreach ($tag_types as $type => $str) {
-                if (strlen($str) > 0) {
+                if ((string) $str !== '') {
                     $content .= "🏷 <b>{$type}:</b> {$str}<br/>";
                 }
             }
@@ -624,7 +651,7 @@ class ItakuBridge extends BridgeAbstract
             foreach ($data['sections'] as $folder) {
                 $url = self::URI . '/profile/' . $data['owner_username'] . '/gallery/' . $folder['id'];
                 $folder_name = $folder['title'];
-                if (!is_null($folder['group'])) {
+                if ($folder['group'] !== null) {
                     $folder_name = $folder['group']['title'] . '/' . $folder_name;
                 }
                 $content .= "<a href=\"{$url}\">#{$folder_name}</a> ";
@@ -638,7 +665,7 @@ class ItakuBridge extends BridgeAbstract
             $media_data = $this->getData($url, true, true);
             $content .= "<video controls src=\"{$media_data['video']['video']}\" poster=\"{$data['image_xl']}\"/>";
         } else {
-            if (array_key_exists('video', $data) && is_null($data['video'])) {
+            if (array_key_exists('video', $data) && $data['video'] === null) {
                 $content .= "<a href=\"{$uri}\"><img src=\"{$data['image_xl']}\"></a>";
             } else {
                 $content .= "<video controls src=\"{$data['video']['video']}\" poster=\"{$data['image_xl']}\"/>";
@@ -652,16 +679,16 @@ class ItakuBridge extends BridgeAbstract
             'author' => $data['owner_username'],
             'content' => $content,
             'categories' => ['image'],
-            'uid' => $uri
+            'uid' => $uri,
         ];
     }
 
     private function getData(string $url, bool $cache = false, bool $getJSON = false, array $httpHeaders = [], array $curlOptions = [])
     {
-        if ($getJSON) { //get JSON object
+        if ($getJSON) { // get JSON object
             if ($cache) {
                 $data = $this->loadCacheValue($url);
-                if (!$data) {
+                if (! $data) {
                     $data = getContents($url, $httpHeaders, $curlOptions);
                     $this->saveCacheValue($url, $data);
                 }
@@ -669,27 +696,20 @@ class ItakuBridge extends BridgeAbstract
                 $data = getContents($url, $httpHeaders, $curlOptions);
             }
             return json_decode($data, true);
-        } else { //get simpleHTMLDOM object
-            if ($cache) {
-                $html = getSimpleHTMLDOMCached($url, 86400); // 24 hours
-            } else {
-                $html = getSimpleHTMLDOM($url);
-            }
-            $html = defaultLinkTo($html, $url);
-            return $html;
+        } // get simpleHTMLDOM object
+        if ($cache) {
+            $html = getSimpleHTMLDOMCached($url, 86400); // 24 hours
+        } else {
+            $html = getSimpleHTMLDOM($url);
         }
+        return defaultLinkTo($html, $url);
     }
 
-    private function addItem($item)
+    /**
+     * @param array<string, mixed> $item
+     */
+    private function addItem(array $item): void
     {
-        if (is_null($item)) {
-            return;
-        }
-
-        if (is_array($item) || is_object($item)) {
-            $this->items[] = $item;
-        } else {
-            throwServerException("Incorrectly parsed item. Check the code!\nType: " . gettype($item) . "\nprint_r(item:)\n" . var_dump($item));
-        }
+        $this->items[] = $item;
     }
 }

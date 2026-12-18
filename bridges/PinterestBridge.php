@@ -3,8 +3,11 @@
 class PinterestBridge extends FeedExpander
 {
     const MAINTAINER = 'pauder';
+
     const NAME = 'Pinterest';
+
     const URI = 'https://www.pinterest.com';
+
     const DESCRIPTION = 'Returns the newest images on a board';
 
     const PARAMETERS = [
@@ -12,28 +15,28 @@ class PinterestBridge extends FeedExpander
             'u' => [
                 'name' => 'username',
                 'exampleValue' => 'VIGOIndustries',
-                'required' => true
+                'required' => true,
             ],
             'b' => [
                 'name' => 'board',
                 'exampleValue' => 'bathroom-remodels',
-                'required' => true
-            ]
-        ]
+                'required' => true,
+            ],
+        ],
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://s.pinimg.com/webapp/style/images/favicon-9f8f9adf.png';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas($this->getURI() . '.rss');
         $this->fixLowRes();
     }
 
-    private function fixLowRes()
+    private function fixLowRes(): void
     {
         $newitems = [];
         $pattern = '/https\:\/\/i\.pinimg\.com\/[a-zA-Z0-9]*x\//';

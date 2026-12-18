@@ -1,22 +1,21 @@
 <?php
 
 /**
- *
  * NaseStrecha.cz is a specialized Czech news and advice portal focusing on roofs, construction, and home improvement, offering reliable expert guidance on roofing materials, insulation, and energy-saving techniques nasestrecha.cz . It is run by the team behind the Strechy-Solar-Remeslo trade fair and includes up-to-date news, practical tips, and industry events..
- *
  */
-
 class NasestrechaBridge extends BridgeAbstract
 {
     const NAME = 'Nasestrecha';
+
     const URI = 'https://www.nasestrecha.cz/';
+
     const DESCRIPTION = 'Articles from Nasestrecha.cz news site - Czech Republic / Spolehlivé informace pro Vaší střechu i stavbu';
+
     const MAINTAINER = 'pprenghyorg';
 
     // Only Articles are supported
     const PARAMETERS = [
-        'Articles, news and reviews from from construction and housing' => [
-        ],
+        'Articles, news and reviews from from construction and housing' => [],
     ];
 
     /**
@@ -26,17 +25,15 @@ class NasestrechaBridge extends BridgeAbstract
      * resolves relative links within the content, and then delegates the data
      * extraction to the appropriate method (currently only `collectNews`).
      */
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
 
         defaultLinkTo($html, static::URI);
 
         // Router
-        switch ($this->queriedContext) {
-            case 'Articles, news and reviews from from construction and housing':
-                $this->collectNews($html);
-                break;
+        if ($this->queriedContext == 'Articles, news and reviews from from construction and housing') {
+            $this->collectNews($html);
         }
     }
 
@@ -50,10 +47,8 @@ class NasestrechaBridge extends BridgeAbstract
         $uri = static::URI;
 
         // URI Router
-        switch ($this->queriedContext) {
-            case 'Articles, news and reviews from from construction and housing':
-                $uri .= 'clanky/';
-                break;
+        if ($this->queriedContext == 'Articles, news and reviews from from construction and housing') {
+            $uri .= 'clanky/';
         }
 
         return $uri;
@@ -64,16 +59,11 @@ class NasestrechaBridge extends BridgeAbstract
      *
      * @return string The Name.
      */
-    public function getName()
+    public function getName(): string
     {
         $name = static::NAME;
 
         $name .= ($this->queriedContext) ? ' - ' . $this->queriedContext : '';
-
-        switch ($this->queriedContext) {
-            case 'Articles, news and reviews from from construction and housing':
-                break;
-        }
 
         return $name;
     }
@@ -88,7 +78,7 @@ class NasestrechaBridge extends BridgeAbstract
      * We don't know the timezone, so just assume +00:00 (or whatever
      * DateTime chooses)
      */
-    private function fixDate($date)
+    private function fixDate(string $date): string
     {
         $df = $this->parseDateTimeFromString($date);
 
@@ -101,7 +91,7 @@ class NasestrechaBridge extends BridgeAbstract
      * @param object $article The article object.
      * @return array An array of image URLs.
      */
-    private function extractImages($article)
+    private function extractImages($article): array
     {
         // Notice: We can have zero or more images (though it should mostly be 1)
         $elements = $article->find('img');
@@ -115,15 +105,12 @@ class NasestrechaBridge extends BridgeAbstract
         return $images;
     }
 
-    #region Articles
+    # region Articles
 
     /**
      * Collects uri, timestamp, title, content and images in the news articles from the HTML and transforms to rss.
-     *
-     * @param object $html The HTML object.
-     * @return void
      */
-    private function collectNews($html)
+    private function collectNews(\simple_html_dom $html): void
     {
         // Check if page contains articles
         $articles = $html->find('.post')
@@ -164,7 +151,7 @@ class NasestrechaBridge extends BridgeAbstract
      * @param object $article The article object.
      * @return string The date of the news article.
      */
-    private function extractNewsDate($article)
+    private function extractNewsDate($article): string
     {
         // Check if date is set
         $element = $article->find('div.post__info', 0)->find('span', 0)
@@ -264,8 +251,8 @@ class NasestrechaBridge extends BridgeAbstract
             // e.g. 'j. F Y' (10. abren 2025) - requires Czech locale
         ];
 
-            // Set locale for parsing month/day names (if using F, M, l, D)
-            // E.g. setlocale(LC_TIME, 'cs_CZ.UTF-8'); or 'en_US.UTF-8');
+        // Set locale for parsing month/day names (if using F, M, l, D)
+        // E.g. setlocale(LC_TIME, 'cs_CZ.UTF-8'); or 'en_US.UTF-8');
 
         foreach ($possibleFormats as $format) {
             // We will try to create a DateTime object from the given format
@@ -276,7 +263,7 @@ class NasestrechaBridge extends BridgeAbstract
             // This is important to ensure that the format matches the ENTIRE string.
             if ($dateTime !== false) {
                 $errors = DateTime::getLastErrors();
-                if (!($errors)) {
+                if (! ($errors)) {
                     // Success! We found a valid format for the entire string.
                     return $dateTime;
                 }
@@ -287,5 +274,5 @@ class NasestrechaBridge extends BridgeAbstract
         return null;
     }
 
-    #endregion
+    # endregion
 }

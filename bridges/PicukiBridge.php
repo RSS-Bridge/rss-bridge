@@ -3,8 +3,11 @@
 class PicukiBridge extends BridgeAbstract
 {
     const MAINTAINER = 'marcus-at-localhost';
+
     const NAME = 'Picuki';
+
     const URI = 'https://www.picuki.com/';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Returns Picuki (Instagram viewer) posts by user and by hashtag';
 
@@ -14,8 +17,8 @@ class PicukiBridge extends BridgeAbstract
                 'name' => 'Count',
                 'type' => 'number',
                 'title' => 'How many posts to fetch',
-                'defaultValue' => 12
-            ]
+                'defaultValue' => 12,
+            ],
         ],
         'Username' => [
             'u' => [
@@ -30,23 +33,23 @@ class PicukiBridge extends BridgeAbstract
                 'exampleValue' => 'beautifulday',
                 'required' => true,
             ],
-        ]
+        ],
     ];
 
     public function getURI()
     {
-        if (!is_null($this->getInput('u'))) {
+        if ($this->getInput('u') !== null) {
             return urljoin(self::URI, '/profile/' . $this->getInput('u'));
         }
 
-        if (!is_null($this->getInput('h'))) {
+        if ($this->getInput('h') !== null) {
             return urljoin(self::URI, '/tag/' . trim($this->getInput('h'), '#'));
         }
 
         return parent::getURI();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $re = '#let short_code = "(.*?)";\s*$#m';
         $html = getSimpleHTMLDOM($this->getURI());
@@ -71,7 +74,7 @@ class PicukiBridge extends BridgeAbstract
                 $sourceUrl = 'https://instagram.com/p/' . $matches[1];
             }
 
-            //$author = trim($element->find('.single-photo-nickname', 0)->plaintext);
+            // $author = trim($element->find('.single-photo-nickname', 0)->plaintext);
 
             $date = date_create();
             $relativeDate = str_replace(' ago', '', $element->find('.time', 0)->plaintext);
@@ -91,7 +94,7 @@ class PicukiBridge extends BridgeAbstract
 
             $this->items[] = [
                 'uri'        => $url,
-                /*'author'     => $author,*/
+                /* 'author'     => $author, */
                 'timestamp'  => date_format($date, 'r'),
                 'title'      => strlen($description) > 60 ? mb_substr($description, 0, 57) . '...' : $description,
                 'thumbnail'  => $imageUrl,
@@ -116,11 +119,11 @@ class PicukiBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('u'))) {
+        if ($this->getInput('u') !== null) {
             return $this->getInput('u') . ' - Picuki';
         }
 
-        if (!is_null($this->getInput('h'))) {
+        if ($this->getInput('h') !== null) {
             return $this->getInput('h') . ' - Picuki';
         }
 

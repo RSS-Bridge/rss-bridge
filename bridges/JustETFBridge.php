@@ -3,16 +3,20 @@
 class JustETFBridge extends BridgeAbstract
 {
     const NAME = 'justETF';
+
     const URI = 'https://www.justetf.com';
+
     const DESCRIPTION = 'Currently only supports the news feed';
+
     const MAINTAINER = 'logmanoriginal';
+
     const PARAMETERS = [
         'News' => [
             'full' => [
                 'name' => 'Full Article',
                 'type' => 'checkbox',
-                'title' => 'Enable to load full articles'
-            ]
+                'title' => 'Enable to load full articles',
+            ],
         ],
         'Profile' => [
             'isin' => [
@@ -21,18 +25,18 @@ class JustETFBridge extends BridgeAbstract
                 'required' => true,
                 'exampleValue' => 'IE00B4X9L533',
                 'pattern' => '[a-zA-Z]{2}[a-zA-Z0-9]{10}',
-                'title' => 'ISIN, consisting of 2-letter country code, 9-character identifier, check character'
+                'title' => 'ISIN, consisting of 2-letter country code, 9-character identifier, check character',
             ],
             'strategy' => [
                 'name' => 'Include Strategy',
                 'type' => 'checkbox',
-                'defaultValue' => 'checked'
+                'defaultValue' => 'checked',
             ],
             'description' => [
                 'name' => 'Include Description',
                 'type' => 'checkbox',
-                'defaultValue' => 'checked'
-            ]
+                'defaultValue' => 'checked',
+            ],
         ],
         'global' => [
             'lang' => [
@@ -41,14 +45,14 @@ class JustETFBridge extends BridgeAbstract
                 'values' => [
                     'Englisch' => 'en',
                     'Deutsch'  => 'de',
-                    'Italiano' => 'it'
+                    'Italiano' => 'it',
                 ],
-                'defaultValue' => 'Englisch'
-            ]
-        ]
+                'defaultValue' => 'Englisch',
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
 
@@ -78,7 +82,7 @@ class JustETFBridge extends BridgeAbstract
                 break;
             case 'Profile':
                 $uri .= '/etf-profile.html?' . http_build_query([
-                    'isin' => strtoupper($this->getInput('isin'))
+                    'isin' => strtoupper($this->getInput('isin')),
                 ]);
                 break;
         }
@@ -86,7 +90,7 @@ class JustETFBridge extends BridgeAbstract
         return $uri;
     }
 
-    public function getName()
+    public function getName(): string
     {
         $name = static::NAME;
 
@@ -108,7 +112,7 @@ class JustETFBridge extends BridgeAbstract
         return $name;
     }
 
-    #region Common
+    # region Common
 
     /**
      * Fixes dates depending on the choosen language:
@@ -124,7 +128,7 @@ class JustETFBridge extends BridgeAbstract
      * We don't know the timezone, so just assume +00:00 (or whatever
      * DateTime chooses)
      */
-    private function fixDate($date)
+    private function fixDate(string $date): string
     {
         switch ($this->getInput('lang')) {
             case 'en':
@@ -134,6 +138,8 @@ class JustETFBridge extends BridgeAbstract
             case 'it':
                 $df = date_create_from_format('d/m/y', $date);
                 break;
+            default:
+                throwServerException('Unknown language: ' . $this->getInput('lang'));
         }
 
         date_time_set($df, 0, 0);
@@ -141,7 +147,7 @@ class JustETFBridge extends BridgeAbstract
         return date_format($df, 'U');
     }
 
-    private function extractImages($article)
+    private function extractImages($article): array
     {
         // Notice: We can have zero or more images (though it should mostly be 1)
         $elements = $article->find('img');
@@ -160,11 +166,11 @@ class JustETFBridge extends BridgeAbstract
         return $images;
     }
 
-    #endregion
+    # endregion
 
-    #region News
+    # region News
 
-    private function collectNews($html)
+    private function collectNews(\simple_html_dom $html): void
     {
         $articles = $html->find('div.newsTopArticle')
             or throwServerException('No articles found! Layout might have changed!');
@@ -208,7 +214,7 @@ class JustETFBridge extends BridgeAbstract
         return $element->href;
     }
 
-    private function extractNewsDate($article)
+    private function extractNewsDate($article): string
     {
         $element = $article->find('div.subheadline', 0)
             or throwServerException('Date not found!');
@@ -271,11 +277,11 @@ class JustETFBridge extends BridgeAbstract
         return $element->plaintext;
     }
 
-    #endregion
+    # endregion
 
-    #region Profile
+    # region Profile
 
-    private function collectProfile($html)
+    private function collectProfile(\simple_html_dom $html): void
     {
         $item = [];
 
@@ -288,7 +294,7 @@ class JustETFBridge extends BridgeAbstract
         $this->items[] = $item;
     }
 
-    private function extractProfileDate($html)
+    private function extractProfileDate(\simple_html_dom $html): string
     {
         $element = $html->find('div.infobox div.vallabel', 0)
             or throwServerException('Date not found!');
@@ -298,7 +304,7 @@ class JustETFBridge extends BridgeAbstract
         return $this->fixDate($date);
     }
 
-    private function extractProfileTitle($html)
+    private function extractProfileTitle(\simple_html_dom $html)
     {
         $element = $html->find('span.h1', 0)
             or throwServerException('Title not found!');
@@ -306,7 +312,7 @@ class JustETFBridge extends BridgeAbstract
         return $element->plaintext;
     }
 
-    private function extractProfileContent($html)
+    private function extractProfileContent(\simple_html_dom $html): string
     {
         // There are a few thins we are interested:
         // - Investment Strategy
@@ -345,7 +351,7 @@ class JustETFBridge extends BridgeAbstract
         return $strategy_html . $description_html . $quote_html;
     }
 
-    private function extractProfileAuthor($html)
+    private function extractProfileAuthor(\simple_html_dom $html)
     {
         // Use ISIN + WKN as author
         // Notice: "identfier" is not a typo [sic]!
@@ -355,5 +361,5 @@ class JustETFBridge extends BridgeAbstract
         return $element->plaintext;
     }
 
-    #endregion
+    # endregion
 }

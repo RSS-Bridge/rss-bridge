@@ -3,36 +3,38 @@
 class CubariBridge extends BridgeAbstract
 {
     const NAME = 'Cubari';
+
     const URI = 'https://cubari.moe';
+
     const DESCRIPTION = 'Parses given cubari-formatted JSON file for updates.';
+
     const MAINTAINER = 'KamaleiZestri';
+
     const PARAMETERS = [[
         'gist' => [
             'name' => 'Gist/Raw Url',
             'type' => 'text',
             'required' => true,
-            'exampleValue' => 'https://raw.githubusercontent.com/kurisumx/baka/main/ikedan'
-        ]
+            'exampleValue' => 'https://raw.githubusercontent.com/kurisumx/baka/main/ikedan',
+        ],
     ]];
 
     private $mangaTitle = '';
 
-    public function getName()
+    public function getName(): string
     {
-        if (!empty($this->mangaTitle)) {
+        if (! empty($this->mangaTitle)) {
             return $this->mangaTitle . ' - ' . self::NAME;
-        } else {
-            return self::NAME;
         }
+        return self::NAME;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('gist') != '') {
             return self::URI . '/read/gist/' . $this->getEncodedGist();
-        } else {
-            return self::URI;
         }
+        return self::URI;
     }
 
     /**
@@ -45,7 +47,7 @@ class CubariBridge extends BridgeAbstract
      *
      * This bridge uses just the raw/gist and generates matching cubari urls.
      */
-    public function collectData()
+    public function collectData(): void
     {
         // TODO: fix trivial SSRF
         $json = getContents($this->getInput('gist'));
@@ -64,7 +66,7 @@ class CubariBridge extends BridgeAbstract
         array_multisort(array_column($this->items, 'timestamp'), SORT_DESC, $this->items);
     }
 
-    protected function getEncodedGist()
+    protected function getEncodedGist(): string
     {
         $url = $this->getInput('gist');
 
@@ -72,18 +74,20 @@ class CubariBridge extends BridgeAbstract
             // raw or gist is first match.
             $unencoded = $matches[1] . $matches[2];
             return base64_encode($unencoded);
-        } else {
-            // todo: fix this
-            return '';
         }
+        // todo: fix this
+        return '';
     }
 
-    private function getSanitizedHash($string)
+    private function getSanitizedHash(string $string): string
     {
         return hash('sha1', preg_replace('/[^a-zA-Z0-9\-\.]/', '', ucwords(strtolower($string))));
     }
 
-    protected function getItemFromChapter($chapnum, $chapter)
+    /**
+     * @param array<string, mixed> $chapter
+     */
+    protected function getItemFromChapter($chapnum, array $chapter): array
     {
         $item = [];
 

@@ -3,9 +3,13 @@
 class AlfaBankByBridge extends BridgeAbstract
 {
     const MAINTAINER = 'lassana';
+
     const NAME = 'AlfaBank.by Новости';
+
     const URI = 'https://www.alfabank.by';
+
     const DESCRIPTION = 'Уведомления Alfa-Now — новости от Альфа-Банка';
+
     const CACHE_TIMEOUT = 3600; // 1 hour
     const PARAMETERS = [
         'News' => [
@@ -16,19 +20,19 @@ class AlfaBankByBridge extends BridgeAbstract
 					" клиентов физ. лиц либо для клиентов-юридических лиц и ИП',
                 'values' => [
                     'Новости' => 'news',
-                    'Новости бизнеса' => 'newsBusiness'
+                    'Новости бизнеса' => 'newsBusiness',
                 ],
-                'defaultValue' => 'news'
+                'defaultValue' => 'news',
             ],
             'fullContent' => [
                 'name' => 'Включать содержимое',
                 'type' => 'checkbox',
-                'title' => 'Если выбрано, содержимое уведомлений вставляется в поток (работает медленно)'
-            ]
-        ]
+                'title' => 'Если выбрано, содержимое уведомлений вставляется в поток (работает медленно)',
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $business = $this->getInput('business') == 'newsBusiness';
         $fullContent = $this->getInput('fullContent') == 'on';
@@ -58,9 +62,7 @@ class AlfaBankByBridge extends BridgeAbstract
 
                 if ($fullContent) {
                     $itemHtml = getSimpleHTMLDOM($itemUrl);
-                    if ($itemHtml) {
-                        $item['content'] = $itemHtml->find('div.now-p__content-text', 0)->innertext;
-                    }
+                    $item['content'] = $itemHtml->find('div.now-p__content-text', 0)->innertext;
                 }
 
                 $this->items[] = $item;
@@ -69,19 +71,19 @@ class AlfaBankByBridge extends BridgeAbstract
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return static::URI . '/local/images/favicon.ico';
     }
 
-    private function ruMonthsToEn($date)
+    private function ruMonthsToEn($date): string
     {
         $ruMonths = [
             'Января', 'Февраля', 'Марта', 'Апреля', 'Мая', 'Июня',
-            'Июля', 'Августа', 'Сентября', 'Октября', 'Ноября', 'Декабря' ];
+            'Июля', 'Августа', 'Сентября', 'Октября', 'Ноября', 'Декабря'];
         $enMonths = [
             'January', 'February', 'March', 'April', 'May', 'June',
-            'July', 'August', 'September', 'October', 'November', 'December' ];
+            'July', 'August', 'September', 'October', 'November', 'December'];
         return str_replace($ruMonths, $enMonths, $date);
     }
 }

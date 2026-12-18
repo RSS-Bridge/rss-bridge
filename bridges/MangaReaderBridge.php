@@ -3,9 +3,13 @@
 class MangaReaderBridge extends BridgeAbstract
 {
     const NAME = 'MangaReader';
+
     const URI = 'https://mangareader.to';
+
     const DESCRIPTION = 'Fetches the latest chapters from MangaReader.to.';
+
     const MAINTAINER = 'cubethethird';
+
     const PARAMETERS = [
         [
             'url' => [
@@ -22,23 +26,21 @@ class MangaReaderBridge extends BridgeAbstract
                 'exampleValue' => 'en',
                 'required' => true,
                 'pattern' => '^[a-z][a-z]$',
-            ]
-        ]
+            ],
+        ],
     ];
 
     protected $feedName = '';
-
 
     public function getName()
     {
         if (empty($this->feedName)) {
             return parent::getName();
-        } else {
-            return $this->feedName;
         }
+        return $this->feedName;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->getInput('url');
         $lang = $this->getInput('lang');

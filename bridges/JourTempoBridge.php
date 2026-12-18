@@ -5,11 +5,16 @@ declare(strict_types=1);
 class JourTempoBridge extends BridgeAbstract
 {
     const NAME = 'Jour Tempo : jours EJP et jours PP';
+
     const URI = 'https://jourtempo.fr/ejp/ejp-demain/';
+
     const DESCRIPTION = 'EDF EJP days and RTE peak days (PP) in France: today and tomorrow, from the free Jour Tempo API';
+
     const MAINTAINER = 'jourtempo';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const API = 'https://jourtempo.fr/api/v1/';
+
     const PARAMETERS = [
         [
             'signal' => [
@@ -29,23 +34,28 @@ class JourTempoBridge extends BridgeAbstract
         'pp' => 'https://jourtempo.fr/couleurs/jours-pp1-pp2/',
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $signal = $this->getInput('signal') ?? 'ejp';
         $json = getContents(self::API . $signal . '.json', ['Accept: application/json']);
         $data = Json::decode($json);
 
-        foreach (['aujourdhui' => 'Aujourd\'hui', 'demain' => 'Demain'] as $key => $label) {
+        foreach (
+            [
+                'aujourdhui' => "Aujourd'hui",
+                'demain' => 'Demain',
+            ] as $key => $label
+        ) {
             $day = $data[$key] ?? null;
-            if (!is_array($day) || !isset($day['date'], $day['code'])) {
+            if (! is_array($day) || ! isset($day['date'], $day['code'])) {
                 continue;
             }
             $title = sprintf('%s %s : %s', $label, $this->formatDate($day['date']), $day['libelle'] ?? $day['code']);
             $content = '<p>' . htmlspecialchars($title) . '</p>';
-            if (!empty($day['detail'])) {
+            if (! empty($day['detail'])) {
                 $content .= '<p>' . htmlspecialchars($day['detail']) . '</p>';
             }
-            if (!empty($data['attribution'])) {
+            if (! empty($data['attribution'])) {
                 $content .= '<p><small>' . htmlspecialchars($data['attribution']) . '</small></p>';
             }
             $this->items[] = [
@@ -66,7 +76,7 @@ class JourTempoBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return self::PAGES[$this->getInput('signal') ?? 'ejp'] ?? self::URI;
     }

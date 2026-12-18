@@ -5,6 +5,7 @@ declare(strict_types=1);
 class Container implements \ArrayAccess
 {
     private array $values = [];
+
     private array $resolved = [];
 
     public function offsetSet($offset, $value): void
@@ -13,14 +14,12 @@ class Container implements \ArrayAccess
     }
 
     #[\ReturnTypeWillChange]
-    public function offsetGet($offset)
+    public function offsetGet($offset): mixed
     {
-        if (!isset($this->values[$offset])) {
+        if (! isset($this->values[$offset])) {
             throw new \Exception(sprintf('Unknown container key: "%s"', $offset));
         }
-        if (!isset($this->resolved[$offset])) {
-            $this->resolved[$offset] = $this->values[$offset]($this);
-        }
+        $this->resolved[$offset] ??= $this->values[$offset]($this);
         return $this->resolved[$offset];
     }
 

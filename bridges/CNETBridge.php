@@ -3,10 +3,14 @@
 class CNETBridge extends SitemapBridge
 {
     const MAINTAINER = 'ORelio';
+
     const NAME = 'CNET News';
+
     const URI = 'https://www.cnet.com/';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Returns the newest articles.';
+
     const PARAMETERS = [
         [
             'topic' => [
@@ -23,14 +27,14 @@ class CNETBridge extends SitemapBridge
                     'Computing' => 'tech/computing',
                     'Mobile' => 'tech/mobile',
                     'Science' => 'science',
-                    'Services' => 'tech/services-and-software'
-                ]
+                    'Services' => 'tech/services-and-software',
+                ],
             ],
-            'limit' => self::LIMIT
-        ]
+            'limit' => self::LIMIT,
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $topic = $this->getInput('topic');
         $limit = $this->getInput('limit');
@@ -49,7 +53,7 @@ class CNETBridge extends SitemapBridge
             $links = array_slice($links, 0, $limit);
         }
 
-        if (empty($links)) {
+        if ($links === []) {
             throwClientException('Failed to retrieve article list');
         }
 
@@ -87,7 +91,7 @@ class CNETBridge extends SitemapBridge
             $content = $content->innertext;
 
             if ($enclosure) {
-                $content = "<div><img src=\"$enclosure\" /></div>" . $content;
+                $content = "<div><img src=\"{$enclosure}\" /></div>" . $content;
             }
 
             if ($headline) {
@@ -104,11 +108,11 @@ class CNETBridge extends SitemapBridge
 
             $item['content'] = $content;
 
-            if (!is_null($date)) {
+            if ($date !== null) {
                 $item['timestamp'] = $date;
             }
 
-            if (!is_null($enclosure)) {
+            if ($enclosure !== null) {
                 $item['enclosures'] = [$enclosure];
             }
 

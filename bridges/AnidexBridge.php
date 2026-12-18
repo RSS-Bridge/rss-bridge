@@ -3,11 +3,14 @@
 class AnidexBridge extends BridgeAbstract
 {
     const MAINTAINER = 'ORelio';
+
     const NAME = 'Anidex';
+
     const URI = 'http://anidex.info/'; // anidex.info has ddos-guard so we need to use anidex.moe
     const ALTERNATE_URI = 'https://anidex.moe/'; // anidex.moe returns 301 unless Host is set to anidex.info
     const ALTERNATE_HOST = 'anidex.info'; // Correct host for requesting anidex.moe without 301 redirect
     const DESCRIPTION = 'Returns the newest torrents, with optional search criteria.';
+
     const PARAMETERS = [
         [
             'id' => [
@@ -34,8 +37,8 @@ class AnidexBridge extends BridgeAbstract
                     'Applications' => '13',
                     'Pictures' => '14',
                     'Adult Video' => '15',
-                    'Other' => '16'
-                ]
+                    'Other' => '16',
+                ],
             ],
             'lang_id' => [
                 'name' => 'Language',
@@ -72,29 +75,29 @@ class AnidexBridge extends BridgeAbstract
                     'Korean' => '28',
                     'Spanish (LATAM)' => '29',
                     'Persian' => '30',
-                    'Malaysian' => '31'
-                ]
+                    'Malaysian' => '31',
+                ],
             ],
             'group_id' => [
                 'name' => 'Group ID',
-                'type' => 'number'
+                'type' => 'number',
             ],
             'r' => [
                 'name' => 'Hide Remakes',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'b' => [
                 'name' => 'Only Batches',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'a' => [
                 'name' => 'Only Authorized',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'q' => [
                 'name' => 'Keyword',
                 'description' => 'Keyword(s)',
-                'type' => 'text'
+                'type' => 'text',
             ],
             'h' => [
                 'name' => 'Adult content',
@@ -102,35 +105,35 @@ class AnidexBridge extends BridgeAbstract
                 'values' => [
                     'No filter' => '0',
                     'Hide +18' => '1',
-                    'Only +18' => '2'
-                ]
-            ]
-        ]
+                    'Only +18' => '2',
+                ],
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         // Build Search URL from user-provided parameters
         $search_url = self::ALTERNATE_URI . '?s=upload_timestamp&o=desc';
         foreach (['id', 'lang_id', 'group_id'] as $param_name) {
             $param = $this->getInput($param_name);
-            if (!empty($param) && intval($param) != 0 && ctype_digit(str_replace(',', '', $param))) {
+            if (! empty($param) && intval($param) !== 0 && ctype_digit(str_replace(',', '', $param))) {
                 $search_url .= '&' . $param_name . '=' . $param;
             }
         }
         foreach (['r', 'b', 'a'] as $param_name) {
             $param = $this->getInput($param_name);
-            if (!empty($param) && boolval($param)) {
+            if (! empty($param)) {
                 $search_url .= '&' . $param_name . '=1';
             }
         }
         $query = $this->getInput('q');
-        if (!empty($query)) {
+        if (! empty($query)) {
             $search_url .= '&q=' . urlencode($query);
         }
         $opt = [];
         $h = $this->getInput('h');
-        if (!empty($h) && intval($h) != 0 && ctype_digit($h)) {
+        if (! empty($h) && intval($h) !== 0 && ctype_digit($h)) {
             $opt[CURLOPT_COOKIE] = 'anidex_h_toggle=' . $h;
         }
 
@@ -147,72 +150,70 @@ class AnidexBridge extends BridgeAbstract
         $links = $html->find('a');
         $results = [];
         foreach ($links as $link) {
-            if (strpos($link->href, '/torrent/') === 0 && !in_array($link->href, $results)) {
+            if (str_starts_with($link->href, '/torrent/') && ! in_array($link->href, $results)) {
                 $results[] = $link->href;
             }
         }
-        if (empty($results) && empty($this->getInput('q'))) {
+        if ($results === [] && empty($this->getInput('q'))) {
             throwServerException('No results from Anidex: ' . $search_url);
         }
 
-        //Process each item individually
+        // Process each item individually
         foreach ($results as $element) {
-            //Limit total amount of requests
+            // Limit total amount of requests
             if (count($this->items) >= 20) {
                 break;
             }
 
             $torrent_id = str_replace('/torrent/', '', $element);
 
-            //Ignore entries without valid torrent ID
+            // Ignore entries without valid torrent ID
             if ($torrent_id != 0 && ctype_digit($torrent_id)) {
-                //Retrieve data for this torrent ID
+                // Retrieve data for this torrent ID
                 $item_browse_uri = self::URI . 'torrent/' . $torrent_id;
                 $item_fetch_uri = self::ALTERNATE_URI . 'torrent/' . $torrent_id;
 
-                //Retrieve full description from torrent page (cached for 24 hours: 86400 seconds)
-                if ($item_html = getSimpleHTMLDOMCached($item_fetch_uri, 86400, $headers, $opt)) {
-                    //Retrieve data from page contents
-                    $item_title = str_replace(' (Torrent) - AniDex ', '', $item_html->find('title', 0)->plaintext);
-                    $item_desc = $item_html->find('div.panel-body', 0);
-                    $item_author = trim($item_html->find('span.fa-user', 0)->parent()->plaintext);
-                    $item_date = strtotime(trim($item_html->find('span.fa-clock', 0)->parent()->plaintext));
-                    $item_image = $this->getURI() . 'images/user_logos/default.png';
+                // Retrieve full description from torrent page (cached for 24 hours: 86400 seconds)
+                $item_html = getSimpleHTMLDOMCached($item_fetch_uri, 86400, $headers, $opt);
+                // Retrieve data from page contents
+                $item_title = str_replace(' (Torrent) - AniDex ', '', $item_html->find('title', 0)->plaintext);
+                $item_desc = $item_html->find('div.panel-body', 0);
+                $item_author = trim($item_html->find('span.fa-user', 0)->parent()->plaintext);
+                $item_date = strtotime(trim($item_html->find('span.fa-clock', 0)->parent()->plaintext));
+                $item_image = $this->getURI() . 'images/user_logos/default.png';
 
-                    //Check for description-less torrent andn optionally extract image
-                    $desc_title_found = false;
-                    foreach ($item_html->find('h3.panel-title') as $h3) {
-                        if (strpos($h3, 'Description') !== false) {
-                            $desc_title_found = true;
+                // Check for description-less torrent andn optionally extract image
+                $desc_title_found = false;
+                foreach ($item_html->find('h3.panel-title') as $h3) {
+                    if (str_contains($h3, 'Description')) {
+                        $desc_title_found = true;
+                        break;
+                    }
+                }
+                if ($desc_title_found) {
+                    // Retrieve image for thumbnail or generic logo fallback
+                    foreach ($item_desc->find('img') as $img) {
+                        if (! str_contains($img->src, 'prez')) {
+                            $item_image = $img->src;
                             break;
                         }
                     }
-                    if ($desc_title_found) {
-                        //Retrieve image for thumbnail or generic logo fallback
-                        foreach ($item_desc->find('img') as $img) {
-                            if (strpos($img->src, 'prez') === false) {
-                                $item_image = $img->src;
-                                break;
-                            }
-                        }
-                        $item_desc = trim($item_desc->innertext);
-                    } else {
-                        $item_desc = '<em>No description.</em>';
-                    }
-
-                    //Build and add final item
-                    $item = [];
-                    $item['uri'] = $item_browse_uri;
-                    $item['title'] = $item_title;
-                    $item['author'] = $item_author;
-                    $item['timestamp'] = $item_date;
-                    $item['enclosures'] = [$item_image];
-                    $item['content'] = $item_desc;
-                    $this->items[] = $item;
+                    $item_desc = trim($item_desc->innertext);
+                } else {
+                    $item_desc = '<em>No description.</em>';
                 }
+
+                // Build and add final item
+                $item = [];
+                $item['uri'] = $item_browse_uri;
+                $item['title'] = $item_title;
+                $item['author'] = $item_author;
+                $item['timestamp'] = $item_date;
+                $item['enclosures'] = [$item_image];
+                $item['content'] = $item_desc;
+                $this->items[] = $item;
             }
             $element = null;
         }
-        $results = null;
     }
 }

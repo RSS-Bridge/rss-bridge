@@ -3,29 +3,31 @@
 class UnraidCommunityApplicationsBridge extends BridgeAbstract
 {
     const NAME = 'Unraid Community Applications';
+
     const URI = 'https://forums.unraid.net/topic/38582-plug-in-community-applications/';
+
     const DESCRIPTION = 'Fetches the latest fifteen new apps/plugins from Unraid Community Applications';
+
     const MAINTAINER = 'Paroleen';
+
     const CACHE_TIMEOUT = 3600;
 
     const APPSURI = 'https://raw.githubusercontent.com/Squidly271/AppFeed/master/applicationFeed.json';
 
     private $apps = [];
 
-    private function fetchApps()
+    private function fetchApps(): void
     {
         $this->apps = getContents(self::APPSURI);
         $this->apps = json_decode($this->apps, true)['applist'];
     }
 
-    private function sortApps()
+    private function sortApps(): void
     {
-        usort($this->apps, function ($app1, $app2) {
-            return $app1['FirstSeen'] < $app2['FirstSeen'] ? 1 : -1;
-        });
+        usort($this->apps, fn (array $app1, array $app2): int => $app1['FirstSeen'] < $app2['FirstSeen'] ? 1 : -1);
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->fetchApps();
         $this->sortApps();
@@ -36,7 +38,7 @@ class UnraidCommunityApplicationsBridge extends BridgeAbstract
             $item = [];
             $item['title'] = $app['Name'];
             $item['timestamp'] = $app['FirstSeen'];
-            $item['author'] = explode('\'', $app['Repo'])[0];
+            $item['author'] = explode("'", $app['Repo'])[0];
             $item['content'] = '';
 
             if (isset($app['CategoryList'])) {

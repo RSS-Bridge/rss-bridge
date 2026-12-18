@@ -3,10 +3,14 @@
 class HonkaiImpactSeaBridge extends BridgeAbstract
 {
     const MAINTAINER = 'hpacleb';
+
     const NAME = 'Honkai Impact SEA';
+
     const URI = 'https://honkaiimpact3.hoyoverse.com/asia/en-us/news';
+
     const CACHE_TIMEOUT = 7200; // 2h
     const DESCRIPTION = 'News from the Honkai Impact SEA website';
+
     const PARAMETERS = [
         [
             'category' => [
@@ -18,14 +22,14 @@ class HonkaiImpactSeaBridge extends BridgeAbstract
                     'Updates' => 405,
                     'Events' => 406,
                     'Guides' => 407,
-                    'Other' => 408
+                    'Other' => 408,
                 ],
-                'defaultValue' => 403
-            ]
-        ]
+                'defaultValue' => 403,
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $category = $this->getInput('category');
 
@@ -53,7 +57,7 @@ class HonkaiImpactSeaBridge extends BridgeAbstract
 
             // Picture
             foreach ($article_json['data']['ext'] as $ext) {
-                if ($ext['arrtName'] == '新闻封面' && count($ext['value']) == 1) {
+                if ($ext['arrtName'] == '新闻封面' && count($ext['value']) === 1) {
                     $item['enclosures'] = [$ext['value'][0]['url']];
                     break;
                 }
@@ -63,12 +67,15 @@ class HonkaiImpactSeaBridge extends BridgeAbstract
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://honkaiimpact3.hoyoverse.com/favicon.ico';
     }
 
-    private function getArticleUri($json_item)
+    /**
+     * @param array<string, mixed> $json_item
+     */
+    private function getArticleUri(array $json_item): string
     {
         return 'https://honkaiimpact3.hoyoverse.com/asia/en-us/news/' . $json_item['contentId'];
     }

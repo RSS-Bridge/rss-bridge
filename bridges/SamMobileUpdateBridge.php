@@ -5,9 +5,13 @@ declare(strict_types=1);
 class SamMobileUpdateBridge extends BridgeAbstract
 {
     const NAME = 'SamMobile updates';
+
     const URI = 'https://www.sammobile.com/samsung/security/';
+
     const DESCRIPTION = 'Fetches the latest security patches for Samsung devices';
+
     const MAINTAINER = 'floviolleau';
+
     const PARAMETERS = [
         [
             'model' => [
@@ -19,12 +23,13 @@ class SamMobileUpdateBridge extends BridgeAbstract
                 'name' => 'Country',
                 'exampleValue' => 'EUX',
                 'required' => true,
-            ]
-        ]
+            ],
+        ],
     ];
+
     const CACHE_TIMEOUT = 7200; // 2h
 
-    public function collectData()
+    public function collectData(): void
     {
         $model = $this->getInput('model');
         $country = $this->getInput('country');
@@ -36,7 +41,7 @@ class SamMobileUpdateBridge extends BridgeAbstract
         foreach ($elementsDom as $elementDom) {
             $item = [];
 
-            $td = array_map(fn($cell) => trim($cell->plaintext), $elementDom->find('td'));
+            $td = array_map(fn ($cell): string => trim($cell->plaintext), $elementDom->find('td'));
 
             $title = 'Security patch: ' . $td[2] . ' - Android version: ' . $td[3] . ' - PDA: ' . $td[4];
             $text = 'Model: ' . $td[0] . '<br>Country/Carrier: ' . $td[1] . '<br>Security patch: ' . $td[2] . '<br>OS version: Android ' . $td[3] . '<br>PDA: ' . $td[4];

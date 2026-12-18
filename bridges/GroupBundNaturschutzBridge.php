@@ -1,10 +1,15 @@
 <?php
 
+declare(strict_types=1);
+
 class GroupBundNaturschutzBridge extends XPathAbstract
 {
     const NAME = 'BUND Naturschutz in Bayern e.V. - Kreisgruppen';
+
     const URI = 'https://www.bund-naturschutz.de/ueber-uns/organisation/kreisgruppen-ortsgruppen';
+
     const DESCRIPTION = 'Returns the latest news from specified BUND Naturschutz in Bayern e.V. local group (Germany)';
+
     const MAINTAINER = 'dweipert';
 
     const PARAMETERS = [
@@ -95,13 +100,18 @@ class GroupBundNaturschutzBridge extends XPathAbstract
     ];
 
     const XPATH_EXPRESSION_ITEM = '//div[@itemtype="http://schema.org/Article"]';
+
     const XPATH_EXPRESSION_ITEM_TITLE = './/*[@itemprop="headline"]';
+
     const XPATH_EXPRESSION_ITEM_CONTENT = './/*[@itemprop="description"]/text()';
+
     const XPATH_EXPRESSION_ITEM_URI = './/a/@href';
+
     const XPATH_EXPRESSION_ITEM_TIMESTAMP = './/*[@itemprop="datePublished"]/@datetime';
+
     const XPATH_EXPRESSION_ITEM_ENCLOSURES = './/img/@src';
 
-    protected function getSourceUrl()
+    protected function getSourceUrl(): string
     {
         return 'https://' . $this->getInput('group') . '.bund-naturschutz.de/aktuelles';
     }

@@ -3,18 +3,25 @@
 class Formula1Bridge extends BridgeAbstract
 {
     const NAME = 'Formula1';
+
     const URI = 'https://formula1.com/';
+
     const DESCRIPTION = 'Returns latest official Formula 1 news';
+
     const MAINTAINER = 'axor-mst';
 
     const API_KEY = 'xZ7AOODSjiQadLsIYWefQrpCSQVDbHGC';
+
     const API_URL = 'https://api.formula1.com/v1/editorial/articles?limit=%u';
 
     const ARTICLE_AUTHOR = 'Formula 1';
+
     const ARTICLE_URL = 'https://formula1.com/en/latest/article/%s.%s';
 
     const LIMIT_MIN = 1;
+
     const LIMIT_DEFAULT = 10;
+
     const LIMIT_MAX = 100;
 
     const PARAMETERS = [
@@ -25,12 +32,12 @@ class Formula1Bridge extends BridgeAbstract
                 'required' => false,
                 'title' => 'Number of articles to return',
                 'exampleValue' => self::LIMIT_DEFAULT,
-                'defaultValue' => self::LIMIT_DEFAULT
-            ]
-        ]
+                'defaultValue' => self::LIMIT_DEFAULT,
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $limit = $this->getInput('limit') ?: self::LIMIT_DEFAULT;
         $limit = min(self::LIMIT_MAX, max(self::LIMIT_MIN, $limit));
@@ -39,7 +46,7 @@ class Formula1Bridge extends BridgeAbstract
         $json = json_decode(getContents($url, [
             'Accept: application/json',
             'apikey: ' . self::API_KEY,
-            'locale: en'
+            'locale: en',
         ]));
         if (property_exists($json, 'error')) {
             throwServerException($json->message);

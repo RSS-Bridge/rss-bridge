@@ -3,9 +3,13 @@
 class AuctionetBridge extends BridgeAbstract
 {
     const NAME = 'Auctionet';
+
     const URI = 'https://www.auctionet.com';
+
     const DESCRIPTION = 'Fetches info about auction objects from Auctionet (an auction platform for many European auction houses)';
+
     const MAINTAINER = 'Qluxzz';
+
     const PARAMETERS = [[
         'category' => [
             'name' => 'Category',
@@ -180,7 +184,7 @@ class AuctionetBridge extends BridgeAbstract
                 'Wine, Port & Spirits' => [
                     'All' => '170-wine-port-spirits',
                 ],
-            ]
+            ],
         ],
         'sort_order' => [
             'name' => 'Sort order',
@@ -193,7 +197,7 @@ class AuctionetBridge extends BridgeAbstract
                 'Ending soonest' => 'end_asc_active',
                 'Lowest estimate' => 'estimate_asc',
                 'Highest estimate' => 'estimate_desc',
-                'Recently added' => 'recent'
+                'Recently added' => 'recent',
             ],
         ],
         'country' => [
@@ -206,8 +210,8 @@ class AuctionetBridge extends BridgeAbstract
                 'Germany' => 'DE',
                 'Spain' => 'ES',
                 'Sweden' => 'SE',
-                'United Kingdom' => 'GB'
-            ]
+                'United Kingdom' => 'GB',
+            ],
         ],
         'language' => [
             'name' => 'Language',
@@ -225,23 +229,21 @@ class AuctionetBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 3600; // 1 hour
 
-    private $title;
+    private ?string $title = null;
 
-    public function collectData()
+    public function collectData(): void
     {
         // Each page contains 48 auctions
         // So we fetch 10 pages so we decrease the likelihood
         // of missing auctions between feed refreshes
 
         // Fetch first page and use that to get title
-        {
-            $url = $this->getUrl(1);
-            $data = getContents($url);
+        $url = $this->getUrl(1);
+        $data = getContents($url);
 
-            $title = $this->getDocumentTitle($data);
+        $this->title = $this->getDocumentTitle($data);
 
-            $this->items = array_merge($this->items, $this->parsePageData($data));
-        }
+        $this->items = array_merge($this->items, $this->parsePageData($data));
 
         // Fetch remaining pages
         for ($page = 2; $page <= 10; $page++) {
@@ -258,10 +260,9 @@ class AuctionetBridge extends BridgeAbstract
         return $this->title ?: parent::getName();
     }
 
-
     /* HELPERS */
 
-    private function getUrl($page)
+    private function getUrl(int $page): string
     {
         $category = $this->getInput('category');
         $language = $this->getInput('language');
@@ -285,23 +286,17 @@ class AuctionetBridge extends BridgeAbstract
             $query['country_code'] = $country;
         }
 
-        if (count($query) > 0) {
-            $url = $url . '?' . http_build_query($query);
-        }
-
-        return $url;
+        return $url . '?' . http_build_query($query);
     }
 
-    private function getDocumentTitle($data)
+    private function getDocumentTitle($data): string
     {
         $title_elem = '<title>';
-        $title_elem_length = strlen($title_elem);
         $title_start = strpos($data, $title_elem);
         $title_end = strpos($data, '</title>', $title_start);
-        $title_length = $title_end - $title_start + strlen($title_elem);
-        $title = substr($data, $title_start + strlen($title_elem), $title_length);
+        $title_length = $title_end - $title_start - strlen($title_elem);
 
-        return $title;
+        return substr($data, $title_start + strlen($title_elem), $title_length);
     }
 
     /**
@@ -309,7 +304,7 @@ class AuctionetBridge extends BridgeAbstract
      * as a HTML entities encoded JSON structure
      * which is used to hydrate the React component for the list of auctions
      */
-    private function parsePageData($data)
+    private function parsePageData($data): array
     {
         $key = 'data-react-props="';
         $keyLength = strlen($key);
@@ -334,7 +329,7 @@ class AuctionetBridge extends BridgeAbstract
                 'title' => $title,
                 'uri' => self::URI . $relative_url,
                 'uid' => $id,
-                'content' => count($images) > 0 ? "<img src='$images[0]'/><br/>$title" : $title,
+                'content' => count($images) > 0 ? "<img src='{$images[0]}'/><br/>{$title}" : $title,
                 'enclosures' => array_slice($images, 1),
             ];
         }

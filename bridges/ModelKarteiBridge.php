@@ -3,22 +3,26 @@
 class ModelKarteiBridge extends BridgeAbstract
 {
     const NAME = 'model-kartei.de';
+
     const URI = 'https://www.model-kartei.de/';
+
     const DESCRIPTION = 'Get the public comp card gallery';
+
     const MAINTAINER = 'fulmeek';
+
     const PARAMETERS = [[
         'model_id' => [
             'name'          => 'Model ID',
             'required' => true,
-            'exampleValue'  => '614931'
-        ]
+            'exampleValue'  => '614931',
+        ],
     ]];
 
     const LIMIT_ITEMS = 10;
 
     private $feedName = '';
 
-    public function collectData()
+    public function collectData(): void
     {
         $model_id = preg_replace('/[^0-9]/', '', $this->getInput('model_id'));
         if (empty($model_id)) {
@@ -33,7 +37,7 @@ class ModelKarteiBridge extends BridgeAbstract
         }
 
         $itemlist = $html->find('#photoList .photoPreview');
-        if (!$itemlist) {
+        if (! $itemlist) {
             throwServerException('No gallery');
         }
 
@@ -44,13 +48,13 @@ class ModelKarteiBridge extends BridgeAbstract
 
             $item = [];
 
-            $title      = $element->title;
-            $date       = $element->{'data-date'};
-            $author     = $this->feedName;
-            $text       = '';
+            $title = $element->title;
+            $date = $element->{'data-date'};
+            $author = $this->feedName;
+            $text = '';
 
-            $objImage   = $element->find('a.photoLink img', 0);
-            $objLink    = $element->find('a.photoLink', 0);
+            $objImage = $element->find('a.photoLink img', 0);
+            $objLink = $element->find('a.photoLink', 0);
 
             if ($objLink) {
                 $page = getSimpleHTMLDOMCached($objLink->href);
@@ -85,22 +89,22 @@ class ModelKarteiBridge extends BridgeAbstract
                 }
             }
 
-            $item['title']      = $title;
-            $item['timestamp']  = $date;
-            $item['author']     = $author;
+            $item['title'] = $title;
+            $item['timestamp'] = $date;
+            $item['author'] = $author;
 
             if ($objImage) {
                 $item['content'] = '<img src="' . $objImage->src . '"/>';
             }
             if ($objLink) {
                 $item['uri'] = $objLink->href;
-                if (!empty($item['content'])) {
+                if (! empty($item['content'])) {
                     $item['content'] = '<a href="' . $objLink->href . '" target="_blank">' . $item['content'] . '</a>';
                 }
             } else {
                 $item['uri'] = 'urn:sha1:' . hash('sha1', $item['content']);
             }
-            if (!empty($text)) {
+            if (! empty($text)) {
                 $item['content'] = '<p>' . $text . '</p>' . $item['content'];
             }
 
@@ -110,7 +114,7 @@ class ModelKarteiBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!empty($this->feedName)) {
+        if (! empty($this->feedName)) {
             return $this->feedName . ' - ' . self::NAME;
         }
         return parent::getName();

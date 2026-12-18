@@ -3,10 +3,14 @@
 class MozillaBugTrackerBridge extends BridgeAbstract
 {
     const NAME = 'Mozilla Bug Tracker';
+
     const URI = 'https://bugzilla.mozilla.org';
+
     const DESCRIPTION = 'DEPRECATED: Use BugzillaBridge instead.
 Returns feeds for bug comments';
+
     const MAINTAINER = 'AntoineTurmel';
+
     const PARAMETERS = [
         'Bug comments' => [
             'id' => [
@@ -14,14 +18,14 @@ Returns feeds for bug comments';
                 'type' => 'number',
                 'required' => true,
                 'title' => 'Insert bug tracking ID',
-                'exampleValue' => 121241
+                'exampleValue' => 121241,
             ],
             'limit' => [
                 'name' => 'Number of comments to return',
                 'type' => 'number',
                 'required' => false,
                 'title' => 'Specify number of comments to return',
-                'defaultValue' => -1
+                'defaultValue' => -1,
             ],
             'sorting' => [
                 'name' => 'Sorting',
@@ -31,21 +35,22 @@ Returns feeds for bug comments';
                 'defaultValue' => 'of',
                 'values' => [
                     'Oldest first' => 'of',
-                    'Latest first' => 'lf'
-                ]
-            ]
-        ]
+                    'Latest first' => 'lf',
+                ],
+            ],
+        ],
     ];
 
-    private $bugid = '';
+    private string $bugid = '';
+
     private $bugdesc = '';
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::URI . '/extensions/BMO/web/images/favicon.ico';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $limit = $this->getInput('limit');
         $sorting = $this->getInput('sorting');
@@ -111,7 +116,6 @@ Returns feeds for bug comments';
                 return parent::getURI()
                 . '/show_bug.cgi?id='
                 . $this->getInput('id');
-                break;
             default:
                 return parent::getURI();
         }
@@ -126,7 +130,6 @@ Returns feeds for bug comments';
                 . $this->bugdesc
                 . ' - '
                 . parent::getName();
-                break;
             default:
                 return parent::getName();
         }

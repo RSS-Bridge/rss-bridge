@@ -3,9 +3,13 @@
 class ThreadsBridge extends BridgeAbstract
 {
     const NAME = 'Threads';
+
     const URI = 'https://www.threads.com/';
+
     const DESCRIPTION = 'Say more with Threads &#x2014; Instagram&#039;s new text app.';
+
     const MAINTAINER = 'mdemoss';
+
     const CACHE_TIMEOUT = 3600;
 
     const PARAMETERS = [
@@ -14,25 +18,26 @@ class ThreadsBridge extends BridgeAbstract
                 'name' => 'username',
                 'required' => true,
                 'exampleValue' => 'zuck',
-                'title' => 'Insert a user name'
+                'title' => 'Insert a user name',
             ],
             'limit' => [
                 'name' => 'Limit',
                 'type' => 'number',
                 'required' => false,
                 'title' => 'Specify number of posts to fetch',
-                'defaultValue' => 5
-            ]
-        ]
+                'defaultValue' => 5,
+            ],
+        ],
     ];
 
     protected $feedName = self::NAME;
+
     public function getName()
     {
         return $this->feedName;
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         // By username
         $regex = '/^(https?:\/\/)?(www\.)?threads\.com\/(@)?([^\/?\n]+)/';
@@ -44,14 +49,14 @@ class ThreadsBridge extends BridgeAbstract
         return null;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return self::URI . '@' . $this->getInput('u');
     }
 
     // https://stackoverflow.com/a/3975706/421140
     // Found this in FlaschenpostBridge, modified to return an array and take an object.
-    private function recursiveFind($haystack, $needle)
+    private function recursiveFind($haystack, string $needle): array
     {
         $found = [];
         $iterator = new \RecursiveArrayIterator($haystack);
@@ -67,7 +72,7 @@ class ThreadsBridge extends BridgeAbstract
         return $found;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOMCached($this->getURI(), static::CACHE_TIMEOUT);
 
@@ -78,16 +83,16 @@ class ThreadsBridge extends BridgeAbstract
         foreach ($jsonBlobs as $jsonBlob) {
             // The structure of the JSON document is likely to change, but we're looking for "post" objects
             foreach ($this->recursiveFind(json_decode($jsonBlob->innertext), 'post') as $post) {
-                if (!is_object($post) && !is_array($post)) {
+                if (! is_object($post) && ! is_array($post)) {
                     continue;
                 }
-                $post = (array)$post;
-                if (!isset($post['code'])) {
+                $post = (array) $post;
+                if (! isset($post['code'])) {
                     continue;
                 }
                 $candidateCode = $post['code'];
                 // code should be like CzZk4-USq1O or Cy3m1VnRiwP or Cywjyrdv9T6 or CzZk4-USq1O
-                if (grapheme_strlen($candidateCode) == 11 and !isset($gatheredPosts[$candidateCode])) {
+                if (grapheme_strlen($candidateCode) == 11 && ! isset($gatheredPosts[$candidateCode])) {
                     $gatheredPosts[$candidateCode] = [
                         'code' => $candidateCode,
                         'taken_at' => $post['taken_at'] ?? null,

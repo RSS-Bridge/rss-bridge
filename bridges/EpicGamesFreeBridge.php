@@ -3,10 +3,14 @@
 class EpicGamesFreeBridge extends BridgeAbstract
 {
     const NAME = 'Epic Games Free Games';
+
     const MAINTAINER = 'phantop';
+
     const URI = 'https://store.epicgames.com/';
+
     const DESCRIPTION = 'Returns the latest free games from Epic Games';
-    const PARAMETERS = [ [
+
+    const PARAMETERS = [[
         'locale' => [
             'name' => 'Language',
             'type' => 'list',
@@ -35,10 +39,10 @@ class EpicGamesFreeBridge extends BridgeAbstract
             'name' => 'Country',
             'title' => 'Country store to check for deals',
             'defaultValue' => 'US',
-        ]
+        ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = 'https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?';
         $params = [
@@ -53,7 +57,7 @@ class EpicGamesFreeBridge extends BridgeAbstract
         foreach ($data as $element) {
             $promo = $element['promotions']['promotionalOffers'][0]['promotionalOffers'][0] ?? false;
             if (
-                !$promo ||
+                ! $promo ||
                 $promo['discountSetting']['discountType'] !== 'PERCENTAGE' ||
                 $promo['discountSetting']['discountPercentage'] !== 0
             ) {
@@ -69,7 +73,7 @@ class EpicGamesFreeBridge extends BridgeAbstract
             $item = [
                 'author' => $element['seller']['name'],
                 'content' => $element['description'],
-                'enclosures' => array_map(fn($item) => $item['url'] . '#.image', $element['keyImages']), // Force image usage.
+                'enclosures' => array_map(fn (array $item): string => $item['url'] . '#.image', $element['keyImages']), // Force image usage.
                 'timestamp' => strtotime($promo['startDate']),
                 'title' => $element['title'],
                 'uri' => $uri,
@@ -78,9 +82,8 @@ class EpicGamesFreeBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
-        $uri = parent::getURI() . $this->getInput('locale') . '/free-games';
-        return $uri;
+        return parent::getURI() . $this->getInput('locale') . '/free-games';
     }
 }

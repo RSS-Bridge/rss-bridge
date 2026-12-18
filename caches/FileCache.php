@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 class FileCache implements CacheInterface
 {
-    private Logger $logger;
+    private readonly Logger $logger;
     private array $config;
 
     public function __construct(
@@ -77,7 +77,11 @@ class FileCache implements CacheInterface
     {
         foreach (scandir($this->config['path']) as $filename) {
             $cacheFile = $this->config['path'] . $filename;
-            $excluded = ['.' => true, '..' => true, '.gitkeep' => true];
+            $excluded = [
+                '.' => true,
+                '..' => true,
+                '.gitkeep' => true,
+            ];
             if (isset($excluded[$filename]) || !is_file($cacheFile)) {
                 continue;
             }
@@ -87,12 +91,16 @@ class FileCache implements CacheInterface
 
     public function prune(): void
     {
-        if (! $this->config['enable_purge']) {
+        if (!$this->config['enable_purge']) {
             return;
         }
         foreach (scandir($this->config['path']) as $filename) {
             $cacheFile = $this->config['path'] . $filename;
-            $excluded = ['.' => true, '..' => true, '.gitkeep' => true];
+            $excluded = [
+                '.' => true,
+                '..' => true,
+                '.gitkeep' => true,
+            ];
             if (isset($excluded[$filename]) || !is_file($cacheFile)) {
                 continue;
             }
@@ -117,7 +125,7 @@ class FileCache implements CacheInterface
         return $this->config['path'] . hash('md5', $key) . '.cache';
     }
 
-    public function getConfig()
+    public function getConfig(): array
     {
         return $this->config;
     }

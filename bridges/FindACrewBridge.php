@@ -3,9 +3,13 @@
 class FindACrewBridge extends BridgeAbstract
 {
     const MAINTAINER = 'couraudt';
+
     const NAME = 'Find A Crew';
+
     const URI = 'https://www.findacrew.net';
+
     const DESCRIPTION = 'Returns the newest sailing offers.';
+
     const PARAMETERS = [
         [
             'type' => [
@@ -14,50 +18,54 @@ class FindACrewBridge extends BridgeAbstract
                 'type' => 'list',
                 'values' => [
                     'Find a boat' => 'boat',
-                    'Find a crew' => 'crew'
-                ]
+                    'Find a crew' => 'crew',
+                ],
             ],
             'long' => [
                 'name' => 'Longitude of the searched location',
-                'title' => 'Center the search at that longitude (e.g: -42.02)'
+                'title' => 'Center the search at that longitude (e.g: -42.02)',
             ],
             'lat' => [
                 'name' => 'Latitude of the searched location',
-                'title' => 'Center the search at that latitude (e.g: 12.42)'
+                'title' => 'Center the search at that latitude (e.g: 12.42)',
             ],
             'distance' => [
                 'name' => 'Limit boundary of search in KM',
-                'title' => 'Boundary of the search in kilometers when using longitude and latitude'
+                'title' => 'Boundary of the search in kilometers when using longitude and latitude',
             ],
             'limit' => self::LIMIT,
-        ]
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->getURI();
 
         if ($this->getInput('type') == 'boat') {
-            $data = ['SrhLstBtAction' => 'Create'];
+            $data = [
+                'SrhLstBtAction' => 'Create',
+            ];
         } else {
-            $data = ['SrhLstCwAction' => 'Create'];
+            $data = [
+                'SrhLstCwAction' => 'Create',
+            ];
         }
 
         if ($this->getInput('long') && $this->getInput('lat')) {
             $data['real_LocSrh_Lng'] = $this->getInput('long');
             $data['real_LocSrh_Lat'] = $this->getInput('lat');
             if ($this->getInput('distance')) {
-                $data['LocDis'] = (int)$this->getInput('distance') * 1000;
+                $data['LocDis'] = (int) $this->getInput('distance') * 1000;
             }
         }
 
         $header = [
-            'Content-Type: application/x-www-form-urlencoded'
+            'Content-Type: application/x-www-form-urlencoded',
         ];
 
         $opts = [
             CURLOPT_CUSTOMREQUEST => 'POST',
-            CURLOPT_POSTFIELDS => http_build_query($data) . "\n"
+            CURLOPT_POSTFIELDS => http_build_query($data) . "\n",
         ];
 
         $html = getSimpleHTMLDOM($url, $header, $opts);
@@ -83,7 +91,7 @@ class FindACrewBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $uri = parent::getURI();
         // Those params must be in the URL

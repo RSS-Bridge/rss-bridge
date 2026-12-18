@@ -2,13 +2,15 @@
 
 /**
  * Render template using base.html.php as base
+ *
+ * @param array<string, mixed> $context
  */
 function render(string $template, array $context = []): string
 {
     if ($template === 'base.html.php') {
         throw new \Exception('Do not render base.html.php into itself');
     }
-    $context['messages'] = $context['messages'] ?? [];
+    $context['messages'] ??= [];
     if (Configuration::getConfig('system', 'message')) {
         $context['messages'][] = [
             'body' => Configuration::getConfig('system', 'message'),
@@ -18,11 +20,11 @@ function render(string $template, array $context = []): string
     if (Configuration::getConfig('system', 'env') === 'dev') {
         $context['messages'][] = [
             'body' => 'System environment: dev',
-            'level' => 'error'
+            'level' => 'error',
         ];
         $context['messages'][] = [
             'body' => sprintf('Cache type: %s', Configuration::getConfig('cache', 'type')),
-            'level' => 'info'
+            'level' => 'info',
         ];
     }
     $context['page'] = render_template($template, $context);
@@ -33,6 +35,8 @@ function render(string $template, array $context = []): string
  * Render php template with context
  *
  * DO NOT PASS USER INPUT IN $template OR $context (keys!)
+ *
+ * @param array<string, mixed> $context
  */
 function render_template(string $template, array $context = []): string
 {
@@ -120,14 +124,14 @@ function html_tag(
         'selected',
     ];
 
-    $s = "<$name";
+    $s = "<{$name}";
 
     foreach ($attributes as $k => $v) {
-        if (in_array($k, $strings)) {
+        if (in_array($k, $strings, true)) {
             if ($v) {
                 $s .= sprintf(' %s="%s"', $k, e($v));
             }
-        } elseif (in_array($k, $booleans)) {
+        } elseif (in_array($k, $booleans, true)) {
             if ($v === true) {
                 $s .= sprintf(' %s', $k);
             }
@@ -174,7 +178,7 @@ function sanitize(
             $element->outertext = '';
         } else {
             foreach ($element->getAllAttributes() as $attributeName => $attribute) {
-                if (!in_array($attributeName, $attributes_to_keep)) {
+                if (! in_array($attributeName, $attributes_to_keep)) {
                     $element->removeAttribute($attributeName);
                 }
             }
@@ -188,9 +192,8 @@ function break_annoying_html_tags(string $html): string
 {
     $html = str_replace('<script', '<&zwnj;script', $html); // Disable scripts, but leave them visible.
     $html = str_replace('<iframe', '<&zwnj;iframe', $html);
-    $html = str_replace('<link', '<&zwnj;link', $html);
     // We leave alone object and embed so that videos can play in RSS readers.
-    return $html;
+    return str_replace('<link', '<&zwnj;link', $html);
 }
 
 /**
@@ -216,8 +219,8 @@ function break_annoying_html_tags(string $html): string
  * </html>
  * ```
  *
- * @param string $htmlContent The HTML content
- * @return string The HTML content with all ocurrences replaced
+ * @param string|simple_html_dom_node $htmlContent The HTML content
+ * @return simple_html_dom The HTML content with all ocurrences replaced
  */
 function backgroundToImg($htmlContent)
 {
@@ -240,9 +243,10 @@ function backgroundToImg($htmlContent)
  *
  * @link https://github.com/plaidfluff/php-urljoin php-urljoin
  *
- * @param string|object $dom The HTML content. Supports HTML objects or string objects
+ * @template T
+ * @param T $dom The HTML content. Supports HTML objects or string objects
  * @param string $url Fully qualified URL to the page containing relative links
- * @return string|object Content with fixed URLs.
+ * @return (T is string ? string : T) Content with fixed URLs (same type as input).
  */
 function defaultLinkTo($dom, $url)
 {
@@ -260,13 +264,9 @@ function defaultLinkTo($dom, $url)
 
     // Work around bug in simple_html_dom->getElementsByTagName
     if ($dom instanceof simple_html_dom) {
-        $findByTag = function ($name) use ($dom) {
-            return $dom->getElementsByTagName($name, null);
-        };
+        $findByTag = fn ($name) => $dom->getElementsByTagName($name, null);
     } else {
-        $findByTag = function ($name) use ($dom) {
-            return $dom->getElementsByTagName($name);
-        };
+        $findByTag = fn ($name) => $dom->getElementsByTagName($name);
     }
 
     foreach ($findByTag('img') as $image) {
@@ -303,7 +303,7 @@ function defaultLinkTo($dom, $url)
  * @param string $srcset Content of srcset html attribute
  * @return array Content of srcset attribute as { size => url } array
  */
-function parseSrcset(string $srcset)
+function parseSrcset(string $srcset): array
 {
     // The srcset format is more tricky to parse that it seems:
     //   URLs may contain commas, and space after comma is not mandatory, so the following is valid:
@@ -356,8 +356,9 @@ function parseSrcsetLargestImageUrl(string $srcset)
  * them back to regular ones such as 'src', making them loadable in RSS readers.
  * It also converts <picture> elements to plain <img> elements.
  *
- * @param string|object $content The HTML content. Supports HTML objects or string objects
- * @return string|object Content with fixed image/frame URLs (same type as input).
+ * @template T
+ * @param T $dom The HTML content. Supports HTML objects or string objects
+ * @return (T is string ? string : T) Content with fixed image/frame URLs (same type as input).
  */
 function convertLazyLoading($dom)
 {
@@ -369,15 +370,15 @@ function convertLazyLoading($dom)
 
     // Process standalone images, embeds and picture sources
     foreach ($dom->find('img, iframe, source') as $img) {
-        if (!empty($img->getAttribute('data-src'))) {
+        if (! empty($img->getAttribute('data-src'))) {
             $img->src = $img->getAttribute('data-src');
-        } elseif (!empty($img->getAttribute('data-srcset'))) {
+        } elseif (! empty($img->getAttribute('data-srcset'))) {
             $img->src = parseSrcsetLargestImageUrl($img->getAttribute('data-srcset'));
-        } elseif (!empty($img->getAttribute('data-lazy-src'))) {
+        } elseif (! empty($img->getAttribute('data-lazy-src'))) {
             $img->src = $img->getAttribute('data-lazy-src');
-        } elseif (!empty($img->getAttribute('data-orig-file'))) {
+        } elseif (! empty($img->getAttribute('data-orig-file'))) {
             $img->src = $img->getAttribute('data-orig-file');
-        } elseif (!empty($img->getAttribute('srcset'))) {
+        } elseif (! empty($img->getAttribute('srcset'))) {
             $img->src = parseSrcsetLargestImageUrl($img->getAttribute('srcset'));
         } else {
             continue; // Proceed to next element without removing attributes
@@ -403,7 +404,7 @@ function convertLazyLoading($dom)
     // so we replace the whole <picture> with a standalone <img> from within the <picture>
     foreach ($dom->find('picture') as $picture) {
         $img = $picture->find('img, source', 0);
-        if (!empty($img)) {
+        if (! empty($img)) {
             if ($img->tag == 'source') {
                 $img->tag = 'img';
             }
@@ -416,7 +417,7 @@ function convertLazyLoading($dom)
     // If the expected return type is object, reload the DOM to make sure
     // all $picture->outertext rewritten above are converted back to objects
     $dom = $dom->outertext;
-    if (!$string_convert) {
+    if (! $string_convert) {
         $dom = str_get_html($dom);
     }
 
@@ -429,15 +430,14 @@ function convertLazyLoading($dom)
  * @param string $string Input string, e.g. `<div>Post author: John Doe</div>`
  * @param string $start Start delimiter, e.g. `author: `
  * @param string $end End delimiter, e.g. `<`
- * @return string|bool Extracted string, e.g. `John Doe`, or false if the
+ * @return string|false Extracted string, e.g. `John Doe`, or false if the
  * delimiters were not found.
  */
-function extractFromDelimiters($string, $start, $end)
+function extractFromDelimiters($string, $start, $end): string|false
 {
-    if (strpos($string, $start) !== false) {
+    if (str_contains($string, $start)) {
         $section_retrieved = substr($string, strpos($string, $start) + strlen($start));
-        $section_retrieved = substr($section_retrieved, 0, strpos($section_retrieved, $end));
-        return $section_retrieved;
+        return substr($section_retrieved, 0, strpos($section_retrieved, $end));
     }
     return false;
 }
@@ -452,7 +452,7 @@ function extractFromDelimiters($string, $start, $end)
  */
 function stripWithDelimiters($string, $start, $end)
 {
-    while (strpos($string, $start) !== false) {
+    while (str_contains($string, $start)) {
         $section_to_remove = substr($string, strpos($string, $start));
         $section_to_remove = substr($section_to_remove, 0, strpos($section_to_remove, $end) + strlen($end));
         $string = str_replace($section_to_remove, '', $string);
@@ -486,9 +486,9 @@ function stripRecursiveHTMLSection($string, $tag_name, $tag_start)
     $close_tag_length = strlen($close_tag);
 
     // Make sure the provided $tag_start argument matches the provided $tag_name argument
-    if (strpos($tag_start, $open_tag) === 0) {
+    if (str_starts_with($tag_start, $open_tag)) {
         // While tag_start is present, there is at least one remaining section to remove
-        while (strpos($string, $tag_start) !== false) {
+        while (str_contains($string, $tag_start)) {
             // In order to locate the end of the section, we attempt each closing tag until we find the right one
             // We know we found the right one when the amount of "<tag" is the same as amount of "</tag"
             // When the attempted "</tag" is not the correct one, we increase $search_offset to skip it
@@ -535,7 +535,7 @@ function markdownToHtml($string, $config = [])
         } elseif ($option === 'urlsLinked') {
             $Parsedown->setUrlsLinked($value);
         } else {
-            throw new \InvalidArgumentException("Invalid Parsedown option \"$option\"");
+            throw new \InvalidArgumentException("Invalid Parsedown option \"{$option}\"");
         }
     }
     return $Parsedown->text($string);
@@ -549,7 +549,7 @@ function markdownToHtml($string, $config = [])
  * @param string $string A string containing a YouTube video URL or directly a video ID.
  * @return string A HTML snippet either with an iframe or a clickable thumbnail. An empty string if no YouTube video ID is found.
  */
-function handleYoutube(string $string)
+function handleYoutube(string $string): string
 {
     $useIframe = Configuration::getConfig('youtube', 'iframe');
     $useNocookie = Configuration::getConfig('youtube', 'nocookie');
@@ -573,28 +573,27 @@ function handleYoutube(string $string)
         return render_template(__DIR__ . '/../templates/youtube-iframe.html.php', [
             'url' => $embedUri,
         ]);
-    } else {
-        $videoUri = 'https://www.youtube.com/watch?v=' . $videoID;
-
-        $thumbnailJpegBaseUri = 'https://i.ytimg.com/vi/' . $videoID;
-        $jpegSrcset = sprintf(
-            '%1$s/mqdefault.jpg 320w, %1$s/0.jpg 480w, %1$s/hqdefault.jpg 481w, %1$s/sddefault.jpg 640w, %1$s/hq720.jpg 720w, %1$s/maxresdefault.jpg 721w',
-            $thumbnailJpegBaseUri
-        );
-
-        $thumbnailWebpBaseUri = 'https://i.ytimg.com/vi_webp/' . $videoID;
-        $webpSrcset = sprintf(
-            '%1$s/mqdefault.webp 320w, %1$s/0.webp 480w, %1$s/hqdefault.webp 481w, %1$s/sddefault.webp 640w, %1$s/hq720.webp 720w, %1$s/maxresdefault.webp 721w',
-            $thumbnailWebpBaseUri
-        );
-
-        $fallbackUri = $thumbnailJpegBaseUri . '/maxresdefault.jpg';
-
-        return render_template(__DIR__ . '/../templates/youtube-picture.html.php', [
-            'videoUri'      => $videoUri,
-            'webpSrcset'    => $webpSrcset,
-            'jpegSrcset'    => $jpegSrcset,
-            'fallbackUri'   => $fallbackUri,
-        ]);
     }
+    $videoUri = 'https://www.youtube.com/watch?v=' . $videoID;
+
+    $thumbnailJpegBaseUri = 'https://i.ytimg.com/vi/' . $videoID;
+    $jpegSrcset = sprintf(
+        '%1$s/mqdefault.jpg 320w, %1$s/0.jpg 480w, %1$s/hqdefault.jpg 481w, %1$s/sddefault.jpg 640w, %1$s/hq720.jpg 720w, %1$s/maxresdefault.jpg 721w',
+        $thumbnailJpegBaseUri
+    );
+
+    $thumbnailWebpBaseUri = 'https://i.ytimg.com/vi_webp/' . $videoID;
+    $webpSrcset = sprintf(
+        '%1$s/mqdefault.webp 320w, %1$s/0.webp 480w, %1$s/hqdefault.webp 481w, %1$s/sddefault.webp 640w, %1$s/hq720.webp 720w, %1$s/maxresdefault.webp 721w',
+        $thumbnailWebpBaseUri
+    );
+
+    $fallbackUri = $thumbnailJpegBaseUri . '/maxresdefault.jpg';
+
+    return render_template(__DIR__ . '/../templates/youtube-picture.html.php', [
+        'videoUri'      => $videoUri,
+        'webpSrcset'    => $webpSrcset,
+        'jpegSrcset'    => $jpegSrcset,
+        'fallbackUri'   => $fallbackUri,
+    ]);
 }

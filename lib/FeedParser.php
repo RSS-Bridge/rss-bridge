@@ -22,7 +22,7 @@ final class FeedParser
         $xmlErrors = libxml_get_errors();
         libxml_use_internal_errors(false);
         if ($xml === false) {
-            if ($xmlErrors) {
+            if ($xmlErrors !== []) {
                 $firstXmlErrorMessage = $xmlErrors[0]->message;
             }
             throw new \Exception(sprintf('Unable to parse xml: %s', $firstXmlErrorMessage ?? ''));
@@ -36,10 +36,10 @@ final class FeedParser
         if (isset($xml->item[0])) {
             // rss 1.0
             $channel = $xml->channel[0];
-            $feed['title'] = trim((string)$channel->title);
-            $feed['uri'] = trim((string)$channel->link);
+            $feed['title'] = trim((string) $channel->title);
+            $feed['uri'] = trim((string) $channel->link);
             if (isset($channel->image->url)) {
-                $feed['icon'] = trim((string)$channel->image->url);
+                $feed['icon'] = trim((string) $channel->image->url);
             }
             foreach ($xml->item as $item) {
                 $feed['items'][] = $this->parseRss1Item($item);
@@ -47,27 +47,27 @@ final class FeedParser
         } elseif (isset($xml->channel[0])) {
             // rss 2.0
             $channel = $xml->channel[0];
-            $feed['title'] = trim((string)$channel->title);
-            $feed['uri'] = trim((string)$channel->link);
+            $feed['title'] = trim((string) $channel->title);
+            $feed['uri'] = trim((string) $channel->link);
             if (isset($channel->image->url)) {
-                $feed['icon'] = trim((string)$channel->image->url);
+                $feed['icon'] = trim((string) $channel->image->url);
             }
             foreach ($channel->item as $item) {
                 $feed['items'][] = $this->parseRss2Item($item);
             }
         } elseif (isset($xml->entry[0])) {
             // atom 1.0
-            $feed['title'] = (string)$xml->title;
+            $feed['title'] = (string) $xml->title;
             // Find best link (only one, or first of 'alternate')
-            if (!isset($xml->link)) {
+            if (! isset($xml->link)) {
                 $feed['uri'] = '';
             } elseif (count($xml->link) === 1) {
-                $feed['uri'] = (string)$xml->link[0]['href'];
+                $feed['uri'] = (string) $xml->link[0]['href'];
             } else {
                 $feed['uri'] = '';
                 foreach ($xml->link as $link) {
                     if (strtolower((string) $link['rel']) === 'alternate') {
-                        $feed['uri'] = (string)$link['href'];
+                        $feed['uri'] = (string) $link['href'];
                         break;
                     }
                 }
@@ -91,7 +91,7 @@ final class FeedParser
     {
         // Remove Unicode BOM
         $bom = pack('H*', 'EFBBBF');
-        $xmlString = preg_replace("/^$bom/", '', $xmlString);
+        $xmlString = preg_replace("/^{$bom}/", '', $xmlString);
 
         $problematicStrings = [
             '&nbsp;',
@@ -105,16 +105,16 @@ final class FeedParser
     {
         $item = $this->parseRss2Item($feedItem);
         if (isset($feedItem->id)) {
-            $item['uri'] = (string)$feedItem->id;
+            $item['uri'] = (string) $feedItem->id;
         }
         if (isset($feedItem->title)) {
-            $item['title'] = trim(html_entity_decode((string)$feedItem->title));
+            $item['title'] = trim(html_entity_decode((string) $feedItem->title));
         }
         if (isset($feedItem->updated)) {
-            $item['timestamp'] = strtotime((string)$feedItem->updated);
+            $item['timestamp'] = strtotime((string) $feedItem->updated);
         }
         if (isset($feedItem->author)) {
-            $item['author'] = (string)$feedItem->author->name;
+            $item['author'] = (string) $feedItem->author->name;
         }
         if (isset($feedItem->content)) {
             $contentChildren = $feedItem->content->children();
@@ -125,20 +125,20 @@ final class FeedParser
                 }
                 $item['content'] = $content;
             } else {
-                $item['content'] = (string)$feedItem->content;
+                $item['content'] = (string) $feedItem->content;
             }
         }
 
         // When "link" field is present, URL is more reliable than "id" field
         if (count($feedItem->link) === 1) {
-            $item['uri'] = (string)$feedItem->link[0]['href'];
+            $item['uri'] = (string) $feedItem->link[0]['href'];
         } else {
             foreach ($feedItem->link as $link) {
                 if (strtolower((string) $link['rel']) === 'alternate') {
-                    $item['uri'] = (string)$link['href'];
+                    $item['uri'] = (string) $link['href'];
                 }
                 if (strtolower((string) $link['rel']) === 'enclosure') {
-                    $item['enclosures'][] = (string)$link['href'];
+                    $item['enclosures'][] = (string) $link['href'];
                 }
             }
         }
@@ -153,14 +153,14 @@ final class FeedParser
             'content'       => '',
             'timestamp'     => '',
             'author'        => '',
-            //'uid'           => null,
+            // 'uid'           => null,
             'categories'    => [],
-            //'enclosures'    => [],
+            // 'enclosures'    => [],
         ];
 
         foreach ($feedItem as $k => $v) {
             $hasChildren = count($v) !== 0;
-            if (!$hasChildren) {
+            if (! $hasChildren) {
                 if ($k === 'category') {
                     $item['categories'][] = (string) $v;
                 }
@@ -170,13 +170,13 @@ final class FeedParser
 
         if (isset($feedItem->link)) {
             // todo: trim uri
-            $item['uri'] = (string)$feedItem->link;
+            $item['uri'] = (string) $feedItem->link;
         }
         if (isset($feedItem->title)) {
-            $item['title'] = trim(html_entity_decode((string)$feedItem->title));
+            $item['title'] = trim(html_entity_decode((string) $feedItem->title));
         }
         if (isset($feedItem->description)) {
-            $item['content'] = (string)$feedItem->description;
+            $item['content'] = (string) $feedItem->description;
         }
 
         $namespaces = $feedItem->getNamespaces(true);
@@ -193,7 +193,7 @@ final class FeedParser
         }
 
         foreach ($namespaces as $namespaceName => $namespaceUrl) {
-            if (in_array($namespaceName, ['', 'content'])) {
+            if (in_array($namespaceName, ['', 'content'], true)) {
                 continue;
             }
             $item[$namespaceName] = $this->parseModule($feedItem, $namespaceName, $namespaceUrl);
@@ -206,11 +206,11 @@ final class FeedParser
                 'type'      => (string) $enclosure['type'],
             ];
         }
-        if (!$item['uri']) {
+        if (! $item['uri']) {
             // Let's use guid as uri if it's a permalink
             if (isset($feedItem->guid)) {
                 foreach ($feedItem->guid->attributes() as $attribute => $value) {
-                    if ($attribute === 'isPermaLink' && ($value === 'true' || (filter_var($feedItem->guid, FILTER_VALIDATE_URL)))) {
+                    if ($attribute === 'isPermaLink' && ((string) $value === 'true' || filter_var((string) $feedItem->guid, FILTER_VALIDATE_URL))) {
                         $item['uri'] = (string) $feedItem->guid;
                         break;
                     }
@@ -224,7 +224,7 @@ final class FeedParser
         $item['author'] = $feedItem->author ?? $feedItem->creator ?? $dc->creator ?? $media->credit ?? '';
         $item['author'] = (string) $item['author'];
 
-        if (isset($feedItem->enclosure) && !empty($feedItem->enclosure['url'])) {
+        if (isset($feedItem->enclosure) && ! empty($feedItem->enclosure['url'])) {
             $item['enclosures'] = [
                 (string) $feedItem->enclosure['url'],
             ];
@@ -241,28 +241,28 @@ final class FeedParser
             'content'       => '',
             'timestamp'     => '',
             'author'        => '',
-            //'uid'           => null,
+            // 'uid'           => null,
             'categories'    => [],
-            //'enclosures'    => [],
+            // 'enclosures'    => [],
         ];
         if (isset($feedItem->link)) {
             // todo: trim uri
-            $item['uri'] = (string)$feedItem->link;
+            $item['uri'] = (string) $feedItem->link;
         }
         if (isset($feedItem->title)) {
-            $item['title'] = html_entity_decode((string)$feedItem->title);
+            $item['title'] = html_entity_decode((string) $feedItem->title);
         }
         if (isset($feedItem->description)) {
-            $item['content'] = (string)$feedItem->description;
+            $item['content'] = (string) $feedItem->description;
         }
         $namespaces = $feedItem->getNamespaces(true);
         if (isset($namespaces['dc'])) {
             $dc = $feedItem->children($namespaces['dc']);
             if (isset($dc->date)) {
-                $item['timestamp'] = strtotime((string)$dc->date);
+                $item['timestamp'] = strtotime((string) $dc->date);
             }
             if (isset($dc->creator)) {
-                $item['author'] = (string)$dc->creator;
+                $item['author'] = (string) $dc->creator;
             }
         }
         return $item;
@@ -276,7 +276,7 @@ final class FeedParser
         $result = [];
         $module = $element->children($namespaceUrl);
         foreach ($module as $name => $value) {
-            if (get_class($value) === 'SimpleXMLElement' && $value->count() !== 0) {
+            if ($value::class === 'SimpleXMLElement' && $value->count() !== 0) {
                 $result[$name] = $this->parseModule($value, $namespaceName, $namespaceUrl);
             } else {
                 $result[$name] = (string) $value;

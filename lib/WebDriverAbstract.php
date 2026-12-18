@@ -17,8 +17,6 @@ abstract class WebDriverAbstract extends BridgeAbstract
     /**
      * Holds the remote webdriver object, including configuration and
      * connection.
-     *
-     * @var RemoteWebDriver
      */
     protected RemoteWebDriver $driver;
 
@@ -31,8 +29,6 @@ abstract class WebDriverAbstract extends BridgeAbstract
 
     /**
      * Returns the webdriver object.
-     *
-     * @return RemoteWebDriver
      */
     protected function getDriver(): RemoteWebDriver
     {
@@ -52,9 +48,9 @@ abstract class WebDriverAbstract extends BridgeAbstract
     /**
      * Sets the uri of the feed's icon.
      *
-     * @param $iconurl string
+     * @param string $iconurl
      */
-    protected function setIcon($iconurl)
+    protected function setIcon($iconurl): void
     {
         $this->feedIcon = $iconurl;
     }
@@ -82,8 +78,6 @@ abstract class WebDriverAbstract extends BridgeAbstract
      *
      * The Chrome options are added. Override this to change or add
      * more capabilities.
-     *
-     * @return WebDriverCapabilities
      */
     protected function getDesiredCapabilities(): WebDriverCapabilities
     {
@@ -98,7 +92,7 @@ abstract class WebDriverAbstract extends BridgeAbstract
      *
      * This should be called in collectData() first.
      */
-    protected function prepareWebDriver()
+    protected function prepareWebDriver(): void
     {
         $server = Configuration::getConfig('webdriver', 'selenium_server_url');
         $this->driver = RemoteWebDriver::create($server, $this->getDesiredCapabilities());
@@ -109,7 +103,7 @@ abstract class WebDriverAbstract extends BridgeAbstract
      * which change their appearance depending on the window size) and opens
      * the uri set in the constant URI.
      */
-    protected function prepareWindow()
+    protected function prepareWindow(): void
     {
         $this->getDriver()->manage()->window()->maximize();
         $this->getDriver()->get($this->getURI());
@@ -122,7 +116,7 @@ abstract class WebDriverAbstract extends BridgeAbstract
      * This must be called at the end of scraping, for example within a
      * 'finally' block.
      */
-    protected function cleanUp()
+    protected function cleanUp(): void
     {
         $this->getDriver()->quit();
     }
@@ -133,7 +127,7 @@ abstract class WebDriverAbstract extends BridgeAbstract
      * Override this but call parent() first.
      * Don't forget to call cleanUp() at the end.
      */
-    public function collectData()
+    public function collectData(): void
     {
         $this->prepareWebDriver();
         $this->prepareWindow();

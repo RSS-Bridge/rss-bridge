@@ -1,40 +1,37 @@
 <?php
 
+declare(strict_types=1);
+
 namespace RssBridge\Tests;
 
 use BridgeAbstract;
-use FeedExpander;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-class BridgeImplementationTest extends TestCase
+final class BridgeImplementationTest extends TestCase
 {
     private string $className;
+
     private BridgeAbstract $bridge;
 
-    /**
-     * @dataProvider dataBridgesProvider
-     */
-    public function testClassName($path)
+    #[DataProvider('dataBridgesProvider')]
+    public function testClassName($path): void
     {
         $this->setBridge($path);
-        $this->assertTrue($this->className === ucfirst($this->className), 'class name must start with uppercase character');
-        $this->assertEquals(0, substr_count($this->className, ' '), 'class name must not contain spaces');
+        $this->assertSame(ucfirst($this->className), $this->className, 'class name must start with uppercase character');
+        $this->assertSame(0, substr_count($this->className, ' '), 'class name must not contain spaces');
         $this->assertStringEndsWith('Bridge', $this->className, 'class name must end with "Bridge"');
     }
 
-    /**
-     * @dataProvider dataBridgesProvider
-     */
-    public function testClassType($path)
+    #[DataProvider('dataBridgesProvider')]
+    public function testClassType($path): void
     {
         $this->setBridge($path);
         $this->assertInstanceOf(BridgeAbstract::class, $this->bridge);
     }
 
-    /**
-     * @dataProvider dataBridgesProvider
-     */
-    public function testConstants($path)
+    #[DataProvider('dataBridgesProvider')]
+    public function testConstants($path): void
     {
         $this->setBridge($path);
 
@@ -52,10 +49,8 @@ class BridgeImplementationTest extends TestCase
         $this->assertGreaterThanOrEqual(0, $this->bridge::CACHE_TIMEOUT, 'class::CACHE_TIMEOUT');
     }
 
-    /**
-     * @dataProvider dataBridgesProvider
-     */
-    public function testParameters($path)
+    #[DataProvider('dataBridgesProvider')]
+    public function testParameters($path): void
     {
         $this->setBridge($path);
 
@@ -113,7 +108,7 @@ class BridgeImplementationTest extends TestCase
                 if (isset($options['required'])) {
                     $this->assertIsBool($options['required'], $field . ': invalid required');
 
-                    if ($options['required'] === true && isset($options['type'])) {
+                    if ($options['required'] && isset($options['type'])) {
                         switch ($options['type']) {
                             case 'list':
                             case 'checkbox':
@@ -134,18 +129,18 @@ class BridgeImplementationTest extends TestCase
 
                 if (isset($options['pattern'])) {
                     $this->assertIsString($options['pattern'], $field . ': invalid pattern');
-                    $this->assertNotEquals('', $options['pattern'], $field . ': empty pattern');
+                    $this->assertNotSame('', $options['pattern'], $field . ': empty pattern');
                 }
 
                 if (isset($options['exampleValue'])) {
                     if (is_string($options['exampleValue'])) {
-                        $this->assertNotEquals('', $options['exampleValue'], $field . ': empty exampleValue');
+                        $this->assertNotSame('', $options['exampleValue'], $field . ': empty exampleValue');
                     }
                 }
 
                 if (isset($options['defaultValue'])) {
                     if (is_string($options['defaultValue'])) {
-                        $this->assertNotEquals('', $options['defaultValue'], $field . ': empty defaultValue');
+                        $this->assertNotSame('', $options['defaultValue'], $field . ': empty defaultValue');
                     }
                 }
             }
@@ -157,10 +152,8 @@ class BridgeImplementationTest extends TestCase
         }
     }
 
-    /**
-     * @dataProvider dataBridgesProvider
-     */
-    public function testMethodValues($path)
+    #[DataProvider('dataBridgesProvider')]
+    public function testMethodValues($path): void
     {
         $this->setBridge($path);
 
@@ -169,7 +162,6 @@ class BridgeImplementationTest extends TestCase
         $this->assertNotEmpty($value, '$class->getDescription()');
 
         $value = $this->bridge->getMaintainer();
-        $this->assertIsString($value, '$class->getMaintainer()');
         $this->assertNotEmpty($value, '$class->getMaintainer()');
 
         $value = $this->bridge->getName();
@@ -184,10 +176,8 @@ class BridgeImplementationTest extends TestCase
         $this->assertIsString($value, '$class->getIcon()');
     }
 
-    /**
-     * @dataProvider dataBridgesProvider
-     */
-    public function testUri($path)
+    #[DataProvider('dataBridgesProvider')]
+    public function testUri($path): void
     {
         $this->setBridge($path);
 
@@ -195,7 +185,7 @@ class BridgeImplementationTest extends TestCase
         $this->assertNotFalse(filter_var($this->bridge->getURI(), FILTER_VALIDATE_URL));
     }
 
-    public function dataBridgesProvider()
+    public static function dataBridgesProvider(): array
     {
         $bridges = [];
         foreach (glob(__DIR__ . '/../bridges/*Bridge.php') as $path) {
@@ -204,10 +194,10 @@ class BridgeImplementationTest extends TestCase
         return $bridges;
     }
 
-    private function setBridge($path)
+    private function setBridge($path): void
     {
         $this->className = '\\' . basename($path, '.php');
-        $this->assertTrue(class_exists($this->className), 'class ' . $this->className . ' doesn\'t exist');
+        $this->assertTrue(class_exists($this->className), 'class ' . $this->className . " doesn't exist");
         $this->bridge = new $this->className(
             new \NullCache(),
             new \NullLogger(),

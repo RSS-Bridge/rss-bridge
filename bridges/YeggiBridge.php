@@ -3,9 +3,13 @@
 class YeggiBridge extends BridgeAbstract
 {
     const NAME = 'Yeggi Search';
+
     const URI = 'https://www.yeggi.com';
+
     const DESCRIPTION = 'Returns 3D Models from Thingiverse, MyMiniFactory, Cults3D, and more';
+
     const MAINTAINER = 'AntoineTurmel';
+
     const PARAMETERS = [
         [
             'query' => [
@@ -13,7 +17,7 @@ class YeggiBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => true,
                 'title' => 'Insert your search term here',
-                'exampleValue' => 'vase'
+                'exampleValue' => 'vase',
             ],
             'sortby' => [
                 'name' => 'Sort by',
@@ -24,7 +28,7 @@ class YeggiBridge extends BridgeAbstract
                     'Popular' => '1',
                     'Latest' => '2',
                 ],
-                'defaultValue' => 'newest'
+                'defaultValue' => 'newest',
             ],
             'show' => [
                 'name' => 'Show',
@@ -35,19 +39,19 @@ class YeggiBridge extends BridgeAbstract
                     'Free' => '1',
                     'For sale' => '2',
                 ],
-                'defaultValue' => 'all'
+                'defaultValue' => 'all',
             ],
             'showimage' => [
                 'name' => 'Show image in content',
                 'type' => 'checkbox',
                 'required' => false,
                 'title' => 'Activate to show the image in the content',
-                'defaultValue' => 'checked'
-            ]
-        ]
+                'defaultValue' => 'checked',
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
 
@@ -57,7 +61,7 @@ class YeggiBridge extends BridgeAbstract
             $item = [];
             $title = $result->find('.item_3_B_2', 0)->plaintext;
             $explodeTitle = explode('&nbsp;  ', $title);
-            if (count($explodeTitle) == 2) {
+            if (count($explodeTitle) === 2) {
                 $item['title'] = $explodeTitle[1];
             } else {
                 $item['title'] = $explodeTitle[0];
@@ -87,7 +91,7 @@ class YeggiBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('query'))) {
+        if ($this->getInput('query') !== null) {
             $uri = self::URI . '/q/' . urlencode($this->getInput('query')) . '/';
             $uri .= '?o_f=' . $this->getInput('show');
             $uri .= '&o_s=' . $this->getInput('sortby');

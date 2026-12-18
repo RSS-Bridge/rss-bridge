@@ -3,9 +3,13 @@
 class IPBBridge extends FeedExpander
 {
     const NAME = 'IPB';
+
     const URI = 'https://www.invisionpower.com';
+
     const DESCRIPTION = 'Returns feeds for forums powered by IPB';
+
     const MAINTAINER = 'logmanoriginal';
+
     const PARAMETERS = [
         [
             'uri' => [
@@ -13,24 +17,27 @@ class IPBBridge extends FeedExpander
                 'type' => 'text',
                 'required' => true,
                 'title' => 'Insert forum, subforum or topic URI',
-                'exampleValue' => 'https://invisioncommunity.com/forums/forum/499-feedback-and-ideas/'
+                'exampleValue' => 'https://invisioncommunity.com/forums/forum/499-feedback-and-ideas/',
             ],
             'limit' => [
                 'name' => 'Limit',
                 'type' => 'number',
                 'required' => false,
                 'title' => 'Specifies the number of items to return on each request (-1: all)',
-                'defaultValue' => 10
-            ]
-        ]
+                'defaultValue' => 10,
+            ],
+        ],
     ];
+
     const CACHE_TIMEOUT = 3600;
 
     // Constants for internal use
     const FORUM_TYPE_LIST_FILTER = '.cForumTopicTable';
+
     const FORUM_TYPE_TABLE_FILTER = '#forum_table';
 
     const TOPIC_TYPE_ARTICLE = 'article';
+
     const TOPIC_TYPE_DIV = 'div.post_block';
 
     public function getURI()
@@ -38,16 +45,12 @@ class IPBBridge extends FeedExpander
         return $this->getInput('uri') ?: parent::getURI();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         // The URI cannot be the mainpage (or anything related)
-        switch (parse_url($this->getInput('uri'), PHP_URL_PATH)) {
-            case null:
-            case '/index.php':
-                throwClientException('Provided URI is invalid!');
-                break;
-            default:
-                break;
+        $path = parse_url($this->getInput('uri'), PHP_URL_PATH);
+        if (! $path || $path === '/index.php') {
+            throwClientException('Provided URI is invalid!');
         }
 
         // Sanitize the URI (because else it won't work)
@@ -61,7 +64,7 @@ class IPBBridge extends FeedExpander
                 $this->collectExpandableDatas($uri . '.xml');
                 return;
             }
-        } catch (HttpException $e) {
+        } catch (HttpException) {
             // pass
         }
 
@@ -71,51 +74,39 @@ class IPBBridge extends FeedExpander
         $limit = $this->getInput('limit');
 
         // Determine if this is a topic or a forum
-        switch (true) {
-            case $this->isTopic($html):
-                $this->collectTopic($html, $limit);
-                break;
-            case $this->isForum($html):
-                $this->collectForum($html);
-                break;
-            default:
-                throwClientException('Unknown type!');
-                break;
-        }
+        match (true) {
+            $this->isTopic($html) => $this->collectTopic($html, $limit),
+            $this->isForum($html) => $this->collectForum($html),
+            default => throwClientException('Unknown type!'),
+        };
     }
 
-    private function isForum($html)
+    private function isForum(\simple_html_dom $html): bool
     {
-        return !is_null($html->find('div[data-controller*=forums.front.forum.forumPage]', 0))
-        || !is_null($html->find(static::FORUM_TYPE_TABLE_FILTER, 0));
+        return $html->find('div[data-controller*=forums.front.forum.forumPage]', 0) !== null
+        || $html->find(static::FORUM_TYPE_TABLE_FILTER, 0) !== null;
     }
 
-    private function isTopic($html)
+    private function isTopic(\simple_html_dom $html): bool
     {
-        return !is_null($html->find('div[data-controller*=core.front.core.commentFeed]', 0))
-        || !is_null($html->find(static::TOPIC_TYPE_DIV, 0));
+        return $html->find('div[data-controller*=core.front.core.commentFeed]', 0) !== null
+        || $html->find(static::TOPIC_TYPE_DIV, 0) !== null;
     }
 
-    private function collectForum($html)
+    private function collectForum(\simple_html_dom $html): void
     {
         // There are multiple forum designs in use (depends on version?)
         // 1 - Uses an ordered list (based on https://invisioncommunity.com/forums)
         // 2 - Uses a table (based on https://onehallyu.com)
 
-        switch (true) {
-            case !is_null($html->find(static::FORUM_TYPE_LIST_FILTER, 0)):
-                $this->collectForumList($html);
-                break;
-            case !is_null($html->find(static::FORUM_TYPE_TABLE_FILTER, 0)):
-                $this->collectForumTable($html);
-                break;
-            default:
-                throwClientException('Unknown forum format!');
-                break;
-        }
+        match (true) {
+            $html->find(static::FORUM_TYPE_LIST_FILTER, 0) !== null => $this->collectForumList($html),
+            $html->find(static::FORUM_TYPE_TABLE_FILTER, 0) !== null => $this->collectForumTable($html),
+            default => throwClientException('Unknown forum format!'),
+        };
     }
 
-    private function collectForumList($html)
+    private function collectForumList(\simple_html_dom $html): void
     {
         foreach ($html->find(static::FORUM_TYPE_LIST_FILTER, 0)->children() as $row) {
             // Columns: Title, Statistics, Last modified
@@ -130,14 +121,14 @@ class IPBBridge extends FeedExpander
         }
     }
 
-    private function collectForumTable($html)
+    private function collectForumTable(\simple_html_dom $html): void
     {
         foreach ($html->find(static::FORUM_TYPE_TABLE_FILTER, 0)->children() as $row) {
             // Columns: Icon, Content, Preview, Statistics, Last modified
             $item = [];
 
             // Skip header row
-            if (!is_null($row->find('th', 0))) {
+            if ($row->find('th', 0) !== null) {
                 continue;
             }
 
@@ -149,38 +140,32 @@ class IPBBridge extends FeedExpander
         }
     }
 
-    private function collectTopic($html, $limit)
+    private function collectTopic(\simple_html_dom $html, $limit): void
     {
         // There are multiple topic designs in use (depends on version?)
         // 1 - Uses articles (based on https://invisioncommunity.com/forums)
         // 2 - Uses divs (based on https://onehallyu.com)
 
-        switch (true) {
-            case !is_null($html->find(static::TOPIC_TYPE_ARTICLE, 0)):
-                $this->collectTopicHistory($html, $limit, 'collectTopicArticle');
-                break;
-            case !is_null($html->find(static::TOPIC_TYPE_DIV, 0)):
-                $this->collectTopicHistory($html, $limit, 'collectTopicDiv');
-                break;
-            default:
-                throwClientException('Unknown topic format!');
-                break;
-        }
+        match (true) {
+            $html->find(static::TOPIC_TYPE_ARTICLE, 0) !== null => $this->collectTopicHistory($html, $limit, 'collectTopicArticle'),
+            $html->find(static::TOPIC_TYPE_DIV, 0) !== null => $this->collectTopicHistory($html, $limit, 'collectTopicDiv'),
+            default => throwClientException('Unknown topic format!'),
+        };
     }
 
-    private function collectTopicHistory($html, $limit, $callback)
+    private function collectTopicHistory(\simple_html_dom $html, $limit, string $callback): void
     {
         // Make sure the callback is valid!
-        if (!method_exists($this, $callback)) {
-            throwServerException('Unknown function (\'' . $callback . '\')!');
+        if (! method_exists($this, $callback)) {
+            throwServerException("Unknown function ('" . $callback . "')!");
         }
 
         $next = null; // Holds the URI of the next page
 
         while (true) {
-            $next = $this->$callback($html, is_null($next));
+            $next = $this->{$callback}($html, $next === null);
 
-            if (is_null($next) || ($limit > 0 && count($this->items) >= $limit)) {
+            if ($next === null || ($limit > 0 && count($this->items) >= $limit)) {
                 break;
             }
 
@@ -196,7 +181,7 @@ class IPBBridge extends FeedExpander
         $title = $html->find('h1.ipsType_pageTitle', 0)->plaintext;
 
         // Are we on last page?
-        if ($firstrun && !is_null($html->find('.ipsPagination', 0))) {
+        if ($firstrun && $html->find('.ipsPagination', 0) !== null) {
             $last = $html->find('.ipsPagination_last a', 0)->{'data-page'};
             $active = $html->find('.ipsPagination_active a', 0)->{'data-page'};
 
@@ -224,9 +209,10 @@ class IPBBridge extends FeedExpander
 
         // Return whatever page comes next (previous, as we add in inverse order)
         // Do we have a previous page? (inactive means no)
-        if (!is_null($html->find('li[class=ipsPagination_prev ipsPagination_inactive]', 0))) {
+        if ($html->find('li[class=ipsPagination_prev ipsPagination_inactive]', 0) !== null) {
             return null; // No, or no more
-        } elseif (!is_null($html->find('li[class=ipsPagination_prev]', 0))) {
+        }
+        if ($html->find('li[class=ipsPagination_prev]', 0) !== null) {
             return $html->find('.ipsPagination_prev a', 0)->href;
         }
 
@@ -238,13 +224,13 @@ class IPBBridge extends FeedExpander
         $title = $html->find('h1.ipsType_pagetitle', 0)->plaintext;
 
         // Are we on last page?
-        if ($firstrun && !is_null($html->find('.pagination', 0))) {
+        if ($firstrun && $html->find('.pagination', 0) !== null) {
             $active = $html->find('li[class=page active]', 0)->plaintext;
 
             // There are two ways the 'last' page is displayed:
             // - With a distict 'last' button (only if there are enough pages)
             // - With a button for each page (use last button)
-            if (!is_null($html->find('li.last', 0))) {
+            if ($html->find('li.last', 0) !== null) {
                 $last = $html->find('li.last a', 0);
             } else {
                 $last = $html->find('li[class=page] a', -1);
@@ -275,15 +261,17 @@ class IPBBridge extends FeedExpander
 
         // Return whatever page comes next (previous, as we add in inverse order)
         // Do we have a previous page?
-        if (!is_null($html->find('li.prev', 0))) {
+        if ($html->find('li.prev', 0) !== null) {
             return $html->find('li.prev a', 0)->href;
         }
 
         return null;
     }
 
-    /** Returns all images from the provide HTML DOM */
-    private function findImages($html)
+    /**
+     * Returns all images from the provide HTML DOM
+     */
+    private function findImages($html): array
     {
         $images = [];
 
@@ -294,7 +282,9 @@ class IPBBridge extends FeedExpander
         return $images;
     }
 
-    /** Sets the maximum width and height for all images */
+    /**
+     * Sets the maximum width and height for all images
+     */
     private function scaleImages($html, $width = 400, $height = 400)
     {
         foreach ($html->find('img') as $img) {
@@ -304,8 +294,10 @@ class IPBBridge extends FeedExpander
         return $html;
     }
 
-    /** Removes all unnecessary tags and adds formatting */
-    private function fixContent($html)
+    /**
+     * Removes all unnecessary tags and adds formatting
+     */
+    private function fixContent($html): string
     {
         // Restore quote highlighting
         foreach ($html->find('blockquote') as $quote) {

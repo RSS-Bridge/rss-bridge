@@ -3,9 +3,13 @@
 class IndeedBridge extends BridgeAbstract
 {
     const NAME = 'Indeed';
+
     const URI = 'https://www.indeed.com/';
+
     const DESCRIPTION = 'Returns reviews and comments for a company of your choice';
+
     const MAINTAINER = 'logmanoriginal';
+
     const CACHE_TIMEOUT = 14400; // 4 hours
 
     const PARAMETERS = [
@@ -16,7 +20,7 @@ class IndeedBridge extends BridgeAbstract
                 'required' => true,
                 'title' => 'Company name',
                 'exampleValue' => 'GitHub',
-            ]
+            ],
         ],
         'global' => [
             'language' => [
@@ -70,7 +74,7 @@ class IndeedBridge extends BridgeAbstract
                     'ar-EG' => 'ar-EG',
                     'fr-MA' => 'fr-MA',
                     'en-NG' => 'en-NG',
-                ]
+                ],
             ],
             'limit' => [
                 'name' => 'Limit',
@@ -78,8 +82,8 @@ class IndeedBridge extends BridgeAbstract
                 'required' => true,
                 'title' => 'Maximum number of items to return',
                 'exampleValue' => 20,
-            ]
-        ]
+            ],
+        ],
     ];
 
     const SITES = [
@@ -132,7 +136,7 @@ class IndeedBridge extends BridgeAbstract
 
     private $title;
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->getURI();
         $limit = $this->getInput('limit') ?: 20;
@@ -152,7 +156,7 @@ class IndeedBridge extends BridgeAbstract
                 $comment = $review->find('span[itemprop="reviewBody"]', 0)->innertext;
 
                 $item['uri'] = $review->find('a[data-tn-element="individualReviewLink"]', 0)->href;
-                $item['title'] = "$title | ($rating)";
+                $item['title'] = "{$title} | ({$rating})";
                 $item['author'] = $review->find('span > meta[itemprop="name"]', 0)->getAttribute('content');
                 $item['content'] = $comment;
 
@@ -185,7 +189,7 @@ class IndeedBridge extends BridgeAbstract
         return $this->title ?: parent::getName();
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         /**
          * Expected: https://<...>.indeed.<...>/cmp/<company>[/reviews][/...]
@@ -195,7 +199,6 @@ class IndeedBridge extends BridgeAbstract
          * "en.indeed.com" or "www.indeed.fr" (see link[rel="alternate"]). At
          * least each of the sites have ".indeed." in the name.
          */
-
         if (
             filter_var($url, FILTER_VALIDATE_URL, FILTER_FLAG_PATH_REQUIRED) === false
             || stristr($url, '.indeed.') === false
@@ -210,12 +213,12 @@ class IndeedBridge extends BridgeAbstract
             return null;
         }
 
-        $language = array_search('https://' . $url_components['host'] . '/', self::SITES);
+        $language = array_search('https://' . $url_components['host'] . '/', self::SITES, true);
         if ($language === false) {
             return null;
         }
 
-        $limit = self::PARAMETERS['global']['limit']['defaultValue'] ?: 20;
+        $limit = self::PARAMETERS['global']['limit']['exampleValue'];
         $company = $path_segments[1];
 
         return [

@@ -3,9 +3,13 @@
 class WorldbankBridge extends BridgeAbstract
 {
     const NAME = 'World Bank Group';
+
     const URI = 'https://www.worldbank.org/en/news/all';
+
     const DESCRIPTION = 'Return articles from The World Bank Group All News';
+
     const MAINTAINER = 'tillcash';
+
     const PARAMETERS = [
         [
             'lang' => [
@@ -15,18 +19,18 @@ class WorldbankBridge extends BridgeAbstract
                 'values' => [
                     'English' => 'English',
                     'French' => 'French',
-                ]
+                ],
             ],
             'limit' => [
                 'name' => 'limit (max 100)',
                 'type' => 'number',
                 'defaultValue' => 5,
                 'required' => true,
-            ]
-        ]
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $apiUrl = 'https://search.worldbank.org/api/v2/news?format=json&rows='
             . min(100, $this->getInput('limit'))

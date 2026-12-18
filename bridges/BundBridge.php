@@ -5,9 +5,13 @@ declare(strict_types=1);
 class BundBridge extends BridgeAbstract
 {
     public const NAME = 'BUND';
+
     public const URI = 'https://www.bund.net';
+
     public const DESCRIPTION = 'Bund für Umwelt und Naturschutz Deutschland (BUND)';
+
     public const MAINTAINER = 'tillcash';
+
     public const CACHE_TIMEOUT = 3600;
 
     public const PARAMETERS = [
@@ -59,15 +63,12 @@ class BundBridge extends BridgeAbstract
             }
 
             $anchor = $article->find('a.m-content-dashboardbox--anchor', 0);
-            if (!$anchor) {
+            if (! $anchor) {
                 continue;
             }
 
             $url = urljoin(self::URI, $anchor->href);
             $articleHtml = getSimpleHTMLDOMCached($url, 86400, $headers);
-            if (!$articleHtml) {
-                continue;
-            }
 
             $ogTitle = $articleHtml->find('meta[property="og:title"]', 0);
             $ogImage = $articleHtml->find('meta[property="og:image"]', 0);
@@ -103,7 +104,7 @@ class BundBridge extends BridgeAbstract
             }
 
             $content = '';
-            if (!empty($image)) {
+            if (! empty($image)) {
                 $content .= '<p><img src="' . htmlspecialchars($image) . '" alt="' . htmlspecialchars($title) . '" /></p>';
             }
             $content .= $bodyContent;
@@ -129,18 +130,33 @@ class BundBridge extends BridgeAbstract
         $dateStr = trim(preg_replace('/\s*\|.*$/', '', $dateStr));
 
         $months = [
-            'Januar' => '01', 'Jan' => '01',
-            'Februar' => '02', 'Febr' => '02', 'Feb' => '02',
-            'März' => '03', 'Maerz' => '03', 'Mrz' => '03', 'Mzg' => '03',
-            'April' => '04', 'Apr' => '04',
+            'Januar' => '01',
+            'Jan' => '01',
+            'Februar' => '02',
+            'Febr' => '02',
+            'Feb' => '02',
+            'März' => '03',
+            'Maerz' => '03',
+            'Mrz' => '03',
+            'Mzg' => '03',
+            'April' => '04',
+            'Apr' => '04',
             'Mai' => '05',
-            'Juni' => '06', 'Jun' => '06',
-            'Juli' => '07', 'Jul' => '07',
-            'August' => '08', 'Aug' => '08',
-            'September' => '09', 'Sept' => '09', 'Sep' => '09',
-            'Oktober' => '10', 'Okt' => '10',
-            'November' => '11', 'Nov' => '11',
-            'Dezember' => '12', 'Dez' => '12',
+            'Juni' => '06',
+            'Jun' => '06',
+            'Juli' => '07',
+            'Jul' => '07',
+            'August' => '08',
+            'Aug' => '08',
+            'September' => '09',
+            'Sept' => '09',
+            'Sep' => '09',
+            'Oktober' => '10',
+            'Okt' => '10',
+            'November' => '11',
+            'Nov' => '11',
+            'Dezember' => '12',
+            'Dez' => '12',
         ];
 
         foreach ($months as $name => $num) {

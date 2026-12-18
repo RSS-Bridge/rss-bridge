@@ -3,55 +3,45 @@
 class ZeitBridge extends FeedExpander
 {
     const MAINTAINER = 'Mynacol';
+
     const NAME = 'Zeit Online';
+
     const URI = 'https://www.zeit.de/';
+
     const CACHE_TIMEOUT = 1800; // 30min
     const DESCRIPTION = 'Returns the full articles instead of only the intro';
+
     const PARAMETERS = [[
         'category' => [
             'name' => 'Category',
             'type' => 'list',
             'values' => [
-                'Startseite'
-                => 'https://newsfeed.zeit.de/index',
-                'Politik'
-                => 'https://newsfeed.zeit.de/politik/index',
-                'Wirtschaft'
-                => 'https://newsfeed.zeit.de/wirtschaft/index',
-                'Gesellschaft'
-                => 'https://newsfeed.zeit.de/gesellschaft/index',
-                'Kultur'
-                => 'https://newsfeed.zeit.de/kultur/index',
-                'Wissen'
-                => 'https://newsfeed.zeit.de/wissen/index',
-                'Digital'
-                => 'https://newsfeed.zeit.de/digital/index',
-                'ZEIT Campus ONLINE'
-                => 'https://newsfeed.zeit.de/campus/index',
-                'ZEIT ONLINE Arbeit'
-                => 'https://newsfeed.zeit.de/arbeit/index',
-                'ZEIT Magazin ONLINE'
-                => 'https://newsfeed.zeit.de/zeit-magazin/index',
-                'Entdecken'
-                => 'https://newsfeed.zeit.de/entdecken/index',
-                'Mobilität'
-                => 'https://newsfeed.zeit.de/mobilitaet/index',
-                'Sport'
-                => 'https://newsfeed.zeit.de/sport/index',
-                'Alle Inhalte'
-                => 'https://newsfeed.zeit.de/all'
-            ]
+                'Startseite' => 'https://newsfeed.zeit.de/index',
+                'Politik' => 'https://newsfeed.zeit.de/politik/index',
+                'Wirtschaft' => 'https://newsfeed.zeit.de/wirtschaft/index',
+                'Gesellschaft' => 'https://newsfeed.zeit.de/gesellschaft/index',
+                'Kultur' => 'https://newsfeed.zeit.de/kultur/index',
+                'Wissen' => 'https://newsfeed.zeit.de/wissen/index',
+                'Digital' => 'https://newsfeed.zeit.de/digital/index',
+                'ZEIT Campus ONLINE' => 'https://newsfeed.zeit.de/campus/index',
+                'ZEIT ONLINE Arbeit' => 'https://newsfeed.zeit.de/arbeit/index',
+                'ZEIT Magazin ONLINE' => 'https://newsfeed.zeit.de/zeit-magazin/index',
+                'Entdecken' => 'https://newsfeed.zeit.de/entdecken/index',
+                'Mobilität' => 'https://newsfeed.zeit.de/mobilitaet/index',
+                'Sport' => 'https://newsfeed.zeit.de/sport/index',
+                'Alle Inhalte' => 'https://newsfeed.zeit.de/all',
+            ],
         ],
         'limit' => [
             'name' => 'Limit',
             'type' => 'number',
             'required' => false,
             'title' => 'Specify number of full articles to return',
-            'defaultValue' => 5
-        ]
+            'defaultValue' => 5,
+        ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->getInput('category');
         $limit = $this->getInput('limit') ?: 5;
@@ -59,7 +49,10 @@ class ZeitBridge extends FeedExpander
         $this->collectExpandableDatas($url, $limit);
     }
 
-    protected function parseItem(array $item)
+    /**
+     * @return mixed[]
+     */
+    protected function parseItem(array $item): array
     {
         $item['enclosures'] = [];
 
@@ -75,12 +68,14 @@ class ZeitBridge extends FeedExpander
         }
 
         $article = defaultLinkTo($article, $item['uri']);
-        $item = $this->parseArticle($item, $article);
 
-        return $item;
+        return $this->parseArticle($item, $article);
     }
 
-    private function parseArticle($item, $article)
+    /**
+     * @param array<string, mixed> $item
+     */
+    private function parseArticle(array $item, $article): array
     {
         $article = $article->find('main', 0);
 
@@ -113,9 +108,7 @@ class ZeitBridge extends FeedExpander
         // authors
         $authors = $article->find('*[itemtype*="schema.org/Person"]') ?? $article->find('.metadata__source');
         if ($authors) {
-            $item['author'] = implode(', ', array_map(function ($e) {
-                return trim($e->plaintext);
-            }, $authors));
+            $item['author'] = implode(', ', array_map(fn ($e): string => trim($e->plaintext), $authors));
         }
 
         $item['content'] = '';

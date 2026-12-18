@@ -5,9 +5,13 @@ declare(strict_types=1);
 class NineteenHzBridge extends BridgeAbstract
 {
     const NAME = '19Hz';
+
     const URI = 'https://19hz.info/';
+
     const DESCRIPTION = 'Electronic music events by region and location.';
+
     const MAINTAINER = 'ItzEdInYourBed';
+
     const PARAMETERS = [[
         'listing' => [
             'name' => 'Region and location',
@@ -98,13 +102,13 @@ class NineteenHzBridge extends BridgeAbstract
         ],
     ]];
 
-    public function getURI()
+    public function getURI(): string
     {
         $listing = $this->getInput('listing') ?: 'LosAngeles';
         return self::URI . 'eventlisting_' . explode('/', $listing)[0] . '.php';
     }
 
-    public function getName()
+    public function getName(): string
     {
         $listing = $this->getInput('listing');
         foreach (self::PARAMETERS[0]['listing']['values'] as $region => $locations) {
@@ -116,7 +120,7 @@ class NineteenHzBridge extends BridgeAbstract
         return self::NAME;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $uri = $this->getURI();
         $html = $this->loadCacheValue($uri);
@@ -128,7 +132,7 @@ class NineteenHzBridge extends BridgeAbstract
         $document->loadHTML('<?xml encoding="UTF-8">' . mb_scrub($html, 'UTF-8'), LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING);
         $xpath = new DOMXPath($document);
         $tables = $xpath->query('//table[.//th[normalize-space(.)="Event Title @ Venue"]]');
-        if (!$tables->length) {
+        if (! $tables->length) {
             throw new Exception('Could not find the 19Hz event listings');
         }
         $filter = explode('/', $this->getInput('listing') ?? '', 2)[1] ?? '';
@@ -147,10 +151,11 @@ class NineteenHzBridge extends BridgeAbstract
                     $fields[] = trim(preg_replace('/\s+/u', ' ', $cell->textContent));
                 }
                 [$when, $title, $tags, $admission, $organizers] = $fields;
-                if ($title === '' || !$this->matchesLocation($fields, $filter)) {
+                if ($title === '' || ! $this->matchesLocation($fields, $filter)) {
                     continue;
                 }
                 $links = [];
+                /** @var \DOMElement $anchor */
                 foreach ($xpath->query('.//a[@href]', $row) as $anchor) {
                     $url = urljoin($uri, trim($anchor->getAttribute('href')));
                     if (preg_match('~^https?://~i', $url)) {
@@ -158,7 +163,13 @@ class NineteenHzBridge extends BridgeAbstract
                     }
                 }
                 $content = '<p><strong>' . htmlspecialchars($title) . '</strong></p><p>' . htmlspecialchars($when) . '</p>';
-                foreach (['Genres' => $tags, 'Price / age' => $admission, 'Organizers' => $organizers] as $label => $value) {
+                foreach (
+                    [
+                        'Genres' => $tags,
+                        'Price / age' => $admission,
+                        'Organizers' => $organizers,
+                    ] as $label => $value
+                ) {
                     if ($value !== '') {
                         $content .= '<p>' . $label . ': ' . htmlspecialchars($value) . '</p>';
                     }
@@ -177,12 +188,15 @@ class NineteenHzBridge extends BridgeAbstract
                     'title' => $title,
                     'uri' => array_key_first($links) ?: $uri,
                     'content' => $content,
-                    'categories' => array_values(array_filter(array_map('trim', explode(',', $tags)))),
+                    'categories' => array_values(array_filter(array_map(trim(...), explode(',', $tags)))),
                 ];
             }
         }
     }
 
+    /**
+     * @param string[] $fields
+     */
     private function matchesLocation(array $fields, string $filter): bool
     {
         if ($filter === '') {

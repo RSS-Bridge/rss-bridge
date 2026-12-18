@@ -3,20 +3,22 @@
 class ForGifsBridge extends FeedExpander
 {
     const MAINTAINER = 'logmanoriginal';
+
     const NAME = 'forgifs';
+
     const URI = 'https://forgifs.com';
+
     const DESCRIPTION = 'Returns the forgifs feed with actual gifs instead of images';
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas('https://forgifs.com/gallery/srss/7');
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $dom = str_get_html($item['content']);
         $img = $dom->find('img', 0);
-        $poster = $img->src;
 
         // The actual gif is the same path but its id must be decremented by one.
         // Example:
@@ -26,8 +28,7 @@ class ForGifsBridge extends FeedExpander
         // Now let's extract that number and do some math
         // Notice: Technically we could also load the content page but that would
         // require unnecessary traffic. As long as it works...
-        $num = substr($img->src, 29, 6);
-        $num -= 1;
+        $num = (string) ((int) substr($img->src, 29, 6) - 1);
         $img->src = substr_replace($img->src, $num, 29, strlen($num));
         $img->width = 'auto';
         $img->height = 'auto';

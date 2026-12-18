@@ -7,9 +7,9 @@ namespace RssBridge\Tests;
 use FrontpageAction;
 use PHPUnit\Framework\TestCase;
 
-class BridgeCardTest extends TestCase
+final class BridgeCardTest extends TestCase
 {
-    public function test()
+    public function test(): void
     {
         $entry = [
             'values' => [],
@@ -30,9 +30,11 @@ class BridgeCardTest extends TestCase
         // optgroup
         $entry = [
             'defaultValue' => 2,
-            'values' => ['kek' => [
-                'f' => 'b',
-            ]],
+            'values' => [
+                'kek' => [
+                    'f' => 'b',
+                ],
+            ],
         ];
         $this->assertSame(
             '<select id="id" name="name">' . "\n" . '<optgroup label="kek"><option value="b">f</option>' . "\n" . '</optgroup></select>' . "\n",
@@ -40,10 +42,9 @@ class BridgeCardTest extends TestCase
         );
     }
 
-    public function test2()
+    public function test2(): void
     {
-        $this->assertSame('<input />', html_input([
-        ]));
+        $this->assertSame('<input />', html_input([]));
 
         $this->assertSame('<input type="text" />', html_input([
             'type' => 'text',
@@ -73,13 +74,17 @@ class BridgeCardTest extends TestCase
         // test self-closing
         $this->assertSame('<p />', html_tag('p'));
         $this->assertSame('<p>hello</p>', html_tag('p', 'hello'));
-        $this->assertSame('<option value="AAA">QQQ</option>', html_tag('option', 'QQQ', ['value' => 'AAA']));
-        $this->assertSame('<p class="red">hello</p>', html_tag('p', 'hello', ['class' => 'red']));
+        $this->assertSame('<option value="AAA">QQQ</option>', html_tag('option', 'QQQ', [
+            'value' => 'AAA',
+        ]));
+        $this->assertSame('<p class="red">hello</p>', html_tag('p', 'hello', [
+            'class' => 'red',
+        ]));
 
         // test escaping
         $this->assertSame('<input type="text" value="&lt;h1&gt;" />', html_input([
             'type'  => 'text',
-            'value' => '<h1>'
+            'value' => '<h1>',
         ]));
 
         // test option

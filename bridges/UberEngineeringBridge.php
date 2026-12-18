@@ -5,14 +5,20 @@ declare(strict_types=1);
 class UberEngineeringBridge extends BridgeAbstract
 {
     const NAME = 'Uber Engineering';
+
     const URI = 'https://www.uber.com/us/en/blog/engineering/';
+
     const DESCRIPTION = 'Returns posts from the Uber Engineering blog';
+
     const MAINTAINER = 'salty-flower';
+
     const PARAMETERS = [];
+
     const CACHE_TIMEOUT = 3600;
+
     const ARTICLE_FEED_PATH = '/us/en/blog/engineering/';
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getContents(self::URI);
         $articles = self::extractArticleFeedFromHtml($html, self::ARTICLE_FEED_PATH);
@@ -29,7 +35,7 @@ class UberEngineeringBridge extends BridgeAbstract
             $item['title'] = self::decode($title);
             $item['uri'] = $uri;
 
-            if (!empty($article['publishedAt'])) {
+            if (! empty($article['publishedAt'])) {
                 $timestamp = strtotime($article['publishedAt']);
                 $item['timestamp'] = $timestamp !== false ? $timestamp : $article['publishedAt'];
             }
@@ -39,7 +45,7 @@ class UberEngineeringBridge extends BridgeAbstract
                 $item['content'] = $content;
             }
 
-            if (!empty($article['ogImageURL'])) {
+            if (! empty($article['ogImageURL'])) {
                 $item['enclosures'][] = $article['ogImageURL'];
             }
 
@@ -52,7 +58,7 @@ class UberEngineeringBridge extends BridgeAbstract
         $scriptId = '__LOCAL_REDUX_STATE_Newsroom_Article Feed Store_' . rawurlencode($path) . '__';
         $pattern = '#<script type="application/json" id="' . preg_quote($scriptId, '#') . '">\s*(.*?)\s*</script>#s';
 
-        if (!preg_match($pattern, $html, $matches)) {
+        if (! preg_match($pattern, $html, $matches)) {
             throw new \Exception('Unable to find article feed data');
         }
 
@@ -60,7 +66,7 @@ class UberEngineeringBridge extends BridgeAbstract
         $data = Json::decode($payload);
         $articles = $data['relatedPages']['relatedPages'] ?? null;
 
-        if (!is_array($articles)) {
+        if (! is_array($articles)) {
             throw new \Exception('Unable to parse article feed data');
         }
 
@@ -73,19 +79,19 @@ class UberEngineeringBridge extends BridgeAbstract
             return '';
         }
 
-        if (strpos($url, 'https://') === 0 || strpos($url, 'http://') === 0) {
+        if (str_starts_with($url, 'https://') || str_starts_with($url, 'http://')) {
             return $url;
         }
 
-        if (strpos($url, '//') === 0) {
+        if (str_starts_with($url, '//')) {
             return 'https:' . $url;
         }
 
-        if (strpos($url, 'www.') === 0) {
+        if (str_starts_with($url, 'www.')) {
             return 'https://' . $url;
         }
 
-        if (strpos($url, '/') === 0) {
+        if (str_starts_with($url, '/')) {
             return 'https://www.uber.com' . $url;
         }
 
@@ -112,12 +118,12 @@ class UberEngineeringBridge extends BridgeAbstract
     {
         try {
             $html = getSimpleHTMLDOMCached($uri, self::CACHE_TIMEOUT);
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             return '';
         }
 
         $description = $html->find('meta[name=description], meta[property=og:description]', 0);
-        if ($description === null || !isset($description->content)) {
+        if ($description === null || ! isset($description->content)) {
             return '';
         }
 

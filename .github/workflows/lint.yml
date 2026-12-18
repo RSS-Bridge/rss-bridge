@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-24.04-arm
     strategy:
       matrix:
-        php-versions: ['7.4']
+        php-versions: ['8.2']
     steps:
       - uses: actions/checkout@v7
         with:
@@ -29,7 +29,7 @@ jobs:
     runs-on: ubuntu-24.04-arm
     strategy:
       matrix:
-        php-versions: ['7.4']
+        php-versions: ['8.2']
     steps:
       - uses: actions/checkout@v7
         with:
@@ -40,6 +40,30 @@ jobs:
       - run: composer global config --no-plugins allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
       - run: composer global require dealerdirect/phpcodesniffer-composer-installer phpcompatibility/php-compatibility
       - run: ~/.composer/vendor/bin/phpcs . --standard=phpcompatibility.xml --warning-severity=0 --extensions=php -p
+
+  rector:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+      - run: composer install
+      - run: vendor/bin/rector --dry-run --ansi
+
+  phpstan:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+      - run: composer install
+      - run: vendor/bin/phpstan analyse --ansi --memory-limit=2G
 
   executable_php_files_check:
     runs-on: ubuntu-24.04-arm

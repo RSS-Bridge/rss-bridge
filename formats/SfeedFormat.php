@@ -1,4 +1,4 @@
-<?PHP
+<?php
 
 class SfeedFormat extends FormatAbstract
 {
@@ -29,13 +29,16 @@ class SfeedFormat extends FormatAbstract
         return $text;
     }
 
-    private function escape(string $str)
+    private function escape(string $str): string
     {
         $str = str_replace('\\', '\\\\', $str);
         $str = str_replace("\n", '\\n', $str);
         return str_replace("\t", '\\t', $str);
     }
 
+    /**
+     * @param array<int, mixed> $enclosures
+     */
     private function getFirstEnclosure(array $enclosures)
     {
         if (count($enclosures) >= 1) {
@@ -44,7 +47,7 @@ class SfeedFormat extends FormatAbstract
         return '';
     }
 
-    private function getCategories(array $cats)
+    private function getCategories(array $cats): string
     {
         $toReturn = '';
         $i = 1;

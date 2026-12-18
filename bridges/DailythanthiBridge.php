@@ -3,9 +3,13 @@
 class DailythanthiBridge extends BridgeAbstract
 {
     const NAME = 'Dailythanthi';
+
     const URI = 'https://www.dailythanthi.com';
+
     const DESCRIPTION = 'Retrieve news from dailythanthi.com';
+
     const MAINTAINER = 'tillcash';
+
     const PARAMETERS = [
         [
             'topic' => [
@@ -38,20 +42,20 @@ class DailythanthiBridge extends BridgeAbstract
         ],
     ];
 
-    public function getName()
+    public function getName(): string
     {
         $topic = $this->getKey('topic');
         return self::NAME . ($topic ? ' - ' . ucfirst($topic) : '');
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $dom = getSimpleHTMLDOM(self::URI . '/' . $this->getInput('topic'));
 
         foreach ($dom->find('div.ListingNewsWithMEDImage') as $element) {
             $slug = $element->find('a', 1);
             $title = $element->find('h3', 0);
-            if (!$slug || !$title) {
+            if (! $slug || ! $title) {
                 continue;
             }
 
@@ -69,12 +73,12 @@ class DailythanthiBridge extends BridgeAbstract
         }
     }
 
-    private function constructContent($url)
+    private function constructContent(string $url): string
     {
         $dom = getSimpleHTMLDOMCached($url);
 
         $article = $dom->find('div.details-content-story', 0);
-        if (!$article) {
+        if (! $article) {
             return 'Content Not Found';
         }
 

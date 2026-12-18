@@ -3,15 +3,21 @@
 class BookMyShowBridge extends BridgeAbstract
 {
     const MAINTAINER = 'captn3m0';
+
     const NAME = 'BookMyShow';
+
     const URI = 'https://in.bookmyshow.com';
+
     const MOVIES_IMAGE_BASE_FORMAT = 'https://in.bmscdn.com/iedb/movies/images/mobile/thumbnail/large/%s.jpg';
+
     const DESCRIPTION = 'Returns the latest events on BookMyShow';
 
     const TIMEZONE = 'Asia/Kolkata';
 
     const PLAYS = 'PL';
+
     const EVENTS = 'CT';
+
     const MOVIES = 'MT';
 
     const CATEGORIES = [
@@ -1044,15 +1050,15 @@ class BookMyShowBridge extends BridgeAbstract
                     'Malayalam' => 'Malayalam',
                     'Gujarati' => 'Gujarati',
                     'Assamese' => 'Assamese',
-                ]
+                ],
             ],
             'include_online' => [
                 'name' => 'Include Online Events',
                 'type' => 'checkbox',
                 'defaultValue' => false,
-                'title' => 'Whether to include Online Events (applies only in case of "Events" category)'
+                'title' => 'Whether to include Online Events (applies only in case of "Events" category)',
             ],
-        ]
+        ],
     ];
 
     // Headers used in the generated table for Events/Plays
@@ -1085,14 +1091,16 @@ class BookMyShowBridge extends BridgeAbstract
         'EventLanguage' => 'Language',
         'EventDimension' => 'Formats',
         'EventIsAtmosEnabled' => 'Dolby Atmos',
-        'IsMovieClubEnabled' => 'Movie Club'
+        'IsMovieClubEnabled' => 'Movie Club',
     ];
 
     // Primary URL for fetching information
     // The city information is passed via a cookie
     const URL_PREFIX = 'https://in.bookmyshow.com/serv/getData?cmd=QUICKBOOK&type=';
 
-    public function collectData()
+    private array $languages = [];
+
+    public function collectData(): void
     {
         $city = $this->getInput('city');
         $category = $this->getInput('category');
@@ -1110,52 +1118,47 @@ class BookMyShowBridge extends BridgeAbstract
 
         foreach ($data as $event) {
             $item = $this->generateEventData($event, $category);
-            if ($item and $this->matchesFilters($category, $event)) {
+            if ($item && $this->matchesFilters($event)) {
                 $this->items[] = $item;
             }
         }
 
-        usort($this->items, function ($a, $b) {
-            return $b['timestamp'] - $a['timestamp'];
-        });
+        usort($this->items, fn (array $a, array $b): int|float => $b['timestamp'] - $a['timestamp']);
 
         $this->items = array_slice($this->items, 0, 15);
     }
 
-    private function makeUrl($category)
+    private function makeUrl($category): string
     {
         return self::URL_PREFIX . $category;
     }
 
-    private function getDatesHtml($dates)
+    private function getDatesHtml($dates): string
     {
         $tz = new DateTimeZone(self::TIMEZONE);
         $firstDate = DateTime::createFromFormat('Ymd', $dates[0]['ShowDateCode'], $tz)
             ->format('D, d M Y');
-        if (count($dates) == 1) {
-            return "<p>Date: $firstDate</p>";
+        if (count($dates) === 1) {
+            return "<p>Date: {$firstDate}</p>";
         }
         $lastDateIndex = count($dates) - 1;
         $lastDate = DateTime::createFromFormat('Ymd', $dates[$lastDateIndex]['ShowDateCode'])
             ->format('D, d M Y');
-        return "<p>Dates: $firstDate - $lastDate</p>";
+        return "<p>Dates: {$firstDate} - {$lastDate}</p>";
     }
 
     /**
      * Given an event array, generates corresponding HTML entry
-     * @param  array $event
      * @see https://gist.github.com/captn3m0/6dbd539ca67579d22d6f90fab710ccd2 Sample JSON data for various events
+     * @param array<string, mixed> $event
      */
-    private function generateEventHtml($event, $category)
+    private function generateEventHtml(array $event, string $category): string
     {
         $html = $this->getDatesHtml($event['arrDates']);
-        switch ($category) {
-            case self::MOVIES:
-                $html .= $this->generateMovieHtml($event);
-                break;
-            default:
-                $html .= $this->generateStandardHtml($event);
-        }
+        match ($category) {
+            self::MOVIES => $html .= $this->generateMovieHtml($event),
+            default => $html .= $this->generateStandardHtml($event),
+        };
 
         $html .= $this->generateVenueHtml($event['arrVenues']);
         return $html;
@@ -1165,28 +1168,28 @@ class BookMyShowBridge extends BridgeAbstract
      * Generates a simple Venue HTML, even for multiple venues
      * spread across multiple dates as a description list.
      */
-    private function generateVenueHtml($venues)
+    private function generateVenueHtml($venues): string
     {
         $html = '<h3>Venues</h3><table><thead><tr><th>Venue</th><th>Directions</th></tr></thead><tbody>';
 
-        foreach ($venues as $i => $venueData) {
+        foreach ($venues as $venueData) {
             $venueName = $venueData['VenueName'];
             $address = $venueData['VenueAddress'];
             $lat = $venueData['VenueLatitude'];
             $lon = $venueData['VenueLongitude'];
 
             $directions = $this->generateDirectionsHtml($lat, $lon, $venueName);
-            $html .= "<tr><td>$venueName</td><td>$address<br>$directions</td></tr>";
+            $html .= "<tr><td>{$venueName}</td><td>{$address}<br>{$directions}</td></tr>";
         }
 
-        return "$html</tbody></table>";
+        return "{$html}</tbody></table>";
     }
 
     /**
      * Generates a simple Table with event Data
      * @todo Add support for jsonGenre as a tags row
      */
-    private function generateEventDetailsTable($event, $headers = self::TABLE_HEADERS)
+    private function generateEventDetailsTable(array $event, $headers = self::TABLE_HEADERS): string
     {
         $table = '';
         foreach ($headers as $key => $header) {
@@ -1204,16 +1207,19 @@ class BookMyShowBridge extends BridgeAbstract
 
             $table .= <<<EOT
 			<tr>
-				<th>$header</th>
-				<td>$value</td>
+				<th>{$header}</th>
+				<td>{$value}</td>
 			</tr>
 EOT;
         }
 
-        return "<table>$table</table>";
+        return "<table>{$table}</table>";
     }
 
-    private function generateStandardHtml($event)
+    /**
+     * @param array<string, mixed> $event
+     */
+    private function generateStandardHtml(array $event): string
     {
         $table = $this->generateEventDetailsTable($event);
 
@@ -1221,11 +1227,11 @@ EOT;
         $FShareURL = $event['FShareURL'];
 
         return <<<EOT
-        <img title="Event Banner URL" src="$imgsrc">
+        <img title="Event Banner URL" src="{$imgsrc}">
         <br>
-        $table
+        {$table}
         <br>
-        More Details are available on the <a href="$FShareURL">BookMyShow website</a>.
+        More Details are available on the <a href="{$FShareURL}">BookMyShow website</a>.
         EOT;
     }
 
@@ -1233,13 +1239,13 @@ EOT;
      * Converts some movie details from child entries, such as language
      * into a single row item, either as a list, or as a Y/N
      */
-    private function generateInnerMovieDetails($data)
+    private function generateInnerMovieDetails($data): string
     {
         // Show list of languages and list of formats
         $headers = ['EventLanguage', 'EventDimension'];
         // if any of these has a Y for any of the screenings, mark it as YES
         $booleanHeaders = [
-            'EventIsAtmosEnabled', 'IsMovieClubEnabled'
+            'EventIsAtmosEnabled', 'IsMovieClubEnabled',
         ];
 
         $items = [];
@@ -1258,7 +1264,7 @@ EOT;
         foreach ($headers as $header) {
             $items[$header] = array_unique($items[$header]);
 
-            if ($header == 'EventLanguage') {
+            if ($header === 'EventLanguage') {
                 $this->languages = $items[$header];
             }
         }
@@ -1267,7 +1273,7 @@ EOT;
 
         // Generate a list for first kind of entries
         foreach ($headers as $header) {
-            $html .= self::INNER_MOVIE_HEADERS[$header] . ': ' . join(', ', $items[$header]) . '<br>';
+            $html .= self::INNER_MOVIE_HEADERS[$header] . ': ' . implode(', ', $items[$header]) . '<br>';
         }
 
         // Put a yes for the boolean entries
@@ -1280,7 +1286,10 @@ EOT;
         return $html;
     }
 
-    private function generateMovieHtml($eventGroup)
+    /**
+     * @param array<string, mixed> $eventGroup
+     */
+    private function generateMovieHtml(array $eventGroup): string
     {
         $data = $eventGroup['ChildEvents'][0];
         $table = $this->generateEventDetailsTable($data, self::MOVIE_TABLE_HEADERS);
@@ -1295,24 +1304,30 @@ EOT;
 
         $eventTrailerURL = $data['EventTrailerURL'];
         return <<<EOT
-        <img title="Movie Poster" src="$imgsrc"></img>
-        <div>$table</div>
-        <p>$innerHtml</p>
-        <p>$synopsis</p>
-        More Details are available on the <a href="$url">BookMyShow website</a> and a trailer is available
-        <a href="$eventTrailerURL" title="Trailer URL">here</a>
+        <img title="Movie Poster" src="{$imgsrc}"></img>
+        <div>{$table}</div>
+        <p>{$innerHtml}</p>
+        <p>{$synopsis}</p>
+        More Details are available on the <a href="{$url}">BookMyShow website</a> and a trailer is available
+        <a href="{$eventTrailerURL}" title="Trailer URL">here</a>
         EOT;
     }
 
     /**
      * Generates a canonical movie URL
+     *
+     * @param array<string, mixed> $eventGroup
      */
-    private function generateMovieUrl($eventGroup)
+    private function generateMovieUrl(array $eventGroup): string
     {
         return self::URI . '/movies/' . $eventGroup['EventURLTitle'] . '/' . $eventGroup['EventCode'];
     }
 
-    private function generateMoviesData($eventGroup)
+    /**
+     * @param array<string, mixed> $eventGroup
+     * @return array<string, mixed>
+     */
+    private function generateMoviesData(array $eventGroup): array
     {
         // Additional data picked up from the first Child Event
         $data = $eventGroup['ChildEvents'][0];
@@ -1332,11 +1347,11 @@ EOT;
             'categories' => array_filter(
                 explode('|', ucwords(strtolower($eventGroup['EventGrpGenre']), '|'))
             ),
-            'uid' => $eventGroup['EventGroup']
+            'uid' => $eventGroup['EventGroup'],
         ];
     }
 
-    private function generateEventData($event, $category)
+    private function generateEventData($event, $category): ?array
     {
         if ($category == self::MOVIES) {
             return $this->generateMoviesData($event);
@@ -1347,8 +1362,10 @@ EOT;
 
     /**
      * Takes an event data as array and returns data for RSS Post
+     *
+     * @param array<string, mixed> $event
      */
-    private function generateGenericEventData($event, $category)
+    private function generateGenericEventData(array $event, string $category): ?array
     {
         $datetime = $event['Event_dtmCreated'];
         if (empty($datetime)) {
@@ -1376,8 +1393,10 @@ EOT;
     /**
      * Check if this is an online event. We can't rely on
      * EventIsWebView, since that is set to Y for everything
+     *
+     * @param array<string, mixed> $event
      */
-    private function isEventOnline($event)
+    private function isEventOnline(array $event): bool
     {
         if (isset($event['arrVenues']) && count($event['arrVenues']) === 1) {
             if (preg_match('/(Online|Zoom)/i', $event['arrVenues'][0]['VenueName'])) {
@@ -1388,7 +1407,7 @@ EOT;
         return false;
     }
 
-    private function matchesLanguage()
+    private function matchesLanguage(): bool
     {
         if ($this->getInput('language') !== 'all') {
             $language = $this->getInput('language');
@@ -1397,20 +1416,20 @@ EOT;
         return true;
     }
 
-    private function matchesOnline($event)
+    private function matchesOnline($event): bool
     {
         if ($this->getInput('include_online')) {
             return true;
         }
-        return (!$this->isEventOnline($event));
+        return ! $this->isEventOnline($event);
     }
 
     /**
      * Currently only checks if the language filter matches
      */
-    private function matchesFilters($category, $event)
+    private function matchesFilters($event): bool
     {
-        return $this->matchesLanguage() and $this->matchesOnline($event);
+        return $this->matchesLanguage() && $this->matchesOnline($event);
     }
 
     /**
@@ -1420,16 +1439,16 @@ EOT;
     {
         $city = $this->getInput('city');
         $category = $this->getInput('category');
-        if (!is_null($city) and !is_null($category)) {
+        if ($city !== null && $category !== null) {
             $categoryName = self::CATEGORIES[$category];
             $cityNames = array_flip(self::CITIES);
             $cityName = $cityNames[$city];
             if ($this->getInput('language') !== 'null') {
                 $l = ucwords($this->getInput('language'));
                 // Sample: English Movies in Delhi
-                return "BookMyShow: $l $categoryName in $cityName";
+                return "BookMyShow: {$l} {$categoryName} in {$cityName}";
             }
-            return "BookMyShow: $categoryName in $cityName";
+            return "BookMyShow: {$categoryName} in {$cityName}";
         }
 
         return parent::getName();
@@ -1438,14 +1457,14 @@ EOT;
     /**
      * Returns
      * @param  string $city City Code
-     * @return array list of headers
+     * @return array<int, string> list of headers
      */
-    private function makeHeaders($city)
+    private function makeHeaders($city): array
     {
         $uniqid = uniqid();
-        $rgn = urlencode("|Code=$city|");
+        $rgn = urlencode("|Code={$city}|");
         return [
-            "Cookie: bmsId=$uniqid; Rgn=$rgn;"
+            "Cookie: bmsId={$uniqid}; Rgn={$rgn};",
         ];
     }
 
@@ -1453,7 +1472,7 @@ EOT;
      * Generates various URLs as per https://tools.ietf.org/html/rfc5870
      * and other standards
      */
-    private function generateDirectionsHtml($lat, $long, $address = '')
+    private function generateDirectionsHtml($lat, $long, $address = ''): string
     {
         $address = urlencode($address);
 
@@ -1470,7 +1489,7 @@ EOT;
 
         foreach ($links as $app => $str) {
             $url = sprintf($str, $lat, $long, $address);
-            $locations[] = "<a href='$url' title='$app'>$app</a>";
+            $locations[] = "<a href='{$url}' title='{$app}'>{$app}</a>";
         }
 
         $html .= implode(', ', $locations) . '</span>';

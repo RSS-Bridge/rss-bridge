@@ -3,15 +3,19 @@
 class AllocineFRBridge extends BridgeAbstract
 {
     const MAINTAINER = 'superbaillot.net';
+
     const NAME = 'Allo Cine';
+
     const CACHE_TIMEOUT = 25200; // 7h
     const URI = 'https://www.allocine.fr';
+
     const DESCRIPTION = 'Bridge for allocine.fr';
-    const PARAMETERS = [ [
+
+    const PARAMETERS = [[
         'category' => [
             'name' => 'Emission',
             'type' => 'list',
-            'title' => 'Sélectionner l\'emission',
+            'title' => "Sélectionner l'emission",
             'values' => [
                 'Faux Raccord' => 'faux-raccord',
                 'Fanzone' => 'fanzone',
@@ -19,7 +23,7 @@ class AllocineFRBridge extends BridgeAbstract
                 'Pour la faire courte' => 'pour-la-faire-courte',
                 'Home Cinéma' => 'home-cinema',
                 'PILS - Par Ici Les Sorties' => 'pils-par-ici-les-sorties',
-                'AlloCiné : l\'émission, sur LeStream' => 'allocine-lemission-sur-lestream',
+                "AlloCiné : l'émission, sur LeStream" => 'allocine-lemission-sur-lestream',
                 'Give Me Five' => 'give-me-five',
                 'Aviez-vous remarqué ?' => 'aviez-vous-remarque',
                 'Et paf, il est mort' => 'et-paf-il-est-mort',
@@ -28,13 +32,13 @@ class AllocineFRBridge extends BridgeAbstract
                 'Complètement...' => 'completement',
                 '#Fun Facts' => 'fun-facts',
                 'Origin Story' => 'origin-story',
-            ]
-        ]
+            ],
+        ],
     ]];
 
     public function getURI()
     {
-        if (!is_null($this->getInput('category'))) {
+        if ($this->getInput('category') !== null) {
             $categories = [
                 'faux-raccord' => '/video/programme-12284/',
                 'fanzone' => '/video/programme-12298/',
@@ -50,38 +54,36 @@ class AllocineFRBridge extends BridgeAbstract
                 'cliches' => '/video/programme-24834/',
                 'completement' => '/video/programme-23859/',
                 'fun-facts' => '/video/programme-23040/',
-                'origin-story' => '/video/programme-25667/'
+                'origin-story' => '/video/programme-25667/',
             ];
 
             $category = $this->getInput('category');
             if (array_key_exists($category, $categories)) {
                 return static::URI . $this->getLastSeasonURI($categories[$category]);
-            } else {
-                throwClientException('Emission inconnue');
             }
+            throwClientException('Emission inconnue');
         }
 
         return parent::getURI();
     }
 
-    private function getLastSeasonURI($category)
+    private function getLastSeasonURI(string $category)
     {
         $html = getSimpleHTMLDOMCached(static::URI . $category, 86400);
         $seasonLink = $html->find('section[class=section-wrap section]', 0)->find('div[class=cf]', 0)->find('a', 0);
-        $URI = $seasonLink->href;
-        return $URI;
+        return $seasonLink->href;
     }
 
     public function getName()
     {
-        if (!is_null($this->getInput('category'))) {
+        if ($this->getInput('category') !== null) {
             return self::NAME . ' : ' . $this->getKey('category');
         }
 
         return parent::getName();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
 

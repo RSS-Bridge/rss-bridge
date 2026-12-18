@@ -3,8 +3,11 @@
 class NvidiaDriverBridge extends FeedExpander
 {
     const NAME = 'NVIDIA Driver Releases';
+
     const URI = 'https://www.nvidia.com/Download/processFind.aspx';
+
     const DESCRIPTION = 'Fetch the latest NVIDIA driver updates';
+
     const MAINTAINER = 'tillcash';
 
     const PARAMETERS = [
@@ -48,9 +51,9 @@ class NvidiaDriverBridge extends FeedExpander
         ],
     ];
 
-    private $operatingSystem = '';
+    private string $operatingSystem = '';
 
-    public function collectData()
+    public function collectData(): void
     {
         $parameters = [
             'lid'   => 1, // en-us
@@ -94,12 +97,12 @@ class NvidiaDriverBridge extends FeedExpander
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.nvidia.com/favicon.ico';
     }
 
-    public function getName()
+    public function getName(): string
     {
         $version = $this->getKey('whql') ?? '';
         return sprintf('NVIDIA %s %s Driver Releases', $this->operatingSystem, $version);

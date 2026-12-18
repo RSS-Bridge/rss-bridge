@@ -5,9 +5,13 @@ declare(strict_types=1);
 class BrotFuerDieWeltBridge extends BridgeAbstract
 {
     const NAME = 'Brot für die Welt';
+
     const URI = 'https://www.brot-fuer-die-welt.de';
+
     const DESCRIPTION = 'Listet die letzten Blogeinträge bzw. Pressemitteilungen von Brot für die Welt.';
+
     const MAINTAINER = 'lymnyx';
+
     const PARAMETERS = [[
         'newsType' => [
             'name' => 'Neuigkeitentyp',
@@ -19,9 +23,10 @@ class BrotFuerDieWeltBridge extends BridgeAbstract
             'defaultValue' => 'blog',
         ],
     ]];
+
     const CACHE_TIMEOUT = 3600;
 
-    public function collectData()
+    public function collectData(): void
     {
         $newsType = $this->getInput('newsType');
         $pageURI = 'https://www.brot-fuer-die-welt.de/blog/alle-beitraege/';
@@ -65,7 +70,7 @@ class BrotFuerDieWeltBridge extends BridgeAbstract
                 $articleHTML = getSimpleHTMLDOMCached($item['uri'], 86400);
                 $description = $articleHTML->find('body div.intro-box p', 0);
 
-                if (!$description) {
+                if (! $description) {
                     $description = $article->find('div.teaser-text div p', 0)->plaintext;
                 };
 
@@ -94,7 +99,7 @@ class BrotFuerDieWeltBridge extends BridgeAbstract
                     $articleHTML = getSimpleHTMLDOMCached($item['uri'], 86400);
                     $description = $articleHTML->find('body article.article-section div.news-text-wrap', 0);
 
-                    if (!$description) {
+                    if (! $description) {
                         $description = $article->find('div.teaser-text div p', 0)->plaintext;
                     };
                 };
@@ -105,4 +110,3 @@ class BrotFuerDieWeltBridge extends BridgeAbstract
         }
     }
 }
-

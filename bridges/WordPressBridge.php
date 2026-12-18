@@ -3,15 +3,18 @@
 class WordPressBridge extends FeedExpander
 {
     const NAME = 'Wordpress';
+
     const URI = 'https://wordpress.org/';
+
     const DESCRIPTION = 'Returns the newest full posts of a WordPress powered website';
+
     const MAINTAINER = 'ORelio';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'url' => [
             'name' => 'Blog URL',
             'exampleValue' => 'https://wordpress.org/',
-            'required' => true
+            'required' => true,
         ],
         'limit' => self::LIMIT,
         'content-selector' => [
@@ -20,52 +23,52 @@ class WordPressBridge extends FeedExpander
         ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $limit = $this->getInput('limit') ?? 10;
-        if ($this->getInput('url') && substr($this->getInput('url'), 0, strlen('http')) !== 'http') {
+        if ($this->getInput('url') && ! str_starts_with($this->getInput('url'), 'http')) {
             // just in case someone find a way to access local files by playing with the url
             throwClientException('The url parameter must either refer to http or https protocol.');
         }
         try {
             $this->collectExpandableDatas($this->getURI() . '/feed/atom/', $limit);
-        } catch (Exception $e) {
+        } catch (Exception) {
             $this->collectExpandableDatas($this->getURI() . '/?feed=atom', $limit);
         }
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $dom = getSimpleHTMLDOMCached($item['uri']);
 
         // Find article body
         $article = null;
         switch (true) {
-            case !empty($this->getInput('content-selector')):
+            case ! empty($this->getInput('content-selector')):
                 // custom contect selector (manually specified by user)
                 $article = $dom->find($this->getInput('content-selector'), 0);
                 break;
-            case !is_null($dom->find('[itemprop=articleBody]', 0)):
+            case $dom->find('[itemprop=articleBody]', 0) !== null:
                 // highest priority content div (used for SEO)
                 $article = $dom->find('[itemprop=articleBody]', 0);
                 break;
-            case !is_null($dom->find('.article-content', 0)):
+            case $dom->find('.article-content', 0) !== null:
                 // more precise than article when present
                 $article = $dom->find('.article-content', 0);
                 break;
-            case !is_null($dom->find('article', 0)):
+            case $dom->find('article', 0) !== null:
                 // most common content div
                 $article = $dom->find('article', 0);
                 break;
-            case !is_null($dom->find('.single-content', 0)):
+            case $dom->find('.single-content', 0) !== null:
                 // another common content div
                 $article = $dom->find('.single-content', 0);
                 break;
-            case !is_null($dom->find('.post-content', 0)):
+            case $dom->find('.post-content', 0) !== null:
                 // another common content div
                 $article = $dom->find('.post-content', 0);
                 break;
-            case !is_null($dom->find('.post', 0)):
+            case $dom->find('.post', 0) !== null:
                 // for old WordPress themes without HTML5
                 $article = $dom->find('.post', 0);
                 break;
@@ -73,7 +76,7 @@ class WordPressBridge extends FeedExpander
 
         // Remove duplicate title from content
         foreach ($article->find('h1') as $title) {
-            if (trim(html_entity_decode($title->plaintext) == $item['title'])) {
+            if (trim(html_entity_decode($title->plaintext)) == $item['title']) {
                 $title->outertext = '';
             }
         }
@@ -81,13 +84,13 @@ class WordPressBridge extends FeedExpander
         // Find article main image
         $article = convertLazyLoading($article);
         $article_image = $dom->find('img.wp-post-image', 0);
-        if (!empty($item['content']) && (!is_object($article_image) || empty($article_image->src))) {
+        if (! empty($item['content']) && (! is_object($article_image) || empty($article_image->src))) {
             $article_image = str_get_html($item['content'])->find('img.wp-post-image', 0);
         }
-        if (is_object($article_image) && !empty($article_image->src)) {
+        if (is_object($article_image) && ! empty($article_image->src)) {
             $article_image = $article_image->src;
             $mime_type = parse_mime_type($article_image);
-            if (strpos($mime_type, 'image') === false) {
+            if (! str_contains($mime_type, 'image')) {
                 $article_image .= '#.image'; // force image
             }
             if (empty($item['enclosures'])) {
@@ -102,7 +105,7 @@ class WordPressBridge extends FeedExpander
             $figure->outertext = $figure->innertext;
         }
 
-        if (!is_null($article)) {
+        if ($article !== null) {
             $item['content'] = $this->cleanContent($article->innertext);
             $item['content'] = defaultLinkTo($item['content'], $item['uri']);
         }
@@ -110,12 +113,11 @@ class WordPressBridge extends FeedExpander
         return $item;
     }
 
-    private function cleanContent($content)
+    private function cleanContent($content): ?string
     {
         $content = stripWithDelimiters($content, '<script', '</script>');
         $content = preg_replace('/<div class="wpa".*/', '', $content);
-        $content = preg_replace('/<form.*\/form>/', '', $content);
-        return $content;
+        return preg_replace('/<form.*\/form>/', '', $content);
     }
 
     public function getURI()

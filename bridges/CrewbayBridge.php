@@ -3,14 +3,18 @@
 class CrewbayBridge extends BridgeAbstract
 {
     const MAINTAINER = 'couraudt';
+
     const NAME = 'Crewbay';
+
     const URI = 'https://www.crewbay.com';
+
     const DESCRIPTION = 'Returns the newest sailing offers.';
+
     const PARAMETERS = [
         [
             'keyword' => [
                 'name' => 'Filter by keyword',
-                'title' => 'Enter the keyword to filter here'
+                'title' => 'Enter the keyword to filter here',
             ],
             'type' => [
                 'name' => 'Type of search',
@@ -18,8 +22,8 @@ class CrewbayBridge extends BridgeAbstract
                 'type' => 'list',
                 'values' => [
                     'Find a boat' => 'boats',
-                    'Find a crew' => 'crew'
-                ]
+                    'Find a crew' => 'crew',
+                ],
             ],
             'status' => [
                 'name' => 'Status on the boat',
@@ -27,8 +31,8 @@ class CrewbayBridge extends BridgeAbstract
                 'type' => 'list',
                 'values' => [
                     'Recreational' => 'recreational',
-                    'Professional' => 'professional'
-                ]
+                    'Professional' => 'professional',
+                ],
             ],
             'recreational_position' => [
                 'name' => 'Recreational position wanted',
@@ -42,8 +46,8 @@ class CrewbayBridge extends BridgeAbstract
                     'Competent Crew' => 'Competent Crew',
                     'Racing' => 'Racing',
                     'Voluntary work' => 'Voluntary work',
-                    'Mile building' => 'Mile building'
-                ]
+                    'Mile building' => 'Mile building',
+                ],
             ],
             'professional_position' => [
                 'name' => 'Professional position wanted',
@@ -100,13 +104,13 @@ class CrewbayBridge extends BridgeAbstract
                     'Stew/Beautician' => 'Stew/Beautician',
                     'Stew/Masseuse' => 'Stew/Masseuse',
                     'Manager' => 'Manager',
-                    'Sailing instructor' => 'Sailing instructor'
-                ]
-            ]
-        ]
+                    'Sailing instructor' => 'Sailing instructor',
+                ],
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->getURI();
         $html = getSimpleHTMLDOM($url);
@@ -118,7 +122,7 @@ class CrewbayBridge extends BridgeAbstract
             $detail = $annonce->find('.btn--profile', 0);
             $htmlDetail = getSimpleHTMLDOMCached($detail->href);
 
-            if (!empty($this->getInput('recreational_position')) || !empty($this->getInput('professional_position'))) {
+            if (! empty($this->getInput('recreational_position')) || ! empty($this->getInput('professional_position'))) {
                 if ($this->getInput('type') == 'boats') {
                     if ($this->getInput('status') == 'professional') {
                         $positions = [$annonce->find('.title .position', 0)->plaintext];
@@ -133,13 +137,13 @@ class CrewbayBridge extends BridgeAbstract
                 $found = false;
                 $keyword = $this->getInput('status') == 'professional' ? 'professional_position' : 'recreational_position';
                 foreach ($positions as $position) {
-                    if (strpos(trim($position), $this->getInput($keyword)) !== false) {
+                    if (str_contains(trim($position), (string) $this->getInput($keyword))) {
                         $found = true;
                         break;
                     }
                 }
 
-                if (!$found) {
+                if (! $found) {
                     continue;
                 }
             }
@@ -169,7 +173,7 @@ class CrewbayBridge extends BridgeAbstract
             foreach ($sections as $section) {
                 if ($section->find('.viewer-section-title', 0)) {
                     $class = str_replace('viewer-', '', explode(' ', $section->getAttribute('class'))[0]);
-                    if (!in_array($class, ['apply', 'photos', 'reviews', 'contact', 'experience', 'qa'])) {
+                    if (! in_array($class, ['apply', 'photos', 'reviews', 'contact', 'experience', 'qa'], true)) {
                         // Basic sections
                         $content .= $section->find('.viewer-section-title h3', 0)->outertext;
                         $content .= $section->find('.viewer-section-content', 0)->innertext;
@@ -181,10 +185,10 @@ class CrewbayBridge extends BridgeAbstract
                 }
             }
 
-            if (!empty($this->getInput('keyword'))) {
+            if (! empty($this->getInput('keyword'))) {
                 $keyword = strtolower($this->getInput('keyword'));
-                if (strpos(strtolower($item['title']), $keyword) === false) {
-                    if (strpos(strtolower($content), $keyword) === false) {
+                if (! str_contains(strtolower($item['title']), $keyword)) {
+                    if (! str_contains(strtolower($content), $keyword)) {
                         continue;
                     }
                 }
@@ -194,25 +198,23 @@ class CrewbayBridge extends BridgeAbstract
 
             $tags = $htmlDetail->find('li.viewer-tags--tag');
             foreach ($tags as $tag) {
-                if (!isset($item['categories'])) {
-                    $item['categories'] = [];
-                }
+                $item['categories'] ??= [];
                 $text = trim($tag->plaintext);
-                if (!in_array($text, $item['categories'])) {
+                if (! in_array($text, $item['categories'], true)) {
                     $item['categories'][] = $text;
                 }
             }
 
             $this->items[] = $item;
-            $limit += 1;
+            ++$limit;
 
-            if ($limit == 10) {
+            if ($limit === 10) {
                 break;
             }
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $uri = parent::getURI();
 

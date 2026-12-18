@@ -3,8 +3,11 @@
 class FicbookBridge extends BridgeAbstract
 {
     const NAME = 'Ficbook';
+
     const URI = 'https://ficbook.net/';
+
     const DESCRIPTION = 'No description provided';
+
     const MAINTAINER = 'logmanoriginal';
 
     const PARAMETERS = [
@@ -61,7 +64,7 @@ class FicbookBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         switch ($this->queriedContext) {
             case 'Site News':
@@ -78,7 +81,7 @@ class FicbookBridge extends BridgeAbstract
         }
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $header = ['Accept-Language: en-US'];
 
@@ -86,21 +89,24 @@ class FicbookBridge extends BridgeAbstract
 
         $html = defaultLinkTo($html, self::URI);
 
-        if ($this->queriedContext == 'Fiction Updates' or $this->queriedContext == 'Fiction Comments') {
+        if ($this->queriedContext == 'Fiction Updates' || $this->queriedContext == 'Fiction Comments') {
             $this->titleName = $html->find('.fanfic-main-info > h1', 0)->innertext;
         }
 
         switch ($this->queriedContext) {
             case 'Site News':
-                return $this->collectSiteNews($html);
+                $this->collectSiteNews($html);
+                break;
             case 'Fiction Updates':
-                return $this->collectUpdatesData($html);
+                $this->collectUpdatesData($html);
+                break;
             case 'Fiction Comments':
-                return $this->collectCommentsData($html);
+                $this->collectCommentsData($html);
+                break;
         }
     }
 
-    private function collectSiteNews($html)
+    private function collectSiteNews($html): void
     {
         foreach ($html->find('.news_view') as $news) {
             $this->items[] = [
@@ -111,7 +117,7 @@ class FicbookBridge extends BridgeAbstract
         }
     }
 
-    private function collectCommentsData($html)
+    private function collectCommentsData($html): void
     {
         foreach ($html->find('article.comment-container') as $article) {
             $this->items[] = [
@@ -125,7 +131,7 @@ class FicbookBridge extends BridgeAbstract
         }
     }
 
-    private function collectUpdatesData($html)
+    private function collectUpdatesData($html): void
     {
         foreach ($html->find('ul.list-of-fanfic-parts > li') as $chapter) {
             $item = [
@@ -142,13 +148,11 @@ class FicbookBridge extends BridgeAbstract
             $this->items[] = $item;
 
             // Sort by time, descending
-            usort($this->items, function ($a, $b) {
-                return $b['timestamp'] - $a['timestamp'];
-            });
+            usort($this->items, fn (array $a, array $b): int|float => $b['timestamp'] - $a['timestamp']);
         }
     }
 
-    private function fixDate($date)
+    private function fixDate($date): ?string
     {
         // FIXME: This list was generated using Google tranlator. Someone who
         // actually knows russian should check this list! Please keep in mind

@@ -3,29 +3,32 @@
 class HDWallpapersBridge extends BridgeAbstract
 {
     const MAINTAINER = 'nel50n';
+
     const NAME = 'HD Wallpapers';
+
     const URI = 'https://www.hdwallpapers.in/';
-    const CACHE_TIMEOUT = 43200; //12h
+
+    const CACHE_TIMEOUT = 43200; // 12h
     const DESCRIPTION = 'Returns the latests wallpapers from HDWallpapers';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'c' => [
             'name' => 'category',
             'required' => true,
-            'defaultValue' => 'latest_wallpapers'
+            'defaultValue' => 'latest_wallpapers',
         ],
         'm' => [
-            'name' => 'max number of wallpapers'
+            'name' => 'max number of wallpapers',
         ],
         'r' => [
             'name' => 'resolution',
             'required' => true,
             'defaultValue' => 'HD',
-            'title' => 'e.g=HD OR 1920x1200 OR 1680x1050'
-        ]
+            'title' => 'e.g=HD OR 1920x1200 OR 1680x1050',
+        ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $category = $this->getInput('c');
         if (strrpos($category, 'wallpapers') !== strlen($category) - strlen('wallpapers')) {
@@ -78,7 +81,7 @@ class HDWallpapersBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('c')) && !is_null($this->getInput('r'))) {
+        if ($this->getInput('c') !== null && $this->getInput('r') !== null) {
             return 'HDWallpapers - '
             . str_replace(['__', '_'], [' & ', ' '], $this->getInput('c'))
             . ' ['

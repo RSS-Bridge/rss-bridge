@@ -3,9 +3,13 @@
 class GettrBridge extends BridgeAbstract
 {
     const NAME = 'Gettr.com';
+
     const URI = 'https://gettr.com';
+
     const DESCRIPTION = 'Fetches the latest posts from a GETTR user';
+
     const MAINTAINER = 'dvikan';
+
     const CACHE_TIMEOUT = 60 * 15; // 15m
     const PARAMETERS = [
         [
@@ -22,10 +26,10 @@ class GettrBridge extends BridgeAbstract
                 'defaultValue' => 5,
                 'required' => true,
             ],
-        ]
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $user = $this->getInput('user');
         $api = sprintf(
@@ -37,7 +41,7 @@ class GettrBridge extends BridgeAbstract
             $json = getContents($api);
         } catch (HttpException $e) {
             if ($e->getCode() === 400 && str_contains($e->response->getBody(), 'E_USER_NOTFOUND')) {
-                throw new \Exception('User not found: ' . $user);
+                throw new \Exception('User not found: ' . $user, $e->getCode(), $e);
             }
             throw $e;
         }
@@ -71,15 +75,15 @@ class GettrBridge extends BridgeAbstract
             if ($isRepost) {
                 $content .= 'Reposted by ' . $this->getInput('user') . '@gettr.com<br><br>';
             }
-            $content .= "$post->txt <br><br>";
+            $content .= "{$post->txt} <br><br>";
         }
 
         // Preview image
         if (isset($post->previmg)) {
             $content .= <<<HTML
-<a href="$post->prevsrc" target="_blank">
+<a href="{$post->prevsrc}" target="_blank">
     <img
-        src='$post->previmg'
+        src='{$post->previmg}'
         alt='Unable to load image'
         loading='lazy'
     >
@@ -92,7 +96,7 @@ HTML;
         foreach ($post->imgs ?? [] as $imageUrl) {
             $content .= <<<HTML
 <img
-    src='https://media.gettr.com/$imageUrl'
+    src='https://media.gettr.com/{$imageUrl}'
     alt='Unable to load image'
     target='_blank'
 >
@@ -109,36 +113,26 @@ HTML;
     style="max-width: 100%"
     controls
     preload="none"
-    poster="https://media.gettr.com/$mainImage"
+    poster="https://media.gettr.com/{$mainImage}"
 >
-  <source src="https://media.gettr.com/$post->ovid" type="video/mp4">
+  <source src="https://media.gettr.com/{$post->ovid}" type="video/mp4">
   Your browser does not support the video element. Kindly update it to latest version.
 </video >
 HTML;
             // This is typically a m3u8 which I don't know how to present in a browser
             $streamingUrl = $post->vid;
         }
-        $this->processMetadata($post);
+        $this->processMetadata();
 
         return $content;
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://gettr.com/favicon.ico';
     }
 
-    /**
-     * @param stdClass $post
-     */
-    private function processMetadata(stdClass $post): void
+    private function processMetadata(): void
     {
-        // Unused metadata, maybe used later
-        $textLanguage = $post->txt_lang ?? 'en';
-        $replies = $post->cm ?? 0;
-        $likes = $post->lkbpst ?? 0;
-        $reposts = $post->shbpst ?? 0;
-        // I think a visibility of "p" means that it's public
-        $visibility = $post->vis ?? 'p';
     }
 }

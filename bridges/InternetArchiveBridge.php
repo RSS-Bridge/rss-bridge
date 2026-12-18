@@ -3,9 +3,13 @@
 class InternetArchiveBridge extends BridgeAbstract
 {
     const NAME = 'Internet Archive';
+
     const URI = 'https://archive.org';
+
     const DESCRIPTION = 'Returns newest uploads, posts and more from an account';
+
     const MAINTAINER = 'VerifiedJoseph';
+
     const PARAMETERS = [
         'Account' => [
             'username' => [
@@ -27,28 +31,35 @@ class InternetArchiveBridge extends BridgeAbstract
                 'defaultValue' => 'uploads',
             ],
             'limit' => self::LIMIT,
-        ]
+        ],
     ];
 
     const CACHE_TIMEOUT = 900; // 15 mins
 
     const TEST_DETECT_PARAMETERS = [
         'https://archive.org/details/@verifiedjoseph' => [
-            'context' => 'Account', 'username' => 'verifiedjoseph', 'content' => 'uploads'
+            'context' => 'Account',
+            'username' => 'verifiedjoseph',
+            'content' => 'uploads',
         ],
         'https://archive.org/details/@verifiedjoseph?tab=collections' => [
-            'context' => 'Account', 'username' => 'verifiedjoseph', 'content' => 'collections'
+            'context' => 'Account',
+            'username' => 'verifiedjoseph',
+            'content' => 'collections',
         ],
     ];
 
-    private $skipClasses = [
+    /**
+     * @var string[]
+     */
+    private array $skipClasses = [
         'item-ia mobile-header hidden-tiles',
-        'item-ia account-ia'
+        'item-ia account-ia',
     ];
 
-    private $detectParamsRegex = '/https?:\/\/archive\.org\/details\/@([\w]+)(?:\?tab=([a-z-]+))?/';
+    private string $detectParamsRegex = '/https?:\/\/archive\.org\/details\/@([\w]+)(?:\?tab=([a-z-]+))?/';
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $params = [];
 
@@ -67,7 +78,7 @@ class InternetArchiveBridge extends BridgeAbstract
         return null;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
 
@@ -77,7 +88,7 @@ class InternetArchiveBridge extends BridgeAbstract
             $detailsDivNumber = 0;
 
             $results = $html->find('div.results > div[data-id]');
-            foreach ($results as $index => $result) {
+            foreach ($results as $result) {
                 $item = [];
 
                 if (in_array($result->class, $this->skipClasses)) {
@@ -128,7 +139,7 @@ class InternetArchiveBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('username')) && !is_null($this->getInput('content'))) {
+        if ($this->getInput('username') !== null && $this->getInput('content') !== null) {
             return self::URI . '/details/' . $this->processUsername() . '&tab=' . $this->getInput('content');
         }
 
@@ -137,7 +148,7 @@ class InternetArchiveBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('username')) && !is_null($this->getInput('content'))) {
+        if ($this->getInput('username') !== null && $this->getInput('content') !== null) {
             return $this->getKey('content') . ' - '
                 . $this->processUsername() . ' - Internet Archive';
         }
@@ -147,14 +158,14 @@ class InternetArchiveBridge extends BridgeAbstract
 
     private function processUsername()
     {
-        if (substr($this->getInput('username'), 0, 1) !== '@') {
+        if (! str_starts_with($this->getInput('username'), '@')) {
             return '@' . $this->getInput('username');
         }
 
         return $this->getInput('username');
     }
 
-    private function processUpload($result)
+    private function processUpload($result): array
     {
         $item = [];
 
@@ -180,7 +191,7 @@ EOD;
         return $item;
     }
 
-    private function processReview($result)
+    private function processReview($result): array
     {
         $item = [];
 
@@ -202,7 +213,7 @@ EOD;
         return $item;
     }
 
-    private function processWebArchives($result)
+    private function processWebArchives($result): array
     {
         $item = [];
 
@@ -219,7 +230,7 @@ EOD;
         return $item;
     }
 
-    private function processCollection($result)
+    private function processCollection($result): array
     {
         $item = [];
 
@@ -239,7 +250,10 @@ EOD;
         return $item;
     }
 
-    private function processHiddenDetails($html, $detailsDivNumber, $item)
+    /**
+     * @param array<string, mixed> $item
+     */
+    private function processHiddenDetails($html, int $detailsDivNumber, array $item): array
     {
         $description = '';
 
@@ -254,7 +268,7 @@ EOD;
 
             $topics = trim($detailsDiv->find('div.C234', 0)->plaintext);
 
-            if (!empty($topics)) {
+            if (! empty($topics)) {
                 $topics = trim($detailsDiv->find('div.C234', 0)->plaintext);
                 $topics = trim(substr($topics, 7));
 
@@ -267,7 +281,7 @@ EOD;
         return $item;
     }
 
-    private function processPosts($html)
+    private function processPosts($html): array
     {
         $items = [];
 
@@ -299,9 +313,10 @@ EOD;
 <a href="{$post->find('a', 0)->href}">Reply</a>
 EOD;
 
-            if ($post->find('a', 1)->innertext = 'See parent post') {
+            $parentAnchor = $post->find('a', 1);
+            if ($parentAnchor && trim($parentAnchor->innertext) === 'See parent post') {
                 $parentLink = <<<EOD
-<a href="{$post->find('a', 1)->href}">View parent post</a>
+<a href="{$parentAnchor->href}">View parent post</a>
 EOD;
             }
 
@@ -314,7 +329,7 @@ EOD;
 
             $items[] = $item;
 
-            if (count($items) >= $this->getInput('limit') ?? 10) {
+            if (count($items) >= ($this->getInput('limit') ?? 10)) {
                 break;
             }
         }

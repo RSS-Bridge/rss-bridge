@@ -5,8 +5,11 @@ declare(strict_types=1);
 class NautilusBridge extends FeedExpander
 {
     const MAINTAINER = 'sqrtminusone';
+
     const NAME = 'Nautilus';
+
     const URI = 'https://nautil.us/';
+
     const DESCRIPTION = 'Returns the latest articles from Nautilus.';
 
     const PARAMETERS = [
@@ -17,7 +20,7 @@ class NautilusBridge extends FeedExpander
                 'type' => 'number',
                 'exampleValue' => 10,
                 'defaultValue' => 10,
-                'title' => 'Maximum number of returned feed items. Default 10'
+                'title' => 'Maximum number of returned feed items. Default 10',
             ],
             'topic' => [
                 'name' => 'Topics and Channels',
@@ -72,13 +75,13 @@ class NautilusBridge extends FeedExpander
                     'Channel: The Porthole' => 'channel/the-porthole',
                     'Channel: The Reality Issue' => 'channel/reality',
                     'Channel: The Rebel Issue' => 'channel/rebel',
-                    'Channel: Women in Science & Engineering' => 'channel/wise'
-                ]
-            ]
+                    'Channel: Women in Science & Engineering' => 'channel/wise',
+                ],
+            ],
         ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $uri = self::URI;
         if ($this->getInput('topic') && $this->getInput('topic') != 'default') {
@@ -86,10 +89,10 @@ class NautilusBridge extends FeedExpander
         }
         $uri .= 'feed';
 
-        $this->collectExpandableDatas($uri, (int)$this->getInput('limit'));
+        $this->collectExpandableDatas($uri, (int) $this->getInput('limit'));
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $dom = getSimpleHTMLDOMCached(rtrim($item['uri'], '/'), 7 * 24 * 60 * 60);
         $next_data = $this->extractNextData($dom);
@@ -109,7 +112,7 @@ class NautilusBridge extends FeedExpander
         }
 
         $article_main = $dom->find('div.article-content', 0);
-        if (!$article_main) {
+        if (! $article_main) {
             $item['content'] = $content;
             return $item;
         }
@@ -121,14 +124,14 @@ class NautilusBridge extends FeedExpander
         return $item;
     }
 
-    private function extractNextData($dom): ?array
+    private function extractNextData(\simple_html_dom $dom): ?array
     {
         $script = $dom->find('script#__NEXT_DATA__', 0);
-        if (!$script) {
+        if (! $script) {
             $script = $dom->getElementById('__NEXT_DATA__');
         }
 
-        if (!$script) {
+        if (! $script) {
             return null;
         }
 
@@ -137,6 +140,9 @@ class NautilusBridge extends FeedExpander
         return is_array($decoded) ? $decoded : null;
     }
 
+    /**
+     * @param array<string, mixed> $next_data
+     */
     private function parseNextDataContent(array $next_data): string
     {
         $page_props = $next_data['props']['pageProps'] ?? [];
@@ -156,7 +162,7 @@ class NautilusBridge extends FeedExpander
         }
 
         $blocks = $page_props['blocks'] ?? ($page_props['post']['contentBlocks']['blocks'] ?? []);
-        if (!is_array($blocks) || count($blocks) === 0) {
+        if (! is_array($blocks) || count($blocks) === 0) {
             return $content;
         }
 
@@ -166,7 +172,7 @@ class NautilusBridge extends FeedExpander
         }
 
         $article_main = str_get_html('<div>' . $article_html . '</div>');
-        if (!$article_main) {
+        if (! $article_main) {
             return $content . defaultLinkTo($article_html, self::URI);
         }
 
@@ -191,7 +197,7 @@ class NautilusBridge extends FeedExpander
 
         foreach ($article_main->find('p') as $paragraph) {
             $text = trim(html_entity_decode($paragraph->plaintext, ENT_QUOTES | ENT_HTML5));
-            if (strpos($text, 'Subscribe to our free newsletter') !== false) {
+            if (str_contains($text, 'Subscribe to our free newsletter')) {
                 $paragraph->outertext = '';
             }
         }
@@ -213,11 +219,11 @@ class NautilusBridge extends FeedExpander
         $html = '';
 
         foreach ($blocks as $block) {
-            if (!is_array($block)) {
+            if (! is_array($block)) {
                 continue;
             }
 
-            if (!empty($block['innerHTML']) && is_string($block['innerHTML'])) {
+            if (! empty($block['innerHTML']) && is_string($block['innerHTML'])) {
                 $html .= $block['innerHTML'];
                 continue;
             }

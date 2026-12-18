@@ -3,9 +3,13 @@
 class AirBreizhBridge extends BridgeAbstract
 {
     const MAINTAINER = 'fanch317';
+
     const NAME = 'Air Breizh';
+
     const URI = 'https://www.airbreizh.asso.fr/';
+
     const DESCRIPTION = 'Returns newests publications on Air Breizh';
+
     const PARAMETERS = [
         'Publications' => [
             'theme' => [
@@ -13,25 +17,24 @@ class AirBreizhBridge extends BridgeAbstract
                 'type' => 'list',
                 'values' => [
                     'Tout' => '',
-                    'Rapport d\'activite' => 'rapport-dactivite',
+                    "Rapport d'activite" => 'rapport-dactivite',
                     'Etude' => 'etudes',
                     'Information' => 'information',
                     'Autres documents' => 'autres-documents',
                     'Plan Régional de Surveillance de la qualité de l’air' => 'prsqa',
-                    'Transport' => 'transport'
-                ]
-            ]
-        ]
+                    'Transport' => 'transport',
+                ],
+            ],
+        ],
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.airbreizh.asso.fr/voy_content/uploads/2017/11/favicon.png';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
-        $html = '';
         $html = getSimpleHTMLDOM(static::URI . 'publications/?fwp_publications_thematiques=' . $this->getInput('theme'));
 
         foreach ($html->find('article') as $article) {

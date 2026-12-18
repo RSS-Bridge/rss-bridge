@@ -3,9 +3,13 @@
 class RumbleBridge extends BridgeAbstract
 {
     const NAME = 'Rumble.com';
+
     const URI = 'https://rumble.com/';
+
     const DESCRIPTION = 'Fetches the latest channel/user videos and livestreams.';
+
     const MAINTAINER = 'dvikan, NotsoanoNimus';
+
     const CACHE_TIMEOUT = 60 * 60; // 1h
     const PARAMETERS = [
         [
@@ -27,31 +31,31 @@ class RumbleBridge extends BridgeAbstract
                     'User (All)' => 'user',
                 ],
             ],
-        ]
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $account = $this->getInput('account');
         $type = $this->getInput('type');
         $url = self::getURI();
 
-        if (!preg_match('#^[\w\-_.@]+$#', $account) || strlen($account) > 64) {
+        if (! preg_match('#^[\w\-_.@]+$#', $account) || strlen($account) > 64) {
             throw new \Exception('Invalid target account.');
         }
 
         switch ($type) {
             case 'user':
-                $url .= "user/$account";
+                $url .= "user/{$account}";
                 break;
             case 'channel':
-                $url .= "c/$account";
+                $url .= "c/{$account}";
                 break;
             case 'channel-videos':
-                $url .= "c/$account/videos";
+                $url .= "c/{$account}/videos";
                 break;
             case 'channel-livestream':
-                $url .= "c/$account/livestreams";
+                $url .= "c/{$account}/livestreams";
                 break;
             default:
                 // Shouldn't ever happen.
@@ -66,16 +70,16 @@ class RumbleBridge extends BridgeAbstract
         $js = $grid->innertext();
         $data = Json::decode($js);
         foreach ($data['items'] as $item) {
-            $title          = $item['title'];
-            $url            = $item['url'];
-            $image          = $item['thumb'];
-            $duration       = $item['duration'];
-            $live           = $item['live'];
-            $isShort        = $item['is_short'];
-            $views          = $item['views'];
-            $uploadDate     = $item['upload_date'];
+            $title = $item['title'];
+            $url = $item['url'];
+            $image = $item['thumb'];
+            $duration = $item['duration'];
+            $live = $item['live'];
+            $isShort = $item['is_short'];
+            $views = $item['views'];
+            $uploadDate = $item['upload_date'];
 
-            $publishedAt    = new \DateTimeImmutable($uploadDate);
+            $publishedAt = new \DateTimeImmutable($uploadDate);
             $durationMinutes = round($duration / 60);
             $shortText = $isShort ? 'Yes' : 'No';
             $liveText = $live ? 'Yes' : 'No';
@@ -86,14 +90,14 @@ class RumbleBridge extends BridgeAbstract
                 'timestamp'     => $publishedAt->getTimestamp(),
                 'author'        => $account . '@rumble.com',
                 'content'       => <<<HTML
-                    <a href="$url">
-                        <img src="$image">
+                    <a href="{$url}">
+                        <img src="{$image}">
                     </a> <br><br>
 
-                <b>Duration:</b> $durationMinutes minutes <br>
-                <b>Views:</b> $views <br>
-                <b>Short:</b> $shortText <br>
-                <b>Live:</b> $liveText <br>
+                <b>Duration:</b> {$durationMinutes} minutes <br>
+                <b>Views:</b> {$views} <br>
+                <b>Short:</b> {$shortText} <br>
+                <b>Live:</b> {$liveText} <br>
                 HTML,
 
                 'duration'      => $duration,
@@ -104,7 +108,7 @@ class RumbleBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('account')) {
             return 'Rumble.com - ' . $this->getInput('account');

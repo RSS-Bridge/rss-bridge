@@ -3,9 +3,13 @@
 class ZonebourseBridge extends BridgeAbstract
 {
     const NAME = 'Zonebourse';
+
     const URI = 'https://www.zonebourse.com';
+
     const DESCRIPTION = 'Retrieve news from zonebourse.com';
+
     const MAINTAINER = 'tillcash';
+
     const PARAMETERS = [
         [
             'topic' => [
@@ -49,25 +53,25 @@ class ZonebourseBridge extends BridgeAbstract
         ],
     ];
 
-    public function getName()
+    public function getName(): string
     {
         $topic = $this->getKey('topic');
         return self::NAME . ($topic ? ': ' . $topic : '');
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $dom = getSimpleHTMLDOM(self::URI . $this->getInput('topic'));
         $articles = $dom->find('table#newsScreener tbody tr');
 
-        if (!$articles) {
+        if (! $articles) {
             throwServerException('Failed to retrieve news content');
         }
 
         foreach ($articles as $article) {
             $element = $article->find('.grid a', 0);
 
-            if (!$element || empty($element->plaintext) || empty($element->href)) {
+            if (! $element || empty($element->plaintext) || empty($element->href)) {
                 continue;
             }
 

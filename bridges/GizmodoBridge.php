@@ -3,12 +3,15 @@
 class GizmodoBridge extends FeedExpander
 {
     const MAINTAINER = 'polopollo';
+
     const NAME = 'Gizmodo';
+
     const URI = 'https://gizmodo.com';
+
     const CACHE_TIMEOUT = 1800; // 30min
     const DESCRIPTION = 'Returns the newest posts from Gizmodo.';
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $html = getSimpleHTMLDOMCached($item['uri']);
 
@@ -17,26 +20,23 @@ class GizmodoBridge extends FeedExpander
         $this->handleFigureTags($html);
         $this->handleIframeTags($html);
 
-        // Get header image
-        $image = $html->find('meta[property="og:image"]', 0)->content;
-
         $item['content'] = $html->find('div.js_post-content', 0)->innertext ?? '';
 
         // Get categories
         $categories = explode(',', $html->find('meta[name="keywords"]', 0)->content);
-        $item['categories'] = array_map('trim', $categories);
+        $item['categories'] = array_map(trim(...), $categories);
 
         $item['enclosures'][] = $html->find('meta[property="og:image"]', 0)->content;
 
         return $item;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas(self::URI . '/rss', 20);
     }
 
-    private function stripTags($html)
+    private function stripTags($html): void
     {
         foreach ($html->find('aside') as $aside) {
             $aside->outertext = '';
@@ -51,9 +51,9 @@ class GizmodoBridge extends FeedExpander
         }
     }
 
-    private function handleFigureTags($html)
+    private function handleFigureTags($html): void
     {
-        foreach ($html->find('figure') as $index => $figure) {
+        foreach ($html->find('figure') as $figure) {
             if (isset($figure->attr['data-id'])) {
                 $id = $figure->attr['data-id'];
                 $format = $figure->attr['data-format'];
@@ -72,7 +72,7 @@ EOD;
         }
     }
 
-    private function handleIframeTags($html)
+    private function handleIframeTags($html): void
     {
         foreach ($html->find('iframe') as $iframe) {
             $iframe->src = urljoin($this->getURI(), $iframe->src);

@@ -3,8 +3,11 @@
 class DoujinStyleBridge extends BridgeAbstract
 {
     const NAME = 'DoujinStyle';
+
     const URI = 'https://doujinstyle.com/';
+
     const DESCRIPTION = 'Returns submissions from DoujinStyle';
+
     const MAINTAINER = 'mrtnvgr';
 
     // TODO: "Games" support
@@ -42,11 +45,11 @@ class DoujinStyleBridge extends BridgeAbstract
                 'name' => 'Include OGG',
                 'type' => 'checkbox',
                 'defaultValue' => false,
-            ]
-        ]
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
         $html = defaultLinkTo($html, $this->getURI());
@@ -63,13 +66,13 @@ class DoujinStyleBridge extends BridgeAbstract
             $title = $content->find('h2', 0)->plaintext;
 
             $cover = $content->find('#imgClick a', 0);
-            if (is_null($cover)) {
+            if ($cover === null) {
                 $cover = $content->find('.coverWrap', 0)->src;
             } else {
                 $cover = $cover->href;
             }
 
-            $item['content'] = "<img src='$cover'/>";
+            $item['content'] = "<img src='{$cover}'/>";
 
             $keys = [];
             foreach ($content->find('.pageWrap .pageSpan1') as $key) {
@@ -85,8 +88,8 @@ class DoujinStyleBridge extends BridgeAbstract
                 switch ($key) {
                     case 'Artist':
                         $artist = $value->find('a', 0)->plaintext;
-                        $item['title'] = "$artist - $title";
-                        $item['content'] .= "<br>Artist: $artist";
+                        $item['title'] = "{$artist} - {$title}";
+                        $item['content'] .= "<br>Artist: {$artist}";
                         break;
                     case 'Tags:':
                         $item['categories'] = [];
@@ -95,10 +98,10 @@ class DoujinStyleBridge extends BridgeAbstract
                             $item['categories'][] = $tag;
                         }
 
-                        $item['content'] .= '<br>Tags: ' . join(', ', $item['categories']);
+                        $item['content'] .= '<br>Tags: ' . implode(', ', $item['categories']);
                         break;
                     case 'Format:':
-                        $item['content'] .= "<br>Format: $value->plaintext";
+                        $item['content'] .= "<br>Format: {$value->plaintext}";
                         break;
                     case 'Date Added:':
                         $item['timestamp'] = $value->plaintext;
@@ -113,7 +116,7 @@ class DoujinStyleBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $url = self::URI;
 

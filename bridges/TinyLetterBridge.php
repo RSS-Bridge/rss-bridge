@@ -3,23 +3,27 @@
 class TinyLetterBridge extends BridgeAbstract
 {
     const NAME = 'Tiny Letter';
+
     const URI = 'https://tinyletter.com/';
+
     const DESCRIPTION = 'Tiny Letter is a mailing list service';
+
     const MAINTAINER = 'somini';
+
     const PARAMETERS = [
         [
             'username' => [
                 'name' => 'User Name',
                 'required' => true,
                 'exampleValue' => 'forwards',
-            ]
-        ]
+            ],
+        ],
     ];
 
     public function getName()
     {
         $username = $this->getInput('username');
-        if (!is_null($username)) {
+        if ($username !== null) {
             return static::NAME . ' | ' . $username;
         }
 
@@ -29,14 +33,14 @@ class TinyLetterBridge extends BridgeAbstract
     public function getURI()
     {
         $username = $this->getInput('username');
-        if (!is_null($username)) {
+        if ($username !== null) {
             return static::URI . urlencode($username);
         }
 
         return parent::getURI();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $archives = $this->getURI() . '/archive';
         $html = getSimpleHTMLDOMCached($archives);

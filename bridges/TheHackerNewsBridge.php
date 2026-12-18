@@ -3,11 +3,14 @@
 class TheHackerNewsBridge extends BridgeAbstract
 {
     const MAINTAINER = 'ORelio';
+
     const NAME = 'The Hacker News';
+
     const URI = 'https://thehackernews.com/';
+
     const DESCRIPTION = 'Cyber Security, Hacking, Technology News.';
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
         $html = convertLazyLoading($html);
@@ -41,7 +44,7 @@ class TheHackerNewsBridge extends BridgeAbstract
             // Thumbnail
             $article_thumbnail = [];
             if (is_object($element->find('img', 0))) {
-                $article_thumbnail = [ $element->find('img', 0)->src ];
+                $article_thumbnail = [$element->find('img', 0)->src];
             }
 
             // Content (truncated)
@@ -50,32 +53,30 @@ class TheHackerNewsBridge extends BridgeAbstract
             // Now try expanding article
             $article_url = $element->find('a.story-link', 0)->href;
             $article_html = getSimpleHTMLDOMCached($article_url);
-            if ($article_html) {
-                // Content (expanded and cleaned)
-                $article_body = $article_html->find('div.articlebody', 0);
-                if ($article_body) {
-                    $article_body = convertLazyLoading($article_body);
-                    $article_body = defaultLinkTo($article_body, $article_url);
-                    $header_img = $article_body->find('img', 0);
-                    if ($header_img) {
-                        $header_img->parent->style = '';
-                    }
-                    foreach ($article_body->find('center.cf') as $center_ad) {
-                        $center_ad->outertext = '';
-                    }
-                    $article_content = $article_body->innertext;
+            // Content (expanded and cleaned)
+            $article_body = $article_html->find('div.articlebody', 0);
+            if ($article_body) {
+                $article_body = convertLazyLoading($article_body);
+                $article_body = defaultLinkTo($article_body, $article_url);
+                $header_img = $article_body->find('img', 0);
+                if ($header_img) {
+                    $header_img->parent->style = '';
                 }
-                // Author
-                $spans_author = $article_html->find('span.author');
-                if (count($spans_author) > 0) {
-                    $article_author = $spans_author[array_key_last($spans_author)]->plaintext;
+                foreach ($article_body->find('center.cf') as $center_ad) {
+                    $center_ad->outertext = '';
                 }
+                $article_content = $article_body->innertext;
+            }
+            // Author
+            $spans_author = $article_html->find('span.author');
+            if (count($spans_author) > 0) {
+                $article_author = $spans_author[array_key_last($spans_author)]->plaintext;
             }
 
             $item = [];
             $item['uri'] = $article_url;
             $item['title'] = $article_title;
-            if (!empty($article_author)) {
+            if (! empty($article_author)) {
                 $item['author'] = $article_author;
             }
             $item['enclosures'] = $article_thumbnail;

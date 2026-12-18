@@ -6,16 +6,16 @@ namespace RssBridge\Tests;
 
 use PHPUnit\Framework\TestCase;
 
-class FeedParserTest extends TestCase
+final class FeedParserTest extends TestCase
 {
     private \FeedParser $sut;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         $this->sut = new \FeedParser();
     }
 
-    public function testRss1()
+    public function testRss1(): void
     {
         $xml = <<<XML
         <?xml version="1.0" encoding="utf-8"?> 
@@ -48,7 +48,7 @@ class FeedParserTest extends TestCase
 
         $this->assertSame('hello feed', $feed['title']);
         $this->assertSame('http://meerkat.oreillynet.com', $feed['uri']);
-        $this->assertSame(null, $feed['icon']);
+        $this->assertNull($feed['icon']);
 
         $item = $feed['items'][0];
         $this->assertSame('XML: A Disruptive Technology', $item['title']);
@@ -57,7 +57,7 @@ class FeedParserTest extends TestCase
         $this->assertSame([], $item['categories']);
     }
 
-    public function testRss2()
+    public function testRss2(): void
     {
         $xml = <<<XML
         <?xml version="1.0"?>
@@ -99,7 +99,7 @@ class FeedParserTest extends TestCase
         $this->assertSame(['https://example.com/1.png'], $item['enclosures']);
     }
 
-    public function testAtom()
+    public function testAtom(): void
     {
         $xml = <<<XML
         <?xml version="1.0" encoding="UTF-8"?>
@@ -135,7 +135,7 @@ class FeedParserTest extends TestCase
         $this->assertSame('html', $item['content']);
     }
 
-    public function testAppleItunesModule()
+    public function testAppleItunesModule(): void
     {
         $xml = <<<XML
         <?xml version="1.0" encoding="UTF-8"?>
@@ -173,10 +173,12 @@ class FeedParserTest extends TestCase
 
         $this->assertSame(['https://example.com/1.mp3'], $feed['items'][0]['enclosures']);
 
-        $this->assertSame(['duration' => '30:05'], $feed['items'][0]['itunes']);
+        $this->assertSame([
+            'duration' => '30:05',
+        ], $feed['items'][0]['itunes']);
     }
 
-    public function testYoutubeMediaModule()
+    public function testYoutubeMediaModule(): void
     {
         $xml = <<<XML
         <?xml version="1.0" encoding="UTF-8"?>
@@ -231,7 +233,7 @@ class FeedParserTest extends TestCase
                     'starRating' => '',
                     'statistics' => '',
                 ],
-            ]
+            ],
         ];
         $actual = $feed['items'][0]['media'];
         $this->assertSame($expected, $actual);

@@ -3,8 +3,11 @@
 class ABCNewsBridge extends BridgeAbstract
 {
     const NAME = 'ABC News';
+
     const URI = 'https://www.abc.net.au';
+
     const DESCRIPTION = 'Topics of the Australian Broadcasting Corporation';
+
     const MAINTAINER = 'yue-dongchen';
 
     const PARAMETERS = [
@@ -21,18 +24,18 @@ class ABCNewsBridge extends BridgeAbstract
                     'SA' => 'sa',
                     'TAS' => 'tas',
                     'VIC' => 'vic',
-                    'WA' => 'wa'
+                    'WA' => 'wa',
                 ],
-            ]
-        ]
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = sprintf('https://www.abc.net.au/news/%s', $this->getInput('topic'));
         $dom = getSimpleHTMLDOM($url);
         $dom = $dom->find('div[data-component="PaginationList"]', 0);
-        if (!$dom) {
+        if (! $dom) {
             throw new \Exception(sprintf('Unable to find css selector on `%s`', $url));
         }
         $dom = defaultLinkTo($dom, $this->getURI());

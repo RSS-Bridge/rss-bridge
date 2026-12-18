@@ -3,33 +3,38 @@
 class PhoronixBridge extends FeedExpander
 {
     const MAINTAINER = 'IceWreck';
+
     const NAME = 'Phoronix';
+
     const URI = 'https://www.phoronix.com';
+
     const CACHE_TIMEOUT = 3600;
+
     const DESCRIPTION = 'RSS feed for Linux news website Phoronix';
+
     const PARAMETERS = [[
         'n' => [
             'name' => 'Limit',
             'type' => 'number',
             'required' => false,
             'title' => 'Maximum number of items to return',
-            'defaultValue' => 10
+            'defaultValue' => 10,
         ],
         'svgAsImg' => [
             'name' => 'SVG in "image" tag',
             'type' => 'checkbox',
             'title' => 'Some benchmarks are exported as SVG with "object" tag,
 but some RSS readers don\'t support this. "img" tag are supported by most browsers',
-            'defaultValue' => false
+            'defaultValue' => false,
         ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas('https://www.phoronix.com/rss.php', $this->getInput('n'));
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $itemUrl = $item['uri'];
 
@@ -64,7 +69,6 @@ but some RSS readers don\'t support this. "img" tag are supported by most browse
                 $object->outertext = '<object data="' . $objectSrc . '" type="image/svg+xml"></object>';
             }
         }
-        $content = stripWithDelimiters($content, '<script', '</script>');
-        return $content;
+        return stripWithDelimiters($content, '<script', '</script>');
     }
 }

@@ -3,9 +3,13 @@
 class AppleMusicBridge extends BridgeAbstract
 {
     const NAME = 'Apple Music';
+
     const URI = 'https://www.apple.com';
+
     const DESCRIPTION = 'Fetches the latest releases from an artist';
+
     const MAINTAINER = 'bockiii';
+
     const PARAMETERS = [[
         'artist' => [
             'name' => 'Artist ID',
@@ -18,11 +22,12 @@ class AppleMusicBridge extends BridgeAbstract
             'required' => true,
         ],
     ]];
+
     const CACHE_TIMEOUT = 60 * 60 * 6; // 6 hours
 
     private $title;
 
-    public function collectData()
+    public function collectData(): void
     {
         $items = $this->getJson();
         $artist = $this->getArtist($items);
@@ -43,12 +48,12 @@ class AppleMusicBridge extends BridgeAbstract
                     'enclosures' => $artworkUrl500,
                     'author' => $item->artistName,
                     'content' => "<figure>
-    <img srcset=\"$item->artworkUrl60 60w, $item->artworkUrl100 100w, $artworkUrl500 500w, $artworkUrl2000 2000w\"
-         sizes=\"100%\" src=\"$artworkUrl2000\"
-         alt=\"Cover of $escapedCollectionName\"
+    <img srcset=\"{$item->artworkUrl60} 60w, {$item->artworkUrl100} 100w, {$artworkUrl500} 500w, {$artworkUrl2000} 2000w\"
+         sizes=\"100%\" src=\"{$artworkUrl2000}\"
+         alt=\"Cover of {$escapedCollectionName}\"
          style=\"display: block; margin: 0 auto;\" />
     <figcaption>
-        from <a href=\"$artist->artistLinkUrl\">$item->artistName</a><br />$copyright
+        from <a href=\"{$artist->artistLinkUrl}\">{$item->artistName}</a><br />{$copyright}
     </figcaption>
 </figure>",
                 ];
@@ -70,7 +75,7 @@ class AppleMusicBridge extends BridgeAbstract
         $json = json_decode($html);
         $result = $json->results;
 
-        if (!is_array($result) || count($result) == 0) {
+        if (! is_array($result) || count($result) === 0) {
             throwServerException('There is no artist with id "' . $this->getInput('artist') . '".');
         }
 
@@ -79,9 +84,7 @@ class AppleMusicBridge extends BridgeAbstract
 
     private function getArtist($json)
     {
-        $nameArray = array_filter($json, function ($obj) {
-            return $obj->wrapperType == 'artist';
-        });
+        $nameArray = array_filter($json, fn ($obj): bool => $obj->wrapperType == 'artist');
 
         if (count($nameArray) === 1) {
             return $nameArray[0];
@@ -92,11 +95,7 @@ class AppleMusicBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (isset($this->title)) {
-            return $this->title;
-        }
-
-        return parent::getName();
+        return $this->title ?? parent::getName();
     }
 
     public function getIcon()
@@ -109,18 +108,18 @@ class AppleMusicBridge extends BridgeAbstract
             // Apple redirects (301) if the artist name in the url is wrong, so use the canonical link
             $lookup = json_decode(getContents('https://itunes.apple.com/lookup?id=' . urlencode($this->getInput('artist'))));
             $url = strtok($lookup->results[0]->artistLinkUrl ?? '', '?');
-            if (!$url) {
+            if (! $url) {
                 return parent::getIcon();
             }
 
             $html = getSimpleHTMLDOMCached($url);
             $meta = $html->find('meta[property="og:image"]', 0);
-            if (!$meta) {
+            if (! $meta) {
                 return parent::getIcon();
             }
 
             return preg_replace('/\/\d*x\d*cw/i', '/144x144-999', $meta->content);
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             return parent::getIcon();
         }
     }

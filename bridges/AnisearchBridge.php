@@ -3,35 +3,35 @@
 class AnisearchBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Tone866';
+
     const NAME = 'Anisearch';
+
     const URI = 'https://www.anisearch.de';
+
     const CACHE_TIMEOUT = 1800; // 30min
     const DESCRIPTION = 'Feed for Anisearch';
+
     const PARAMETERS = [[
         'category' => [
             'name' => 'Dub',
             'type' => 'list',
             'values' => [
-                'DE'
-                => 'https://www.anisearch.de/anime/index/page-1?char=all&dubbed=de&sort=newest&order=desc&view=4',
-                'EN'
-                => 'https://www.anisearch.de/anime/index/page-1?char=all&dubbed=en&sort=newest&order=desc&view=4',
-                'JP'
-                => 'https://www.anisearch.de/anime/index/page-1?char=all&dubbed=ja&sort=newest&order=desc&view=4'
-            ]
+                'DE' => 'https://www.anisearch.de/anime/index/page-1?char=all&dubbed=de&sort=newest&order=desc&view=4',
+                'EN' => 'https://www.anisearch.de/anime/index/page-1?char=all&dubbed=en&sort=newest&order=desc&view=4',
+                'JP' => 'https://www.anisearch.de/anime/index/page-1?char=all&dubbed=ja&sort=newest&order=desc&view=4',
+            ],
         ],
         'trailers' => [
             'name' => 'Trailers',
             'type' => 'checkbox',
             'title' => 'Will include trailes',
-            'defaultValue' => false
-        ]
+            'defaultValue' => false,
+        ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $baseurl = 'https://www.anisearch.de/';
-        $trailers = false;
         $trailers = $this->getInput('trailers');
         $limit = 10;
         if ($trailers) {
@@ -49,11 +49,11 @@ class AnisearchBridge extends BridgeAbstract
             $title = $a->find('span.title', 0);
             $url = $baseurl . $a->href;
 
-            //get article
+            // get article
             $domarticle = getSimpleHTMLDOM($url);
             $content = $domarticle->find('div.details-text', 0);
 
-            //get header-image and set absolute src
+            // get header-image and set absolute src
             $headerimage = $domarticle->find('img#details-cover', 0);
             $src = $headerimage->src;
 
@@ -61,7 +61,7 @@ class AnisearchBridge extends BridgeAbstract
                 $element->remove();
             }
 
-            //get trailer
+            // get trailer
             $ytlink = '';
             if ($trailers) {
                 $trailerlink = $domarticle->find('section#trailers > div > div.swiper > ul.swiper-wrapper > li.swiper-slide > a', 0);
@@ -70,7 +70,7 @@ class AnisearchBridge extends BridgeAbstract
                     $trailer = $trailersite->find('div#video > iframe', 0);
                     $trailer = $trailer->{'data-xsrc'};
                     $ytlink = <<<EOT
-                        <br /><iframe width="560" height="315" src="$trailer" title="YouTube video player"
+                        <br /><iframe width="560" height="315" src="{$trailer}" title="YouTube video player"
                         frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         referrerpolicy="strict-origin" allowfullscreen></iframe>
                     EOT;
@@ -80,7 +80,7 @@ class AnisearchBridge extends BridgeAbstract
             $this->items[] = [
                 'title' => $title->plaintext,
                 'uri' => $url,
-                'content' => $headerimage . '<br />' . $content . $ytlink
+                'content' => $headerimage . '<br />' . $content . $ytlink,
             ];
         }
     }

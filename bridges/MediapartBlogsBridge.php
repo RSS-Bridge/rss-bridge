@@ -3,9 +3,13 @@
 class MediapartBlogsBridge extends BridgeAbstract
 {
     const NAME = 'Mediapart Blogs';
+
     const BASE_URI = 'https://blogs.mediapart.fr';
+
     const URI = self::BASE_URI . '/blogs';
+
     const MAINTAINER = 'somini';
+
     const PARAMETERS = [
         [
             'slug' => [
@@ -14,16 +18,16 @@ class MediapartBlogsBridge extends BridgeAbstract
                 'title' => 'Blog user name',
                 'required' => true,
                 'exampleValue' => 'jean-vincot',
-            ]
-        ]
+            ],
+        ],
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://static.mediapart.fr/favicon/favicon-club.ico?v=2';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::BASE_URI . '/' . $this->getInput('slug') . '/blog');
 

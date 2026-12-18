@@ -3,11 +3,14 @@
 class WorldOfTanksBridge extends FeedExpander
 {
     const MAINTAINER = 'Riduidel';
+
     const NAME = 'World of Tanks';
+
     const URI = 'https://worldoftanks.eu/';
+
     const DESCRIPTION = 'News about the tank slaughter game.';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'lang' => [
             'name' => 'Langue',
             'type' => 'list',
@@ -18,19 +21,19 @@ class WorldOfTanksBridge extends FeedExpander
                 'Deutsch' => 'de',
                 'Čeština' => 'cs',
                 'Polski' => 'pl',
-                'Türkçe' => 'tr'
-            ]
-        ]
+                'Türkçe' => 'tr',
+            ],
+        ],
     ]];
 
     const POSSIBLE_ARTICLES = ['article', 'rich-article'];
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas(sprintf('https://worldoftanks.eu/%s/rss/news/', $this->getInput('lang')));
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $item['content'] = $this->loadFullArticle($item['uri']);
         return $item;
@@ -39,7 +42,7 @@ class WorldOfTanksBridge extends FeedExpander
     /**
      * Loads the full article and returns the contents
      * @param $uri The article URI
-     * @return The article content
+     * @return string|null The article content
      */
     private function loadFullArticle($uri)
     {

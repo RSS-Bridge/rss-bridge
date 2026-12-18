@@ -7,12 +7,9 @@
  */
 class FindfeedAction implements ActionInterface
 {
-    private BridgeFactory $bridgeFactory;
-
     public function __construct(
-        BridgeFactory $bridgeFactory
+        private readonly BridgeFactory $bridgeFactory
     ) {
-        $this->bridgeFactory = $bridgeFactory;
     }
 
     public function __invoke(Request $request): Response
@@ -20,16 +17,16 @@ class FindfeedAction implements ActionInterface
         $url = $request->get('url');
         $format = $request->get('format');
 
-        if (!$url) {
+        if (! $url) {
             return new Response('You must specify a url', 400);
         }
-        if (!$format) {
+        if (! $format) {
             return new Response('You must specify a format', 400);
         }
 
         $results = [];
         foreach ($this->bridgeFactory->getBridgeClassNames() as $bridgeClassName) {
-            if (!$this->bridgeFactory->isEnabled($bridgeClassName)) {
+            if (! $this->bridgeFactory->isEnabled($bridgeClassName)) {
                 continue;
             }
 
@@ -66,26 +63,32 @@ class FindfeedAction implements ActionInterface
                 'bridgeParams' => $bridgeParams,
                 'bridgeData' => $bridgeData,
                 'bridgeMeta' => [
-                        'name' => $bridge::NAME,
-                        'description' => $bridge::DESCRIPTION,
-                        'parameters' => $bridge::PARAMETERS,
-                        'icon' => $bridge->getIcon(),
-                    ],
+                    'name' => $bridge::NAME,
+                    'description' => $bridge::DESCRIPTION,
+                    'parameters' => $bridge::PARAMETERS,
+                    'icon' => $bridge->getIcon(),
+                ],
             ];
             $results[] = $content;
         }
         if ($results === []) {
-            return new Response(Json::encode(['message' => 'No bridge found for given url']), 404, ['content-type' => 'application/json']);
+            return new Response(Json::encode([
+                'message' => 'No bridge found for given url',
+            ]), 404, [
+                'content-type' => 'application/json',
+            ]);
         }
-        return new Response(Json::encode($results), 200, ['content-type' => 'application/json']);
+        return new Response(Json::encode($results), 200, [
+            'content-type' => 'application/json',
+        ]);
     }
 
     // Get parameter name in the actual context, or in the global parameter
-    private function getParameterName($bridge, $context, $key)
+    private function getParameterName(\BridgeAbstract $bridge, $context, $key)
     {
         if (isset($bridge::PARAMETERS[$context][$key]['name'])) {
             $name = $bridge::PARAMETERS[$context][$key]['name'];
-        } else if (isset($bridge::PARAMETERS['global'][$key]['name'])) {
+        } elseif (isset($bridge::PARAMETERS['global'][$key]['name'])) {
             $name = $bridge::PARAMETERS['global'][$key]['name'];
         } else {
             $name = 'Variable "' . $key . '" (No name provided)';

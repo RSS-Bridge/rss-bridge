@@ -5,17 +5,21 @@ declare(strict_types=1);
 class SubitoBridge extends BridgeAbstract
 {
     const NAME = 'Subito';
+
     const URI = 'https://www.subito.it/';
+
     const DESCRIPTION = 'Returns ads from search';
+
     const MAINTAINER = 'bagnacauda';
+
     const CACHE_TIMEOUT = 3600;
 
     const PARAMETERS = [[
         'url' => [
             'name' => 'Search URL',
-            'title' => 'The URL from your browser\'s address bar after searching and filtering',
+            'title' => "The URL from your browser's address bar after searching and filtering",
             'exampleValue' => 'https://www.subito.it/annunci-lombardia/vendita/elettronica/milano/milano/?q=iphone',
-            'required' => true
+            'required' => true,
         ],
         'hideSoldItems' => [
             'name' => 'Hide sold items',
@@ -25,14 +29,14 @@ class SubitoBridge extends BridgeAbstract
         ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->getInput('url');
 
         $headers = [
-                'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:139.0) Gecko/20100101 Firefox/141.0',
-                'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
-                'Accept-Language: it-IT,it;q=0.8,en-US;q=0.5,en;q=0.3'
+            'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:139.0) Gecko/20100101 Firefox/141.0',
+            'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
+            'Accept-Language: it-IT,it;q=0.8,en-US;q=0.5,en;q=0.3',
         ];
 
         $dom = getSimpleHTMLDOMCached($url, self::CACHE_TIMEOUT, $headers);
@@ -53,7 +57,7 @@ class SubitoBridge extends BridgeAbstract
 
             $features_html = [];
             $price_html = '';
-            foreach ($post->features as $key => $feature) {
+            foreach ($post->features as $feature) {
                 $html = $feature->label . ': ';
                 $skip_feature = false;
 
@@ -71,7 +75,7 @@ class SubitoBridge extends BridgeAbstract
                     $html .= $value->value . ' ';
                 }
 
-                if (!$skip_feature) {
+                if (! $skip_feature) {
                     $html .= '<br>';
                     $features_html[] = $html;
                 }
@@ -102,7 +106,7 @@ class SubitoBridge extends BridgeAbstract
             $item['content'] .= $post->geo->town->value . ' (' . $post->geo->city->shortName . ')<br><br>';
 
             sort($features_html);
-            $item['content'] .= implode($features_html);
+            $item['content'] .= implode('', $features_html);
 
             $item['content'] .= '<br>';
 

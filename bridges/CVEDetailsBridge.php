@@ -10,9 +10,12 @@
 class CVEDetailsBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Aaron Fischer';
+
     const NAME = 'CVE Details';
+
     const CACHE_TIMEOUT = 60 * 60 * 6; // 6 hours
     const DESCRIPTION = 'Report new CVE vulnerabilities for a given vendor (and product)';
+
     const URI = 'https://www.cvedetails.com';
 
     const PARAMETERS = [[
@@ -32,18 +35,20 @@ class CVEDetailsBridge extends BridgeAbstract
         ],
     ]];
 
-    private $html = null;
+    private $html;
+
     private $vendor = '';
+
     private $product = '';
 
-    public function collectData()
+    public function collectData(): void
     {
         if ($this->html == null) {
             $this->fetchContent();
         }
 
         $var = $this->html->find('#searchresults > div > div.row');
-        foreach ($var as $i => $tr) {
+        foreach ($var as $tr) {
             $uri = $tr->find('h3 > a', 0)->href ?? null;
             $title = $tr->find('h3 > a', 0)->innertext;
             $content = $tr->find('.cvesummarylong', 0)->innertext ?? '';
@@ -66,7 +71,7 @@ class CVEDetailsBridge extends BridgeAbstract
 
     // Make the actual request to cvedetails.com and stores the response
     // (HTML) for later use and extract vendor and product from it.
-    private function fetchContent()
+    private function fetchContent(): void
     {
         // build url
         // Return the URL to query.
@@ -97,7 +102,7 @@ class CVEDetailsBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('vendor_id') == '') {
             return self::NAME;

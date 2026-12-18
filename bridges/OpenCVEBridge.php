@@ -3,7 +3,9 @@
 class OpenCVEBridge extends BridgeAbstract
 {
     const MAINTAINER = 'sqrtminusone';
+
     const NAME = 'OpenCVE';
+
     const URI = 'https://opencve.io';
 
     const CACHE_TIMEOUT = 3600; // 1 hour
@@ -15,47 +17,47 @@ class OpenCVEBridge extends BridgeAbstract
                 'name' => 'OpenCVE Instance',
                 'required' => true,
                 'defaultValue' => 'https://app.opencve.io',
-                'exampleValue' => 'https://app.opencve.io'
+                'exampleValue' => 'https://app.opencve.io',
             ],
             'login' => [
                 'name' => 'Login',
                 'type' => 'text',
-                'required' => true
+                'required' => true,
             ],
             'password' => [
                 'name' => 'Password',
                 'type' => 'text',
-                'required' => true
+                'required' => true,
             ],
             'pages' => [
                 'name' => 'Number of pages',
                 'type' => 'number',
                 'required' => false,
                 'exampleValue' => 1,
-                'defaultValue' => 1
+                'defaultValue' => 1,
             ],
             'filter' => [
                 'name' => 'Filter',
                 'type' => 'text',
                 'required' => false,
                 'exampleValue' => 'search:jenkins;product:gitlab,cvss:critical',
-                'title' => 'Syntax: param1:value1,param2:value2;param1query2:param2query2. See https://docs.opencve.io/api/cve/ for parameters'
+                'title' => 'Syntax: param1:value1,param2:value2;param1query2:param2query2. See https://docs.opencve.io/api/cve/ for parameters',
             ],
             'upd_timestamp' => [
                 'name' => 'Use updated_at instead of created_at as timestamp',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'trunc_summary' => [
                 'name' => 'Truncate summary for header',
                 'type' => 'number',
-                'defaultValue' => 100
+                'defaultValue' => 100,
             ],
             'fetch_contents' => [
                 'name' => 'Fetch detailed contents for CVEs',
                 'defaultValue' => 'checked',
-                'type' => 'checkbox'
-            ]
-        ]
+                'type' => 'checkbox',
+            ],
+        ],
     ];
 
     const CSS = '
@@ -112,7 +114,7 @@ class OpenCVEBridge extends BridgeAbstract
         }
     </style>';
 
-    public function collectData()
+    public function collectData(): void
     {
         $creds = $this->getInput('login') . ':' . $this->getInput('password');
         $authHeader = 'Authorization: Basic ' . base64_encode($creds);
@@ -132,7 +134,7 @@ class OpenCVEBridge extends BridgeAbstract
             $query = [];
             foreach ($params as $param) {
                 [$key, $value] = explode(':', $param);
-                if ($key == 'title') {
+                if ($key === 'title') {
                     $queryName = $value;
                 } else {
                     $query[$key] = $value;
@@ -145,7 +147,9 @@ class OpenCVEBridge extends BridgeAbstract
 
         foreach ($queries as $queryName => $query) {
             for ($i = 1; $i <= $this->getInput('pages'); $i++) {
-                $queryPaginated = array_merge($query, ['page' => $i]);
+                $queryPaginated = array_merge($query, [
+                    'page' => $i,
+                ]);
                 $url = $instance . '/api/cve?' . http_build_query($queryPaginated);
 
                 $response = getContents($url, [$authHeader]);
@@ -186,22 +190,23 @@ class OpenCVEBridge extends BridgeAbstract
                 }
             }
         }
-        usort($this->items, function ($a, $b) {
-            return $b['timestamp'] - $a['timestamp'];
-        });
+        usort($this->items, fn (array $a, array $b): int|float => $b['timestamp'] - $a['timestamp']);
     }
 
-    private function getTitle($titlePrefix, $cveItem)
+    private function getTitle(string $titlePrefix, $cveItem): string
     {
         $summary = $cveItem->description;
         $limit = $this->getInput('limit');
         if ($limit && mb_strlen($summary) > 100) {
-            $summary = mb_substr($summary, 0, $limit) + '...';
+            $summary = mb_substr($summary, 0, $limit) . '...';
         }
         return $titlePrefix . $cveItem->cve_id . '. ' . $summary;
     }
 
-    private function fetchContents($cveItem, $titlePrefix, $instance, $authHeader)
+    /**
+     * @return array<int, string>
+     */
+    private function fetchContents($cveItem, string $titlePrefix, $instance, string $authHeader): array
     {
         $url = $instance . '/api/cve/' . $cveItem->cve_id;
 
@@ -246,7 +251,7 @@ class OpenCVEBridge extends BridgeAbstract
         return [$result, $title];
     }
 
-    private function getTitleFromDatum($datum, $titlePrefix)
+    private function getTitleFromDatum($datum, string $titlePrefix): string
     {
         $title = $titlePrefix;
         if (isset($datum->metrics->cvssV4_0->data->score)) {
@@ -265,13 +270,13 @@ class OpenCVEBridge extends BridgeAbstract
         $titlePostfix = $datum->description;
         $limit = $this->getInput('limit');
         if ($limit && mb_strlen($titlePostfix) > 100) {
-            $titlePostfix = mb_substr($titlePostfix, 0, $limit) + '...';
+            $titlePostfix = mb_substr($titlePostfix, 0, $limit) . '...';
         }
         $title .= $titlePostfix;
         return $title;
     }
 
-    private function getCVSSLabels($datum)
+    private function getCVSSLabels($datum): string
     {
         $cvss4 = '';
         $cvss31 = '';
@@ -293,7 +298,7 @@ class OpenCVEBridge extends BridgeAbstract
         return '<div class="labels-row">' . $cvss4 . $cvss31 . $cvss3 . $cvss2 . '</div>';
     }
 
-    private function formatCVSSLabel($score, $version, $critical_thr, $high_thr, $medium_thr)
+    private function formatCVSSLabel($score, string $version, int $critical_thr, int $high_thr, int $medium_thr): string
     {
         $text = 'n/a';
         $class = 'cvss-na-color';
@@ -302,10 +307,10 @@ class OpenCVEBridge extends BridgeAbstract
             if ($score >= $critical_thr) {
                 $importance = 'CRITICAL';
                 $class = 'cvss-crit-color';
-            } else if ($score >= $high_thr) {
+            } elseif ($score >= $high_thr) {
                 $importance = 'HIGH';
                 $class = 'cvss-high-color';
-            } else if ($score >= $medium_thr) {
+            } elseif ($score >= $medium_thr) {
                 $importance = 'MEDIUM';
                 $class = 'cvss-medium-color';
             } else {
@@ -314,11 +319,10 @@ class OpenCVEBridge extends BridgeAbstract
             }
             $text = sprintf('[%s] %.1f', $importance, $score);
         }
-        $item = "<div>CVSS {$version}: </div><div class=\"label {$class}\">{$text}</div>";
-        return $item;
+        return "<div>CVSS {$version}: </div><div class=\"label {$class}\">{$text}</div>";
     }
 
-    private function getLinks($id)
+    private function getLinks($id): string
     {
         return <<<EOD
             <h3>Links</h3>
@@ -332,44 +336,74 @@ class OpenCVEBridge extends BridgeAbstract
             EOD;
     }
 
-    private function cvssV3VectorToTable($cvssVector)
+    private function cvssV3VectorToTable($cvssVector): string
     {
         $vectorComponents = [];
         $parts = explode('/', $cvssVector);
 
-        if (!preg_match('/^CVSS:3\.[01]/', $parts[0])) {
+        if (! preg_match('/^CVSS:3\.[01]/', $parts[0])) {
             return 'Error: Not a valid CVSS v3.0 or v3.1 vector';
         }
 
         for ($i = 1; $i < count($parts); $i++) {
             $component = explode(':', $parts[$i]);
-            if (count($component) == 2) {
+            if (count($component) === 2) {
                 $vectorComponents[$component[0]] = $component[1];
             }
         }
 
         $readableNames = [
-            'AV' => ['N' => 'Network', 'A' => 'Adjacent', 'L' => 'Local', 'P' => 'Physical'],
-            'AC' => ['L' => 'Low', 'H' => 'High'],
-            'PR' => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
-            'UI' => ['N' => 'None', 'R' => 'Required'],
-            'S'  => ['U' => 'Unchanged', 'C' => 'Changed'],
-            'C'  => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
-            'I'  => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
-            'A'  => ['N' => 'None', 'L' => 'Low', 'H' => 'High']
+            'AV' => [
+                'N' => 'Network',
+                'A' => 'Adjacent',
+                'L' => 'Local',
+                'P' => 'Physical',
+            ],
+            'AC' => [
+                'L' => 'Low',
+                'H' => 'High',
+            ],
+            'PR' => [
+                'N' => 'None',
+                'L' => 'Low',
+                'H' => 'High',
+            ],
+            'UI' => [
+                'N' => 'None',
+                'R' => 'Required',
+            ],
+            'S'  => [
+                'U' => 'Unchanged',
+                'C' => 'Changed',
+            ],
+            'C'  => [
+                'N' => 'None',
+                'L' => 'Low',
+                'H' => 'High',
+            ],
+            'I'  => [
+                'N' => 'None',
+                'L' => 'Low',
+                'H' => 'High',
+            ],
+            'A'  => [
+                'N' => 'None',
+                'L' => 'Low',
+                'H' => 'High',
+            ],
         ];
 
         $data = new stdClass();
-        $data->attackVector = isset($readableNames['AV'][$vectorComponents['AV']]) ? $readableNames['AV'][$vectorComponents['AV']] : 'Unknown';
-        $data->attackComplexity = isset($readableNames['AC'][$vectorComponents['AC']]) ? $readableNames['AC'][$vectorComponents['AC']] : 'Unknown';
-        $data->privilegesRequired = isset($readableNames['PR'][$vectorComponents['PR']]) ? $readableNames['PR'][$vectorComponents['PR']] : 'Unknown';
-        $data->userInteraction = isset($readableNames['UI'][$vectorComponents['UI']]) ? $readableNames['UI'][$vectorComponents['UI']] : 'Unknown';
-        $data->scope = isset($readableNames['S'][$vectorComponents['S']]) ? $readableNames['S'][$vectorComponents['S']] : 'Unknown';
-        $data->confidentialityImpact = isset($readableNames['C'][$vectorComponents['C']]) ? $readableNames['C'][$vectorComponents['C']] : 'Unknown';
-        $data->integrityImpact = isset($readableNames['I'][$vectorComponents['I']]) ? $readableNames['I'][$vectorComponents['I']] : 'Unknown';
-        $data->availabilityImpact = isset($readableNames['A'][$vectorComponents['A']]) ? $readableNames['A'][$vectorComponents['A']] : 'Unknown';
+        $data->attackVector = $readableNames['AV'][$vectorComponents['AV']] ?? 'Unknown';
+        $data->attackComplexity = $readableNames['AC'][$vectorComponents['AC']] ?? 'Unknown';
+        $data->privilegesRequired = $readableNames['PR'][$vectorComponents['PR']] ?? 'Unknown';
+        $data->userInteraction = $readableNames['UI'][$vectorComponents['UI']] ?? 'Unknown';
+        $data->scope = $readableNames['S'][$vectorComponents['S']] ?? 'Unknown';
+        $data->confidentialityImpact = $readableNames['C'][$vectorComponents['C']] ?? 'Unknown';
+        $data->integrityImpact = $readableNames['I'][$vectorComponents['I']] ?? 'Unknown';
+        $data->availabilityImpact = $readableNames['A'][$vectorComponents['A']] ?? 'Unknown';
 
-        $html = '<div class="cvss-table">
+        return '<div class="cvss-table">
               <h3>CVSS v3 details</h3>
               <table>
                 <tr>
@@ -390,49 +424,95 @@ class OpenCVEBridge extends BridgeAbstract
                 </tr>
               </table>
             </div>';
-
-        return $html;
     }
 
-    private function cvssV2VectorToTable($cvssVector)
+    private function cvssV2VectorToTable($cvssVector): string
     {
         $vectorComponents = [];
         $parts = explode('/', $cvssVector);
 
         foreach ($parts as $part) {
             $component = explode(':', $part);
-            if (count($component) == 2) {
+            if (count($component) === 2) {
                 $vectorComponents[$component[0]] = $component[1];
             }
         }
 
         $readableNames = [
-            'AV' => ['L' => 'Local', 'A' => 'Adjacent Network', 'N' => 'Network'],
-            'AC' => ['H' => 'High', 'M' => 'Medium', 'L' => 'Low'],
-            'Au' => ['M' => 'Multiple', 'S' => 'Single', 'N' => 'None'],
-            'C'  => ['N' => 'None', 'P' => 'Partial', 'C' => 'Complete'],
-            'I'  => ['N' => 'None', 'P' => 'Partial', 'C' => 'Complete'],
-            'A'  => ['N' => 'None', 'P' => 'Partial', 'C' => 'Complete']
+            'AV' => [
+                'L' => 'Local',
+                'A' => 'Adjacent Network',
+                'N' => 'Network',
+            ],
+            'AC' => [
+                'H' => 'High',
+                'M' => 'Medium',
+                'L' => 'Low',
+            ],
+            'Au' => [
+                'M' => 'Multiple',
+                'S' => 'Single',
+                'N' => 'None',
+            ],
+            'C'  => [
+                'N' => 'None',
+                'P' => 'Partial',
+                'C' => 'Complete',
+            ],
+            'I'  => [
+                'N' => 'None',
+                'P' => 'Partial',
+                'C' => 'Complete',
+            ],
+            'A'  => [
+                'N' => 'None',
+                'P' => 'Partial',
+                'C' => 'Complete',
+            ],
         ];
 
         $metricValues = [
-            'AV' => ['L' => 0.395, 'A' => 0.646, 'N' => 1.0],
-            'AC' => ['H' => 0.35, 'M' => 0.61, 'L' => 0.71],
-            'Au' => ['M' => 0.45, 'S' => 0.56, 'N' => 0.704],
-            'C'  => ['N' => 0, 'P' => 0.275, 'C' => 0.660],
-            'I'  => ['N' => 0, 'P' => 0.275, 'C' => 0.660],
-            'A'  => ['N' => 0, 'P' => 0.275, 'C' => 0.660]
+            'AV' => [
+                'L' => 0.395,
+                'A' => 0.646,
+                'N' => 1.0,
+            ],
+            'AC' => [
+                'H' => 0.35,
+                'M' => 0.61,
+                'L' => 0.71,
+            ],
+            'Au' => [
+                'M' => 0.45,
+                'S' => 0.56,
+                'N' => 0.704,
+            ],
+            'C'  => [
+                'N' => 0,
+                'P' => 0.275,
+                'C' => 0.660,
+            ],
+            'I'  => [
+                'N' => 0,
+                'P' => 0.275,
+                'C' => 0.660,
+            ],
+            'A'  => [
+                'N' => 0,
+                'P' => 0.275,
+                'C' => 0.660,
+            ],
         ];
 
-        $confImpact = isset($metricValues['C'][$vectorComponents['C']]) ? $metricValues['C'][$vectorComponents['C']] : 0;
-        $integImpact = isset($metricValues['I'][$vectorComponents['I']]) ? $metricValues['I'][$vectorComponents['I']] : 0;
-        $availImpact = isset($metricValues['A'][$vectorComponents['A']]) ? $metricValues['A'][$vectorComponents['A']] : 0;
+        $confImpact = $metricValues['C'][$vectorComponents['C']] ?? 0;
+        $integImpact = $metricValues['I'][$vectorComponents['I']] ?? 0;
+        $availImpact = $metricValues['A'][$vectorComponents['A']] ?? 0;
 
         $impact = 10.41 * (1 - (1 - $confImpact) * (1 - $integImpact) * (1 - $availImpact));
 
-        $av = isset($metricValues['AV'][$vectorComponents['AV']]) ? $metricValues['AV'][$vectorComponents['AV']] : 0;
-        $ac = isset($metricValues['AC'][$vectorComponents['AC']]) ? $metricValues['AC'][$vectorComponents['AC']] : 0;
-        $au = isset($metricValues['Au'][$vectorComponents['Au']]) ? $metricValues['Au'][$vectorComponents['Au']] : 0;
+        $av = $metricValues['AV'][$vectorComponents['AV']] ?? 0;
+        $ac = $metricValues['AC'][$vectorComponents['AC']] ?? 0;
+        $au = $metricValues['Au'][$vectorComponents['Au']] ?? 0;
 
         $exploitability = 20 * $av * $ac * $au;
 
@@ -440,18 +520,18 @@ class OpenCVEBridge extends BridgeAbstract
         $exploitability = round($exploitability, 1);
 
         $data = new stdClass();
-        $data->accessVector = isset($readableNames['AV'][$vectorComponents['AV']]) ? $readableNames['AV'][$vectorComponents['AV']] : 'Unknown';
-        $data->accessComplexity = isset($readableNames['AC'][$vectorComponents['AC']]) ? $readableNames['AC'][$vectorComponents['AC']] : 'Unknown';
-        $data->authentication = isset($readableNames['Au'][$vectorComponents['Au']]) ? $readableNames['Au'][$vectorComponents['Au']] : 'Unknown';
-        $data->confidentialityImpact = isset($readableNames['C'][$vectorComponents['C']]) ? $readableNames['C'][$vectorComponents['C']] : 'Unknown';
-        $data->integrityImpact = isset($readableNames['I'][$vectorComponents['I']]) ? $readableNames['I'][$vectorComponents['I']] : 'Unknown';
-        $data->availabilityImpact = isset($readableNames['A'][$vectorComponents['A']]) ? $readableNames['A'][$vectorComponents['A']] : 'Unknown';
+        $data->accessVector = $readableNames['AV'][$vectorComponents['AV']] ?? 'Unknown';
+        $data->accessComplexity = $readableNames['AC'][$vectorComponents['AC']] ?? 'Unknown';
+        $data->authentication = $readableNames['Au'][$vectorComponents['Au']] ?? 'Unknown';
+        $data->confidentialityImpact = $readableNames['C'][$vectorComponents['C']] ?? 'Unknown';
+        $data->integrityImpact = $readableNames['I'][$vectorComponents['I']] ?? 'Unknown';
+        $data->availabilityImpact = $readableNames['A'][$vectorComponents['A']] ?? 'Unknown';
 
         $v2 = new stdClass();
         $v2->impactScore = $impact;
         $v2->exploitabilityScore = $exploitability;
 
-        $html = '<div class="cvss-table">
+        return '<div class="cvss-table">
               <h3>CVSS v2 details</h3>
               <table>
                 <tr>
@@ -472,54 +552,95 @@ class OpenCVEBridge extends BridgeAbstract
                 </tr>
               </table>
             </div>';
-
-        return $html;
     }
 
-    private function cvssV4VectorToTable($cvssVector)
+    private function cvssV4VectorToTable($cvssVector): string
     {
         $vectorComponents = [];
         $parts = explode('/', $cvssVector);
 
-        if (!preg_match('/^CVSS:4\.0/', $parts[0])) {
+        if (! preg_match('/^CVSS:4\.0/', $parts[0])) {
             return 'Error: Not a valid CVSS v4.0 vector';
         }
 
         for ($i = 1; $i < count($parts); $i++) {
             $component = explode(':', $parts[$i]);
-            if (count($component) == 2) {
+            if (count($component) === 2) {
                 $vectorComponents[$component[0]] = $component[1];
             }
         }
 
         $readableNames = [
-            'AV' => ['N' => 'Network', 'A' => 'Adjacent', 'L' => 'Local', 'P' => 'Physical'],
-            'AC' => ['L' => 'Low', 'H' => 'High'],
-            'AT' => ['N' => 'None', 'P' => 'Present'],
-            'PR' => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
-            'UI' => ['N' => 'None', 'P' => 'Passive', 'A' => 'Active'],
-            'VC' => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
-            'VI' => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
-            'VA' => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
-            'SC' => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
-            'SI' => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
-            'SA' => ['N' => 'None', 'L' => 'Low', 'H' => 'High']
+            'AV' => [
+                'N' => 'Network',
+                'A' => 'Adjacent',
+                'L' => 'Local',
+                'P' => 'Physical',
+            ],
+            'AC' => [
+                'L' => 'Low',
+                'H' => 'High',
+            ],
+            'AT' => [
+                'N' => 'None',
+                'P' => 'Present',
+            ],
+            'PR' => [
+                'N' => 'None',
+                'L' => 'Low',
+                'H' => 'High',
+            ],
+            'UI' => [
+                'N' => 'None',
+                'P' => 'Passive',
+                'A' => 'Active',
+            ],
+            'VC' => [
+                'N' => 'None',
+                'L' => 'Low',
+                'H' => 'High',
+            ],
+            'VI' => [
+                'N' => 'None',
+                'L' => 'Low',
+                'H' => 'High',
+            ],
+            'VA' => [
+                'N' => 'None',
+                'L' => 'Low',
+                'H' => 'High',
+            ],
+            'SC' => [
+                'N' => 'None',
+                'L' => 'Low',
+                'H' => 'High',
+            ],
+            'SI' => [
+                'N' => 'None',
+                'L' => 'Low',
+                'H' => 'High',
+            ],
+            'SA' => [
+                'N' => 'None',
+                'L' => 'Low',
+                'H' => 'High',
+            ],
         ];
 
         $data = new stdClass();
-        $data->attackVector = isset($readableNames['AV'][$vectorComponents['AV']]) ? $readableNames['AV'][$vectorComponents['AV']] : 'Unknown';
-        $data->attackComplexity = isset($readableNames['AC'][$vectorComponents['AC']]) ? $readableNames['AC'][$vectorComponents['AC']] : 'Unknown';
-        $data->privilegesRequired = isset($readableNames['PR'][$vectorComponents['PR']]) ? $readableNames['PR'][$vectorComponents['PR']] : 'Unknown';
-        $data->attackRequirements = isset($readableNames['AT'][$vectorComponents['AT']]) ? $readableNames['AT'][$vectorComponents['AT']] : 'Unknown';
-        $data->userInteraction = isset($readableNames['UI'][$vectorComponents['UI']]) ? $readableNames['UI'][$vectorComponents['UI']] : 'Unknown';
-        $data->confidentialityImpact = isset($readableNames['VC'][$vectorComponents['VC']]) ? $readableNames['VC'][$vectorComponents['VC']] : 'Unknown';
-        $data->integrityImpact = isset($readableNames['VI'][$vectorComponents['VI']]) ? $readableNames['VI'][$vectorComponents['VI']] : 'Unknown';
-        $data->availabilityImpact = isset($readableNames['VA'][$vectorComponents['VA']]) ? $readableNames['VA'][$vectorComponents['VA']] : 'Unknown';
-        $data->confidentialityImpactS = isset($readableNames['SC'][$vectorComponents['SC']]) ? $readableNames['SC'][$vectorComponents['SC']] : 'Unknown';
-        $data->integrityImpactS = isset($readableNames['SI'][$vectorComponents['SI']]) ? $readableNames['SI'][$vectorComponents['SI']] : 'Unknown';
-        $data->availabilityImpactS = isset($readableNames['SA'][$vectorComponents['SA']]) ? $readableNames['SA'][$vectorComponents['SA']] : 'Unknown';
+        $data->attackVector = $readableNames['AV'][$vectorComponents['AV']] ?? 'Unknown';
+        $data->attackComplexity = $readableNames['AC'][$vectorComponents['AC']] ?? 'Unknown';
+        $data->privilegesRequired = $readableNames['PR'][$vectorComponents['PR']] ?? 'Unknown';
+        $data->attackRequirements = $readableNames['AT'][$vectorComponents['AT']] ?? 'Unknown';
+        $data->userInteraction = $readableNames['UI'][$vectorComponents['UI']] ?? 'Unknown';
+        $data->confidentialityImpact = $readableNames['VC'][$vectorComponents['VC']] ?? 'Unknown';
+        $data->integrityImpact = $readableNames['VI'][$vectorComponents['VI']] ?? 'Unknown';
+        $data->availabilityImpact = $readableNames['VA'][$vectorComponents['VA']] ?? 'Unknown';
+        $data->confidentialityImpactS = $readableNames['SC'][$vectorComponents['SC']] ?? 'Unknown';
+        $data->integrityImpactS = $readableNames['SI'][$vectorComponents['SI']] ?? 'Unknown';
+        $data->availabilityImpactS = $readableNames['SA'][$vectorComponents['SA']] ?? 'Unknown';
 
-        $html = '<div class="cvss-table">
+        return '<div class="cvss-table">
               <h3>CVSS v4.0 details</h3>
               <table>
                 <tr>
@@ -548,32 +669,29 @@ class OpenCVEBridge extends BridgeAbstract
                 </tr>
               </table>
             </div>';
-
-        return $html;
     }
 
-
-    private function getVendors($datum)
+    private function getVendors($datum): string
     {
-        if (count((array)$datum->vendors) == 0) {
+        if (count((array) $datum->vendors) === 0) {
             return '';
         }
 
         $vendor_data = [];
         foreach ($datum->vendors as $vendor_str) {
             $pieces = explode('$PRODUCT$', $vendor_str);
-            if (count($pieces) == 1) {
+            if (count($pieces) === 1) {
                 $vendor = $pieces[0];
-                if (!array_key_exists($vendor, $vendor_data)) {
+                if (! array_key_exists($vendor, $vendor_data)) {
                     $vendor_data[$vendor] = [];
                 }
             } else {
                 $vendor = $pieces[0];
                 $product = $pieces[1];
-                if (!array_key_exists($vendor, $vendor_data)) {
+                if (! array_key_exists($vendor, $vendor_data)) {
                     $vendor_data[$vendor] = [];
                 }
-                array_push($vendor_data[$vendor], $product);
+                $vendor_data[$vendor][] = $product;
             }
         }
 

@@ -3,9 +3,13 @@
 class GovTrackBridge extends FeedExpander
 {
     const NAME = 'GovTrack';
+
     const MAINTAINER = 'phantop';
+
     const URI = 'https://www.govtrack.us/';
+
     const DESCRIPTION = 'Returns posts and bills from GovTrack.us';
+
     const PARAMETERS = [[
         'feed' => [
             'name' => 'Feed to track',
@@ -18,13 +22,13 @@ class GovTrackBridge extends FeedExpander
                 'Major Legislative Activity' => 'major-bill-activity',
                 'New Bills and Resolutions' => 'introduced-bills',
                 'New Laws' => 'enacted-bills',
-                'News from Us' => 'posts'
-            ]
+                'News from Us' => 'posts',
+            ],
         ],
-        'limit' => self::LIMIT
+        'limit' => self::LIMIT,
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $limit = $this->getInput('limit') ?? 15;
         if ($this->getInput('feed') == 'posts') {
@@ -34,7 +38,7 @@ class GovTrackBridge extends FeedExpander
         }
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $html = getSimpleHTMLDOMCached($item['uri']);
         $html = defaultLinkTo($html, parent::getURI());
@@ -48,20 +52,22 @@ class GovTrackBridge extends FeedExpander
         return $item;
     }
 
-    private function collectEvent($uri, $limit)
+    private function collectEvent(string $uri, $limit): void
     {
         $html = getSimpleHTMLDOMCached($uri);
         preg_match('/"csrfmiddlewaretoken" value="(.*)"/', $html, $preg);
         $header = [
-            "cookie: csrftoken=$preg[1]",
-            "x-csrftoken: $preg[1]",
+            "cookie: csrftoken={$preg[1]}",
+            "x-csrftoken: {$preg[1]}",
             'referer: ' . parent::getURI(),
         ];
         preg_match('/var selected_feed = "(.*)";/', $html, $preg);
-        $opt = [ CURLOPT_POSTFIELDS => [
-            'count' => $limit,
-            'feed' => $preg[1]
-        ]];
+        $opt = [
+            CURLOPT_POSTFIELDS => [
+                'count' => $limit,
+                'feed' => $preg[1],
+            ],
+        ];
 
         $html = getContents(parent::getURI() . 'events/_load_events', $header, $opt);
         $html = defaultLinkTo(str_get_html($html), parent::getURI());
@@ -81,7 +87,7 @@ class GovTrackBridge extends FeedExpander
             ];
 
             foreach ($event->find('.event_title, .event_type span') as $tag) {
-                if (!$tag->find('a', 0)) {
+                if (! $tag->find('a', 0)) {
                     $item['categories'][] = $tag->plaintext;
                 }
             }
@@ -99,13 +105,11 @@ class GovTrackBridge extends FeedExpander
         return $name;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('feed') == 'posts') {
-            $url = parent::getURI() . $this->getInput('feed');
-        } else {
-            $url = parent::getURI() . 'events/' . $this->getInput('feed');
+            return parent::getURI() . $this->getInput('feed');
         }
-        return $url;
+        return parent::getURI() . 'events/' . $this->getInput('feed');
     }
 }

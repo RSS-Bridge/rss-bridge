@@ -3,8 +3,11 @@
 class VkVideoBridge extends BridgeAbstract
 {
     const NAME = 'VK Video';
+
     const URI = 'https://vkvideo.ru';
+
     const DESCRIPTION = 'Returns videos from a VK Video channel or playlist';
+
     const MAINTAINER = 'anlar';
 
     const PARAMETERS = [
@@ -25,20 +28,27 @@ class VkVideoBridge extends BridgeAbstract
     ];
 
     const TEST_DETECT_PARAMETERS = [
-        'https://vkvideo.ru/@thoisoi' => ['context' => 'Channel', 'u' => '@thoisoi'],
-        'https://vkvideo.ru/playlist/-142758151_-4' => ['context' => 'Playlist', 'p' => '-142758151_-4'],
+        'https://vkvideo.ru/@thoisoi' => [
+            'context' => 'Channel',
+            'u' => '@thoisoi',
+        ],
+        'https://vkvideo.ru/playlist/-142758151_-4' => [
+            'context' => 'Playlist',
+            'p' => '-142758151_-4',
+        ],
         'https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M' => null,
         'https://vkvideo.ru/playlist/' => null,
     ];
 
     const CHANNEL_REGEX = '#vkvideo\.ru/(@[\w.]+)#';
+
     const PLAYLIST_REGEX = '#vkvideo\.ru/playlist/([\d_-]+)#';
 
     // vkvideo.ru serves fully rendered pages (with videos embedded as JSON-LD)
     // to search engine crawlers, so a Googlebot user agent is used to fetch them.
     const USER_AGENT = 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)';
 
-    private $feedName;
+    private ?string $feedName = null;
 
     public function getURI()
     {
@@ -59,20 +69,26 @@ class VkVideoBridge extends BridgeAbstract
     public function detectParameters($url)
     {
         if (preg_match(self::PLAYLIST_REGEX, $url, $matches)) {
-            return ['context' => 'Playlist', 'p' => $matches[1]];
+            return [
+                'context' => 'Playlist',
+                'p' => $matches[1],
+            ];
         }
         if (preg_match(self::CHANNEL_REGEX, $url, $matches)) {
-            return ['context' => 'Channel', 'u' => $matches[1]];
+            return [
+                'context' => 'Channel',
+                'u' => $matches[1],
+            ];
         }
         return parent::detectParameters($url);
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = $this->fetchHtml($this->getURI());
 
         $gallery = $this->extractVideoGallery($html);
-        if (!$gallery) {
+        if (! $gallery) {
             throwServerException('Could not find video data on the page');
         }
 
@@ -85,24 +101,28 @@ class VkVideoBridge extends BridgeAbstract
         }
     }
 
+    /**
+     * @param array<string, mixed> $gallery
+     */
     private function collectChannelItems(array $gallery): array
     {
         $items = [];
         foreach ($gallery['video'] as $video) {
             $uri = $video['contentUrl'] ?? null;
-            if (!$uri || isset($items[$uri])) {
+            if (! $uri || isset($items[$uri])) {
                 continue;
             }
             $items[$uri] = $this->buildItem($video, $uri);
         }
 
-        usort($items, function ($a, $b) {
-            return $b['timestamp'] <=> $a['timestamp'];
-        });
+        usort($items, fn (array $a, array $b): int => $b['timestamp'] <=> $a['timestamp']);
 
         return $items;
     }
 
+    /**
+     * @param array<string, mixed> $gallery
+     */
     private function collectPlaylistItems(array $gallery, string $html): array
     {
         preg_match_all('#<a[^>]*href="([^"]+)"[^>]*data-video-thumb="true"#', $html, $matches);
@@ -110,7 +130,7 @@ class VkVideoBridge extends BridgeAbstract
 
         $items = [];
         foreach ($gallery['video'] as $i => $video) {
-            if (!isset($hrefs[$i])) {
+            if (! isset($hrefs[$i])) {
                 continue;
             }
             $uri = urljoin(self::URI, $hrefs[$i]);
@@ -123,6 +143,9 @@ class VkVideoBridge extends BridgeAbstract
         return array_values($items);
     }
 
+    /**
+     * @param array<string, mixed> $video
+     */
     private function buildItem(array $video, string $uri): array
     {
         $title = html_entity_decode($video['name'] ?? 'Untitled');
@@ -144,11 +167,11 @@ class VkVideoBridge extends BridgeAbstract
         if ($views !== null) {
             $stats[] = 'Views: ' . number_format($views, 0, '.', ' ');
         }
-        if ($stats) {
+        if ($stats !== []) {
             $content .= '<p>' . implode(' | ', $stats) . '</p>';
         }
 
-        if (!empty($video['description'])) {
+        if (! empty($video['description'])) {
             $content .= '<p>' . $video['description'] . '</p>';
         }
 
@@ -173,7 +196,7 @@ class VkVideoBridge extends BridgeAbstract
      */
     private function formatDuration(string $duration): ?string
     {
-        if (!preg_match('#^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$#', $duration, $matches) || $duration === 'PT') {
+        if (! preg_match('#^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$#', $duration, $matches) || $duration === 'PT') {
             return null;
         }
         $hours = (int) ($matches[1] ?? 0);
@@ -185,17 +208,20 @@ class VkVideoBridge extends BridgeAbstract
         return sprintf('%d:%02d', $minutes, $seconds);
     }
 
+    /**
+     * @param array<string, mixed> $video
+     */
     private function extractViewCount(array $video): ?int
     {
         $statistics = $video['interactionStatistic'] ?? [];
-        if (!is_array($statistics)) {
+        if (! is_array($statistics)) {
             return null;
         }
         if (isset($statistics['@type'])) {
             $statistics = [$statistics];
         }
         foreach ($statistics as $statistic) {
-            if (!is_array($statistic)) {
+            if (! is_array($statistic)) {
                 continue;
             }
             if (str_ends_with($statistic['interactionType'] ?? '', 'WatchAction') && isset($statistic['userInteractionCount'])) {
@@ -207,8 +233,10 @@ class VkVideoBridge extends BridgeAbstract
 
     private function fetchHtml(string $url): string
     {
-        $html = getContents($url, [], [CURLOPT_USERAGENT => self::USER_AGENT]);
-        if (!preg_match('//u', $html)) {
+        $html = getContents($url, [], [
+            CURLOPT_USERAGENT => self::USER_AGENT,
+        ]);
+        if (! preg_match('//u', $html)) {
             $html = iconv('windows-1251', 'UTF-8//IGNORE', $html);
         }
         return $html;
@@ -216,12 +244,12 @@ class VkVideoBridge extends BridgeAbstract
 
     private function extractVideoGallery(string $html): ?array
     {
-        if (!preg_match_all('#<script type="application/ld\+json">(.*?)</script>#s', $html, $matches)) {
+        if (! preg_match_all('#<script type="application/ld\+json">(.*?)</script>#s', $html, $matches)) {
             return null;
         }
         foreach ($matches[1] as $json) {
             $data = json_decode($json, true);
-            if (($data['@type'] ?? null) === 'VideoGallery' && !empty($data['video'])) {
+            if (($data['@type'] ?? null) === 'VideoGallery' && ! empty($data['video'])) {
                 return $data;
             }
         }
