@@ -3,9 +3,13 @@
 class BruegelBridge extends BridgeAbstract
 {
     const NAME = 'Bruegel';
+
     const URI = 'https://www.bruegel.org';
+
     const DESCRIPTION = 'European think-tank commentary and publications.';
+
     const MAINTAINER = 'KappaPrajd';
+
     const PARAMETERS = [
         [
             'category' => [

@@ -5,10 +5,14 @@ declare(strict_types=1);
 class EdfColorDayBridge extends BridgeAbstract
 {
     const NAME = 'EDF tempo color';
+
     // pull info from this site for now because EDF do not provide correct opendata
     const URI = 'https://www.services-rte.com/cms/open_data/v1/tempo';
+
     const DESCRIPTION = 'Get EDF color of today and tomorrow of tempo contract';
+
     const MAINTAINER = 'floviolleau';
+
     const PARAMETERS = [
         [
             'contract' => [
@@ -21,6 +25,7 @@ class EdfColorDayBridge extends BridgeAbstract
             ],
         ],
     ];
+
     const CACHE_TIMEOUT = 7200; // 2h
 
     private function tempo(string $json): void

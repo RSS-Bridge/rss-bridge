@@ -3,10 +3,15 @@
 class CorreioDaFeiraBridge extends BridgeAbstract
 {
     const NAME = 'Correio da Feira';
+
     const URI = 'https://www.correiodafeira.pt/';
+
     const DESCRIPTION = 'Returns news from the Portuguese local newspaper Correio da Feira';
+
     const MAINTAINER = 'rmscoelho';
+
     const CACHE_TIMEOUT = 86400;
+
     const PARAMETERS = [
         [
             'feed' => [

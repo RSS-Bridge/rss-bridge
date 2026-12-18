@@ -3,12 +3,17 @@
 class DevToBridge extends BridgeAbstract
 {
     const CONTEXT_BY_TAG = 'By tag';
+
     const CONTEXT_BY_USER = 'By user';
 
     const NAME = 'dev.to';
+
     const URI = 'https://dev.to';
+
     const DESCRIPTION = 'Returns feeds for tags';
+
     const MAINTAINER = 'logmanoriginal';
+
     const CACHE_TIMEOUT = 10800; // 15 min.
 
     const PARAMETERS = [

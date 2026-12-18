@@ -3,9 +3,13 @@
 class CarThrottleBridge extends BridgeAbstract
 {
     const NAME = 'Car Throttle';
+
     const URI = 'https://www.carthrottle.com/';
+
     const DESCRIPTION = 'Get the latest car-related news from Car Throttle.';
+
     const MAINTAINER = 't0stiman';
+
     const DONATION_URI = 'https://ko-fi.com/tostiman';
 
     const PARAMETERS = [

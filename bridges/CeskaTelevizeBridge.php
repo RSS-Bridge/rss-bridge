@@ -3,9 +3,13 @@
 class CeskaTelevizeBridge extends BridgeAbstract
 {
     const NAME = 'Česká televize';
+
     const URI = 'https://www.ceskatelevize.cz';
+
     const CACHE_TIMEOUT = 3600;
+
     const DESCRIPTION = 'Return newest videos';
+
     const MAINTAINER = 'kolarcz';
 
     const PARAMETERS = [
@@ -19,6 +23,7 @@ class CeskaTelevizeBridge extends BridgeAbstract
     ];
 
     private ?string $feedUri = null;
+
     private ?string $feedName = null;
 
     public function collectData(): void

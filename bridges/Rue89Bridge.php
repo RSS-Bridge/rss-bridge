@@ -3,8 +3,11 @@
 class Rue89Bridge extends BridgeAbstract
 {
     const MAINTAINER = 'teromene';
+
     const NAME = 'Rue89';
+
     const URI = 'https://www.nouvelobs.com/rue89/';
+
     const DESCRIPTION = 'Returns the newest posts from Rue89';
 
     public function collectData(): void

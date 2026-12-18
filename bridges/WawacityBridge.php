@@ -5,11 +5,15 @@ declare(strict_types=1);
 class WawacityBridge extends BridgeAbstract
 {
     const NAME = 'Wawacity';
+
     // Last known-good mirror, used only as a fallback if the domain can't be
     // resolved dynamically (see resolveBaseUri())
     const URI = 'https://www.wawacity.poker';
+
     const DESCRIPTION = 'Fetches the latest on wawacity';
+
     const MAINTAINER = 'floviolleau';
+
     const PARAMETERS = [
         'categorie' => [
             'categorie' => [
@@ -45,6 +49,7 @@ class WawacityBridge extends BridgeAbstract
             ],
         ],
     ];
+
     const CACHE_TIMEOUT = 18000; // every 5h
 
     // wawacity is behind Cloudflare, which returns a 520 error to
@@ -80,7 +85,9 @@ class WawacityBridge extends BridgeAbstract
     // mirror through its #manual-redirect button, so we resolve the real
     // domain from there instead of hard-coding it.
     const INFO_URI = 'https://wawacity-info.com/';
+
     const BASE_URI_CACHE_KEY = 'base_uri';
+
     const BASE_URI_CACHE_TTL = 18000; // re-check every 5h
 
     private string $baseUri;

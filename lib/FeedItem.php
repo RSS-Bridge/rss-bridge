@@ -3,13 +3,21 @@
 class FeedItem
 {
     protected ?string $uri = null;
+
     protected ?string $title = null;
+
     protected ?int $timestamp = null;
+
     protected ?string $author = null;
+
     protected ?string $content = null;
+
     protected array $enclosures = [];
+
     protected array $categories = [];
+
     protected ?string $uid = null;
+
     protected array $misc = [];
 
     public static function fromArray(array $itemArray): self

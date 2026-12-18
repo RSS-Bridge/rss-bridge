@@ -3,9 +3,13 @@
 class BrutBridge extends BridgeAbstract
 {
     const NAME = 'Brut';
+
     const URI = 'https://www.brut.media';
+
     const DESCRIPTION = 'Returns 10 newest videos by category and edition';
+
     const MAINTAINER = 'VerifiedJoseph';
+
     const PARAMETERS = [[
             'category' => [
                 'name' => 'Category',

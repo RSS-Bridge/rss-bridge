@@ -3,18 +3,25 @@
 class Formula1Bridge extends BridgeAbstract
 {
     const NAME = 'Formula1';
+
     const URI = 'https://formula1.com/';
+
     const DESCRIPTION = 'Returns latest official Formula 1 news';
+
     const MAINTAINER = 'axor-mst';
 
     const API_KEY = 'xZ7AOODSjiQadLsIYWefQrpCSQVDbHGC';
+
     const API_URL = 'https://api.formula1.com/v1/editorial/articles?limit=%u';
 
     const ARTICLE_AUTHOR = 'Formula 1';
+
     const ARTICLE_URL = 'https://formula1.com/en/latest/article/%s.%s';
 
     const LIMIT_MIN = 1;
+
     const LIMIT_DEFAULT = 10;
+
     const LIMIT_MAX = 100;
 
     const PARAMETERS = [

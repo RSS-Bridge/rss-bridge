@@ -3,9 +3,13 @@
 class TheFarSideBridge extends BridgeAbstract
 {
     const NAME = 'The Far Side';
+
     const URI = 'https://www.thefarside.com';
+
     const DESCRIPTION = 'Returns the daily dose';
+
     const MAINTAINER = 'VerifiedJoseph';
+
     const PARAMETERS = [];
 
     const CACHE_TIMEOUT = 3600; // 1 hour

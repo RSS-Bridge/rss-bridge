@@ -3,9 +3,13 @@
 class MediapartBlogsBridge extends BridgeAbstract
 {
     const NAME = 'Mediapart Blogs';
+
     const BASE_URI = 'https://blogs.mediapart.fr';
+
     const URI = self::BASE_URI . '/blogs';
+
     const MAINTAINER = 'somini';
+
     const PARAMETERS = [
         [
             'slug' => [

@@ -3,9 +3,13 @@
 class IdealoBridge extends BridgeAbstract
 {
     const NAME = 'idealo.de / idealo.fr / idealo.es';
+
     const URI = 'https://www.idealo.de';
+
     const DESCRIPTION = 'Tracks the price for a product on idealo.de / idealo.fr / idealo.es. Pricealarm if specific price is set';
+
     const MAINTAINER = 'SebLaus';
+
     const CACHE_TIMEOUT = 60 * 30; // 30 min
     const PARAMETERS = [
         [
@@ -43,6 +47,7 @@ class IdealoBridge extends BridgeAbstract
         'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
         'Accept-Language: fr-FR,fr;q=0.8,en-US;q=0.5,en;q=0.3',
     ];
+
     /**
      * @var array<int|string>
      */
@@ -132,6 +137,7 @@ class IdealoBridge extends BridgeAbstract
         }
         return $trend;
     }
+
     public function collectData(): void
     {
         $link = $this->getInput('Link');

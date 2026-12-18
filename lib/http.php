@@ -207,7 +207,9 @@ final class CurlHttpClient implements HttpClient
 final class Request
 {
     private array $get;
+
     private array $server;
+
     private array $attributes;
 
     private function __construct()
@@ -302,8 +304,11 @@ final class Response
         '504' => 'Gateway Timeout',
         '505' => 'HTTP Version Not Supported',
     ];
+
     private string $body;
+
     private readonly int $code;
+
     private array $headers = [];
 
     public function __construct(

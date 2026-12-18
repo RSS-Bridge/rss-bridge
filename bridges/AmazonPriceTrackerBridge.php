@@ -3,8 +3,11 @@
 class AmazonPriceTrackerBridge extends BridgeAbstract
 {
     const MAINTAINER = 'captn3m0, sal0max, bagnacauda';
+
     const NAME = 'Amazon Price Tracker';
+
     const URI = 'https://www.amazon.com/';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Tracks price for a single product on Amazon';
 

@@ -3,8 +3,11 @@
 class GoogleGroupsBridge extends XPathAbstract
 {
     const NAME = 'Google Groups';
+
     const DESCRIPTION = 'Returns the latest posts on a Google Group';
+
     const URI = 'https://groups.google.com';
+
     const PARAMETERS = [ [
         'group' => [
             'name' => 'Group id',
@@ -19,6 +22,7 @@ class GoogleGroupsBridge extends XPathAbstract
             'required' => false,
         ],
     ]];
+
     const CACHE_TIMEOUT = 3600;
 
     const TEST_DETECT_PARAMETERS = [
@@ -31,13 +35,21 @@ class GoogleGroupsBridge extends XPathAbstract
     ];
 
     const XPATH_EXPRESSION_ITEM = '//div[@class="yhgbKd"]';
+
     const XPATH_EXPRESSION_ITEM_TITLE = './/span[@class="o1DPKc"]';
+
     const XPATH_EXPRESSION_ITEM_CONTENT = './/span[@class="WzoK"]';
+
     const XPATH_EXPRESSION_ITEM_URI = './/a[@class="ZLl54"]/@href';
+
     const XPATH_EXPRESSION_ITEM_AUTHOR = './/span[@class="z0zUgf"][last()]';
+
     const XPATH_EXPRESSION_ITEM_TIMESTAMP = './/div[@class="tRlaM"]';
+
     const XPATH_EXPRESSION_ITEM_ENCLOSURES = '';
+
     const XPATH_EXPRESSION_ITEM_CATEGORIES = '';
+
     const SETTING_FIX_ENCODING = true;
 
     protected function getSourceUrl(): string

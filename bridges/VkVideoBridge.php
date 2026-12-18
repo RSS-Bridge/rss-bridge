@@ -3,8 +3,11 @@
 class VkVideoBridge extends BridgeAbstract
 {
     const NAME = 'VK Video';
+
     const URI = 'https://vkvideo.ru';
+
     const DESCRIPTION = 'Returns videos from a VK Video channel or playlist';
+
     const MAINTAINER = 'anlar';
 
     const PARAMETERS = [
@@ -32,6 +35,7 @@ class VkVideoBridge extends BridgeAbstract
     ];
 
     const CHANNEL_REGEX = '#vkvideo\.ru/(@[\w.]+)#';
+
     const PLAYLIST_REGEX = '#vkvideo\.ru/playlist/([\d_-]+)#';
 
     // vkvideo.ru serves fully rendered pages (with videos embedded as JSON-LD)

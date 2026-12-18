@@ -3,10 +3,14 @@
 class BandcampBridge extends BridgeAbstract
 {
     const MAINTAINER = 'sebsauvage, Roliga';
+
     const NAME = 'Bandcamp';
+
     const URI = 'https://bandcamp.com/';
+
     const CACHE_TIMEOUT = 600; // 10min
     const DESCRIPTION = 'New bandcamp releases by tag, band or album';
+
     const PARAMETERS = [
         'By tag' => [
             'tag' => [
@@ -93,8 +97,11 @@ class BandcampBridge extends BridgeAbstract
             ],
         ],
     ];
+
     const IMGURI = 'https://f4.bcbits.com/';
+
     const IMGSIZE_300PX = 23;
+
     const IMGSIZE_700PX = 16;
 
     private $feedName;

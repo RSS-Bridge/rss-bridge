@@ -3,9 +3,13 @@
 class AirBreizhBridge extends BridgeAbstract
 {
     const MAINTAINER = 'fanch317';
+
     const NAME = 'Air Breizh';
+
     const URI = 'https://www.airbreizh.asso.fr/';
+
     const DESCRIPTION = 'Returns newests publications on Air Breizh';
+
     const PARAMETERS = [
         'Publications' => [
             'theme' => [

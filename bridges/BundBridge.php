@@ -5,9 +5,13 @@ declare(strict_types=1);
 class BundBridge extends BridgeAbstract
 {
     public const NAME = 'BUND';
+
     public const URI = 'https://www.bund.net';
+
     public const DESCRIPTION = 'Bund für Umwelt und Naturschutz Deutschland (BUND)';
+
     public const MAINTAINER = 'tillcash';
+
     public const CACHE_TIMEOUT = 3600;
 
     public const PARAMETERS = [

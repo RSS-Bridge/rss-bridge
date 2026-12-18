@@ -5,9 +5,13 @@ declare(strict_types=1);
 class GithubPackagesBridge extends BridgeAbstract
 {
     const NAME = 'GitHub Packages Bridge';
+
     const MAINTAINER = 'rsd76';
+
     const URI = 'https://github.com/';
+
     const DESCRIPTION = 'List GitHub packages or versions for organization, user or project';
+
     const CACHE_TIMEOUT = 3600;
 
     const PARAMETERS = [

@@ -3,9 +3,13 @@
 class LfcPlBridge extends BridgeAbstract
 {
     const NAME = 'LFC (lfc.pl)';
+
     const DESCRIPTION = 'LFC.pl - największa polska strona o Liverpool FC';
+
     const URI = 'https://lfc.pl';
+
     const MAINTAINER = 'brtsos';
+
     const PARAMETERS = [
         [
             'comments' => [

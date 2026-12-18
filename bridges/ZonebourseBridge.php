@@ -3,9 +3,13 @@
 class ZonebourseBridge extends BridgeAbstract
 {
     const NAME = 'Zonebourse';
+
     const URI = 'https://www.zonebourse.com';
+
     const DESCRIPTION = 'Retrieve news from zonebourse.com';
+
     const MAINTAINER = 'tillcash';
+
     const PARAMETERS = [
         [
             'topic' => [

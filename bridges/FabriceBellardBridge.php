@@ -3,8 +3,11 @@
 class FabriceBellardBridge extends BridgeAbstract
 {
     const NAME = 'Fabrice Bellard';
+
     const URI = 'https://bellard.org/';
+
     const DESCRIPTION = "Fabrice Bellard's Home Page";
+
     const MAINTAINER = 'somini';
 
     public function collectData(): void

@@ -5,9 +5,13 @@ declare(strict_types=1);
 class InvestorsObserverBridge extends BridgeAbstract
 {
     const NAME = 'InvestorsObserver';
+
     const URI = 'https://investorsobserver.com';
+
     const DESCRIPTION = 'Fetches the latest stock news';
+
     const MAINTAINER = 'tillcash';
+
     const CACHE_TIMEOUT = 3600; // 1 hour
     const MAX_ARTICLES = 5;
 

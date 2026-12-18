@@ -3,10 +3,15 @@
 class DemosBerlinBridge extends BridgeAbstract
 {
     const NAME = 'Demos Berlin';
+
     const URI = 'https://www.berlin.de/polizei/service/versammlungsbehoerde/versammlungen-aufzuege/';
+
     const CACHE_TIMEOUT = 3 * 60 * 60;
+
     const DESCRIPTION = 'Angezeigte Versammlungen und Aufzüge in Berlin';
+
     const MAINTAINER = 'knrdl';
+
     const PARAMETERS = [[
         'days' => [
             'name' => 'Tage',

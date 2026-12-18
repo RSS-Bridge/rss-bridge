@@ -5,8 +5,11 @@ declare(strict_types=1);
 class TheBellBridge extends BridgeAbstract
 {
     const NAME = 'The Bell';
+
     const URI = 'https://thebell.io';
+
     const DESCRIPTION = 'Returns latest articles from news site The Bell';
+
     const MAINTAINER = 'anlar';
 
     const API_URL = 'https://thebell.io/api/v2/graphql';

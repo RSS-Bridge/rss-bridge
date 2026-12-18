@@ -3,9 +3,13 @@
 class EtsyBridge extends BridgeAbstract
 {
     const NAME = 'Etsy search';
+
     const URI = 'https://www.etsy.com';
+
     const DESCRIPTION = 'Returns feeds for search results';
+
     const MAINTAINER = 'logmanoriginal';
+
     const PARAMETERS = [
         [
             'query' => [

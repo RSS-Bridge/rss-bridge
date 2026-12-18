@@ -3,9 +3,13 @@
 class AllSidesBridge extends BridgeAbstract
 {
     const NAME = 'AllSides';
+
     const URI = 'https://www.allsides.com';
+
     const DESCRIPTION = 'Balanced news and media bias ratings.';
+
     const MAINTAINER = 'Oliver Nutter';
+
     const PARAMETERS = [
         'global' => [
             'limit' => [

@@ -3,8 +3,11 @@
 class UsbekEtRicaBridge extends BridgeAbstract
 {
     const MAINTAINER = 'logmanoriginal';
+
     const NAME = 'Usbek & Rica';
+
     const URI = 'https://usbeketrica.com';
+
     const DESCRIPTION = 'Returns latest articles from the front page';
 
     const PARAMETERS = [

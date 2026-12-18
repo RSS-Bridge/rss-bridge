@@ -3,9 +3,13 @@
 class PillowfortBridge extends BridgeAbstract
 {
     const NAME = 'Pillowfort';
+
     const URI = 'https://www.pillowfort.social';
+
     const DESCRIPTION = 'Returns recent posts from a user';
+
     const MAINTAINER = 'KamaleiZestri';
+
     const PARAMETERS = [[
         'username' => [
             'name' => 'Username',

@@ -5,8 +5,11 @@ declare(strict_types=1);
 class COPRBridge extends BridgeAbstract
 {
     const NAME = 'COPR';
+
     const URI = 'https://copr.fedorainfracloud.org/';
+
     const DESCRIPTION = 'Returns the status of the latest builds for a COPR project.';
+
     const MAINTAINER = 'AMA147000';
 
     const PARAMETERS = [

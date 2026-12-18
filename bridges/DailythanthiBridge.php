@@ -3,9 +3,13 @@
 class DailythanthiBridge extends BridgeAbstract
 {
     const NAME = 'Dailythanthi';
+
     const URI = 'https://www.dailythanthi.com';
+
     const DESCRIPTION = 'Retrieve news from dailythanthi.com';
+
     const MAINTAINER = 'tillcash';
+
     const PARAMETERS = [
         [
             'topic' => [

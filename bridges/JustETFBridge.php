@@ -3,9 +3,13 @@
 class JustETFBridge extends BridgeAbstract
 {
     const NAME = 'justETF';
+
     const URI = 'https://www.justetf.com';
+
     const DESCRIPTION = 'Currently only supports the news feed';
+
     const MAINTAINER = 'logmanoriginal';
+
     const PARAMETERS = [
         'News' => [
             'full' => [

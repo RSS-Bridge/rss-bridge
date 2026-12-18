@@ -3,8 +3,11 @@
 class CopieDoubleBridge extends BridgeAbstract
 {
     const MAINTAINER = 'superbaillot.net';
+
     const NAME = 'CopieDouble';
+
     const URI = 'http://www.copie-double.com/';
+
     const CACHE_TIMEOUT = 14400; // 4h
     const DESCRIPTION = 'CopieDouble';
 

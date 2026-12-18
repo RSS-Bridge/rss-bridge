@@ -3,8 +3,11 @@
 class AmazonBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Alexis CHEMEL';
+
     const NAME = 'Amazon';
+
     const URI = 'https://www.amazon.com/';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Returns products from Amazon search';
 

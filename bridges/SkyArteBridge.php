@@ -5,8 +5,11 @@ declare(strict_types=1);
 class SkyArteBridge extends BridgeAbstract
 {
     const NAME = 'Sky Arte | Mostre ed eventi';
+
     const URI = 'https://arte.sky.it';
+
     const MAINTAINER = 'tillcash';
+
     const CACHE_TIMEOUT = 60 * 60 * 6; // 6 hours
     const MAX_ARTICLES = 5;
 

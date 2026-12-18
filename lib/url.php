@@ -14,9 +14,13 @@ final class UrlException extends \Exception
 final class Url implements \Stringable
 {
     private string $scheme;
+
     private string $host;
+
     private int $port;
+
     private string $path;
+
     private ?string $queryString = null;
 
     private function __construct()

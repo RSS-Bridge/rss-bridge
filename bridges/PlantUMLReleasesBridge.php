@@ -7,12 +7,16 @@
 class PlantUMLReleasesBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Riduidel';
+
     const NAME = 'PlantUML Releases';
+
     const AUTHOR = 'PlantUML team';
+
     const URI = 'https://plantuml.com/changes';
 
     const CACHE_TIMEOUT = 7200; // 2h
     const DESCRIPTION = 'PlantUML releases bridge, showing for each release the changelog';
+
     const ITEM_LIMIT = 10;
 
     public function getURI(): string

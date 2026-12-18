@@ -3,9 +3,13 @@
 class EASeedBridge extends BridgeAbstract
 {
     const NAME = 'EA Seed Blog';
+
     const URI = 'https://www.ea.com/seed';
+
     const DESCRIPTION = 'Posts from the EA Seed blog';
+
     const MAINTAINER = 'thefranke';
+
     const CACHE_TIMEOUT = 86400; // 24h
 
     public function collectData(): void

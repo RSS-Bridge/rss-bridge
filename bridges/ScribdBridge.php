@@ -3,9 +3,13 @@
 class ScribdBridge extends BridgeAbstract
 {
     const NAME = 'Scribd';
+
     const URI = 'https://www.scribd.com';
+
     const DESCRIPTION = 'Returns documents uploaded by a user.';
+
     const MAINTAINER = 'VerifiedJoseph';
+
     const PARAMETERS = [[
         'profile' => [
             'name' => 'Profile URL',
@@ -19,6 +23,7 @@ class ScribdBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 3600;
 
     private string $profileUrlRegex = '/scribd\.com\/(user\/[0-9]+\/[\w-]+)\/?/';
+
     private $feedName = '';
 
     public function collectData(): void

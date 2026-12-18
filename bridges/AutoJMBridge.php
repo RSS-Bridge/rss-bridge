@@ -3,9 +3,13 @@
 class AutoJMBridge extends BridgeAbstract
 {
     const NAME = 'AutoJM';
+
     const URI = 'https://www.autojm.fr/';
+
     const DESCRIPTION = 'Suivre les offres de véhicules proposés par AutoJM en fonction des critères de filtrages';
+
     const MAINTAINER = 'sysadminstory';
+
     const PARAMETERS = [
         'Afficher les offres de véhicules disponible sur la recheche AutoJM' => [
             'url' => [

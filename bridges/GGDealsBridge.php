@@ -5,8 +5,11 @@ declare(strict_types=1);
 class GGDealsBridge extends BridgeAbstract
 {
     const DESCRIPTION = 'Returns the price history for a game from gg.deals.';
+
     const MAINTAINER = 'phantop';
+
     const NAME = 'GG.deals';
+
     const URI = 'https://gg.deals/';
 
     const PARAMETERS = [[

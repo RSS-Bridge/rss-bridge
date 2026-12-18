@@ -3,10 +3,14 @@
 class MozillaBugTrackerBridge extends BridgeAbstract
 {
     const NAME = 'Mozilla Bug Tracker';
+
     const URI = 'https://bugzilla.mozilla.org';
+
     const DESCRIPTION = 'DEPRECATED: Use BugzillaBridge instead.
 Returns feeds for bug comments';
+
     const MAINTAINER = 'AntoineTurmel';
+
     const PARAMETERS = [
         'Bug comments' => [
             'id' => [
@@ -38,6 +42,7 @@ Returns feeds for bug comments';
     ];
 
     private string $bugid = '';
+
     private $bugdesc = '';
 
     public function getIcon(): string

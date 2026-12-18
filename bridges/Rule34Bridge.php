@@ -3,7 +3,9 @@
 class Rule34Bridge extends GelbooruBridge
 {
     const MAINTAINER = 'LordArrin';
+
     const NAME = 'Rule34';
+
     const URI = 'https://api.rule34.xxx/';          // API endpoint
     const VIEW_URI = 'https://rule34.xxx/';         // Main site
     const DESCRIPTION = 'Returns images from given page';

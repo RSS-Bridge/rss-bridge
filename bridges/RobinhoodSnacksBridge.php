@@ -3,8 +3,11 @@
 class RobinhoodSnacksBridge extends BridgeAbstract
 {
     const MAINTAINER = 'johnpc';
+
     const NAME = 'Robinhood Snacks Newsletter';
+
     const URI = 'https://snacks.robinhood.com/newsletters/';
+
     const CACHE_TIMEOUT = 86400; // 24h
     const DESCRIPTION = 'Returns newsletters from Robinhood Snacks';
 

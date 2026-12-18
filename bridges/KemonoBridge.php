@@ -3,9 +3,13 @@
 class KemonoBridge extends BridgeAbstract
 {
     const NAME = 'Kemono';
+
     const MAINTAINER = 'phantop';
+
     const URI = 'https://kemono.cr/';
+
     const DESCRIPTION = 'Returns posts from Kemono and Coomer.';
+
     const PARAMETERS = [[
         'service' => [
             'name' => 'Content service',

@@ -3,8 +3,11 @@
 class FeedMergeBridge extends FeedExpander
 {
     const MAINTAINER = 'dvikan';
+
     const NAME = 'FeedMerge';
+
     const URI = 'https://github.com/RSS-Bridge/rss-bridge';
+
     const DESCRIPTION = <<<'TEXT'
         This bridge merges two or more feeds into a single feed. <br>
         Max 10 latest items are fetched from each individual feed. <br>

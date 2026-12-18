@@ -3,10 +3,14 @@
 class AnfrBridge extends BridgeAbstract
 {
     const NAME = 'ANFR';
+
     const URI = 'https://data.anfr.fr/';
+
     const DESCRIPTION = 'Fetches data from the French administration "Agence Nationale des Fréquences".';
+
     const CACHE_TIMEOUT = 604800; // 7d
     const MAINTAINER = 'quent1';
+
     const PARAMETERS = [
         'Données sur les réseaux mobiles' => [
             'departement' => [

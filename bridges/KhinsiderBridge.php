@@ -3,8 +3,11 @@
 class KhinsiderBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Chouchenos';
+
     const NAME = 'Khinsider';
+
     const URI = 'https://downloads.khinsider.com/';
+
     const CACHE_TIMEOUT = 14400; // 4 h
     const DESCRIPTION = 'Fetch daily game OST from Khinsider';
 

@@ -3,12 +3,18 @@
 class FallGuysBridge extends BridgeAbstract
 {
     const MAINTAINER = 'User123698745';
+
     const NAME = 'Fall Guys';
+
     const BASE_URI = 'https://www.fallguys.com';
+
     const URI = self::BASE_URI . '/news';
+
     const CACHE_TIMEOUT = 600; // 10min
     const DESCRIPTION = 'News from the Fall Guys website';
+
     const DEFAULT_LOCALE = 'en-US';
+
     const PARAMETERS = [
         [
             'locale' => [

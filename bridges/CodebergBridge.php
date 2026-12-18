@@ -3,9 +3,13 @@
 class CodebergBridge extends BridgeAbstract
 {
     const NAME = 'Codeberg';
+
     const URI = 'https://codeberg.org/';
+
     const DESCRIPTION = 'Returns commits, issues, pull requests or releases for a repository.';
+
     const MAINTAINER = 'VerifiedJoseph';
+
     const PARAMETERS = [
         'Commits' => [
             'branch' => [
@@ -69,12 +73,17 @@ class CodebergBridge extends BridgeAbstract
     ];
 
     private string $defaultBranch = 'main';
+
     private string $issueTitle = '';
 
     private string $urlRegex = '/codeberg\.org\/([\w]+)\/([\w]+)(?:\/commits\/branch\/([\w]+))?/';
+
     private string $issuesUrlRegex = '/codeberg\.org\/([\w]+)\/([\w]+)\/issues/';
+
     private string $pullsUrlRegex = '/codeberg\.org\/([\w]+)\/([\w]+)\/pulls/';
+
     private string $releasesUrlRegex = '/codeberg\.org\/([\w]+)\/([\w]+)\/releases/';
+
     private string $issueCommentsUrlRegex = '/codeberg\.org\/([\w]+)\/([\w]+)\/issues\/([0-9]+)/';
 
     public function collectData(): void

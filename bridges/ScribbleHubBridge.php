@@ -3,9 +3,13 @@
 class ScribbleHubBridge extends FeedExpander
 {
     const MAINTAINER = 'phantop';
+
     const NAME = 'Scribble Hub';
+
     const URI = 'https://scribblehub.com/';
+
     const DESCRIPTION = 'Returns chapters from Scribble Hub.';
+
     const PARAMETERS = [
         'Author' => [
             'uid' => [
@@ -34,6 +38,7 @@ class ScribbleHubBridge extends FeedExpander
     ];
 
     const FEEDURI = 'https://rssscribblehub.com/rssfeed.php?type=author&uid=';
+
     public function collectData(): void
     {
         if ($this->queriedContext === 'Author') {
@@ -48,6 +53,7 @@ class ScribbleHubBridge extends FeedExpander
     }
 
     protected $author = '';
+
     protected function parseItem(array $item): array
     {
         $this->author = $item['author'];
@@ -147,6 +153,7 @@ class ScribbleHubBridge extends FeedExpander
     }
 
     protected $title = '';
+
     private function collectSeries($url): void
     {
         $html = getSimpleHTMLDOMCached($url, 86400, [], [CURLOPT_COOKIE => 'toc_show=999']);

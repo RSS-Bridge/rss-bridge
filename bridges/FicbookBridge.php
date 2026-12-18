@@ -3,8 +3,11 @@
 class FicbookBridge extends BridgeAbstract
 {
     const NAME = 'Ficbook';
+
     const URI = 'https://ficbook.net/';
+
     const DESCRIPTION = 'No description provided';
+
     const MAINTAINER = 'logmanoriginal';
 
     const PARAMETERS = [

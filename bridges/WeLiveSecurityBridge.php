@@ -3,9 +3,13 @@
 class WeLiveSecurityBridge extends FeedExpander
 {
     const MAINTAINER = 'ORelio';
+
     const NAME = 'We Live Security';
+
     const URI = 'https://www.welivesecurity.com/';
+
     const DESCRIPTION = 'Returns the newest articles.';
+
     const PARAMETERS = [
         [
             'limit' => self::LIMIT,

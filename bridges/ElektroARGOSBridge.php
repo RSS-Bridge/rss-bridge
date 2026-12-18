@@ -8,9 +8,13 @@
 class ElektroARGOSBridge extends BridgeAbstract
 {
     const NAME = 'Elektro ARGOS';
+
     const URI = 'https://www.argos.cz/';
+
     const DESCRIPTION = 'News, events and promotions on ARGOS electro shop - www.argos.cz - Czech Republic';
+
     const MAINTAINER = 'pprenghyorg';
+
     const CACHE_TIMEOUT = 86400;
 
     // Only Weekly offer and Promotional letter are supported

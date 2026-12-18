@@ -3,9 +3,13 @@
 class NotAlwaysBridge extends BridgeAbstract
 {
     const MAINTAINER = 'mozes';
+
     const NAME = 'Not Always family';
+
     const URI = 'https://notalwaysright.com/';
+
     const DESCRIPTION = 'Returns the latest stories';
+
     const CACHE_TIMEOUT = 1800; // 30 minutes
 
     const PARAMETERS = [ [

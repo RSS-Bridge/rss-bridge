@@ -5,8 +5,11 @@ declare(strict_types=1);
 class ARMCommunityBridge extends BridgeAbstract
 {
     const MAINTAINER = 'thefranke';
+
     const NAME = 'ARM Community';
+
     const URI = 'https://developer.arm.com';
+
     const CACHE_TIMEOUT = 86400; // 24h
     const DESCRIPTION = 'A bridge for the ARM Community blog';
 

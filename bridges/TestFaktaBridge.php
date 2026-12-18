@@ -3,8 +3,11 @@
 class TestFaktaBridge extends BridgeAbstract
 {
     const NAME = 'Testfakta';
+
     const URI = 'https://www.testfakta.se';
+
     const DESCRIPTION = 'Letest independent tests by Testfakta';
+
     const MAINTAINER = 'ajain-93';
 
     public function getIcon(): string

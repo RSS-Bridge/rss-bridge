@@ -3,10 +3,14 @@
 class HeiseBridge extends FeedExpander
 {
     const MAINTAINER = 'Dreckiger-Dan';
+
     const NAME = 'Heise Online';
+
     const URI = 'https://heise.de/';
+
     const CACHE_TIMEOUT = 1800; // 30min
     const DESCRIPTION = 'Returns the full articles instead of only the intro';
+
     const PARAMETERS = [[
         'category' => [
             'name' => 'Category',
@@ -100,6 +104,7 @@ class HeiseBridge extends FeedExpander
                 TITLE,
         ],
     ]];
+
     const LIMIT = 5;
 
     public function setInput(array $input): void

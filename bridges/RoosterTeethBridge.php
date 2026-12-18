@@ -3,9 +3,13 @@
 class RoosterTeethBridge extends BridgeAbstract
 {
     const MAINTAINER = 'tgkenney';
+
     const NAME = 'Rooster Teeth';
+
     const URI = 'https://roosterteeth.com';
+
     const DESCRIPTION = 'Gets the latest channel videos from the Rooster Teeth website';
+
     const API = 'https://svod-be.roosterteeth.com/';
 
     const PARAMETERS = [

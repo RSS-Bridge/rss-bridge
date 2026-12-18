@@ -3,7 +3,9 @@
 class FDroidRepoBridge extends BridgeAbstract
 {
     const NAME = 'F-Droid Repository';
+
     const URI = 'https://f-droid.org/';
+
     const DESCRIPTION = 'Query any F-Droid Repository for its latest updates.';
 
     const ITEM_LIMIT = 50;

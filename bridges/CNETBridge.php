@@ -3,10 +3,14 @@
 class CNETBridge extends SitemapBridge
 {
     const MAINTAINER = 'ORelio';
+
     const NAME = 'CNET News';
+
     const URI = 'https://www.cnet.com/';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Returns the newest articles.';
+
     const PARAMETERS = [
         [
             'topic' => [

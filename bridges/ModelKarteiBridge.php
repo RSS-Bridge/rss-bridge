@@ -3,9 +3,13 @@
 class ModelKarteiBridge extends BridgeAbstract
 {
     const NAME = 'model-kartei.de';
+
     const URI = 'https://www.model-kartei.de/';
+
     const DESCRIPTION = 'Get the public comp card gallery';
+
     const MAINTAINER = 'fulmeek';
+
     const PARAMETERS = [[
         'model_id' => [
             'name'          => 'Model ID',

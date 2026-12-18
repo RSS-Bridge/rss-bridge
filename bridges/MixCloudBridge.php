@@ -3,9 +3,13 @@
 class MixCloudBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Alexis CHEMEL';
+
     const NAME = 'MixCloud';
+
     const URI = 'https://www.mixcloud.com';
+
     const API_URI = 'https://api.mixcloud.com/';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Returns latest musics on user stream';
 

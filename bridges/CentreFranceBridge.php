@@ -3,10 +3,14 @@
 class CentreFranceBridge extends BridgeAbstract
 {
     const NAME = 'Centre France Newspapers';
+
     const URI = 'https://www.centrefrance.com/';
+
     const DESCRIPTION = 'Common bridge for all Centre France group newspapers.';
+
     const CACHE_TIMEOUT = 7200; // 2h
     const MAINTAINER = 'quent1';
+
     const PARAMETERS = [
         'global' => [
             'newspaper' => [

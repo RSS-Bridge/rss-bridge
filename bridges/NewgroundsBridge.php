@@ -5,9 +5,13 @@ declare(strict_types=1);
 class NewgroundsBridge extends BridgeAbstract
 {
     const NAME = 'Newgrounds';
+
     const URI = 'https://www.newgrounds.com';
+
     const DESCRIPTION = 'Get the latest art from a given user';
+
     const MAINTAINER = 'KamaleiZestri';
+
     const PARAMETERS = [
         'User' => [
             'username' => [

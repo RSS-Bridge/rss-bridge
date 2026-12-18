@@ -3,9 +3,13 @@
 class ComickBridge extends BridgeAbstract
 {
     const MAINTAINER = 'phantop';
+
     const NAME = 'Comick';
+
     const URI = 'https://comick.io/';
+
     const DESCRIPTION = 'Returns the latest chapters for a manga on comick.io.';
+
     const PARAMETERS = [[
         'slug' => [
             'name' => 'Manga Slug',

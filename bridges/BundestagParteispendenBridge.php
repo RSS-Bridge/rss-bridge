@@ -3,11 +3,14 @@
 class BundestagParteispendenBridge extends BridgeAbstract
 {
     const MAINTAINER = 'mibe';
+
     const NAME = 'Deutscher Bundestag - Parteispenden';
+
     const URI = 'https://www.bundestag.de/parlament/praesidium/parteienfinanzierung/fundstellen50000';
 
     const CACHE_TIMEOUT = 86400; // 24h
     const DESCRIPTION = 'Returns the latest "soft money" donations to parties represented in the German Bundestag.';
+
     const CONTENT_TEMPLATE = <<<TMPL
 <p><b>Partei:</b><br>%s</p>
 <p><b>Spendenbetrag:</b><br>%s</p>

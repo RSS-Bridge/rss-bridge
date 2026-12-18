@@ -3,8 +3,11 @@
 class KilledbyMicrosoftBridge extends BridgeAbstract
 {
     const NAME = 'Killed by Microsoft';
+
     const URI = 'https://killedbymicrosoft.info';
+
     const DESCRIPTION = 'Lists recently discontinued Microsoft products';
+
     const MAINTAINER = 'tillcash';
 
     public function collectData(): void

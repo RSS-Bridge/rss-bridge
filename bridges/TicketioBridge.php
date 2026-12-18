@@ -5,9 +5,13 @@ declare(strict_types=1);
 class TicketioBridge extends BridgeAbstract
 {
     const NAME = 'Ticket.io';
+
     const URI = 'https://www.ticket.io';
+
     const DESCRIPTION = 'Provides updates for available events in a specific ticketshop on ticket.io';
+
     const MAINTAINER = 'SebLaus';
+
     const CACHE_TIMEOUT = 60 * 60 * 12; // 12 hours
     const PARAMETERS = [
         [

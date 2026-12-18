@@ -3,8 +3,11 @@
 class MediapartBridge extends FeedExpander
 {
     const MAINTAINER = 'killruana';
+
     const NAME = 'Mediapart';
+
     const URI = 'https://www.mediapart.fr/';
+
     const PARAMETERS = [
         [
             'single_page_mode' => [
@@ -20,6 +23,7 @@ class MediapartBridge extends FeedExpander
             ],
         ],
     ];
+
     const CACHE_TIMEOUT = 7200; // 2h
     const DESCRIPTION = 'Returns the newest articles.';
 

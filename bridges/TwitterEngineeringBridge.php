@@ -3,9 +3,13 @@
 class TwitterEngineeringBridge extends FeedExpander
 {
     const MAINTAINER = 'corenting';
+
     const NAME = 'Twitter Engineering Blog';
+
     const URI = 'https://blog.twitter.com/engineering/';
+
     const DESCRIPTION = 'Returns the newest articles.';
+
     const CACHE_TIMEOUT = 21600; // 6h
 
     public function collectData(): void

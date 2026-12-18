@@ -11,9 +11,13 @@
 class RadioFranceBridge extends BridgeAbstract
 {
     const NAME = 'Radio France';
+
     const URI = 'https://www.radiofrance.fr/franceinter/podcasts';
+
     const DESCRIPTION = 'A bridge allowing to read transcripts for Radio France shows';
+
     const MAINTAINER = 'Riduidel';
+
     const DEFAULT_DOMAIN = 'https://www.radiofrance.fr';
 
     /*
@@ -21,6 +25,7 @@ class RadioFranceBridge extends BridgeAbstract
      * @const APIENDPOINT https-URL of the used endpoint
      */
     const APIENDPOINT = 'https://www.radiofrance.fr/api/v2.0/path';
+
     const PARAMETERS = [
         [
         'domain' => [

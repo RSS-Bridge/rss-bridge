@@ -5,9 +5,13 @@ declare(strict_types=1);
 class MydealsBridge extends PepperBridgeAbstract
 {
     const NAME = 'Mydealz';
+
     const URI = 'https://www.mydealz.de/';
+
     const DESCRIPTION = 'Zeigt die Deals von mydealz.de';
+
     const MAINTAINER = 'sysadminstory';
+
     const PARAMETERS = [
         'Suche nach Stichworten' => [
             'q' => [

@@ -3,25 +3,32 @@
 class ARDAudiothekBridge extends BridgeAbstract
 {
     const NAME = 'ARD-Audiothek';
+
     const URI = 'https://www.ardaudiothek.de';
+
     const DESCRIPTION = 'Feed of any show in the ARD-Audiothek, specified by its path';
+
     const MAINTAINER = 'Mar-Koeh';
+
     /*
      * The URL Prefix of the API
      * @const APIENDPOINT https-URL of the used endpoint, ending in `/`
      */
     const APIENDPOINT = 'https://api.ardaudiothek.de/';
+
     /*
      * The requested width of the preview image
      * 448 and 128 have been observed on the wild
      * @const IMAGEWIDTH width in px of the preview image
      */
     const IMAGEWIDTH = 448;
+
     /*
      * Placeholder that will be replace by IMAGEWIDTH in the preview image URL
      * @const IMAGEWIDTHPLACEHOLDER
      */
     const IMAGEWIDTHPLACEHOLDER = '{width}';
+
     /*
      * File extension appended to image link in $this->icon
      * @const IMAGEEXTENSION

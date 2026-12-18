@@ -3,9 +3,12 @@
 class ModifyBridge extends FeedExpander
 {
     const MAINTAINER = 'Mynacol';
+
     const NAME = 'Modify Feed';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Modifies a feed of your choice with regexes';
+
     const URI = 'https://github.com/RSS-Bridge/rss-bridge';
 
     const PARAMETERS = [[

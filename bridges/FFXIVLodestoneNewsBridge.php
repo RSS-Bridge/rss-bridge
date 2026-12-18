@@ -5,9 +5,13 @@ declare(strict_types=1);
 class FFXIVLodestoneNewsBridge extends BridgeAbstract
 {
     const NAME = 'FFXIV Lodestone News';
+
     const URI = 'https://eu.finalfantasyxiv.com/lodestone/';
+
     const DESCRIPTION = 'Catch up on the latest FFXIV Lodestone articles';
+
     const MAINTAINER = 'nairol203';
+
     const PARAMETERS = [
         [
             'region' => [

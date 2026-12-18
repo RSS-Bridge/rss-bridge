@@ -3,8 +3,11 @@
 class AppleAppStoreBridge extends BridgeAbstract
 {
     const MAINTAINER = 'NohamR';
+
     const NAME = 'Apple App Store';
+
     const URI = 'https://apps.apple.com/';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Returns version updates for a specific application';
 

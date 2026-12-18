@@ -3,9 +3,13 @@
 class EpicGamesFreeBridge extends BridgeAbstract
 {
     const NAME = 'Epic Games Free Games';
+
     const MAINTAINER = 'phantop';
+
     const URI = 'https://store.epicgames.com/';
+
     const DESCRIPTION = 'Returns the latest free games from Epic Games';
+
     const PARAMETERS = [ [
         'locale' => [
             'name' => 'Language',

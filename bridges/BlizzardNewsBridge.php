@@ -3,9 +3,13 @@
 class BlizzardNewsBridge extends BridgeAbstract
 {
     const NAME = 'Blizzard News';
+
     const URI = 'https://news.blizzard.com';
+
     const DESCRIPTION = 'Blizzard (game company) newsfeed';
+
     const MAINTAINER = 'Niehztog';
+
     const PARAMETERS = [
         '' => [
             'locale' => [
@@ -32,6 +36,7 @@ class BlizzardNewsBridge extends BridgeAbstract
             ],
         ],
     ];
+
     const CACHE_TIMEOUT = 3600;
 
     private const PRODUCT_IDS = [

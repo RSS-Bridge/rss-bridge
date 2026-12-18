@@ -3,10 +3,14 @@
 class IKWYDBridge extends BridgeAbstract
 {
     const MAINTAINER = 'DevonHess';
+
     const NAME = 'I Know What You Download';
+
     const URI = 'https://iknowwhatyoudownload.com/';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Returns torrent downloads and distributions for an IP address';
+
     const PARAMETERS = [
         [
             'ip' => [
@@ -21,7 +25,9 @@ class IKWYDBridge extends BridgeAbstract
             ],
         ],
     ];
+
     private ?string $name = null;
+
     private ?string $uri = null;
 
     public function detectParameters($url): ?array

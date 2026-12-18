@@ -5,9 +5,13 @@ declare(strict_types=1);
 class AcademiaBridge extends BridgeAbstract
 {
     const NAME = 'Academia';
+
     const URI = 'https://www.academia.edu';
+
     const DESCRIPTION = 'Returns papers from Academia.edu topic pages';
+
     const MAINTAINER = 'tillcash';
+
     const CACHE_TIMEOUT = 3600; // seconds (1 hour)
     const PARAMETERS = [
         [

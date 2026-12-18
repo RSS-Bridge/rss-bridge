@@ -3,9 +3,13 @@
 class PresidenciaPTBridge extends BridgeAbstract
 {
     const NAME = 'Presidência da República Portuguesa';
+
     const URI = 'https://www.presidencia.pt';
+
     const DESCRIPTION = 'Presidência da República Portuguesa';
+
     const MAINTAINER = 'somini';
+
     const PARAMETERS = [
         'Section' => [
             '/atualidade/noticias' => [

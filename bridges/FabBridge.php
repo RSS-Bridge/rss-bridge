@@ -3,9 +3,13 @@
 class FabBridge extends BridgeAbstract
 {
     const NAME = 'Epic Games Fab.com';
+
     const URI = 'https://www.fab.com';
+
     const DESCRIPTION = 'Limited-Time Free Game Engine Assets';
+
     const MAINTAINER = 'thefranke';
+
     const CACHE_TIMEOUT = 86400;
 
     public function collectData(): void

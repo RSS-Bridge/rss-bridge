@@ -5,8 +5,11 @@ declare(strict_types=1);
 class FoxNewsTaxonomyBridge extends FeedExpander
 {
     const MAINTAINER = 'Scott';
+
     const NAME = 'Fox News Taxonomy Filter';
+
     const URI = 'https://www.foxnews.com/';
+
     const DESCRIPTION = 'Filters the Fox News latest feed by specific taxonomies using include/exclude lists.';
 
     const PARAMETERS = [

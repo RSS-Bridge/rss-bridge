@@ -3,9 +3,13 @@
 class ArsTechnicaBridge extends FeedExpander
 {
     const MAINTAINER = 'phantop';
+
     const NAME = 'Ars Technica';
+
     const URI = 'https://arstechnica.com/';
+
     const DESCRIPTION = 'Returns the latest articles from Ars Technica';
+
     const PARAMETERS = [[
             'section' => [
                 'name' => 'Site section',

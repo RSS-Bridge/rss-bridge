@@ -14,9 +14,13 @@
 class InstructablesBridge extends BridgeAbstract
 {
     const NAME = 'Instructables';
+
     const URI = 'https://www.instructables.com';
+
     const DESCRIPTION = 'Returns general feeds and feeds by category';
+
     const MAINTAINER = 'logmanoriginal';
+
     const PARAMETERS = [
         'Category' => [
             'category' => [

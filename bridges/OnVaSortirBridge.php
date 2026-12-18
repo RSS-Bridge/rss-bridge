@@ -3,9 +3,13 @@
 class OnVaSortirBridge extends FeedExpander
 {
     const MAINTAINER = 'AntoineTurmel';
+
     const NAME = 'OnVaSortir';
+
     const URI = 'https://www.onvasortir.com';
+
     const DESCRIPTION = 'Returns the newest events from OnVaSortir (full text)';
+
     const PARAMETERS = [
             [
             'city' => [

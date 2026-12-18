@@ -5,9 +5,13 @@ declare(strict_types=1);
 class CybernewsBridge extends BridgeAbstract
 {
     const NAME = 'Cybernews';
+
     const URI = 'https://cybernews.com';
+
     const DESCRIPTION = 'Fetches the latest news from Cybernews';
+
     const MAINTAINER = 'tillcash';
+
     const CACHE_TIMEOUT = 3600; // 1 hour
     const MAX_ARTICLES = 5;
 

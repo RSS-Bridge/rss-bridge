@@ -3,9 +3,13 @@
 class IndiegogoBridge extends BridgeAbstract
 {
     const NAME = 'Indiegogo';
+
     const URI = 'https://www.indiegogo.com';
+
     const DESCRIPTION = 'Fetch projects by category';
+
     const MAINTAINER = 'bockiii';
+
     const PARAMETERS = [
         'global' => [
             'timing' => [

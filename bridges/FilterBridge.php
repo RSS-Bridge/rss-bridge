@@ -3,9 +3,12 @@
 class FilterBridge extends FeedExpander
 {
     const MAINTAINER = 'Frenzie, ORelio';
+
     const NAME = 'Filter';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Filters a feed of your choice';
+
     const URI = 'https://github.com/RSS-Bridge/rss-bridge';
 
     const PARAMETERS = [[

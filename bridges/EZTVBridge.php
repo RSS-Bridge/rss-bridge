@@ -8,8 +8,11 @@ declare(strict_types=1);
 class EZTVBridge extends BridgeAbstract
 {
     const MAINTAINER = 'alexAubin';
+
     const NAME = 'EZTV';
+
     const URI = 'https://eztvstatus.com';
+
     const DESCRIPTION = 'Search for torrents by IMDB id. You can find IMDB id in the url of a tv show.';
 
     const PARAMETERS = [

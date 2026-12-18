@@ -3,9 +3,13 @@
 class LinuxBlogBridge extends BridgeAbstract
 {
     const NAME = 'LinuxBlog.io';
+
     const URI = 'https://linuxblog.io';
+
     const DESCRIPTION = 'Retrieve recent articles';
+
     const MAINTAINER = 'tillcash';
+
     const CACHE_TIMEOUT = 60 * 60 * 6; // 6 hours
     const MAX_ARTICLES = 5;
 

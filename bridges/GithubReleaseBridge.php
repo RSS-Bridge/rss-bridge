@@ -5,9 +5,13 @@ declare(strict_types=1);
 class GitHubReleaseBridge extends BridgeAbstract
 {
     const NAME = 'GitHub Releases';
+
     const URI = 'https://github.com';
+
     const DESCRIPTION = 'Returns releases for a GitHub repository (excludes tag-only entries)';
+
     const MAINTAINER = 'kiliankoe';
+
     const CACHE_TIMEOUT = 3600;
 
     const CONFIGURATION = [

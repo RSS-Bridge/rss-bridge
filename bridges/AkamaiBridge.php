@@ -3,9 +3,13 @@
 class AkamaiBridge extends FeedExpander
 {
     const MAINTAINER = 'Mynacol';
+
     const NAME = 'Akamai Blog';
+
     const URI = 'https://www.akamai.com/blog';
+
     const DESCRIPTION = 'Akamai CDN Blog';
+
     const PARAMETERS = [[
         'limit' => [
             'name' => 'Limit',
@@ -17,6 +21,7 @@ class AkamaiBridge extends FeedExpander
     ]];
 
     const FEED_URI = 'https://feeds.feedburner.com/akamai/blog';
+
     const HEADERS = [
         'User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0',
         'Accept-Language: en',

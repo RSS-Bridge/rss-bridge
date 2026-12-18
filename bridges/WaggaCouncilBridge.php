@@ -3,10 +3,15 @@
 class WaggaCouncilBridge extends BridgeAbstract
 {
     const NAME = 'Wagga Wagga Council';
+
     const URI = 'https://news.wagga.nsw.gov.au/';
+
     const DESCRIPTION = 'Wagga Wagga Council updates';
+
     const MAINTAINER = 'Scrub000';
+
     const CACHE_TIMEOUT = 3600;
+
     const PARAMETERS = [
         [
             'section' => [

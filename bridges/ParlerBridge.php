@@ -3,9 +3,13 @@
 final class ParlerBridge extends BridgeAbstract
 {
     const NAME = 'Parler.com';
+
     const URI = 'https://parler.com';
+
     const DESCRIPTION = 'Fetches the latest posts from a parler user';
+
     const MAINTAINER = 'dvikan';
+
     const CACHE_TIMEOUT = 60 * 15; // 15m
     const PARAMETERS = [
         [

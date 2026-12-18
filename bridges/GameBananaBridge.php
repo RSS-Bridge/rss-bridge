@@ -3,9 +3,13 @@
 class GameBananaBridge extends BridgeAbstract
 {
     const NAME = 'GameBanana';
+
     const MAINTAINER = 'phantop';
+
     const URI = 'https://gamebanana.com/';
+
     const DESCRIPTION = 'Returns mods from GameBanana.';
+
     const PARAMETERS = [
         'Game' => [
             'gid' => [

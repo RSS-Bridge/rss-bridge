@@ -5,9 +5,13 @@ declare(strict_types=1);
 class AtmoOccitanieBridge extends BridgeAbstract
 {
     const NAME = 'Atmo Occitanie';
+
     const URI = 'https://www.atmo-occitanie.org/';
+
     const DESCRIPTION = 'Fetches the latest air polution of cities in Occitanie from Atmo';
+
     const MAINTAINER = 'floviolleau';
+
     const PARAMETERS = [[
         'city' => [
             'name' => 'Ville',
@@ -15,6 +19,7 @@ class AtmoOccitanieBridge extends BridgeAbstract
             'exampleValue'  => 'cahors',
         ],
     ]];
+
     const CACHE_TIMEOUT = 7200; // 2h
 
     public function collectData(): void

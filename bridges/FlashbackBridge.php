@@ -3,9 +3,13 @@
 class FlashbackBridge extends BridgeAbstract
 {
     const MAINTAINER = 'fatuus';
+
     const NAME = 'Flashback forum';
+
     const URI = 'https://www.flashback.org';
+
     const DESCRIPTION = 'Returns post from forum';
+
     const CACHE_TIMEOUT = 10800; // 3h
 
     const PARAMETERS = [

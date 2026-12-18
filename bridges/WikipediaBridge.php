@@ -6,8 +6,11 @@ define('WIKIPEDIA_SUBJECT_DYK', 1); // Did you know...
 class WikipediaBridge extends BridgeAbstract
 {
     const MAINTAINER = 'logmanoriginal';
+
     const NAME = 'Wikipedia bridge for many languages';
+
     const URI = 'https://www.wikipedia.org/';
+
     const DESCRIPTION = 'Returns articles for a language of your choice';
 
     const PARAMETERS = [ [

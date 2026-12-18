@@ -5,9 +5,13 @@ declare(strict_types=1);
 class PanneauPocketBridge extends BridgeAbstract
 {
     const NAME = 'Panneau Pocket';
+
     const URI = 'https://app.panneaupocket.com';
+
     const DESCRIPTION = 'Fetches the latest infos from Panneau Pocket';
+
     const MAINTAINER = 'floviolleau';
+
     const PARAMETERS = [
         [
             'city' => [
@@ -17,6 +21,7 @@ class PanneauPocketBridge extends BridgeAbstract
             ],
         ],
     ];
+
     const CACHE_TIMEOUT = 7200; // 2h
 
     private string $cityName = '';

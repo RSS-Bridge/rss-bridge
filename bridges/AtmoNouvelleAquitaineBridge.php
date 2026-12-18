@@ -5,9 +5,13 @@ declare(strict_types=1);
 class AtmoNouvelleAquitaineBridge extends BridgeAbstract
 {
     const NAME = 'Atmo Nouvelle Aquitaine';
+
     const URI = 'https://www.atmo-nouvelleaquitaine.org';
+
     const DESCRIPTION = 'Fetches the latest air polution of cities in Nouvelle Aquitaine from Atmo';
+
     const MAINTAINER = 'floviolleau';
+
     const PARAMETERS = [[
         'city' => [
             'name' => 'Ville',
@@ -15,6 +19,7 @@ class AtmoNouvelleAquitaineBridge extends BridgeAbstract
             'exampleValue' => 'bordeaux',
         ],
     ]];
+
     const CACHE_TIMEOUT = 7200; // 2h
 
     // Lists every commune of the region as { properties: { nom, code } , ... }.

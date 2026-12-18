@@ -5,8 +5,11 @@ declare(strict_types=1);
 final class PokemonNewsBridge extends BridgeAbstract
 {
     const NAME = 'Pokemon.com news';
+
     const URI = 'https://www.pokemon.com/us/pokemon-news';
+
     const DESCRIPTION = 'Fetches the latest news from pokemon.com';
+
     const MAINTAINER = 'dvikan';
 
     public function collectData(): void

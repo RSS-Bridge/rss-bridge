@@ -3,13 +3,16 @@
 class InternationalInstituteForStrategicStudiesBridge extends BridgeAbstract
 {
     const MAINTAINER = 'sqrtminusone';
+
     const NAME = 'International Institute For Strategic Studies';
+
     const URI = 'https://www.iiss.org';
 
     const CACHE_TIMEOUT = 3600; // 1 hour
     const DESCRIPTION = 'Returns the latest blog posts from the IISS';
 
     const TEMPLATE_ID = ['BlogArticlePage', 'BlogPage'];
+
     const COMPONENT_ID = '9b0c6919-c78b-4910-9be9-d73e6ee40e50';
 
     public function collectData(): void

@@ -3,8 +3,11 @@
 class IdenticaBridge extends BridgeAbstract
 {
     const MAINTAINER = 'mitsukarenai';
+
     const NAME = 'Identica';
+
     const URI = 'https://identi.ca/';
+
     const CACHE_TIMEOUT = 300; // 5min
     const DESCRIPTION = 'Returns user timelines';
 

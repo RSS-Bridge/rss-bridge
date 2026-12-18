@@ -10,9 +10,12 @@
 class CVEDetailsBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Aaron Fischer';
+
     const NAME = 'CVE Details';
+
     const CACHE_TIMEOUT = 60 * 60 * 6; // 6 hours
     const DESCRIPTION = 'Report new CVE vulnerabilities for a given vendor (and product)';
+
     const URI = 'https://www.cvedetails.com';
 
     const PARAMETERS = [[
@@ -33,7 +36,9 @@ class CVEDetailsBridge extends BridgeAbstract
     ]];
 
     private $html;
+
     private $vendor = '';
+
     private $product = '';
 
     public function collectData(): void

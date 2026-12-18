@@ -3,9 +3,13 @@
 class GogsBridge extends BridgeAbstract
 {
     const NAME = 'Gogs';
+
     const URI = 'https://gogs.io';
+
     const DESCRIPTION = 'Returns the latest issues, commits or releases';
+
     const MAINTAINER = 'logmanoriginal';
+
     const CACHE_TIMEOUT = 300; // 5 minutes
 
     const PARAMETERS = [

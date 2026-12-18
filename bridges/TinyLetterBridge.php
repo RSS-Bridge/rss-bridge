@@ -3,9 +3,13 @@
 class TinyLetterBridge extends BridgeAbstract
 {
     const NAME = 'Tiny Letter';
+
     const URI = 'https://tinyletter.com/';
+
     const DESCRIPTION = 'Tiny Letter is a mailing list service';
+
     const MAINTAINER = 'somini';
+
     const PARAMETERS = [
         [
             'username' => [

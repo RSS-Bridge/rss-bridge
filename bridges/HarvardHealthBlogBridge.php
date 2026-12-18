@@ -3,10 +3,15 @@
 class HarvardHealthBlogBridge extends BridgeAbstract
 {
     const NAME = 'Harvard Health Blog';
+
     const URI = 'https://www.health.harvard.edu/blog';
+
     const DESCRIPTION = 'Retrieve articles from health.harvard.edu';
+
     const MAINTAINER = 'tillcash';
+
     const MAX_ARTICLES = 10;
+
     const PARAMETERS = [
         [
             'image' => [

@@ -3,11 +3,15 @@
 class ComicsKingdomBridge extends BridgeAbstract
 {
     const MAINTAINER = 'TReKiE';
+
     // const MAINTAINER = 'stjohnjohnson';
     const NAME = 'Comics Kingdom Unofficial RSS';
+
     const URI = 'https://wp.comicskingdom.com/wp-json/wp/v2/ck_comic';
+
     const CACHE_TIMEOUT = 21600; // 6h
     const DESCRIPTION = 'Comics Kingdom Unofficial RSS';
+
     const PARAMETERS = [ [
         'comicname' => [
             'name' => 'Name of comic',

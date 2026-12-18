@@ -3,8 +3,11 @@
 class LeBonCoinBridge extends BridgeAbstract
 {
     const MAINTAINER = 'jacknumber';
+
     const NAME = 'LeBonCoin';
+
     const URI = 'https://www.leboncoin.fr/';
+
     const DESCRIPTION = 'Returns most recent results from LeBonCoin';
 
     const PARAMETERS = [

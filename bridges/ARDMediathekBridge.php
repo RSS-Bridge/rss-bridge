@@ -3,9 +3,13 @@
 class ARDMediathekBridge extends BridgeAbstract
 {
     const NAME = 'ARD-Mediathek';
+
     const URI = 'https://www.ardmediathek.de';
+
     const DESCRIPTION = 'Feed of any series in the ARD-Mediathek, specified by its path';
+
     const MAINTAINER = 'yue-dongchen';
+
     /*
      * Number of Items to be requested from ARDmediathek API
      * 12 has been observed on the wild
@@ -15,11 +19,13 @@ class ARDMediathekBridge extends BridgeAbstract
      * @const PAGESIZE number of requested items
      */
     const PAGESIZE = 29;
+
     /*
      * The URL Prefix of the (Webapp-)API
      * @const APIENDPOINT https-URL of the used endpoint
      */
     const APIENDPOINT = 'https://api.ardmediathek.de/page-gateway/widgets/ard/asset/';
+
     /*
      * The URL prefix of the video link
      * URLs from the webapp include a slug containing titles of show, episode, and tv station.
@@ -27,6 +33,7 @@ class ARDMediathekBridge extends BridgeAbstract
      * @const VIDEOLINKPREFIX https-URL prefix of video links
      */
     const VIDEOLINKPREFIX = 'https://www.ardmediathek.de/video/';
+
     /*
      * The requested width of the preview image
      * 432 has been observed on the wild
@@ -35,11 +42,13 @@ class ARDMediathekBridge extends BridgeAbstract
      * @const IMAGEWIDTH width in px of the preview image
      */
     const IMAGEWIDTH = 432;
+
     /*
      * Placeholder that will be replace by IMAGEWIDTH in the preview image URL
      * @const IMAGEWIDTHPLACEHOLDER
      */
     const IMAGEWIDTHPLACEHOLDER = '{width}';
+
     /**
      * Title of the current show
      * @var string

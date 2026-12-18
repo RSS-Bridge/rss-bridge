@@ -3,8 +3,11 @@
 class LeMondeInformatiqueBridge extends FeedExpander
 {
     const MAINTAINER = 'ORelio';
+
     const NAME = 'Le Monde Informatique';
+
     const URI = 'https://www.lemondeinformatique.fr/';
+
     const DESCRIPTION = 'Returns the newest articles.';
 
     public function collectData(): void

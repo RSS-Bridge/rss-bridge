@@ -3,8 +3,11 @@
 class RutubeBridge extends BridgeAbstract
 {
     const NAME = 'Rutube';
+
     const URI = 'https://rutube.ru';
+
     const MAINTAINER = 'em92';
+
     const DESCRIPTION = 'Выводит ленту видео';
 
     const PARAMETERS = [

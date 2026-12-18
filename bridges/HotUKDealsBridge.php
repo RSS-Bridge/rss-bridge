@@ -5,9 +5,13 @@ declare(strict_types=1);
 class HotUKDealsBridge extends PepperBridgeAbstract
 {
     const NAME = 'HotUKDeals';
+
     const URI = 'https://www.hotukdeals.com/';
+
     const DESCRIPTION = 'Return the HotUKDeals search result using keywords';
+
     const MAINTAINER = 'sysadminstory';
+
     const PARAMETERS = [
         'Search by keyword(s))' => [
             'q' => [

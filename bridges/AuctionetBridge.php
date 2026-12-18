@@ -3,9 +3,13 @@
 class AuctionetBridge extends BridgeAbstract
 {
     const NAME = 'Auctionet';
+
     const URI = 'https://www.auctionet.com';
+
     const DESCRIPTION = 'Fetches info about auction objects from Auctionet (an auction platform for many European auction houses)';
+
     const MAINTAINER = 'Qluxzz';
+
     const PARAMETERS = [[
         'category' => [
             'name' => 'Category',

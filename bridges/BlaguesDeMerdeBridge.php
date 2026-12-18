@@ -3,8 +3,11 @@
 class BlaguesDeMerdeBridge extends BridgeAbstract
 {
     const MAINTAINER = 'superbaillot.net, logmanoriginal';
+
     const NAME = 'Blagues De Merde';
+
     const URI = 'http://www.blaguesdemerde.fr/';
+
     const CACHE_TIMEOUT = 7200; // 2h
     const DESCRIPTION = 'Blagues De Merde';
 

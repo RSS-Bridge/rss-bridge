@@ -3,8 +3,11 @@
 class MixologyBridge extends BridgeAbstract
 {
     const MAINTAINER = 'swofl';
+
     const NAME = 'Mixology';
+
     const URI = 'https://mixology.eu';
+
     const CACHE_TIMEOUT = 6 * 60 * 60; // 6h
     const DESCRIPTION = 'Get latest blog posts from Mixology';
 

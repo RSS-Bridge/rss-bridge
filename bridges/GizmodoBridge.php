@@ -3,8 +3,11 @@
 class GizmodoBridge extends FeedExpander
 {
     const MAINTAINER = 'polopollo';
+
     const NAME = 'Gizmodo';
+
     const URI = 'https://gizmodo.com';
+
     const CACHE_TIMEOUT = 1800; // 30min
     const DESCRIPTION = 'Returns the newest posts from Gizmodo.';
 

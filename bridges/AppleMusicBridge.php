@@ -3,9 +3,13 @@
 class AppleMusicBridge extends BridgeAbstract
 {
     const NAME = 'Apple Music';
+
     const URI = 'https://www.apple.com';
+
     const DESCRIPTION = 'Fetches the latest releases from an artist';
+
     const MAINTAINER = 'bockiii';
+
     const PARAMETERS = [[
         'artist' => [
             'name' => 'Artist ID',
@@ -18,6 +22,7 @@ class AppleMusicBridge extends BridgeAbstract
             'required' => true,
         ],
     ]];
+
     const CACHE_TIMEOUT = 60 * 60 * 6; // 6 hours
 
     private $title;

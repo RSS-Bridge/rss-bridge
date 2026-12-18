@@ -3,8 +3,11 @@
 class EDDHPiRepsBridge extends BridgeAbstract
 {
     const NAME = 'EDDH.de PIREPs';
+
     const URI = 'https://eddh.de/info/pireps_08days.php';
+
     const DESCRIPTION = 'Erfahrungen und Tipps von Piloten für Piloten: Die Einträge der letzten 8 Tage';
+
     const MAINTAINER = 'hleskien';
     // const PARAMETERS = [];
     // const CACHE_TIMEOUT = 3600;

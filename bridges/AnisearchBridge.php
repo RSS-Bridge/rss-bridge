@@ -3,10 +3,14 @@
 class AnisearchBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Tone866';
+
     const NAME = 'Anisearch';
+
     const URI = 'https://www.anisearch.de';
+
     const CACHE_TIMEOUT = 1800; // 30min
     const DESCRIPTION = 'Feed for Anisearch';
+
     const PARAMETERS = [[
         'category' => [
             'name' => 'Dub',
