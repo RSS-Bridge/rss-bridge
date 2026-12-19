@@ -7,7 +7,7 @@
  */
 final class Configuration
 {
-    private const VERSION = '2025-08-05';
+    private const VERSION = '2026-12-19';
 
     private static array $config = [];
 
