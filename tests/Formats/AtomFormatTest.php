@@ -28,4 +28,21 @@ final class AtomFormatTest extends BaseFormatTestCase
         $expected = self::PATH_EXPECTED . $name . '.xml';
         $this->assertXmlStringEqualsXmlFile($expected, $data);
     }
+
+    #[RunInSeparateProcess]
+    public function testGeneratedTitleOfContentWithoutSpaces(): void
+    {
+        $sample = (object) [
+            'meta' => ['name' => 'Feed', 'uri' => 'https://example.com/'],
+            'items' => [
+                ['uri' => 'https://example.com/1', 'content' => '<p>' . str_repeat('漢字', 100) . '</p>'],
+                ['uri' => 'https://example.com/2', 'content' => str_repeat('a', 200)],
+            ],
+        ];
+        $feed = simplexml_load_string($this->formatData('Atom', $sample));
+
+        // 140 bytes is 46 whole characters, so the cut must not split a character
+        $this->assertSame(str_repeat('漢字', 23) . '...', (string) $feed->entry[0]->title);
+        $this->assertSame(str_repeat('a', 140) . '...', (string) $feed->entry[1]->title);
+    }
 }
