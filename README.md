@@ -535,7 +535,7 @@ The specific cache duration can be different between bridges.
 RSS-Bridge allows you to take full control over which bridges are displayed to the user.
 That way you can host your own RSS-Bridge service with your favorite collection of bridges!
 
-Current maintainers (as of 2024): @dvikan and @Mynacol #2519
+Current maintainers (as of 2026-12-19): @dvikan and @Mynacol #2519
 
 ## Reference
 
@@ -544,24 +544,24 @@ Current maintainers (as of 2024): @dvikan and @Mynacol #2519
 This is the feed item structure that bridges are expected to produce.
 
 ```php
-    $item = [
-        'uri' => 'https://example.com/blog/hello',
-        'title' => 'Hello world',
-        // Publication date in unix timestamp
-        'timestamp' => 1668706254,
-        'author' => 'Alice',
-        'content' => 'Here be item content',
-        'enclosures' => [
-            'https://example.com/foo.png',
-            'https://example.com/bar.png'
-        ],
-        'categories' => [
-            'news',
-            'tech',
-        ],
-        // Globally unique id
-        'uid' => 'e7147580c8747aad',
-    ]
+$item = [
+    'uri' => 'https://example.com/blog/hello',
+    'title' => 'Hello world',
+    // Publication date in unix timestamp
+    'timestamp' => 1668706254,
+    'author' => 'Alice',
+    'content' => 'Here be item content',
+    'enclosures' => [
+        'https://example.com/foo.png',
+        'https://example.com/bar.png'
+    ],
+    'categories' => [
+        'news',
+        'tech',
+    ],
+    // Globally unique id
+    'uid' => 'e7147580c8747aad',
+]
 ```
 
 ### Output formats
