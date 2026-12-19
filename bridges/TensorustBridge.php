@@ -67,6 +67,9 @@ class TensorustBridge extends BridgeAbstract
         return strtolower(ltrim(trim((string)$this->getInput('username')), '@'));
     }
 
+    /**
+     * @return array<string, string>
+     */
     private function jobSearch(): array
     {
         return [
