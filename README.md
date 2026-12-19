@@ -514,7 +514,7 @@ git remote add upstream git@github.com:rss-bridge/rss-bridge
 # Fetch master branch from upstream
 git fetch upstream master
 
-# Merge upstream/master into origin/master
+# Merge upstream/master into master
 git merge --ff-only upstream/master master
 ```
 
