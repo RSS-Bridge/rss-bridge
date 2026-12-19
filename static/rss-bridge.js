@@ -73,33 +73,64 @@ var rssbridge_feed_finder = (function() {
     // Display the found feeds
     function rss_bridge_feed_display_found_feed(obj) {
         const findfeedresults = document.getElementById('findfeedresults');
+        const content = document.createDocumentFragment();
 
-        let content = 'Found Feed(s) :';
+        content.appendChild(document.createTextNode('Found Feed(s) :'));
 
-        // Let's go throug every Feed found
+        // Let's go through every feed found
         for (const element of obj) {
-            content += `<div class="search-result">
-                        <div class="icon">
-                            <img src="${element.bridgeMeta.icon}" width="60" />
-                        </div>
-                        <div class="content">
-                        <h2><a href="${element.url}">${element.bridgeMeta.name}</a></h2>
-                        <p>
-                        <span class="description"><a href="${element.url}">${element.bridgeMeta.description}</a></span>
-                        </p>
-                        <div>
-                            <ul>`;
+            const searchResult = document.createElement('div');
+            searchResult.className = 'search-result';
 
-            // Now display every Feed parameter
-            for (const param in element.bridgeData) {
-                content += `<li>${element.bridgeData[param].name} : ${element.bridgeData[param].value}</li>`;
+            const iconContainer = document.createElement('div');
+            iconContainer.className = 'icon';
+            const icon = document.createElement('img');
+            icon.src = element.bridgeMeta.icon;
+            icon.width = 60;
+            iconContainer.appendChild(icon);
+            searchResult.appendChild(iconContainer);
+
+            const feedContent = document.createElement('div');
+            feedContent.className = 'content';
+
+            const heading = document.createElement('h2');
+            const feedLink = document.createElement('a');
+            feedLink.href = element.url;
+            feedLink.textContent = element.bridgeMeta.name;
+            heading.appendChild(feedLink);
+            feedContent.appendChild(heading);
+
+            const description = document.createElement('p');
+            const descriptionSpan = document.createElement('span');
+            descriptionSpan.className = 'description';
+            const descriptionLink = document.createElement('a');
+            descriptionLink.href = element.url;
+            descriptionLink.textContent = element.bridgeMeta.description;
+            descriptionSpan.appendChild(descriptionLink);
+            description.appendChild(descriptionSpan);
+            feedContent.appendChild(description);
+
+            const parameters = document.createElement('div');
+            const parameterList = document.createElement('ul');
+            for (const value of Object.values(element.bridgeData)) {
+                const parameter = document.createElement('li');
+                parameter.textContent = `${value.name} : ${value.value}`;
+                parameterList.appendChild(parameter);
             }
-            content += `</div>
-              </div>
-            </div>`;
+            parameters.appendChild(parameterList);
+            feedContent.appendChild(parameters);
+
+            searchResult.appendChild(feedContent);
+            content.appendChild(searchResult);
         }
-        content += '<p><div class="alert alert-info" role="alert">This feed may be only one of the possible feeds. You may find more feeds using one of the bridges with different parameters, for example.</div></p>';
-        findfeedresults.innerHTML = content;
+
+        const alert = document.createElement('div');
+        alert.className = 'alert alert-info';
+        alert.setAttribute('role', 'alert');
+        alert.textContent = 'This feed may be only one of the possible feeds. You may find more feeds using one of the bridges with different parameters, for example.';
+        content.appendChild(alert);
+
+        findfeedresults.replaceChildren(content);
     }
 
     // Display an error if no feed were found
