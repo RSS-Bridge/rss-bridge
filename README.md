@@ -489,12 +489,9 @@ http://127.0.0.1:9001/
 
 ### How to create a Pull Request (short version)
 
-The branch name can be anything, in this case it's `fix-362`.
+Fork this repo, then clone it onto your fs.
 
 ```shell
-git clone git@github.com:RSS-Bridge/rss-bridge.git
-cd rss-bridge/
-
 # From master branch, create a new branch fix-362 and switch into it
 git checkout -b fix-362
 
@@ -507,6 +504,20 @@ git diff --staged
 git commit -m'docs: add useful change'
 git push --set-upstream origin fix-362
 ```
+
+Regularly grab changes from upstream:
+
+```shell
+# Add remote
+git remote add upstream git@github.com:rss-bridge/rss-bridge
+
+# Fetch master branch from upstream
+git fetch upstream master
+
+# Merge upstream/master into origin/master
+git merge --ff-only upstream/master master
+```
+
 
 ## Explanation
 
