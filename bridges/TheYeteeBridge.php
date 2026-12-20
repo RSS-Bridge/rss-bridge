@@ -3,12 +3,15 @@
 class TheYeteeBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Monsieur Poutounours';
+
     const NAME = 'TheYetee';
+
     const URI = 'https://theyetee.com';
+
     const CACHE_TIMEOUT = 14400; // 4 h
     const DESCRIPTION = 'Fetch daily shirts from The Yetee';
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
 
@@ -28,7 +31,7 @@ class TheYeteeBridge extends BridgeAbstract
             $content = '<p>' . $title . ' by ' . $author . '</p>';
             $photos = $element->find('a.img');
             foreach ($photos as $photo) {
-                $content = $content . "<br /><img src='$photo->href' />";
+                $content .= "<br /><img src='{$photo->href}' />";
                 $item['enclosures'][] = $photo->src;
             }
             $item['content'] = $content;

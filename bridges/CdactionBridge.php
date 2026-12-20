@@ -3,10 +3,14 @@
 class CdactionBridge extends BridgeAbstract
 {
     const NAME = 'CD-ACTION';
+
     const URI = 'https://cdaction.pl';
+
     const DESCRIPTION = 'Fetches the latest posts from given category.';
+
     const MAINTAINER = 'tomaszkane';
-    const PARAMETERS = [ [
+
+    const PARAMETERS = [[
         'category' => [
             'name' => 'Kategoria',
             'type' => 'list',
@@ -28,12 +32,13 @@ class CdactionBridge extends BridgeAbstract
                 'Na luzie' => [
                     'Nadgodziny' => 'nadgodziny',
                     'Szpile' => 'szpile',
-                ]
-            ]
-        ]]
+                ],
+            ],
+        ]
+    ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI() . '/' . $this->getInput('category') . '/');
 

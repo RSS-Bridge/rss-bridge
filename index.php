@@ -1,11 +1,6 @@
 <?php
 
-if (version_compare(\PHP_VERSION, '7.4.0') === -1) {
-    http_response_code(500);
-    exit("RSS-Bridge requires minimum PHP version 7.4\n");
-}
-
-if (!extension_loaded('curl')) {
+if (! extension_loaded('curl')) {
     http_response_code(500);
     exit("RSS-Bridge requires curl (apt install php-curl)\n");
 }
@@ -17,10 +12,14 @@ $container = require __DIR__ . '/lib/dependencies.php';
 
 $logger = $container['logger'];
 
-set_exception_handler(function (\Throwable $e) use ($logger) {
-    $response = new Response(render(__DIR__ . '/templates/exception.html.php', ['e' => $e]), 500);
+set_exception_handler(function (\Throwable $e) use ($logger): void {
+    $response = new Response(render(__DIR__ . '/templates/exception.html.php', [
+        'e' => $e,
+    ]), 500);
     $response->send();
-    $logger->error('Uncaught Exception', ['e' => $e]);
+    $logger->error('Uncaught Exception', [
+        'e' => $e,
+    ]);
 });
 
 set_error_handler(function ($code, $message, $file, $line) use ($logger) {
@@ -44,7 +43,7 @@ set_error_handler(function ($code, $message, $file, $line) use ($logger) {
 });
 
 // There might be some fatal errors which are not caught by set_error_handler() or \Throwable.
-register_shutdown_function(function () use ($logger) {
+register_shutdown_function(function () use ($logger): void {
     $error = error_get_last();
     if ($error) {
         $message = sprintf(
@@ -60,7 +59,7 @@ register_shutdown_function(function () use ($logger) {
 
 date_default_timezone_set(Configuration::getConfig('system', 'timezone'));
 
-$argv = $argv ?? null;
+$argv ??= null;
 if ($argv) {
     parse_str(implode('&', array_slice($argv, 1)), $cliArgs);
     $request = Request::fromCli($cliArgs);

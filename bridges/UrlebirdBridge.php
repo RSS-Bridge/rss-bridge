@@ -3,10 +3,15 @@
 class UrlebirdBridge extends BridgeAbstract
 {
     const MAINTAINER = 'dotter-ak';
+
     const NAME = 'urlebird.com';
+
     const URI = 'https://urlebird.com/';
+
     const DESCRIPTION = 'Bridge for urlebird.com';
+
     const CACHE_TIMEOUT = 60 * 5;
+
     const PARAMETERS = [
         [
             'query' => [
@@ -14,14 +19,14 @@ class UrlebirdBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => true,
                 'exampleValue' => '@willsmith',
-                'title' => '@username or #hashtag'
-            ]
-        ]
+                'title' => '@username or #hashtag',
+            ],
+        ],
     ];
 
     private $title;
 
-    public function collectData()
+    public function collectData(): void
     {
         switch ($this->getInput('query')[0]) {
             case '@':
@@ -32,7 +37,6 @@ class UrlebirdBridge extends BridgeAbstract
                 break;
             default:
                 throwServerException('Please, enter valid username or hashtag!');
-                break;
         }
 
         $html = getSimpleHTMLDOM($url);
@@ -75,14 +79,13 @@ class UrlebirdBridge extends BridgeAbstract
         }
     }
 
-    private function encodePathSegments($url)
+    private function encodePathSegments($url): string
     {
         $path = parse_url($url, PHP_URL_PATH);
         $pathSegments = explode('/', $path);
-        $encodedPathSegments = array_map('urlencode', $pathSegments);
+        $encodedPathSegments = array_map(urlencode(...), $pathSegments);
         $encodedPath = implode('/', $encodedPathSegments);
-        $result = str_replace($path, $encodedPath, $url);
-        return $result;
+        return str_replace($path, $encodedPath, $url);
     }
 
     public function getName()
@@ -90,7 +93,7 @@ class UrlebirdBridge extends BridgeAbstract
         return $this->title ?: parent::getName();
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://urlebird.com/favicon.ico';
     }

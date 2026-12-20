@@ -3,32 +3,36 @@
 class FM4Bridge extends BridgeAbstract
 {
     const MAINTAINER = 'joni1993';
+
     const NAME = 'FM4';
+
     const URI = 'https://fm4.orf.at';
+
     const CACHE_TIMEOUT = 1800; // 30min
     const DESCRIPTION = 'Feed for FM4 articles by tags (authors)';
+
     const PARAMETERS = [
         [
             'tag' => [
                 'name' => 'Tag (author, category, ...)',
                 'title' => 'Tag to retrieve',
-                'exampleValue' => 'musik'
+                'exampleValue' => 'musik',
             ],
             'loadcontent' => [
                 'name' => 'Load Full Article Content',
                 'title' => 'Retrieve full content of articles (may take longer)',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'pages' => [
                 'name' => 'Pages',
                 'title' => 'Amount of pages to load',
                 'type' => 'number',
-                'defaultValue' => 1
-            ]
-        ]
+                'defaultValue' => 1,
+            ],
+        ],
     ];
 
-    private function getPageData($tag, $page)
+    private function getPageData($tag, int $page): array
     {
         if ($tag) {
             $uri = self::URI . '/tags/' . $tag;
@@ -59,7 +63,7 @@ class FM4Bridge extends BridgeAbstract
         return $page_items;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         for ($cur_page = 1; $cur_page <= $this->getInput('pages'); $cur_page++) {
             $this->items = array_merge($this->items, $this->getPageData($this->getInput('tag'), $cur_page));

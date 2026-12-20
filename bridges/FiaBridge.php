@@ -2,13 +2,17 @@
 
 class FiaBridge extends BridgeAbstract
 {
-    const NAME = 'Federation Internationale de l\'Automobile site feed';
+    const NAME = "Federation Internationale de l'Automobile site feed";
+
     const URI = 'https://fia.com';
+
     const DESCRIPTION = 'Get the latest F1 documents from the fia site';
+
     const PARAMETERS = [];
+
     const CACHE_TIMEOUT = 900;
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = 'https://www.fia.com/documents/championships/fia-formula-one-world-championship-14/';
         $html = getSimpleHTMLDOM($url);
@@ -26,9 +30,9 @@ class FiaBridge extends BridgeAbstract
             $item['uri'] = $url;
             $item['title'] = $title;
             $item['timestamp'] = (string) DateTime::createFromFormat('d.m.y H:i', $date)->getTimestamp();
-            ;
+
             $item['author'] = 'Fia';
-            $item['content'] = "Document on date $date: $title <br /><a href='$url'>$url</a>";
+            $item['content'] = "Document on date {$date}: {$title} <br /><a href='{$url}'>{$url}</a>";
             $item['categories'] = 'Document';
             $item['uid'] = $title . $date;
 

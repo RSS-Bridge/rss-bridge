@@ -3,9 +3,13 @@
 class GogsBridge extends BridgeAbstract
 {
     const NAME = 'Gogs';
+
     const URI = 'https://gogs.io';
+
     const DESCRIPTION = 'Returns the latest issues, commits or releases';
+
     const MAINTAINER = 'logmanoriginal';
+
     const CACHE_TIMEOUT = 300; // 5 minutes
 
     const PARAMETERS = [
@@ -62,7 +66,6 @@ class GogsBridge extends BridgeAbstract
      * Note: detectParamters doesn't make sense for this bridge because there is
      * no "single" host for this service. Anyone can host it.
      */
-
     public function getURI()
     {
         switch ($this->queriedContext) {
@@ -109,12 +112,12 @@ class GogsBridge extends BridgeAbstract
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://gogs.io/img/favicon.ico';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
 
@@ -138,7 +141,7 @@ class GogsBridge extends BridgeAbstract
         }
     }
 
-    protected function collectCommitsData($html)
+    protected function collectCommitsData($html): void
     {
         $commits = $html->find('#commits-table tbody tr')
             or throwServerException('Unable to find commits');
@@ -154,7 +157,7 @@ class GogsBridge extends BridgeAbstract
         }
     }
 
-    protected function collectIssuesData($html)
+    protected function collectIssuesData($html): void
     {
         $issues = $html->find('.issue.list li')
             or throwServerException('Unable to find issues');
@@ -182,7 +185,7 @@ class GogsBridge extends BridgeAbstract
         }
     }
 
-    protected function collectSingleIssueData($html)
+    protected function collectSingleIssueData($html): void
     {
         $comments = $html->find('.comments .comment')
             or throwServerException('Unable to find comments');
@@ -200,7 +203,7 @@ class GogsBridge extends BridgeAbstract
         $this->items = array_reverse($this->items);
     }
 
-    protected function collectReleasesData($html)
+    protected function collectReleasesData($html): void
     {
         $releases = $html->find('#release-list li')
             or throwServerException('Unable to find releases');

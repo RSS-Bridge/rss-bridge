@@ -3,9 +3,13 @@
 class NewOnNetflixBridge extends BridgeAbstract
 {
     const NAME = 'NewOnNetflix removals';
+
     const URI = 'https://www.newonnetflix.info';
+
     const DESCRIPTION = 'Upcoming removals from Netflix (NewOnNetflix already provides additions as RSS)';
+
     const MAINTAINER = 'jdesgats';
+
     const PARAMETERS = [[
         'country' => [
             'name' => 'Country',
@@ -17,11 +21,12 @@ class NewOnNetflixBridge extends BridgeAbstract
                 'United States' => 'usa',
             ],
             'defaultValue' => 'uk',
-        ]
+        ],
     ]];
+
     const CACHE_TIMEOUT = 3600 * 24;
 
-    public function collectData()
+    public function collectData(): void
     {
         $baseURI = 'https://' . $this->getInput('country') . '.newonnetflix.info';
         $html = getSimpleHTMLDOMCached($baseURI . '/lastchance', self::CACHE_TIMEOUT);
@@ -44,8 +49,8 @@ class NewOnNetflixBridge extends BridgeAbstract
             $summary = <<<EOD
 				<img src="{$img->lazy_src}" loading="lazy">
 				<div>{$title->title}</div>
-				<div><strong>Added on:</strong>$from</div>
-				<div><strong>Removed on:</strong>$to</div>
+				<div><strong>Added on:</strong>{$from}</div>
+				<div><strong>Removed on:</strong>{$to}</div>
 EOD;
 
             $item = [];

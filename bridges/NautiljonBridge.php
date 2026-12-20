@@ -3,8 +3,11 @@
 class NautiljonBridge extends BridgeAbstract
 {
     const NAME = 'Nautiljon';
+
     const URI = 'https://www.nautiljon.com';
+
     const DESCRIPTION = 'Actualités et Brèves de Nautiljon.';
+
     const MAINTAINER = 'papjul';
 
     const PARAMETERS = [
@@ -17,24 +20,23 @@ class NautiljonBridge extends BridgeAbstract
                     'Actualités' => 'actualite',
                     'Brèves' => 'breves',
                 ],
-            ]
-        ]
+            ],
+        ],
     ];
 
-    private function formatDate($fright)
+    private function formatDate($fright): int|false|null
     {
         preg_match('#^(.*)</a>(.*)<a(.*)$#', $fright, $matches);
         if ($matches) {
             $frenchFormat = trim($matches[2]);
-            $englishFormat = str_replace(['aujourd\'hui', 'hier', 'à', 'le', '-'], ['today', 'yesterday', '', '', ''], $frenchFormat);
+            $englishFormat = str_replace(["aujourd'hui", 'hier', 'à', 'le', '-'], ['today', 'yesterday', '', '', ''], $frenchFormat);
             $englishFormat = preg_replace('#([0-9]{2})/([0-9]{2})/([0-9]{4})#', '$2/$1/$3', $englishFormat);
             return strtotime($englishFormat);
-        } else {
-            return null;
         }
+        return null;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = sprintf('https://www.nautiljon.com/%s/', $this->getInput('type'));
         $dom = getSimpleHTMLDOM($url);

@@ -3,9 +3,13 @@
 class NintendoBridge extends XPathAbstract
 {
     const NAME = 'Nintendo Software Updates';
+
     const URI = 'https://www.nintendo.com/en-gb/Support/Welcome-to-Nintendo-Support-11593.html';
+
     const DESCRIPTION = self::NAME;
+
     const MAINTAINER = 'Niehztog';
+
     const PARAMETERS = [
         '' => [
             'category' => [
@@ -28,7 +32,7 @@ class NintendoBridge extends XPathAbstract
                     'Xenoblade Chronicles 2' => 'xc2',
                 ],
                 'defaultValue' => 'mk8d',
-                'title' => 'Select category'
+                'title' => 'Select category',
             ],
             'country' => [
                 'name' => 'Country',
@@ -46,12 +50,12 @@ class NintendoBridge extends XPathAbstract
                     'Schweiz' => 'ch/de',
                     'Suisse' => 'ch/fr',
                     'Svizzera' => 'ch/it',
-                    'UK & Ireland' => 'co.uk'
+                    'UK & Ireland' => 'co.uk',
                 ],
                 'defaultValue' => 'co.uk',
-                'title' => 'Select your country'
-            ]
-        ]
+                'title' => 'Select your country',
+            ],
+        ],
     ];
 
     const CACHE_TIMEOUT = 3600;
@@ -172,20 +176,27 @@ class NintendoBridge extends XPathAbstract
             'en' => 'Support/Nintendo-Switch/Game-Updates/How-to-Update-Xenoblade-Chronicles-2-1482905.html',
         ],
     ];
+
     const XPATH_EXPRESSION_ITEM = '//div[@class="col-xs-12 content"]/div[starts-with(@id,"v") and @class="collapse"]';
+
     const XPATH_EXPRESSION_ITEM_FIRMWARE = '//div[@id="latest" and @class="collapse" and @rel="1"]';
+
     const XPATH_EXPRESSION_ITEM_TITLE = '(.//h2[1] | .//strong[1])[1]/node()';
+
     const XPATH_EXPRESSION_ITEM_CONTENT = '.';
+
     const XPATH_EXPRESSION_ITEM_URI = '//link[@rel="canonical"]/@href';
 
-    //const XPATH_EXPRESSION_ITEM_AUTHOR = '';
+    // const XPATH_EXPRESSION_ITEM_AUTHOR = '';
     const XPATH_EXPRESSION_ITEM_TIMESTAMP_PART = 'substring-after(//a[@class="collapse_link collapsed" and @data-target="#{{id_here}}"]/text(), "{{label_here}}")';
+
     const XPATH_EXPRESSION_ITEM_TIMESTAMP = 'substring(' . self::XPATH_EXPRESSION_ITEM_TIMESTAMP_PART . ', 1, string-length('
         . self::XPATH_EXPRESSION_ITEM_TIMESTAMP_PART . ') - 1)';
 
-    //const XPATH_EXPRESSION_ITEM_ENCLOSURES = '';
-    //const XPATH_EXPRESSION_ITEM_CATEGORIES = '';
+    // const XPATH_EXPRESSION_ITEM_ENCLOSURES = '';
+    // const XPATH_EXPRESSION_ITEM_CATEGORIES = '';
     const SETTING_FIX_ENCODING = false;
+
     const SETTING_USE_RAW_ITEM_CONTENT = true;
 
     private const GAME_COUNTRY_DATE_SUBSTRING_PART = [
@@ -279,7 +290,7 @@ class NintendoBridge extends XPathAbstract
         'tlozss' => [
             'de' => 'eröffentlicht am ',
             'es' => 'isponible desde el ',
-            'it' => 'ubblicata l\'',
+            'it' => "ubblicata l'",
             'nl' => 'itgebracht op ',
             'pt' => 'ançada a ',
             'en' => 'eleased ',
@@ -421,21 +432,106 @@ class NintendoBridge extends XPathAbstract
     ];
 
     private const FOREIGN_MONTH_NAMES = [
-        'nl' => ['01' => 'januari', '02' => 'februari', '03' => 'maart', '04' => 'april', '05' => 'mei', '06' => 'juni', '07' => 'juli', '08' => 'augustus',
-            '09' => 'september', '10' => 'oktober', '11' => 'november', '12' => 'december'],
-        'fr' => ['01' => 'janvier', '02' => 'février', '03' => 'mars', '04' => 'avril', '05' => 'mai', '06' => 'juin', '07' => 'juillet', '08' => 'août',
-            '09' => 'septembre', '10' => 'octobre', '11' => 'novembre', '12' => 'décembre'],
-        'de' => ['01' => 'Januar', '02' => 'Februar', '03' => 'März', '04' => 'April', '05' => 'Mai', '06' => 'Juni', '07' => 'Juli', '08' => 'August',
-            '09' => 'September', '10' => 'Oktober', '11' => 'November', '12' => 'Dezember'],
-        'es' => ['01' => 'enero', '02' => 'febrero', '03' => 'marzo', '04' => 'abril', '05' => 'mayo', '06' => 'junio', '07' => 'julio', '08' => 'agosto',
-            '09' => 'septiembre', '10' => 'octubre', '11' => 'noviembre', '12' => 'diciembre'],
-        'it' => ['01' => 'gennaio', '02' => 'febbraio', '03' => 'marzo', '04' => 'aprile', '05' => 'maggio', '06' => 'giugno', '07' => 'luglio', '08' => 'agosto',
-            '09' => 'settembre', '10' => 'ottobre', '11' => 'novembre', '12' => 'dicembre'],
-        'pt' => ['01' => 'janeiro', '02' => 'fevereiro', '03' => 'março', '04' => 'abril', '05' => 'maio', '06' => 'junho', '07' => 'julho', '08' => 'agosto',
-            '09' => 'setembro', '10' => 'outubro', '11' => 'novembro', '12' => 'dezembro'],
-        'en' => ['01' => 'January', '02' => 'February', '03' => 'March', '04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August',
-            '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December'],
+        'nl' => [
+            '01' => 'januari',
+            '02' => 'februari',
+            '03' => 'maart',
+            '04' => 'april',
+            '05' => 'mei',
+            '06' => 'juni',
+            '07' => 'juli',
+            '08' => 'augustus',
+            '09' => 'september',
+            '10' => 'oktober',
+            '11' => 'november',
+            '12' => 'december'
+        ],
+        'fr' => [
+            '01' => 'janvier',
+            '02' => 'février',
+            '03' => 'mars',
+            '04' => 'avril',
+            '05' => 'mai',
+            '06' => 'juin',
+            '07' => 'juillet',
+            '08' => 'août',
+            '09' => 'septembre',
+            '10' => 'octobre',
+            '11' => 'novembre',
+            '12' => 'décembre'
+        ],
+        'de' => [
+            '01' => 'Januar',
+            '02' => 'Februar',
+            '03' => 'März',
+            '04' => 'April',
+            '05' => 'Mai',
+            '06' => 'Juni',
+            '07' => 'Juli',
+            '08' => 'August',
+            '09' => 'September',
+            '10' => 'Oktober',
+            '11' => 'November',
+            '12' => 'Dezember'
+        ],
+        'es' => [
+            '01' => 'enero',
+            '02' => 'febrero',
+            '03' => 'marzo',
+            '04' => 'abril',
+            '05' => 'mayo',
+            '06' => 'junio',
+            '07' => 'julio',
+            '08' => 'agosto',
+            '09' => 'septiembre',
+            '10' => 'octubre',
+            '11' => 'noviembre',
+            '12' => 'diciembre'
+        ],
+        'it' => [
+            '01' => 'gennaio',
+            '02' => 'febbraio',
+            '03' => 'marzo',
+            '04' => 'aprile',
+            '05' => 'maggio',
+            '06' => 'giugno',
+            '07' => 'luglio',
+            '08' => 'agosto',
+            '09' => 'settembre',
+            '10' => 'ottobre',
+            '11' => 'novembre',
+            '12' => 'dicembre'
+        ],
+        'pt' => [
+            '01' => 'janeiro',
+            '02' => 'fevereiro',
+            '03' => 'março',
+            '04' => 'abril',
+            '05' => 'maio',
+            '06' => 'junho',
+            '07' => 'julho',
+            '08' => 'agosto',
+            '09' => 'setembro',
+            '10' => 'outubro',
+            '11' => 'novembro',
+            '12' => 'dezembro'
+        ],
+        'en' => [
+            '01' => 'January',
+            '02' => 'February',
+            '03' => 'March',
+            '04' => 'April',
+            '05' => 'May',
+            '06' => 'June',
+            '07' => 'July',
+            '08' => 'August',
+            '09' => 'September',
+            '10' => 'October',
+            '11' => 'November',
+            '12' => 'December'
+        ],
     ];
+
     private const COUNTRY_LOCALE = [
         'be/nl' => 'nl-be',
         'be/fr' => 'fr-be',
@@ -454,13 +550,16 @@ class NintendoBridge extends XPathAbstract
 
     // Locale to use instead where a page is missing from just one locale of its language
     private const LOCALE_FALLBACK = [
-        'tlozss' => ['de-ch' => 'de-de'],
+        'tlozss' => [
+            'de-ch' => 'de-de',
+        ],
     ];
 
     private string $lastId = '';
-    private ?string $currentCategory = '';
 
-    private function getCurrentCategory()
+    private string $currentCategory = '';
+
+    private function getCurrentCategory(): string
     {
         if (empty($this->currentCategory)) {
             $category = $this->getInput('category');
@@ -469,41 +568,40 @@ class NintendoBridge extends XPathAbstract
         return $this->currentCategory;
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.nintendo.com/eu/media/images/01_website_elements/icons/favicon.ico';
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $category = $this->getInput('category');
-        if ('all' === $category) {
+        if ($category === 'all') {
             return self::URI;
-        } else {
-            return $this->getSourceUrl();
         }
+        return $this->getSourceUrl();
     }
 
-    protected function provideFeedTitle(\DOMXPath $xpath)
+    protected function provideFeedTitle(\DOMXPath $xpath): string
     {
         $category = $this->getInput('category');
-        $categoryName = array_search($category, self::PARAMETERS['']['category']['values']);
-        return 'all' === $category ? self::NAME : $categoryName . ' Software-Updates';
+        $categoryName = array_search($category, self::PARAMETERS['']['category']['values'], true);
+        return $category === 'all' ? self::NAME : $categoryName . ' Software-Updates';
     }
 
-    protected function getSourceUrl()
+    protected function getSourceUrl(): string
     {
         $category = $this->getCurrentCategory();
         return 'https://www.nintendo.com/' . $this->getLocale() . '/' . self::FEED_SOURCE_URL[$category][$this->getLanguage()];
     }
 
-    protected function getExpressionItem()
+    protected function getExpressionItem(): string
     {
         $category = $this->getCurrentCategory();
-        return 'sf' === $category ? self::XPATH_EXPRESSION_ITEM_FIRMWARE : self::XPATH_EXPRESSION_ITEM;
+        return $category === 'sf' ? self::XPATH_EXPRESSION_ITEM_FIRMWARE : self::XPATH_EXPRESSION_ITEM;
     }
 
-    protected function getExpressionItemTimestamp()
+    protected function getExpressionItemTimestamp(): ?string
     {
         if (empty($this->lastId)) {
             return null;
@@ -512,25 +610,25 @@ class NintendoBridge extends XPathAbstract
         $language = $this->getLanguage();
         return str_replace(
             ['{{id_here}}', '{{label_here}}'],
-            [$this->lastId, static::GAME_COUNTRY_DATE_SUBSTRING_PART[$category][$language]],
+            [$this->lastId, self::GAME_COUNTRY_DATE_SUBSTRING_PART[$category][$language]],
             static::XPATH_EXPRESSION_ITEM_TIMESTAMP
         );
     }
 
-    protected function getExpressionItemCategories()
+    protected function getExpressionItemCategories(): string
     {
         $category = $this->getCurrentCategory();
-        $categoryName = array_search($category, self::PARAMETERS['']['category']['values']);
+        $categoryName = array_search($category, self::PARAMETERS['']['category']['values'], true);
         return 'string("' . $categoryName . '")';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $category = $this->getCurrentCategory();
-        if ('all' === $category) {
+        if ($category === 'all') {
             $allItems = [];
             foreach (self::PARAMETERS['']['category']['values'] as $catKey) {
-                if ('all' === $catKey) {
+                if ($catKey === 'all') {
                     continue;
                 }
                 $this->currentCategory = $catKey;
@@ -549,9 +647,9 @@ class NintendoBridge extends XPathAbstract
     {
         // Strip release date, e.g. "Ver. 1.2.1 (Released 16 April 2026)" or "Versão 3.0.3 [Lançada no dia 07/02/24]"
         $value = preg_replace('~ [(\[].*~s', '', $value);
-        if ('all' === $this->getInput('category')) {
+        if ($this->getInput('category') === 'all') {
             $category = $this->getCurrentCategory();
-            $categoryName = array_search($category, self::PARAMETERS['']['category']['values']);
+            $categoryName = array_search($category, self::PARAMETERS['']['category']['values'], true);
             return $categoryName . ' ' . $value;
         }
         return $value;
@@ -560,40 +658,40 @@ class NintendoBridge extends XPathAbstract
     protected function formatItemContent($value)
     {
         $result = preg_match('~<div class="collapse" id="([a-z0-9]+)" rel="1">(.*)</div>~', $value, $matches);
-        if (1 === $result) {
+        if ($result === 1) {
             $this->lastId = $matches[1];
             return trim($matches[2]);
         }
         return $value;
     }
 
-    protected function formatItemTimestamp($value)
+    protected function formatItemTimestamp($value): int
     {
         $category = $this->getCurrentCategory();
         $language = $this->getLanguage();
 
         $aMonthNames = self::FOREIGN_MONTH_NAMES[$language] ?? null;
-        if (null !== $aMonthNames) {
-            $value = str_replace(array_values($aMonthNames), array_keys($aMonthNames), $value);
+        if ($aMonthNames !== null) {
+            $value = str_replace(array_values($aMonthNames), array_map(strval(...), array_keys($aMonthNames)), $value);
         }
         $value = str_replace('­', '-', $value);
         $value = str_replace('--', '-', $value);
 
         $date = \DateTime::createFromFormat(self::GAME_COUNTRY_DATE_FORMAT[$category][$language], $value);
-        if ((false === $date || (int) $date->format('Y') < 1000) && preg_match('~(\d{1,2})\D+(\d{1,2})\D+(\d{2,4})~', $value, $matches)) {
+        if (($date === false || (int) $date->format('Y') < 1000) && preg_match('~(\d{1,2})\D+(\d{1,2})\D+(\d{2,4})~', $value, $matches)) {
             $year = (int) $matches[3];
             $year += $year < 100 ? 2000 : 0;
             if (checkdate((int) $matches[2], (int) $matches[1], $year)) {
                 $date = (new \DateTime())->setDate($year, (int) $matches[2], (int) $matches[1]);
             }
         }
-        if (false === $date) {
+        if ($date === false) {
             $date = new \DateTime('now');
         }
         return $date->getTimestamp();
     }
 
-    protected function generateItemId(array $item)
+    protected function generateItemId(array $item): string
     {
         return $this->getCurrentCategory() . '-' . $this->lastId;
     }

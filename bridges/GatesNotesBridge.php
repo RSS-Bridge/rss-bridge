@@ -3,18 +3,22 @@
 class GatesNotesBridge extends BridgeAbstract
 {
     const MAINTAINER = 'corenting';
+
     const NAME = 'Gates Notes';
+
     const URI = 'https://www.gatesnotes.com';
+
     const DESCRIPTION = 'Returns the newest articles.';
+
     const CACHE_TIMEOUT = 21600; // 6h
 
-    public function collectData()
+    public function collectData(): void
     {
         $params = [
             'validYearsString' => 'all',
             'setNumber' => '0',
             'sortByVideo' => 'all',
-            'sortByTopic' => 'all'
+            'sortByTopic' => 'all',
         ];
         $api_endpoint = '/api/TGNWebAPI/Get_Filtered_Article_Set?';
         $apiUrl = self::URI . $api_endpoint . http_build_query($params);
@@ -23,7 +27,7 @@ class GatesNotesBridge extends BridgeAbstract
         $cleanedContent = trim($rawContent, '"');
         $cleanedContent = str_replace([
             '<string xmlns="http://schemas.microsoft.com/2003/10/Serialization/">',
-            '</string>'
+            '</string>',
         ], '', $cleanedContent);
         $cleanedContent = str_replace('\r\n', "\n", $cleanedContent);
         $cleanedContent = stripslashes($cleanedContent);
@@ -47,7 +51,7 @@ class GatesNotesBridge extends BridgeAbstract
         }
     }
 
-    protected function getItemContent($articleUri)
+    protected function getItemContent($articleUri): string
     {
         // We need to change the headers as the normal desktop website
         // use canvas-based image carousels for some pictures
@@ -55,12 +59,6 @@ class GatesNotesBridge extends BridgeAbstract
             'User-Agent: Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
         ];
         $article_html = getSimpleHTMLDOMCached($articleUri, 86400, $headers);
-
-        $content = '';
-        if (!$article_html) {
-            $content .= '<p><em>Could not request ' . $this->getName() . ': ' . $articleUri . '</em></p>';
-            return $content;
-        }
         $article_html = defaultLinkTo($article_html, $this->getURI());
 
         $top_description = '<p>' . $article_html->find('div.article_top_description', 0)->innertext . '</p>';
@@ -103,8 +101,6 @@ class GatesNotesBridge extends BridgeAbstract
         }
         $article_body = sanitize($article_body->innertext);
 
-        $content = $top_description . ($hero_image ?? '') . $article_body;
-
-        return $content;
+        return $top_description . ($hero_image ?? '') . $article_body;
     }
 }

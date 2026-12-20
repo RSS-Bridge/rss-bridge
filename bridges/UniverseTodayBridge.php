@@ -3,8 +3,11 @@
 class UniverseTodayBridge extends FeedExpander
 {
     const MAINTAINER = 'sqrtminusone';
+
     const NAME = 'Universe Today';
+
     const URI = 'https://www.universetoday.com/';
+
     const DESCRIPTION = 'Returns the latest articles from Universe Today.';
 
     const PARAMETERS = [
@@ -15,17 +18,17 @@ class UniverseTodayBridge extends FeedExpander
                 'type' => 'number',
                 'defaultValue' => 10,
                 'exampleValue' => 10,
-                'title' => 'Maximum number of returned feed items. Default 10'
+                'title' => 'Maximum number of returned feed items. Default 10',
             ],
         ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
-        $this->collectExpandableDatas(self::URI . 'rss.xml', (int)$this->getInput('limit'));
+        $this->collectExpandableDatas(self::URI . 'rss.xml', (int) $this->getInput('limit'));
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $dom = getSimpleHTMLDOMCached($item['uri'], 7 * 24 * 60 * 60);
         $article_main = $dom->find('main > article', 0);

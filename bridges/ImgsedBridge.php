@@ -3,9 +3,13 @@
 class ImgsedBridge extends BridgeAbstract
 {
     const MAINTAINER = 'sysadminstory';
+
     const NAME = 'Imgsed';
+
     const URI = 'https://imgsed.com/';
+
     const INSTAGRAMURI = 'https://www.instagram.com/';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Returns Imgsed (Instagram viewer) content by user';
 
@@ -34,16 +38,41 @@ class ImgsedBridge extends BridgeAbstract
                 'type' => 'checkbox',
                 'title' => 'Show tagged post for this Instagram user',
             ],
-        ]
-    ];
-    const TEST_DETECT_PARAMETERS = [
-        'https://www.instagram.com/instagram/' => ['context' => 'Username', 'u' => 'instagram', 'post' => 'on', 'story' => 'on', 'tagged' => 'on'],
-        'https://instagram.com/instagram/' => ['context' => 'Username', 'u' => 'instagram', 'post' => 'on', 'story' => 'on', 'tagged' => 'on'],
-        'https://imgsed.com/instagram/' => ['context' => 'Username', 'u' => 'instagram', 'post' => 'on', 'story' => 'on', 'tagged' => 'on'],
-        'https://www.imgsed.com/instagram/' => ['context' => 'Username', 'u' => 'instagram', 'post' => 'on', 'story' => 'on', 'tagged' => 'on'],
+        ],
     ];
 
-    public function collectData()
+    const TEST_DETECT_PARAMETERS = [
+        'https://www.instagram.com/instagram/' => [
+            'context' => 'Username',
+            'u' => 'instagram',
+            'post' => 'on',
+            'story' => 'on',
+            'tagged' => 'on',
+        ],
+        'https://instagram.com/instagram/' => [
+            'context' => 'Username',
+            'u' => 'instagram',
+            'post' => 'on',
+            'story' => 'on',
+            'tagged' => 'on',
+        ],
+        'https://imgsed.com/instagram/' => [
+            'context' => 'Username',
+            'u' => 'instagram',
+            'post' => 'on',
+            'story' => 'on',
+            'tagged' => 'on',
+        ],
+        'https://www.imgsed.com/instagram/' => [
+            'context' => 'Username',
+            'u' => 'instagram',
+            'post' => 'on',
+            'story' => 'on',
+            'tagged' => 'on',
+        ],
+    ];
+
+    public function collectData(): void
     {
         $username = $this->getInput('u');
         try {
@@ -58,12 +87,12 @@ class ImgsedBridge extends BridgeAbstract
             if ($this->getInput('tagged')) {
                 $this->collectTaggeds();
             }
-        } catch (HttpException $e) {
+        } catch (HttpException) {
             throwClientException(sprintf('Unable to find user `%s`', $username));
         }
     }
 
-    private function collectPosts()
+    private function collectPosts(): void
     {
         $username = $this->getInput('u');
         $html = getSimpleHTMLDOMCached(self::URI . $username . '/');
@@ -108,12 +137,12 @@ class ImgsedBridge extends BridgeAbstract
 <p><a href="{$download}">Download</a></p>
 <p><a href="{$instagramURL}">Display on Instagram</a></p>
 HTML,
-                'uid' => $uid
+                'uid' => $uid,
             ];
         }
     }
 
-    private function collectStories()
+    private function collectStories(): void
     {
         try {
             $username = $this->getInput('u');
@@ -140,15 +169,15 @@ HTML,
     </a>
     <p><a href="{$download}">Download</a></p>
     HTML,
-                    'uid' => $uid
+                    'uid' => $uid,
                 ];
             }
-        } catch (Exception $e) {
+        } catch (Exception) {
             // If it fails, it's because there are no stories, so don't do anything
         }
     }
 
-    private function collectTaggeds()
+    private function collectTaggeds(): void
     {
         $username = $this->getInput('u');
         try {
@@ -175,7 +204,6 @@ HTML,
                 $isMoreContent = (bool) $post->find('svg', 0);
                 $moreContentNote = $isMoreContent ? '<p><i>(multiple images and/or videos)</i></p>' : '';
 
-
                 $this->items[] = [
                     'uri'        => $url,
                     'author'     => $author,
@@ -194,15 +222,15 @@ HTML,
 <p><a href="{$download}">Download</a></p>
 <p><a href="{$instagramURL}">Display on Instagram</a></p>
 HTML,
-                    'uid' => $uid
+                    'uid' => $uid,
                 ];
             }
-        } catch (Exception $e) {
+        } catch (Exception) {
             // If it fails, it's because the account was not tagged
         }
     }
 
-    private function parseDate($content)
+    private function parseDate($content): string
     {
         // Parse date, and transform the date into a timetamp, even in a case of a relative date
         $date = date_create();
@@ -226,17 +254,18 @@ HTML,
 
     public function getURI()
     {
-        if (!is_null($this->getInput('u'))) {
+        if ($this->getInput('u') !== null) {
             return urljoin(self::URI, '/' . $this->getInput('u') . '/');
         }
 
         return parent::getURI();
     }
 
-    private function convertURLToInstagram($url)
+    private function convertURLToInstagram($url): string
     {
         return str_replace(self::URI, self::INSTAGRAMURI, $url);
     }
+
     private function descriptionToTitle($description)
     {
         return strlen($description) > 60 ? mb_substr($description, 0, 57) . '...' : $description;
@@ -244,7 +273,7 @@ HTML,
 
     public function getName()
     {
-        if (!is_null($this->getInput('u'))) {
+        if ($this->getInput('u') !== null) {
             $types = [];
             if ($this->getInput('post')) {
                 $types[] = 'Posts';
@@ -257,10 +286,10 @@ HTML,
             }
 
             // If no content type is selected, this bridge does nothing, so we return an error
-            if (count($types) == 0) {
+            if (count($types) === 0) {
                 throwClientException('You must select at least one of the content type : Post, Stories or Tags !');
             }
-            $typesText = $types[0] ?? '';
+            $typesText = $types[0];
 
             if (count($types) > 1) {
                 for ($i = 1; $i < count($types) - 1; $i++) {
@@ -274,7 +303,7 @@ HTML,
         return parent::getName();
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $params = [
             'post' => 'on',
@@ -286,17 +315,16 @@ HTML,
             $params['context'] = 'Username';
             // Extract detected domain using the regex
             $domain = $matches[8] ?? $matches[4];
-            if ($domain == 'imgsed.com') {
+            if ($domain === 'imgsed.com') {
                 $params['u'] = $matches[10];
                 return $params;
-            } elseif ($domain == 'instagram.com') {
+            }
+            if ($domain === 'instagram.com') {
                 $params['u'] = $matches[5];
                 return $params;
-            } else {
-                return null;
             }
-        } else {
             return null;
         }
+        return null;
     }
 }

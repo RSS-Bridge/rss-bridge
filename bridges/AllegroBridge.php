@@ -3,13 +3,17 @@
 class AllegroBridge extends BridgeAbstract
 {
     const NAME = 'Allegro';
+
     const URI = 'https://www.allegro.pl';
+
     const DESCRIPTION = 'Returns the search results from the Allegro.pl shopping and bidding portal';
+
     const MAINTAINER = 'wrobelda';
+
     const PARAMETERS = [[
         'url' => [
             'name' => 'Search URL',
-            'title' => 'Copy the URL from your browser\'s address bar after searching for your items and paste it here',
+            'title' => "Copy the URL from your browser's address bar after searching for your items and paste it here",
             'exampleValue' => 'https://allegro.pl/kategoria/swieze-warzywa-cebula-318660',
             'required' => true,
         ],
@@ -21,23 +25,23 @@ class AllegroBridge extends BridgeAbstract
         'includeSponsoredOffers' => [
             'type' => 'checkbox',
             'name' => 'Include Sponsored Offers',
-            'defaultValue' => 'checked'
+            'defaultValue' => 'checked',
         ],
         'includePromotedOffers' => [
             'type' => 'checkbox',
             'name' => 'Include Promoted Offers',
-            'defaultValue' => 'checked'
-        ]
+            'defaultValue' => 'checked',
+        ],
     ]];
 
     public function getName()
     {
         $url = $this->getInput('url');
-        if (!$url) {
+        if (! $url) {
             return parent::getName();
         }
         $parsedUrl = parse_url($url, PHP_URL_QUERY);
-        if (!$parsedUrl) {
+        if (! $parsedUrl) {
             return parent::getName();
         }
         parse_str($parsedUrl, $fields);
@@ -57,7 +61,7 @@ class AllegroBridge extends BridgeAbstract
     public function getURI()
     {
         $url = $this->getInput('url');
-        if (!$url) {
+        if (! $url) {
             return parent::getURI();
         }
 
@@ -71,9 +75,11 @@ class AllegroBridge extends BridgeAbstract
         return $url;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
-        $html = getContents($this->getURI(), [], [CURLOPT_COOKIE => $this->getInput('cookie')]);
+        $html = getContents($this->getURI(), [], [
+            CURLOPT_COOKIE => $this->getInput('cookie'),
+        ]);
 
         $storeData = null;
         if (preg_match('/<script[^>]*>\s*(\{\s*?"__listing_StoreState".*\})\s*<\/script>/i', $html, $match)) {
@@ -82,13 +88,13 @@ class AllegroBridge extends BridgeAbstract
         }
 
         foreach ($storeData['items']['elements'] as $elements) {
-            if (!array_key_exists('offerId', $elements)) {
+            if (! array_key_exists('offerId', $elements)) {
                 continue;
             }
-            if (!$this->getInput('includeSponsoredOffers') && $elements['isSponsored']) {
+            if (! $this->getInput('includeSponsoredOffers') && $elements['isSponsored']) {
                 continue;
             }
-            if (!$this->getInput('includePromotedOffers') && $elements['promoted']) {
+            if (! $this->getInput('includePromotedOffers') && $elements['promoted']) {
                 continue;
             }
 
@@ -125,4 +131,3 @@ class AllegroBridge extends BridgeAbstract
         }
     }
 }
-

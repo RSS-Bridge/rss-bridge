@@ -7,8 +7,11 @@ declare(strict_types=1);
 class ModrinthBridge extends BridgeAbstract
 {
     const NAME = 'Modrinth';
+
     const URI = 'https://modrinth.com/';
+
     const DESCRIPTION = 'For new versions of mods, resource packs, etc.';
+
     const MAINTAINER = 'xnand';
 
     const PARAMETERS = [[
@@ -16,7 +19,7 @@ class ModrinthBridge extends BridgeAbstract
             'name' => 'Name',
             'required' => true,
             'title' => 'The project name as seen in the URL bar',
-            'exampleValue' => 'sodium'
+            'exampleValue' => 'sodium',
         ],
         'category' => [
             'name' => 'Category',
@@ -27,19 +30,19 @@ class ModrinthBridge extends BridgeAbstract
                 'Data Pack' => 'datapack',
                 'Shader' => 'shader',
                 'Modpack' => 'modpack',
-                'Plugin' => 'plugin'
+                'Plugin' => 'plugin',
             ],
-            'defaultValue' => 'mod'
+            'defaultValue' => 'mod',
         ],
         'loaders' => [
             'name' => 'Loaders',
             'title' => 'List of mod loaders, separated by commas',
-            'exampleValue' => 'neoforge, fabric'
+            'exampleValue' => 'neoforge, fabric',
         ],
         'game_versions' => [
             'name' => 'Game versions',
             'title' => 'List of game versions, separated by commas',
-            'exampleValue' => '1.19.1, 1.19.2'
+            'exampleValue' => '1.19.1, 1.19.2',
         ],
         'featured' => [
             'name' => 'Featured',
@@ -47,23 +50,22 @@ class ModrinthBridge extends BridgeAbstract
             'values' => [
                 'Unset' => '',
                 'True' => 'true',
-                'False' => 'false'
+                'False' => 'false',
             ],
             'title' => "Whether to filter for featured or non-featured\nUnset means no filter",
-            'defaultValue', ''
-        ]
+            'defaultValue',
+            '',
+        ],
     ]];
-
 
     public function getURI()
     {
         $name = $this->getInput('name');
         $category = $this->getInput('category');
-        $uri = self::URI . $category . '/' . $name . '/versions';
         if (empty($name)) {
-            $uri = parent::getURI();
+            return parent::getURI();
         }
-        return $uri;
+        return self::URI . $category . '/' . $name . '/versions';
     }
 
     public function getName()
@@ -75,7 +77,7 @@ class ModrinthBridge extends BridgeAbstract
         return $name;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $apiUrl = 'https://api.modrinth.com/v2/project';
         $projectName = $this->getInput('name');
@@ -84,7 +86,7 @@ class ModrinthBridge extends BridgeAbstract
         $queryTable = [
             'loaders' => $this->parseInputList($this->getInput('loaders')),
             'game_versions' => $this->parseInputList($this->getInput('game_versions')),
-            'featured' => ($this->getInput('featured')) ? : null
+            'featured' => ($this->getInput('featured')) ?: null,
         ];
 
         $query = http_build_query($queryTable);
@@ -95,7 +97,7 @@ class ModrinthBridge extends BridgeAbstract
         // They expect a descriptive user agent and may block connections without one
         // Change as appropriate
         // https://docs.modrinth.com/api/#user-agents
-        $header = [ 'User-Agent: rss-bridge plugin https://github.com/RSS-Bridge/rss-bridge' ];
+        $header = ['User-Agent: rss-bridge plugin https://github.com/RSS-Bridge/rss-bridge'];
         $data = json_decode(getContents($url, $header));
 
         foreach ($data as $entry) {
@@ -120,7 +122,7 @@ class ModrinthBridge extends BridgeAbstract
         if (empty($input)) {
             return null;
         }
-        $items = array_filter(array_map('trim', explode(',', $input)));
-        return $items ? json_encode($items) : null; // return nothing if string is empty
+        $items = array_filter(array_map(trim(...), explode(',', $input)));
+        return $items !== [] ? json_encode($items) : null; // return nothing if string is empty
     }
 }

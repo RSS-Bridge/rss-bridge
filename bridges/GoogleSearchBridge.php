@@ -3,8 +3,11 @@
 class GoogleSearchBridge extends BridgeAbstract
 {
     const MAINTAINER = 'sebsauvage';
+
     const NAME = 'Google search';
+
     const URI = 'https://www.google.com/';
+
     const CACHE_TIMEOUT = 60 * 30; // 30m
     const DESCRIPTION = 'Returns max 100 results from the past year.';
 
@@ -21,16 +24,13 @@ class GoogleSearchBridge extends BridgeAbstract
         ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         // todo: wrap this in try..catch because 429 too many requests happens a lot
         $dom = getSimpleHTMLDOM($this->getURI(), ['Accept-language: en-US']);
-        if (!$dom) {
-            throwServerException('No results for this query.');
-        }
         $result = $dom->find('div[id=res]', 0);
 
-        if (!$result) {
+        if (! $result) {
             return;
         }
 
@@ -59,7 +59,7 @@ class GoogleSearchBridge extends BridgeAbstract
                     // Set to midnight for consistent datetime
                     $createdAt->setTime(0, 0);
                     $item['timestamp'] = $createdAt->format('U');
-                } catch (\Exception $e) {
+                } catch (\Exception) {
                     $item['timestamp'] = 0;
                 }
             } else {
@@ -73,9 +73,7 @@ class GoogleSearchBridge extends BridgeAbstract
             $this->items[] = $item;
         }
         // Sort by descending date
-        usort($this->items, function ($a, $b) {
-            return $b['timestamp'] <=> $a['timestamp'];
-        });
+        usort($this->items, fn (array $a, array $b): int => $b['timestamp'] <=> $a['timestamp']);
     }
 
     public function getURI()
@@ -97,7 +95,7 @@ class GoogleSearchBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('q'))) {
+        if ($this->getInput('q') !== null) {
             return $this->getInput('q') . ' - Google search';
         }
 

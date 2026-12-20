@@ -3,9 +3,13 @@
 class ScribbleHubBridge extends FeedExpander
 {
     const MAINTAINER = 'phantop';
+
     const NAME = 'Scribble Hub';
+
     const URI = 'https://scribblehub.com/';
+
     const DESCRIPTION = 'Returns chapters from Scribble Hub.';
+
     const PARAMETERS = [
         'Author' => [
             'uid' => [
@@ -34,7 +38,8 @@ class ScribbleHubBridge extends FeedExpander
     ];
 
     const FEEDURI = 'https://rssscribblehub.com/rssfeed.php?type=author&uid=';
-    public function collectData()
+
+    public function collectData(): void
     {
         if ($this->queriedContext === 'Author') {
             $this->collectExpandableDatas(self::FEEDURI . $this->getInput('uid'));
@@ -48,7 +53,8 @@ class ScribbleHubBridge extends FeedExpander
     }
 
     protected $author = '';
-    protected function parseItem(array $item)
+
+    protected function parseItem(array $item): array
     {
         $this->author = $item['author'];
         $item['comments'] = $item['uri'] . '#comments';
@@ -65,26 +71,22 @@ class ScribbleHubBridge extends FeedExpander
             throw $e;
         }
 
-
-        //Retrieve full description from page contents
+        // Retrieve full description from page contents
         $item['content'] = $dom->find('#chp_raw', 0);
 
-        //Retrieve image for thumbnail
+        // Retrieve image for thumbnail
         $item_image = $dom->find('.s_novel_img > img', 0)->src;
         $item['enclosures'] = [$item_image];
 
-        //Restore lost categories
+        // Restore lost categories
         $item_story = html_entity_decode($dom->find('.chp_byauthor > a', 0)->innertext);
-        $item_sid   = $dom->find('#mysid', 0)->value;
+        $item_sid = $dom->find('#mysid', 0)->value;
         $item['categories'] = [$item_story, $item_sid];
-
-        //Generate UID
-        $item_pid = $dom->find('#mypostid', 0)->value;
 
         return $item;
     }
 
-    private function collectList($url)
+    private function collectList($url): void
     {
         $html = getSimpleHTMLDOMCached($url);
         foreach ($html->find('.search_main_box') as $element) {
@@ -99,7 +101,6 @@ class ScribbleHubBridge extends FeedExpander
                 'uri' => $title->href,
                 'uid' => $title->href,
             ];
-
 
             foreach ($element->find('.fic_genre') as $tag) {
                 $item['categories'][] = $tag->plaintext;
@@ -142,7 +143,7 @@ class ScribbleHubBridge extends FeedExpander
                 }
                 throw $e;
             }
-            $item['content'] .= "<hr><h3><a href=\"$read_url\">";
+            $item['content'] .= "<hr><h3><a href=\"{$read_url}\">";
             $item['content'] .= $read_html->find('.chapter-title', 0);
             $item['content'] .= '</a></h3>';
             $item['content'] .= $read_html->find('#chp_raw', 0);
@@ -152,9 +153,12 @@ class ScribbleHubBridge extends FeedExpander
     }
 
     protected $title = '';
-    private function collectSeries($url)
+
+    private function collectSeries($url): void
     {
-        $html = getSimpleHTMLDOMCached($url, 86400, [], [CURLOPT_COOKIE => 'toc_show=999']);
+        $html = getSimpleHTMLDOMCached($url, 86400, [], [
+            CURLOPT_COOKIE => 'toc_show=999',
+        ]);
         $author = $html->find('.auth_name_fic', 0)->plaintext;
         $this->title = $html->find('.fic_title', 0)->plaintext;
         $categories = [
@@ -191,14 +195,14 @@ class ScribbleHubBridge extends FeedExpander
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::URI . 'favicon.ico';
     }
 
-    public function getName()
+    public function getName(): string
     {
-        $name = parent::getName() . " $this->queriedContext";
+        $name = parent::getName() . " {$this->queriedContext}";
         switch ($this->queriedContext) {
             case 'Author':
                 $title = $this->author;
@@ -213,7 +217,7 @@ class ScribbleHubBridge extends FeedExpander
                 break;
         }
         if (isset($title)) {
-            $name .= " - $title";
+            $name .= " - {$title}";
         }
         return $name;
     }

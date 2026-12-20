@@ -3,8 +3,11 @@
 class EuronewsBridge extends BridgeAbstract
 {
     const MAINTAINER = 'sqrtminusone';
+
     const NAME = 'Euronews';
+
     const URI = 'https://www.euronews.com/';
+
     const CACHE_TIMEOUT = 600; // 10 minutes
     const DESCRIPTION = 'Return articles from the "Just In" feed of Euronews.';
 
@@ -33,19 +36,19 @@ class EuronewsBridge extends BridgeAbstract
                     // 'Georigian' => 'euronewsgeorgia.com',
                     // 'Bulgarian' => 'euronewsbulgaria.com'
                     // 'Serbian' => 'euronews.rs'
-                ]
+                ],
             ],
             'limit' => [
                 'name' => 'Limit of items per feed',
                 'required' => true,
                 'type' => 'number',
                 'defaultValue' => 10,
-                'title' => 'Maximum number of returned feed items. Maximum 50, default 10'
+                'title' => 'Maximum number of returned feed items. Maximum 50, default 10',
             ],
-        ]
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $limit = $this->getInput('limit');
         $lang = $this->getInput('lang');
@@ -79,19 +82,23 @@ class EuronewsBridge extends BridgeAbstract
                 'content' => $url_datum['content'],
                 'author' => $url_datum['author'],
                 'enclosures' => $url_datum['enclosures'],
-                'categories' => array_unique($categories)
+                'categories' => array_unique($categories),
             ];
             $this->items[] = $item;
         }
     }
 
-    private function getItemContent($url)
+    private function getItemContent(string $url): array
     {
         try {
             $html = getSimpleHTMLDOMCached($url);
         } catch (Exception $e) {
             // Every once in a while it fails with too many redirects
-            return ['author' => null, 'content' => null, 'enclosures' => null];
+            return [
+                'author' => null,
+                'content' => null,
+                'enclosures' => null,
+            ];
         }
         $data = $html->find('script[type="application/ld+json"]', 0)->innertext;
         $json = json_decode($data, true);
@@ -102,12 +109,10 @@ class EuronewsBridge extends BridgeAbstract
             foreach ($json['@graph'] as $item) {
                 if ($item['@type'] == 'NewsArticle') {
                     if (array_key_exists('author', $item)) {
-                        if (is_array($item['author'])) {
-                            $author = implode(', ', array_map(function ($e) {
-                                return $e['name'];
-                            }, $item['author']));
-                        } elseif (array_key_exists('name', $item['author'])) {
+                        if (isset($item['author']['name'])) {
                             $author = $item['author']['name'];
+                        } elseif (is_array($item['author'])) {
+                            $author = implode(', ', array_map(fn (array $e) => $e['name'], $item['author']));
                         }
                     }
                     if (array_key_exists('image', $item)) {
@@ -130,7 +135,7 @@ class EuronewsBridge extends BridgeAbstract
             // content, but once in a blue moon the root is the second
             // div
             if (
-                (count($article_content->children()) == 2)
+                (count($article_content->children()) === 2)
                 && ($article_content->children(1)->tag == 'div')
             ) {
                 $article_content = $article_content->children(1);
@@ -140,7 +145,7 @@ class EuronewsBridge extends BridgeAbstract
             foreach ($article_content->children() as $element) {
                 if ($element->tag == 'p') {
                     $scribble_live = $element->find('#scribblelive-items', 0);
-                    if (is_null($scribble_live)) {
+                    if ($scribble_live === null) {
                         // A normal paragraph
                         $content .= '<p>' . $element->innertext . '</p>';
                     } else {
@@ -180,7 +185,7 @@ class EuronewsBridge extends BridgeAbstract
         }
 
         // Video article
-        if (is_null($article_content)) {
+        if ($article_content === null) {
             $image = $html->find('.c-article-media__img', 0);
             if ($image) {
                 $content .= '<figure>';
@@ -214,7 +219,7 @@ class EuronewsBridge extends BridgeAbstract
         return [
             'author' => $author,
             'content' => $content,
-            'enclosures' => $enclosures
+            'enclosures' => $enclosures,
         ];
     }
 }

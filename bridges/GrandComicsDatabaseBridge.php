@@ -3,11 +3,15 @@
 class GrandComicsDatabaseBridge extends BridgeAbstract
 {
     const MAINTAINER = 'corenting';
+
     const NAME = 'Grand Comics Database';
+
     const URI = 'https://www.comics.org/';
+
     const CACHE_TIMEOUT = 7200; // 2h
     const DESCRIPTION = 'Returns the latest comics added to a series timeline';
-    const PARAMETERS = [ [
+
+    const PARAMETERS = [[
         'series' => [
             'name' => 'Series id (from the timeline URL)',
             'required' => true,
@@ -15,7 +19,7 @@ class GrandComicsDatabaseBridge extends BridgeAbstract
         ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = self::URI . 'series/' . $this->getInput('series') . '/details/timeline/';
         $html = getSimpleHTMLDOM($url);
@@ -29,7 +33,7 @@ class GrandComicsDatabaseBridge extends BridgeAbstract
         foreach ($list as $article) {
             // Skip empty rows
             $emptyRow = $article->find('td.empty_month');
-            if (count($emptyRow) != 0) {
+            if (count($emptyRow) !== 0) {
                 continue;
             }
 

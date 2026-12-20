@@ -3,17 +3,21 @@
 class ActivisionResearchBridge extends BridgeAbstract
 {
     const NAME = 'Activision Research Blog';
+
     const URI = 'https://research.activision.com';
+
     const DESCRIPTION = 'Posts from the Activision Research blog';
+
     const MAINTAINER = 'thefranke';
+
     const CACHE_TIMEOUT = 86400; // 24h
 
-    public function collectData()
+    public function collectData(): void
     {
         $dom = getSimpleHTMLDOM(static::URI);
         $dom = $dom->find('div[id="home-blog-feed"]', 0);
-        if (!$dom) {
-            throw new \Exception(sprintf('Unable to find css selector on `%s`', $url));
+        if (! $dom) {
+            throw new \Exception(sprintf('Unable to find css selector on `%s`', static::URI));
         }
         $dom = defaultLinkTo($dom, $this->getURI());
         foreach ($dom->find('div[class="blog-entry"]') as $article) {

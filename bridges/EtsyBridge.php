@@ -3,9 +3,13 @@
 class EtsyBridge extends BridgeAbstract
 {
     const NAME = 'Etsy search';
+
     const URI = 'https://www.etsy.com';
+
     const DESCRIPTION = 'Returns feeds for search results';
+
     const MAINTAINER = 'logmanoriginal';
+
     const PARAMETERS = [
         [
             'query' => [
@@ -13,7 +17,7 @@ class EtsyBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => true,
                 'title' => 'Insert your search term here',
-                'exampleValue' => 'lamp'
+                'exampleValue' => 'lamp',
             ],
             'queryextension' => [
                 'name' => 'Query extension',
@@ -21,17 +25,17 @@ class EtsyBridge extends BridgeAbstract
                 'required' => false,
                 'title' => 'Insert additional query parts here
 (anything after ?search=<your search query>)',
-                'exampleValue' => '&explicit=1&locationQuery=2921044'
+                'exampleValue' => '&explicit=1&locationQuery=2921044',
             ],
             'hideimage' => [
                 'name' => 'Hide image in content',
                 'type' => 'checkbox',
                 'title' => 'Activate to hide the image in the content',
-            ]
-        ]
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
 
@@ -58,7 +62,7 @@ class EtsyBridge extends BridgeAbstract
 
             $image = $result->find('img.wt-display-block', 0)->src;
 
-            if (!$this->getInput('hideimage')) {
+            if (! $this->getInput('hideimage')) {
                 $item['content'] .= '<img src="' . $image . '">';
             }
 
@@ -70,10 +74,10 @@ class EtsyBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('query'))) {
+        if ($this->getInput('query') !== null) {
             $uri = self::URI . '/search?q=' . urlencode($this->getInput('query'));
 
-            if (!is_null($this->getInput('queryextension'))) {
+            if ($this->getInput('queryextension') !== null) {
                 $uri .= $this->getInput('queryextension');
             }
 

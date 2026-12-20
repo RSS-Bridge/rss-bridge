@@ -3,19 +3,23 @@
 class IGNBridge extends FeedExpander
 {
     const MAINTAINER = 'IceWreck';
+
     const NAME = 'IGN';
+
     const URI = 'https://www.ign.com/';
+
     const CACHE_TIMEOUT = 3600;
+
     const DESCRIPTION = 'RSS Feed For IGN';
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas('http://feeds.ign.com/ign/all', 2);
     }
 
     // IGNs feed is both hidden and incomplete. This bridge tries to fix this.
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $articlePage = getSimpleHTMLDOM($item['uri']);
 
@@ -50,12 +54,12 @@ class IGNBridge extends FeedExpander
         $article = $articlePage->find('section.article-page', 0);
         // add in verdicts in articles, reviews etc
         foreach ($articlePage->find('div.article-section') as $element) {
-            $article = $article . $element;
+            $article .= $element;
         }
 
         // For Wikis and HowTos
         foreach ($articlePage->find('.wiki-page') as $wikiContents) {
-            $article = $article . $wikiContents;
+            $article .= $wikiContents;
         }
 
         // Add content to feed

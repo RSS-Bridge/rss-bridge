@@ -5,25 +5,29 @@ declare(strict_types=1);
 class PlaySrfBridge extends BridgeAbstract
 {
     const NAME = 'Play SRF / RTS / RSI / RTR';
+
     const URI = 'https://www.srf.ch/play/tv';
+
     const DESCRIPTION = 'Feed of any show in the Play SRF / RTS / RSI / RTR portals, specified by its ID';
+
     const MAINTAINER = 'giodi';
+
     const PARAMETERS = [
-    [
-      'showId' => [
-        'name' => 'URL of Show Page',
-        'required' => true,
-        'title' => 'Insert the URL to the page of a show.',
-        'exampleValue' => 'https://www.srf.ch/play/tv/sendung/arena?id=09784065-687b-4b60-bd23-9ed0d2d43cdc'
-      ],
-      'embed' => [
-        'type' => 'checkbox',
-        'name' => 'Embed',
-        'required' => false,
-        'title' => 'Check if you want to include an embed of the episode in the feed items.',
-      ],
-      'limit' => self::LIMIT,
-    ]
+        [
+            'showId' => [
+                'name' => 'URL of Show Page',
+                'required' => true,
+                'title' => 'Insert the URL to the page of a show.',
+                'exampleValue' => 'https://www.srf.ch/play/tv/sendung/arena?id=09784065-687b-4b60-bd23-9ed0d2d43cdc',
+            ],
+            'embed' => [
+                'type' => 'checkbox',
+                'name' => 'Embed',
+                'required' => false,
+                'title' => 'Check if you want to include an embed of the episode in the feed items.',
+            ],
+            'limit' => self::LIMIT,
+        ],
     ];
 
     /**
@@ -75,10 +79,9 @@ class PlaySrfBridge extends BridgeAbstract
         }
     }
 
-    /** {@inheritdoc} */
     public function getName()
     {
-        if (!empty($this->title)) {
+        if (! empty($this->title)) {
             return $this->title;
         }
         return parent::getName();

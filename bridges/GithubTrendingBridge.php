@@ -3,13 +3,18 @@
 class GithubTrendingBridge extends BridgeAbstract
 {
     const MAINTAINER = 'liamka';
+
     const NAME = 'Github Trending';
+
     const URI = 'https://github.com/trending';
+
     const URI_ITEM = 'https://github.com';
+
     const CACHE_TIMEOUT = 43200; // 12hr
     const DESCRIPTION = 'See what the GitHub community is most excited repos.';
+
     const PARAMETERS = [
-    // If you are changing context and/or parameter names, change them also in getName().
+        // If you are changing context and/or parameter names, change them also in getName().
         'By language' => [
             'language' => [
                 'name' => 'Select language',
@@ -68,14 +73,13 @@ class GithubTrendingBridge extends BridgeAbstract
                     'Boo' => 'boo',
                     'Brainfuck' => 'brainfuck',
                     'Brightscript' => 'brightscript',
-                    'Zeek' => 'zeek',
                     'C' => 'c',
                     'C#' => 'c%23',     // already URL encoded
                     'C++' => 'c++',
                     'C-ObjDump' => 'c-objdump',
                     'C2hs Haskell' => 'c2hs-haskell',
                     'Cabal Config' => 'cabal-config',
-                    'Cap\'n Proto' => 'cap\'n-proto',
+                    "Cap'n Proto" => "cap'n-proto",
                     'CartoCSS' => 'cartocss',
                     'Ceylon' => 'ceylon',
                     'Chapel' => 'chapel',
@@ -428,7 +432,7 @@ class GithubTrendingBridge extends BridgeAbstract
                     'Red' => 'red',
                     'Redcode' => 'redcode',
                     'Regular Expression' => 'regular-expression',
-                    'Ren\'Py' => 'ren\'py',
+                    "Ren'Py" => "ren'py",
                     'RenderScript' => 'renderscript',
                     'reStructuredText' => 'restructuredtext',
                     'REXX' => 'rexx',
@@ -528,7 +532,6 @@ class GithubTrendingBridge extends BridgeAbstract
                     'Vim script' => 'vim-script',
                     'Vim Snippet' => 'vim-snippet',
                     'Visual Basic .NET' => 'visual-basic-.net',
-                    'Visual Basic .NET' => 'visual-basic-.net',
                     'Volt' => 'volt',
                     'Vue' => 'vue',
                     'Wavefront Material' => 'wavefront-material',
@@ -572,8 +575,8 @@ class GithubTrendingBridge extends BridgeAbstract
                     'ZIL' => 'zil',
                     'Zimpl' => 'zimpl',
                 ],
-                'defaultValue' => 'All languages'
-            ]
+                'defaultValue' => 'All languages',
+            ],
         ],
 
         'global' => [
@@ -585,17 +588,17 @@ class GithubTrendingBridge extends BridgeAbstract
                     'Weekly' => 'weekly',
                     'Monthly' => 'monthly',
                 ],
-                'defaultValue' => 'today'
+                'defaultValue' => 'today',
             ],
             'spokenLanguage' => [
                 'name' => 'Spoken Language Code',
                 'type' => 'text',
                 'exampleValue' => 'en',
-            ]
-        ]
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->constructUrl();
         $html = getSimpleHTMLDOM($url);
@@ -626,35 +629,35 @@ class GithubTrendingBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('language'))) {
+        if ($this->getInput('language') !== null) {
             return self::NAME . ': ' . $this->getKey('language');
         }
 
         return parent::getName();
     }
 
-    private function constructUrl()
+    private function constructUrl(): string
     {
         $url = self::URI;
         $language = $this->getInput('language');
         $dateRange = $this->getInput('date_range');
         $spokenLanguage = $this->getInput('spokenLanguage');
 
-        if (!empty($language)) {
+        if (! empty($language)) {
             $url .= '/' . $language;
         }
 
         $queryParams = [];
 
-        if (!empty($dateRange)) {
+        if (! empty($dateRange)) {
             $queryParams['since'] = $dateRange;
         }
 
-        if (!empty($spokenLanguage)) {
+        if (! empty($spokenLanguage)) {
             $queryParams['spoken_language_code'] = trim($spokenLanguage);
         }
 
-        if (!empty($queryParams)) {
+        if ($queryParams !== []) {
             $url .= '?' . http_build_query($queryParams);
         }
 

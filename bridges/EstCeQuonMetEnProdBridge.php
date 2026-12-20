@@ -3,12 +3,15 @@
 class EstCeQuonMetEnProdBridge extends BridgeAbstract
 {
     const MAINTAINER = 'ORelio';
-    const NAME = 'Est-ce qu\'on met en prod aujourd\'hui ?';
+
+    const NAME = "Est-ce qu'on met en prod aujourd'hui ?";
+
     const URI = 'https://www.estcequonmetenprodaujourdhui.info/';
+
     const CACHE_TIMEOUT = 21600; // 6h
     const DESCRIPTION = 'Should we put a website in production today? (French)';
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
 

@@ -3,8 +3,11 @@
 class UsbekEtRicaBridge extends BridgeAbstract
 {
     const MAINTAINER = 'logmanoriginal';
+
     const NAME = 'Usbek & Rica';
+
     const URI = 'https://usbeketrica.com';
+
     const DESCRIPTION = 'Returns latest articles from the front page';
 
     const PARAMETERS = [
@@ -14,18 +17,18 @@ class UsbekEtRicaBridge extends BridgeAbstract
                 'type' => 'number',
                 'required' => false,
                 'title' => 'Specifies the maximum number of articles to return',
-                'defaultValue' => -1
+                'defaultValue' => -1,
             ],
             'fullarticle' => [
                 'name' => 'Load full article',
                 'type' => 'checkbox',
                 'required' => false,
                 'title' => 'Activate to load full articles',
-            ]
-        ]
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $limit = $this->getInput('limit');
         $fullarticle = $this->getInput('fullarticle');
@@ -54,7 +57,7 @@ class UsbekEtRicaBridge extends BridgeAbstract
             $u = $article->find('a.card-img', 0);
             if ($u) {
                 $uri = $u->href;
-                if (substr($uri, 0, 1) === 'h') {
+                if (str_starts_with($uri, 'h')) {
                     // absolute uri
                     $item['uri'] = $uri;
                 } else {
@@ -78,7 +81,7 @@ class UsbekEtRicaBridge extends BridgeAbstract
             $image = $article->find('div.card-img img', 0);
             if ($image) {
                 $item['enclosures'] = [
-                    $image->src
+                    $image->src,
                 ];
             }
 
@@ -91,11 +94,11 @@ class UsbekEtRicaBridge extends BridgeAbstract
     }
 
     /**
-    * Loads the full article and returns the contents
-    * @param $uri The article URI
-    * @return The article content
-    */
-    private function loadFullArticle($uri)
+     * Loads the full article and returns the contents
+     * @param $uri The article URI
+     * @return string|null The article content
+     */
+    private function loadFullArticle($uri): ?string
     {
         $html = getSimpleHTMLDOMCached($uri);
 
@@ -108,11 +111,11 @@ class UsbekEtRicaBridge extends BridgeAbstract
     }
 
     /**
-    * Replaces all relative URIs with absolute ones
-    * @param $element A simplehtmldom element
-    * @return The $element->innertext with all URIs replaced
-    */
-    private function replaceUriInHtmlElement($element)
+     * Replaces all relative URIs with absolute ones
+     * @param $element A simplehtmldom element
+     * @return string The $element->innertext with all URIs replaced
+     */
+    private function replaceUriInHtmlElement($element): string
     {
         return str_replace('href="/', 'href="' . $this->getURI() . '/', $element->innertext);
     }

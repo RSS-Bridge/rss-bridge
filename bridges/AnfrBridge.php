@@ -3,10 +3,14 @@
 class AnfrBridge extends BridgeAbstract
 {
     const NAME = 'ANFR';
+
     const URI = 'https://data.anfr.fr/';
+
     const DESCRIPTION = 'Fetches data from the French administration "Agence Nationale des Fréquences".';
+
     const CACHE_TIMEOUT = 604800; // 7d
     const MAINTAINER = 'quent1';
+
     const PARAMETERS = [
         'Données sur les réseaux mobiles' => [
             'departement' => [
@@ -35,8 +39,8 @@ class AnfrBridge extends BridgeAbstract
                     'Corrèze' => '019',
                     'Corse-du-Sud' => '02A',
                     'Haute-Corse' => '02B',
-                    'Côte-d\'Or' => '021',
-                    'Côtes-d\'Armor' => '022',
+                    "Côte-d'Or" => '021',
+                    "Côtes-d'Armor" => '022',
                     'Creuse' => '023',
                     'Dordogne' => '024',
                     'Doubs' => '025',
@@ -109,7 +113,7 @@ class AnfrBridge extends BridgeAbstract
                     'Hauts-de-Seine' => '092',
                     'Seine-Saint-Denis' => '093',
                     'Val-de-Marne' => '094',
-                    'Val-d\'Oise' => '095',
+                    "Val-d'Oise" => '095',
                     'Guadeloupe' => '971',
                     'Martinique' => '972',
                     'Guyane' => '973',
@@ -122,8 +126,8 @@ class AnfrBridge extends BridgeAbstract
                     'Wallis-et-Futuna' => '986',
                     'Polynésie française' => '987',
                     'Nouvelle-Calédonie' => '988',
-                    'Île de Clipperton' => '989'
-                ]
+                    'Île de Clipperton' => '989',
+                ],
             ],
             'generation' => [
                 'name' => 'Génération',
@@ -134,7 +138,7 @@ class AnfrBridge extends BridgeAbstract
                     '3G' => '3G',
                     '4G' => '4G',
                     '5G' => '5G',
-                ]
+                ],
             ],
             'operateur' => [
                 'name' => 'Opérateur',
@@ -161,8 +165,8 @@ class AnfrBridge extends BridgeAbstract
                     'Telco OI' => 'TELCO IO',
                     'United Telecommunication Services Caraïbes' => 'UTS Caraibes',
                     'Ora Mobile' => 'VITI SAS',
-                    'Zeop' => 'ZEOP'
-                ]
+                    'Zeop' => 'ZEOP',
+                ],
             ],
             'statut' => [
                 'name' => 'Statut',
@@ -172,34 +176,34 @@ class AnfrBridge extends BridgeAbstract
                     'En service' => 'En service',
                     'Projet approuvé' => 'Projet approuvé',
                     'Techniquement opérationnel' => 'Techniquement opérationnel',
-                ]
-            ]
-        ]
+                ],
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $urlParts = [
             'id' => 'observatoire_2g_3g_4g',
             'resource_id' => '88ef0887-6b0f-4d3f-8545-6d64c8f597da',
             'fields' => 'id,adm_lb_nom,sta_nm_dpt,emr_lb_systeme,generation,date_maj,sta_nm_anfr,adr_lb_lieu,adr_lb_add1,adr_lb_add2,adr_lb_add3,adr_nm_cp,statut',
-            'rows' => 10000
+            'rows' => 10000,
         ];
 
-        if (!empty($this->getInput('departement'))) {
+        if (! empty($this->getInput('departement'))) {
             $urlParts['refine.sta_nm_dpt'] = urlencode($this->getInput('departement'));
         }
 
-        if (!empty($this->getInput('generation'))) {
+        if (! empty($this->getInput('generation'))) {
             $urlParts['refine.generation'] = $this->getInput('generation');
         }
 
-        if (!empty($this->getInput('operateur'))) {
+        if (! empty($this->getInput('operateur'))) {
             // http_build_query() already does urlencoding so this call is redundant
             $urlParts['refine.adm_lb_nom'] = urlencode($this->getInput('operateur'));
         }
 
-        if (!empty($this->getInput('statut'))) {
+        if (! empty($this->getInput('statut'))) {
             $urlParts['refine.statut'] = urlencode($this->getInput('statut'));
         }
 
@@ -211,7 +215,7 @@ class AnfrBridge extends BridgeAbstract
         $records = $data->records;
         $frequenciesByStation = [];
         foreach ($records as $record) {
-            if (!isset($frequenciesByStation[$record->fields->sta_nm_anfr])) {
+            if (! isset($frequenciesByStation[$record->fields->sta_nm_anfr])) {
                 $street = sprintf(
                     '%s %s %s',
                     $record->fields->adr_lb_add1 ?? '',
@@ -226,8 +230,8 @@ class AnfrBridge extends BridgeAbstract
                     'address' => [
                         'street' => trim($street),
                         'postCode' => $record->fields->adr_nm_cp,
-                        'city' => $record->fields->adr_lb_lieu
-                    ]
+                        'city' => $record->fields->adr_lb_lieu,
+                    ],
                 ];
             }
 
@@ -244,7 +248,7 @@ class AnfrBridge extends BridgeAbstract
             );
         }
 
-        usort($frequenciesByStation, static fn ($a, $b) => $b['lastUpdate'] <=> $a['lastUpdate']);
+        usort($frequenciesByStation, static fn (array $a, array $b): int => $b['lastUpdate'] <=> $a['lastUpdate']);
 
         foreach ($frequenciesByStation as $station) {
             $title = sprintf(
@@ -255,9 +259,11 @@ class AnfrBridge extends BridgeAbstract
                 $station['address']['postCode']
             );
 
-            $array_reduce = array_reduce($station['frequencies'], static function ($carry, $frequency) {
-                return sprintf('%s<li>%s : %s</li>', $carry, $frequency['frequency'], $frequency['status']);
-            }, '');
+            $array_reduce = array_reduce(
+                $station['frequencies'],
+                static fn ($carry, $frequency): string => sprintf('%s<li>%s : %s</li>', $carry, $frequency['frequency'], $frequency['status']),
+                ''
+            );
 
             $content = sprintf(
                 '<h1>Adresse complète</h1><p>%s<br>%s<br>%s</p><h1>Fréquences</h1><p><ul>%s</ul></p>',

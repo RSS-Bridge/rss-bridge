@@ -3,9 +3,13 @@
 class SubstackProfileBridge extends BridgeAbstract
 {
     const NAME = 'Substack Profile';
+
     const MAINTAINER = 'phantop';
+
     const URI = 'https://substack.com/';
+
     const DESCRIPTION = 'Returns posts from profiles on Substack';
+
     const PARAMETERS = [[
         'profile' => [
             'name' => 'Profile name to use',
@@ -14,8 +18,10 @@ class SubstackProfileBridge extends BridgeAbstract
     ]];
 
     private $name;
+
     private $icon;
-    public function collectData()
+
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOMCached($this->getURI());
         if (preg_match('/<script [^>]*id="preloads-json"[^>]*>(.+?)<\/script>/', $html, $preg) !== 1) {
@@ -28,13 +34,16 @@ class SubstackProfileBridge extends BridgeAbstract
         $this->icon = $profile['photo_url'];
 
         $id = $profile['id'];
-        $json = getContents(parent::getURI() . "api/v1/reader/feed/profile/$id");
+        $json = getContents(parent::getURI() . "api/v1/reader/feed/profile/{$id}");
         foreach (json_decode($json, true)['items'] as $element) {
             $this->items[] = $this->processAttachment($element);
         }
     }
 
-    private function processAttachment(array $element)
+    /**
+     * @param array<string, mixed> $element
+     */
+    private function processAttachment(array $element): array
     {
         $item = [];
         switch ($element['type']) {
@@ -80,7 +89,7 @@ class SubstackProfileBridge extends BridgeAbstract
             $element['imageUrl'] ?? null,
         ];
 
-        $item['categories'] = array_map(fn($tag) => $tag['name'], $element['postTags'] ?? []);
+        $item['categories'] = array_map(fn (array $tag) => $tag['name'], $element['postTags'] ?? []);
         $item['comments'] = $item['uri'] . '/restacks/notes';
 
         if (isset($element['attachments'])) {
@@ -99,7 +108,7 @@ class SubstackProfileBridge extends BridgeAbstract
 
     private function fetchPost(string $id)
     {
-        $json = getContents(parent::getURI() . "api/v1/posts/by-id/$id");
+        $json = getContents(parent::getURI() . "api/v1/posts/by-id/{$id}");
         $json = json_decode($json, true)['post'];
         $html = str_get_html($json['body_html']);
         $body = $html->root;
@@ -110,6 +119,9 @@ class SubstackProfileBridge extends BridgeAbstract
         return $block->innertext();
     }
 
+    /**
+     * @param array<string, mixed> $attachment
+     */
     private function quoteAttachment(array $attachment)
     {
         $html = new simple_html_dom();
@@ -126,14 +138,15 @@ class SubstackProfileBridge extends BridgeAbstract
         return $body->innertext();
     }
 
+    /**
+     * @param array<string, mixed> $json
+     */
     private function processBodyJson(array $json)
     {
         $html = new simple_html_dom();
         $body = $html->createElement('div');
         foreach ($json['content'] as $block) {
-            if (isset($block['content'])) {
-                $content = $this->processBodyJson($block);
-            }
+            $content = isset($block['content']) ? $this->processBodyJson($block) : $html->createElement('div');
             switch ($block['type']) {
                 case 'blockquote':
                     $content->tag = 'blockquote';
@@ -187,18 +200,15 @@ class SubstackProfileBridge extends BridgeAbstract
     public function getName()
     {
         $name = parent::getName();
-        if (isset($this->name)) {
-            $name .= " - $this->name";
+        if ($this->name !== null) {
+            $name .= " - {$this->name}";
         }
         return $name;
     }
 
     public function getIcon()
     {
-        if (isset($this->icon)) {
-            return $this->icon;
-        }
-        return parent::getIcon();
+        return $this->icon ?? parent::getIcon();
     }
 
     public function getURI()

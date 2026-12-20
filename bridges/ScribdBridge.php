@@ -3,31 +3,36 @@
 class ScribdBridge extends BridgeAbstract
 {
     const NAME = 'Scribd';
+
     const URI = 'https://www.scribd.com';
+
     const DESCRIPTION = 'Returns documents uploaded by a user.';
+
     const MAINTAINER = 'VerifiedJoseph';
+
     const PARAMETERS = [[
         'profile' => [
             'name' => 'Profile URL',
             'type' => 'text',
             'required' => true,
             'title' => 'Profile URL. Example: https://www.scribd.com/user/164147088/Ars-Technica',
-            'exampleValue' => 'https://www.scribd.com/user/164147088/Ars-Technica'
+            'exampleValue' => 'https://www.scribd.com/user/164147088/Ars-Technica',
         ],
     ]];
 
     const CACHE_TIMEOUT = 3600;
 
-    private $profileUrlRegex = '/scribd\.com\/(user\/[0-9]+\/[\w-]+)\/?/';
+    private string $profileUrlRegex = '/scribd\.com\/(user\/[0-9]+\/[\w-]+)\/?/';
+
     private $feedName = '';
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
 
         $this->feedName = $html->find('div.header', 0)->plaintext;
 
-        foreach ($html->find('ul.document_cells > li') as $index => $li) {
+        foreach ($html->find('ul.document_cells > li') as $li) {
             $item = [];
 
             $item['title'] = $li->find('div.under_title', 0)->plaintext;
@@ -69,9 +74,8 @@ EOD;
 
     public function getURI()
     {
-        if (!is_null($this->getInput('profile'))) {
-            preg_match($this->profileUrlRegex, $this->getInput('profile'), $user)
-                or throwServerException('Could not extract user ID and name from given profile URL.');
+        if ($this->getInput('profile') !== null) {
+            preg_match($this->profileUrlRegex, $this->getInput('profile'), $user) || throwServerException('Could not extract user ID and name from given profile URL.');
 
             return self::URI . '/' . $user[1] . '/uploads';
         }

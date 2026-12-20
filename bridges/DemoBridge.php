@@ -1,19 +1,25 @@
 <?php
 
+declare(strict_types=1);
+
 class DemoBridge extends BridgeAbstract
 {
     const MAINTAINER = 'teromene';
+
     const NAME = 'DemoBridge';
+
     const URI = 'https://github.com/rss-bridge/rss-bridge';
+
     const DESCRIPTION = 'Bridge used for demos';
+
     const CACHE_TIMEOUT = 15;
 
     const PARAMETERS = [
         'testCheckbox' => [
             'testCheckbox' => [
                 'type' => 'checkbox',
-                'name' => 'test des checkbox'
-            ]
+                'name' => 'test des checkbox',
+            ],
         ],
         'testList' => [
             'testList' => [
@@ -21,20 +27,20 @@ class DemoBridge extends BridgeAbstract
                 'name' => 'test des listes',
                 'values' => [
                     'Test' => 'test',
-                    'Test 2' => 'test2'
-                ]
-            ]
+                    'Test 2' => 'test2',
+                ],
+            ],
         ],
         'testNumber' => [
             'testNumber' => [
                 'type' => 'number',
                 'name' => 'test des numéros',
-                'exampleValue' => '1515632'
-            ]
-        ]
+                'exampleValue' => '1515632',
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $item = [];
         $item['author'] = 'Me!';

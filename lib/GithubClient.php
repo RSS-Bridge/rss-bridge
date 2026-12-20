@@ -11,37 +11,28 @@ class GithubClient
 {
     const BASE = 'https://api.github.com';
 
-    private CacheInterface $cache;
-    private Logger $logger;
-    private ?string $token;
-
     public function __construct(
-        CacheInterface $cache,
-        Logger $logger,
-        ?string $token = null
+        private readonly CacheInterface $cache,
+        private readonly Logger $logger,
+        private readonly ?string $token = null
     ) {
-        $this->cache = $cache;
-        $this->logger = $logger;
-        $this->token = $token;
     }
 
     public function fetchIssues(string $owner, string $repo): array
     {
         $issues = $this->fetch(sprintf('/repos/%s/%s/issues?per_page=30', $owner, $repo));
 
-        $issues = array_filter($issues, function ($issue) {
-            // Exclude pull requests
-            return ! isset($issue['pull_request']);
-        });
+        // Exclude pull requests
+        $issues = array_filter($issues, fn (array $issue): bool => ! isset($issue['pull_request']));
 
-        return array_map([$this, 'map'], $issues);
+        return array_map($this->map(...), $issues);
     }
 
     public function fetchPullRequests(string $owner, string $repo): array
     {
         $pulls = $this->fetch(sprintf('/repos/%s/%s/pulls?per_page=30', $owner, $repo));
 
-        return array_map([$this, 'map'], $pulls);
+        return array_map($this->map(...), $pulls);
     }
 
     public function fetchPullRequestComments(string $owner, string $repo, int $id): array
@@ -53,7 +44,7 @@ class GithubClient
     {
         $comments = $this->fetch(sprintf('/repos/%s/%s/issues/%s/comments', $owner, $repo, $id));
 
-        return array_reverse(array_map([$this, 'map'], $comments));
+        return array_reverse(array_map($this->map(...), $comments));
     }
 
     public function fetchRateLimit(): array
@@ -65,8 +56,8 @@ class GithubClient
     {
         $cacheKey = 'github_rate_limit';
         if ($this->cache->get($cacheKey)) {
-            $this->logger->info(sprintf('github: Internal github rate limit'));
-            throwRateLimitException(sprintf('Internal github rate limit'));
+            $this->logger->info('github: Internal github rate limit');
+            throwRateLimitException('Internal github rate limit');
         }
 
         $this->logger->info(sprintf('github: github_client->fetch(%s)', $url));
@@ -79,24 +70,28 @@ class GithubClient
         try {
             $response = getContents(self::BASE . $url, $headers, [], true);
 
-            $limit      = $response->getHeader('x-ratelimit-limit');
-            $remaining  = $response->getHeader('x-ratelimit-remaining');
-            $used       = $response->getHeader('x-ratelimit-used');
-            $reset      = $response->getHeader('x-ratelimit-reset');
-            $resource   = $response->getHeader('x-ratelimit-resource');
+            $limit = $response->getHeader('x-ratelimit-limit');
+            $remaining = $response->getHeader('x-ratelimit-remaining');
+            $used = $response->getHeader('x-ratelimit-used');
+            $reset = $response->getHeader('x-ratelimit-reset');
+            $resource = $response->getHeader('x-ratelimit-resource');
 
             $this->logger->info(sprintf('github: limit=%s, remaining=%s, used=%s, reset=%s', $limit, $remaining, $used, $reset));
         } catch (HttpException $e) {
             if (in_array($e->getCode(), [403, 429])) {
-                $this->logger->info(sprintf('github: REAL github rate limit'));
+                $this->logger->info('github: REAL github rate limit');
                 $this->cache->set($cacheKey, true, 60 * 60);
-                throwRateLimitException(sprintf('REAL github rate limit'));
+                throwRateLimitException('REAL github rate limit');
             }
             throw $e;
         }
         return Json::decode($response->getBody());
     }
 
+    /**
+     * @param array<string, mixed> $issue
+     * @return array<string, mixed>
+     */
     private function map(array $issue): array
     {
         return [

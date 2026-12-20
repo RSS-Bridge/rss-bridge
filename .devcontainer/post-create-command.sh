@@ -4,7 +4,7 @@ cp .devcontainer/nginx.conf /etc/nginx/conf.d/default.conf
 cp .devcontainer/xdebug.ini /etc/php/8.2/fpm/conf.d/xdebug.ini
 
 #  This should download some dev-dependencies, like phpunit and the PHP code sniffers
-composer global require "phpunit/phpunit:^9"
+composer global require "phpunit/phpunit:^11.5"
 composer global require "squizlabs/php_codesniffer:^3.6"
 composer global require "phpcompatibility/php-compatibility:^9.3"
 

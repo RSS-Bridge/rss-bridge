@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 interface Logger
 {
-    public const DEBUG      = 10;
-    public const INFO       = 20;
-    public const WARNING    = 30;
-    public const ERROR      = 40;
+    public const DEBUG = 10;
+
+    public const INFO = 20;
+
+    public const WARNING = 30;
+
+    public const ERROR = 40;
 
     public const LEVEL_NAMES = [
         self::DEBUG     => 'DEBUG',
@@ -27,26 +30,21 @@ interface Logger
 
 final class SimpleLogger implements Logger
 {
-    private string $name;
-    private array $handlers;
-
     /**
      * @param callable[] $handlers
      */
     public function __construct(
-        string $name,
-        array $handlers = []
+        private readonly string $name,
+        private array $handlers = []
     ) {
-        $this->name = $name;
-        $this->handlers = $handlers;
     }
 
-    public function addHandler(callable $fn)
+    public function addHandler(callable $fn): void
     {
         $this->handlers[] = $fn;
     }
 
-    public function debug(string $message, array $context = [])
+    public function debug(string $message, array $context = []): void
     {
         $this->log(self::DEBUG, $message, $context);
     }
@@ -66,6 +64,9 @@ final class SimpleLogger implements Logger
         $this->log(self::ERROR, $message, $context);
     }
 
+    /**
+     * @param array<string, mixed> $context
+     */
     private function log(int $level, string $message, array $context = []): void
     {
         if (isset($context['e'])) {
@@ -100,18 +101,18 @@ final class SimpleLogger implements Logger
     }
 }
 
-final class StreamHandler
+final readonly class StreamHandler
 {
-    private string $stream;
-    private int $level;
-
-    public function __construct(string $stream, int $level = Logger::DEBUG)
-    {
-        $this->stream = $stream;
-        $this->level = $level;
+    public function __construct(
+        private string $stream,
+        private int $level = Logger::DEBUG
+    ) {
     }
 
-    public function __invoke(array $record)
+    /**
+     * @param array<string, mixed> $record
+     */
+    public function __invoke(array $record): void
     {
         if ($record['level'] < $this->level) {
             return;
@@ -120,7 +121,7 @@ final class StreamHandler
             /** @var \Throwable $e */
             $e = $record['context']['e'];
             unset($record['context']['e']);
-            $record['context']['type'] = get_class($e);
+            $record['context']['type'] = $e::class;
             $record['context']['code'] = $e->getCode();
             $record['context']['message'] = sanitize_root($e->getMessage());
             $record['context']['file'] = sanitize_root($e->getFile());
@@ -145,20 +146,21 @@ final class StreamHandler
             $record['message'],
             $context
         );
-        $bytes = file_put_contents($this->stream, $text, FILE_APPEND);
+        file_put_contents($this->stream, $text, FILE_APPEND);
     }
 }
 
-final class ErrorLogHandler
+final readonly class ErrorLogHandler
 {
-    private int $level;
-
-    public function __construct(int $level = Logger::DEBUG)
-    {
-        $this->level = $level;
+    public function __construct(
+        private int $level = Logger::DEBUG
+    ) {
     }
 
-    public function __invoke(array $record)
+    /**
+     * @param array<string, mixed> $record
+     */
+    public function __invoke(array $record): void
     {
         if ($record['level'] < $this->level) {
             return;
@@ -167,7 +169,7 @@ final class ErrorLogHandler
             /** @var \Throwable $e */
             $e = $record['context']['e'];
             unset($record['context']['e']);
-            $record['context']['type'] = get_class($e);
+            $record['context']['type'] = $e::class;
             $record['context']['code'] = $e->getCode();
             $record['context']['message'] = sanitize_root($e->getMessage());
             $record['context']['file'] = sanitize_root($e->getFile());
@@ -199,7 +201,7 @@ final class ErrorLogHandler
 
 final class NullLogger implements Logger
 {
-    public function debug(string $message, array $context = [])
+    public function debug(string $message, array $context = []): void
     {
     }
 

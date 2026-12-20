@@ -3,13 +3,21 @@
 class FeedItem
 {
     protected ?string $uri = null;
+
     protected ?string $title = null;
+
     protected ?int $timestamp = null;
+
     protected ?string $author = null;
+
     protected ?string $content = null;
+
     protected array $enclosures = [];
+
     protected array $categories = [];
+
     protected ?string $uid = null;
+
     protected array $misc = [];
 
     public static function fromArray(array $itemArray): self
@@ -25,39 +33,22 @@ class FeedItem
     {
     }
 
-    public function __set($name, $value)
+    public function __set(string $name, mixed $value): void
     {
-        switch ($name) {
-            case 'uri':
-                $this->setURI($value);
-                break;
-            case 'title':
-                $this->setTitle($value);
-                break;
-            case 'timestamp':
-                $this->setTimestamp($value);
-                break;
-            case 'author':
-                $this->setAuthor($value);
-                break;
-            case 'content':
-                $this->setContent($value);
-                break;
-            case 'enclosures':
-                $this->setEnclosures($value);
-                break;
-            case 'categories':
-                $this->setCategories($value);
-                break;
-            case 'uid':
-                $this->setUid($value);
-                break;
-            default:
-                $this->addMisc($name, $value);
-        }
+        match ($name) {
+            'uri' => $this->setURI($value),
+            'title' => $this->setTitle($value),
+            'timestamp' => $this->setTimestamp($value),
+            'author' => $this->setAuthor($value),
+            'content' => $this->setContent($value),
+            'enclosures' => $this->setEnclosures($value),
+            'categories' => $this->setCategories($value),
+            'uid' => $this->setUid($value),
+            default => $this->addMisc($name, $value),
+        };
     }
 
-    public function __get($name)
+    public function __get(string $name): mixed
     {
         switch ($name) {
             case 'uri':
@@ -89,7 +80,7 @@ class FeedItem
         return $this->uri;
     }
 
-    public function setURI($uri)
+    public function setURI($uri): void
     {
         $this->uri = null;
 
@@ -100,12 +91,12 @@ class FeedItem
                 $uri = $uri->src;
             }
         }
-        if (!is_string($uri)) {
+        if (! is_string($uri)) {
             return;
         }
         $uri = trim($uri);
         // Intentionally doing a weak url validation here because FILTER_VALIDATE_URL is too strict
-        if (!preg_match('#^https?://#i', $uri)) {
+        if (! preg_match('#^https?://#i', $uri)) {
             return;
         }
         $this->uri = $uri;
@@ -116,7 +107,7 @@ class FeedItem
         return $this->title;
     }
 
-    public function setTitle($title)
+    public function setTitle($title): void
     {
         $this->title = null;
         if (is_string($title)) {
@@ -129,7 +120,7 @@ class FeedItem
         return $this->timestamp;
     }
 
-    public function setTimestamp($datetime)
+    public function setTimestamp($datetime): void
     {
         $this->timestamp = null;
         if (is_numeric($datetime)) {
@@ -147,7 +138,7 @@ class FeedItem
         return $this->author;
     }
 
-    public function setAuthor($author)
+    public function setAuthor($author): void
     {
         $this->author = null;
         if (is_string($author)) {
@@ -163,7 +154,7 @@ class FeedItem
     /**
      * @param string|array|\simple_html_dom|\simple_html_dom_node $content The item content
      */
-    public function setContent($content)
+    public function setContent($content): void
     {
         $this->content = null;
 
@@ -184,22 +175,21 @@ class FeedItem
         return $this->enclosures;
     }
 
-    public function setEnclosures($enclosures)
+    public function setEnclosures($enclosures): void
     {
         $this->enclosures = [];
 
-        if (!is_array($enclosures)) {
+        if (! is_array($enclosures)) {
             return;
         }
         foreach ($enclosures as $enclosure) {
             if (
-                !filter_var(
+                filter_var(
                     $enclosure,
                     FILTER_VALIDATE_URL,
                     FILTER_FLAG_PATH_REQUIRED
-                )
+                ) && ! in_array($enclosure, $this->enclosures)
             ) {
-            } elseif (!in_array($enclosure, $this->enclosures)) {
                 $this->enclosures[] = $enclosure;
             }
         }
@@ -210,11 +200,11 @@ class FeedItem
         return $this->categories;
     }
 
-    public function setCategories($categories)
+    public function setCategories($categories): void
     {
         $this->categories = [];
 
-        if (!is_array($categories)) {
+        if (! is_array($categories)) {
             return;
         }
         foreach ($categories as $category) {
@@ -232,7 +222,10 @@ class FeedItem
     public function setUid($uid): void
     {
         $this->uid = null;
-        if (!is_string($uid)) {
+        if (is_int($uid)) {
+            $uid = (string) $uid;
+        }
+        if (! is_string($uid)) {
             return;
         }
         if (preg_match('/^[a-f0-9]{40}$/', $uid)) {
@@ -243,7 +236,7 @@ class FeedItem
         }
     }
 
-    public function addMisc($name, $value)
+    public function addMisc($name, $value): void
     {
         $this->misc[$name] = $value;
     }

@@ -3,10 +3,15 @@
 class WaggaCouncilBridge extends BridgeAbstract
 {
     const NAME = 'Wagga Wagga Council';
+
     const URI = 'https://news.wagga.nsw.gov.au/';
+
     const DESCRIPTION = 'Wagga Wagga Council updates';
+
     const MAINTAINER = 'Scrub000';
+
     const CACHE_TIMEOUT = 3600;
+
     const PARAMETERS = [
         [
             'section' => [
@@ -23,7 +28,7 @@ class WaggaCouncilBridge extends BridgeAbstract
                 ],
                 'defaultValue' => 'council',
             ],
-        ]
+        ],
     ];
 
     public function getURI(): string
@@ -41,7 +46,7 @@ class WaggaCouncilBridge extends BridgeAbstract
             $linkElement = $container->find('a', 0);
             $timeElement = $container->find('small.text-muted', 0);
 
-            if (!$titleElement || !$linkElement || !$timeElement) {
+            if (! $titleElement || ! $linkElement || ! $timeElement) {
                 continue;
             }
 
@@ -53,47 +58,45 @@ class WaggaCouncilBridge extends BridgeAbstract
             $articleHtml = getSimpleHTMLDOM($uri);
             $articleContent = '';
 
-            if ($articleHtml) {
-                $article = $articleHtml->find('article.article', 0);
-                if ($article) {
-                    // Remove uneeded content
-                    $selectorsToRemove = [
-                        'button',
-                        'nav',
-                        '.visually-hidden',
-                        '.carousel-control-prev',
-                        '.carousel-control-next',
-                        '.article__heading',
-                        '.article__badge',
-                        'p.text-muted',
-                    ];
+            $article = $articleHtml->find('article.article', 0);
+            if ($article) {
+                // Remove uneeded content
+                $selectorsToRemove = [
+                    'button',
+                    'nav',
+                    '.visually-hidden',
+                    '.carousel-control-prev',
+                    '.carousel-control-next',
+                    '.article__heading',
+                    '.article__badge',
+                    'p.text-muted',
+                ];
 
-                    foreach ($selectorsToRemove as $sel) {
-                        foreach ($article->find($sel) as $el) {
-                            $el->outertext = '';
-                        }
+                foreach ($selectorsToRemove as $sel) {
+                    foreach ($article->find($sel) as $el) {
+                        $el->outertext = '';
                     }
+                }
 
-                    foreach ($article->find('iframe') as $iframe) {
-                        $src = $iframe->getAttribute('src');
-                        $iframe->outertext = '<p><a href="' . htmlspecialchars($src) . '">Embedded content: ' . htmlspecialchars($src) . '</a></p>';
-                    }
+                foreach ($article->find('iframe') as $iframe) {
+                    $src = $iframe->getAttribute('src');
+                    $iframe->outertext = '<p><a href="' . htmlspecialchars($src) . '">Embedded content: ' . htmlspecialchars($src) . '</a></p>';
+                }
 
-                    // Enhance list rendering
-                    foreach ($article->find('ul') as $ul) {
-                        $ul->style = 'margin-left: 1em; padding-left: 1em;';
-                    }
-                    foreach ($article->find('li') as $li) {
-                        $li->innertext = '• ' . $li->innertext;
-                    }
+                // Enhance list rendering
+                foreach ($article->find('ul') as $ul) {
+                    $ul->style = 'margin-left: 1em; padding-left: 1em;';
+                }
+                foreach ($article->find('li') as $li) {
+                    $li->innertext = '• ' . $li->innertext;
+                }
 
-                    foreach ($article->children() as $node) {
-                        // Skip <p> that contains <figure> to avoid duplication
-                        if ($node->tag === 'p' && $node->find('figure', 0)) {
-                            continue;
-                        }
-                        $articleContent .= $node->outertext;
+                foreach ($article->children() as $node) {
+                    // Skip <p> that contains <figure> to avoid duplication
+                    if ($node->tag === 'p' && $node->find('figure', 0)) {
+                        continue;
                     }
+                    $articleContent .= $node->outertext;
                 }
             }
 

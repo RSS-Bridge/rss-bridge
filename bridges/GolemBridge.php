@@ -3,66 +3,57 @@
 class GolemBridge extends FeedExpander
 {
     const MAINTAINER = 'Mynacol';
+
     const NAME = 'Golem';
+
     const URI = 'https://www.golem.de/';
+
     const CACHE_TIMEOUT = 1800; // 30min
     const DESCRIPTION = 'Returns the full articles instead of only the intro';
+
     const PARAMETERS = [[
         'category' => [
             'name' => 'Category',
             'type' => 'list',
             'values' => [
-                'Alle News'
-                => 'https://rss.golem.de/rss.php?feed=ATOM1.0',
-                'Audio/Video'
-                => 'https://rss.golem.de/rss.php?ms=audio-video&feed=ATOM1.0',
-                'Auto'
-                => 'https://rss.golem.de/rss.php?ms=auto&feed=ATOM1.0',
-                'Foto'
-                => 'https://rss.golem.de/rss.php?ms=foto&feed=ATOM1.0',
-                'Games'
-                => 'https://rss.golem.de/rss.php?ms=games&feed=ATOM1.0',
-                'Handy'
-                => 'https://rss.golem.de/rss.php?ms=handy&feed=ATOM1.0',
-                'Internet'
-                => 'https://rss.golem.de/rss.php?ms=internet&feed=ATOM1.0',
-                'Mobil'
-                => 'https://rss.golem.de/rss.php?ms=mobil&feed=ATOM1.0',
-                'Open Source'
-                => 'https://rss.golem.de/rss.php?ms=open-source&feed=ATOM1.0',
-                'Politik/Recht'
-                => 'https://rss.golem.de/rss.php?ms=politik-recht&feed=ATOM1.0',
-                'Security'
-                => 'https://rss.golem.de/rss.php?ms=security&feed=ATOM1.0',
-                'Desktop-Applikationen'
-                => 'https://rss.golem.de/rss.php?ms=desktop-applikationen&feed=ATOM1.0',
-                'Software-Entwicklung'
-                => 'https://rss.golem.de/rss.php?ms=softwareentwicklung&feed=ATOM1.0',
-                'Wirtschaft'
-                => 'https://rss.golem.de/rss.php?ms=wirtschaft&feed=ATOM1.0',
-                'Wissenschaft'
-                => 'https://rss.golem.de/rss.php?ms=wissenschaft&feed=ATOM1.0'
-            ]
+                'Alle News' => 'https://rss.golem.de/rss.php?feed=ATOM1.0',
+                'Audio/Video' => 'https://rss.golem.de/rss.php?ms=audio-video&feed=ATOM1.0',
+                'Auto' => 'https://rss.golem.de/rss.php?ms=auto&feed=ATOM1.0',
+                'Foto' => 'https://rss.golem.de/rss.php?ms=foto&feed=ATOM1.0',
+                'Games' => 'https://rss.golem.de/rss.php?ms=games&feed=ATOM1.0',
+                'Handy' => 'https://rss.golem.de/rss.php?ms=handy&feed=ATOM1.0',
+                'Internet' => 'https://rss.golem.de/rss.php?ms=internet&feed=ATOM1.0',
+                'Mobil' => 'https://rss.golem.de/rss.php?ms=mobil&feed=ATOM1.0',
+                'Open Source' => 'https://rss.golem.de/rss.php?ms=open-source&feed=ATOM1.0',
+                'Politik/Recht' => 'https://rss.golem.de/rss.php?ms=politik-recht&feed=ATOM1.0',
+                'Security' => 'https://rss.golem.de/rss.php?ms=security&feed=ATOM1.0',
+                'Desktop-Applikationen' => 'https://rss.golem.de/rss.php?ms=desktop-applikationen&feed=ATOM1.0',
+                'Software-Entwicklung' => 'https://rss.golem.de/rss.php?ms=softwareentwicklung&feed=ATOM1.0',
+                'Wirtschaft' => 'https://rss.golem.de/rss.php?ms=wirtschaft&feed=ATOM1.0',
+                'Wissenschaft' => 'https://rss.golem.de/rss.php?ms=wissenschaft&feed=ATOM1.0',
+            ],
         ],
         'limit' => [
             'name' => 'Limit',
             'type' => 'number',
             'required' => false,
             'title' => 'Specify number of full articles to return',
-            'defaultValue' => 5
+            'defaultValue' => 5,
         ],
         'urlfilter' => [
             'name' => 'Exclude URLs containing',
             'type' => 'text',
             'required' => false,
             'title' => 'String to filter out articles based on their URL (e.g. exclude adds)',
-            'defaultValue' => '/anzeige-'
-        ]
+            'defaultValue' => '/anzeige-',
+        ],
     ]];
+
     const LIMIT = 5;
+
     const HEADERS = ['Cookie: golem_consent20=simple|261101;'];
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas(
             $this->getInput('category'),
@@ -70,7 +61,7 @@ class GolemBridge extends FeedExpander
         );
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): ?array
     {
         $item['content'] ??= '';
         $uri = $item['uri'];
@@ -97,7 +88,7 @@ class GolemBridge extends FeedExpander
             $item['uri'] = $articlePage->find('head meta[name="twitter:url"]', 0)->content;
 
             // extract categories
-            if (!array_key_exists('categories', $item)) {
+            if (! array_key_exists('categories', $item)) {
                 $categories = $articlePage->find('div.go-tag-list__tags a.go-tag');
                 foreach ($categories as $category) {
                     $trimmedcategories[] = trim(html_entity_decode($category->plaintext));
@@ -122,7 +113,7 @@ class GolemBridge extends FeedExpander
         return $item;
     }
 
-    private function extractContent($page, $prevcontent)
+    private function extractContent($page, $prevcontent): string
     {
         $item = '';
 
@@ -151,12 +142,12 @@ class GolemBridge extends FeedExpander
             }
         }
 
-        //built golem videos
+        // built golem videos
         foreach ($article->find('.gvideofig') as &$embedcontent) {
             if (preg_match('/gvideo_(.*)/', $embedcontent->id, $videoid)) {
                 $embedcontent->innertext .= <<<EOT
                     <video class="rmp-object-fit-contain rmp-video" x-webkit-airplay="allow" controlslist="nodownload" tabindex="-1"
-                    preload="metadata" src="https://video.golem.de/download/$videoid[1]"></video>                                                                      
+                    preload="metadata" src="https://video.golem.de/download/{$videoid[1]}"></video>                                                                      
                 EOT;
             }
         }
@@ -193,7 +184,7 @@ class GolemBridge extends FeedExpander
             $article->find('div.go-article-header__intro, p, h1, h2, h3, pre, ul, ol, .go-media img[src*="."], .go-media figcaption,
                     table, iframe, video, img') as $element
         ) {
-            if (!str_contains($prevcontent, $element)) {
+            if (! str_contains($prevcontent, $element)) {
                 $item .= $element;
             }
         }

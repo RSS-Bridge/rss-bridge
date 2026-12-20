@@ -5,9 +5,13 @@ declare(strict_types=1);
 class GitHubReleaseBridge extends BridgeAbstract
 {
     const NAME = 'GitHub Releases';
+
     const URI = 'https://github.com';
+
     const DESCRIPTION = 'Returns releases for a GitHub repository (excludes tag-only entries)';
+
     const MAINTAINER = 'kiliankoe';
+
     const CACHE_TIMEOUT = 3600;
 
     const CONFIGURATION = [
@@ -22,23 +26,23 @@ class GitHubReleaseBridge extends BridgeAbstract
             'type' => 'text',
             'required' => true,
             'exampleValue' => 'RSS-Bridge',
-            'title' => 'GitHub user or organization'
+            'title' => 'GitHub user or organization',
         ],
         'repo' => [
             'name' => 'Repository',
             'type' => 'text',
             'required' => true,
             'exampleValue' => 'rss-bridge',
-            'title' => 'GitHub repository name'
+            'title' => 'GitHub repository name',
         ],
         'pre_release' => [
             'name' => 'Include pre-releases',
             'type' => 'checkbox',
-            'title' => 'Include pre-releases in the feed'
+            'title' => 'Include pre-releases in the feed',
         ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $owner = $this->getInput('owner');
         $repo = $this->getInput('repo');
@@ -56,7 +60,7 @@ class GitHubReleaseBridge extends BridgeAbstract
         $json = getContents($url, $headers);
         $releases = json_decode($json, true);
 
-        if (!is_array($releases)) {
+        if (! is_array($releases)) {
             throwServerException('Unable to parse JSON response from GitHub API');
         }
 
@@ -67,7 +71,7 @@ class GitHubReleaseBridge extends BridgeAbstract
                 continue;
             }
 
-            if ($release['prerelease'] && !$includePrereleases) {
+            if ($release['prerelease'] && ! $includePrereleases) {
                 continue;
             }
 
@@ -77,14 +81,14 @@ class GitHubReleaseBridge extends BridgeAbstract
             }
 
             $content = '';
-            if (!empty($release['body'])) {
+            if (! empty($release['body'])) {
                 $content = markdownToHtml($release['body']);
             }
 
             $enclosures = [];
-            if (!empty($release['assets'])) {
+            if (! empty($release['assets'])) {
                 foreach ($release['assets'] as $asset) {
-                    if (!empty($asset['browser_download_url'])) {
+                    if (! empty($asset['browser_download_url'])) {
                         $enclosures[] = $asset['browser_download_url'];
                     }
                 }
@@ -122,7 +126,7 @@ class GitHubReleaseBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         if (filter_var($url, FILTER_VALIDATE_URL, FILTER_FLAG_PATH_REQUIRED) === false) {
             return null;

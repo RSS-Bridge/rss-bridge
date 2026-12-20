@@ -3,12 +3,16 @@
 class WirecutterDealsBridge extends BridgeAbstract
 {
     const NAME = 'Wirecutter Deals';
+
     const URI = 'https://www.nytimes.com/wirecutter/deals/';
+
     const DESCRIPTION = 'Deals from The Wirecutter';
+
     const MAINTAINER = 'Vynce';
+
     const CACHE_TIMEOUT = 900; // 15 minutes
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
         $json = $html->getElementById('__NEXT_DATA__');
@@ -27,7 +31,7 @@ class WirecutterDealsBridge extends BridgeAbstract
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return <<<'EOD'
         data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAD7klEQ
@@ -53,7 +57,10 @@ class WirecutterDealsBridge extends BridgeAbstract
         EOD;
     }
 
-    private function jsonToHtml($node)
+    /**
+     * @param array<string, mixed> $node
+     */
+    private function jsonToHtml(array $node): string
     {
         if ($node['type'] == 'text') {
             return htmlspecialchars($node['data'], ENT_QUOTES, 'UTF-8');
@@ -84,7 +91,7 @@ class WirecutterDealsBridge extends BridgeAbstract
         return '';
     }
 
-    private function generateContent($deal)
+    private function generateContent($deal): string
     {
         $img_link = $deal->image->source;
         $content = "<p><img src=\"https://cdn.thewirecutter.com/{$img_link}?width=314&amp;quality=75&amp;crop=3:2&amp;auto=webp\"></p>";
@@ -92,7 +99,7 @@ class WirecutterDealsBridge extends BridgeAbstract
         $content .= "<p><strong>\${$deal->price}</strong> <del>\${$deal->streetPrice}</del></p>";
 
         foreach ($deal->buyButtons as $buy) {
-            $content .= "<p>Buy from <a href=\"{$buy->url}\">$buy->merchant</a>";
+            $content .= "<p>Buy from <a href=\"{$buy->url}\">{$buy->merchant}</a>";
             if ($buy->promo->effect) {
                 $content .= " {$buy->promo->effect}";
             }

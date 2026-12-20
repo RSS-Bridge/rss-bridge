@@ -5,9 +5,13 @@ declare(strict_types=1);
 class ThePintBridge extends BridgeAbstract
 {
     const NAME = 'The Pint';
+
     const URI = 'https://www.thepint.news/';
+
     const DESCRIPTION = 'The Pint archive posts';
+
     const MAINTAINER = 'jacob';
+
     const CACHE_TIMEOUT = 1800;
 
     const PARAMETERS = [[
@@ -24,10 +28,10 @@ class ThePintBridge extends BridgeAbstract
         ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
-        $fulltext = (bool)$this->getInput('fulltext');
-        $limit = (int)($this->getInput('limit') ?: 10);
+        $fulltext = (bool) $this->getInput('fulltext');
+        $limit = (int) ($this->getInput('limit') ?: 10);
 
         if ($limit < 1 || $limit > 50) {
             throwClientException('Limit must be between 1 and 50');
@@ -38,14 +42,14 @@ class ThePintBridge extends BridgeAbstract
 
         $urls = [];
         foreach ($dom->find('a[href*="/p/"], a[href^="p/"]') as $a) {
-            $href = trim((string)$a->href);
+            $href = trim((string) $a->href);
             if ($href === '') {
                 continue;
             }
 
             $url = urljoin(self::URI, $href);
 
-            if (!preg_match('#/p/[a-z0-9\\-]+#i', $url)) {
+            if (! preg_match('#/p/[a-z0-9\\-]+#i', $url)) {
                 continue;
             }
 
@@ -67,7 +71,7 @@ class ThePintBridge extends BridgeAbstract
     {
         $html = getContents($url);
 
-        if (!$html || trim($html) === '') {
+        if (! $html || trim($html) === '') {
             throwServerException('Empty response from article page: ' . $url);
         }
 
@@ -116,11 +120,11 @@ class ThePintBridge extends BridgeAbstract
 
         return array_filter(
             $item,
-            static fn($v) => $v !== null && $v !== ''
+            static fn ($v): bool => $v !== null && $v !== ''
         );
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         if (preg_match('#^https?://(www\\.)?thepint\\.news(?:/archive)?/?$#i', $url)) {
             return [];

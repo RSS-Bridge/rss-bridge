@@ -3,8 +3,11 @@
 class DanbooruBridge extends BridgeAbstract
 {
     const MAINTAINER = 'mitsukarenai, logmanoriginal';
+
     const NAME = 'Danbooru';
+
     const URI = 'https://danbooru.donmai.us/';
+
     const CACHE_TIMEOUT = 1800; // 30min
     const DESCRIPTION = 'Returns images from given page';
 
@@ -13,22 +16,24 @@ class DanbooruBridge extends BridgeAbstract
             'p' => [
                 'name' => 'page',
                 'defaultValue' => 1,
-                'type' => 'number'
+                'type' => 'number',
             ],
             't' => [
                 'type' => 'text',
                 'name' => 'tags',
                 'exampleValue' => 'cosplay',
-            ]
+            ],
         ],
-        0 => []
+        0 => [],
     ];
 
     const PATHTODATA = 'article';
+
     const IDATTRIBUTE = 'data-id';
+
     const TAGATTRIBUTE = 'alt';
 
-    protected function getFullURI()
+    protected function getFullURI(): string
     {
         return $this->getURI()
         . 'posts?&page=' . $this->getInput('p')
@@ -40,14 +45,14 @@ class DanbooruBridge extends BridgeAbstract
         return $element->find('img', 0)->getAttribute(static::TAGATTRIBUTE);
     }
 
-    protected function getItemFromElement($element)
+    protected function getItemFromElement($element): array
     {
         // Fix links
         defaultLinkTo($element, $this->getURI());
 
         $item = [];
         $item['uri'] = html_entity_decode($element->find('a', 0)->href);
-        $item['postid'] = (int)preg_replace('/[^0-9]/', '', $element->getAttribute(static::IDATTRIBUTE));
+        $item['postid'] = (int) preg_replace('/[^0-9]/', '', $element->getAttribute(static::IDATTRIBUTE));
         $item['timestamp'] = time();
         $thumbnailUri = $element->find('img', 0)->src;
         $item['categories'] = array_filter(explode(' ', $this->getTags($element)));
@@ -62,7 +67,7 @@ class DanbooruBridge extends BridgeAbstract
         return $item;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOMCached($this->getFullURI());
 

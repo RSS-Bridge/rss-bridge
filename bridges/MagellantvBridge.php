@@ -3,9 +3,13 @@
 class MagellantvBridge extends BridgeAbstract
 {
     const NAME = 'Magellantv articles';
+
     const URI = 'https://www.magellantv.com/articles';
+
     const DESCRIPTION = 'Articles of the documentery streaming service Magellantv';
+
     const MAINTAINER = 'Vincentvd';
+
     const CACHE_TIMEOUT = 60; // 15 minutes
     const PARAMETERS = [
         [
@@ -27,30 +31,33 @@ class MagellantvBridge extends BridgeAbstract
                     'Space' => 'space',
                     'Travel & adventure' => 'travel-adventure',
                     'True crime' => 'true-crime',
-                    'War & military' => 'war-military'
+                    'War & military' => 'war-military',
                 ],
-            ]
-        ]
+            ],
+        ],
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.magellantv.com/favicon-32x32.png';
     }
 
-    private function retrieveTags($article)
+    /**
+     * @return mixed[]
+     */
+    private function retrieveTags($article): array
     {
         // Retrieve all tags from an article and store in array
         $article_tags_list = $article->find('div.articleCategory_article-category-tag__uEAXz > a');
         $tags = [];
         foreach ($article_tags_list as $tag) {
-            array_push($tags, $tag->plaintext);
+            $tags[] = $tag->plaintext;
         }
 
         return $tags;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         // Determine URL based on topic
         $topic = $this->getInput('topic');
@@ -63,7 +70,7 @@ class MagellantvBridge extends BridgeAbstract
 
         // Check whether items exists
         $article_list = $dom->find('div.articlePreview_preview-card__mLMOm');
-        if (count($article_list) == 0) {
+        if (count($article_list) === 0) {
             throw new Exception(sprintf('Unable to find css selector on `%s`', $url));
         }
 
@@ -79,7 +86,7 @@ class MagellantvBridge extends BridgeAbstract
                 'uri' => $title->href,
                 'timestamp' => strtotime($meta_information->find('div.articlePreview_article-date__8Jyfn', 0)->plaintext),
                 'author' => $meta_information->find('div.articlePreview_article-author__Ie0_u > span', 1)->plaintext,
-                'categories' => $tags_list
+                'categories' => $tags_list,
             ];
 
             $this->items[] = $item;

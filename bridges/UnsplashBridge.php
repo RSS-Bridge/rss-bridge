@@ -3,8 +3,11 @@
 class UnsplashBridge extends BridgeAbstract
 {
     const MAINTAINER = 'nel50n, langfingaz';
+
     const NAME = 'Unsplash';
+
     const URI = 'https://unsplash.com/';
+
     const CACHE_TIMEOUT = 43200; // 12h
     const DESCRIPTION = 'Returns the latest photos from Unsplash';
 
@@ -12,13 +15,13 @@ class UnsplashBridge extends BridgeAbstract
         'u' => [
             'name' => 'Filter by username (optional)',
             'type' => 'text',
-            'defaultValue' => 'unsplash'
+            'defaultValue' => 'unsplash',
         ],
         'm' => [
             'name' => 'Max number of photos',
             'type' => 'number',
             'defaultValue' => 20,
-            'required' => true
+            'required' => true,
         ],
         'prev_q' => [
             'name' => 'Preview quality',
@@ -29,7 +32,7 @@ class UnsplashBridge extends BridgeAbstract
                 'small' => 'small',
                 'thumb' => 'thumb',
             ],
-            'defaultValue' => 'regular'
+            'defaultValue' => 'regular',
         ],
         'w' => [
             'name' => 'Max download width (optional)',
@@ -42,10 +45,10 @@ class UnsplashBridge extends BridgeAbstract
             'exampleValue' => 75,
             'type' => 'number',
             'defaultValue' => 75,
-        ]
+        ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $filteredUser = $this->getInput('u');
         $width = $this->getInput('w');
@@ -54,7 +57,7 @@ class UnsplashBridge extends BridgeAbstract
         $jpgQuality = $this->getInput('jpg_q');
 
         $url = 'https://unsplash.com/napi';
-        if (strlen($filteredUser) > 0) {
+        if ((string) $filteredUser !== '') {
             $url .= '/users/' . $filteredUser;
         }
         $url .= '/photos?page=1&per_page=' . $max;
@@ -77,7 +80,7 @@ class UnsplashBridge extends BridgeAbstract
             $item['uri'] = $uri;
 
             // Get title from description
-            if (is_null($json_item['description'])) {
+            if ($json_item['description'] === null) {
                 $item['title'] = 'Unsplash picture from ' . $json_item['user']['name'];
             } else {
                 $item['title'] = $json_item['description'];
@@ -107,13 +110,12 @@ class UnsplashBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         $filteredUser = $this->getInput('u') ?? '';
-        if (strlen($filteredUser) > 0) {
+        if ((string) $filteredUser !== '') {
             return $filteredUser . ' - ' . self::NAME;
-        } else {
-            return self::NAME;
         }
+        return self::NAME;
     }
 }

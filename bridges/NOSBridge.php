@@ -3,8 +3,11 @@
 class NOSBridge extends BridgeAbstract
 {
     const NAME = 'NOS Nieuws & Sport';
+
     const URI = 'https://www.nos.nl';
+
     const DESCRIPTION = 'NOS Nieuws & Sport';
+
     const MAINTAINER = 'wouterkoch';
 
     const PARAMETERS = [
@@ -30,16 +33,16 @@ class NOSBridge extends BridgeAbstract
                     'Schaatsen' => 'sport/schaatsen',
                     'Tennis' => 'sport/tennis',
                 ],
-            ]
-        ]
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = sprintf('https://www.nos.nl/%s', $this->getInput('topic'));
         $dom = getSimpleHTMLDOM($url);
         $dom = $dom->find('main#content > div > section > ul', 0);
-        if (!$dom) {
+        if (! $dom) {
             throw new \Exception(sprintf('Unable to find css selector on `%s`', $url));
         }
         $dom = defaultLinkTo($dom, $this->getURI());

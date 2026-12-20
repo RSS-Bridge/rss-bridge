@@ -3,16 +3,19 @@
 class RadioMelodieBridge extends BridgeAbstract
 {
     const NAME = 'Radio Melodie Actu';
+
     const URI = 'https://www.radiomelodie.com';
+
     const DESCRIPTION = 'Retourne les actualités publiées par Radio Melodie';
+
     const MAINTAINER = 'sysadminstory';
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::URI . '/img/favicon.png';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI . '/actu/');
         $list = $html->find('div[class=listArticles]', 0)->children();
@@ -31,8 +34,7 @@ class RadioMelodieBridge extends BridgeAbstract
 
                 // Fix the CSS for the author
                 $textDOM->find('div[class=author]', 0)->find('img', 0)
-                       ->setAttribute('style', 'width: 60px; margin: 0 15px; display: inline-block; vertical-align: top;');
-
+                    ->setAttribute('style', 'width: 60px; margin: 0 15px; display: inline-block; vertical-align: top;');
 
                 // Initialise arrays
                 $item = [];
@@ -100,7 +102,7 @@ class RadioMelodieBridge extends BridgeAbstract
     /*
      * Function to rewrite image URL to use the real Image URL and not the resized one (which is very slow)
      */
-    private function rewriteImage($url)
+    private function rewriteImage($url): string
     {
         $parts = explode('?', $url);
         parse_str(html_entity_decode($parts[1]), $params);
@@ -110,7 +112,7 @@ class RadioMelodieBridge extends BridgeAbstract
     /*
      * Function to rewrite Audio Players to use the <audio> tag and not the javascript audio player
      */
-    private function rewriteAudioPlayers($html)
+    private function rewriteAudioPlayers(\simple_html_dom $html): void
     {
         // Find all audio Players
         $audioPlayers = $html->find('div[class=audioPlayer]');
@@ -135,7 +137,7 @@ class RadioMelodieBridge extends BridgeAbstract
     /*
      * Function to parse the article date
      */
-    private function parseDate($date_fr)
+    private function parseDate(string $date_fr): int|false
     {
         // French date texts
         $search_fr = [
@@ -157,7 +159,7 @@ class RadioMelodieBridge extends BridgeAbstract
             'jeudi',
             'vendredi',
             'samedi',
-            'dimanche'
+            'dimanche',
         ];
 
         // English replacement date text
@@ -180,7 +182,7 @@ class RadioMelodieBridge extends BridgeAbstract
             'thursday',
             'friday',
             'saturday',
-            'sunday'
+            'sunday',
         ];
 
         $dateFormat = 'l j F Y \à H:i';

@@ -5,9 +5,13 @@ declare(strict_types=1);
 class GithubPackagesBridge extends BridgeAbstract
 {
     const NAME = 'GitHub Packages Bridge';
+
     const MAINTAINER = 'rsd76';
+
     const URI = 'https://github.com/';
+
     const DESCRIPTION = 'List GitHub packages or versions for organization, user or project';
+
     const CACHE_TIMEOUT = 3600;
 
     const PARAMETERS = [
@@ -17,7 +21,7 @@ class GithubPackagesBridge extends BridgeAbstract
                 'name' => 'GitHub organization/user',
                 'exampleValue' => 'RSS-Bridge',
                 'required' => true,
-                'title' => 'Name of the orgarnization/user: https://github.com/<org>/...'
+                'title' => 'Name of the orgarnization/user: https://github.com/<org>/...',
 
             ],
             'repository' => [
@@ -25,14 +29,14 @@ class GithubPackagesBridge extends BridgeAbstract
                 'name' => 'GitHub repository',
                 'exampleValue' => 'rss-bridge',
                 'required' => false,
-                'title' => 'Name of the repository: https://github.com/<org>/<repository>'
+                'title' => 'Name of the repository: https://github.com/<org>/<repository>',
             ],
             'packagename' => [
                 'type' => 'text',
                 'name' => 'Package name',
                 'exampleValue' => 'rss-bridge',
                 'required' => false,
-                'title' => 'Name of the package. Example "rss-bridge" or "curl-container/curl".'
+                'title' => 'Name of the package. Example "rss-bridge" or "curl-container/curl".',
             ],
             'packagetype' => [
                 'type' => 'list',
@@ -43,21 +47,21 @@ class GithubPackagesBridge extends BridgeAbstract
                     'Maven' => 'maven',
                     'npm' => 'npm',
                     'NuGet' => 'nuget',
-                    'RubyGems' => 'rubygems'
+                    'RubyGems' => 'rubygems',
                 ],
                 'defaultValue' => 'container',
-                'title' => 'Type of package. Do not select "All" if a package name is provided.'
-            ]
-        ]
+                'title' => 'Type of package. Do not select "All" if a package name is provided.',
+            ],
+        ],
     ];
 
-    private function getPackageUri()
+    private function getPackageUri(): string
     {
-        if (!empty($this->getInput('organization')) && !empty($this->getInput('repository')) && !empty($this->getInput('packagename'))) {
+        if (! empty($this->getInput('organization')) && ! empty($this->getInput('repository')) && ! empty($this->getInput('packagename'))) {
             if ($this->getInput('packagetype') === 'all') {
                 throwClientException('Do not provide package type as "all" when specifying a package name.');
             }
-        } elseif (!empty($this->getInput('organization')) && empty($this->getInput('repository')) && !empty($this->getInput('packagename'))) {
+        } elseif (! empty($this->getInput('organization')) && empty($this->getInput('repository')) && ! empty($this->getInput('packagename'))) {
             throwClientException('Provide a repository when providing a package name or do not provide the package name.');
         } elseif (empty($this->getInput('organization'))) {
             throwClientException('Provide at least an organization.');
@@ -65,7 +69,7 @@ class GithubPackagesBridge extends BridgeAbstract
         return $this->getUri();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         /*
           Use helper function defaultLinkTo to replace all relative URLs to absolute URLs.
@@ -101,21 +105,21 @@ class GithubPackagesBridge extends BridgeAbstract
                     'title' => $a->plaintext,
                     'uri' => $a->href,
                     'uid' => $a->href,
-                    'timestamp' => strtotime($published->datetime)
+                    'timestamp' => strtotime($published->datetime),
                 ];
             }
         } else {
             $divs = $dom->find('div[class=col-10 d-flex flex-auto flex-column]');
             foreach ($divs as $div) {
                 $a = ($div->find('a[class=Label mr-1 mb-2 text-normal]'))[0];
-                if (!$a) {
+                if (! $a) {
                     $a = ($div->find('a[class=Link--primary text-bold f4]'))[0];
                 }
-                if (!$a) {
+                if (! $a) {
                     $a = ($div->find('a[class=Label Label--success mr-1 mb-2]'))[0];
                 }
                 $published = ($div->find('small[class=color-fg-muted]'))[0];
-                if (!$published) {
+                if (! $published) {
                     $published = ($div->find('div[class=f6 color-fg-muted]'))[0];
                 }
                 if (preg_match('/[0-9]+ (hour|hours|day|days|week|weeks|month|months|year|years) ago/', $published->plaintext, $ago)) {
@@ -123,13 +127,13 @@ class GithubPackagesBridge extends BridgeAbstract
                         'title' => $a->plaintext,
                         'uri' => $a->href,
                         'uid' => $a->href,
-                        'timestamp' => strtotime($ago[0])
+                        'timestamp' => strtotime($ago[0]),
                     ];
                 } else {
                     $this->items[] = [
                         'title' => $a->plaintext,
                         'uri' => $a->href,
-                        'uid' => $a->href
+                        'uid' => $a->href,
                     ];
                 }
             }
@@ -160,7 +164,7 @@ class GithubPackagesBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getUri()
+    public function getUri(): string
     {
         $packagetype = $this->getInput('packagetype');
         if ($this->getInput('organization')) {

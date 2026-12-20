@@ -3,9 +3,13 @@
 class ArtStationBridge extends BridgeAbstract
 {
     const NAME = 'ArtStation';
+
     const URI = 'https://www.artstation.com';
+
     const DESCRIPTION = 'Fetches the latest ten artworks from a search query on ArtStation.';
+
     const MAINTAINER = 'thefranke';
+
     const CACHE_TIMEOUT = 3600; // 1h
 
     const PARAMETERS = [
@@ -13,35 +17,35 @@ class ArtStationBridge extends BridgeAbstract
             'q' => [
                 'name' => 'Search term',
                 'required' => true,
-                'exampleValue'  => 'bird'
-            ]
-        ]
+                'exampleValue'  => 'bird',
+            ],
+        ],
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.artstation.com/assets/favicon-58653022bc38c1905ac7aa1b10bffa6b.ico';
     }
 
-    public function getName()
+    public function getName(): string
     {
         return self::NAME . ': ' . $this->getInput('q');
     }
 
-    private function fetchSearch($searchQuery)
+    private function fetchSearch($searchQuery): mixed
     {
         $data = '{"query":"' . $searchQuery . '","page":1,"per_page":50,"sorting":"date",';
         $data .= '"pro_first":"1","filters":[],"additional_fields":[]}';
 
         $header = [
             'Content-Type: application/json',
-            'Accept: application/json'
+            'Accept: application/json',
         ];
 
         $opts = [
             CURLOPT_POST => true,
             CURLOPT_POSTFIELDS => $data,
-            CURLOPT_RETURNTRANSFER => true
+            CURLOPT_RETURNTRANSFER => true,
         ];
 
         $jsonSearchURL = self::URI . '/api/v2/search/projects.json';
@@ -49,14 +53,14 @@ class ArtStationBridge extends BridgeAbstract
         return json_decode($jsonSearchStr);
     }
 
-    private function fetchProject($hashID)
+    private function fetchProject($hashID): mixed
     {
         $jsonProjectURL = self::URI . '/projects/' . $hashID . '.json';
         $jsonProjectStr = getContents($jsonProjectURL);
         return json_decode($jsonProjectStr);
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $searchTerm = $this->getInput('q');
         $jsonQuery = $this->fetchSearch($searchTerm);

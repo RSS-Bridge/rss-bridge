@@ -3,9 +3,13 @@
 class FlaschenpostBridge extends BridgeAbstract
 {
     const NAME = 'Flaschenpost';
+
     const URI = 'https://www.flaschenpost.de/';
+
     const DESCRIPTION = 'Aktuelle Angebote auf Flaschenpost.de';
+
     const MAINTAINER = 'sal0max';
+
     const CACHE_TIMEOUT = 3600; // 1 hour
     const PARAMETERS = [
         [
@@ -49,132 +53,110 @@ class FlaschenpostBridge extends BridgeAbstract
                 'name' => 'Haushalt',
                 'type' => 'checkbox',
             ],
-        ]
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $categories = [];
         if ($this->getInput('water')) {
-            array_push(
-                $categories,
-                'wasser/spritzig',
-                'wasser/medium',
-                'wasser/still',
-                'wasser/aromatisiert',
-                'wasser/heilwasser',
-                'wasser/bio-wasser',
-                'wasser/gourmet'
-            );
+            $categories[] = 'wasser/spritzig';
+            $categories[] = 'wasser/medium';
+            $categories[] = 'wasser/still';
+            $categories[] = 'wasser/aromatisiert';
+            $categories[] = 'wasser/heilwasser';
+            $categories[] = 'wasser/bio-wasser';
+            $categories[] = 'wasser/gourmet';
         }
         if ($this->getInput('beer')) {
-            array_push(
-                $categories,
-                'bier/alkoholfrei',
-                'bier/biermischgetraenke',
-                'bier/craft-beer',
-                'bier/export-lager-maerzen',
-                'bier/helles',
-                'bier/internationale-biere',
-                'bier/koelsch',
-                'bier/land-kellerbier',
-                'bier/malzbier',
-                'bier/pils',
-                'bier/radler',
-                'bier/spezialitaeten',
-                'bier/weizen-weissbier'
-            );
+            $categories[] = 'bier/alkoholfrei';
+            $categories[] = 'bier/biermischgetraenke';
+            $categories[] = 'bier/craft-beer';
+            $categories[] = 'bier/export-lager-maerzen';
+            $categories[] = 'bier/helles';
+            $categories[] = 'bier/internationale-biere';
+            $categories[] = 'bier/koelsch';
+            $categories[] = 'bier/land-kellerbier';
+            $categories[] = 'bier/malzbier';
+            $categories[] = 'bier/pils';
+            $categories[] = 'bier/radler';
+            $categories[] = 'bier/spezialitaeten';
+            $categories[] = 'bier/weizen-weissbier';
         }
         if ($this->getInput('lemonade')) {
-            array_push(
-                $categories,
-                'limonade/cola',
-                'limonade/orangenlimonade',
-                'limonade/zitronenlimonade',
-                'limonade/cola-mix',
-                'limonade/teegetraenke',
-                'limonade/fassbrause',
-                'limonade/mate',
-                'limonade/bio',
-                'limonade/zum-mixen',
-                'limonade/sonstige-limos'
-            );
+            $categories[] = 'limonade/cola';
+            $categories[] = 'limonade/orangenlimonade';
+            $categories[] = 'limonade/zitronenlimonade';
+            $categories[] = 'limonade/cola-mix';
+            $categories[] = 'limonade/teegetraenke';
+            $categories[] = 'limonade/fassbrause';
+            $categories[] = 'limonade/mate';
+            $categories[] = 'limonade/bio';
+            $categories[] = 'limonade/zum-mixen';
+            $categories[] = 'limonade/sonstige-limos';
         }
         if ($this->getInput('juice')) {
-            array_push(
-                $categories,
-                'saft-und-schorle/apfelsaft',
-                'saft-und-schorle/apfelschorle',
-                'saft-und-schorle/orangensaft',
-                'saft-und-schorle/multivitaminsaft',
-                'saft-und-schorle/maracujasaft',
-                'saft-und-schorle/traubensaft',
-                'saft-und-schorle/johannisbeersaft',
-                'saft-und-schorle/rhabarbersaft',
-                'saft-und-schorle/rhabarberschorle',
-                'saft-und-schorle/kirschsaft',
-                'saft-und-schorle/sonstige-saefte',
-                'saft-und-schorle/sonstige-schorlen'
-            );
+            $categories[] = 'saft-und-schorle/apfelsaft';
+            $categories[] = 'saft-und-schorle/apfelschorle';
+            $categories[] = 'saft-und-schorle/orangensaft';
+            $categories[] = 'saft-und-schorle/multivitaminsaft';
+            $categories[] = 'saft-und-schorle/maracujasaft';
+            $categories[] = 'saft-und-schorle/traubensaft';
+            $categories[] = 'saft-und-schorle/johannisbeersaft';
+            $categories[] = 'saft-und-schorle/rhabarbersaft';
+            $categories[] = 'saft-und-schorle/rhabarberschorle';
+            $categories[] = 'saft-und-schorle/kirschsaft';
+            $categories[] = 'saft-und-schorle/sonstige-saefte';
+            $categories[] = 'saft-und-schorle/sonstige-schorlen';
         }
         if ($this->getInput('wine')) {
-            array_push(
-                $categories,
-                'wein-und-mehr/weisswein',
-                'wein-und-mehr/rotwein',
-                'wein-und-mehr/rose',
-                'wein-und-mehr/bio-wein',
-                'wein-und-mehr/sonstige-weine',
-                'wein-und-mehr/sekt-mehr',
-                'wein-und-mehr/probierpakete',
-                'wein-und-mehr/gluehwein'
-            );
+            $categories[] = 'wein-und-mehr/weisswein';
+            $categories[] = 'wein-und-mehr/rotwein';
+            $categories[] = 'wein-und-mehr/rose';
+            $categories[] = 'wein-und-mehr/bio-wein';
+            $categories[] = 'wein-und-mehr/sonstige-weine';
+            $categories[] = 'wein-und-mehr/sekt-mehr';
+            $categories[] = 'wein-und-mehr/probierpakete';
+            $categories[] = 'wein-und-mehr/gluehwein';
         }
         if ($this->getInput('liquor')) {
-            array_push(
-                $categories,
-                'spirituosen/wodka',
-                'spirituosen/gin',
-                'spirituosen/whisky',
-                'spirituosen/rum',
-                'spirituosen/weitere-spirituosen',
-                'spirituosen/kraeuterlikoer',
-                'spirituosen/weitere-likoere',
-                'spirituosen/aperitif'
-            );
+            $categories[] = 'spirituosen/wodka';
+            $categories[] = 'spirituosen/gin';
+            $categories[] = 'spirituosen/whisky';
+            $categories[] = 'spirituosen/rum';
+            $categories[] = 'spirituosen/weitere-spirituosen';
+            $categories[] = 'spirituosen/kraeuterlikoer';
+            $categories[] = 'spirituosen/weitere-likoere';
+            $categories[] = 'spirituosen/aperitif';
         }
         if ($this->getInput('food')) {
-            array_push(
-                $categories,
-                'lebensmittel/veggie-vegan',
-                'lebensmittel/kaffee-tee',
-                'lebensmittel/milch-alternativen',
-                'lebensmittel/tiefkuehltruhe',
-                'lebensmittel/nuesse-trockenobst',
-                'lebensmittel/suesses-salziges',
-                'lebensmittel/nudeln-reis-getreide',
-                'lebensmittel/fertiges-konserven',
-                'lebensmittel/sossen-oele-gewuerze'
-            );
+            $categories[] = 'lebensmittel/veggie-vegan';
+            $categories[] = 'lebensmittel/kaffee-tee';
+            $categories[] = 'lebensmittel/milch-alternativen';
+            $categories[] = 'lebensmittel/tiefkuehltruhe';
+            $categories[] = 'lebensmittel/nuesse-trockenobst';
+            $categories[] = 'lebensmittel/suesses-salziges';
+            $categories[] = 'lebensmittel/nudeln-reis-getreide';
+            $categories[] = 'lebensmittel/fertiges-konserven';
+            $categories[] = 'lebensmittel/sossen-oele-gewuerze';
         }
         if ($this->getInput('household')) {
-            array_push(
-                $categories,
-                'haushalt/hygieneartikel',
-                'haushalt/gesundheit-verhuetung',
-                'haushalt/kueche',
-                'haushalt/haushaltsartikel',
-                'haushalt/spuelen-reinigen',
-                'haushalt/waschen'
-            );
+            $categories[] = 'haushalt/hygieneartikel';
+            $categories[] = 'haushalt/gesundheit-verhuetung';
+            $categories[] = 'haushalt/kueche';
+            $categories[] = 'haushalt/haushaltsartikel';
+            $categories[] = 'haushalt/spuelen-reinigen';
+            $categories[] = 'haushalt/waschen';
         }
 
         foreach ($categories as $category) {
             try {
                 $url = sprintf('https://www.flaschenpost.de/%s?plz=%s', $category, $this->getInput('zip-code'));
                 // Gives redirect on unknown zip-code
-                $html = getSimpleHTMLDOM($url, [], [CURLOPT_FOLLOWLOCATION => false]);
-            } catch (\Exception $e) {
+                $html = getSimpleHTMLDOM($url, [], [
+                    CURLOPT_FOLLOWLOCATION => false,
+                ]);
+            } catch (\Exception) {
                 // skip
                 continue;
             }
@@ -226,11 +208,10 @@ class FlaschenpostBridge extends BridgeAbstract
         if ($this->getInput('household')) {
             $categories[] = 'Haushalt';
         }
-        if (empty($categories)) {
+        if ($categories === []) {
             return $this::NAME;
-        } else {
-            return $this::NAME . ' – ' . implode(', ', $categories);
         }
+        return $this::NAME . ' – ' . implode(', ', $categories);
     }
 
     private function jsToJson(string $js): string
@@ -242,13 +223,13 @@ class FlaschenpostBridge extends BridgeAbstract
         // add double quotes to all keys
         $js = preg_replace('/(?<=[,{])(\w+)(?=:)/', '"$1"', $js);
         // replace all single quotes with double quotes at all values
-        $js = str_replace('\'', '"', $js);
+        $js = str_replace("'", '"', $js);
         // sometimes, there are more than one JSON blocks; we're interested in the first one
         $js = $this->splitJsonObjects($js)[0];
         return $js;
     }
 
-    private function addArticle($article, $product)
+    private function addArticle($article, $product): void
     {
         $regularPrice = $article->trackingDefaultPrice;
         $discountPrice = $article->crossedPrice;
@@ -258,29 +239,29 @@ class FlaschenpostBridge extends BridgeAbstract
 
         // only discounted products
         if ($regularPrice != $discountPrice) {
-            $name = str_replace('"', '\'', $product->name);
+            $name = str_replace('"', "'", $product->name);
             $imageUrl = 'https://image.flaschenpost.de/cdn-cgi/image/width=120,height=120,q=50/articles/small/'
                 . $article->articleId . '.png';
             $pricePerUnit = str_replace(['(', ')'], '', $article->pricePerUnit);
-            $deposit = $article->deposit ? "Pfand: $article->deposit" : 'Pfandfrei';
+            $deposit = $article->deposit ? "Pfand: {$article->deposit}" : 'Pfandfrei';
             $alcohol = $product->alcoholInfo ? str_replace(['enthält', 'Vol.-', 'Alkohol'], '', $product->alcoholInfo)
                 . ' Alkohol' : '';
             $description = <<<EOD
 <div style="padding: 20px; display: flex;">
 <img src="{$imageUrl}" alt="{$name}" style="float: left; margin-right: 35px;"/>
 <p style="display: inline-block; align-self: center; line-height: 1.5rem;">
-$pricePerUnit
+{$pricePerUnit}
 <br>
 {$article->shortDescription}
 <br>
-$deposit
+{$deposit}
 <br>
-$alcohol
+{$alcohol}
 </p>
 </div>
 EOD;
 
-            $item['title'] = "$name: $discountPriceString statt $regularPriceString (-$discount\u{2009}%)";
+            $item['title'] = "{$name}: {$discountPriceString} statt {$regularPriceString} (-{$discount}\u{2009}%)";
             $item['content'] = $description;
 
             // use current date (@midnight) as timestamp
@@ -305,19 +286,19 @@ EOD;
                     break;
                 }
             }
-            if (!$exists) {
+            if (! $exists) {
                 $this->items[] = $item;
             }
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://image.flaschenpost.de/CI/fp-favicon.png';
     }
 
     // https://stackoverflow.com/a/3975706/421140
-    private function recursiveFind(array $haystack, $needle)
+    private function recursiveFind(array $haystack, string $needle)
     {
         $iterator = new \RecursiveArrayIterator($haystack);
         $recursive = new \RecursiveIteratorIterator(
@@ -350,14 +331,20 @@ EOD;
         $q = false;
         $len = strlen($json);
         for ($l = $c = $i = 0; $i < $len; $i++) {
-            $json[$i] == '"' && ($i > 0 ? $json[$i - 1] : '') != '\\' && $q = !$q;
-            if (!$q && in_array($json[$i], [' ', "\r", "\n", "\t"])) {
+            if ($json[$i] == '"' && ($i > 0 ? $json[$i - 1] : '') !== '\\') {
+                $q = ! $q;
+            }
+            if (! $q && in_array($json[$i], [' ', "\r", "\n", "\t"], true)) {
                 continue;
             }
-            in_array($json[$i], ['{', '[']) && !$q && $l++;
-            in_array($json[$i], ['}', ']']) && !$q && $l--;
-            (isset($objects[$c]) && $objects[$c] .= $json[$i]) || $objects[$c] = $json[$i];
-            $c += ($l == 0);
+            if (in_array($json[$i], ['{', '['], true) && ! $q) {
+                $l++;
+            }
+            if (in_array($json[$i], ['}', ']'], true) && ! $q) {
+                $l--;
+            }
+            $objects[$c] = ($objects[$c] ?? '') . $json[$i];
+            $c += ($l === 0);
         }
         return $objects ?? [];
     }

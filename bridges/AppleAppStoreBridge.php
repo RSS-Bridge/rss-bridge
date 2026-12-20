@@ -3,8 +3,11 @@
 class AppleAppStoreBridge extends BridgeAbstract
 {
     const MAINTAINER = 'NohamR';
+
     const NAME = 'Apple App Store';
+
     const URI = 'https://apps.apple.com/';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Returns version updates for a specific application';
 
@@ -12,7 +15,7 @@ class AppleAppStoreBridge extends BridgeAbstract
         'id' => [
             'name'  => 'Application ID',
             'required'  => true,
-            'exampleValue'  => '310633997'
+            'exampleValue'  => '310633997',
         ],
         // 'p' => [
         //     'name'  => 'Platform',
@@ -63,13 +66,13 @@ class AppleAppStoreBridge extends BridgeAbstract
         'debug' => [
             'name' => 'Debug Mode',
             'type' => 'checkbox',
-            'defaultValue' => false
-        ]
+            'defaultValue' => false,
+        ],
     ]];
 
     private $name;
 
-    private function makeHtmlUrl()
+    private function makeHtmlUrl(): string
     {
         $id = $this->getInput('id');
         $country = strtolower($this->getInput('country'));
@@ -98,7 +101,10 @@ class AppleAppStoreBridge extends BridgeAbstract
         return $this->makeHtmlUrl();
     }
 
-    private function getHtmlRequestHeaders()
+    /**
+     * @return array<int, string>
+     */
+    private function getHtmlRequestHeaders(): array
     {
         return [
             'accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7',
@@ -111,14 +117,14 @@ class AppleAppStoreBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (isset($this->name)) {
+        if ($this->name !== null) {
             return sprintf('%s - AppStore Updates', $this->name);
         }
 
         return parent::getName();
     }
 
-    private function debugLog($message)
+    private function debugLog(string $message): void
     {
         if ($this->getInput('debug')) {
             $this->logger->info(sprintf('[AppleAppStoreBridge] %s', $message));
@@ -148,10 +154,10 @@ class AppleAppStoreBridge extends BridgeAbstract
         try {
             $json = Json::decode($serializedServerData);
         } catch (\Exception $e) {
-            throw new \Exception(sprintf('Failed to parse serialized server data: %s', $e->getMessage()));
+            throw new \Exception(sprintf('Failed to parse serialized server data: %s', $e->getMessage()), $e->getCode(), $e);
         }
 
-        if (!isset($json['data']) || empty($json['data'])) {
+        if (! isset($json['data']) || empty($json['data'])) {
             throw new \Exception('No app data found in serialized server data');
         }
 
@@ -159,7 +165,10 @@ class AppleAppStoreBridge extends BridgeAbstract
         return $json['data'][0]['data'] ?? $json['data'][0];
     }
 
-    private function extractAppDetails($data)
+    /**
+     * @param array<string, mixed> $data
+     */
+    private function extractAppDetails(array $data): array
     {
         if (isset($data['lockup'])) {
             $this->name = $data['lockup']['title'] ?? null;
@@ -188,7 +197,10 @@ class AppleAppStoreBridge extends BridgeAbstract
         return [$this->name, 'Unknown Developer'];
     }
 
-    private function getVersionHistory($data)
+    /**
+     * @param array<string, mixed> $data
+     */
+    private function getVersionHistory(array $data): array
     {
         $this->debugLog('Extracting version history from serialized server data');
 
@@ -211,14 +223,14 @@ class AppleAppStoreBridge extends BridgeAbstract
             }
         }
 
-        if (empty($version_history)) {
+        if ($version_history === []) {
             $this->debugLog('No version history found');
         }
 
         return $version_history;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->debugLog('Getting app data');
         $data = $this->getAppData();

@@ -3,43 +3,49 @@
 class SongkickBridge extends BridgeAbstract
 {
     const NAME = 'Songkick';
+
     const URI = 'https://songkick.com/';
+
     const DESCRIPTION = 'Fetches the concerts of an artist';
+
     const MAINTAINER = 'joaomqc';
+
     const CACHE_TIMEOUT = 3600;
-    const PARAMETERS = [ [
+
+    const PARAMETERS = [[
         'artistid' => [
             'name' => 'Artist ID',
             'type' => 'text',
             'required' => true,
             'exampleValue' => '2506696-imagine-dragons',
-        ]
-    ] ];
+        ],
+    ]];
 
     const ARTIST_URI = 'https://www.songkick.com/artists/%s/';
+
     const CALENDAR_URI = self::ARTIST_URI . 'calendar';
 
     private $name = '';
 
-    public function getURI()
+    public function getURI(): string
     {
         return sprintf(self::ARTIST_URI, $this->getInput('artistid'));
     }
 
     public function getName()
     {
-        if (!empty($this->name)) {
+        if (! empty($this->name)) {
             return $this->name . ' - ' . parent::getName();
         }
         return parent::getName();
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://assets.sk-static.com/images/nw/furniture/songkick-logo.svg';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = sprintf(self::CALENDAR_URI, $this->getInput('artistid'));
 
@@ -53,7 +59,7 @@ class SongkickBridge extends BridgeAbstract
 
         $dom = $dom->find('div.container > div.row > div.primary', 0);
 
-        if (!$dom) {
+        if (! $dom) {
             throw new Exception(sprintf('Unable to find css selector on `%s`', $url));
         }
         $dom = defaultLinkTo($dom, $this->getURI());
@@ -77,7 +83,7 @@ class SongkickBridge extends BridgeAbstract
             if ($details->hasClass('festival')) {
                 $categories[] = 'festival';
             }
-            if (!is_null($details->find('.outdoor', 0))) {
+            if ($details->find('.outdoor', 0) !== null) {
                 $categories[] = 'outdoor';
             }
 

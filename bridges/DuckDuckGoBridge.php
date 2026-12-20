@@ -3,19 +3,23 @@
 class DuckDuckGoBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Astalaseven';
+
     const NAME = 'DuckDuckGo';
+
     const URI = 'https://duckduckgo.com/';
+
     const CACHE_TIMEOUT = 21600; // 6h
     const DESCRIPTION = 'Returns results from DuckDuckGo.';
 
     const SORT_DATE = ' sort:date';
+
     const SORT_RELEVANCE = '';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'u' => [
             'name' => 'keyword',
             'exampleValue' => 'duck',
-            'required' => true
+            'required' => true,
         ],
         'sort' => [
             'name' => 'sort by',
@@ -23,13 +27,13 @@ class DuckDuckGoBridge extends BridgeAbstract
             'required' => false,
             'values' => [
                 'date' => self::SORT_DATE,
-                'relevance' => self::SORT_RELEVANCE
+                'relevance' => self::SORT_RELEVANCE,
             ],
-            'defaultValue' => self::SORT_DATE
-        ]
+            'defaultValue' => self::SORT_DATE,
+        ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $query = [
             'kd' => '-1',

@@ -14,7 +14,7 @@
  *
  * This class extends {@see BridgeAbstract}, which means it incorporates and
  * extends all of its functionality.
- **/
+ */
 abstract class XPathAbstract extends BridgeAbstract
 {
     /**
@@ -265,7 +265,7 @@ abstract class XPathAbstract extends BridgeAbstract
 
     /**
      * XPath expression for extracting an item timestamp from the item context
-     * @return string
+     * @return string|null
      */
     protected function getExpressionItemTimestamp()
     {
@@ -293,7 +293,6 @@ abstract class XPathAbstract extends BridgeAbstract
 
     /**
      * Fix encoding
-     * @return bool
      */
     protected function getSettingFixEncoding(): bool
     {
@@ -302,7 +301,6 @@ abstract class XPathAbstract extends BridgeAbstract
 
     /**
      * Use raw item content
-     * @return bool
      */
     protected function getSettingUseRawItemContent(): bool
     {
@@ -313,39 +311,26 @@ abstract class XPathAbstract extends BridgeAbstract
      * Internal helper method for quickly accessing all the user defined constants
      * in derived classes
      *
-     * @param $name
-     * @return bool|string
+     * @return bool|string|null
      */
-    private function getParam($name)
+    private function getParam(string $name)
     {
-        switch ($name) {
-            case 'url':
-                return $this->getSourceUrl();
-            case 'feed_title':
-                return $this->getExpressionTitle();
-            case 'feed_icon':
-                return $this->getExpressionIcon();
-            case 'item':
-                return $this->getExpressionItem();
-            case 'title':
-                return $this->getExpressionItemTitle();
-            case 'content':
-                return $this->getExpressionItemContent();
-            case 'uri':
-                return $this->getExpressionItemUri();
-            case 'author':
-                return $this->getExpressionItemAuthor();
-            case 'timestamp':
-                return $this->getExpressionItemTimestamp();
-            case 'enclosures':
-                return $this->getExpressionItemEnclosures();
-            case 'categories':
-                return $this->getExpressionItemCategories();
-            case 'fix_encoding':
-                return $this->getSettingFixEncoding();
-            case 'raw_content':
-                return $this->getSettingUseRawItemContent();
-        }
+        return match ($name) {
+            'url' => $this->getSourceUrl(),
+            'feed_title' => $this->getExpressionTitle(),
+            'feed_icon' => $this->getExpressionIcon(),
+            'item' => $this->getExpressionItem(),
+            'title' => $this->getExpressionItemTitle(),
+            'content' => $this->getExpressionItemContent(),
+            'uri' => $this->getExpressionItemUri(),
+            'author' => $this->getExpressionItemAuthor(),
+            'timestamp' => $this->getExpressionItemTimestamp(),
+            'enclosures' => $this->getExpressionItemEnclosures(),
+            'categories' => $this->getExpressionItemCategories(),
+            'fix_encoding' => $this->getSettingFixEncoding(),
+            'raw_content' => $this->getSettingUseRawItemContent(),
+            default => null,
+        };
     }
 
     /**
@@ -361,8 +346,7 @@ abstract class XPathAbstract extends BridgeAbstract
     /**
      * Should provide the feeds title
      *
-     * @param \DOMXPath $xpath
-     * @return string
+     * @return string|null
      */
     protected function provideFeedTitle(\DOMXPath $xpath)
     {
@@ -370,13 +354,13 @@ abstract class XPathAbstract extends BridgeAbstract
         if (count($title) === 1) {
             return $this->fixEncoding($this->getItemValueOrNodeValue($title));
         }
+        return null;
     }
 
     /**
      * Should provide the URL of the feed's favicon
      *
-     * @param \DOMXPath $xpath
-     * @return string
+     * @return string|null
      */
     protected function provideFeedIcon(\DOMXPath $xpath)
     {
@@ -384,12 +368,12 @@ abstract class XPathAbstract extends BridgeAbstract
         if (count($icon) === 1) {
             return $this->cleanMediaUrl($this->getItemValueOrNodeValue($icon));
         }
+        return null;
     }
 
     /**
      * Should provide the feed's items.
      *
-     * @param \DOMXPath $xpath
      * @return \DOMNodeList|false
      */
     protected function provideFeedItems(\DOMXPath $xpath)
@@ -397,7 +381,7 @@ abstract class XPathAbstract extends BridgeAbstract
         return @$xpath->query($this->getParam('item'));
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->feedUri = $this->getParam('url');
 
@@ -434,33 +418,33 @@ abstract class XPathAbstract extends BridgeAbstract
             ];
             foreach ($parameters as $parameter) {
                 $expression = $this->getParam($parameter);
-                if ('' === $expression) {
+                if ($expression === '') {
                     continue;
                 }
 
-                //can be a string or DOMNodeList, depending on the expression result
+                // can be a string or DOMNodeList, depending on the expression result
                 $typedResult = @$xpath->evaluate($expression, $entry);
                 if (
                     $typedResult === false || ($typedResult instanceof \DOMNodeList && count($typedResult) === 0)
-                    || (is_string($typedResult) && strlen(trim($typedResult)) === 0)
+                    || (is_string($typedResult) && trim($typedResult) === '')
                 ) {
                     continue;
                 }
 
-                if ('categories' === $parameter && $typedResult instanceof \DOMNodeList) {
+                if ($parameter === 'categories' && $typedResult instanceof \DOMNodeList) {
                     $value = [];
                     foreach ($typedResult as $domNode) {
                         $value[] = $this->getItemValueOrNodeValue($domNode, false);
                     }
                 } else {
-                    $value = $this->getItemValueOrNodeValue($typedResult, 'content' === $parameter);
+                    $value = $this->getItemValueOrNodeValue($typedResult, $parameter === 'content');
                 }
 
                 $item[$parameter] = $this->formatParamValue($parameter, $value);
             }
 
             $itemId = $this->generateItemId($item);
-            if (null !== $itemId) {
+            if ($itemId !== null) {
                 $item['uid'] = $itemId;
             }
 
@@ -469,14 +453,12 @@ abstract class XPathAbstract extends BridgeAbstract
     }
 
     /**
-     * @param $param
-     * @param $value
-     * @return string|array
+     * @return string|array|int|false|null
      */
     protected function formatParamValue($param, $value)
     {
-        $value = is_array($value) ? array_map('trim', $value) : trim($value);
-        $value = is_array($value) ? array_map([$this, 'fixEncoding'], $value) : $this->fixEncoding($value);
+        $value = is_array($value) ? array_map(trim(...), $value) : trim($value);
+        $value = is_array($value) ? array_map($this->fixEncoding(...), $value) : $this->fixEncoding($value);
         switch ($param) {
             case 'title':
                 return $this->formatItemTitle($value);
@@ -532,12 +514,12 @@ abstract class XPathAbstract extends BridgeAbstract
      */
     protected function formatItemUri($value)
     {
-        if (strlen($value) === 0) {
+        if ((string) $value === '') {
             return '';
         }
         if (
-            strpos($value, 'http://') === 0
-            || strpos($value, 'https://') === 0
+            str_starts_with($value, 'http://')
+            || str_starts_with($value, 'https://')
         ) {
             return $value;
         }
@@ -577,9 +559,9 @@ abstract class XPathAbstract extends BridgeAbstract
      * Can be easily overwritten for in case the values need to be transformed into something
      * else.
      * @param string $value
-     * @return array
+     * @return array<int, string|null>
      */
-    protected function formatItemEnclosures($value)
+    protected function formatItemEnclosures($value): array
     {
         return [$this->cleanMediaUrl($value)];
     }
@@ -598,23 +580,20 @@ abstract class XPathAbstract extends BridgeAbstract
     }
 
     /**
-     * @param $mediaUrl
-     * @return string|void
+     * @return string|null
      */
     protected function cleanMediaUrl($mediaUrl)
     {
         $pattern = '~(?:http(?:s)?:)?[\/a-zA-Z0-9\-=_,\.\%]+\.(?:jpg|gif|png|jpeg|ico|mp3|webp){1}~i';
         $result = preg_match($pattern, $mediaUrl, $matches);
-        if (1 !== $result) {
-            return;
+        if ($result !== 1) {
+            return null;
         }
         return urljoin($this->feedUri, $matches[0]);
     }
 
     /**
-     * @param $typedResult
      * @param bool $returnXML
-     * @param bool $escapeHtml
      * @return string
      * @throws Exception
      */
@@ -626,13 +605,17 @@ abstract class XPathAbstract extends BridgeAbstract
 
         if ($typedResult instanceof \DOMElement) {
             return $returnXML ? ($typedResult->ownerDocument ?? $typedResult)->saveXML($typedResult) : $typedResult->nodeValue;
-        } elseif ($typedResult instanceof \DOMAttr) {
+        }
+        if ($typedResult instanceof \DOMAttr) {
             return $typedResult->value;
-        } elseif ($typedResult instanceof \DOMText) {
+        }
+        if ($typedResult instanceof \DOMText) {
             return $typedResult->wholeText;
-        } elseif (is_string($typedResult)) {
+        }
+        if (is_string($typedResult)) {
             return $typedResult;
-        } elseif (null === $typedResult) {
+        }
+        if ($typedResult === null) {
             return '';
         }
 
@@ -644,12 +627,11 @@ abstract class XPathAbstract extends BridgeAbstract
      * Useful in case of "broken" or "weird" characters in the feed where you'd normally
      * expect umlauts.
      *
-     * @param $input
      * @return string
      */
     protected function fixEncoding($input)
     {
-        return $this->getParam('fix_encoding') ? utf8_decode($input) : $input;
+        return $this->getParam('fix_encoding') ? mb_convert_encoding($input, 'ISO-8859-1', 'UTF-8') : $input;
     }
 
     /**

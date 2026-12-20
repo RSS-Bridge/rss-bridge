@@ -3,9 +3,13 @@
 class LfcPlBridge extends BridgeAbstract
 {
     const NAME = 'LFC (lfc.pl)';
+
     const DESCRIPTION = 'LFC.pl - największa polska strona o Liverpool FC';
+
     const URI = 'https://lfc.pl';
+
     const MAINTAINER = 'brtsos';
+
     const PARAMETERS = [
         [
             'comments' => [
@@ -16,11 +20,11 @@ class LfcPlBridge extends BridgeAbstract
                     'No' => 'no',
                     'Yes' => 'yes',
                 ],
-            ]
-        ]
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $dom = getSimpleHTMLDOM(self::URI . '/Archiwum/' . date('Y') . date('m'));
 
@@ -35,7 +39,7 @@ class LfcPlBridge extends BridgeAbstract
             $articleDom = getSimpleHTMLDOM($url);
 
             $description = $this->getContent($articleDom);
-            if (mb_strpos($description, 'Artykuł sponsorowany') !== false) {
+            if (str_contains($description, 'Artykuł sponsorowany')) {
                 continue;
             }
 
@@ -62,7 +66,7 @@ class LfcPlBridge extends BridgeAbstract
         }
     }
 
-    private function getContent($article)
+    private function getContent(\simple_html_dom $article): string
     {
         $content = $article->find('.news-body', 0)->innertext;
         $commentsHtml = $article->find('#comments', 0);
@@ -87,7 +91,7 @@ class LfcPlBridge extends BridgeAbstract
         return $content . '<br /> <br />' . $comments;
     }
 
-    private function getImage($article): ?string
+    private function getImage(\simple_html_dom $article): ?string
     {
         $imgElement = $article->find('#news .img', 0);
         if ($imgElement) {

@@ -3,9 +3,13 @@
 class WikiLeaksBridge extends BridgeAbstract
 {
     const NAME = 'WikiLeaks';
+
     const URI = 'https://wikileaks.org';
+
     const DESCRIPTION = 'Returns the latest news or articles from WikiLeaks';
+
     const MAINTAINER = 'logmanoriginal';
+
     const PARAMETERS = [
         [
             'category' => [
@@ -21,21 +25,21 @@ class WikiLeaksBridge extends BridgeAbstract
                         'International Politics' => '+-International-Politics-+',
                         'Corporations' => '+-Corporations-+',
                         'Government' => '+-Government-+',
-                        'War & Military' => '+-War-Military-+'
-                    ]
+                        'War & Military' => '+-War-Military-+',
+                    ],
                 ],
-                'defaultValue' => 'news'
+                'defaultValue' => 'news',
             ],
             'teaser' => [
                 'name' => 'Show teaser',
                 'type' => 'checkbox',
                 'title' => 'If checked feeds will display the teaser',
-                'defaultValue' => 'checked'
-            ]
-        ]
+                'defaultValue' => 'checked',
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
 
@@ -51,7 +55,7 @@ class WikiLeaksBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('category'))) {
+        if ($this->getInput('category') !== null) {
             return static::URI . '/' . $this->getInput('category') . '.html';
         }
 
@@ -60,16 +64,18 @@ class WikiLeaksBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('category'))) {
+        if ($this->getInput('category') !== null) {
             $category = array_search(
                 $this->getInput('category'),
-                static::PARAMETERS[0]['category']['values']
+                static::PARAMETERS[0]['category']['values'],
+                true
             );
 
             if ($category === false) {
                 $category = array_search(
                     $this->getInput('category'),
-                    static::PARAMETERS[0]['category']['values']['Leaks']
+                    static::PARAMETERS[0]['category']['values']['Leaks'],
+                    true
                 );
             }
 
@@ -79,11 +85,11 @@ class WikiLeaksBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    private function loadNewsItems($html)
+    private function loadNewsItems(\simple_html_dom $html): void
     {
         $articles = $html->find('div.news-articles ul li');
 
-        if (is_null($articles) || count($articles) === 0) {
+        if ($articles === null || count($articles) === 0) {
             return;
         }
 
@@ -101,11 +107,11 @@ class WikiLeaksBridge extends BridgeAbstract
         }
     }
 
-    private function loadLeakItems($html)
+    private function loadLeakItems(\simple_html_dom $html): void
     {
         $articles = $html->find('li.tile');
 
-        if (is_null($articles) || count($articles) === 0) {
+        if ($articles === null || count($articles) === 0) {
             return;
         }
 

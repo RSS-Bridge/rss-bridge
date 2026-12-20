@@ -1,18 +1,21 @@
-<?PHP
+<?php
 
 class DacksnackBridge extends BridgeAbstract
 {
     const NAME = 'Däcksnack';
+
     const URI = 'https://www.tidningendacksnack.se';
+
     const DESCRIPTION = 'Latest news by the magazine Däcksnack';
+
     const MAINTAINER = 'ajain-93';
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::URI . '/upload/favicon/2591047722.png';
     }
 
-    private function parseSwedishDates($dateString)
+    private function parseSwedishDates(string $dateString): int
     {
         // Mapping of Swedish month names to English month names
         $monthNames = [
@@ -27,11 +30,11 @@ class DacksnackBridge extends BridgeAbstract
             'september' => '09',
             'oktober' => '10',
             'november' => '11',
-            'december' => '12'
+            'december' => '12',
         ];
 
         // Split the date string into parts
-        list($day, $monthName, $year) = explode(' ', $dateString);
+        [$day, $monthName, $year] = explode(' ', $dateString);
 
         // Convert month name to month number
         $month = $monthNames[$monthName];
@@ -41,16 +44,11 @@ class DacksnackBridge extends BridgeAbstract
 
         // Create a DateTime object
         $dateValue = new DateTime($formattedDate);
-
-        if ($dateValue) {
-            $dateValue->setTime(0, 0); // Set time to 00:00
-            return $dateValue->getTimestamp();
-        }
-
-        return $dateValue ? $dateValue->getTimestamp() : false;
+        $dateValue->setTime(0, 0); // Set time to 00:00
+        return $dateValue->getTimestamp();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $NEWSURL = self::URI;
         $html = getSimpleHTMLDOMCached($NEWSURL, 18000);
@@ -73,7 +71,7 @@ class DacksnackBridge extends BridgeAbstract
 
             $article_text = '';
             foreach ($article_content->find('div') as $div) {
-                if (!$div->hasAttribute('class')) {
+                if (! $div->hasAttribute('class')) {
                     $article_text = $div;
                 }
             }

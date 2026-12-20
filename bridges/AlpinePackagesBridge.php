@@ -5,9 +5,13 @@ declare(strict_types=1);
 class AlpinePackagesBridge extends BridgeAbstract
 {
     const NAME = 'Alpine Packages';
+
     const MAINTAINER = 'rsd76';
+
     const URI = 'https://pkgs.alpinelinux.org';
+
     const DESCRIPTION = 'Get Alpine package versions';
+
     const CACHE_TIMEOUT = 3600;
 
     const PARAMETERS = [
@@ -17,14 +21,14 @@ class AlpinePackagesBridge extends BridgeAbstract
                 'name' => 'Package Name',
                 'required' => true,
                 'exampleValue' => 'curl',
-                'title' => 'Name of the package. Use * and ? as wildcards. For example: curl-dev, curl-* or curl-???.'
+                'title' => 'Name of the package. Use * and ? as wildcards. For example: curl-dev, curl-* or curl-???.',
             ],
             'branch' => [
                 'type' => 'text',
                 'name' => 'Package branch',
                 'required' => true,
                 'exampleValue' => 'v3.23',
-                'title' => 'Name of the branch. For example: edge, v3.23, v3.22, etc.'
+                'title' => 'Name of the branch. For example: edge, v3.23, v3.22, etc.',
             ],
             'repository' => [
                 'type' => 'list',
@@ -33,9 +37,9 @@ class AlpinePackagesBridge extends BridgeAbstract
                     'All' => 'all',
                     'Community' => 'community',
                     'Main' => 'main',
-                    'Testing' => 'testing'
+                    'Testing' => 'testing',
                 ],
-                'defaultValue' => 'all'
+                'defaultValue' => 'all',
             ],
             'architecture' => [
                 'type' => 'list',
@@ -50,11 +54,11 @@ class AlpinePackagesBridge extends BridgeAbstract
                     'riscv64' => 'riscv64',
                     's390x' => 's390x',
                     'x86' => 'x86',
-                    'x86_64' => 'x86_64'
+                    'x86_64' => 'x86_64',
                 ],
-                'defaultValue' => 'all'
-            ]
-        ]
+                'defaultValue' => 'all',
+            ],
+        ],
     ];
 
     private function getADom($element)
@@ -62,27 +66,27 @@ class AlpinePackagesBridge extends BridgeAbstract
         return $element->find('a')[0];
     }
 
-    private function getElementData($element)
+    private function getElementData($element): array
     {
         $classes = [
             'package',
             'repo',
             'arch',
-            'maintainer'
+            'maintainer',
         ];
         $noAhrefClasses = [
             'branch',
-            'bdate'
+            'bdate',
         ];
         $data = [];
         // Multiple classes exist for the strong version element.
         // Text classes found in: https://pkgs.alpinelinux.org/static/css/style.css
         $strongClasses = [
-             'hint--right hint--rounded text-success',
-             'hint--right hint--rounded text-danger',
-             'hint--right hint--rounded text-warning',
-             'hint--right hint--rounded text-secondary',
-             'hint--right hint--rounded text-grey',
+            'hint--right hint--rounded text-success',
+            'hint--right hint--rounded text-danger',
+            'hint--right hint--rounded text-warning',
+            'hint--right hint--rounded text-secondary',
+            'hint--right hint--rounded text-grey',
         ];
         $strongClass = 0;
         // Get data from element which contains <a href=...>.
@@ -103,17 +107,17 @@ class AlpinePackagesBridge extends BridgeAbstract
         do {
             $strong = $td->find('strong[class=' . $strongClasses[$strongClass] . ']')[0];
             $strongClass++;
-        } while (!$strong && $strongClass < count($strongClasses));
+        } while (! $strong && $strongClass < count($strongClasses));
         $data['version'] = trim($strong->plaintext);
         return $data;
     }
 
-    private function getTdClassDom($element, $class)
+    private function getTdClassDom($element, string $class)
     {
         return $element->find('td[class=' . $class . ']')[0];
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $dom = getSimpleHTMLDOM($this->getUri());
         $dom = defaultLinkTo($dom, self::URI);
@@ -131,8 +135,8 @@ class AlpinePackagesBridge extends BridgeAbstract
                 'categories' => [
                     'arch: ' . $itemData['arch'],
                     'branch: ' . $itemData['branch'],
-                    'repo: ' . $itemData['repo']
-                ]
+                    'repo: ' . $itemData['repo'],
+                ],
             ];
         }
     }
@@ -172,7 +176,7 @@ class AlpinePackagesBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getUri()
+    public function getUri(): string
     {
         $package = $this->getInput('package');
         $branch = $this->getInput('branch');

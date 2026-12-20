@@ -3,11 +3,16 @@
 class NurembergerNachrichtenBridge extends BridgeAbstract
 {
     const MAINTAINER = 'schabi.org';
+
     const NAME = 'Nürnberger Nachrichten';
+
     const CACHE_TIMEOUT = 3600;
+
     const URI = 'https://www.nn.de';
+
     const DESCRIPTION = 'Bridge for NurembergerNachrichten news site nn.de';
-    const PARAMETERS = [ [
+
+    const PARAMETERS = [[
         'region' => [
             'name' => 'region',
             'type' => 'list',
@@ -27,21 +32,21 @@ class NurembergerNachrichtenBridge extends BridgeAbstract
                 'Pegnitz' => 'pegnitz',
                 'Roth' => 'roth',
                 'Schwabach' => 'schwabach',
-                'Weißenburg' => 'weissenburg'
-            ]
+                'Weißenburg' => 'weissenburg',
+            ],
         ],
         'hideNNPlus' => [
             'name' => 'Hide NN+ articles',
             'type' => 'checkbox',
             'exampleValue' => 'unchecked',
-            'title' => 'Hide all paywall articles on NN'
+            'title' => 'Hide all paywall articles on NN',
         ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $region = $this->getInput('region');
-        if (!in_array($region, ['erlangen', 'fuerth', 'nuernberg'], true)) {
+        if (! in_array($region, ['erlangen', 'fuerth', 'nuernberg'], true)) {
             $region = 'region/' . $region;
         }
         $url = self::URI . '/' . $region;
@@ -50,7 +55,7 @@ class NurembergerNachrichtenBridge extends BridgeAbstract
         $this->handleNewsblock($listSite);
     }
 
-    private function handleNewsblock($listSite)
+    private function handleNewsblock(\simple_html_dom $listSite): void
     {
         $main = $listSite->find('main', 0);
         foreach ($main->find('article') as $article) {
@@ -74,7 +79,7 @@ class NurembergerNachrichtenBridge extends BridgeAbstract
         }
     }
 
-    private function parseArticle($article, $link)
+    private function parseArticle(\simple_html_dom $article, $link): array
     {
         $item = [];
         defaultLinkTo($article, self::URI);
@@ -115,7 +120,7 @@ class NurembergerNachrichtenBridge extends BridgeAbstract
         return $item;
     }
 
-    private function getTeaser($content)
+    private function getTeaser($content): string
     {
         $teaser = $content->find('p[class=article__teaser]', 0);
         if ($teaser === null) {
@@ -123,11 +128,10 @@ class NurembergerNachrichtenBridge extends BridgeAbstract
         }
         $teaser = $teaser->plaintext;
         $teaser = preg_replace('/[ ]{2,}/', ' ', $teaser);
-        $teaser = '<p class="article__teaser">' . $teaser . '</p>';
-        return $teaser;
+        return '<p class="article__teaser">' . $teaser . '</p>';
     }
 
-    private function getUseFullContent($rawContent)
+    private function getUseFullContent($rawContent): string
     {
         $content = '';
         foreach ($rawContent->children as $element) {
@@ -142,8 +146,8 @@ class NurembergerNachrichtenBridge extends BridgeAbstract
                 $content .= $this->getUseFullContent($element);
             } elseif (
                 $element->tag === 'div' &&
-                !str_contains($element->class, 'article__infobox') &&
-                !str_contains($element->class, 'authorinfo')
+                ! str_contains($element->class, 'article__infobox') &&
+                ! str_contains($element->class, 'authorinfo')
             ) {
                 $content .= $this->getUseFullContent($element);
             } elseif (
@@ -161,12 +165,12 @@ class NurembergerNachrichtenBridge extends BridgeAbstract
         return $content;
     }
 
-    private function getValidImage($picture)
+    private function getValidImage($picture): string
     {
         $img = $picture->find('img', 0);
         if ($img) {
             $imgUrl = $img->src;
-            if (!preg_match('#/logo-.*\.png#', $imgUrl)) {
+            if (! preg_match('#/logo-.*\.png#', $imgUrl)) {
                 return '<br><img src="' . $imgUrl . '">';
             }
         }

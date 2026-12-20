@@ -3,28 +3,34 @@
 class IKWYDBridge extends BridgeAbstract
 {
     const MAINTAINER = 'DevonHess';
+
     const NAME = 'I Know What You Download';
+
     const URI = 'https://iknowwhatyoudownload.com/';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Returns torrent downloads and distributions for an IP address';
+
     const PARAMETERS = [
         [
             'ip' => [
                 'name' => 'IP Address',
                 'exampleValue' => '8.8.8.8',
-                'required' => true
+                'required' => true,
             ],
             'update' => [
                 'name' => 'Update last seen',
                 'type' => 'checkbox',
-                'title' => 'Update timestamp every time "last seen" changes'
-            ]
-        ]
+                'title' => 'Update timestamp every time "last seen" changes',
+            ],
+        ],
     ];
-    private $name;
-    private $uri;
 
-    public function detectParameters($url)
+    private ?string $name = null;
+
+    private ?string $uri = null;
+
+    public function detectParameters($url): ?array
     {
         $params = [];
 
@@ -45,25 +51,23 @@ class IKWYDBridge extends BridgeAbstract
         return null;
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->name) {
             return $this->name;
-        } else {
-            return self::NAME;
         }
+        return self::NAME;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->uri) {
             return $this->uri;
-        } else {
-            return self::URI;
         }
+        return self::URI;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $ip = $this->getInput('ip');
         $root = self::URI . 'en/peer/?ip=' . $ip;

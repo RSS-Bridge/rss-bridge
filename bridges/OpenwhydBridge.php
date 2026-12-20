@@ -3,30 +3,32 @@
 class OpenwhydBridge extends BridgeAbstract
 {
     const MAINTAINER = 'kranack';
+
     const NAME = 'Openwhyd';
+
     const URI = 'https://openwhyd.org';
+
     const CACHE_TIMEOUT = 600; // 10min
     const DESCRIPTION = 'Returns 10 newest music from user profile';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'u' => [
             'name' => 'username/id',
             'exampleValue' => '5247f0267e91c862b2b052d0',
-            'required' => true
-        ]
+            'required' => true,
+        ],
     ]];
 
     private $userName = '';
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::URI . '/images/favicon.ico';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
-        $html = '';
-        if (strlen(preg_replace('/[^0-9a-f]/', '', $this->getInput('u'))) == 24) {
+        if (strlen(preg_replace('/[^0-9a-f]/', '', $this->getInput('u'))) === 24) {
             // is input the userid ?
             $html = getSimpleHTMLDOM(
                 self::URI . '/u/' . preg_replace('/[^0-9a-f]/', '', $this->getInput('u'))
@@ -37,7 +39,7 @@ class OpenwhydBridge extends BridgeAbstract
             );
 
             for ($j = 0; $j < 5; $j++) {
-                if (strtolower($html->find('div.user', $j)->find('a', 0)->plaintext) == strtolower($this->getInput('u'))) {
+                if (strtolower($html->find('div.user', $j)->find('a', 0)->plaintext) === strtolower($this->getInput('u'))) {
                     $html = getSimpleHTMLDOM(
                         self::URI . $html->find('div.user', $j)->find('a', 0)->getAttribute('href')
                     );
@@ -59,8 +61,8 @@ class OpenwhydBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
-        return (!empty($this->userName) ? $this->userName . ' - ' : '') . 'Openwhyd';
+        return (! empty($this->userName) ? $this->userName . ' - ' : '') . 'Openwhyd';
     }
 }

@@ -3,10 +3,15 @@
 class CorreioDaFeiraBridge extends BridgeAbstract
 {
     const NAME = 'Correio da Feira';
+
     const URI = 'https://www.correiodafeira.pt/';
+
     const DESCRIPTION = 'Returns news from the Portuguese local newspaper Correio da Feira';
+
     const MAINTAINER = 'rmscoelho';
+
     const CACHE_TIMEOUT = 86400;
+
     const PARAMETERS = [
         [
             'feed' => [
@@ -25,44 +30,44 @@ class CorreioDaFeiraBridge extends BridgeAbstract
                     'Reportagem' => 'reportagem',
                     'Sociedade' => 'sociedade',
                     'Tecnologia' => 'tecnologia',
-                ]
-            ]
-        ]
+                ],
+            ],
+        ],
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.correiodafeira.pt/wp-content/uploads/base_reporter-200x200.jpg';
     }
 
-    public function getName()
+    public function getName(): string
     {
-        return !is_null($this->getKey('feed')) ? self::NAME . ' | ' . $this->getKey('feed') : self::NAME;
+        return $this->getKey('feed') !== null ? self::NAME . ' | ' . $this->getKey('feed') : self::NAME;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return self::URI . $this->getInput('feed');
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = sprintf('https://www.correiodafeira.pt/categoria/%s', $this->getInput('feed'));
         $dom = getSimpleHTMLDOM($url);
         $dom = $dom->find('main', 0);
-        if (!$dom) {
+        if (! $dom) {
             throw new \Exception(sprintf('Unable to find css selector on `%s`', $url));
         }
         $dom = defaultLinkTo($dom, $this->getURI());
         foreach ($dom->find('div.post') as $article) {
             $a = $article->find('div.blog-box', 0);
-            //Get date and time of publishing
+            // Get date and time of publishing
             $time = $a->find('.post-date > :nth-child(2)', 0)->plaintext;
             $datetime = explode('/', $time);
             $year = $datetime[2];
             $month = $datetime[1];
             $day = $datetime[0];
-            $timestamp = mktime(0, 0, 0, $month, $day, $year);
+            $timestamp = mktime(0, 0, 0, (int) $month, (int) $day, (int) $year);
             $this->items[] = [
                 'title' => $a->find('h2.entry-title > a', 0)->plaintext,
                 'uri' => $a->find('h2.entry-title > a', 0)->href,

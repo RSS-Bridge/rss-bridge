@@ -3,12 +3,15 @@
 class TebeoBridge extends FeedExpander
 {
     const NAME = 'Tébéo';
+
     const URI = 'http://www.tebeo.bzh/';
-    const CACHE_TIMEOUT = 21600; //6h
+
+    const CACHE_TIMEOUT = 21600; // 6h
     const DESCRIPTION = 'Returns the newest Tébéo videos by category';
+
     const MAINTAINER = 'Mitsukarenai';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'cat' => [
             'name' => 'Catégorie',
             'type' => 'list',
@@ -18,17 +21,17 @@ class TebeoBridge extends FeedExpander
                 'Sport' => '/3-sport',
                 'Culture-Loisirs' => '/5-culture-loisirs',
                 'Société' => '/15-societe',
-                'Langue Bretonne' => '/9-langue-bretonne'
-            ]
-        ]
+                'Langue Bretonne' => '/9-langue-bretonne',
+            ],
+        ],
     ]];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::URI . 'images/header_logo.png';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = self::URI . '/le-replay/' . $this->getInput('cat');
         $html = getSimpleHTMLDOM($url);

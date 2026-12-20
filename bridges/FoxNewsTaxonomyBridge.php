@@ -5,8 +5,11 @@ declare(strict_types=1);
 class FoxNewsTaxonomyBridge extends FeedExpander
 {
     const MAINTAINER = 'Scott';
+
     const NAME = 'Fox News Taxonomy Filter';
+
     const URI = 'https://www.foxnews.com/';
+
     const DESCRIPTION = 'Filters the Fox News latest feed by specific taxonomies using include/exclude lists.';
 
     const PARAMETERS = [
@@ -16,19 +19,19 @@ class FoxNewsTaxonomyBridge extends FeedExpander
                 'type' => 'text',
                 'required' => false,
                 'title' => 'Comma-separated taxonomies to KEEP',
-                'defaultValue' => 'politics, world, us' // Auto-populates the field
+                'defaultValue' => 'politics, world, us', // Auto-populates the field
             ],
             'exclude' => [
                 'name' => 'Exclude Taxonomies',
                 'type' => 'text',
                 'required' => false,
                 'title' => 'Comma-separated taxonomies to REMOVE',
-                'defaultValue' => 'deals, entertainment, sports' // Auto-populates the field
-            ]
-        ]
+                'defaultValue' => 'deals, entertainment, sports', // Auto-populates the field
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $feedUrl = 'https://moxie.foxnews.com/google-publisher/latest.xml';
 
@@ -45,7 +48,7 @@ class FoxNewsTaxonomyBridge extends FeedExpander
 
             // Include
             $shouldKeep = true;
-            if (!empty($includes)) {
+            if ($includes !== []) {
                 $shouldKeep = false;
                 if ($this->matchesRules($categories, $uri, $includes)) {
                     $shouldKeep = true;
@@ -53,7 +56,7 @@ class FoxNewsTaxonomyBridge extends FeedExpander
             }
 
             // Exclude
-            if ($shouldKeep && !empty($excludes)) {
+            if ($shouldKeep && $excludes !== []) {
                 if ($this->matchesRules($categories, $uri, $excludes)) {
                     $shouldKeep = false;
                 }
@@ -67,6 +70,9 @@ class FoxNewsTaxonomyBridge extends FeedExpander
         $this->items = $filteredItems;
     }
 
+    /**
+     * @return string[]
+     */
     private function parseInputList(?string $input): array
     {
         if (empty(trim($input ?? ''))) {

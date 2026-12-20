@@ -3,15 +3,19 @@
 class CssSelectorBridge extends BridgeAbstract
 {
     const MAINTAINER = 'ORelio';
+
     const NAME = 'CSS Selector';
+
     const URI = 'https://github.com/RSS-Bridge/rss-bridge/';
+
     const DESCRIPTION = 'Convert any site to RSS feed using CSS selectors (Advanced Users)';
+
     const PARAMETERS = [
         [
             'home_page' => [
                 'name' => 'Site URL: Home page with latest articles',
                 'exampleValue' => 'https://example.com/blog/',
-                'required' => true
+                'required' => true,
             ],
             'url_selector' => [
                 'name' => 'Selector for article links or their parent elements',
@@ -23,7 +27,7 @@ class CssSelectorBridge extends BridgeAbstract
                     When doing so, the first link inside the selected element becomes feed item URL/Title.
                     EOT,
                 'exampleValue' => 'a.article',
-                'required' => true
+                'required' => true,
             ],
             'url_pattern' => [
                 'name' => '[Optional] Pattern for site URLs to keep in feed',
@@ -61,11 +65,12 @@ class CssSelectorBridge extends BridgeAbstract
                 'title' => 'Insert article main image on top of article contents.',
                 'type' => 'checkbox',
             ],
-            'limit' => self::LIMIT
-        ]
+            'limit' => self::LIMIT,
+        ],
     ];
 
     protected $feedName = '';
+
     protected $homepageUrl = '';
 
     public function getURI()
@@ -79,13 +84,13 @@ class CssSelectorBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!empty($this->feedName)) {
+        if (! empty($this->feedName)) {
             return $this->feedName;
         }
         return parent::getName();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->homepageUrl = $this->getInput('home_page');
         $url_selector = $this->getInput('url_selector');
@@ -132,11 +137,9 @@ class CssSelectorBridge extends BridgeAbstract
      */
     protected function filterUrlList($links, $url_pattern, $limit = 0)
     {
-        if (!empty($url_pattern)) {
+        if (! empty($url_pattern)) {
             $url_pattern = '/' . str_replace('/', '\/', $url_pattern) . '/';
-            $links = array_filter($links, function ($url) use ($url_pattern) {
-                return preg_match($url_pattern, $url) === 1;
-            });
+            $links = array_filter($links, fn ($url): bool => preg_match($url_pattern, $url) === 1);
         }
 
         if ($limit > 0 && count($links) > $limit) {
@@ -151,13 +154,12 @@ class CssSelectorBridge extends BridgeAbstract
      * @param string|object $page URL or DOM to retrieve title from
      * @return string Webpage title
      */
-    protected function getPageTitle($page)
+    protected function getPageTitle($page): string
     {
         if (is_string($page)) {
             $page = getSimpleHTMLDOMCached($page);
         }
-        $title = html_entity_decode($page->find('title', 0)->plaintext);
-        return $title;
+        return html_entity_decode($page->find('title', 0)->plaintext);
     }
 
     /**
@@ -168,7 +170,7 @@ class CssSelectorBridge extends BridgeAbstract
      */
     protected function titleCleanup($title, $title_cleanup)
     {
-        if (!empty($title) && !empty($title_cleanup)) {
+        if (! empty($title) && ! empty($title_cleanup)) {
             return trim(str_replace($title_cleanup, '', $title));
         }
         return $title;
@@ -187,7 +189,7 @@ class CssSelectorBridge extends BridgeAbstract
             $content = str_get_html($content);
         }
 
-        if (!empty($cleanup_selector)) {
+        if (! empty($cleanup_selector)) {
             foreach ($content->find($cleanup_selector) as $item_to_clean) {
                 $item_to_clean->outertext = '';
             }
@@ -208,7 +210,7 @@ class CssSelectorBridge extends BridgeAbstract
      * @param string $content_cleanup Optional selector for removing elements, e.g. "div.ads, div.comments"
      * @return array of items {'uri': entry_url, 'title': entry_title, ['content': when present in DOM] }
      */
-    protected function htmlFindEntries($page, $url_selector, $url_pattern = '', $limit = 0, $content_cleanup = null)
+    protected function htmlFindEntries($page, $url_selector, $url_pattern = '', $limit = 0, $content_cleanup = null): array
     {
         if (is_string($page)) {
             $page = getSimpleHTMLDOM($page);
@@ -228,7 +230,7 @@ class CssSelectorBridge extends BridgeAbstract
             }
             if ($link->tag != 'a') {
                 $link = $link->find('a', 0);
-                if (is_null($link)) {
+                if ($link === null) {
                     continue;
                 }
             }
@@ -244,7 +246,7 @@ class CssSelectorBridge extends BridgeAbstract
             $link_to_item[$link->href] = $item;
         }
 
-        if (empty($link_to_item)) {
+        if ($link_to_item === []) {
             throwClientException('The provided URL selector matches some elements, but they do not contain links.');
         }
 
@@ -271,7 +273,7 @@ class CssSelectorBridge extends BridgeAbstract
      * @param string $title_default Optional title to use when could not extract title reliably
      * @return array Entry data: uri, title, content
      */
-    protected function expandEntryWithSelector($entry_url, $content_selector, $content_cleanup = null, $title_cleanup = null, $title_default = null)
+    protected function expandEntryWithSelector($entry_url, $content_selector, $content_cleanup = null, $title_cleanup = null, $title_default = null): array
     {
         if (empty($content_selector)) {
             throwClientException('Please specify a content selector');
@@ -285,8 +287,8 @@ class CssSelectorBridge extends BridgeAbstract
         }
 
         if (empty($item['title'])) {
-            $article_title = $this->getPageTitle($entry_html, $title_cleanup);
-            if (!empty($title_default) && (empty($article_title) || $article_title === $this->feedName)) {
+            $article_title = $this->getPageTitle($entry_html);
+            if (! empty($title_default) && (empty($article_title) || $article_title === $this->feedName)) {
                 $article_title = $title_default;
             }
             $item['title'] = $article_title;
@@ -296,13 +298,13 @@ class CssSelectorBridge extends BridgeAbstract
 
         $article_content = $entry_html->find($content_selector);
 
-        if (!empty($article_content)) {
+        if (! empty($article_content)) {
             $article_content = $article_content[0];
             $article_content = convertLazyLoading($article_content);
             $article_content = defaultLinkTo($article_content, $entry_url);
             $article_content = $this->cleanArticleContent($article_content, $content_cleanup);
             $item['content'] = $article_content;
-        } else if (!empty($item['content'])) {
+        } elseif (! empty($item['content'])) {
             $item['content'] .= '<br /><p><em>Could not extract full content, selector may need to be updated.</em></p>';
         }
 

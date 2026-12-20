@@ -5,27 +5,29 @@ declare(strict_types=1);
 class RaiPlaySoundBridge extends BridgeAbstract
 {
     const NAME = 'RaiPlay Sound';
+
     const URI = 'https://www.raiplaysound.it';
+
     const DESCRIPTION = 'Get feeds for shows in the Podcast and Audiolibri sections from RaiPlay Sound.';
+
     const MAINTAINER = 'giodi';
+
     const PARAMETERS = [
-    [
-      'path' => [
-        'name' => 'URL',
-        'required' => true,
-        'title' => 'Insert the URL to the page of a show.',
-        'exampleValue' => 'https://www.raiplaysound.it/programmi/ilfalso'
-      ],
-      'limit' => self::LIMIT,
-    ]
+        [
+            'path' => [
+                'name' => 'URL',
+                'required' => true,
+                'title' => 'Insert the URL to the page of a show.',
+                'exampleValue' => 'https://www.raiplaysound.it/programmi/ilfalso',
+            ],
+            'limit' => self::LIMIT,
+        ],
     ];
 
     /**
      * Holds the title of the current show
-     *
-     * @var string
      */
-    private $title;
+    private ?string $title = null;
 
     /**
      * Holds the URI of the show
@@ -36,18 +38,17 @@ class RaiPlaySoundBridge extends BridgeAbstract
 
     /**
      * Holds the icon of the feed
-     *
      */
-    private $icon;
+    private ?string $icon = null;
 
     public function collectData(): void
     {
         $url = $this->getInput('path');
         $limit = $this->getInput('limit');
-        $html = getContents($url);
         $dom = getSimpleHTMLDOM($url);
         $h1 = $dom->find('h1');
-        if (str_contains($url, '/programmi/') === true) {
+        $img = null;
+        if (str_contains($url, '/programmi/')) {
             $img = $dom->find('img.banner-image')[0]->getAttribute('src');
             $img = str_replace('/resizegd/252x252', '', $img);
         } elseif ($dom->find('#rps-player-fake img') !== null) {
@@ -83,28 +84,25 @@ class RaiPlaySoundBridge extends BridgeAbstract
         }
     }
 
-    /** {@inheritdoc} */
     public function getName()
     {
-        if (!empty($this->title)) {
+        if (! empty($this->title)) {
             return $this->title;
         }
         return parent::getName();
     }
 
-    /** {@inheritdoc} */
     public function getURI()
     {
-        if (!empty($this->uri)) {
+        if (! empty($this->uri)) {
             return $this->uri;
         }
         return parent::getURI();
     }
 
-    /** {@inheritdoc} */
     public function getIcon()
     {
-        if (!empty($this->icon)) {
+        if (! empty($this->icon)) {
             return $this->icon;
         }
         return parent::getIcon();

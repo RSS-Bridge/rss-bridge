@@ -3,19 +3,22 @@
 class VproTegenlichtBridge extends BridgeAbstract
 {
     const MAINTAINER = 'vincentvd';
+
     const NAME = 'VPRO tegenlicht';
+
     const URI = 'https://www.vpro.nl/programmas/tegenlicht/lees/artikelen.html';
+
     const CACHE_TIMEOUT = 900; // 15 minutes
     const DESCRIPTION = 'RSS feed for the VPRO tegenlicht website';
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.vpro.nl/.resources/vpro/favicons/vpro/favicon.ico';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
-        $url = sprintf('https://www.vpro.nl/programmas/tegenlicht/lees/artikelen.html');
+        $url = 'https://www.vpro.nl/programmas/tegenlicht/lees/artikelen.html';
         $dom = getSimpleHTMLDOM($url);
         $dom = $dom->find('ul#browsable-news-overview', 0);
         $dom = defaultLinkTo($dom, $this->getURI());
@@ -32,7 +35,7 @@ class VproTegenlichtBridge extends BridgeAbstract
                 'author' => $author,
                 'title' => $title,
                 'timestamp' => $timestamp,
-                'content' => $content
+                'content' => $content,
             ];
 
             $this->items[] = $item;

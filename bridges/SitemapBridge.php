@@ -3,9 +3,13 @@
 class SitemapBridge extends CssSelectorBridge
 {
     const MAINTAINER = 'ORelio';
+
     const NAME = 'Sitemap';
+
     const URI = 'https://github.com/RSS-Bridge/rss-bridge/';
+
     const DESCRIPTION = 'Convert any site to RSS feed using SEO Sitemap and CSS selectors (Advanced Users)';
+
     const PARAMETERS = [
         [
             'home_page' => [
@@ -15,13 +19,13 @@ class SitemapBridge extends CssSelectorBridge
                     The URL specified here determines the feed title and URL.
                     EOT,
                 'exampleValue' => 'https://example.com/blog/',
-                'required' => true
+                'required' => true,
             ],
             'url_pattern' => [
                 'name' => 'Pattern for site URLs to take in feed',
                 'title' => 'Select items by applying a regular expression on their URL',
                 'exampleValue' => 'https://example.com/article/.*',
-                'required' => true
+                'required' => true,
             ],
             'content_selector' => [
                 'name' => 'Selector for each article content',
@@ -30,7 +34,7 @@ class SitemapBridge extends CssSelectorBridge
                     Everything inside that element becomes feed item content.
                     EOT,
                 'exampleValue' => 'article.content',
-                'required' => true
+                'required' => true,
             ],
             'content_cleanup' => [
                 'name' => '[Optional] Content cleanup: List of items to remove',
@@ -63,11 +67,11 @@ class SitemapBridge extends CssSelectorBridge
                 'title' => 'Insert article main image on top of article contents.',
                 'type' => 'checkbox',
             ],
-            'limit' => self::LIMIT
-        ]
+            'limit' => self::LIMIT,
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->homepageUrl = $this->getInput('home_page');
         $url_pattern = $this->getInput('url_pattern');
@@ -81,10 +85,10 @@ class SitemapBridge extends CssSelectorBridge
 
         $this->feedName = $this->titleCleanup($this->getPageTitle($this->homepageUrl), $title_cleanup);
         $sitemap_url = empty($site_map) ? $this->homepageUrl : $site_map;
-        $sitemap_xml = $this->getSitemapXml($sitemap_url, !empty($site_map));
+        $sitemap_xml = $this->getSitemapXml($sitemap_url, ! empty($site_map));
         $links = $this->sitemapXmlToList($sitemap_xml, $url_pattern, empty($limit) ? 10 : $limit);
 
-        if (empty($links) && empty($this->sitemapXmlToList($sitemap_xml))) {
+        if ($links === [] && empty($this->sitemapXmlToList($sitemap_xml))) {
             throwClientException('Could not retrieve URLs with Timestamps from Sitemap: ' . $sitemap_url);
         }
 
@@ -103,22 +107,21 @@ class SitemapBridge extends CssSelectorBridge
     /**
      * Retrieve site map from specified URL
      * @param string $url URL pointing to any page of the site, e.g. "https://example.com/blog" OR directly to the site map e.g. "https://example.com/sitemap.xml"
-     * @param string $is_site_map TRUE if the specified URL points directly to the sitemap XML
+     * @param bool $is_site_map TRUE if the specified URL points directly to the sitemap XML
      * @return object Sitemap DOM (from parsed XML)
      */
     protected function getSitemapXml(&$url, $is_site_map = false)
     {
-        if (!$is_site_map) {
+        if (! $is_site_map) {
             $robots_txt = getSimpleHTMLDOM(urljoin($url, '/robots.txt'))->outertext;
             preg_match('/Sitemap: ([^ ]+)/', $robots_txt, $matches);
             if (empty($matches)) {
                 $sitemap = getSimpleHTMLDOM(urljoin($url, '/sitemap.xml'));
-                if (!empty($sitemap->find('urlset, sitemap'))) {
+                if (! empty($sitemap->find('urlset, sitemap'))) {
                     $url = urljoin($url, '/sitemap.xml');
                     return $sitemap;
-                } else {
-                    throwClientException('Failed to locate Sitemap from /robots.txt or /sitemap.xml. Try setting it manually.');
                 }
+                throwClientException('Failed to locate Sitemap from /robots.txt or /sitemap.xml. Try setting it manually.');
             }
             $url = $matches[1];
         }
@@ -133,30 +136,30 @@ class SitemapBridge extends CssSelectorBridge
      * @param bool $keep_date TRUE to keep dates (url => date array instead of url array)
      * @return array Array of URLs
      */
-    protected function sitemapXmlToList($sitemap, $url_pattern = '', $limit = 0, $keep_date = false)
+    protected function sitemapXmlToList($sitemap, $url_pattern = '', $limit = 0, $keep_date = false): array
     {
         $links = [];
 
         foreach ($sitemap->find('sitemap') as $nested_sitemap) {
             $url = $nested_sitemap->find('loc');
-            if (!empty($url)) {
+            if (! empty($url)) {
                 $url = trim($url[0]->plaintext);
                 if (str_ends_with(strtolower($url), '.xml')) {
                     $nested_sitemap_xml = $this->getSitemapXml($url, true);
-                    $nested_sitemap_links = $this->sitemapXmlToList($nested_sitemap_xml, $url_pattern, null, true);
+                    $nested_sitemap_links = $this->sitemapXmlToList($nested_sitemap_xml, $url_pattern, 0, true);
                     $links = array_merge($links, $nested_sitemap_links);
                 }
             }
         }
 
-        if (!empty($url_pattern)) {
+        if (! empty($url_pattern)) {
             $url_pattern = str_replace('/', '\/', $url_pattern);
         }
 
         foreach ($sitemap->find('url') as $item) {
             $url = $item->find('loc');
             $lastmod = $item->find('lastmod');
-            if (!empty($url) && !empty($lastmod)) {
+            if (! empty($url) && ! empty($lastmod)) {
                 $url = trim($url[0]->plaintext);
                 $lastmod = trim($lastmod[0]->plaintext);
                 $timestamp = strtotime($lastmod);

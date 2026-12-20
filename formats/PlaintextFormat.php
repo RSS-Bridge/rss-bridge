@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 class PlaintextFormat extends FormatAbstract
 {
     const MIME_TYPE = 'text/plain';
@@ -10,7 +12,6 @@ class PlaintextFormat extends FormatAbstract
         foreach ($this->getItems() as $item) {
             $feed['items'][] = $item->toArray();
         }
-        $text = print_r($feed, true);
-        return $text;
+        return print_r($feed, true);
     }
 }

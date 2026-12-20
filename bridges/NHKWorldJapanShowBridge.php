@@ -5,9 +5,12 @@ declare(strict_types=1);
 class NHKWorldJapanShowBridge extends BridgeAbstract
 {
     const NAME = 'NHK World-Japan Show';
+
     const URI = 'https://www3.nhk.or.jp';
+
     const CACHE_TIMEOUT = 14400; // 4h
     const DESCRIPTION = 'Returns available episodes from NHK World-Japan Shows';
+
     const MAINTAINER = 'TReKiE';
 
     const PARAMETERS = [
@@ -17,7 +20,7 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
                 'type' => 'text',
                 'exampleValue' => 'catseye',
                 'required' => true,
-                'title' => 'Enter the name of the show as it appears in the URL, e.g. "catseye" for https://www3.nhk.or.jp/nhkworld/en/shows/catseye/'
+                'title' => 'Enter the name of the show as it appears in the URL, e.g. "catseye" for https://www3.nhk.or.jp/nhkworld/en/shows/catseye/',
             ],
             'language' => [
                 'name' => 'language',
@@ -43,9 +46,9 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
                     'Türkçe' => 'tr',
                     'Українська' => 'uk',
                     'اردو' => 'ur',
-                    'Tiếng Việt' => 'vi'
+                    'Tiếng Việt' => 'vi',
                 ],
-                'defaultValue' => 'en'
+                'defaultValue' => 'en',
             ],
             'embedoption' => [
                 'name' => 'Embed option',
@@ -54,11 +57,11 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
                 'values' => [
                     'Embed video player' => 'embed',
                     'Thumbnail' => 'thumb',
-                    'None' => 'none'
+                    'None' => 'none',
                 ],
-                'defaultValue' => 'embed'
-            ]
-        ]
+                'defaultValue' => 'embed',
+            ],
+        ],
     ];
 
     protected static $labels = [
@@ -82,7 +85,7 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
             'tr' => 'Süre:',
             'uk' => 'Тривалість:',
             'ur' => 'دورانیہ:',
-            'vi' => 'Thời lượng:'
+            'vi' => 'Thời lượng:',
         ],
         'broadcast' => [
             'ar' => 'بث:',
@@ -104,7 +107,7 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
             'tr' => 'Yayın:',
             'uk' => 'Трансляція:',
             'ur' => 'نشریات:',
-            'vi' => 'Phát sóng:'
+            'vi' => 'Phát sóng:',
         ],
         'availableuntil' => [
             'ar' => 'متاح حتى:',
@@ -126,7 +129,7 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
             'tr' => 'Kullanılabilir:',
             'uk' => 'Доступно до:',
             'ur' => 'دستیاب ہے:',
-            'vi' => 'Có sẵn đến:'
+            'vi' => 'Có sẵn đến:',
         ],
         'watchdirectly' => [
             'ar' => 'شاهد مباشرة على مشغل الفيديو',
@@ -148,7 +151,7 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
             'tr' => 'Doğrudan video oynatıcıda izle',
             'uk' => 'Дивитися на прямому відеоплеєрі',
             'ur' => 'براہ راست ویڈیو پلیئر پر دیکھیں',
-            'vi' => 'Xem trên trình phát video trực tiếp'
+            'vi' => 'Xem trên trình phát video trực tiếp',
         ],
         'watchonplayer' => [
             'ar' => 'شاهد على مشغل NHK World-Japan',
@@ -170,15 +173,15 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
             'tr' => 'NHK World-Japan oynatıcısında izle',
             'uk' => 'Дивитися на плеєрі NHK World-Japan',
             'ur' => 'NHK World-Japan پلیئر پر دیکھیں',
-            'vi' => 'Xem trên trình phát NHK World-Japan'
-        ]
+            'vi' => 'Xem trên trình phát NHK World-Japan',
+        ],
     ];
 
     protected static $rtlLanguages = [
-        'ar','fa','ur'
+        'ar', 'fa', 'ur',
     ];
 
-    public function getURI()
+    public function getURI(): string
     {
         if (($this->getInput('show')) && ($this->getInput('language'))) {
             return self::URI . '/nhkworld/' . $this->getInput('language') . '/shows/' . $this->getInput('show') . '/';
@@ -194,8 +197,8 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
                 $html = getSimpleHTMLDOMCached($this->getURI());
                 return html_entity_decode($html->find('meta[property="og:title"]', 0)->content, ENT_QUOTES, 'UTF-8');
             } catch (\Exception $e) {
-                if ((int)$e->getCode() === 404) {
-                    throw new \Exception('Error: NHK World-Japan show was not found.  Not all shows are available in all languages.', 404);
+                if ((int) $e->getCode() === 404) {
+                    throw new \Exception('Error: NHK World-Japan show was not found.  Not all shows are available in all languages.', 404, $e);
                 }
                 throw $e;
             }
@@ -204,12 +207,12 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www3.nhk.or.jp/nhkworld/common/site_images/nw_webapp.ico';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $lang = $this->getInput('language');
         $show = $this->getInput('show');
@@ -250,14 +253,14 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
                 $voddate = ($this->getInput('language') === 'en') ? $vod_to->format('F j, Y') : $vod_to->format('Y-m-d');
                 $spantag = '<span dir="' . (in_array($this->getInput('language'), self::$rtlLanguages) ? 'rtl' : 'ltr') . '">';
 
-                if (!is_numeric($movielength)) {
+                if (! is_numeric($movielength)) {
                     $movielength = 'Unknown length';
                 } else {
-                    $mov_secondsraw = (int)floor((float)$movielength);
-                    $mov_hours   = intdiv($mov_secondsraw, 3600);
+                    $mov_secondsraw = (int) floor((float) $movielength);
+                    $mov_hours = intdiv($mov_secondsraw, 3600);
                     $mov_minutes = intdiv($mov_secondsraw % 3600, 60);
                     $mov_seconds = $mov_secondsraw % 60;
-                    $movielength = ($mov_seconds >= 3600) ? sprintf('%02d:%02d:%02d', $mov_hours, $mov_minutes, $mov_seconds) : sprintf('%d:%02d', $mov_minutes, $mov_seconds);
+                    $movielength = ($mov_hours > 0) ? sprintf('%02d:%02d:%02d', $mov_hours, $mov_minutes, $mov_seconds) : sprintf('%d:%02d', $mov_minutes, $mov_seconds);
                 }
 
                 $description = $spantag . $description;
@@ -286,7 +289,7 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
         }
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $params = [];
         $regex = '/^(https?:\/\/)?(www3\.)?nhk\.or\.jp\/nhkworld\/(?<language>[a-z]{2})\/shows\/(?<show>[a-zA-Z0-9_-]+)\/?$/';
@@ -303,14 +306,7 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
     protected function getLocaleString($string)
     {
         $language = $this->getInput('language');
-        if (isset(self::$labels[$string][$language])) {
-            return self::$labels[$string][$language];
-        }
 
-        if (isset(self::$labels[$string]['en'])) {
-            return self::$labels[$string]['en'];
-        }
-
-        return '';
+        return self::$labels[$string][$language] ?? self::$labels[$string]['en'] ?? '';
     }
 }

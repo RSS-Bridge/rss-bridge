@@ -15,7 +15,7 @@ IRC channel #rssbridge at https://libera.chat/
 Alternatively find another
 [public instance](https://rss-bridge.github.io/rss-bridge/General/Public_Hosts.html).
 
-Requires minimum PHP 7.4.
+Requires minimum PHP 8.2.
 
 
 [![LICENSE](https://img.shields.io/badge/license-UNLICENSE-blue.svg)](UNLICENSE)
@@ -289,6 +289,7 @@ Browse http://localhost:3000/
 [![Deploy on Cottage](https://cottage.host/badge.svg)](https://cottage.host/deploy/rss-bridge)
 [![Self-host on Simafri](https://www.simafri.com/assets/img/self-host-on-simafri.svg)](https://www.simafri.com/en/guides/self-host-rss-bridge/)
 [![Deploy on NodeRings](https://noderings.com/badges/deploy-on-noderings.svg)](https://noderings.com/deploy/rss-bridge)
+[![Deploy on Weeny Cloud](https://weeny.cloud/deploy-on-weeny-cloud.svg)](https://weeny.cloud/deploy/rss-bridge)
 
 The Heroku quick deploy currently does not work. It might work if you fork this repo and
 modify the `repository` in `scalingo.json`. See https://github.com/RSS-Bridge/rss-bridge/issues/2688
@@ -486,6 +487,38 @@ https://github.com/PHPCSStandards/PHP_CodeSniffer/wiki
 http://127.0.0.1:9001/
 
 
+### How to create a Pull Request (short version)
+
+Fork this repo, then clone it onto your fs.
+
+```shell
+# From master branch, create a new branch fix-362 and switch into it
+git checkout -b fix-362
+
+echo 'useful change' >> README.md
+git add README.md
+
+# Review changes before commit
+git diff --staged
+
+git commit -m'docs: add useful change'
+git push --set-upstream origin fix-362
+```
+
+Regularly grab changes from upstream:
+
+```shell
+# Add remote
+git remote add upstream git@github.com:rss-bridge/rss-bridge
+
+# Fetch master branch from upstream
+git fetch upstream master
+
+# Merge upstream/master into master
+git merge --ff-only upstream/master master
+```
+
+
 ## Explanation
 
 We are RSS-Bridge community, a group of developers continuing the project initiated by sebsauvage,
@@ -502,7 +535,7 @@ The specific cache duration can be different between bridges.
 RSS-Bridge allows you to take full control over which bridges are displayed to the user.
 That way you can host your own RSS-Bridge service with your favorite collection of bridges!
 
-Current maintainers (as of 2024): @dvikan and @Mynacol #2519
+Current maintainers (as of 2026-12-19): @dvikan and @Mynacol #2519
 
 ## Reference
 
@@ -511,24 +544,24 @@ Current maintainers (as of 2024): @dvikan and @Mynacol #2519
 This is the feed item structure that bridges are expected to produce.
 
 ```php
-    $item = [
-        'uri' => 'https://example.com/blog/hello',
-        'title' => 'Hello world',
-        // Publication date in unix timestamp
-        'timestamp' => 1668706254,
-        'author' => 'Alice',
-        'content' => 'Here be item content',
-        'enclosures' => [
-            'https://example.com/foo.png',
-            'https://example.com/bar.png'
-        ],
-        'categories' => [
-            'news',
-            'tech',
-        ],
-        // Globally unique id
-        'uid' => 'e7147580c8747aad',
-    ]
+$item = [
+    'uri' => 'https://example.com/blog/hello',
+    'title' => 'Hello world',
+    // Publication date in unix timestamp
+    'timestamp' => 1668706254,
+    'author' => 'Alice',
+    'content' => 'Here be item content',
+    'enclosures' => [
+        'https://example.com/foo.png',
+        'https://example.com/bar.png'
+    ],
+    'categories' => [
+        'news',
+        'tech',
+    ],
+    // Globally unique id
+    'uid' => 'e7147580c8747aad',
+]
 ```
 
 ### Output formats

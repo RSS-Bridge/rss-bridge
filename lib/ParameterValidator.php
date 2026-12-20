@@ -11,15 +11,13 @@ class ParameterValidator
 
         foreach ($input as $name => $value) {
             $registered = false;
-            foreach ($parameters as $contextName => $contextParameters) {
-                if (!array_key_exists($name, $contextParameters)) {
+            foreach ($parameters as $contextParameters) {
+                if (! array_key_exists($name, $contextParameters)) {
                     continue;
                 }
                 $registered = true;
-                if (!isset($contextParameters[$name]['type'])) {
-                    // Default type is text
-                    $contextParameters[$name]['type'] = 'text';
-                }
+                // Default type is text
+                $contextParameters[$name]['type'] ??= 'text';
 
                 switch ($contextParameters[$name]['type']) {
                     case 'number':
@@ -42,22 +40,31 @@ class ParameterValidator
                 }
 
                 if (
-                    is_null($input[$name])
+                    $input[$name] === null
                     && isset($contextParameters[$name]['required'])
                     && $contextParameters[$name]['required']
                 ) {
-                    $errors[] = ['name' => $name, 'reason' => 'Parameter is invalid!'];
+                    $errors[] = [
+                        'name' => $name,
+                        'reason' => 'Parameter is invalid!',
+                    ];
                 }
             }
 
-            if (!$registered) {
-                $errors[] = ['name' => $name, 'reason' => 'Parameter is not registered!'];
+            if (! $registered) {
+                $errors[] = [
+                    'name' => $name,
+                    'reason' => 'Parameter is not registered!',
+                ];
             }
         }
 
         return $errors;
     }
 
+    /**
+     * @param array<int|string, mixed> $parameters
+     */
     public function getQueriedContext(array $input, array $parameters)
     {
         $queriedContexts = [];
@@ -77,7 +84,7 @@ class ParameterValidator
 
             // Check if all parameters of the context are satisfied
             foreach ($contextParameters as $id => $properties) {
-                if (!empty($input[$id])) {
+                if (! empty($input[$id])) {
                     $queriedContexts[$contextName] = true;
                 } elseif (
                     isset($properties['type'])
@@ -107,14 +114,14 @@ class ParameterValidator
                     return $input['context'];
                 }
                 foreach ($queriedContexts as $context2 => $queried) {
-                    if (is_null($queried)) {
+                    if ($queried === null) {
                         return $context2;
                     }
                 }
                 return null;
             case 1:
                 // Found unique match
-                return array_search(true, $queriedContexts);
+                return array_search(true, $queriedContexts, true);
             default:
                 return false;
         }
@@ -122,11 +129,15 @@ class ParameterValidator
 
     private function validateTextValue($value, $pattern = null)
     {
-        if (is_null($pattern)) {
+        if ($pattern === null) {
             // No filtering taking place
             $filteredValue = filter_var($value);
         } else {
-            $filteredValue = filter_var($value, FILTER_VALIDATE_REGEXP, ['options' => ['regexp' => '/^' . $pattern . '$/']]);
+            $filteredValue = filter_var($value, FILTER_VALIDATE_REGEXP, [
+                'options' => [
+                    'regexp' => '/^' . $pattern . '$/',
+                ],
+            ]);
         }
         if ($filteredValue === false) {
             return null;
@@ -143,7 +154,7 @@ class ParameterValidator
         return $filteredValue;
     }
 
-    private function validateCheckboxValue($value)
+    private function validateCheckboxValue($value): ?bool
     {
         return filter_var($value, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
     }
@@ -154,9 +165,9 @@ class ParameterValidator
         if ($filteredValue === false) {
             return null;
         }
-        if (!in_array($filteredValue, $expectedValues)) {
+        if (! in_array($filteredValue, $expectedValues)) {
             // Check sub-values?
-            foreach ($expectedValues as $subName => $subValue) {
+            foreach ($expectedValues as $subValue) {
                 if (is_array($subValue) && in_array($filteredValue, $subValue)) {
                     return $filteredValue;
                 }

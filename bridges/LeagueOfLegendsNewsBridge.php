@@ -3,9 +3,13 @@
 class LeagueOfLegendsNewsBridge extends BridgeAbstract
 {
     const NAME = 'League of Legends News';
+
     const URI = 'https://www.leagueoflegends.com';
+
     const DESCRIPTION = 'Official League of Legends news.';
+
     const MAINTAINER = 'KappaPrajd';
+
     const PARAMETERS = [
         [
             'language' => [
@@ -36,8 +40,8 @@ class LeagueOfLegendsNewsBridge extends BridgeAbstract
                     'Tiếng Việt' => 'vi-vn',
                     'ภาษาไทย' => 'th-th',
                     '繁體中文' => 'zh-tw',
-                    'العربية' => 'ar-ae'
-                ]
+                    'العربية' => 'ar-ae',
+                ],
             ],
             'category' => [
                 'name' => 'Category',
@@ -52,8 +56,8 @@ class LeagueOfLegendsNewsBridge extends BridgeAbstract
                     'Media' => 'media',
                     'Merch' => 'merch',
                     'Community' => 'community',
-                    'Riot Games' => 'riot-games'
-                ]
+                    'Riot Games' => 'riot-games',
+                ],
             ],
             'onlyPatchNotes' => [
                 'name' => 'Only patch notes',
@@ -64,7 +68,7 @@ class LeagueOfLegendsNewsBridge extends BridgeAbstract
 
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $siteUrl = $this->getSiteUrl();
         $html = getSimpleHTMLDOM($siteUrl);
@@ -88,7 +92,7 @@ class LeagueOfLegendsNewsBridge extends BridgeAbstract
         }
     }
 
-    private function getSiteUrl()
+    private function getSiteUrl(): string
     {
         $lang = $this->getInput('language');
         $category = $this->getInput('category');
@@ -98,7 +102,8 @@ class LeagueOfLegendsNewsBridge extends BridgeAbstract
 
         if ($onlyPatchNotes) {
             return $url . '/tags/patch-notes';
-        } else if ($category === 'all') {
+        }
+        if ($category === 'all') {
             return $url;
         }
 

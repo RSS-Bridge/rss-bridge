@@ -3,12 +3,15 @@
 class FourchanBridge extends BridgeAbstract
 {
     const MAINTAINER = 'mitsukarenai';
+
     const NAME = '4chan';
+
     const URI = 'https://boards.4chan.org/';
+
     const CACHE_TIMEOUT = 300; // 5min
     const DESCRIPTION = 'Returns posts from the specified thread';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'c' => [
             'name' => 'Thread category',
             'required' => true,
@@ -18,20 +21,20 @@ class FourchanBridge extends BridgeAbstract
             'name' => 'Thread number',
             'type' => 'number',
             'exampleValue' => '597271',
-            'required' => true
-        ]
+            'required' => true,
+        ],
     ]];
 
     public function getURI()
     {
-        if (!is_null($this->getInput('c')) && !is_null($this->getInput('t'))) {
+        if ($this->getInput('c') !== null && $this->getInput('t') !== null) {
             return static::URI . $this->getInput('c') . '/thread/' . $this->getInput('t');
         }
 
         return parent::getURI();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
 
@@ -44,16 +47,16 @@ class FourchanBridge extends BridgeAbstract
 
             $file = $element->find('.file', 0);
 
-            if (!empty($file)) {
+            if (! empty($file)) {
                 $var = $element->find('.file a', 0);
                 $item['image'] = $var->href ?? '';
                 $item['imageThumb'] = $element->find('.file img', 0)->src;
-                if (!isset($item['imageThumb']) and strpos($item['image'], '.swf') !== false) {
+                if (! isset($item['imageThumb']) && str_contains($item['image'], '.swf')) {
                     $item['imageThumb'] = 'http://i.imgur.com/eO0cxf9.jpg';
                 }
             }
 
-            if (!empty($element->find('span.subject', 0)->innertext)) {
+            if (! empty($element->find('span.subject', 0)->innertext)) {
                 $item['subject'] = $element->find('span.subject', 0)->innertext;
             }
 

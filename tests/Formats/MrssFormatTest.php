@@ -6,21 +6,22 @@
  * http://www.rssboard.org/media-rss
  */
 
+declare(strict_types=1);
+
 namespace RssBridge\Tests\Formats;
 
-require_once __DIR__ . '/BaseFormatTest.php';
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 
-use PHPUnit\Framework\TestCase;
+require_once __DIR__ . '/BaseFormatTestCase.php';
 
-class MrssFormatTest extends BaseFormatTest
+final class MrssFormatTest extends BaseFormatTestCase
 {
     private const PATH_EXPECTED = self::PATH_SAMPLES . 'expectedMrssFormat/';
 
-    /**
-     * @dataProvider sampleProvider
-     * @runInSeparateProcess
-     */
-    public function testOutput(string $name, string $path)
+    #[DataProvider('sampleProvider')]
+    #[RunInSeparateProcess]
+    public function testOutput(string $name, string $path): void
     {
         $data = $this->formatData('Mrss', $this->loadSample($path));
         $this->assertNotFalse(simplexml_load_string($data));

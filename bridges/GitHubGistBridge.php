@@ -3,9 +3,13 @@
 class GitHubGistBridge extends BridgeAbstract
 {
     const NAME = 'GitHubGist comment';
+
     const URI = 'https://gist.github.com';
+
     const DESCRIPTION = 'Generates feeds for Gist comments';
+
     const MAINTAINER = 'logmanoriginal';
+
     const CACHE_TIMEOUT = 3600;
 
     const PARAMETERS = [[
@@ -14,13 +18,13 @@ class GitHubGistBridge extends BridgeAbstract
             'type' => 'text',
             'required' => true,
             'title' => 'Insert Gist ID or URI',
-            'exampleValue' => '2646763'
-        ]
+            'exampleValue' => '2646763',
+        ],
     ]];
 
     private $filename;
 
-    public function getURI()
+    public function getURI(): string
     {
         $id = $this->getInput('id') ?: '';
 
@@ -39,7 +43,7 @@ class GitHubGistBridge extends BridgeAbstract
         return $this->filename ? $this->filename . ' - ' . static::NAME : static::NAME;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(
             $this->getURI(),
@@ -62,7 +66,7 @@ class GitHubGistBridge extends BridgeAbstract
 
         $comments = $html->find('div[class~="TimelineItem"]');
 
-        if (is_null($comments)) { // no comments yet
+        if ($comments === null) { // no comments yet
             return;
         }
 
@@ -95,8 +99,10 @@ class GitHubGistBridge extends BridgeAbstract
         }
     }
 
-    /** Removes all unnecessary tags and adds formatting */
-    private function fixContent($content)
+    /**
+     * Removes all unnecessary tags and adds formatting
+     */
+    private function fixContent($content): string
     {
         // Restore code (inside <pre />) highlighting
         foreach ($content->find('pre') as $pre) {

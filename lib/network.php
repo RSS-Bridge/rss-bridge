@@ -16,7 +16,7 @@ function fetch_dns_record(string $host): array
     return $record;
 }
 
-class Ipv4Address
+class Ipv4Address implements \Stringable
 {
     private string $ip;
 
@@ -44,12 +44,19 @@ class Ipv4Address
     public function isPublic(): bool
     {
         // TODO: migrate to FILTER_FLAG_GLOBAL_RANGE in php 8.2
-        return !$this->isPrivate() && !$this->isReserved();
+        return ! $this->isPrivate() && ! $this->isReserved();
     }
 
     public function isPrivate(): bool
     {
-        return filter_var($this->ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE) === false;
+        if (filter_var($this->ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE) === false) {
+            return true;
+        }
+
+        // RFC 6598 shared address space (100.64.0.0/10)
+        $long = ip2long($this->ip);
+
+        return $long !== false && $long >= 0x64400000 && $long <= 0x647FFFFF;
     }
 
     public function isReserved(): bool
@@ -57,7 +64,7 @@ class Ipv4Address
         return filter_var($this->ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_RES_RANGE) === false;
     }
 
-    public function __toString()
+    public function __toString(): string
     {
         return $this->ip;
     }

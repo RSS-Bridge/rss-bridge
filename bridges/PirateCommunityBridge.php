@@ -3,22 +3,27 @@
 class PirateCommunityBridge extends BridgeAbstract
 {
     const NAME = 'Pirate-Community';
+
     const URI = 'https://raymanpc.com/';
+
     const CACHE_TIMEOUT = 300; // 5min
     const DESCRIPTION = 'Returns replies to topics';
+
     const MAINTAINER = 'Roliga';
-    const PARAMETERS = [ [
+
+    const PARAMETERS = [[
         't' => [
             'name' => 'Topic ID',
             'type' => 'number',
             'exampleValue' => '12651',
             'title' => 'Topic ID from topic URL. If the URL contains t=12 the ID is 12.',
-            'required' => true
-        ]]];
+            'required' => true,
+        ]
+    ]];
 
     private $feedName = '';
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $parsed_url = parse_url($url);
 
@@ -34,7 +39,9 @@ class PirateCommunityBridge extends BridgeAbstract
             $parsed_url['path'] === '/forum/viewtopic.php'
             && array_key_exists('t', $parsed_query)
         ) {
-            return ['t' => $parsed_query['t']];
+            return [
+                't' => $parsed_query['t'],
+            ];
         }
 
         return null;
@@ -42,7 +49,7 @@ class PirateCommunityBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!empty($this->feedName)) {
+        if (! empty($this->feedName)) {
             return $this->feedName;
         }
 
@@ -51,7 +58,7 @@ class PirateCommunityBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('t'))) {
+        if ($this->getInput('t') !== null) {
             return self::URI
                 . 'forum/viewtopic.php?t='
                 . $this->getInput('t')
@@ -61,7 +68,7 @@ class PirateCommunityBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
 

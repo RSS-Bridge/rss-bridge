@@ -1,20 +1,25 @@
-<?PHP
+<?php
 
 class DagensNyheterDirektBridge extends BridgeAbstract
 {
-    const NAME          = 'Dagens Nyheter Direkt';
-    const URI           = 'https://www.dn.se/direkt/';
-    const BASEURL       = 'https://www.dn.se';
-    const DESCRIPTION   = 'Latest news summarised by Dagens Nyheter';
-    const MAINTAINER    = 'ajain-93';
-    const LIMIT         = 20;
+    const NAME = 'Dagens Nyheter Direkt';
 
-    public function getIcon()
+    const URI = 'https://www.dn.se/direkt/';
+
+    const BASEURL = 'https://www.dn.se';
+
+    const DESCRIPTION = 'Latest news summarised by Dagens Nyheter';
+
+    const MAINTAINER = 'ajain-93';
+
+    const LIMIT = 20;
+
+    public function getIcon(): string
     {
         return 'https://cdn.dn-static.se/images/favicon__c2dd3284b46ffdf4d520536e526065fa8.svg';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $NEWSURL = self::BASEURL . '/ajax/direkt/';
 
@@ -37,7 +42,7 @@ class DagensNyheterDirektBridge extends BridgeAbstract
             }
 
             foreach ($article_content->find('p') as $p) {
-                $article_html = $article_html . $p;
+                $article_html .= $p;
             }
 
             $this->items[] = [

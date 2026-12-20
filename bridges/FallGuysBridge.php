@@ -3,12 +3,18 @@
 class FallGuysBridge extends BridgeAbstract
 {
     const MAINTAINER = 'User123698745';
+
     const NAME = 'Fall Guys';
+
     const BASE_URI = 'https://www.fallguys.com';
+
     const URI = self::BASE_URI . '/news';
+
     const CACHE_TIMEOUT = 600; // 10min
     const DESCRIPTION = 'News from the Fall Guys website';
+
     const DEFAULT_LOCALE = 'en-US';
+
     const PARAMETERS = [
         [
             'locale' => [
@@ -31,11 +37,11 @@ class FallGuysBridge extends BridgeAbstract
                     '简体中文' => 'zh-CN',
                 ],
                 'defaultValue' => self::DEFAULT_LOCALE,
-            ]
-        ]
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $newsData = self::requestJsonData(self::getURI(), false);
 
@@ -61,10 +67,12 @@ class FallGuysBridge extends BridgeAbstract
             try {
                 $newsItemData = self::requestJsonData($newsItemUrl, true);
             } catch (\Exception $e) {
-                $this->logger->error(sprintf('Failed to request data for news item "%s" (%s)', $newsItemTitle, $newsItemUrl), ['e' => $e]);
+                $this->logger->error(sprintf('Failed to request data for news item "%s" (%s)', $newsItemTitle, $newsItemUrl), [
+                    'e' => $e,
+                ]);
                 $newsItemData = null;
             }
-            if (!$newsItemData) {
+            if (! $newsItemData) {
                 $this->logger->error(sprintf('Failed to parse json data for news item "%s" (%s)', $newsItemTitle, $newsItemUrl));
             } else {
                 foreach ($newsItemData->props->pageProps->pageData->content->items as $contentItem) {
@@ -96,7 +104,7 @@ class FallGuysBridge extends BridgeAbstract
                         $mediaOptions = $contentItem->embeddedVideo->mediaOptions;
                         $mainContentOptions = $contentItem->embeddedVideo->mainContentOptions;
 
-                        if (count($mediaOptions) == count($mainContentOptions)) {
+                        if (count($mediaOptions) === count($mainContentOptions)) {
                             for ($i = 0; $i < count($mediaOptions); $i++) {
                                 if (property_exists($mediaOptions[$i], 'youtubeVideo')) {
                                     $videoID = $mediaOptions[$i]->youtubeVideo->contentId;
@@ -134,17 +142,17 @@ class FallGuysBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return self::buildNewsUri('');
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::BASE_URI . '/favicon.ico';
     }
 
-    private function buildNewsUri(string $slug)
+    private function buildNewsUri(string $slug): string
     {
         $locale = $this->getInput('locale') ?? self::DEFAULT_LOCALE;
         $uri = self::BASE_URI . '/news';
@@ -154,7 +162,7 @@ class FallGuysBridge extends BridgeAbstract
         return $uri . '?lang=' . $locale;
     }
 
-    private function requestJsonData(string $url, bool $useCache)
+    private function requestJsonData(string $url, bool $useCache): mixed
     {
         $html = $useCache ? getSimpleHTMLDOMCached($url) : getSimpleHTMLDOM($url);
         $jsonElement = $html->find('#__NEXT_DATA__', 0);

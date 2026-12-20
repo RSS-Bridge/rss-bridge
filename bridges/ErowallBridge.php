@@ -3,8 +3,11 @@
 class ErowallBridge extends BridgeAbstract
 {
     const NAME = 'Erowall.com';
+
     const URI = 'https://www.erowall.com/';
+
     const DESCRIPTION = 'Latest wallpapers from erowall.com';
+
     const MAINTAINER = 'kurz.junge';
 
     const PARAMETERS = [
@@ -13,23 +16,23 @@ class ErowallBridge extends BridgeAbstract
                 'type' => 'number',
                 'name' => 'Count',
                 'title' => 'How many wallpapers to fetch',
-                'defaultValue' => 16
-            ]
+                'defaultValue' => 16,
+            ],
         ],
         'By tag' => [
             'tag' => [
                 'type' => 'text',
                 'name' => 'tag',
                 'title' => 'Filter results by tag (e.g. playboy)',
-                'required' => true
-            ]
+                'required' => true,
+            ],
         ],
         'Latest' => [],
         'Most viewed' => [],
-        'Most downloaded' => []
+        'Most downloaded' => [],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $requestedCount = $this->getInput('count');
         $count = 0;
@@ -46,19 +49,19 @@ class ErowallBridge extends BridgeAbstract
 
                 # The href has format "/w/1234/" so we just remove all non-numeric
                 $uid = preg_replace('/[^0-9]/', '', $n->href);
-                $imageURL = self::URI . "/wallpapers/original/$uid.jpg";
+                $imageURL = self::URI . "/wallpapers/original/{$uid}.jpg";
 
                 $item = [
-                    'title' => "Wallpaper $uid",
+                    'title' => "Wallpaper {$uid}",
                     'uri' => self::URI . $n->href,
-                    'uid' => "$uid",
-                    'enclosures' => [ $imageURL ],
-                    'content' => "<img src=\"$imageURL\"/>"
+                    'uid' => "{$uid}",
+                    'enclosures' => [$imageURL],
+                    'content' => "<img src=\"{$imageURL}\"/>",
                 ];
 
                 $tags = basename($n->title, ' wallpaper');
                 $item['categories'] = array_map(
-                    'ucwords',
+                    ucwords(...),
                     explode(',', $tags)
                 );
 
@@ -78,13 +81,12 @@ class ErowallBridge extends BridgeAbstract
         }
     }
 
-
-    private function getPagedURI($pgnum)
+    private function getPagedURI(int|float $pgnum): string
     {
-        return $this->getURI() . "/page/$pgnum";
+        return $this->getURI() . "/page/{$pgnum}";
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $ret = self::URI;
         switch ($this->queriedContext) {
@@ -105,7 +107,7 @@ class ErowallBridge extends BridgeAbstract
         return $ret;
     }
 
-    public function getName()
+    public function getName(): string
     {
         $count = $this->getInput('count');
         $ret = 'Erowall ';
@@ -117,7 +119,7 @@ class ErowallBridge extends BridgeAbstract
                 break;
             case 'By tag':
                 $tag = $this->getInput('tag');
-                $ret .= "$count latest " . $tag;
+                $ret .= "{$count} latest " . $tag;
                 break;
             default:
         }

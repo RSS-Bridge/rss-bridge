@@ -5,24 +5,28 @@ declare(strict_types=1);
 class NewgroundsBridge extends BridgeAbstract
 {
     const NAME = 'Newgrounds';
+
     const URI = 'https://www.newgrounds.com';
+
     const DESCRIPTION = 'Get the latest art from a given user';
+
     const MAINTAINER = 'KamaleiZestri';
+
     const PARAMETERS = [
         'User' => [
             'username' => [
                 'name' => 'Username',
                 'type' => 'text',
                 'required' => true,
-                'exampleValue' => 'TomFulp'
-            ]
-        ]
+                'exampleValue' => 'TomFulp',
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $username = $this->getInput('username');
-        if (!preg_match('/^\w+$/', $username)) {
+        if (! preg_match('/^\w+$/', $username)) {
             throw new \Exception('Illegal username');
         }
 

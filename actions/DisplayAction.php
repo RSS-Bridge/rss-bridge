@@ -2,18 +2,11 @@
 
 class DisplayAction implements ActionInterface
 {
-    private CacheInterface $cache;
-    private Logger $logger;
-    private BridgeFactory $bridgeFactory;
-
     public function __construct(
-        CacheInterface $cache,
-        Logger $logger,
-        BridgeFactory $bridgeFactory
+        private readonly CacheInterface $cache,
+        private readonly Logger $logger,
+        private readonly BridgeFactory $bridgeFactory
     ) {
-        $this->cache = $cache;
-        $this->logger = $logger;
-        $this->bridgeFactory = $bridgeFactory;
     }
 
     public function __invoke(Request $request): Response
@@ -22,19 +15,27 @@ class DisplayAction implements ActionInterface
         $format = $request->get('format');
         $noproxy = $request->get('_noproxy');
 
-        if (!$bridgeName) {
-            return new Response(render(__DIR__ . '/../templates/error.html.php', ['message' => 'Missing bridge name parameter']), 400);
+        if (! $bridgeName) {
+            return new Response(render(__DIR__ . '/../templates/error.html.php', [
+                'message' => 'Missing bridge name parameter',
+            ]), 400);
         }
         $bridgeClassName = $this->bridgeFactory->createBridgeClassName($bridgeName);
-        if (!$bridgeClassName) {
-            return new Response(render(__DIR__ . '/../templates/error.html.php', ['message' => 'Bridge not found']), 404);
+        if (! $bridgeClassName) {
+            return new Response(render(__DIR__ . '/../templates/error.html.php', [
+                'message' => 'Bridge not found',
+            ]), 404);
         }
 
-        if (!$format) {
-            return new Response(render(__DIR__ . '/../templates/error.html.php', ['message' => 'You must specify a format']), 400);
+        if (! $format) {
+            return new Response(render(__DIR__ . '/../templates/error.html.php', [
+                'message' => 'You must specify a format',
+            ]), 400);
         }
-        if (!$this->bridgeFactory->isEnabled($bridgeClassName)) {
-            return new Response(render(__DIR__ . '/../templates/error.html.php', ['message' => 'This bridge is not whitelisted']), 400);
+        if (! $this->bridgeFactory->isEnabled($bridgeClassName)) {
+            return new Response(render(__DIR__ . '/../templates/error.html.php', [
+                'message' => 'This bridge is not whitelisted',
+            ]), 400);
         }
 
         // Disable proxy (if enabled and per user's request)
@@ -66,7 +67,7 @@ class DisplayAction implements ActionInterface
         return $response;
     }
 
-    private function createResponse(Request $request, BridgeAbstract $bridge, string $format)
+    private function createResponse(Request $request, BridgeAbstract $bridge, string $format): Response
     {
         $items = [];
 
@@ -93,16 +94,22 @@ class DisplayAction implements ActionInterface
                 $this->logger->debug(sprintf('Exception in DisplayAction(%s): %s', $bridge->getShortName(), create_sane_exception_message($e)));
             } elseif ($e instanceof RateLimitException) {
                 $this->logger->debug(sprintf('Exception in DisplayAction(%s): %s', $bridge->getShortName(), create_sane_exception_message($e)));
-                return new Response(render(__DIR__ . '/../templates/exception.html.php', ['e' => $e]), 429);
+                return new Response(render(__DIR__ . '/../templates/exception.html.php', [
+                    'e' => $e,
+                ]), 429);
             } elseif ($e instanceof HttpException) {
                 if (in_array($e->getCode(), [429, 503])) {
                     // Log with debug, immediately reproduce and return
                     $this->logger->debug(sprintf('Exception in DisplayAction(%s): %s', $bridge->getShortName(), create_sane_exception_message($e)));
-                    return new Response(render(__DIR__ . '/../templates/exception.html.php', ['e' => $e]), $e->getCode());
+                    return new Response(render(__DIR__ . '/../templates/exception.html.php', [
+                        'e' => $e,
+                    ]), $e->getCode());
                 }
                 // Some other status code which we let fail normally (but don't log it)
             } else {
-                $this->logger->error(sprintf('Exception in DisplayAction(%s)', $bridge->getShortName()), ['e' => $e]);
+                $this->logger->error(sprintf('Exception in DisplayAction(%s)', $bridge->getShortName()), [
+                    'e' => $e,
+                ]);
             }
             $errorOutput = Configuration::getConfig('error', 'output');
             $reportLimit = Configuration::getConfig('error', 'report_limit');
@@ -116,7 +123,9 @@ class DisplayAction implements ActionInterface
                     // Render the exception as a feed item
                     $items = [$this->createFeedItemFromException($e, $bridge)];
                 } elseif ($errorOutput === 'http') {
-                    return new Response(render(__DIR__ . '/../templates/exception.html.php', ['e' => $e]), 500);
+                    return new Response(render(__DIR__ . '/../templates/exception.html.php', [
+                        'e' => $e,
+                    ]), 500);
                 } elseif ($errorOutput === 'none') {
                     // Do nothing (produces an empty feed)
                 }
@@ -143,12 +152,12 @@ class DisplayAction implements ActionInterface
         return new Response($body, 200, $headers);
     }
 
-    private function createFeedItemFromException($e, BridgeAbstract $bridge): array
+    private function createFeedItemFromException(\Throwable $e, BridgeAbstract $bridge): array
     {
         $item = [];
 
         // Create a unique identifier every 24 hours
-        $uniqueIdentifier = urlencode((int)(time() / 86400));
+        $uniqueIdentifier = urlencode((string) (int)(time() / 86400));
         $title = sprintf('Bridge returned error %s! (%s)', $e->getCode(), $uniqueIdentifier);
 
         $item['title'] = $title;
@@ -159,7 +168,9 @@ class DisplayAction implements ActionInterface
         $item['uid'] = $bridge->getName() . '_' . $uniqueIdentifier;
 
         $content = render_template(__DIR__ . '/../templates/bridge-error.html.php', [
-            'error' => render_template(__DIR__ . '/../templates/exception.html.php', ['e' => $e]),
+            'error' => render_template(__DIR__ . '/../templates/exception.html.php', [
+                'e' => $e,
+            ]),
             'searchUrl' => self::createGithubSearchUrl($bridge),
             'issueUrl' => self::createGithubIssueUrl($bridge, $e),
             'maintainer' => $bridge->getMaintainer(),
@@ -198,7 +209,7 @@ class DisplayAction implements ActionInterface
         } else {
             $maintainers = [$maintainer];
         }
-        $maintainers = array_map('trim', $maintainers);
+        $maintainers = array_map(trim(...), $maintainers);
 
         $queryString = $_SERVER['QUERY_STRING'] ?? '';
         $query = [
@@ -210,7 +221,7 @@ class DisplayAction implements ActionInterface
                 $queryString,
                 Configuration::getVersion(),
                 PHP_OS_FAMILY,
-                phpversion() ?: 'Unknown',
+                PHP_VERSION,
                 implode(', @', $maintainers),
             ),
             'labels' => 'Bridge-Broken',
@@ -220,7 +231,7 @@ class DisplayAction implements ActionInterface
         return 'https://github.com/RSS-Bridge/rss-bridge/issues/new?' . http_build_query($query);
     }
 
-    private static function createGithubSearchUrl($bridge): string
+    private static function createGithubSearchUrl(BridgeAbstract $bridge): string
     {
         return sprintf(
             'https://github.com/RSS-Bridge/rss-bridge/issues?q=%s',

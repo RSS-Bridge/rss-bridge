@@ -3,30 +3,34 @@
 class PillowfortBridge extends BridgeAbstract
 {
     const NAME = 'Pillowfort';
+
     const URI = 'https://www.pillowfort.social';
+
     const DESCRIPTION = 'Returns recent posts from a user';
+
     const MAINTAINER = 'KamaleiZestri';
+
     const PARAMETERS = [[
         'username' => [
             'name' => 'Username',
             'type' => 'text',
             'required' => true,
-            'exampleValue'  => 'Staff'
+            'exampleValue'  => 'Staff',
         ],
         'noava' => [
             'name' => 'Hide avatar',
             'type' => 'checkbox',
-            'title' => 'Check to hide user avatars.'
+            'title' => 'Check to hide user avatars.',
         ],
         'noreblog' => [
             'name' => 'Hide reblogs',
             'type' => 'checkbox',
-            'title' => 'Check to only show original posts.'
+            'title' => 'Check to only show original posts.',
         ],
         'noretags' => [
             'name' => 'Prefer original tags',
             'type' => 'checkbox',
-            'title' => 'Check to use tags from original post(if available) instead of reblog\'s tags'
+            'title' => "Check to use tags from original post(if available) instead of reblog's tags",
         ],
         'image' => [
             'name' => 'Select image type',
@@ -35,10 +39,10 @@ class PillowfortBridge extends BridgeAbstract
             'values' => [
                 'None' => 'None',
                 'Small' => 'Small',
-                'Full' => 'Full'
+                'Full' => 'Full',
             ],
-            'defaultValue' => 'Full'
-        ]
+            'defaultValue' => 'Full',
+        ],
     ]];
 
     /**
@@ -49,7 +53,7 @@ class PillowfortBridge extends BridgeAbstract
      * This bridge uses that json file and HTML/CSS similar
      * to the Twitter bridge for formatting.
      */
-    public function collectData()
+    public function collectData(): void
     {
         $jsonSite = getContents($this->getJSONURI());
 
@@ -59,8 +63,8 @@ class PillowfortBridge extends BridgeAbstract
         foreach ($posts as $post) {
             $item = $this->getItemFromPost($post);
 
-            //empty when 'noreblogs' is checked and current post is a reblog.
-            if (!empty($item)) {
+            // empty when 'noreblogs' is checked and current post is a reblog.
+            if ($item !== []) {
                 $this->items[] = $item;
             }
         }
@@ -68,42 +72,40 @@ class PillowfortBridge extends BridgeAbstract
 
     public function getName()
     {
-        $name = $this -> getUsername();
+        $name = $this->getUsername();
         if ($name != '') {
             return $name . ' - ' . self::NAME;
-        } else {
-            return parent::getName();
         }
+        return parent::getName();
     }
 
     public function getURI()
     {
-        $name = $this -> getUsername();
+        $name = $this->getUsername();
         if ($name != '') {
             return self::URI . '/' . $name;
-        } else {
-            return parent::getURI();
         }
+        return parent::getURI();
     }
 
-    protected function getJSONURI()
+    protected function getJSONURI(): string
     {
-        return $this -> getURI() . '/json/?p=1';
+        return $this->getURI() . '/json/?p=1';
     }
 
     protected function getUsername()
     {
-        return $this -> getInput('username');
+        return $this->getInput('username');
     }
 
-    protected function genAvatarText($author, $avatar_url, $title)
+    protected function genAvatarText($author, $avatar_url, $title): string
     {
-        $noava = $this -> getInput('noava');
+        $noava = $this->getInput('noava');
 
         if ($noava) {
             return '';
-        } else {
-            return <<<EOD
+        }
+        return <<<EOD
 <a href="{self::URI}/posts/{$author}">
 <img
 	style="align:top; width:75px; border:1px solid black;"
@@ -112,15 +114,14 @@ class PillowfortBridge extends BridgeAbstract
 	title="{$title}" />
 </a>
 EOD;
-        }
     }
 
-    protected function genImagesText($media)
+    protected function genImagesText($media): string
     {
-        $dimensions = $this -> getInput('image');
+        $dimensions = $this->getInput('image');
         $text = '';
 
-        //preg_replace used for images with spaces in the url
+        // preg_replace used for images with spaces in the url
 
         switch ($dimensions) {
             case 'None':
@@ -169,16 +170,19 @@ EOD;
         return $text;
     }
 
-    protected function getItemFromPost($post)
+    /**
+     * @param array<string, mixed> $post
+     */
+    protected function getItemFromPost(array $post): array
     {
-        //check if its a reblog.
+        // check if its a reblog.
         if ($post['original_post_id'] == null) {
             $embPost = false;
         } else {
             $embPost = true;
         }
 
-        if ($this -> getInput('noreblog') && $embPost) {
+        if ($this->getInput('noreblog') && $embPost) {
             return [];
         }
 
@@ -214,17 +218,17 @@ EOD;
          */
         $item['categories'] = $post['tags'];
         if ($embPost) {
-            if ($this -> getInput('noretags') || ($post['tags'] == null)) {
+            if ($this->getInput('noretags') || ($post['tags'] == null)) {
                 $item['categories'] = $post['original_post']['tag_list'];
             }
         }
 
-        $avatarText = $this -> genAvatarText(
+        $avatarText = $this->genAvatarText(
             $item['author'],
             $post['avatar_url'],
             $item['title']
         );
-        $imagesText = $this -> genImagesText($post['media']);
+        $imagesText = $this->genImagesText($post['media']);
 
         $item['content'] = <<<EOD
 <div style="display: inline-block; vertical-align: top;">

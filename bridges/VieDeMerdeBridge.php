@@ -3,20 +3,24 @@
 class VieDeMerdeBridge extends BridgeAbstract
 {
     const MAINTAINER = 'floviolleau';
+
     const NAME = 'VieDeMerde';
+
     const URI = 'https://www.viedemerde.fr';
+
     const DESCRIPTION = 'Returns latest quotes from VieDeMerde.';
+
     const CACHE_TIMEOUT = 7200;
 
     const PARAMETERS = [[
-            'item_limit' => [
+        'item_limit' => [
             'name' => 'Limit number of returned items',
             'type' => 'number',
-            'defaultValue' => 20
-            ]
+            'defaultValue' => 20,
+        ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $limit = $this->getInput('item_limit');
 

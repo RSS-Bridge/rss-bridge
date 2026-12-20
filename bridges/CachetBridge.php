@@ -3,9 +3,13 @@
 class CachetBridge extends BridgeAbstract
 {
     const NAME = 'Cachet';
+
     const URI = 'https://cachethq.io/';
+
     const DESCRIPTION = 'Returns status updates from any Cachet installation';
-    const MAINTAINER  = 'klimplant';
+
+    const MAINTAINER = 'klimplant';
+
     const PARAMETERS = [
         [
             'host' => [
@@ -14,29 +18,30 @@ class CachetBridge extends BridgeAbstract
                 'required' => true,
                 'title' => 'The URL of the Cachet installation',
                 'exampleValue' => 'https://demo.cachethq.io/',
-            ], 'additional_info' => [
+            ],
+            'additional_info' => [
                 'name' => 'Additional Timestamps',
                 'type' => 'checkbox',
-                'title' => 'Whether to include the given timestamps'
-            ]
-        ]
+                'title' => 'Whether to include the given timestamps',
+            ],
+        ],
     ];
+
     const CACHE_TIMEOUT = 300;
 
-    private $componentCache = [];
+    private array $componentCache = [];
 
     public function getURI()
     {
-        return $this->getInput('host') === null ? 'https://cachethq.io/' : $this->getInput('host');
+        return $this->getInput('host') ?? 'https://cachethq.io/';
     }
 
     /**
      * Validates the ping request to the cache API
      *
      * @param string $ping
-     * @return boolean
      */
-    private function validatePing($ping)
+    private function validatePing($ping): bool
     {
         $ping = json_decode($ping);
         if ($ping === null) {
@@ -48,7 +53,7 @@ class CachetBridge extends BridgeAbstract
     /**
      * Returns the component name of a cachat component
      *
-     * @param integer $id
+     * @param int $id
      * @return string
      */
     private function getComponentName($id)
@@ -68,10 +73,10 @@ class CachetBridge extends BridgeAbstract
         return $component->data->name;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $ping = getContents(urljoin($this->getURI(), '/api/v1/ping'));
-        if (!$this->validatePing($ping)) {
+        if (! $this->validatePing($ping)) {
             throwClientException('Provided URI is invalid!');
         }
 
@@ -82,7 +87,7 @@ class CachetBridge extends BridgeAbstract
             throwClientException('/api/v1/incidents returned no valid json');
         }
 
-        usort($incidents->data, function ($a, $b) {
+        usort($incidents->data, function ($a, $b): int {
             $timeA = strtotime($a->updated_at);
             $timeB = strtotime($b->updated_at);
             return $timeA > $timeB ? -1 : 1;

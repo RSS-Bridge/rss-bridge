@@ -5,19 +5,24 @@ declare(strict_types=1);
 class AtmoOccitanieBridge extends BridgeAbstract
 {
     const NAME = 'Atmo Occitanie';
+
     const URI = 'https://www.atmo-occitanie.org/';
+
     const DESCRIPTION = 'Fetches the latest air polution of cities in Occitanie from Atmo';
+
     const MAINTAINER = 'floviolleau';
+
     const PARAMETERS = [[
         'city' => [
             'name' => 'Ville',
             'required' => true,
-            'exampleValue'  => 'cahors'
-        ]
+            'exampleValue'  => 'cahors',
+        ],
     ]];
+
     const CACHE_TIMEOUT = 7200; // 2h
 
-    public function collectData()
+    public function collectData(): void
     {
         $uri = self::URI . $this->getInput('city');
 
@@ -25,7 +30,7 @@ class AtmoOccitanieBridge extends BridgeAbstract
 
         $generalMessage = $this->cleanText($html->find('.landing-ville .city-banner .iqa-avertissement', 0)->innertext);
         $recommendationsDom = $html->find('.recommandations', 0);
-        if (!$recommendationsDom) {
+        if (! $recommendationsDom) {
             throwServerException('Impossible de trouver les recommandations pour cette ville. Le site a probablement changé de structure.');
         }
         $recommendationsItemDom = $recommendationsDom->find('.recommandation-item .label');
@@ -33,9 +38,8 @@ class AtmoOccitanieBridge extends BridgeAbstract
         $recommendationsMessage = '';
 
         $i = 0;
-        $len = count($recommendationsItemDom);
-        foreach ($recommendationsItemDom as $key => $value) {
-            if ($i == 0) {
+        foreach ($recommendationsItemDom as $value) {
+            if ($i === 0) {
                 $recommendationsMessage .= trim($value->innertext) . '.';
             } else {
                 $recommendationsMessage .= ' ' . trim($value->innertext) . '.';
@@ -44,7 +48,6 @@ class AtmoOccitanieBridge extends BridgeAbstract
         }
 
         $lastRecommendationsDom = $recommendationsDom->find('.col-md-6', -1);
-        $informationHeaderMessage = $lastRecommendationsDom->find('.heading', 0)->innertext;
         $indice = $lastRecommendationsDom->find('.current-indice .indice div', 0)->innertext;
         $informationDescriptionMessage = $this->cleanText(
             $lastRecommendationsDom->find('.current-indice .description p', 0)->innertext
@@ -56,14 +59,14 @@ class AtmoOccitanieBridge extends BridgeAbstract
             $informationDescriptionMessage = trim(substr($informationDescriptionMessage, strlen($generalMessage)));
         }
 
-        $message = "$generalMessage L'indice est de " . (6 - $indice) . "/6. $informationDescriptionMessage. $recommendationsMessage";
+        $message = "{$generalMessage} L'indice est de " . (6 - $indice) . "/6. {$informationDescriptionMessage}. {$recommendationsMessage}";
         $message .= ' ' . $this->getForecastMessage($html);
         $city = $this->getInput('city');
 
         $item['uri'] = $uri;
         $today = date('d/m/Y');
-        $item['title'] = "Bulletin de l'air du $today pour la ville : $city.";
-        $item['title'] .= ' Retrouvez plus d\'informations en allant sur atmo-occitanie.org #QualiteAir. ' . $message;
+        $item['title'] = "Bulletin de l'air du {$today} pour la ville : {$city}.";
+        $item['title'] .= " Retrouvez plus d'informations en allant sur atmo-occitanie.org #QualiteAir. " . $message;
         $item['author'] = self::MAINTAINER;
         $item['content'] = $message;
         $item['uid'] = hash('sha256', $item['title']);
@@ -82,7 +85,7 @@ class AtmoOccitanieBridge extends BridgeAbstract
     private function getForecastMessage(simple_html_dom $html): string
     {
         $scriptDom = $html->find('script[data-drupal-selector=drupal-settings-json]', 0);
-        if (!$scriptDom) {
+        if (! $scriptDom) {
             return '';
         }
         $settings = json_decode($scriptDom->innertext, true);
@@ -91,8 +94,8 @@ class AtmoOccitanieBridge extends BridgeAbstract
 
         // Both arrays are a rolling window of daily codes ending on tomorrow's
         // forecast: last entry = tomorrow, the one before it = today.
-        usort($cityIqa, fn($a, $b) => $a['date'] <=> $b['date']);
-        usort($cityPollen, fn($a, $b) => $a['date'] <=> $b['date']);
+        usort($cityIqa, fn (array $a, array $b): int => $a['date'] <=> $b['date']);
+        usort($cityPollen, fn (array $a, array $b): int => $a['date'] <=> $b['date']);
 
         $airLegend = $this->readIndiceLegend($html, "Qualité de l'air");
         $pollenLegend = $this->readIndiceLegend($html, 'Prévision Pollens');
@@ -108,16 +111,16 @@ class AtmoOccitanieBridge extends BridgeAbstract
         $todayPollenDom = $html->find('#resume-pollen .pollen-avertissement', 0);
         if ($todayPollenDom) {
             $parts[] = $this->cleanText($todayPollenDom->innertext);
-        } elseif ($cityPollen) {
+        } elseif ($cityPollen !== []) {
             $todayIndex = count($cityPollen) >= 2 ? count($cityPollen) - 2 : count($cityPollen) - 1;
             $label = $pollenLegend[(string) $cityPollen[$todayIndex]['pollen']] ?? null;
-            $parts[] = $label ? "Aujourd'hui, le niveau de pollens est : $label." : "Aujourd'hui, le niveau de pollens est inconnu pour le moment.";
+            $parts[] = $label ? "Aujourd'hui, le niveau de pollens est : {$label}." : "Aujourd'hui, le niveau de pollens est inconnu pour le moment.";
         }
 
         if (count($cityPollen) >= 2) {
             $tomorrow = $cityPollen[count($cityPollen) - 1];
             $label = $pollenLegend[(string) $tomorrow['pollen']] ?? null;
-            $parts[] = $label ? "Demain, le niveau de pollens sera : $label." : 'Demain, le niveau de pollens est inconnu pour le moment.';
+            $parts[] = $label ? "Demain, le niveau de pollens sera : {$label}." : 'Demain, le niveau de pollens est inconnu pour le moment.';
         }
 
         return implode(' ', $parts);
@@ -142,7 +145,7 @@ class AtmoOccitanieBridge extends BridgeAbstract
         $legend = [];
         foreach ($html->find('.indice-container') as $container) {
             $titleDom = $container->find('.title', 0);
-            if (!$titleDom || trim($titleDom->plaintext) !== $title) {
+            if (! $titleDom || trim($titleDom->plaintext) !== $title) {
                 continue;
             }
             foreach ($container->find('.indice-item') as $item) {

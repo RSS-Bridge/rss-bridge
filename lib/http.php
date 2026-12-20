@@ -20,7 +20,7 @@ class HttpException extends \Exception
         $this->response = $response ?? new Response('', 0);
     }
 
-    public static function fromResponse(Response $response, string $url): HttpException
+    public static function fromResponse(Response $response, string $url): self
     {
         $message = sprintf(
             '%s resulted in %s %s',
@@ -31,7 +31,7 @@ class HttpException extends \Exception
         if (CloudFlareException::isCloudFlareResponse($response)) {
             return new CloudFlareException($message, $response->getCode(), $response);
         }
-        return new HttpException(trim($message), $response->getCode(), $response);
+        return new self(trim($message), $response->getCode(), $response);
     }
 }
 
@@ -65,7 +65,7 @@ final class CurlHttpClient implements HttpClient
     public function request(string $url, array $config = []): Response
     {
         // Remove null values
-        $config = array_filter($config, fn ($value) => $value !== null);
+        $config = array_filter($config, fn ($value): bool => $value !== null);
 
         $ch = curl_init($url);
 
@@ -130,7 +130,7 @@ final class CurlHttpClient implements HttpClient
             curl_setopt($ch, CURLOPT_MAXFILESIZE, $config['max_filesize']);
             curl_setopt($ch, CURLOPT_NOPROGRESS, false);
             // This progress function will monitor responses who omit the Content-Length header
-            curl_setopt($ch, CURLOPT_PROGRESSFUNCTION, function ($ch, $downloadSize, $downloaded, $uploadSize, $uploaded) use ($config) {
+            curl_setopt($ch, CURLOPT_PROGRESSFUNCTION, function ($ch, $downloadSize, $downloaded, $uploadSize, $uploaded) use ($config): int {
                 if ($downloaded > $config['max_filesize']) {
                     // Return a non-zero value to abort the transfer
                     return -1;
@@ -154,7 +154,7 @@ final class CurlHttpClient implements HttpClient
 
         $responseStatusLines = [];
         $responseHeaders = [];
-        curl_setopt($ch, CURLOPT_HEADERFUNCTION, function ($ch, $rawHeader) use (&$responseHeaders, &$responseStatusLines) {
+        curl_setopt($ch, CURLOPT_HEADERFUNCTION, function ($ch, $rawHeader) use (&$responseHeaders, &$responseStatusLines): int {
             $len = strlen($rawHeader);
             if ($rawHeader === "\r\n") {
                 return $len;
@@ -169,9 +169,7 @@ final class CurlHttpClient implements HttpClient
             }
             $name = mb_strtolower(trim($header[0]));
             $value = trim(implode(':', array_slice($header, 1)));
-            if (!isset($responseHeaders[$name])) {
-                $responseHeaders[$name] = [];
-            }
+            $responseHeaders[$name] ??= [];
             $responseHeaders[$name][] = $value;
             return $len;
         });
@@ -201,12 +199,7 @@ final class CurlHttpClient implements HttpClient
         }
 
         $statusCode = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-        if (PHP_VERSION_ID >= 80000) {
-            unset($ch);
-        } else {
-            // TODO: remove after PHP minimum version >= 8
-            curl_close($ch);
-        }
+        unset($ch);
         return new Response($body, $statusCode, $responseHeaders);
     }
 }
@@ -214,7 +207,9 @@ final class CurlHttpClient implements HttpClient
 final class Request
 {
     private array $get;
+
     private array $server;
+
     private array $attributes;
 
     private function __construct()
@@ -307,11 +302,14 @@ final class Response
         '502' => 'Bad Gateway',
         '503' => 'Service Unavailable',
         '504' => 'Gateway Timeout',
-        '505' => 'HTTP Version Not Supported'
+        '505' => 'HTTP Version Not Supported',
     ];
+
     private string $body;
-    private int $code;
-    private array $headers;
+
+    private readonly int $code;
+
+    private array $headers = [];
 
     public function __construct(
         string $body = '',
@@ -320,13 +318,10 @@ final class Response
     ) {
         $this->body = $body;
         $this->code = $code;
-        $this->headers = [];
 
         foreach ($headers as $name => $value) {
             $name = mb_strtolower($name);
-            if (!isset($this->headers[$name])) {
-                $this->headers[$name] = [];
-            }
+            $this->headers[$name] ??= [];
             if (is_string($value)) {
                 $this->headers[$name][] = $value;
             }
@@ -366,13 +361,13 @@ final class Response
      *
      * This method by default, returns only the last header.
      *
-     * @return string[]|string|null
+     * @return ($all is true ? string[]|null : string|null)
      */
     public function getHeader(string $name, bool $all = false)
     {
         $name = mb_strtolower($name);
         $header = $this->headers[$name] ?? null;
-        if (!$header) {
+        if (! $header) {
             return null;
         }
         if ($all) {

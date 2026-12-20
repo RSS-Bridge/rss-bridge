@@ -4,13 +4,16 @@ declare(strict_types=1);
 
 class SkyArteBridge extends BridgeAbstract
 {
-    const NAME          = 'Sky Arte | Mostre ed eventi';
-    const URI           = 'https://arte.sky.it';
-    const MAINTAINER    = 'tillcash';
-    const CACHE_TIMEOUT = 60 * 60 * 6; // 6 hours
-    const MAX_ARTICLES  = 5;
+    const NAME = 'Sky Arte | Mostre ed eventi';
 
-    public function collectData()
+    const URI = 'https://arte.sky.it';
+
+    const MAINTAINER = 'tillcash';
+
+    const CACHE_TIMEOUT = 60 * 60 * 6; // 6 hours
+    const MAX_ARTICLES = 5;
+
+    public function collectData(): void
     {
         $urls = get_sitemap('https://arte.sky.it/sitemap-mostre-eventi.xml');
 
@@ -18,12 +21,12 @@ class SkyArteBridge extends BridgeAbstract
         foreach ($urls as $url) {
             $loc = $url['loc'];
 
-            if (!$loc) {
+            if (! $loc) {
                 continue;
             }
 
             $json = $this->getJson($loc);
-            if (!$json) {
+            if (! $json) {
                 continue;
             }
 
@@ -48,12 +51,9 @@ class SkyArteBridge extends BridgeAbstract
     private function getJson(string $url): ?array
     {
         $html = getSimpleHTMLDOMCached($url, 259200); // 3 days cache
-        if (!$html) {
-            return null;
-        }
 
         $script = $html->find('script#__NEXT_DATA__', 0);
-        if (!$script) {
+        if (! $script) {
             return null;
         }
 
@@ -62,11 +62,14 @@ class SkyArteBridge extends BridgeAbstract
         return is_array($decoded) ? $decoded : null;
     }
 
+    /**
+     * @param array<string, mixed> $json
+     */
     private function parseEventData(array $json): array
     {
         $props = $json['props']['pageProps']['data'] ?? [];
-        $card  = $props['card'] ?? [];
-        $info  = $props['info'] ?? [];
+        $card = $props['card'] ?? [];
+        $info = $props['info'] ?? [];
 
         $event = [
             'title' => $card['title']['typography']['text'] ?? '(untitled)',
@@ -79,7 +82,7 @@ class SkyArteBridge extends BridgeAbstract
         $artist = $info['artist']['text'] ?? '';
 
         $curators = [];
-        if (!empty($info['curators']) && is_array($info['curators'])) {
+        if (! empty($info['curators']) && is_array($info['curators'])) {
             foreach ($info['curators'] as $c) {
                 $curators[] = $c['text'] ?? '';
             }
@@ -89,7 +92,7 @@ class SkyArteBridge extends BridgeAbstract
         $location = '';
         $dates = '';
 
-        if (!empty($card['informations']) && is_array($card['informations'])) {
+        if (! empty($card['informations']) && is_array($card['informations'])) {
             foreach ($card['informations'] as $block) {
                 $icon = $block['iconRight']['Icon'] ?? '';
                 if ($icon === 'SvgLocation') {
@@ -100,14 +103,14 @@ class SkyArteBridge extends BridgeAbstract
                     $dates = $block['textRight']['text'] ?? '';
                 }
 
-                if (!empty($block['badge']['label']['text'])) {
+                if (! empty($block['badge']['label']['text'])) {
                     $event['categories'][] = $block['badge']['label']['text'];
                 }
             }
         }
 
         // Enclosure (image)
-        if (!empty($card['image']['src'])) {
+        if (! empty($card['image']['src'])) {
             $event['enclosures'][] = $card['image']['src'];
         }
 
@@ -118,7 +121,7 @@ class SkyArteBridge extends BridgeAbstract
             $content .= '<p><strong>Artista:</strong> ' . htmlspecialchars($artist) . '</p>';
         }
 
-        if ($curators) {
+        if ($curators !== []) {
             $content .= '<p><strong>Curatori:</strong> ' . htmlspecialchars(implode(', ', $curators)) . '</p>';
         }
 

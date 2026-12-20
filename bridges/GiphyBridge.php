@@ -3,44 +3,47 @@
 class GiphyBridge extends BridgeAbstract
 {
     const MAINTAINER = 'dvikan';
+
     const NAME = 'Giphy';
+
     const URI = 'https://giphy.com/';
+
     const CACHE_TIMEOUT = 60 * 60 * 8; // 8h
     const DESCRIPTION = 'Bridge for giphy.com';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         's' => [
             'name' => 'search tag',
             'exampleValue' => 'bird',
-            'required' => true
+            'required' => true,
         ],
         'noGif' => [
             'name' => 'Without gifs',
             'type' => 'checkbox',
-            'title' => 'Exclude gifs from the results'
+            'title' => 'Exclude gifs from the results',
         ],
         'noStick' => [
             'name' => 'Without stickers',
             'type' => 'checkbox',
-            'title' => 'Exclude stickers from the results'
+            'title' => 'Exclude stickers from the results',
         ],
         'n' => [
             'name' => 'max number of returned items (max 50)',
             'type' => 'number',
             'exampleValue' => 3,
-        ]
+        ],
     ]];
 
     public function getName()
     {
-        if (!is_null($this->getInput('s'))) {
+        if ($this->getInput('s') !== null) {
             return $this->getInput('s') . ' - ' . parent::getName();
         }
 
         return parent::getName();
     }
 
-    protected function getGiphyItems($entries)
+    protected function getGiphyItems($entries): void
     {
         foreach ($entries as $entry) {
             $createdAt = new \DateTime($entry->import_datetime);
@@ -64,7 +67,7 @@ HTML
         }
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         /**
          * This uses Giphy's own undocumented public prod api key,
@@ -101,8 +104,6 @@ HTML
             $this->getGiphyItems($result->data);
         }
 
-        usort($this->items, function ($a, $b) {
-            return $a['timestamp'] < $b['timestamp'];
-        });
+        usort($this->items, fn (array $a, array $b): int => $b['timestamp'] <=> $a['timestamp']);
     }
 }

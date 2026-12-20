@@ -3,9 +3,13 @@
 class SteamCommunityBridge extends BridgeAbstract
 {
     const NAME = 'Steam Community';
+
     const URI = 'https://www.steamcommunity.com';
+
     const DESCRIPTION = 'Get the latest community updates for a game on Steam.';
+
     const MAINTAINER = 'thefranke';
+
     const CACHE_TIMEOUT = 3600; // 1h
 
     const PARAMETERS = [
@@ -13,7 +17,7 @@ class SteamCommunityBridge extends BridgeAbstract
             'i' => [
                 'name' => 'App ID',
                 'exampleValue' => '730',
-                'required' => true
+                'required' => true,
             ],
             'category' => [
                 'name' => 'category',
@@ -24,30 +28,27 @@ class SteamCommunityBridge extends BridgeAbstract
                     'Artwork' => 'images',
                     'Screenshots' => 'screenshots',
                     'Videos' => 'videos',
-                    'Workshop' => 'workshop'
-                ]
-            ]
-        ]
+                    'Workshop' => 'workshop',
+                ],
+            ],
+        ],
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::URI . '/favicon.ico';
     }
 
-    protected function getMainPage()
+    protected function getMainPage(): \simple_html_dom
     {
-        $category = $this->getInput('category');
-        $html = getSimpleHTMLDOM($this->getURI());
-
-        return $html;
+        return getSimpleHTMLDOM($this->getURI());
     }
 
-    public function getName()
+    public function getName(): string
     {
         $category = $this->getInput('category');
 
-        if (is_null('i') || is_null($category)) {
+        if ($category === null) {
             return self::NAME;
         }
 
@@ -55,14 +56,14 @@ class SteamCommunityBridge extends BridgeAbstract
 
         $titleItem = $html->find('div.apphub_AppName', 0);
 
-        if (!$titleItem) {
+        if (! $titleItem) {
             return self::NAME;
         }
 
         return $titleItem->innertext . ' (' . ucwords($category) . ')';
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('category') === 'workshop') {
             return self::URI . '/workshop/browse/?appid='
@@ -75,7 +76,7 @@ class SteamCommunityBridge extends BridgeAbstract
             . '/?p=1&browsefilter=mostrecent';
     }
 
-    private function collectMedia()
+    private function collectMedia(): void
     {
         $category = $this->getInput('category');
         $html = $this->getMainPage();
@@ -89,7 +90,7 @@ class SteamCommunityBridge extends BridgeAbstract
             $author = $card->find('div.apphub_CardContentAuthorName', 0)->innertext;
             $author = strip_tags($author);
 
-            $title = $author . '\'s screenshot';
+            $title = $author . "'s screenshot";
 
             if ($category != 'screenshots') {
                 $title = $htmlCard->find('div.workshopItemTitle', 0)->innertext;
@@ -147,7 +148,7 @@ class SteamCommunityBridge extends BridgeAbstract
         }
     }
 
-    private function collectWorkshop()
+    private function collectWorkshop(): void
     {
         $category = $this->getInput('category');
         $html = $this->getMainPage();
@@ -201,7 +202,7 @@ class SteamCommunityBridge extends BridgeAbstract
         }
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         if ($this->getInput('category') === 'workshop') {
             $this->collectWorkshop();

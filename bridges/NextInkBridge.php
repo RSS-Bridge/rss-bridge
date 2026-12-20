@@ -3,11 +3,14 @@
 class NextInkBridge extends FeedExpander
 {
     const MAINTAINER = 'ORelio';
+
     const NAME = 'Next.Ink';
+
     const URI = 'https://www.next.ink/';
+
     const DESCRIPTION = 'Returns the newest articles.';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'feed' => [
             'name' => 'Feed',
             'type' => 'list',
@@ -44,7 +47,7 @@ class NextInkBridge extends FeedExpander
             'values' => [
                 'No filter' => '0',
                 'Hide Premium' => '1',
-                'Only Premium' => '2'
+                'Only Premium' => '2',
             ],
             'title' => 'Note: "Flux Gratuit" already excludes Premium articles.',
         ],
@@ -54,14 +57,14 @@ class NextInkBridge extends FeedExpander
             'values' => [
                 'No filter' => '0',
                 'Hide Brief' => '1',
-                'Only Brief' => '2'
+                'Only Brief' => '2',
             ],
             'title' => 'Note: "Publications" has only one #LeBrief entry each day.',
         ],
         'limit' => self::LIMIT,
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $limit = $this->getInput('limit') ?? 10;
 
@@ -79,14 +82,14 @@ class NextInkBridge extends FeedExpander
                 $url = $url . '?category=' . $category;
             }
             $this->collectArticlesFromHtmlListing($url, $limit);
-        } else if ($feed === 'free') {
+        } elseif ($feed === 'free') {
             // Expand Free RSS feed
             $url = self::URI . 'feed/free';
             $this->collectExpandableDatas($url, $limit);
         }
     }
 
-    protected function collectArticlesFromHtmlListing($url, $limit)
+    protected function collectArticlesFromHtmlListing($url, $limit): void
     {
         $html = getSimpleHTMLDOM($url);
         $html = convertLazyLoading($html);
@@ -97,7 +100,7 @@ class NextInkBridge extends FeedExpander
                 'uri' => trim($article->find('a', 0)->href),
                 'title' => trim($article->find('h2', 0)->plaintext),
                 'author' => is_object($author) ? trim($author->plaintext) : '',
-                'enclosures' => [ $article->find('img', 0)->src ],
+                'enclosures' => [$article->find('img', 0)->src],
                 'content' => is_object($subtitle) ? trim($subtitle->plaintext) : '',
             ];
             $item = $this->parseItem($item);
@@ -110,32 +113,26 @@ class NextInkBridge extends FeedExpander
         }
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): ?array
     {
         $html = getSimpleHTMLDOMCached($item['uri']);
         $html = convertLazyLoading($html);
-
-        if (!is_object($html)) {
-            $item['content'] = $item['content']
-                . '<p><em>Failed to request Next.ink: ' . $item['uri'] . '</em></p>';
-            return $item;
-        }
 
         // Filter premium and brief articles?
         $paywall_selector = 'div#paywall';
         $brief_selector = 'div.brief-article';
         foreach (
             [
-            'filter_premium' => $paywall_selector,
-            'filter_brief' => $brief_selector,
+                'filter_premium' => $paywall_selector,
+                'filter_brief' => $brief_selector,
             ] as $param_name => $selector
         ) {
             $param_val = intval($this->getInput($param_name));
-            if ($param_val != 0) {
+            if ($param_val !== 0) {
                 $element_present = is_object($html->find($selector, 0));
-                $element_wanted = ($param_val == 2);
-                if ($element_present != $element_wanted) {
-                    return null; //Filter article
+                $element_wanted = ($param_val === 2);
+                if ($element_present !== $element_wanted) {
+                    return null; // Filter article
                 }
             }
         }
@@ -163,13 +160,13 @@ class NextInkBridge extends FeedExpander
             $postimg = $article_content->find('div.thumbnail', 0);
             if (empty($item['enclosures']) && is_object($postimg)) {
                 $postimg = $postimg->find('img', 0);
-                if (!empty($postimg->src)) {
-                    $item['enclosures'] = [ $postimg->src ];
+                if (! empty($postimg->src)) {
+                    $item['enclosures'] = [$postimg->src];
                 }
             }
             // Timestamp
             $published_time = $html->find('meta[property=article:published_time]', 0);
-            if (!isset($item['timestamp']) && is_object($published_time)) {
+            if (! isset($item['timestamp']) && is_object($published_time)) {
                 $item['timestamp'] = strtotime($published_time->content);
             }
             // Paywall
@@ -180,7 +177,7 @@ class NextInkBridge extends FeedExpander
             // Content
             $item['content'] = $article_content->outertext;
         } else {
-            $item['content'] = $item['content'] . '<p><em>Failed to retrieve full article content</em></p>';
+            $item['content'] .= '<p><em>Failed to retrieve full article content</em></p>';
         }
 
         return $item;

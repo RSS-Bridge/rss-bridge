@@ -3,111 +3,73 @@
 class TagesspiegelBridge extends FeedExpander
 {
     const MAINTAINER = 'AlexanderS';
+
     const NAME = 'Tagesspiegel';
+
     const URI = 'https://www.tagesspiegel.de/';
+
     const CACHE_TIMEOUT = 3600; // 60min
     const DESCRIPTION = 'Returns the full articles instead of only the intro';
+
     const PARAMETERS = [[
         'category' => [
             'name' => 'Category',
             'type' => 'list',
             'values' => [
-                'Startseite'
-                => 'https://tagesspiegel.de/contentexport/feed',
-                'Plus'
-                => 'https://tagesspiegel.de/contentexport/feed/plus/',
-                'Politik'
-                => 'https://tagesspiegel.de/contentexport/feed/politik/',
-                'Internationales'
-                => 'https://tagesspiegel.de/contentexport/feed/internationales/',
-                'Berlin'
-                => 'https://tagesspiegel.de/contentexport/feed/berlin/',
-                'Berlin - Bezirke'
-                => 'https://tagesspiegel.de/contentexport/feed/berlin/bezirke/',
-                'Berlin - Berliner Wirtschaft'
-                => 'https://tagesspiegel.de/contentexport/feed/berlin/berliner-wirtschaft/',
-                'Berlin - Berliner Sport'
-                => 'https://tagesspiegel.de/contentexport/feed/berlin/berliner_sport/',
-                'Berlin - Polizei & Justiz'
-                => 'https://tagesspiegel.de/contentexport/feed/berlin/polizei-justiz/',
-                'Berlin - Stadtleben'
-                => 'https://tagesspiegel.de/contentexport/feed/berlin/stadtleben/',
-                'Berlin - Schule'
-                => 'https://tagesspiegel.de/contentexport/feed/berlin/schule/',
-                'Gesellschaft'
-                => 'https://tagesspiegel.de/contentexport/feed/gesellschaft/',
-                'Gesellschaft - Liebe & Partnerschaft'
-                => 'https://tagesspiegel.de/contentexport/feed/gesellschaft/liebe-partnerschaft/',
-                'Gesellschaft - Queer'
-                => 'https://tagesspiegel.de/contentexport/feed/gesellschaft/queerspiegel/',
-                'Gesellschaft - Panorama'
-                => 'https://tagesspiegel.de/contentexport/feed/gesellschaft/panorama/',
-                'Gesellschaft - Medien'
-                => 'https://tagesspiegel.de/contentexport/feed/gesellschaft/medien/',
-                'Gesellschaft - Geschichte'
-                => 'https://tagesspiegel.de/contentexport/feed/gesellschaft/geschichte/',
-                'Gesellschaft - Reise'
-                => 'https://tagesspiegel.de/contentexport/feed/gesellschaft/reise/',
-                'Wirtschaft'
-                => 'https://tagesspiegel.de/contentexport/feed/wirtschaft/',
-                'Wirtschaft - Immobilien'
-                => 'https://tagesspiegel.de/contentexport/feed/wirtschaft/immobilien/',
-                'Wirtschaft - Jobs & Karriere'
-                => 'https://tagesspiegel.de/contentexport/feed/wirtschaft/karriere/',
-                'Wirtschaft - Finanzen'
-                => 'https://tagesspiegel.de/contentexport/feed/wirtschaft/finanzen/',
-                'Wirtschaft - Mobilität'
-                => 'https://tagesspiegel.de/contentexport/feed/wirtschaft/mobilitaet/',
-                'Kultur'
-                => 'https://tagesspiegel.de/contentexport/feed/kultur/',
-                'Kultur - Literatur'
-                => 'https://tagesspiegel.de/contentexport/feed/kultur/literatur/',
-                'Kultur - Comics'
-                => 'https://tagesspiegel.de/contentexport/feed/kultur/comics/',
-                'Kultur - Kino'
-                => 'https://tagesspiegel.de/contentexport/feed/kultur/kino/',
-                'Kultur - Pop'
-                => 'https://tagesspiegel.de/contentexport/feed/kultur/pop/',
-                'Kultur - Ausstellungen'
-                => 'https://tagesspiegel.de/contentexport/feed/kultur/ausstellungen/',
-                'Kultur - Bühne'
-                => 'https://tagesspiegel.de/contentexport/feed/kultur/buehne/',
-                'Wissen'
-                => 'https://tagesspiegel.de/contentexport/feed/wissen/',
-                'Gesundheit'
-                => 'https://tagesspiegel.de/contentexport/feed/gesundheit/',
-                'Sport'
-                => 'https://tagesspiegel.de/contentexport/feed/sport/',
-                'Meinung'
-                => 'https://tagesspiegel.de/contentexport/feed/meinung/',
-                'Meinung - Kolumnen'
-                => 'https://tagesspiegel.de/contentexport/feed/meinung/kolumnen/',
-                'Meinung - Lesermeinung'
-                => 'https://tagesspiegel.de/contentexport/feed/meinung/lesermeinung/',
-                'Potsdam'
-                => 'https://tagesspiegel.de/contentexport/feed/potsdam/',
-                'Potsdam - Landeshauptstadt'
-                => 'https://tagesspiegel.de/contentexport/feed/potsdam/landeshauptstadt/',
-                'Potsdam - Potsdam-Mittelmark'
-                => 'https://tagesspiegel.de/contentexport/feed/potsdam/potsdam-mittelmark/',
-                'Potsdam - Brandenburg'
-                => 'https://tagesspiegel.de/contentexport/feed/potsdam/brandenburg/',
-                'Potsdam - Kultur'
-                => 'https://tagesspiegel.de/contentexport/feed/potsdam/potsdam-kultur/',
-                'Podcasts'
-                => 'https://tagesspiegel.de/contentexport/feed/podcasts/',
-            ]
+                'Startseite' => 'https://tagesspiegel.de/contentexport/feed',
+                'Plus' => 'https://tagesspiegel.de/contentexport/feed/plus/',
+                'Politik' => 'https://tagesspiegel.de/contentexport/feed/politik/',
+                'Internationales' => 'https://tagesspiegel.de/contentexport/feed/internationales/',
+                'Berlin' => 'https://tagesspiegel.de/contentexport/feed/berlin/',
+                'Berlin - Bezirke' => 'https://tagesspiegel.de/contentexport/feed/berlin/bezirke/',
+                'Berlin - Berliner Wirtschaft' => 'https://tagesspiegel.de/contentexport/feed/berlin/berliner-wirtschaft/',
+                'Berlin - Berliner Sport' => 'https://tagesspiegel.de/contentexport/feed/berlin/berliner_sport/',
+                'Berlin - Polizei & Justiz' => 'https://tagesspiegel.de/contentexport/feed/berlin/polizei-justiz/',
+                'Berlin - Stadtleben' => 'https://tagesspiegel.de/contentexport/feed/berlin/stadtleben/',
+                'Berlin - Schule' => 'https://tagesspiegel.de/contentexport/feed/berlin/schule/',
+                'Gesellschaft' => 'https://tagesspiegel.de/contentexport/feed/gesellschaft/',
+                'Gesellschaft - Liebe & Partnerschaft' => 'https://tagesspiegel.de/contentexport/feed/gesellschaft/liebe-partnerschaft/',
+                'Gesellschaft - Queer' => 'https://tagesspiegel.de/contentexport/feed/gesellschaft/queerspiegel/',
+                'Gesellschaft - Panorama' => 'https://tagesspiegel.de/contentexport/feed/gesellschaft/panorama/',
+                'Gesellschaft - Medien' => 'https://tagesspiegel.de/contentexport/feed/gesellschaft/medien/',
+                'Gesellschaft - Geschichte' => 'https://tagesspiegel.de/contentexport/feed/gesellschaft/geschichte/',
+                'Gesellschaft - Reise' => 'https://tagesspiegel.de/contentexport/feed/gesellschaft/reise/',
+                'Wirtschaft' => 'https://tagesspiegel.de/contentexport/feed/wirtschaft/',
+                'Wirtschaft - Immobilien' => 'https://tagesspiegel.de/contentexport/feed/wirtschaft/immobilien/',
+                'Wirtschaft - Jobs & Karriere' => 'https://tagesspiegel.de/contentexport/feed/wirtschaft/karriere/',
+                'Wirtschaft - Finanzen' => 'https://tagesspiegel.de/contentexport/feed/wirtschaft/finanzen/',
+                'Wirtschaft - Mobilität' => 'https://tagesspiegel.de/contentexport/feed/wirtschaft/mobilitaet/',
+                'Kultur' => 'https://tagesspiegel.de/contentexport/feed/kultur/',
+                'Kultur - Literatur' => 'https://tagesspiegel.de/contentexport/feed/kultur/literatur/',
+                'Kultur - Comics' => 'https://tagesspiegel.de/contentexport/feed/kultur/comics/',
+                'Kultur - Kino' => 'https://tagesspiegel.de/contentexport/feed/kultur/kino/',
+                'Kultur - Pop' => 'https://tagesspiegel.de/contentexport/feed/kultur/pop/',
+                'Kultur - Ausstellungen' => 'https://tagesspiegel.de/contentexport/feed/kultur/ausstellungen/',
+                'Kultur - Bühne' => 'https://tagesspiegel.de/contentexport/feed/kultur/buehne/',
+                'Wissen' => 'https://tagesspiegel.de/contentexport/feed/wissen/',
+                'Gesundheit' => 'https://tagesspiegel.de/contentexport/feed/gesundheit/',
+                'Sport' => 'https://tagesspiegel.de/contentexport/feed/sport/',
+                'Meinung' => 'https://tagesspiegel.de/contentexport/feed/meinung/',
+                'Meinung - Kolumnen' => 'https://tagesspiegel.de/contentexport/feed/meinung/kolumnen/',
+                'Meinung - Lesermeinung' => 'https://tagesspiegel.de/contentexport/feed/meinung/lesermeinung/',
+                'Potsdam' => 'https://tagesspiegel.de/contentexport/feed/potsdam/',
+                'Potsdam - Landeshauptstadt' => 'https://tagesspiegel.de/contentexport/feed/potsdam/landeshauptstadt/',
+                'Potsdam - Potsdam-Mittelmark' => 'https://tagesspiegel.de/contentexport/feed/potsdam/potsdam-mittelmark/',
+                'Potsdam - Brandenburg' => 'https://tagesspiegel.de/contentexport/feed/potsdam/brandenburg/',
+                'Potsdam - Kultur' => 'https://tagesspiegel.de/contentexport/feed/potsdam/potsdam-kultur/',
+                'Podcasts' => 'https://tagesspiegel.de/contentexport/feed/podcasts/',
+            ],
         ],
         'limit' => [
             'name' => 'Limit',
             'type' => 'number',
             'required' => false,
             'title' => 'Specify number of full articles to return',
-            'defaultValue' => 5
-        ]
+            'defaultValue' => 5,
+        ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->getInput('category');
         $limit = $this->getInput('limit') ?: 5;
@@ -115,17 +77,22 @@ class TagesspiegelBridge extends FeedExpander
         $this->collectExpandableDatas($url, $limit);
     }
 
-    protected function parseItem(array $item)
+    /**
+     * @return mixed[]
+     */
+    protected function parseItem(array $item): array
     {
         $item['enclosures'] = [];
 
         $article = getSimpleHTMLDOM($item['uri']);
-        $item = $this->parseArticle($item, $article);
 
-        return $item;
+        return $this->parseArticle($item, $article);
     }
 
-    private function parseArticle($item, $article)
+    /**
+     * @param array<string, mixed> $item
+     */
+    private function parseArticle(array $item, \simple_html_dom $article): array
     {
         $item['categories'] = [];
 
@@ -179,7 +146,6 @@ class TagesspiegelBridge extends FeedExpander
         // Reload html, as remove() is buggy
         $article = str_get_html($article->outertext);
 
-
         // Clean article content
         $elements = $article->find('h3, p, figure, blockquote');
         foreach ($elements as $i => $element) {
@@ -196,10 +162,8 @@ class TagesspiegelBridge extends FeedExpander
                     $srcsets = explode(',', $img->attr['srcset']);
                     foreach ($srcsets as &$srcset) {
                         $parts = explode(' ', trim($srcset));
-                        if (count($parts) > 0) {
-                            if (str_starts_with($parts[0], '/')) {
-                                $parts[0] = urljoin(self::URI, $parts[0]);
-                            }
+                        if (str_starts_with($parts[0], '/')) {
+                            $parts[0] = urljoin(self::URI, $parts[0]);
                         }
                         $srcset = implode(' ', $parts);
                     }

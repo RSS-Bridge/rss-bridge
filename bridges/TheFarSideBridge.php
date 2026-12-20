@@ -3,14 +3,18 @@
 class TheFarSideBridge extends BridgeAbstract
 {
     const NAME = 'The Far Side';
+
     const URI = 'https://www.thefarside.com';
+
     const DESCRIPTION = 'Returns the daily dose';
+
     const MAINTAINER = 'VerifiedJoseph';
+
     const PARAMETERS = [];
 
     const CACHE_TIMEOUT = 3600; // 1 hour
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
 
@@ -22,7 +26,7 @@ class TheFarSideBridge extends BridgeAbstract
         $item['timestamp'] = $div->find('h3', 0)->innertext;
         $item['content'] = '';
 
-        foreach ($div->find('div.card-body') as $index => $card) {
+        foreach ($div->find('div.card-body') as $card) {
             $image = $card->find('img', 0);
             $imageUrl = $image->attr['data-src'];
 

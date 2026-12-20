@@ -3,10 +3,14 @@
 class MaalaimalarBridge extends BridgeAbstract
 {
     const NAME = 'Maalaimalar';
+
     const URI = 'https://www.maalaimalar.com';
+
     const DESCRIPTION = 'Retrieve news from maalaimalar.com';
+
     const CACHE_TIMEOUT = 60 * 5; // 5 minutes
     const MAINTAINER = 'tillcash';
+
     const PARAMETERS = [
         [
             'topic' => [
@@ -68,20 +72,20 @@ class MaalaimalarBridge extends BridgeAbstract
         ],
     ];
 
-    public function getName()
+    public function getName(): string
     {
         $topic = $this->getKey('topic');
         return self::NAME . ($topic ? ' - ' . ucfirst($topic) : '');
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $dom = getSimpleHTMLDOM(self::URI . $this->getInput('topic'));
         $articles = $dom->find('div.mb-20.infinite-card-wrapper.white-section');
 
         foreach ($articles as $article) {
             $titleElement = $article->find('h2.title a', 0);
-            if (!$titleElement) {
+            if (! $titleElement) {
                 continue;
             }
 
@@ -100,7 +104,7 @@ class MaalaimalarBridge extends BridgeAbstract
         }
     }
 
-    private function constructContent($article)
+    private function constructContent($article): string
     {
         $content = '';
         $imageElement = $article->find('div.ignore-autoplay img', 0);

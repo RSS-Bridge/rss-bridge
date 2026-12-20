@@ -5,10 +5,14 @@ declare(strict_types=1);
 class EdfColorDayBridge extends BridgeAbstract
 {
     const NAME = 'EDF tempo color';
+
     // pull info from this site for now because EDF do not provide correct opendata
     const URI = 'https://www.services-rte.com/cms/open_data/v1/tempo';
+
     const DESCRIPTION = 'Get EDF color of today and tomorrow of tempo contract';
+
     const MAINTAINER = 'floviolleau';
+
     const PARAMETERS = [
         [
             'contract' => [
@@ -16,32 +20,28 @@ class EdfColorDayBridge extends BridgeAbstract
                 'type' => 'list',
                 // we can add later more option prices like EJP
                 'values' => [
-                    'Tempo' => 'tempo'
+                    'Tempo' => 'tempo',
                 ],
-            ]
-        ]
+            ],
+        ],
     ];
+
     const CACHE_TIMEOUT = 7200; // 2h
 
-    /**
-     * @param simple_html_dom $html
-     * @param string $contractUri
-     * @return void
-     */
     private function tempo(string $json): void
     {
         $jsonDecoded = Json::decode($json);
 
         $values = [
             $this->formatFrenchDate('now') => date('Y-m-d'),
-            'Demain ' . $this->formatFrenchDate('tomorrow') => date('Y-m-d', strtotime('+1 day'))
+            'Demain ' . $this->formatFrenchDate('tomorrow') => date('Y-m-d', strtotime('+1 day')),
         ];
 
         foreach ($values as $key => $value) {
             $item = [];
 
             $text = $key . ' : ' . $this->getDisplayableColor($jsonDecoded['values'][$value]);
-            $item['uri'] = self::URI . $contractUri;
+            $item['uri'] = self::URI;
             $item['title'] = $text;
             $item['author'] = self::MAINTAINER;
             $item['content'] = $text;
@@ -105,7 +105,7 @@ class EdfColorDayBridge extends BridgeAbstract
         return ($year - 1) . '-' . $year; // e.g., 2023-2024
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $contract = $this->getKey('contract');
 

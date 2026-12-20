@@ -1,45 +1,45 @@
 <?php
 
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-class FormatImplementationTest extends TestCase
+final class FormatImplementationTest extends TestCase
 {
-    private $class;
-    private $obj;
+    private ?string $class = null;
 
-    /**
-     * @dataProvider dataFormatsProvider
-     */
-    public function testClassName($path)
+    private ?object $obj = null;
+
+    #[DataProvider('dataFormatsProvider')]
+    public function testClassName($path): void
     {
         $this->setFormat($path);
-        $this->assertTrue($this->class === ucfirst($this->class), 'class name must start with uppercase character');
-        $this->assertEquals(0, substr_count($this->class, ' '), 'class name must not contain spaces');
+        $this->assertSame(ucfirst($this->class), $this->class, 'class name must start with uppercase character');
+        $this->assertSame(0, substr_count($this->class, ' '), 'class name must not contain spaces');
         $this->assertStringEndsWith('Format', $this->class, 'class name must end with "Format"');
     }
 
-    /**
-     * @dataProvider dataFormatsProvider
-     */
-    public function testClassType($path)
+    #[DataProvider('dataFormatsProvider')]
+    public function testClassType($path): void
     {
         $this->setFormat($path);
         $this->assertInstanceOf(FormatAbstract::class, $this->obj);
     }
 
-    public function dataFormatsProvider()
+    public static function dataFormatsProvider(): array
     {
         $formats = [];
-        foreach (glob(__DIR__ . '/../formats/*.php') as $path) {
+        foreach (glob(__DIR__ . '/../../formats/*.php') as $path) {
             $formats[basename($path, '.php')] = [$path];
         }
         return $formats;
     }
 
-    private function setFormat($path)
+    private function setFormat($path): void
     {
         $this->class = basename($path, '.php');
-        $this->assertTrue(class_exists($this->class), 'class ' . $this->class . ' doesn\'t exist');
+        $this->assertTrue(class_exists($this->class), 'class ' . $this->class . " doesn't exist");
         $this->obj = new $this->class();
     }
 }

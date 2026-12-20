@@ -3,8 +3,11 @@
 final class WordPressPluginUpdateBridge extends BridgeAbstract
 {
     const MAINTAINER = 'dvikan';
+
     const NAME = 'WordPress Plugins Update';
+
     const URI = 'https://wordpress.org/plugins/';
+
     const DESCRIPTION = 'Returns latest updates of wordpress.org plugins.';
 
     const PARAMETERS = [
@@ -15,11 +18,11 @@ final class WordPressPluginUpdateBridge extends BridgeAbstract
                 'exampleValue' => 'akismet',
                 'required' => true,
                 'title' => 'Slug or url',
-            ]
-        ]
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $input = trim($this->getInput('pluginUrl'));
         if (preg_match('#https://wordpress\.org/plugins/([\w-]+)#', $input, $m)) {
@@ -28,7 +31,7 @@ final class WordPressPluginUpdateBridge extends BridgeAbstract
             $slug = str_replace(['/'], '', $input);
         }
 
-        $pluginData = self::fetchPluginData($slug);
+        $pluginData = $this->fetchPluginData($slug);
 
         if ($pluginData->versions === []) {
             throw new \Exception('This plugin does not have versioning data');
@@ -45,9 +48,7 @@ final class WordPressPluginUpdateBridge extends BridgeAbstract
             ];
         }
 
-        usort($this->items, function ($a, $b) {
-            return version_compare($b['title'], $a['title']);
-        });
+        usort($this->items, fn (array $a, array $b): int => version_compare($b['title'], $a['title']));
     }
 
     /**
@@ -56,7 +57,7 @@ final class WordPressPluginUpdateBridge extends BridgeAbstract
      * https://codex.wordpress.org/WordPress.org_API#Plugins
      * https://wordpress.org/support/topic/using-the-wordpress-org-api/
      */
-    private static function fetchPluginData(string $slug): \stdClass
+    private function fetchPluginData(string $slug): \stdClass
     {
         $api = 'https://api.wordpress.org/plugins/info/1.2/?action=plugin_information&request[slug]=%s';
         return json_decode(getContents(sprintf($api, $slug)));

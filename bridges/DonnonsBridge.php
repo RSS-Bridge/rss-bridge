@@ -9,8 +9,11 @@ declare(strict_types=1);
 class DonnonsBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Binnette';
+
     const NAME = 'Donnons.org';
+
     const URI = 'https://donnons.org';
+
     const CACHE_TIMEOUT = 1800; // 30min
     const DESCRIPTION = 'Retourne les dons depuis le site Donnons.org.';
 
@@ -28,12 +31,12 @@ class DonnonsBridge extends BridgeAbstract
                 'type' => 'number',
                 'required' => true,
                 'defaultValue' => 5,
-                'title' => 'Indique le nombre de pages de donnons.org qui seront scannées'
-            ]
-        ]
+                'title' => 'Indique le nombre de pages de donnons.org qui seront scannées',
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $pages = $this->getInput('p');
 
@@ -42,7 +45,7 @@ class DonnonsBridge extends BridgeAbstract
         }
     }
 
-    private function collectDataByPage($page)
+    private function collectDataByPage(int $page): void
     {
         $uri = $this->getPageURI($page);
 
@@ -103,21 +106,20 @@ class DonnonsBridge extends BridgeAbstract
         }
     }
 
-    private function getPageURI($page)
+    private function getPageURI(int $page): string
     {
         $uri = $this->getURI();
-        $haveQueryParams = strpos($uri, '?') !== false;
+        $haveQueryParams = str_contains($uri, '?');
 
         if ($haveQueryParams) {
             return $uri . '&page=' . $page;
-        } else {
-            return $uri . '?page=' . $page;
         }
+        return $uri . '?page=' . $page;
     }
 
     public function getURI()
     {
-        if (!is_null($this->getInput('q'))) {
+        if ($this->getInput('q') !== null) {
             return self::URI . $this->getInput('q');
         }
 
@@ -126,7 +128,7 @@ class DonnonsBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('q'))) {
+        if ($this->getInput('q') !== null) {
             return 'Donnons.org - ' . $this->getInput('q');
         }
 

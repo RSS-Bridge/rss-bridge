@@ -3,12 +3,16 @@
 class N26Bridge extends BridgeAbstract
 {
     const MAINTAINER = 'quentinus95';
+
     const NAME = 'N26 Blog';
+
     const URI = 'https://n26.com';
+
     const CACHE_TIMEOUT = 1800;
+
     const DESCRIPTION = 'Returns recent blog posts from N26.';
 
-    public function collectData()
+    public function collectData(): void
     {
         $limit = 5;
         $url = 'https://n26.com/en-eu/blog/all';
@@ -36,7 +40,7 @@ class N26Bridge extends BridgeAbstract
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://n26.com/favicon.ico';
     }

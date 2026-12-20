@@ -6,8 +6,11 @@
 class FlickrBridge extends BridgeAbstract
 {
     const MAINTAINER = 'logmanoriginal';
+
     const NAME = 'Flickr';
+
     const URI = 'https://www.flickr.com/';
+
     const CACHE_TIMEOUT = 21600; // 6 hours
     const DESCRIPTION = 'Returns images from Flickr';
 
@@ -19,7 +22,7 @@ class FlickrBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => true,
                 'title' => 'Insert keyword',
-                'exampleValue' => 'bird'
+                'exampleValue' => 'bird',
             ],
             'media' => [
                 'name' => 'Media',
@@ -41,7 +44,7 @@ class FlickrBridge extends BridgeAbstract
                     'Interesting' => 'interestingness-desc',
                 ],
                 'defaultValue' => 'relevance',
-            ]
+            ],
         ],
         'By username' => [
             'u' => [
@@ -49,7 +52,7 @@ class FlickrBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => true,
                 'title' => 'Insert username (as shown in the address bar)',
-                'exampleValue' => 'flickr'
+                'exampleValue' => 'flickr',
             ],
             'content' => [
                 'name' => 'Content',
@@ -80,27 +83,23 @@ class FlickrBridge extends BridgeAbstract
                     'Interesting' => 'interestingness-desc',
                 ],
                 'defaultValue' => 'date-posted-desc',
-            ]
-        ]
+            ],
+        ],
     ];
 
     private $username = '';
 
-    public function collectData()
+    public function collectData(): void
     {
         switch ($this->queriedContext) {
             case 'Explore':
-                $filter = 'photo-lite-models';
-                $html = getSimpleHTMLDOM($this->getURI());
-                break;
-
             case 'By keyword':
                 $filter = 'photo-lite-models';
                 $html = getSimpleHTMLDOM($this->getURI());
                 break;
 
             case 'By username':
-                //$filter = 'photo-models';
+                // $filter = 'photo-models';
                 $filter = 'photo-lite-models';
                 $html = getSimpleHTMLDOM($this->getURI());
 
@@ -154,11 +153,9 @@ class FlickrBridge extends BridgeAbstract
         switch ($this->queriedContext) {
             case 'Explore':
                 return self::URI . 'explore';
-                break;
             case 'By keyword':
                 return self::URI . 'search/?q=' . urlencode($this->getInput('q'))
                     . '&sort=' . $this->getInput('sort') . '&media=' . $this->getInput('media');
-                break;
             case 'By username':
                 $uri = self::URI . 'search/?user_id=' . urlencode($this->getInput('u'))
                     . '&sort=date-posted-desc&media=' . $this->getInput('media');
@@ -168,7 +165,6 @@ class FlickrBridge extends BridgeAbstract
                 }
 
                 return $uri;
-                break;
 
             default:
                 return parent::getURI();
@@ -180,26 +176,24 @@ class FlickrBridge extends BridgeAbstract
         switch ($this->queriedContext) {
             case 'Explore':
                 return 'Explore - ' . self::NAME;
-                break;
             case 'By keyword':
                 return $this->getInput('q') . ' - keyword - ' . self::NAME;
-                break;
             case 'By username':
                 if ($this->getInput('content') === 'faves') {
                     return $this->username . ' - favorites - ' . self::NAME;
                 }
 
                 return $this->username . ' - ' . self::NAME;
-                break;
 
             default:
                 return parent::getName();
         }
-
-        return parent::getName();
     }
 
-    private function extractJsonModel($html)
+    /**
+     * @return array<string, mixed>
+     */
+    private function extractJsonModel(\simple_html_dom $html): mixed
     {
         // Find SCRIPT containing JSON data
         $model = $html->find('.modelExport', 0);
@@ -216,7 +210,10 @@ class FlickrBridge extends BridgeAbstract
         return json_decode($model_text, true);
     }
 
-    private function getPhotoModels($json, $filter)
+    /**
+     * @param array<string, mixed> $json
+     */
+    private function getPhotoModels(array $json, string $filter): array
     {
         // The JSON model contains a "legend" array, where each element contains
         // the path to an element in the "main" object
@@ -238,7 +235,11 @@ class FlickrBridge extends BridgeAbstract
         return $photo_models;
     }
 
-    private function extractEnclosures($model)
+    /**
+     * @param array<string, mixed> $model
+     * @return array<int, mixed>
+     */
+    private function extractEnclosures(array $model): array
     {
         $areas = [];
 
@@ -250,7 +251,10 @@ class FlickrBridge extends BridgeAbstract
         return [$this->fixURL(max($areas))];
     }
 
-    private function extractContentImage($model)
+    /**
+     * @param array<string, mixed> $model
+     */
+    private function extractContentImage(array $model)
     {
         $areas = [];
         $limit = 320 * 240;
@@ -262,7 +266,7 @@ class FlickrBridge extends BridgeAbstract
                 $areas[$area] = $sizeData['url'];
             }
         }
-        if ($areas) {
+        if ($areas !== []) {
             $minKey = min(array_keys($areas));
             $url = $areas[$minKey];
         } else {
@@ -275,7 +279,7 @@ class FlickrBridge extends BridgeAbstract
     private function fixURL($url)
     {
         // For some reason the image URLs don't include the protocol (https)
-        if (strpos($url, '//') === 0) {
+        if (str_starts_with($url, '//')) {
             $url = 'https:' . $url;
         }
 

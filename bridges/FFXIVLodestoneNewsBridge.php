@@ -5,9 +5,13 @@ declare(strict_types=1);
 class FFXIVLodestoneNewsBridge extends BridgeAbstract
 {
     const NAME = 'FFXIV Lodestone News';
+
     const URI = 'https://eu.finalfantasyxiv.com/lodestone/';
+
     const DESCRIPTION = 'Catch up on the latest FFXIV Lodestone articles';
+
     const MAINTAINER = 'nairol203';
+
     const PARAMETERS = [
         [
             'region' => [
@@ -33,20 +37,20 @@ class FFXIVLodestoneNewsBridge extends BridgeAbstract
                     'Maintenance' => 'maintenance',
                     'Updates' => 'updates',
                     'Status' => 'status',
-                    'Developers\' Blog' => 'developers',
+                    "Developers' Blog" => 'developers',
                 ],
                 'title' => 'Choose article category',
                 'defaultValue' => 'all',
-            ]
-        ]
+            ],
+        ],
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://lds-img.finalfantasyxiv.com/pc/global/images/favicon.ico?1720069015';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $json = getContents(
             "https://lodestonenews.com/news/{$this->getInput('category')}?locale={$this->getInput('region')}"
@@ -63,9 +67,9 @@ class FFXIVLodestoneNewsBridge extends BridgeAbstract
                 'uri' => $article->url,
                 'title' => $article->title,
                 'timestamp' => $article->time,
-                'content' => isset($article->description) ? $article->description : '',
+                'content' => $article->description ?? '',
                 'enclosures' => isset($article->image) ? [$article->image] : [],
-                'categories' => [ucfirst(isset($article->category) ? $article->category : $this->getInput('category'))],
+                'categories' => [ucfirst($article->category ?? $this->getInput('category'))],
                 'uid' => $article->id,
             ];
         }

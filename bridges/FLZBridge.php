@@ -5,15 +5,23 @@ declare(strict_types=1);
 class FLZBridge extends BridgeAbstract
 {
     const NAME = 'Fränkische Landeszeitung';
+
     const URI = 'https://www.flz.de/';
+
     const DESCRIPTION = 'Westmittelfranken nach Ressort und Ort, ohne PR-Veröffentlichungen. FLZ+-Volltext mit hinterlegten Zugangsdaten';
+
     const MAINTAINER = 'meyerjom';
+
     const CACHE_TIMEOUT = 1800;
 
     // Optional FLZ+ subscription, set in config.ini.php: [FLZBridge] username = "…", password = "…"
     const CONFIGURATION = [
-        'username' => ['required' => false],
-        'password' => ['required' => false],
+        'username' => [
+            'required' => false,
+        ],
+        'password' => [
+            'required' => false,
+        ],
     ];
 
     // The context name is part of existing feed URLs and must not change.
@@ -21,20 +29,68 @@ class FLZBridge extends BridgeAbstract
 
     const PARAMETERS = [
         self::CONTEXT => [
-            'r_blaulicht' => ['name' => 'Ressort: Blaulicht', 'type' => 'checkbox'],
-            'r_bayern' => ['name' => 'Ressort: Bayern', 'type' => 'checkbox'],
-            'r_deutschlandunddiewelt' => ['name' => 'Ressort: Deutschland & die Welt', 'type' => 'checkbox'],
-            'r_sportausallerwelt' => ['name' => 'Ressort: Sport aus aller Welt', 'type' => 'checkbox'],
-            'r_wirtschaft' => ['name' => 'Ressort: Wirtschaft', 'type' => 'checkbox'],
-            'r_gastro' => ['name' => 'Ressort: Gastro', 'type' => 'checkbox'],
-            'r_ratgeber' => ['name' => 'Ressort: Ratgeber', 'type' => 'checkbox'],
-            'g_stadt_ansbach' => ['name' => 'Orte: Stadt Ansbach', 'type' => 'checkbox'],
-            'g_lk_ansbach' => ['name' => 'Orte: LK Ansbach', 'type' => 'checkbox', 'title' => '55 Orte'],
-            'g_lk_nea' => ['name' => 'Orte: LK NEA-Bad Windsheim', 'type' => 'checkbox', 'title' => '35 Orte'],
-            'g_umland' => ['name' => 'Orte: Umland', 'type' => 'checkbox', 'title' => '13 Orte, u. a. Erlangen, Fürth, Nürnberg'],
-            'more_places' => ['name' => 'Einzelne Orte', 'title' => 'Kommagetrennt', 'exampleValue' => 'Insingen, Sugenheim'],
-            'filter_ads' => ['name' => 'PR-Veröffentlichungen ausfiltern', 'type' => 'checkbox', 'defaultValue' => 'checked'],
-            'fulltext' => ['name' => 'Volltext statt Teaser', 'type' => 'checkbox', 'title' => 'FLZ+ braucht Zugangsdaten in der Bridge-Konfiguration'],
+            'r_blaulicht' => [
+                'name' => 'Ressort: Blaulicht',
+                'type' => 'checkbox',
+            ],
+            'r_bayern' => [
+                'name' => 'Ressort: Bayern',
+                'type' => 'checkbox',
+            ],
+            'r_deutschlandunddiewelt' => [
+                'name' => 'Ressort: Deutschland & die Welt',
+                'type' => 'checkbox',
+            ],
+            'r_sportausallerwelt' => [
+                'name' => 'Ressort: Sport aus aller Welt',
+                'type' => 'checkbox',
+            ],
+            'r_wirtschaft' => [
+                'name' => 'Ressort: Wirtschaft',
+                'type' => 'checkbox',
+            ],
+            'r_gastro' => [
+                'name' => 'Ressort: Gastro',
+                'type' => 'checkbox',
+            ],
+            'r_ratgeber' => [
+                'name' => 'Ressort: Ratgeber',
+                'type' => 'checkbox',
+            ],
+            'g_stadt_ansbach' => [
+                'name' => 'Orte: Stadt Ansbach',
+                'type' => 'checkbox',
+            ],
+            'g_lk_ansbach' => [
+                'name' => 'Orte: LK Ansbach',
+                'type' => 'checkbox',
+                'title' => '55 Orte',
+            ],
+            'g_lk_nea' => [
+                'name' => 'Orte: LK NEA-Bad Windsheim',
+                'type' => 'checkbox',
+                'title' => '35 Orte',
+            ],
+            'g_umland' => [
+                'name' => 'Orte: Umland',
+                'type' => 'checkbox',
+                'title' => '13 Orte, u. a. Erlangen, Fürth, Nürnberg',
+            ],
+            'more_places' => [
+                'name' => 'Einzelne Orte',
+                'title' => 'Kommagetrennt',
+                'exampleValue' => 'Insingen, Sugenheim',
+            ],
+            'filter_ads' => [
+                'name' => 'PR-Veröffentlichungen ausfiltern',
+                'type' => 'checkbox',
+                'defaultValue' => 'checked',
+            ],
+            'fulltext' => [
+                'name' => 'Volltext statt Teaser',
+                'type' => 'checkbox',
+                'title' => 'FLZ+ braucht Zugangsdaten in der Bridge-Konfiguration',
+            ],
             'limit' => self::LIMIT,
         ],
     ];
@@ -65,32 +121,43 @@ class FLZBridge extends BridgeAbstract
     ];
 
     const AD_FEED = '/sonderthemen';
+
     // Links start with the title, which may change, and end with the article id.
     const ARTICLE_ID = '~/cnt-id-([\w-]+)~';
+
     const RSS_ENDPOINT = 'https://www.flz.de/api/content/public/rss?path=';
+
     const SSO_URI = 'https://sso.flz.de/auth/authorize?client_id=pscontent-portal&redirect_uri=https://www.flz.de/abo_service';
+
     const LOGON_STATUS_URI = 'https://sso.flz.de/auth/logonstatus';
 
     // The RSS endpoint answers HTTP 429 after about 27 quick requests.
     const MAX_FEED_REQUESTS = 25;
+
     const MAX_ARTICLE_REQUESTS = 10;
 
     private string $cookie = '';
+
     private ?string $loginProblem = null;
+
     private int $feedRequests = 0;
+
     private int $articleRequests = 0;
+
     private bool $throttled = false;
+
     private int $postponedFeeds = 0;
+
     private int $postponedArticles = 0;
 
-    public function collectData()
+    public function collectData(): void
     {
         $feeds = $this->getFeeds();
-        $filterAds = (bool)$this->getInput('filter_ads');
+        $filterAds = (bool) $this->getInput('filter_ads');
         $states = $this->refreshFeeds(array_merge($filterAds ? [self::AD_FEED] : [], array_keys($feeds)));
         $ads = $filterAds ? $this->collectAds($states[self::AD_FEED]['items'] ?? []) : [];
 
-        if (!array_filter(array_intersect_key($states, $feeds))) {
+        if (! array_filter(array_intersect_key($states, $feeds))) {
             throwServerException(sprintf('None of the %d selected flz.de feeds could be fetched', count($feeds)));
         }
 
@@ -98,14 +165,16 @@ class FLZBridge extends BridgeAbstract
         $items = [];
         foreach ($feeds as $path => $label) {
             foreach ($states[$path]['items'] ?? [] as $item) {
-                if (!isset($ads[$item['uid']])) {
-                    $items[$item['uid']] ??= $item + ['categories' => []];
+                if (! isset($ads[$item['uid']])) {
+                    $items[$item['uid']] ??= $item + [
+                        'categories' => [],
+                    ];
                     $items[$item['uid']]['categories'][] = $label;
                 }
             }
         }
-        usort($items, fn($a, $b) => ($b['timestamp'] ?? 0) <=> ($a['timestamp'] ?? 0));
-        $limit = (int)$this->getInput('limit');
+        usort($items, fn (array $a, array $b): int => ($b['timestamp'] ?? 0) <=> ($a['timestamp'] ?? 0));
+        $limit = (int) $this->getInput('limit');
 
         foreach (array_slice($items, 0, $limit > 0 ? $limit : 50) as $item) {
             if ($this->getInput('fulltext')) {
@@ -130,9 +199,9 @@ class FLZBridge extends BridgeAbstract
 
     public function getName()
     {
-        $fields = array_filter(array_keys(self::PARAMETERS[self::CONTEXT]), fn($field) => preg_match('~^[rg]_~', $field) && $this->getInput($field));
-        $names = array_merge(array_map(fn($field) => $this->label($field), $fields), $this->individualPlaces());
-        return $names ? self::NAME . ': ' . implode(' · ', $names) : parent::getName();
+        $fields = array_filter(array_keys(self::PARAMETERS[self::CONTEXT]), fn (string $field): bool => preg_match('~^[rg]_~', $field) && $this->getInput($field));
+        $names = array_merge(array_map($this->label(...), $fields), $this->individualPlaces());
+        return $names !== [] ? self::NAME . ': ' . implode(' · ', $names) : parent::getName();
     }
 
     // Feeds to show as path => category. Without a selection all sections are used.
@@ -155,7 +224,7 @@ class FLZBridge extends BridgeAbstract
 
     private function individualPlaces(): array
     {
-        return array_values(array_unique(array_filter(array_map('trim', explode(',', (string)$this->getInput('more_places'))))));
+        return array_values(array_unique(array_filter(array_map(trim(...), explode(',', (string) $this->getInput('more_places'))))));
     }
 
     // "Ressort: Blaulicht" becomes "Blaulicht".
@@ -168,6 +237,8 @@ class FLZBridge extends BridgeAbstract
      * Feeds are cached and fetched again after an eighth of the average gap between their
      * articles, within 30 minutes and 3 hours, the most overdue first. Most place feeds
      * get an article a week or less.
+     *
+     * @param array<int|string> $paths
      */
     private function refreshFeeds(array $paths): array
     {
@@ -189,7 +260,10 @@ class FLZBridge extends BridgeAbstract
                 $this->postponedFeeds++;
                 continue;
             }
-            $states[$path] = ['fetched' => time(), 'items' => $items];
+            $states[$path] = [
+                'fetched' => time(),
+                'items' => $items,
+            ];
             $this->saveCacheValue('feed_' . md5($path), $states[$path], 3 * 86400);
         }
         return $states;
@@ -198,7 +272,7 @@ class FLZBridge extends BridgeAbstract
     private function interval(array $items): float
     {
         $times = array_filter(array_column($items, 'timestamp'));
-        $gap = $times ? (time() - min($times)) / count($times) : INF;
+        $gap = $times !== [] ? (time() - min($times)) / count($times) : INF;
         return min(3 * 3600, max(1800, $gap / 8));
     }
 
@@ -230,7 +304,7 @@ class FLZBridge extends BridgeAbstract
                 'content' => $this->withImage($image, $teaser === '' ? '' : '<p>' . e($teaser) . '</p>'),
                 'enclosures' => $image === '' ? null : [$image],
                 'timestamp' => $entry['timestamp'] ?: null,
-            ], fn($value) => $value !== null);
+            ], fn ($value): bool => $value !== null);
         }
         return $items;
     }
@@ -242,7 +316,7 @@ class FLZBridge extends BridgeAbstract
      */
     private function collectAds(array $adFeedItems): array
     {
-        $ads = array_filter((array)$this->loadCacheValue('ads'), fn($seen) => $seen > time() - 30 * 86400);
+        $ads = array_filter((array) $this->loadCacheValue('ads'), fn ($seen): bool => $seen > time() - 30 * 86400);
         // New articles only come with refreshed feeds; otherwise the overview pages can wait.
         foreach ($this->feedRequests ? [self::URI, self::URI . 'orte'] : [] as $url) {
             try {
@@ -254,7 +328,7 @@ class FLZBridge extends BridgeAbstract
             foreach ($dom->find('*') as $node) {
                 if (str_ends_with($node->tag, '-article-preview') && preg_match('~cat-ad-labeling|PR-Ver~', $node->innertext)) {
                     $link = $node->find('a[href*=/cnt-id-]', 0);
-                    if ($link && preg_match(self::ARTICLE_ID, (string)$link->href, $match)) {
+                    if ($link && preg_match(self::ARTICLE_ID, (string) $link->href, $match)) {
                         $ads[$match[1]] = time();
                     }
                 }
@@ -268,6 +342,8 @@ class FLZBridge extends BridgeAbstract
      * Full text from the article page, cached for three days. A teaser gets a notice with
      * the reason and is tried again after an hour. Returns null for an article that has to
      * wait for the next refresh, so that it does not show up as a teaser first.
+     *
+     * @param array<string, mixed> $item
      */
     private function fullContent(array $item): ?string
     {
@@ -300,7 +376,7 @@ class FLZBridge extends BridgeAbstract
             return $this->teaser($key, 'Volltext auf der Artikelseite nicht gefunden.', $item['content']);
         }
         // Without entitlement the page carries these markers; free articles have none.
-        if (!preg_match('~payWallContentPart|pw2-login-hint|"restricted":true~', $html)) {
+        if (! preg_match('~payWallContentPart|pw2-login-hint|"restricted":true~', $html)) {
             $this->saveCacheValue($key, $body, 3 * 86400);
             return $this->withImage($image, $body);
         }
@@ -311,7 +387,9 @@ class FLZBridge extends BridgeAbstract
     private function teaser(string $key, string $notice, string $content): string
     {
         $teaser = '<p><strong>[FLZ-Bridge] ' . e($notice) . '</strong></p>' . $content;
-        $this->saveCacheValue($key, ['teaser' => $teaser], 3600);
+        $this->saveCacheValue($key, [
+            'teaser' => $teaser,
+        ], 3600);
         return $teaser;
     }
 
@@ -326,8 +404,8 @@ class FLZBridge extends BridgeAbstract
      */
     private function login(): string
     {
-        $username = (string)$this->getOption('username');
-        $password = (string)$this->getOption('password');
+        $username = (string) $this->getOption('username');
+        $password = (string) $this->getOption('password');
         if ($username === '' || $password === '') {
             return 'Keine FLZ+-Zugangsdaten in der Bridge-Konfiguration hinterlegt.';
         }
@@ -345,24 +423,27 @@ class FLZBridge extends BridgeAbstract
                 'Origin: https://sso.flz.de',
                 'Referer: ' . self::SSO_URI,
                 'Cookie: ' . $jar,
-            ], [CURLOPT_POST => true, CURLOPT_POSTFIELDS => http_build_query([
-                'username' => $username,
-                'password' => $password,
-                'remember_me' => '1',
-                'logon' => 'Anmeldung',
-            ])]);
+            ], [
+                CURLOPT_POST => true,
+                CURLOPT_POSTFIELDS => http_build_query([
+                    'username' => $username,
+                    'password' => $password,
+                    'remember_me' => '1',
+                    'logon' => 'Anmeldung',
+                ]),
+            ]);
             $url = self::SSO_URI;
             for ($hops = 0;; $hops++) {
                 $jar = $this->cookies($response, $jar);
-                $location = (string)$response->getHeader('location');
-                if ($location === '' || $hops === 5 || !$this->isFlzHost($url = urljoin($url, $location))) {
+                $location = (string) $response->getHeader('location');
+                if ($location === '' || $hops === 5 || ! $this->isFlzHost($url = urljoin($url, $location))) {
                     break;
                 }
                 $response = $this->fetchWithoutRedirect($url, ['Cookie: ' . $jar]);
             }
             // The status answers 2000 when logged in and 2100 when not.
             $status = Json::decode(getContents(self::LOGON_STATUS_URI, ['Accept: application/json', 'Cookie: ' . $jar]));
-            if (!isset($status['code'])) {
+            if (! isset($status['code'])) {
                 throw new \Exception('Unexpected answer from the logon status');
             }
         } catch (Exception $e) {
@@ -370,21 +451,27 @@ class FLZBridge extends BridgeAbstract
             return 'Der FLZ-Anmeldedienst (sso.flz.de) war nicht erreichbar oder lieferte einen Fehler.';
         }
 
-        if ((int)$status['code'] === 2000) {
+        if ((int) $status['code'] === 2000) {
             $this->cookie = $jar;
             return '';
         }
-        $reason = (string)($status['message'] ?? '') ?: 'Sitzung nicht angemeldet';
+        $reason = (string) ($status['message'] ?? '') ?: 'Sitzung nicht angemeldet';
         $this->logger->warning(sprintf('FLZ: login failed (%s), pausing for 6 hours', $reason));
         $this->saveCacheValue('login_failed', time(), 6 * 3600);
         return sprintf('FLZ+-Anmeldung fehlgeschlagen (%s). Zugangsdaten und Abo prüfen.', $reason);
     }
 
     // Since #5130 getContents() throws on redirects; the login needs their cookies.
+    /**
+     * @param string[] $headers
+     * @param array<bool|string> $curlOptions
+     */
     private function fetchWithoutRedirect(string $url, array $headers, array $curlOptions = []): Response
     {
         try {
-            return getContents($url, $headers, [CURLOPT_FOLLOWLOCATION => false] + $curlOptions, true);
+            return getContents($url, $headers, [
+                CURLOPT_FOLLOWLOCATION => false,
+            ] + $curlOptions, true);
         } catch (HttpException $e) {
             if ($e->getCode() >= 300 && $e->getCode() < 400 && isset($e->response)) {
                 return $e->response;
@@ -401,13 +488,13 @@ class FLZBridge extends BridgeAbstract
             [$name, $value] = explode('=', $pair, 2);
             $cookies[$name] = $value;
         }
-        foreach ((array)$response->getHeader('set-cookie', true) as $line) {
-            [$name, $value] = array_pad(explode('=', explode(';', (string)$line)[0], 2), 2, '');
+        foreach ((array) $response->getHeader('set-cookie', true) as $line) {
+            [$name, $value] = array_pad(explode('=', explode(';', (string) $line)[0], 2), 2, '');
             if ($value !== '' && $value !== 'deleted') {
                 $cookies[trim($name)] = $value;
             }
         }
-        return implode('; ', array_map(fn($name, $value) => $name . '=' . $value, array_keys($cookies), $cookies));
+        return implode('; ', array_map(fn ($name, $value): string => $name . '=' . $value, array_keys($cookies), $cookies));
     }
 
     private function fetch(string $url): string

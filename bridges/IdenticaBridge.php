@@ -3,20 +3,23 @@
 class IdenticaBridge extends BridgeAbstract
 {
     const MAINTAINER = 'mitsukarenai';
+
     const NAME = 'Identica';
+
     const URI = 'https://identi.ca/';
+
     const CACHE_TIMEOUT = 300; // 5min
     const DESCRIPTION = 'Returns user timelines';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'u' => [
             'name' => 'username',
             'exampleValue' => 'jxself',
-            'required' => true
-        ]
+            'required' => true,
+        ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
 
@@ -38,7 +41,7 @@ class IdenticaBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('u'))) {
+        if ($this->getInput('u') !== null) {
             return $this->getInput('u') . ' - Identica';
         }
 
@@ -47,7 +50,7 @@ class IdenticaBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('u'))) {
+        if ($this->getInput('u') !== null) {
             return self::URI . urlencode($this->getInput('u'));
         }
 

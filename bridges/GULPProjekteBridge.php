@@ -8,8 +8,11 @@ use Facebook\WebDriver\WebDriverExpectedCondition;
 class GULPProjekteBridge extends WebDriverAbstract
 {
     const NAME = 'GULP Projekte';
+
     const URI = 'https://www.gulp.de/gulp2/g/projekte';
+
     const DESCRIPTION = 'Projektsuche';
+
     const MAINTAINER = 'hleskien';
 
     const MAXITEMS = 60;
@@ -30,7 +33,7 @@ class GULPProjekteBridge extends WebDriverAbstract
      * @throws Facebook\WebDriver\Exception\NoSuchElementException
      * @throws Facebook\WebDriver\Exception\TimeoutException
      */
-    protected function clickAwayCookieBanner()
+    protected function clickAwayCookieBanner(): void
     {
         $this->getDriver()->wait()->until(WebDriverExpectedCondition::visibilityOfElementLocated(WebDriverBy::id('onetrust-reject-all-handler')));
         $buttonRejectCookies = $this->getDriver()->findElement(WebDriverBy::id('onetrust-reject-all-handler'));
@@ -42,7 +45,7 @@ class GULPProjekteBridge extends WebDriverAbstract
      * @throws Facebook\WebDriver\Exception\NoSuchElementException
      * @throws Facebook\WebDriver\Exception\TimeoutException
      */
-    protected function clickNextPage()
+    protected function clickNextPage(): void
     {
         $nextPage = $this->getDriver()->findElement(WebDriverBy::xpath('//app-linkable-paginator//li[@id="next-page"]/a'));
         $href = $nextPage->getAttribute('href');
@@ -67,12 +70,11 @@ class GULPProjekteBridge extends WebDriverAbstract
             if (str_starts_with($logo, 'http')) {
                 // different domain
                 return $logo;
-            } else {
-                // relative path
-                $remove = substr(self::URI, strrpos(self::URI, '/') + 1);
-                return substr(self::URI, 0, -strlen($remove)) . $logo;
             }
-        } catch (NoSuchElementException $e) {
+            // relative path
+            $remove = substr(self::URI, strrpos(self::URI, '/') + 1);
+            return substr(self::URI, 0, -strlen($remove)) . $logo;
+        } catch (NoSuchElementException) {
             return false;
         }
     }
@@ -90,7 +92,7 @@ class GULPProjekteBridge extends WebDriverAbstract
         $dateArray = explode(' ', $dateTime->format('Y m d H i s'));
         $quantityStr = explode(' ', $timeAgo)[1];
         // convert possible word into a number
-        if (in_array($quantityStr, ['einem', 'einer', 'einigen'])) {
+        if (in_array($quantityStr, ['einem', 'einer', 'einigen'], true)) {
             $quantity = 1;
         } else {
             $quantity = intval($quantityStr);
@@ -118,7 +120,7 @@ class GULPProjekteBridge extends WebDriverAbstract
      * @throws Facebook\WebDriver\Exception\NoSuchElementException
      * @throws Facebook\WebDriver\Exception\TimeoutException
      */
-    public function collectData()
+    public function collectData(): void
     {
         parent::collectData();
 

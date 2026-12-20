@@ -5,27 +5,27 @@ declare(strict_types=1);
 class TicketioBridge extends BridgeAbstract
 {
     const NAME = 'Ticket.io';
+
     const URI = 'https://www.ticket.io';
+
     const DESCRIPTION = 'Provides updates for available events in a specific ticketshop on ticket.io';
+
     const MAINTAINER = 'SebLaus';
+
     const CACHE_TIMEOUT = 60 * 60 * 12; // 12 hours
     const PARAMETERS = [
         [
             'Link' => [
                 'name'          => 'Link to Ticketpage',
                 'required'      => true,
-                'exampleValue'  => 'https://LOCATION.ticket.io'
-            ]
-        ]
+                'exampleValue'  => 'https://LOCATION.ticket.io',
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getInput('Link'));
-
-        if (!$html) {
-            throwServerException('Could not retrieve website content.');
-        }
 
         // Find all event rows
         $eventRows = $html->find('tr.container');
@@ -57,7 +57,6 @@ class TicketioBridge extends BridgeAbstract
                 $image = '';
             }
 
-
             // Build title out of Name and Date
             $eventTitle = $eventName . ' - ' . $eventDate;
 
@@ -69,10 +68,10 @@ class TicketioBridge extends BridgeAbstract
             $item['title'] = $eventTitle;
             $item['uri'] = $eventLink;
             $item['content'] = "
-            <p><a href='$eventLink'>
-            <img src='$image'>
+            <p><a href='{$eventLink}'>
+            <img src='{$image}'>
             </a></p>
-            <p><a href='$eventLink'>More details</a></p>
+            <p><a href='{$eventLink}'>More details</a></p>
             ";
 
             $this->items[] = $item;

@@ -3,9 +3,13 @@
 class DiarioDoAlentejoBridge extends BridgeAbstract
 {
     const MAINTAINER = 'somini';
+
     const NAME = 'Diário do Alentejo';
+
     const URI = 'https://www.diariodoalentejo.pt';
+
     const DESCRIPTION = 'Semanário Regionalista Independente';
+
     const CACHE_TIMEOUT = 28800; // 8h
 
     /* This is used to hack around obtaining a timestamp. It's just a list of Month names in Portuguese ... */
@@ -23,12 +27,12 @@ class DiarioDoAlentejoBridge extends BridgeAbstract
         'novembro',
         'dezembro'];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.diariodoalentejo.pt/images/favicon/apple-touch-icon.png';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         /* This is slow as molasses (>30s!), keep the cache timeout high to avoid killing the host */
         $html = getSimpleHTMLDOMCached($this->getURI() . '/pt/noticias-listagem.aspx');
@@ -38,16 +42,12 @@ class DiarioDoAlentejoBridge extends BridgeAbstract
 
             $item_link = $element->find('.body h2.title a', 0);
             /* Another broken URL, see also `bridges/ComboiosDePortugalBridge.php` */
-            $item['uri'] = self::URI . implode('/', array_map('urlencode', explode('/', $item_link->href)));
+            $item['uri'] = self::URI . implode('/', array_map(urlencode(...), explode('/', $item_link->href)));
             $item['title'] = $item_link->innertext;
 
             $item['timestamp'] = str_ireplace(
-                array_map(function ($name) {
-                    return ' ' . $name . ' ';
-                }, self::PT_MONTH_NAMES),
-                array_map(function ($num) {
-                    return sprintf('-%02d-', $num);
-                }, range(1, count(self::PT_MONTH_NAMES))),
+                array_map(fn (string $name): string => ' ' . $name . ' ', self::PT_MONTH_NAMES),
+                array_map(fn (int $num): string => sprintf('-%02d-', $num), range(1, count(self::PT_MONTH_NAMES))),
                 $element->find('span.date', 0)->innertext
             );
 

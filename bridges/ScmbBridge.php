@@ -3,14 +3,16 @@
 class ScmbBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Astalaseven';
+
     const NAME = 'Se Coucher Moins Bête';
+
     const URI = 'https://secouchermoinsbete.fr';
+
     const CACHE_TIMEOUT = 21600; // 6h
     const DESCRIPTION = 'Returns the newest anecdotes.';
 
-    public function collectData()
+    public function collectData(): void
     {
-        $html = '';
         $html = getSimpleHTMLDOM(self::URI);
 
         foreach ($html->find('article') as $article) {
@@ -33,7 +35,7 @@ class ScmbBridge extends BridgeAbstract
             [$date, $time] = explode(' ', $str_date);
             [$y, $m, $d] = explode('-', $date);
             [$h, $i] = explode(':', $time);
-            $timestamp = mktime($h, $i, 0, $m, $d, $y);
+            $timestamp = mktime((int) $h, (int) $i, 0, (int) $m, (int) $d, (int) $y);
             $item['timestamp'] = $timestamp;
 
             $item['content'] = $content;

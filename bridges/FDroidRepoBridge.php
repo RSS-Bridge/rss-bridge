@@ -3,7 +3,9 @@
 class FDroidRepoBridge extends BridgeAbstract
 {
     const NAME = 'F-Droid Repository';
+
     const URI = 'https://f-droid.org/';
+
     const DESCRIPTION = 'Query any F-Droid Repository for its latest updates.';
 
     const ITEM_LIMIT = 50;
@@ -14,8 +16,8 @@ class FDroidRepoBridge extends BridgeAbstract
                 'name' => 'Repository URL',
                 'title' => 'Usually ends with /repo/',
                 'required' => true,
-                'exampleValue' => 'https://molly.im/fdroid/foss/fdroid/repo'
-            ]
+                'exampleValue' => 'https://molly.im/fdroid/foss/fdroid/repo',
+            ],
         ],
         'Latest Updates' => [
             'sorting' => [
@@ -23,27 +25,27 @@ class FDroidRepoBridge extends BridgeAbstract
                 'type' => 'list',
                 'values' => [
                     'Latest added apps' => 'added',
-                    'Latest updated apps' => 'lastUpdated'
-                ]
+                    'Latest updated apps' => 'lastUpdated',
+                ],
             ],
             'locale' => [
                 'name' => 'Locale',
-                'defaultValue' => 'en-US'
-            ]
+                'defaultValue' => 'en-US',
+            ],
         ],
         'Follow Package' => [
             'package' => [
                 'name' => 'Package Identifier',
                 'required' => true,
-                'exampleValue' => 'im.molly.app'
-            ]
-        ]
+                'exampleValue' => 'im.molly.app',
+            ],
+        ],
     ];
 
     // Stores repo information
     private $repo;
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->repo = $this->fetchData();
         switch ($this->queriedContext) {
@@ -58,20 +60,17 @@ class FDroidRepoBridge extends BridgeAbstract
         }
     }
 
-    private function fetchData()
+    private function fetchData(): mixed
     {
         $url = $this->getURI();
         $json = getContents($url . '/index-v1.json');
-        $data = Json::decode($json);
-        return $data;
+        return Json::decode($json);
     }
 
-    private function getAllUpdates()
+    private function getAllUpdates(): void
     {
         $apps = $this->repo['apps'];
-        usort($apps, function ($a, $b) {
-            return $b[$this->getInput('sorting')] <=> $a[$this->getInput('sorting')];
-        });
+        usort($apps, fn (array $a, array $b): int => $b[$this->getInput('sorting')] <=> $a[$this->getInput('sorting')]);
         $apps = array_slice($apps, 0, self::ITEM_LIMIT);
         foreach ($apps as $app) {
             $latest = reset($this->repo['packages'][$app['packageName']]);
@@ -98,7 +97,7 @@ class FDroidRepoBridge extends BridgeAbstract
 
             // Adding Content
             $icon = $app['icon'] ?? '';
-            if (!empty($icon)) {
+            if (! empty($icon)) {
                 $icon = $this->getURI() . '/icons-320/' . $icon;
                 $item['enclosures'] = [$icon];
                 $icon = '<img src="' . $icon . '">';
@@ -127,9 +126,9 @@ EOD;
         }
     }
 
-    private function getPackage($package)
+    private function getPackage($package): void
     {
-        if (!isset($this->repo['packages'][$package])) {
+        if (! isset($this->repo['packages'][$package])) {
             throw new \Exception('Invalid Package Name');
         }
         $package = $this->repo['packages'][$package];
@@ -165,9 +164,8 @@ EOD;
         $url = rtrim($this->getInput('url'), '/');
         if (strstr($url, '?', true)) {
             return strstr($url, '?', true);
-        } else {
-            return $url;
         }
+        return $url;
     }
 
     public function getName()
@@ -177,17 +175,14 @@ EOD;
         }
 
         $name = $this->repo['repo']['name'];
-        switch ($this->queriedContext) {
-            case 'Latest Updates':
-                return $name;
-            case 'Follow Package':
-                return $this->getInput('package') . ' - ' . $name;
-            default:
-                throw new \Exception('Unimplemented Context (getName)');
-        }
+        return match ($this->queriedContext) {
+            'Latest Updates' => $name,
+            'Follow Package' => $this->getInput('package') . ' - ' . $name,
+            default => throw new \Exception('Unimplemented Context (getName)'),
+        };
     }
 
-    private function createAnchor($url)
+    private function createAnchor($url): ?string
     {
         if (empty($url)) {
             return null;

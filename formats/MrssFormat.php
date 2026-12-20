@@ -30,6 +30,7 @@ class MrssFormat extends FormatAbstract
     const MIME_TYPE = 'application/rss+xml';
 
     protected const ATOM_NS = 'http://www.w3.org/2005/Atom';
+
     protected const MRSS_NS = 'http://search.yahoo.com/mrss/';
 
     public function render(): string
@@ -51,7 +52,7 @@ class MrssFormat extends FormatAbstract
         $title = $feedArray['name'];
 
         foreach ($feedArray as $feedKey => $feedValue) {
-            if (in_array($feedKey, ['atom', 'donationUri'])) {
+            if (in_array($feedKey, ['atom', 'donationUri'], true)) {
                 continue;
             }
             if ($feedKey === 'name') {
@@ -117,7 +118,7 @@ class MrssFormat extends FormatAbstract
             $itemUid = $item->getUid();
             $isPermaLink = 'false';
 
-            if (empty($itemUid) && !empty($itemUri)) {
+            if (empty($itemUid) && ! empty($itemUri)) {
                 // Fallback to provided URI
                 $itemUid = $itemUri;
                 $isPermaLink = 'true';
@@ -131,7 +132,7 @@ class MrssFormat extends FormatAbstract
             $entry = $document->createElement('item');
             $channel->appendChild($entry);
 
-            if (!empty($itemTitle)) {
+            if (! empty($itemTitle)) {
                 $entryTitle = $document->createElement('title');
                 $entry->appendChild($entryTitle);
                 $entryTitle->appendChild($document->createTextNode($itemTitle));
@@ -154,7 +155,7 @@ class MrssFormat extends FormatAbstract
                 }
             }
 
-            if (!empty($itemUri)) {
+            if (! empty($itemUri)) {
                 $entryLink = $document->createElement('link');
                 $entry->appendChild($entryLink);
                 $entryLink->appendChild($document->createTextNode($itemUri));
@@ -165,13 +166,13 @@ class MrssFormat extends FormatAbstract
             $entry->appendChild($entryGuid);
             $entryGuid->appendChild($document->createTextNode($itemUid));
 
-            if (!empty($itemTimestamp)) {
+            if (! empty($itemTimestamp)) {
                 $entryPublished = $document->createElement('pubDate');
                 $entry->appendChild($entryPublished);
                 $entryPublished->appendChild($document->createTextNode(gmdate(\DATE_RFC2822, $itemTimestamp)));
             }
 
-            if (!empty($itemContent)) {
+            if (! empty($itemContent)) {
                 $entryDescription = $document->createElement('description');
                 $entry->appendChild($entryDescription);
                 $entryDescription->appendChild($document->createTextNode($itemContent));
@@ -190,8 +191,6 @@ class MrssFormat extends FormatAbstract
                 $entryCategory->appendChild($document->createTextNode($category));
             }
         }
-
-        $xml = $document->saveXML();
-        return $xml;
+        return $document->saveXML();
     }
 }

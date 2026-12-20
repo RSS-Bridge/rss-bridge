@@ -3,50 +3,53 @@
 class BadDragonBridge extends BridgeAbstract
 {
     const NAME = 'Bad Dragon';
+
     const URI = 'https://bad-dragon.com/';
+
     const CACHE_TIMEOUT = 300; // 5min
     const DESCRIPTION = 'Returns sales or new clearance items';
+
     const MAINTAINER = 'Roliga';
+
     const PARAMETERS = [
-        'Sales' => [
-        ],
+        'Sales' => [],
         'Clearance' => [
             'ready_made' => [
                 'name' => 'Ready Made',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'flop' => [
                 'name' => 'Flops',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'skus' => [
                 'name' => 'Products',
                 'exampleValue' => 'chanceflared, crackers',
-                'title' => 'Comma separated list of product SKUs'
+                'title' => 'Comma separated list of product SKUs',
             ],
             'onesize' => [
                 'name' => 'One-Size',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'mini' => [
                 'name' => 'Mini',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'small' => [
                 'name' => 'Small',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'medium' => [
                 'name' => 'Medium',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'large' => [
                 'name' => 'Large',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'extralarge' => [
                 'name' => 'Extra Large',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'category' => [
                 'name' => 'Category',
@@ -58,55 +61,55 @@ class BadDragonBridge extends BridgeAbstract
                     'Dildos' => 'insertable',
                     'Masturbators' => 'penetrable',
                     'Packers' => 'packer',
-                    'Lil\' Squirts' => 'shooter',
-                    'Lil\' Vibes' => 'vibrator',
-                    'Wearables' => 'wearable'
+                    "Lil' Squirts" => 'shooter',
+                    "Lil' Vibes" => 'vibrator',
+                    'Wearables' => 'wearable',
                 ],
                 'defaultValue' => 'all',
             ],
             'soft' => [
                 'name' => 'Soft Firmness',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'med_firm' => [
                 'name' => 'Medium Firmness',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'firm' => [
                 'name' => 'Firm',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'split' => [
                 'name' => 'Split Firmness',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'maxprice' => [
                 'name' => 'Max Price',
                 'type' => 'number',
                 'required' => true,
-                'defaultValue' => 300
+                'defaultValue' => 300,
             ],
             'minprice' => [
                 'name' => 'Min Price',
                 'type' => 'number',
-                'defaultValue' => 0
+                'defaultValue' => 0,
             ],
             'cumtube' => [
                 'name' => 'Cumtube',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'suctionCup' => [
                 'name' => 'Suction Cup',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'noAccessories' => [
                 'name' => 'No Accessories',
-                'type' => 'checkbox'
-            ]
-        ]
+                'type' => 'checkbox',
+            ],
+        ],
     ];
 
-    /*
+    /**
      * This sets index $strFrom (or $strTo if set) in $outArr to 'on' if
      * $inArr[$param] contains $strFrom.
      * It is used for translating BD's shop filter URLs into something we can use.
@@ -123,15 +126,18 @@ class BadDragonBridge extends BridgeAbstract
      *     [ready_made] => on
      *     [flop] => on
      * )
-     * */
-    private function setParam($inArr, &$outArr, $param, $strFrom, $strTo = null)
+     *
+     * @param string[] $outArr
+     * @param array<string, mixed> $inArr
+     */
+    private function setParam(array $inArr, array &$outArr, string $param, string $strFrom, $strTo = null): void
     {
         if (isset($inArr[$param]) && in_array($strFrom, $inArr[$param])) {
             $outArr[($strTo ?: $strFrom)] = 'on';
         }
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $params = [];
 
@@ -153,8 +159,12 @@ class BadDragonBridge extends BridgeAbstract
             if (isset($urlParams['skus'])) {
                 $skus = [];
                 foreach ($urlParams['skus'] as $sku) {
-                    is_string($sku) && $skus[] = $sku;
-                    is_array($sku) && $skus[] = $sku[0];
+                    if (is_string($sku)) {
+                        $skus[] = $sku;
+                    }
+                    if (is_array($sku)) {
+                        $skus[] = $sku[0];
+                    }
                 }
                 $params['skus'] = implode(',', $skus);
             }
@@ -178,21 +188,32 @@ class BadDragonBridge extends BridgeAbstract
             $this->setParam($urlParams, $params, 'firmnessValues', 'split');
 
             if (isset($urlParams['price'])) {
-                isset($urlParams['price']['max'])
-                    && $params['maxprice'] = $urlParams['price']['max'];
-                isset($urlParams['price']['min'])
-                    && $params['minprice'] = $urlParams['price']['min'];
+                if (isset($urlParams['price']['max'])) {
+                    $params['maxprice'] = $urlParams['price']['max'];
+                }
+                if (isset($urlParams['price']['min'])) {
+                    $params['minprice'] = $urlParams['price']['min'];
+                }
             }
 
-            isset($urlParams['cumtube'])
+            if (
+                isset($urlParams['cumtube'])
                 && $urlParams['cumtube'] === '1'
-                && $params['cumtube'] = 'on';
-            isset($urlParams['suctionCup'])
+            ) {
+                $params['cumtube'] = 'on';
+            }
+            if (
+                isset($urlParams['suctionCup'])
                 && $urlParams['suctionCup'] === '1'
-                && $params['suctionCup'] = 'on';
-            isset($urlParams['noAccessories'])
+            ) {
+                $params['suctionCup'] = 'on';
+            }
+            if (
+                isset($urlParams['noAccessories'])
                 && $urlParams['noAccessories'] === '1'
-                && $params['noAccessories'] = 'on';
+            ) {
+                $params['noAccessories'] = 'on';
+            }
             $params['context'] = 'Clearance';
 
             return $params;
@@ -225,7 +246,7 @@ class BadDragonBridge extends BridgeAbstract
         }
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         switch ($this->queriedContext) {
             case 'Sales':
@@ -261,7 +282,7 @@ class BadDragonBridge extends BridgeAbstract
                                 $contentHTML .= '<h3>' . $block->text . '</h3>';
                                 break;
                             case 'unordered-list-item':
-                                if (!$ul) {
+                                if (! $ul) {
                                     $contentHTML .= '<ul>';
                                     $ul = true;
                                 }
@@ -327,10 +348,10 @@ class BadDragonBridge extends BridgeAbstract
                     . ($toy->suction_cup || $toy->cumtube ? '' : 'None');
                     // firmness
                     $firmnessTexts = [
-                    '2' => 'Extra soft',
-                    '3' => 'Soft',
-                    '5' => 'Medium',
-                    '8' => 'Firm'
+                        '2' => 'Extra soft',
+                        '3' => 'Soft',
+                        '5' => 'Medium',
+                        '8' => 'Firm',
                     ];
                     $firmnesses = explode('/', $toy->firmness);
                     if (count($firmnesses) === 2) {
@@ -374,7 +395,7 @@ class BadDragonBridge extends BridgeAbstract
         }
     }
 
-    private function inputToURL($api = false)
+    private function inputToURL(bool $api = false): string
     {
         $url = self::URI;
         $url .= ($api ? 'api/inventory-toys?' : 'shop/clearance?');

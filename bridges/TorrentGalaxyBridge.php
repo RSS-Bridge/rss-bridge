@@ -3,9 +3,13 @@
 class TorrentGalaxyBridge extends BridgeAbstract
 {
     const NAME = 'Torrent Galaxy';
+
     const URI = 'https://torrentgalaxy.to';
+
     const DESCRIPTION = 'Returns latest torrents';
+
     const MAINTAINER = 'GregThib';
+
     const CACHE_TIMEOUT = 14400; // 24h = 86400s
 
     const PARAMETERS = [
@@ -14,7 +18,7 @@ class TorrentGalaxyBridge extends BridgeAbstract
                 'name' => 'search',
                 'required' => true,
                 'exampleValue' => 'simpsons',
-                'title' => 'Type your query'
+                'title' => 'Type your query',
             ],
             'lang' => [
                 'name' => 'language',
@@ -45,13 +49,13 @@ class TorrentGalaxyBridge extends BridgeAbstract
                     'Urdu' => '20',
                     'Arabic' => '21',
                     'Swedish' => '22',
-                    'Romanian' => '23'
-                ]
-            ]
-        ]
+                    'Romanian' => '23',
+                ],
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = self::URI
             . '/torrents.php?search=' . urlencode($this->getInput('search'))
@@ -97,7 +101,7 @@ HTML;
 
     public function getName()
     {
-        if (!is_null($this->getInput('search'))) {
+        if ($this->getInput('search') !== null) {
             return $this->getInput('search') . ' : ' . self::NAME;
         }
         return parent::getName();
@@ -105,7 +109,7 @@ HTML;
 
     public function getURI()
     {
-        if (!is_null($this->getInput('search'))) {
+        if ($this->getInput('search') !== null) {
             return self::URI
                 . '/torrents.php?search=' . urlencode($this->getInput('search'))
                 . '&lang=' . $this->getInput('lang');
@@ -115,7 +119,7 @@ HTML;
 
     public function getDescription()
     {
-        if (!is_null($this->getInput('search'))) {
+        if ($this->getInput('search') !== null) {
             return 'Latest torrents for "' . $this->getInput('search') . '"';
         }
         return parent::getDescription();
@@ -123,7 +127,7 @@ HTML;
 
     public function getIcon()
     {
-        if (!is_null($this->getInput('search'))) {
+        if ($this->getInput('search') !== null) {
             return self::URI . '/common/favicon/favicon.ico';
         }
         return parent::getIcon();

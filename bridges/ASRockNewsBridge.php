@@ -3,20 +3,24 @@
 class ASRockNewsBridge extends BridgeAbstract
 {
     const NAME = 'ASRock News';
+
     const URI = 'https://www.asrock.com';
+
     const DESCRIPTION = 'Returns latest news articles';
+
     const MAINTAINER = 'VerifiedJoseph';
+
     const PARAMETERS = [];
 
     const CACHE_TIMEOUT = 3600; // 1 hour
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI . '/news/index.asp');
 
         $html = defaultLinkTo($html, self::URI . '/news/');
 
-        foreach ($html->find('div.inner > a') as $index => $a) {
+        foreach ($html->find('div.inner > a') as $a) {
             $item = [];
 
             $articlePath = $a->href;
@@ -48,7 +52,7 @@ class ASRockNewsBridge extends BridgeAbstract
         }
     }
 
-    private function extractDate($text)
+    private function extractDate($text): string
     {
         $dateRegex = '/^([0-9]{4}\/[0-9]{1,2}\/[0-9]{1,2})/';
 

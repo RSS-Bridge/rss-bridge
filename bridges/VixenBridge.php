@@ -3,8 +3,11 @@
 class VixenBridge extends BridgeAbstract
 {
     const NAME = 'Vixen Network';
+
     const URI = 'https://www.vixen.com';
+
     const DESCRIPTION = 'Latest videos from Vixen Network sites';
+
     const MAINTAINER = 'pubak42';
 
     /**
@@ -27,13 +30,13 @@ class VixenBridge extends BridgeAbstract
                     'TushyRaw' => 'TushyRaw',
                     'Vixen' => 'Vixen',
                     'Slayed' => 'Slayed',
-                    'Deeper' => 'Deeper'
+                    'Deeper' => 'Deeper',
                 ],
-            ]
-        ]
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $videosURL = $this->getURI() . '/videos';
 
@@ -47,10 +50,10 @@ class VixenBridge extends BridgeAbstract
 
             $item = [
                 'title' => $n['title'],
-                'uri' => "$videosURL/$n[slug]",
+                'uri' => "{$videosURL}/{$n['slug']}",
                 'uid' => $n['videoId'],
                 'timestamp' => strtotime($n['releaseDate']),
-                'enclosures' => [ $imageURL ],
+                'enclosures' => [$imageURL],
                 'author' => implode(' & ', array_column($n['modelsSlugged'], 'name')),
             ];
 
@@ -66,7 +69,7 @@ class VixenBridge extends BridgeAbstract
             );
 
             $item['categories'] = array_map(
-                'ucwords',
+                ucwords(...),
                 explode(',', $target->find('meta[name=keywords]', 0)->content)
             );
 
@@ -74,36 +77,31 @@ class VixenBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $param = $this->getInput('site');
-        return $param ? "https://www.$param.com" : self::URI;
+        return $param ? "https://www.{$param}.com" : self::URI;
     }
 
     /**
      * Return name of the bridge. Default is needed for bridge index list
      */
-    public function getName()
+    public function getName(): string
     {
         $param = $this->getInput('site');
-        return $param ? "$param Bridge" : self::NAME;
+        return $param ? "{$param} Bridge" : self::NAME;
     }
 
-    private static function makeLink($URI, $text)
+    private function makeLink(string $URI, $text): string
     {
-        return "<a href=\"$URI\">$text</a>";
+        return "<a href=\"{$URI}\">{$text}</a>";
     }
 
-    private function generateContent($imageURI, $description, $models)
+    private function generateContent($imageURI, $description, $models): string
     {
-        $content = "<img src=\"$imageURI\" referrerpolicy=\"no-referrer\"/><p>$description</p>";
+        $content = "<img src=\"{$imageURI}\" referrerpolicy=\"no-referrer\"/><p>{$description}</p>";
         $modelLinks = array_map(
-            function ($model) {
-                return self::makeLink(
-                    $this->getURI() . "/models/$model[slugged]",
-                    $model['name']
-                );
-            },
+            fn (array $model): string => $this->makeLink($this->getURI() . "/models/{$model['slugged']}", $model['name']),
             $models
         );
         return $content . '<p>Starring: ' . implode(' & ', $modelLinks) . '</p>';

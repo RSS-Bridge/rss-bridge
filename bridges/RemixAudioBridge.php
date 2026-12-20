@@ -3,11 +3,15 @@
 class RemixAudioBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Simounet';
+
     const NAME = 'RemixAudio';
+
     const URI = 'https://remix.audio';
-    const CACHE_TIMEOUT = 0; //6h
-    //const CACHE_TIMEOUT = 21600; //6h
+
+    const CACHE_TIMEOUT = 0; // 6h
+    // const CACHE_TIMEOUT = 21600; //6h
     const DESCRIPTION = 'RemixAudio profiles';
+
     const PROFILE_QUERY_PARAM = 'profile';
 
     const PARAMETERS = [
@@ -16,15 +20,16 @@ class RemixAudioBridge extends BridgeAbstract
                 'name' => 'Profile',
                 'type' => 'text',
                 'exampleValue' => 'Amoraboy',
-                'required' => true
-            ]
-        ]
+                'required' => true,
+            ],
+        ],
     ];
 
-    private $feedTitle = null;
-    private $feedIcon = null;
+    private $feedTitle;
 
-    public function collectData()
+    private $feedIcon;
+
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
         $user = $this->getUser($html);
@@ -82,11 +87,14 @@ class RemixAudioBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    private function getUser($html)
+    /**
+     * @return array<string, mixed>
+     */
+    private function getUser(\simple_html_dom $html): array
     {
         return [
             'avatar' => $html->find('.cover-avatar img', 0)->src,
-            'name' => $html->find('.cover-username a', 0)->plaintext
+            'name' => $html->find('.cover-username a', 0)->plaintext,
         ];
     }
 

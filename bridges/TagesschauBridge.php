@@ -5,10 +5,15 @@ declare(strict_types=1);
 class TagesschauBridge extends FeedExpander
 {
     const MAINTAINER = 'Schabi';
+
     const NAME = 'Tagesschau';
+
     const URI = 'https://www.tagesschau.de/';
+
     const CACHE_TIMEOUT = 3600;
+
     const DESCRIPTION = 'Shows full news from tagesschau.de.';
+
     const PARAMETERS = [[
         'feed' => [
             'name' => 'Feed',
@@ -61,13 +66,13 @@ class TagesschauBridge extends FeedExpander
         ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->getFeedUrl($this->getInput('feed'));
         $this->collectExpandableDatas($url);
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): ?array
     {
         $uid = hash('sha256', $item['uri']);
         foreach ($this->items as $existing) {
@@ -78,7 +83,7 @@ class TagesschauBridge extends FeedExpander
         $item['uid'] = $uid;
 
         $titleImage = '';
-        if (!empty($item['content'])) {
+        if (! empty($item['content'])) {
             $encoded = str_get_html($item['content']);
             if ($encoded) {
                 $img = $encoded->find('img', 0);
@@ -99,12 +104,9 @@ class TagesschauBridge extends FeedExpander
             }
             return $item;
         }
-        if (!$article) {
-            return $item;
-        }
 
         $content = $article->find('article', 0);
-        if (!$content) {
+        if (! $content) {
             return $item;
         }
 
@@ -156,7 +158,7 @@ class TagesschauBridge extends FeedExpander
                 return getSimpleHTMLDOM($url);
             } catch (HttpException $e) {
                 $location = $e->response->getHeader('location');
-                if (!in_array($e->getCode(), [301, 302, 303], true) || !$location) {
+                if (! in_array($e->getCode(), [301, 302, 303], true) || ! $location) {
                     throw $e;
                 }
                 $url = urljoin($url, $location);
@@ -169,18 +171,20 @@ class TagesschauBridge extends FeedExpander
      * Some media items aren't hosted on taggesshow.de directly.
      * Instead, they are hosted by the regional ARD entities, like BR or NDR.
      * They need to be handled separately.
+     *
+     * @param array<string, mixed> $item
      */
     private function parseRegionalARDSite(array $item, string $titleImage): array
     {
         try {
             $page = $this->getSimpleHTMLDOMFollowingRedirects($item['uri']);
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             return $item;
         }
 
         $description = $page->find('meta[property=og:description]', 0) ?? $page->find('meta[name=description]', 0);
         $text = $description ? $description->content : null;
-        if (!is_string($text) || trim($text) === '') {
+        if (! is_string($text) || trim($text) === '') {
             return $item;
         }
 

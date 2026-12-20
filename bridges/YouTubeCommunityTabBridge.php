@@ -3,38 +3,45 @@
 class YouTubeCommunityTabBridge extends BridgeAbstract
 {
     const NAME = 'YouTube Posts Tab';
+
     const URI = 'https://www.youtube.com';
-    const DESCRIPTION = 'Returns posts from a channel\'s posts tab';
+
+    const DESCRIPTION = "Returns posts from a channel's posts tab";
+
     const MAINTAINER = 'VerifiedJoseph';
+
     const PARAMETERS = [
         'By channel ID' => [
             'channel' => [
                 'name' => 'Channel ID',
                 'type' => 'text',
                 'required' => true,
-                'exampleValue' => 'UCULkRHBdLC5ZcEQBaL0oYHQ'
-            ]
+                'exampleValue' => 'UCULkRHBdLC5ZcEQBaL0oYHQ',
+            ],
         ],
         'By username' => [
             'username' => [
                 'name' => 'Username',
                 'type' => 'text',
                 'required' => true,
-                'exampleValue' => 'YouTubeUK'
+                'exampleValue' => 'YouTubeUK',
             ],
-        ]
+        ],
     ];
 
     const CACHE_TIMEOUT = 3600; // 1 hour
 
-    private $feedUrl = '';
+    private string $feedUrl = '';
+
     private $feedName = '';
-    private $itemTitle = '';
 
-    private $urlRegex = '/youtube\.com\/(channel|user|c)\/([\w]+)\/posts/';
-    private $jsonRegex = '/var ytInitialData = ([^<]*);<\/script>/';
+    private string $itemTitle = '';
 
-    public function detectParameters($url)
+    private string $urlRegex = '/youtube\.com\/(channel|user|c)\/([\w]+)\/posts/';
+
+    private string $jsonRegex = '/var ytInitialData = ([^<]*);<\/script>/';
+
+    public function detectParameters($url): ?array
     {
         $params = [];
 
@@ -55,13 +62,13 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
         return null;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
-        if (is_null($this->getInput('username')) === false) {
+        if ($this->getInput('username') !== null) {
             try {
                 $this->feedUrl = $this->buildPostsUri($this->getInput('username'), 'c');
                 $html = getSimpleHTMLDOM($this->feedUrl);
-            } catch (Exception $e) {
+            } catch (Exception) {
                 $this->feedUrl = $this->buildPostsUri($this->getInput('username'), 'user');
                 $html = getSimpleHTMLDOM($this->feedUrl);
             }
@@ -86,7 +93,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
         foreach ($posts as $key => $post) {
             $this->itemTitle = '';
 
-            if (!isset($post->backstagePostThreadRenderer)) {
+            if (! isset($post->backstagePostThreadRenderer)) {
                 continue;
             }
 
@@ -126,7 +133,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!empty($this->feedUrl)) {
+        if (! empty($this->feedUrl)) {
             return $this->feedUrl;
         }
 
@@ -135,17 +142,14 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!empty($this->feedName)) {
+        if (! empty($this->feedName)) {
             return $this->feedName . ' - YouTube Posts Tab';
         }
 
         return parent::getName();
     }
 
-    /**
-     * Build Posts URI
-     */
-    private function buildPostsUri($value, $type)
+    private function buildPostsUri($value, string $type): string
     {
         return self::URI . '/' . $type . '/' . $value . '/posts';
     }
@@ -155,7 +159,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
      */
     private function extractJson($html)
     {
-        if (!preg_match($this->jsonRegex, $html, $parts)) {
+        if (! preg_match($this->jsonRegex, $html, $parts)) {
             throwServerException('Failed to extract data from page');
         }
 
@@ -171,7 +175,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
     /**
      * Check if channel has a posts tab
      */
-    private function hasPostsTab($json)
+    private function hasPostsTab($json): bool
     {
         foreach ($json->contents->twoColumnBrowseResultsRenderer->tabs as $tab) {
             if (
@@ -198,12 +202,13 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
                 return $tab->tabRenderer->content->sectionListRenderer->contents[0]->itemSectionRenderer->contents;
             }
         }
+        return null;
     }
 
     /**
      * Get text content for a post
      */
-    private function getText($runs)
+    private function getText($runs): string
     {
         $text = '';
 
@@ -225,7 +230,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
     /**
      * Get attachments for posts
      */
-    private function getAttachments($details)
+    private function getAttachments($details): string
     {
         $content = '';
 
@@ -293,7 +298,7 @@ EOD;
     /*
         Ellipsis text for title
     */
-    private function ellipsisTitle($text)
+    private function ellipsisTitle(string $text): string
     {
         $length = 100;
 
@@ -308,19 +313,19 @@ EOD;
 
     private function formatUrls($content, $url)
     {
-        if (substr(strval($url), 0, 1) == '/') {
+        if (str_starts_with(strval($url), '/')) {
             // fix relative URL
             $url = 'https://www.youtube.com' . $url;
-        } elseif (substr(strval($url), 0, 33) == 'https://www.youtube.com/redirect?') {
+        } elseif (str_starts_with(strval($url), 'https://www.youtube.com/redirect?')) {
             // extract actual URL from YouTube redirect
             parse_str(substr($url, 33), $params);
-            if (strpos(($params['q'] ?? ''), rtrim($content, '.')) === 0) {
+            if (str_starts_with(($params['q'] ?? ''), rtrim($content, '.'))) {
                 $url = $params['q'];
             }
         }
 
         // ensure all URLs are made clickable
-        $url = $url ?? $content;
+        $url ??= $content;
 
         if (filter_var($url, FILTER_VALIDATE_URL)) {
             return '<a href="' . $url . '" target="_blank">' . $content . '</a>';

@@ -5,7 +5,6 @@
  * This one taks a page (as an example sexe/news or journaliste/maia-mazaurette) which is to be configured,
  * reads all the articles visible on that page, and make a stream out of it.
  * @author nicolas-delsaux
- *
  */
 class GQMagazineBridge extends BridgeAbstract
 {
@@ -21,16 +20,16 @@ class GQMagazineBridge extends BridgeAbstract
 
     const DEFAULT_DOMAIN = 'www.gqmagazine.fr';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'domain' => [
             'name' => 'Domain to use',
             'required' => true,
-            'defaultValue' => self::DEFAULT_DOMAIN
+            'defaultValue' => self::DEFAULT_DOMAIN,
         ],
         'page' => [
             'name' => 'Initial page to load',
             'required' => true,
-            'exampleValue' => 'sexe/news'
+            'exampleValue' => 'sexe/news',
         ],
         'limit' => self::LIMIT,
     ]];
@@ -38,12 +37,12 @@ class GQMagazineBridge extends BridgeAbstract
     const REPLACED_ATTRIBUTES = [
         'href' => 'href',
         'src' => 'src',
-        'data-original' => 'src'
+        'data-original' => 'src',
     ];
 
     const POSSIBLE_TITLES = [
         'h2',
-        'h3'
+        'h3',
     ];
 
     private function getDomain()
@@ -52,13 +51,13 @@ class GQMagazineBridge extends BridgeAbstract
         if (empty($domain)) {
             $domain = self::DEFAULT_DOMAIN;
         }
-        if (strpos($domain, '://') === false) {
+        if (! str_contains($domain, '://')) {
             $domain = 'https://' . $domain;
         }
         return $domain;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return $this->getDomain() . '/' . $this->getInput('page');
     }
@@ -73,9 +72,10 @@ class GQMagazineBridge extends BridgeAbstract
                 }
             }
         }
+        return null;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
 
@@ -95,16 +95,13 @@ class GQMagazineBridge extends BridgeAbstract
             if ($author !== null) {
                 $item['author'] = $author->plaintext;
                 $item['title'] = $this->findTitleOf($link);
-                switch (substr($uri, 0, 1)) {
-                    case 'h': // absolute uri
-                        $item['uri'] = $uri;
-                        break;
-                    case '/': // domain relative uri
-                        $item['uri'] = $this->getDomain() . $uri;
-                        break;
-                    default:
-                        $item['uri'] = $this->getDomain() . '/' . $uri;
-                }
+                $item['uri'] = match (substr($uri, 0, 1)) {
+                    // absolute uri
+                    'h' => $uri,
+                    // domain relative uri
+                    '/' => $this->getDomain() . $uri,
+                    default => $this->getDomain() . '/' . $uri,
+                };
                 $article = $this->loadFullArticle($item['uri']);
                 if ($article) {
                     $item['content'] = $this->replaceUriInHtmlElement($article);
@@ -121,7 +118,7 @@ class GQMagazineBridge extends BridgeAbstract
     /**
      * Loads the full article and returns the contents
      * @param $uri The article URI
-     * @return The article content
+     * @return simple_html_dom_node|null The article content
      */
     private function loadFullArticle($uri)
     {
@@ -132,9 +129,9 @@ class GQMagazineBridge extends BridgeAbstract
     /**
      * Replaces all relative URIs with absolute ones
      * @param $element A simplehtmldom element
-     * @return The $element->innertext with all URIs replaced
+     * @return string The $element->innertext with all URIs replaced
      */
-    private function replaceUriInHtmlElement($element)
+    private function replaceUriInHtmlElement($element): string
     {
         $returned = $element->innertext;
         foreach (self::REPLACED_ATTRIBUTES as $initial => $final) {

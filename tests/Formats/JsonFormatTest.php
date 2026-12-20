@@ -5,21 +5,22 @@
  * https://jsonfeed.org/version/1
  */
 
+declare(strict_types=1);
+
 namespace RssBridge\Tests\Formats;
 
-require_once __DIR__ . '/BaseFormatTest.php';
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 
-use PHPUnit\Framework\TestCase;
+require_once __DIR__ . '/BaseFormatTestCase.php';
 
-class JsonFormatTest extends BaseFormatTest
+final class JsonFormatTest extends BaseFormatTestCase
 {
     private const PATH_EXPECTED = self::PATH_SAMPLES . 'expectedJsonFormat/';
 
-    /**
-     * @dataProvider sampleProvider
-     * @runInSeparateProcess
-     */
-    public function testOutput(string $name, string $path)
+    #[DataProvider('sampleProvider')]
+    #[RunInSeparateProcess]
+    public function testOutput(string $name, string $path): void
     {
         $data = $this->formatData('Json', $this->loadSample($path));
         $this->assertNotNull(json_decode($data), 'invalid JSON output: ' . json_last_error_msg());

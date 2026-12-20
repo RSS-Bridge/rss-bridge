@@ -3,8 +3,11 @@
 abstract class BridgeAbstract
 {
     const NAME = null;
+
     const URI = null;
+
     const DONATION_URI = '';
+
     const DESCRIPTION = 'No description provided';
 
     /**
@@ -18,7 +21,9 @@ abstract class BridgeAbstract
     const CACHE_TIMEOUT = 3600;
 
     const CONFIGURATION = [];
+
     const PARAMETERS = [];
+
     const TEST_DETECT_PARAMETERS = [];
 
     /**
@@ -32,23 +37,24 @@ abstract class BridgeAbstract
     ];
 
     protected array $items = [];
+
     protected array $inputs = [];
+
     protected ?string $queriedContext = '';
+
     private array $configuration = [];
 
-    protected CacheInterface $cache;
-    protected Logger $logger;
-
     public function __construct(
-        CacheInterface $cache,
-        Logger $logger
+        protected CacheInterface $cache,
+        protected Logger $logger
     ) {
-        $this->cache = $cache;
-        $this->logger = $logger;
     }
 
     abstract public function collectData();
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getFeed(): array
     {
         return [
@@ -116,7 +122,7 @@ abstract class BridgeAbstract
         return static::CACHE_TIMEOUT;
     }
 
-    public function loadConfiguration()
+    public function loadConfiguration(): void
     {
         foreach (static::CONFIGURATION as $optionName => $optionValue) {
             $section = $this->getShortName();
@@ -129,13 +135,17 @@ abstract class BridgeAbstract
 
             if (isset($optionValue['required']) && $optionValue['required'] === true) {
                 throw new ClientException(sprintf('Missing configuration option: %s', $optionName));
-            } elseif (isset($optionValue['defaultValue'])) {
+            }
+            if (isset($optionValue['defaultValue'])) {
                 $this->configuration[$optionName] = $optionValue['defaultValue'];
             }
         }
     }
 
-    public function setInput(array $input)
+    /**
+     * @param array<string, mixed> $input
+     */
+    public function setInput(array $input): void
     {
         // This is the submitted context
         $contextName = $input['context'] ?? null;
@@ -147,8 +157,8 @@ abstract class BridgeAbstract
 
         $parameters = $this->getParameters();
 
-        if (!$parameters) {
-            if ($input) {
+        if ($parameters === []) {
+            if ($input !== []) {
                 throwClientException('Unexpected parameters');
             }
             return;
@@ -166,19 +176,23 @@ abstract class BridgeAbstract
         // Guess the context from input data
         if (empty($this->queriedContext)) {
             $queriedContext = $validator->getQueriedContext($input, $parameters);
+            if ($queriedContext === false) {
+                throw new \Exception('Mixed context parameters');
+            }
             $this->queriedContext = $queriedContext;
         }
 
-        if (is_null($this->queriedContext)) {
+        if ($this->queriedContext === null) {
             throwClientException('Required parameter(s) missing');
-        } elseif ($this->queriedContext === false) {
-            throw new \Exception('Mixed context parameters');
         }
 
         $this->setInputWithContext($input, $this->queriedContext);
     }
 
-    private function setInputWithContext(array $input, $queriedContext)
+    /**
+     * @param array<string, mixed> $input
+     */
+    private function setInputWithContext(array $input, ?string $queriedContext): void
     {
         $parameters = $this->getParameters();
 
@@ -198,7 +212,7 @@ abstract class BridgeAbstract
         }
 
         foreach ($contextNames as $context) {
-            if (!isset($parameters[$context])) {
+            if (! isset($parameters[$context])) {
                 // unknown context provided by client, throw exception here? or continue?
             }
 
@@ -214,7 +228,7 @@ abstract class BridgeAbstract
                         $this->inputs[$context][$name]['value'] = $input[$context][$name]['value'] ?? false;
                         break;
                     case 'list':
-                        if (!isset($parameter['defaultValue'])) {
+                        if (! isset($parameter['defaultValue'])) {
                             $firstItem = reset($parameter['values']);
                             if (is_array($firstItem)) {
                                 $firstItem = reset($firstItem);
@@ -276,7 +290,7 @@ abstract class BridgeAbstract
      */
     public function getKey($input)
     {
-        if (!isset($this->inputs[$this->queriedContext][$input]['value'])) {
+        if (! isset($this->inputs[$this->queriedContext][$input]['value'])) {
             return null;
         }
 
@@ -287,22 +301,22 @@ abstract class BridgeAbstract
                 $contextName = 'global';
             }
         }
-        if (!isset($contextName)) {
-            $contextName = $this->queriedContext;
-        }
+        $contextName ??= $this->queriedContext;
 
         $needle = $this->inputs[$this->queriedContext][$input]['value'];
         foreach ($contexts[$contextName][$input]['values'] as $first_level_key => $first_level_value) {
-            if (!is_array($first_level_value) && $needle === (string)$first_level_value) {
+            if (! is_array($first_level_value) && $needle === (string) $first_level_value) {
                 return $first_level_key;
-            } elseif (is_array($first_level_value)) {
+            }
+            if (is_array($first_level_value)) {
                 foreach ($first_level_value as $second_level_key => $second_level_value) {
-                    if ($needle === (string)$second_level_value) {
+                    if ($needle === (string) $second_level_value) {
                         return $second_level_key;
                     }
                 }
             }
         }
+        return null;
     }
 
     public function detectParameters($url)
@@ -312,7 +326,7 @@ abstract class BridgeAbstract
         $contexts = $this->getParameters();
 
         if (
-            empty($contexts)
+            $contexts === []
             && preg_match($regex, $url, $urlMatches) > 0
             && preg_match($regex, static::URI, $bridgeUriMatches) > 0
             && $urlMatches[3] === $bridgeUriMatches[3]
@@ -327,7 +341,7 @@ abstract class BridgeAbstract
         return $this->cache->get($this->getShortName() . '_' . $key, $default);
     }
 
-    protected function saveCacheValue(string $key, $value, int $ttl = 86400)
+    protected function saveCacheValue(string $key, $value, int $ttl = 86400): void
     {
         $this->cache->set($this->getShortName() . '_' . $key, $value, $ttl);
     }

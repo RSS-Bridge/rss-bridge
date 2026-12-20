@@ -3,25 +3,29 @@
 class SplCenterBridge extends FeedExpander
 {
     const NAME = 'Southern Poverty Law Center';
+
     const URI = 'https://www.splcenter.org';
+
     const DESCRIPTION = 'Returns the newest posts from the Southern Poverty Law Center';
+
     const MAINTAINER = 'tyler000000';
+
     const PARAMETERS = [[
-            'content' => [
-                'name' => 'Content',
-                'type' => 'list',
-                'values' => [
-                    'Stories' => 'stories',
-                    'Hatewatch' => 'hatewatch',
-                ],
-                'defaultValue' => 'stories',
-            ]
-        ]
+        'content' => [
+            'name' => 'Content',
+            'type' => 'list',
+            'values' => [
+                'Stories' => 'stories',
+                'Hatewatch' => 'hatewatch',
+            ],
+            'defaultValue' => 'stories',
+        ],
+    ],
     ];
 
     const CACHE_TIMEOUT = 3600; // 1 hour
 
-    public function collectData()
+    public function collectData(): void
     {
         $dom = getSimpleHTMLDOM($this->getURI());
         foreach ($dom->find('ul.wp-block-post-template li') as $li) {
@@ -38,7 +42,7 @@ class SplCenterBridge extends FeedExpander
         }
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $articleHtml = getSimpleHTMLDOMCached($item['uri']);
 
@@ -54,7 +58,7 @@ class SplCenterBridge extends FeedExpander
 
     public function getURI()
     {
-        if (!is_null($this->getInput('content'))) {
+        if ($this->getInput('content') !== null) {
             $content = $this->getInput('content');
             if ($content == 'news') {
                 $content = 'stories';
@@ -68,7 +72,7 @@ class SplCenterBridge extends FeedExpander
 
     public function getName()
     {
-        if (!is_null($this->getInput('content'))) {
+        if ($this->getInput('content') !== null) {
             return $this->getKey('content') . ' - Southern Poverty Law Center';
         }
 

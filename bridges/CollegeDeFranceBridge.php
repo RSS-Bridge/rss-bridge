@@ -3,12 +3,15 @@
 class CollegeDeFranceBridge extends BridgeAbstract
 {
     const MAINTAINER = 'pit-fgfjiudghdf';
+
     const NAME = 'CollegeDeFrance';
+
     const URI = 'https://www.college-de-france.fr/';
+
     const CACHE_TIMEOUT = 10800; // 3h
     const DESCRIPTION = 'Returns the latest audio and video from CollegeDeFrance';
 
-    public function collectData()
+    public function collectData(): void
     {
         $months = [
             '01' => 'janv.',
@@ -22,7 +25,7 @@ class CollegeDeFranceBridge extends BridgeAbstract
             '09' => 'sept.',
             '10' => 'oct.',
             '11' => 'nov.',
-            '12' => 'déc.'
+            '12' => 'déc.',
         ];
 
         // The "API" used by the site returns a list of partial HTML in this form
@@ -61,12 +64,12 @@ class CollegeDeFranceBridge extends BridgeAbstract
                 $timezone
             );
 
-            if (!$d) {
+            if (! $d) {
                 $d = DateTime::createFromFormat(
                     '!d m Y',
                     trim(str_replace(
                         array_values($months),
-                        array_keys($months),
+                        array_map(strval(...), array_keys($months)),
                         $element->find('.date', 0)->plaintext
                     )),
                     $timezone

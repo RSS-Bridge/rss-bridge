@@ -3,12 +3,16 @@
 class EpicgamesBridge extends BridgeAbstract
 {
     const NAME = 'Epic Games Store News';
+
     const MAINTAINER = 'otakuf';
+
     const URI = 'https://www.epicgames.com';
+
     const DESCRIPTION = 'Returns the latest posts from epicgames.com';
+
     const CACHE_TIMEOUT = 3600; // 60min
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'postcount' => [
             'name' => 'Limit',
             'type' => 'number',
@@ -36,13 +40,13 @@ class EpicgamesBridge extends BridgeAbstract
                 'Türkçe' => 'tr',
                 '简体中文' => 'zh-CN',
                 '繁體中文' => 'zh-Hant',
-             ],
+            ],
             'title' => 'Language of blog posts',
             'defaultValue' => 'en',
         ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $api = 'https://store-content.ak.epicgames.com/api/';
 
@@ -59,19 +63,19 @@ class EpicgamesBridge extends BridgeAbstract
         // Merge data
         $decodedData = array_merge(json_decode($dataSticky), json_decode($dataBlog));
 
-        foreach ($decodedData as $key => $value) {
+        foreach ($decodedData as $value) {
             $item = [];
             $item['uri'] = self::URI . $value->url;
             $item['title'] = $value->title;
             $item['timestamp'] = $value->date;
             $item['author'] = 'Epic Games Store';
-            if (!empty($value->author)) {
+            if (! empty($value->author)) {
                 $item['author'] = $value->author;
             }
-            if (!empty($value->content)) {
+            if (! empty($value->content)) {
                 $item['content'] = defaultLinkTo($value->content, self::URI);
             }
-            if (!empty($value->image)) {
+            if (! empty($value->image)) {
                 $item['enclosures'][] = $value->image;
             }
             $item['uid'] = $value->_id;
@@ -81,12 +85,7 @@ class EpicgamesBridge extends BridgeAbstract
         }
 
         // Sort data
-        usort($this->items, function ($item1, $item2) {
-            if ($item2['timestamp'] == $item1['timestamp']) {
-                return 0;
-            }
-            return ($item2['timestamp'] < $item1['timestamp']) ? -1 : 1;
-        });
+        usort($this->items, fn (array $item1, array $item2): int => $item2['timestamp'] <=> $item1['timestamp']);
 
         // Limit data
         $this->items = array_slice($this->items, 0, $this->getInput('postcount'));

@@ -49,8 +49,7 @@ class HtmlFormat extends FormatAbstract
         if (Configuration::getConfig('admin', 'donations') && $feedArray['donationUri']) {
             $donationUri = $feedArray['donationUri'];
         }
-
-        $html = render_template(__DIR__ . '/../templates/html-format.html.php', [
+        return render_template(__DIR__ . '/../templates/html-format.html.php', [
             'bridge_name'   => $bridgeName,
             'title'         => $feedArray['name'],
             'formats'       => $formats,
@@ -58,6 +57,5 @@ class HtmlFormat extends FormatAbstract
             'items'         => $items,
             'donation_uri'  => $donationUri,
         ]);
-        return $html;
     }
 }

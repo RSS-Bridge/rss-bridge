@@ -3,13 +3,18 @@
 class OpenwrtSecurityBridge extends BridgeAbstract
 {
     const NAME = 'OpenWrt Security Advisories';
+
     const URI = 'https://openwrt.org/advisory/start';
+
     const DESCRIPTION = 'Security Advisories published by openwrt.org';
+
     const MAINTAINER = 'mschwld';
+
     const CACHE_TIMEOUT = 3600;
+
     const WEBROOT = 'https://openwrt.org';
 
-    public function collectData()
+    public function collectData(): void
     {
         $item = [];
         $html = getSimpleHTMLDOM(self::URI);
@@ -32,9 +37,8 @@ class OpenwrtSecurityBridge extends BridgeAbstract
         }
     }
 
-    private function getDate($href)
+    private function getDate($href): string
     {
-        $date = substr($href, -12);
-        return $date;
+        return substr($href, -12);
     }
 }

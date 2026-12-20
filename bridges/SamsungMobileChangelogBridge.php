@@ -1,11 +1,15 @@
-<?PHP
+<?php
 
 class SamsungMobileChangelogBridge extends BridgeAbstract
 {
     const NAME = 'Samsung Mobile Changelog';
+
     const URI = 'https://doc.samsungmobile.com/';
+
     const DESCRIPTION = 'Changelog of selected device from the Samsung Mobile documentation in English';
+
     const MAINTAINER = 'ajain-93';
+
     const PARAMETERS = [
         [
             'device' => [
@@ -20,45 +24,46 @@ class SamsungMobileChangelogBridge extends BridgeAbstract
                 'required' => true,
                 'exampleValue' => 'EUX',
             ],
-        ]
+        ],
     ];
-    private $device_name = '';
+
+    private string $device_name = '';
 
     const STR_BUILD_NUMBER = 'Build Number';
+
     const STR_ANDROID_VERSION = 'Android version';
+
     const STR_RELEASE_DATE = 'Release Date';
+
     const STR_SECURITY_PATCH_LEVEL = 'Security patch level';
 
-
-    public function collectData()
+    public function collectData(): void
     {
         $URL = $this->getURI();
 
-        $html = getSimpleHTMLDOMCached($URL)
-            or throwServerException('Could not request changelog page: ' . $URL);
+        $html = getSimpleHTMLDOMCached($URL);
 
         // Iterate through language options, and find the English version
         $url_language = $this->getBaseURL() . $html->find('option[value=EN]', 0)->plaintext;
-        if (!isset($url_language)) {
-            throwServerException('Unable to find English version');
-        }
 
-        $html = getSimpleHTMLDOMCached($url_language)
-            or throwServerException('Could not request changelog: ' . $url_language);
+        $html = getSimpleHTMLDOMCached($url_language);
         $container = $html->find('div.container', 0);
         $this->device_name = trim($html->find('h1', 0)->plaintext);
         // Debug::log('Device: ' . $device);
 
         $reachedStart = false;
+        $item = [];
         foreach ($container->children() as $element) {
             if ($element->tag == 'hr') {
                 $reachedStart = true;
                 $item = [];
                 continue;
-            } else if (!$reachedStart) {
+            }
+            if (! $reachedStart) {
                 // Skip non-changelog elements
                 continue;
-            } else if ($element->tag == 'div' && $element->getAttribute('class') == 'row') {
+            }
+            if ($element->tag == 'div' && $element->getAttribute('class') == 'row') {
                 // Debug::log('Processing row element');
                 $build = $element->find('div', 0)->plaintext;
                 $build = str_replace(self::STR_BUILD_NUMBER . ' : ', '', $build);
@@ -82,37 +87,30 @@ class SamsungMobileChangelogBridge extends BridgeAbstract
                 $item['content'] .= '<br><b>Changelog: </b><br>';
 
                 continue;
-            } else {
-                $item['content'] .= $element;
-                $this->items[] = $item;
-
-                // break;
-                continue;
             }
+            $item['content'] .= $element;
+            $this->items[] = $item;
         }
     }
 
-
-    private function getBaseURL()
+    private function getBaseURL(): string
     {
         return self::URI . $this->getInput('device') . '/' . $this->getInput('region') . '/';
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('device')) {
             return $this->getBaseURL() . 'doc.html';
-        } else {
-            return self::URI;
         }
+        return self::URI;
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->device_name) {
             return htmlspecialchars_decode($this->device_name) . ' - Changelog';
-        } else {
-            return self::NAME;
         }
+        return self::NAME;
     }
 }

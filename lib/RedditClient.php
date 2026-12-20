@@ -3,14 +3,20 @@
 class RedditClient
 {
     private const LEGACY_API_URI = 'https://old.reddit.com';
+
     private const OAUTH_API_URI = 'https://oauth.reddit.com';
+
     private const OAUTH_TOKEN_KEY = 'reddit_oauth_token';
+
     private const VERSION = 'v0.0.3';
+
     private const USER_AGENT = 'rss-bridge ' . self::VERSION . ' (https://github.com/RSS-Bridge/rss-bridge)';
 
-    private CacheInterface $cache;
-    private ?string $appId;
-    private ?string $appSecret;
+    private readonly CacheInterface $cache;
+
+    private readonly ?string $appId;
+
+    private readonly ?string $appSecret;
 
     public function __construct(CacheInterface $cache, ?string $appId = null, ?string $appSecret = null)
     {
@@ -65,7 +71,7 @@ class RedditClient
 
         $headers = [
             'User-Agent: ' . self::USER_AGENT,
-            'Authorization: Basic ' . base64_encode((string) $this->appId . ':' . (string) $this->appSecret),
+            'Authorization: Basic ' . base64_encode($this->appId . ':' . $this->appSecret),
         ];
         $data = [
             'grant_type' => 'client_credentials',
@@ -79,7 +85,7 @@ class RedditClient
 
         $data = Json::decode($response, false);
         $token = $data->access_token;
-        if (!isset($token)) {
+        if (! isset($token)) {
             throw new \Exception('Failed to obtain Reddit OAuth access token: ' . $response);
         }
         $expiresIn = $data->expires_in ?? 3600;

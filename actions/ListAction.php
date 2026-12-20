@@ -2,12 +2,9 @@
 
 class ListAction implements ActionInterface
 {
-    private BridgeFactory $bridgeFactory;
-
     public function __construct(
-        BridgeFactory $bridgeFactory
+        private readonly BridgeFactory $bridgeFactory
     ) {
-        $this->bridgeFactory = $bridgeFactory;
     }
 
     public function __invoke(Request $request): Response
@@ -27,10 +24,12 @@ class ListAction implements ActionInterface
                 'icon'          => $bridge->getIcon(),
                 'parameters'    => $bridge->getParameters(),
                 'maintainer'    => $bridge->getMaintainer(),
-                'description'   => $bridge->getDescription()
+                'description'   => $bridge->getDescription(),
             ];
         }
         $list->total = count($list->bridges);
-        return new Response(Json::encode($list), 200, ['content-type' => 'application/json']);
+        return new Response(Json::encode($list), 200, [
+            'content-type' => 'application/json',
+        ]);
     }
 }

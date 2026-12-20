@@ -3,9 +3,13 @@
 class ShadertoyBridge extends BridgeAbstract
 {
     const NAME = 'Shadertoy';
+
     const URI = 'https://www.shadertoy.com';
+
     const DESCRIPTION = 'Latest submissions on Shadertoy';
+
     const MAINTAINER = 'thefranke';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const PARAMETERS = [
         [
@@ -19,12 +23,12 @@ class ShadertoyBridge extends BridgeAbstract
                     'Popular' => 'popular',
                     'Newest' => 'newest',
                     'Hot' => 'hot',
-                ]
-            ]
-        ]
+                ],
+            ],
+        ],
     ];
 
-    public function postprocessDescription($content)
+    public function postprocessDescription($content): ?string
     {
         // replace [url] tags
         $pattern = '/\[\/?url.*?\]/';
@@ -34,21 +38,19 @@ class ShadertoyBridge extends BridgeAbstract
         // find URLs and turn then into hyperlinks
         $pattern = '/(http|https|ftp|ftps)\:\/\/[a-zA-Z0-9\-\.]+\.[a-zA-Z]{2,3}(\/\S*)?/';
         $replace = '<a href="$0">$0</a>';
-        $content = preg_replace($pattern, $replace, $content);
 
-        return $content;
+        return preg_replace($pattern, $replace, $content);
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $category = $this->getInput('category');
-        $json = null;
 
         if ($category == 'sotw') {
             $url = static::URI . '/playlist/week';
             $contents = getContents($url);
             $shaderids = extractFromDelimiters($contents, 'var gShaderIDs = ', ';');
-            $shaderids = str_replace('\'', '"', $shaderids);
+            $shaderids = str_replace("'", '"', $shaderids);
 
             $url = static::URI . '/shadertoy';
             $data = 's=' . rawurlencode('{ "shaders": ' . $shaderids . ' }') . '&nt=0&nl=0&np=0';
@@ -63,7 +65,7 @@ class ShadertoyBridge extends BridgeAbstract
             $opts = [
                 CURLOPT_POST => true,
                 CURLOPT_POSTFIELDS => $data,
-                CURLOPT_RETURNTRANSFER => true
+                CURLOPT_RETURNTRANSFER => true,
             ];
             $json = getContents($url, $header, $opts);
         } else {
@@ -75,7 +77,7 @@ class ShadertoyBridge extends BridgeAbstract
 
         $json = Json::decode($json);
 
-        if (!$json) {
+        if (! $json) {
             throw new Exception(sprintf('Unable to find css selector on `%s`', static::URI));
         }
 

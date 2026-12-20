@@ -3,10 +3,15 @@
 class ManyVidsBridge extends BridgeAbstract
 {
     const NAME = 'ManyVids';
+
     const URI = 'https://www.manyvids.com';
+
     const DESCRIPTION = 'Fetches the latest posts from a profile';
+
     const MAINTAINER = 'dvikan, subtle4553';
+
     const CACHE_TIMEOUT = 3600;
+
     const PARAMETERS = [
         [
             'profile' => [
@@ -16,17 +21,18 @@ class ManyVidsBridge extends BridgeAbstract
                 'exampleValue' => '678459/Aziani-Studios',
                 'title' => 'id/profile or url',
             ],
-        ]
+        ],
     ];
 
     private ?simple_html_dom $htmlDom = null;
+
     private ?string $parsedProfileInput = null;
 
-    public function collectData()
+    public function collectData(): void
     {
         $profile = $this->getInput('profile');
-        if (!$profile) {
-            throw new \Exception('No value for \'profile\' was provided.');
+        if (! $profile) {
+            throw new \Exception("No value for 'profile' was provided.");
         }
 
         if (preg_match('#^(\d+/.*)$#', $profile, $m)) {
@@ -39,7 +45,9 @@ class ManyVidsBridge extends BridgeAbstract
 
         $profileUrl = $this->getUri();
         $url = sprintf('%s?sort=newest', $profileUrl);
-        $opt = [CURLOPT_COOKIE => 'sfwtoggle=false'];
+        $opt = [
+            CURLOPT_COOKIE => 'sfwtoggle=false',
+        ];
         $this->htmlDom = getSimpleHTMLDOM($url, [], $opt);
 
         $elements = $this->htmlDom->find('div[class^="ProfileTabGrid_card__"]');
@@ -48,7 +56,7 @@ class ManyVidsBridge extends BridgeAbstract
             $content = '';
 
             $title = $element->find('span[class^="VideoCardUI_videoTitle__"] > a', 0);
-            if (!$title) {
+            if (! $title) {
                 continue;
             }
 
@@ -78,7 +86,7 @@ class ManyVidsBridge extends BridgeAbstract
 
             if ($price && $discountedPrice) {
                 $contentSegments[] = sprintf('<s>%s</s> <strong>%s</strong>', $price->innertext, $discountedPrice->innertext);
-            } elseif ($price && !$discountedPrice) {
+            } elseif ($price) {
                 $contentSegments[] = sprintf('<strong>%s</strong>', $price->innertext);
             }
 
@@ -86,7 +94,7 @@ class ManyVidsBridge extends BridgeAbstract
 
             $this->items[] = [
                 'title' => $title->innertext,
-                'uri' => isset($itemUri) ? $itemUri : null,
+                'uri' => $itemUri ?? null,
                 'content' => $content,
             ];
         }
@@ -94,9 +102,9 @@ class ManyVidsBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->htmlDom)) {
+        if ($this->htmlDom instanceof \simple_html_dom) {
             $profileNameElement = $this->htmlDom->find('[class^="ProfileAboutMeUI_stageName__"]', 0);
-            if (!$profileNameElement) {
+            if (! $profileNameElement) {
                 return parent::getName();
             }
 
@@ -112,7 +120,7 @@ class ManyVidsBridge extends BridgeAbstract
 
     public function getUri()
     {
-        if (!is_null($this->parsedProfileInput)) {
+        if ($this->parsedProfileInput !== null) {
             return sprintf('%s/Profile/%s/Store/Videos', self::URI, $this->parsedProfileInput);
         }
 

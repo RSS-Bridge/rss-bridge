@@ -3,11 +3,14 @@
 class CBCEditorsBlogBridge extends BridgeAbstract
 {
     const MAINTAINER = 'quickwick';
-    const NAME = 'CBC Editors Blog';
-    const URI = 'https://www.cbc.ca/news/editorsblog';
-    const DESCRIPTION = 'Recent CBC Editor\'s Blog posts';
 
-    public function collectData()
+    const NAME = 'CBC Editors Blog';
+
+    const URI = 'https://www.cbc.ca/news/editorsblog';
+
+    const DESCRIPTION = "Recent CBC Editor's Blog posts";
+
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
 
@@ -28,7 +31,7 @@ class CBCEditorsBlogBridge extends BridgeAbstract
             $item['title'] = $headline;
             $item['content'] = '<img src="'
             . $thumbnailUri . '" /><br>' . $summary;
-            $item['author'] = 'Editor\'s Blog';
+            $item['author'] = "Editor's Blog";
 
             if (isset($item['title'])) {
                 $this->items[] = $item;

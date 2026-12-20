@@ -8,86 +8,92 @@
 class TwitterV2Bridge extends BridgeAbstract
 {
     const NAME = 'Twitter V2';
+
     const URI = 'https://twitter.com/';
+
     const API_URI = 'https://api.twitter.com/2';
+
     const DESCRIPTION = 'Returns tweets (using Twitter API v2). See the 
 	<a href="https://rss-bridge.github.io/rss-bridge/Bridge_Specific/TwitterV2.html">
 	Configuration Instructions</a>.';
+
     const MAINTAINER = 'quickwick';
+
     const CONFIGURATION = [
         'twitterv2apitoken' => [
             'required' => true,
-        ]
+        ],
     ];
+
     const PARAMETERS = [
         'global' => [
             'filter' => [
                 'name' => 'Filter',
                 'exampleValue' => 'rss-bridge',
                 'required' => false,
-                'title' => 'Specify a single term to search for'
+                'title' => 'Specify a single term to search for',
             ],
             'norep' => [
                 'name' => 'Without replies',
                 'type' => 'checkbox',
-                'title' => 'Activate to exclude reply tweets'
+                'title' => 'Activate to exclude reply tweets',
             ],
             'noretweet' => [
                 'name' => 'Without retweets',
                 'required' => false,
                 'type' => 'checkbox',
-                'title' => 'Activate to exclude retweets'
+                'title' => 'Activate to exclude retweets',
             ],
             'nopinned' => [
                 'name' => 'Without pinned tweet',
                 'required' => false,
                 'type' => 'checkbox',
-                'title' => 'Activate to exclude pinned tweets'
+                'title' => 'Activate to exclude pinned tweets',
             ],
             'maxresults' => [
                 'name' => 'Maximum results',
                 'required' => false,
                 'exampleValue' => '20',
-                'title' => 'Maximum number of tweets to retrieve (limit is 100)'
+                'title' => 'Maximum number of tweets to retrieve (limit is 100)',
             ],
             'imgonly' => [
                 'name' => 'Only media tweets',
                 'type' => 'checkbox',
-                'title' => 'Activate to show only tweets with media (photo/video)'
+                'title' => 'Activate to show only tweets with media (photo/video)',
             ],
             'nopic' => [
                 'name' => 'Hide profile pictures',
                 'type' => 'checkbox',
-                'title' => 'Activate to hide profile pictures in content'
+                'title' => 'Activate to hide profile pictures in content',
             ],
             'noimg' => [
                 'name' => 'Hide images in tweets',
                 'type' => 'checkbox',
-                'title' => 'Activate to hide images in tweets'
+                'title' => 'Activate to hide images in tweets',
             ],
             'noimgscaling' => [
                 'name' => 'Disable image scaling',
                 'type' => 'checkbox',
-                'title' => 'Activate to display original sized images (no thumbnails)'
+                'title' => 'Activate to display original sized images (no thumbnails)',
             ],
             'noexternallink' => [
                 'name' => 'Hide external link from content html',
                 'type' => 'checkbox',
-                'title' => 'Activate to hide the links from the content html field'
+                'title' => 'Activate to hide the links from the content html field',
             ],
             'idastitle' => [
                 'name' => 'Use tweet id as title',
                 'type' => 'checkbox',
-                'title' => 'Activate to use tweet id as title (instead of tweet text)'
-            ]
+                'title' => 'Activate to use tweet id as title (instead of tweet text)',
+            ],
         ],
         'By username' => [
             'u' => [
                 'name' => 'username',
                 'required' => true,
                 'exampleValue' => 'sebsauvage',
-                'title' => 'Insert a user name'
-            ]
+                'title' => 'Insert a user name',
+            ],
         ],
         'By keyword or hashtag' => [
             'query' => [
@@ -119,20 +125,20 @@ Example: `#rss-bridge OR #rssbridge`
 
 Example: `#rss-bridge OR #rssbridge -release`
 EOD
-            ]
+            ],
         ],
         'By list ID' => [
             'listid' => [
                 'name' => 'List ID',
                 'exampleValue' => '31748',
                 'required' => true,
-                'title' => 'Enter a list id'
-            ]
-        ]
+                'title' => 'Enter a list id',
+            ],
+        ],
     ];
 
     // $Item variable needs to be accessible from multiple functions without passing
-    private $item = [];
+    private array $item = [];
 
     public function getName()
     {
@@ -153,7 +159,7 @@ EOD
         return 'Twitter ' . $specific . $this->getInput($param);
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         // $data will contain an array of all found tweets
         $data = null;
@@ -184,26 +190,24 @@ EOD
         // Try to get all tweets
         switch ($this->queriedContext) {
             case 'By username':
-                //Get id from username
+                // Get id from username
                 $params = [
-                'user.fields'   => 'pinned_tweet_id,profile_image_url'
+                    'user.fields'   => 'pinned_tweet_id,profile_image_url',
                 ];
                 $user = $this->makeApiCall('/users/by/username/'
                 . $this->getInput('u'), $authHeaders, $params);
 
                 if (isset($user->errors)) {
-                    throwServerException('Requested username can\'t be found.');
+                    throwServerException("Requested username can't be found.");
                 }
 
                 // Set default params
                 $params = [
-                'max_results'   => (empty($maxResults) ? '10' : $maxResults),
-                'tweet.fields'
-                => 'created_at,referenced_tweets,entities,attachments',
-                'user.fields'   => 'pinned_tweet_id',
-                'expansions'
-                => 'referenced_tweets.id.author_id,entities.mentions.username,attachments.media_keys',
-                'media.fields'  => 'type,url,preview_image_url'
+                    'max_results'   => (empty($maxResults) ? '10' : $maxResults),
+                    'tweet.fields' => 'created_at,referenced_tweets,entities,attachments',
+                    'user.fields'   => 'pinned_tweet_id',
+                    'expansions' => 'referenced_tweets.id.author_id,entities.mentions.username,attachments.media_keys',
+                    'media.fields'  => 'type,url,preview_image_url',
                 ];
 
                 // Set params to filter out replies and/or retweets
@@ -222,21 +226,19 @@ EOD
 
             case 'By keyword or hashtag':
                 $params = [
-                'query'         => $this->getInput('query'),
-                'max_results'   => (empty($maxResults) ? '10' : $maxResults),
-                'tweet.fields'
-                => 'created_at,referenced_tweets,entities,attachments',
-                'expansions'
-                => 'referenced_tweets.id.author_id,entities.mentions.username,attachments.media_keys',
-                'media.fields'  => 'type,url,preview_image_url'
+                    'query'         => $this->getInput('query'),
+                    'max_results'   => (empty($maxResults) ? '10' : $maxResults),
+                    'tweet.fields' => 'created_at,referenced_tweets,entities,attachments',
+                    'expansions' => 'referenced_tweets.id.author_id,entities.mentions.username,attachments.media_keys',
+                    'media.fields'  => 'type,url,preview_image_url',
                 ];
 
                 // Set params to filter out replies and/or retweets
                 if ($hideReplies) {
-                    $params['query'] = $params['query'] . ' -is:reply';
+                    $params['query'] .= ' -is:reply';
                 }
                 if ($hideRetweets) {
-                    $params['query'] = $params['query'] . ' -is:retweet';
+                    $params['query'] .= ' -is:retweet';
                 }
 
                 $data = $this->makeApiCall('/tweets/search/recent', $authHeaders, $params);
@@ -245,12 +247,10 @@ EOD
             case 'By list ID':
                 // Set default params
                 $params = [
-                'max_results' => (empty($maxResults) ? '10' : $maxResults),
-                'tweet.fields'
-                => 'created_at,referenced_tweets,entities,attachments',
-                'expansions'
-                => 'referenced_tweets.id.author_id,entities.mentions.username,attachments.media_keys',
-                'media.fields'  => 'type,url,preview_image_url'
+                    'max_results' => (empty($maxResults) ? '10' : $maxResults),
+                    'tweet.fields' => 'created_at,referenced_tweets,entities,attachments',
+                    'expansions' => 'referenced_tweets.id.author_id,entities.mentions.username,attachments.media_keys',
+                    'media.fields'  => 'type,url,preview_image_url',
                 ];
 
                 $data = $this->makeApiCall('/lists/' . $this->getInput('listid') .
@@ -262,7 +262,7 @@ EOD
         }
 
         if (
-            (isset($data->errors) && !isset($data->data)) ||
+            (isset($data->errors) && ! isset($data->data)) ||
             (isset($data->meta) && $data->meta->result_count === 0)
         ) {
             switch ($this->queriedContext) {
@@ -287,13 +287,13 @@ EOD
         }
 
         // Extract Media data into array
-        isset($data->includes->media) ? $includesMedia = $data->includes->media : $includesMedia = null;
+        $includesMedia = $data->includes->media ?? null;
 
         // Extract additional Users data into array
-        isset($data->includes->users) ? $includesUsers = $data->includes->users : $includesUsers = null;
+        $includesUsers = $data->includes->users ?? null;
 
         // Extract additional Tweets data into array
-        isset($data->includes->tweets) ? $includesTweets = $data->includes->tweets : $includesTweets = null;
+        $includesTweets = $data->includes->tweets ?? null;
 
         // Extract main Tweets data into array
         $tweets = $data->data;
@@ -303,7 +303,7 @@ EOD
         $retweetedData = null;
         $retweetedMedia = null;
         $retweetedUsers = null;
-        if (!$hideImages && isset($includesTweets)) {
+        if (! $hideImages && isset($includesTweets)) {
             // There has to be a better PHP way to extract the tweet Ids?
             $includesTweetsIds = [];
             foreach ($includesTweets as $includesTweet) {
@@ -312,23 +312,23 @@ EOD
 
             // Set default params for API query
             $params = [
-                'ids'           => join(',', $includesTweetsIds),
+                'ids'           => implode(',', $includesTweetsIds),
                 'tweet.fields'  => 'entities,attachments',
                 'expansions'    => 'author_id,attachments.media_keys',
                 'media.fields'  => 'type,url,preview_image_url',
-                'user.fields'   => 'id,profile_image_url'
+                'user.fields'   => 'id,profile_image_url',
             ];
 
             // Get the retweeted tweets
             $retweetedData = $this->makeApiCall('/tweets', $authHeaders, $params);
 
             // Extract retweets Media data into array
-            isset($retweetedData->includes->media) ? $retweetedMedia
-            = $retweetedData->includes->media : $retweetedMedia = null;
+            $retweetedMedia
+            = $retweetedData->includes->media ?? null;
 
             // Extract retweets additional Users data into array
-            isset($retweetedData->includes->users) ? $retweetedUsers
-            = $retweetedData->includes->users : $retweetedUsers = null;
+            $retweetedUsers
+            = $retweetedData->includes->users ?? null;
         }
 
         // Create output array with all required elements for each tweet
@@ -381,7 +381,7 @@ EOD
 
                 $quotedUser = $this->getTweetUser($quotedTweet, $retweetedUsers, $includesUsers);
             }
-            if ($isRetweet || is_null($user)) {
+            if ($isRetweet || $user === null) {
                 // Replace tweet object with original retweeted object
                 if ($isRetweet) {
                     foreach ($includesTweets as $includesTweet) {
@@ -400,23 +400,23 @@ EOD
                 // Get user object for retweeted tweet
                 $originalUser = $this->getTweetUser($tweet, $retweetedUsers, $includesUsers);
 
-                $this->item['username']  = $originalUser->username;
-                $this->item['fullname']  = $originalUser->name;
+                $this->item['username'] = $originalUser->username;
+                $this->item['fullname'] = $originalUser->name;
                 if (isset($originalUser->profile_image_url)) {
-                    $this->item['avatar']    = $originalUser->profile_image_url;
+                    $this->item['avatar'] = $originalUser->profile_image_url;
                 } else {
                     $this->item['avatar'] = null;
                 }
             } else {
-                $this->item['username']  = $user->data->username;
-                $this->item['fullname']  = $user->data->name;
-                $this->item['avatar']    = $user->data->profile_image_url;
+                $this->item['username'] = $user->data->username;
+                $this->item['fullname'] = $user->data->name;
+                $this->item['avatar'] = $user->data->profile_image_url;
             }
-            $this->item['id']        = $tweet->id;
+            $this->item['id'] = $tweet->id;
             $this->item['timestamp'] = $tweet->created_at;
             $this->item['uri']
             = self::URI . $this->item['username'] . '/status/' . $this->item['id'];
-            $this->item['author']    = ($isRetweet ? 'RT: ' : '')
+            $this->item['author'] = ($isRetweet ? 'RT: ' : '')
                          . $this->item['fullname']
                          . ' (@'
                          . $this->item['username'] . ')';
@@ -425,7 +425,7 @@ EOD
 
             // Perform optional keyword filtering (only keep tweet if keyword is found)
             if (! empty($tweetFilter)) {
-                if (stripos($cleanedTweet, $this->getInput('filter')) === false) {
+                if (stripos($cleanedTweet, (string) $this->getInput('filter')) === false) {
                     continue;
                 }
             }
@@ -433,8 +433,8 @@ EOD
             // Perform optional non-media tweet skip
             // This check must wait until after retweets are identified
             if (
-                $onlyMediaTweets && !isset($tweet->attachments->media_keys) &&
-                (($isQuote && !isset($quotedTweet->attachments->media_keys)) || !$isQuote)
+                $onlyMediaTweets && ! isset($tweet->attachments->media_keys) &&
+                (($isQuote && ! isset($quotedTweet->attachments->media_keys)) || ! $isQuote)
             ) {
                 // There is no media in current tweet or quoted tweet, skip to next
                 continue;
@@ -454,12 +454,12 @@ EOD
             }
 
             if ($isRetweet) {
-                if (substr($titleText, 0, 4) === 'RT @') {
+                if (str_starts_with($titleText, 'RT @')) {
                     $titleText = substr_replace($titleText, ':', 2, 0);
                 } else {
                     $titleText = 'RT: @' . $this->item['username'] . ': ' . $titleText;
                 }
-            } elseif ($isReply  && !$idAsTitle) {
+            } elseif ($isReply && ! $idAsTitle) {
                 $titleText = 'R: ' . $titleText;
             }
 
@@ -467,7 +467,7 @@ EOD
 
             // Get external link info
             $extURL = null;
-            if (isset($tweet->entities->urls) && strpos($tweet->entities->urls[0]->expanded_url, 'twitter.com') === false) {
+            if (isset($tweet->entities->urls) && ! str_contains($tweet->entities->urls[0]->expanded_url, 'twitter.com')) {
                 $extURL = $tweet->entities->urls[0]->expanded_url;
                 $extDisplayURL = $tweet->entities->urls[0]->display_url;
                 $extTitle = $tweet->entities->urls[0]->title;
@@ -483,7 +483,7 @@ EOD
 
             // Generate Avatar HTML block
             $picture_html = '';
-            if (!$hideProfilePic && isset($this->item['avatar'])) {
+            if (! $hideProfilePic && isset($this->item['avatar'])) {
                 $picture_html = <<<EOD
 <a href="https://twitter.com/{$this->item['username']}">
 <img
@@ -499,7 +499,7 @@ EOD;
             $media_html = '';
             $quoted_media_html = '';
             $ext_media_html = '';
-            if (!$hideImages) {
+            if (! $hideImages) {
                 if (isset($tweet->attachments->media_keys)) {
                     $media_html = $this->createTweetMediaHTML($tweet, $includesMedia, $retweetedMedia);
                 }
@@ -513,7 +513,7 @@ EOD;
                         $extMediaURL = $extMediaScaled;
                     }
                     $ext_media_html = <<<EOD
-<a href="$extURL"><img referrerpolicy="no-referrer" src="$extMediaURL" /></a>
+<a href="{$extURL}"><img referrerpolicy="no-referrer" src="{$extMediaURL}" /></a>
 EOD;
                 }
             }
@@ -536,23 +536,23 @@ EOD;
                 $quote_html = <<<QUOTE
 <div style="display: table; border-style: solid; border-width: 1px; border-radius: 5px; padding: 5px;">
 									
-	<p><b>$quotedUser->name</b> @$quotedUser->username · 
-	<a href="$quotedTweetURI">$quotedTweet->created_at</a></p>
-	$cleanedQuotedTweet
-	$quoted_media_html
+	<p><b>{$quotedUser->name}</b> @{$quotedUser->username} · 
+	<a href="{$quotedTweetURI}">{$quotedTweet->created_at}</a></p>
+	{$cleanedQuotedTweet}
+	{$quoted_media_html}
 </div>
 QUOTE;
                 $this->item['content'] .= $quote_html;
             }
 
             // Add External Link HTML, if relevant
-            if (isset($extURL) && !$this->getInput('noexternallink')) {
+            if (isset($extURL) && ! $this->getInput('noexternallink')) {
                 $ext_html = <<<EXTERNAL
 <div style="display: table; border-style: solid; border-width: 1px; border-radius: 5px; padding: 5px;">
-    $ext_media_html<br>
-    <a href="$extURL">$extDisplayURL</a><br>
-    <b>$extTitle</b><br>
-    $extDesc
+    {$ext_media_html}<br>
+    <a href="{$extURL}">{$extDisplayURL}</a><br>
+    <b>{$extTitle}</b><br>
+    {$extDesc}
 </div>
 EXTERNAL;
                 $this->item['content'] .= $ext_html;
@@ -565,35 +565,39 @@ EXTERNAL;
         }
 
         // Sort all tweets in array by date
-        usort($this->items, ['TwitterV2Bridge', 'compareTweetDate']);
+        usort($this->items, [self::class, 'compareTweetDate']);
     }
 
-    private static function compareTweetDate($tweet1, $tweet2)
+    /**
+     * @param array<string, mixed> $tweet1
+     * @param array<string, mixed> $tweet2
+     */
+    private static function compareTweetDate(array $tweet1, array $tweet2): int
     {
-        return (strtotime($tweet1['timestamp']) < strtotime($tweet2['timestamp']) ? 1 : -1);
+        return strtotime($tweet1['timestamp']) < strtotime($tweet2['timestamp']) ? 1 : -1;
     }
 
     /**
      * Tries to make an API call to Twitter.
-     * @param $api string API entry point
-     * @param $params array additional URI parmaeters
+     * @param string $api API entry point
+     * @param string[] $authHeaders
+     * @param array<string, mixed> $params additional URI parameters
      * @return object json data
      */
-    private function makeApiCall($api, $authHeaders, $params)
+    private function makeApiCall(string $api, array $authHeaders, array $params): mixed
     {
         $uri = self::API_URI . $api . '?' . http_build_query($params);
         $result = getContents($uri, $authHeaders);
-        $data = json_decode($result);
-        return $data;
+        return json_decode($result);
     }
 
     /**
      * Change format of URLs in tweet text
-     * @param $tweetObject object current Tweet JSON
-     * @param $tweetText string current Tweet text
+     * @param object $tweetObject current Tweet JSON
+     * @param string $tweetText current Tweet text
      * @return string modified tweet text
      */
-    private function replaceTweetURLs($tweetObject, $tweetText)
+    private function replaceTweetURLs($tweetObject, string $tweetText): ?string
     {
         $foundUrls = false;
         // Rewrite URL links, based on URL list in tweet object
@@ -621,21 +625,18 @@ EXTERNAL;
         }
         // Fix back-to-back URLs by adding a <br>
         $reg_ex = '/\/a>\s*<a/';
-        $tweetText = preg_replace($reg_ex, '/a><br><a', $tweetText);
 
-        return $tweetText;
+        return preg_replace($reg_ex, '/a><br><a', $tweetText);
     }
 
     /**
      * Find User object for Retweeted/Quoted tweet
-     * @param $tweetObject object current Tweet JSON
-     * @param $retweetedUsers
-     * @param $includesUsers
+     * @param object $tweetObject current Tweet JSON
      * @return object found User
      */
     private function getTweetUser($tweetObject, $retweetedUsers, $includesUsers)
     {
-        $originalUser = new stdClass(); // make the linters stop complaining
+        $matchedUser = new stdClass();
         if (isset($retweetedUsers)) {
             foreach ($retweetedUsers as $retweetedUser) {
                 if ($retweetedUser->id === $tweetObject->author_id) {
@@ -644,7 +645,7 @@ EXTERNAL;
                 }
             }
         }
-        if (!isset($matchedUser->username) && isset($includesUsers)) {
+        if (! isset($matchedUser->username) && isset($includesUsers)) {
             foreach ($includesUsers as $includesUser) {
                 if ($includesUser->id === $tweetObject->author_id) {
                     $matchedUser = $includesUser;
@@ -658,12 +659,10 @@ EXTERNAL;
 
     /**
      * Generates HTML for embedded media
-     * @param $tweetObject object current Tweet JSON
-     * @param $includesMedia
-     * @param $retweetedMedia
+     * @param object $tweetObject current Tweet JSON
      * @return string modified tweet text
      */
-    private function createTweetMediaHTML($tweetObject, $includesMedia, $retweetedMedia)
+    private function createTweetMediaHTML(object $tweetObject, $includesMedia, $retweetedMedia): string
     {
         $media_html = '';
         // Match media_keys in tweet to media list from, put matches into new array
@@ -682,7 +681,7 @@ EXTERNAL;
             }
         }
         // If no matches found, check the retweet Media includes
-        if (empty($tweetMedia) && isset($retweetedMedia)) {
+        if ($tweetMedia === [] && isset($retweetedMedia)) {
             foreach ($retweetedMedia as $retweetedMedium) {
                 if (
                     in_array(

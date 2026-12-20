@@ -3,12 +3,17 @@
 class DevToBridge extends BridgeAbstract
 {
     const CONTEXT_BY_TAG = 'By tag';
+
     const CONTEXT_BY_USER = 'By user';
 
     const NAME = 'dev.to';
+
     const URI = 'https://dev.to';
+
     const DESCRIPTION = 'Returns feeds for tags';
+
     const MAINTAINER = 'logmanoriginal';
+
     const CACHE_TIMEOUT = 10800; // 15 min.
 
     const PARAMETERS = [
@@ -18,30 +23,30 @@ class DevToBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => true,
                 'title' => 'Insert your tag',
-                'exampleValue' => 'python'
+                'exampleValue' => 'python',
             ],
             'full' => [
                 'name' => 'Full article',
                 'type' => 'checkbox',
                 'required' => false,
-                'title' => 'Enable to receive the full article for each item'
-            ]
+                'title' => 'Enable to receive the full article for each item',
             ],
+        ],
         self::CONTEXT_BY_USER => [
             'user' => [
                 'name' => 'User',
                 'type' => 'text',
                 'required' => true,
                 'title' => 'Insert your username',
-                'exampleValue' => 'n3wt0n'
+                'exampleValue' => 'n3wt0n',
             ],
             'full' => [
                 'name' => 'Full article',
                 'type' => 'checkbox',
                 'required' => false,
-                'title' => 'Enable to receive the full article for each item'
-            ]
-        ]
+                'title' => 'Enable to receive the full article for each item',
+            ],
+        ],
     ];
 
     public function getURI()
@@ -62,13 +67,13 @@ class DevToBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://practicaldev-herokuapp-com.freetls.fastly.net/assets/
 apple-icon-5c6fa9f2bce280428589c6195b7f1924206a53b782b371cfe2d02da932c8c173.png';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOMCached($this->getURI());
 
@@ -112,7 +117,7 @@ EOD;
 
     public function getName()
     {
-        if (!is_null($this->getInput('tag'))) {
+        if ($this->getInput('tag') !== null) {
             return ucfirst($this->getInput('tag')) . ' - dev.to';
         }
 

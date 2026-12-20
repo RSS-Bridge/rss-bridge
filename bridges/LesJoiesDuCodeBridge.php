@@ -3,12 +3,15 @@
 class LesJoiesDuCodeBridge extends BridgeAbstract
 {
     const MAINTAINER = 'superbaillot.net';
+
     const NAME = 'Les Joies Du Code';
+
     const URI = 'https://lesjoiesducode.fr/';
+
     const CACHE_TIMEOUT = 7200; // 2h
     const DESCRIPTION = 'LesJoiesDuCode';
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
 

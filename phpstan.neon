@@ -1,0 +1,38 @@
+parameters:
+    level: 5
+
+    paths:
+        - actions
+        - bridges
+        - caches
+        - formats
+        - lib
+        - middlewares
+        - tests
+        - index.php
+
+    excludePaths:
+        analyse:
+            - lib/parsedown
+            - lib/php-urljoin
+            - lib/simplehtmldom
+
+    # reads tag attributes via __get()
+    universalObjectCratesClasses:
+        - simple_html_dom
+        - simple_html_dom_node
+
+    ignoreErrors:
+        # php-webdriver/webdriver is an optional dependency
+        - '#Facebook\\WebDriver#'
+        # temporarily disabled code
+        -
+            identifiers:
+                - deadCode.unreachable
+                - method.unused
+            paths:
+                - bridges/ReutersBridge.php
+                - bridges/VkBridge.php
+        -
+            identifier: property.onlyRead
+            path: bridges/LegifranceJOBridge.php

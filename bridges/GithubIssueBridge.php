@@ -5,10 +5,14 @@ declare(strict_types=1);
 class GithubIssueBridge extends BridgeAbstract
 {
     const MAINTAINER = 'dvikan';
+
     const NAME = 'Github Issue';
+
     const URI = 'https://github.com/';
+
     const CACHE_TIMEOUT = 3600 * 24; // 24h
     const DESCRIPTION = 'Returns the issues or comments of an issue of a github project';
+
     const CONFIGURATION = [
         'token' => [
             'required' => false,
@@ -20,35 +24,35 @@ class GithubIssueBridge extends BridgeAbstract
             'u' => [
                 'name' => 'User name',
                 'exampleValue' => 'RSS-Bridge',
-                'required' => true
+                'required' => true,
             ],
             'p' => [
                 'name' => 'Project name',
                 'exampleValue' => 'rss-bridge',
-                'required' => true
-            ]
+                'required' => true,
+            ],
         ],
         'Project Issues' => [
             'c' => [
                 'name' => 'Show Issues Comments',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'q' => [
                 'name' => 'NOT IN USE',
                 'required' => false,
-            ]
+            ],
         ],
         'Issue comments' => [
             'i' => [
                 'name' => 'Issue number',
                 'type' => 'number',
                 'exampleValue' => '2099',
-                'required' => true
-            ]
-        ]
+                'required' => true,
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $client = new GithubClient($this->cache, $this->logger, $this->getOption('token'));
 

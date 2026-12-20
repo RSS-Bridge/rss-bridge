@@ -1,18 +1,24 @@
 <?php
 
+declare(strict_types=1);
+
 class MydealsBridge extends PepperBridgeAbstract
 {
     const NAME = 'Mydealz';
+
     const URI = 'https://www.mydealz.de/';
+
     const DESCRIPTION = 'Zeigt die Deals von mydealz.de';
+
     const MAINTAINER = 'sysadminstory';
+
     const PARAMETERS = [
         'Suche nach Stichworten' => [
             'q' => [
                 'name' => 'Stichworten',
                 'type' => 'text',
                 'exampleValue' => 'lamp',
-                'required' => true
+                'required' => true,
             ],
             'hide_expired' => [
                 'name' => 'Abgelaufenes ausblenden',
@@ -27,13 +33,13 @@ class MydealsBridge extends PepperBridgeAbstract
                 'name' => 'Minimaler Preis',
                 'type' => 'text',
                 'title' => 'Minmaler Preis in Euros',
-                'required' => false
+                'required' => false,
             ],
             'priceTo' => [
                 'name' => 'Maximaler Preis',
                 'type' => 'text',
                 'title' => 'maximaler Preis in Euro',
-                'required' => false
+                'required' => false,
             ],
         ],
 
@@ -47,7 +53,7 @@ Beispiel: Wenn die URL der Gruppe, die im Browser angezeigt wird, :
 https://www.mydealz.de/gruppe/dsl?sortBy=temp
 Dann geben Sie ein:
 dsl',
-                ],
+            ],
             'subgroups' => [
                 'name' => 'Kategorie',
                 'type' => 'text',
@@ -57,7 +63,7 @@ Beispiel: Wenn die URL der Gruppe, die im Browser angezeigt wird, :
 https://www.mydealz.de/gruppe/telefon-internet?groups=153%2C154&sortBy=new&time_frame=0
 Dann geben Sie ein:
 153%2C154',
-                ],
+            ],
             'order' => [
                 'name' => 'sortieren nach',
                 'type' => 'list',
@@ -65,7 +71,7 @@ Dann geben Sie ein:
                 'values' => [
                     'Vom heißesten zum kältesten Deal' => '-hot',
                     'Vom jüngsten Deal zum ältesten' => '-new',
-                ]
+                ],
             ],
         ],
         'Überwachung Diskussion' => [
@@ -75,14 +81,14 @@ Dann geben Sie ein:
                 'required' => true,
                 'title' => 'URL-Diskussion zu überwachen: https://www.mydealz.de/diskussion/title-123',
                 'exampleValue' => 'https://www.mydealz.de/diskussion/anleitung-wie-schreibe-ich-einen-deal-1658317',
-                ],
+            ],
             'only_with_url' => [
                 'name' => 'Kommentare ohne URL ausschließen',
                 'type' => 'checkbox',
                 'title' => 'Kommentare, die keine URL enthalten, im Feed ausschließen',
                 'defaultValue' => false,
-                ]
-            ]
+            ],
+        ],
     ];
 
     public $lang = [

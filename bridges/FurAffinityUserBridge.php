@@ -3,9 +3,13 @@
 class FurAffinityUserBridge extends BridgeAbstract
 {
     const NAME = 'FurAffinity User Gallery';
+
     const URI = 'https://www.furaffinity.net';
+
     const MAINTAINER = 'CyberJacob';
+
     const DESCRIPTION = 'See https://rss-bridge.github.io/rss-bridge/Bridge_Specific/Furaffinityuser.html for explanation';
+
     const PARAMETERS = [
         [
             'searchUsername' => [
@@ -16,21 +20,23 @@ class FurAffinityUserBridge extends BridgeAbstract
                 'exampleValue' => 'armundy',
             ],
             'aCookie' => [
-                'name' => 'Login cookie \'a\'',
+                'name' => "Login cookie 'a'",
                 'type' => 'text',
-                'required' => true
+                'required' => true,
             ],
             'bCookie' => [
-                'name' => 'Login cookie \'b\'',
+                'name' => "Login cookie 'b'",
                 'type' => 'text',
-                'required' => true
-            ]
-        ]
+                'required' => true,
+            ],
+        ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
-        $opt = [CURLOPT_COOKIE => 'b=' . $this->getInput('bCookie') . '; a=' . $this->getInput('aCookie')];
+        $opt = [
+            CURLOPT_COOKIE => 'b=' . $this->getInput('bCookie') . '; a=' . $this->getInput('aCookie'),
+        ];
 
         $url = self::URI . '/gallery/' . $this->getInput('searchUsername');
 
@@ -50,12 +56,12 @@ class FurAffinityUserBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         return self::NAME . ' for ' . $this->getInput('searchUsername');
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return self::URI . '/user/' . $this->getInput('searchUsername');
     }

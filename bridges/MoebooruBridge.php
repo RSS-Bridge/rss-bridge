@@ -3,23 +3,26 @@
 class MoebooruBridge extends BridgeAbstract
 {
     const NAME = 'Moebooru';
+
     const URI = 'https://moe.dev.myconan.net/';
+
     const CACHE_TIMEOUT = 1800; // 30min
     const DESCRIPTION = 'Returns images from given page';
+
     const MAINTAINER = 'pmaziere';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'p' => [
             'name' => 'page',
             'defaultValue' => 1,
-            'type' => 'number'
+            'type' => 'number',
         ],
         't' => [
-            'name' => 'tags'
-        ]
+            'name' => 'tags',
+        ],
     ]];
 
-    protected function getFullURI()
+    protected function getFullURI(): string
     {
         return $this->getURI()
         . 'post?page='
@@ -28,7 +31,7 @@ class MoebooruBridge extends BridgeAbstract
         . urlencode($this->getInput('t'));
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getFullURI());
 

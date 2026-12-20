@@ -10,9 +10,13 @@
 class HaveIBeenPwnedBridge extends BridgeAbstract
 {
     const NAME = 'Have I Been Pwned (HIBP)';
+
     const URI = 'https://haveibeenpwned.com';
+
     const DESCRIPTION = 'Returns list of Pwned websites';
+
     const MAINTAINER = 'VerifiedJoseph';
+
     const PARAMETERS = [[
         'order' => [
             'name' => 'Order by',
@@ -28,15 +32,19 @@ class HaveIBeenPwnedBridge extends BridgeAbstract
             'type' => 'number',
             'required' => true,
             'defaultValue' => 20,
-        ]
+        ],
     ]];
+
     const API_URI = 'https://haveibeenpwned.com/api/v3';
 
     const CACHE_TIMEOUT = 3600;
 
-    private $breaches = [];
+    /**
+     * @var array<string, mixed>[]
+     */
+    private array $breaches = [];
 
-    public function collectData()
+    public function collectData(): void
     {
         $data = json_decode(getContents(self::API_URI . '/breaches'), true);
 
@@ -74,29 +82,31 @@ EOD;
 
     private const BREACH_TYPES = [
         'IsVerified' => [
-            false => 'Unverified breach, may be sourced from elsewhere'
+            false => 'Unverified breach, may be sourced from elsewhere',
         ],
         'IsFabricated' => [
-            true => 'Fabricated breach, likely not legitimate'
+            true => 'Fabricated breach, likely not legitimate',
         ],
         'IsSensitive' => [
-            true => 'Sensitive breach, not publicly searchable'
+            true => 'Sensitive breach, not publicly searchable',
         ],
         'IsRetired' => [
-            true => 'Retired breach, removed from system'
+            true => 'Retired breach, removed from system',
         ],
         'IsSpamList' => [
-            true => 'Spam list, used for spam marketing'
+            true => 'Spam list, used for spam marketing',
         ],
         'IsMalware' => [
-            true => 'Malware breach'
+            true => 'Malware breach',
         ],
     ];
 
     /**
      * Extract data breach type(s)
+     *
+     * @param array<string, mixed> $breach
      */
-    private function breachType($breach)
+    private function breachType(array $breach): string
     {
         $content = '';
 
@@ -112,7 +122,7 @@ EOD;
     /**
      * Order Breaches by date added or date breached
      */
-    private function orderBreaches()
+    private function orderBreaches(): void
     {
         $sortBy = $this->getInput('order');
         $sort = [];
@@ -127,7 +137,7 @@ EOD;
     /**
      * Create items from breaches array
      */
-    private function createItems()
+    private function createItems(): void
     {
         $limit = $this->getInput('item_limit');
 

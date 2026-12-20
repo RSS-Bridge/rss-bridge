@@ -1,21 +1,21 @@
 <?php
 
 /**
- *
  * The website i4wifi.cz is a wholesale distributor specializing in wireless, networking, and photovoltaic equipment, offering products from brands like MikroTik, Ubiquiti, and Hikvision. It provides a wide range of network solutions, technical support, and training services for businesses and professional installers in the Czech Republic and beyond.
  */
-
 class I4wifiBridge extends BridgeAbstract
 {
     const NAME = 'i4wifi';
+
     const URI = 'https://www.i4wifi.cz';
+
     const DESCRIPTION = 'Product news not only from the wireless, network and security technology sector from i4wifi.cz - Czech Republic';
+
     const MAINTAINER = 'pprenghyorg';
 
     // Only Articles are supported
     const PARAMETERS = [
-        'Product news' => [
-        ],
+        'Product news' => [],
     ];
 
     /**
@@ -25,18 +25,15 @@ class I4wifiBridge extends BridgeAbstract
      * resolves relative links within the content, and then delegates the data
      * extraction to the appropriate method (currently only `collectNews`).
      */
-
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOMCached($this->getURI(), 86400);
 
         defaultLinkTo($html, static::URI);
 
         // Router
-        switch ($this->queriedContext) {
-            case 'Product news':
-                $this->collectNews($html);
-                break;
+        if ($this->queriedContext == 'Product news') {
+            $this->collectNews($html);
         }
     }
 
@@ -50,10 +47,8 @@ class I4wifiBridge extends BridgeAbstract
         $uri = static::URI;
 
         // URI Router
-        switch ($this->queriedContext) {
-            case 'Product news':
-                $uri .= '/';
-                break;
+        if ($this->queriedContext == 'Product news') {
+            $uri .= '/';
         }
 
         return $uri;
@@ -64,16 +59,11 @@ class I4wifiBridge extends BridgeAbstract
      *
      * @return string The Name.
      */
-    public function getName()
+    public function getName(): string
     {
         $name = static::NAME;
 
         $name .= ($this->queriedContext) ? ' - ' . $this->queriedContext : '';
-
-        switch ($this->queriedContext) {
-            case 'Product news':
-                break;
-        }
 
         return $name;
     }
@@ -88,7 +78,7 @@ class I4wifiBridge extends BridgeAbstract
      * We don't know the timezone, so just assume +00:00 (or whatever
      * DateTime chooses)
      */
-    private function fixDate($date)
+    private function fixDate($date): string
     {
         $df = $this->parseDateTimeFromString($date);
 
@@ -101,7 +91,7 @@ class I4wifiBridge extends BridgeAbstract
      * @param object $article The article object.
      * @return array An array of image URLs.
      */
-    private function extractImages($article)
+    private function extractImages($article): array
     {
         // Notice: We can have zero or more images (though it should mostly be 1)
         $elements = $article->find('img');
@@ -115,15 +105,12 @@ class I4wifiBridge extends BridgeAbstract
         return $images;
     }
 
-    #region Articles
+    # region Articles
 
     /**
      * Collects uri, timestamp, title, content and images in the news articles from the HTML and transforms to rss.
-     *
-     * @param object $html The HTML object.
-     * @return void
      */
-    private function collectNews($html)
+    private function collectNews(\simple_html_dom $html): void
     {
         $articles = $html->find('.timeline-item.timeline-item-right')
             or throwServerException('No articles found! Layout might have changed!');
@@ -168,7 +155,7 @@ class I4wifiBridge extends BridgeAbstract
      * @param object $article The article object.
      * @return string The date of the news article.
      */
-    private function extractNewsDate($article)
+    private function extractNewsDate($article): string
     {
         // Check if date is set
         $element = $article->find('.timeline-item-info', 0)
@@ -266,8 +253,8 @@ class I4wifiBridge extends BridgeAbstract
             // e.g. 'j. F Y' (10. abren 2025) - requires Czech locale
         ];
 
-            // Set locale for parsing month/day names (if using F, M, l, D)
-            // E.g. setlocale(LC_TIME, 'cs_CZ.UTF-8'); or 'en_US.UTF-8');
+        // Set locale for parsing month/day names (if using F, M, l, D)
+        // E.g. setlocale(LC_TIME, 'cs_CZ.UTF-8'); or 'en_US.UTF-8');
 
         foreach ($possibleFormats as $format) {
             // We will try to create a DateTime object from the given format
@@ -278,7 +265,7 @@ class I4wifiBridge extends BridgeAbstract
             // This is important to ensure that the format matches the ENTIRE string.
             if ($dateTime !== false) {
                 $errors = DateTime::getLastErrors();
-                if (!($errors)) {
+                if (! ($errors)) {
                     // Success! We found a valid format for the entire string.
                     return $dateTime;
                 }
@@ -289,5 +276,5 @@ class I4wifiBridge extends BridgeAbstract
         return null;
     }
 
-    #endregion
+    # endregion
 }

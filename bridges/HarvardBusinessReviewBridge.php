@@ -3,9 +3,13 @@
 class HarvardBusinessReviewBridge extends BridgeAbstract
 {
     const NAME = 'Harvard Business Review - The Latest';
+
     const MAINTAINER = 'yourname';
+
     const URI = 'https://hbr.org';
+
     const DESCRIPTION = 'Returns the latest articles from Harvard Business Review';
+
     const CACHE_TIMEOUT = 3600; // 60min
 
     const PARAMETERS = [[
@@ -14,11 +18,11 @@ class HarvardBusinessReviewBridge extends BridgeAbstract
             'type' => 'number',
             'required' => true,
             'title' => 'Maximum number of items to return',
-            'defaultValue' => 6, //More requires clicking button "Load more"
+            'defaultValue' => 6, // More requires clicking button "Load more"
         ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = self::URI . '/the-latest';
         $html = getSimpleHTMLDOM($url);
@@ -31,7 +35,7 @@ class HarvardBusinessReviewBridge extends BridgeAbstract
 
             try {
                 // Skip entries containing the text 'stream-ad-container'
-                if ($data->innertext !== null && strpos($data->innertext, 'stream-ad-container') !== false) {
+                if ($data->innertext !== null && str_contains($data->innertext, 'stream-ad-container')) {
                     continue;
                 }
 
@@ -79,7 +83,7 @@ class HarvardBusinessReviewBridge extends BridgeAbstract
                 if (count($this->items) >= $this->getInput('postcount')) {
                     break;
                 }
-            } catch (Exception $e) {
+            } catch (Exception) {
                 // Log the error if necessary
                 continue; // Skip to the next iteration on error
             }

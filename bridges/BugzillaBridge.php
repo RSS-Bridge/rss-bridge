@@ -3,16 +3,20 @@
 class BugzillaBridge extends BridgeAbstract
 {
     const NAME = 'Bugzilla';
+
     const URI = 'https://www.bugzilla.org/';
+
     const DESCRIPTION = 'Bridge for any Bugzilla instance';
+
     const MAINTAINER = 'Yaman Qalieh';
+
     const PARAMETERS = [
         'global' => [
             'instance' => [
                 'name' => 'Instance URL',
                 'required' => true,
-                'exampleValue' => 'https://bugzilla.mozilla.org'
-            ]
+                'exampleValue' => 'https://bugzilla.mozilla.org',
+            ],
         ],
         'Bug comments' => [
             'id' => [
@@ -20,38 +24,41 @@ class BugzillaBridge extends BridgeAbstract
                 'type' => 'number',
                 'required' => true,
                 'title' => 'Insert bug tracking ID',
-                'exampleValue' => 121241
+                'exampleValue' => 121241,
             ],
             'limit' => [
                 'name' => 'Number of comments to return',
                 'type' => 'number',
                 'required' => false,
                 'title' => 'Specify number of comments to return',
-                'defaultValue' => -1
+                'defaultValue' => -1,
             ],
             'skiptags' => [
                 'name' => 'Skip offtopic comments',
                 'type' => 'checkbox',
-                'title' => 'Excludes comments tagged as advocacy, metoo, or offtopic from the feed'
-            ]
-        ]
+                'title' => 'Excludes comments tagged as advocacy, metoo, or offtopic from the feed',
+            ],
+        ],
     ];
 
     const SKIPPED_ACTIVITY = [
         'cc' => true,
-        'comment_tag' => true
+        'comment_tag' => true,
     ];
 
     const SKIPPED_TAGS = ['advocacy', 'metoo', 'offtopic'];
 
-    private $instance;
+    private ?string $instance = null;
+
     private $bugid;
-    private $buguri;
-    private $title;
+
+    private ?string $buguri = null;
+
+    private ?string $title = null;
 
     public function getName()
     {
-        if (!is_null($this->title)) {
+        if ($this->title !== null) {
             return $this->title;
         }
         return parent::getName();
@@ -62,7 +69,7 @@ class BugzillaBridge extends BridgeAbstract
         return $this->buguri ?? parent::getURI();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->instance = rtrim($this->getInput('instance'), '/');
         $this->bugid = $this->getInput('id');
@@ -73,16 +80,14 @@ class BugzillaBridge extends BridgeAbstract
         $this->collectComments($url . '/comment');
         $this->collectUpdates($url . '/history');
 
-        usort($this->items, function ($a, $b) {
-            return $b['timestamp'] <=> $a['timestamp'];
-        });
+        usort($this->items, fn (array $a, array $b): int => $b['timestamp'] <=> $a['timestamp']);
 
         if ($this->getInput('limit') > 0) {
             $this->items = array_slice($this->items, 0, $this->getInput('limit'));
         }
     }
 
-    protected function getTitle($url)
+    protected function getTitle($url): void
     {
         // Only request the summary for a faster request
         $json = self::getJSON($url . '?include_fields=summary');
@@ -92,20 +97,19 @@ class BugzillaBridge extends BridgeAbstract
                      substr($this->instance, 8);
     }
 
-    protected function collectComments($url)
+    protected function collectComments($url): void
     {
         $json = self::getJSON($url);
 
         // Array of comments is here
-        if (!isset($json['bugs'][$this->bugid]['comments'])) {
+        if (! isset($json['bugs'][$this->bugid]['comments'])) {
             throwClientException('Cannot find REST endpoint');
         }
 
         foreach ($json['bugs'][$this->bugid]['comments'] as $comment) {
             $item = [];
             if (
-                $this->getInput('skiptags') and
-                array_intersect(self::SKIPPED_TAGS, $comment['tags'])
+                $this->getInput('skiptags') && array_intersect(self::SKIPPED_TAGS, $comment['tags'])
             ) {
                 continue;
             }
@@ -115,22 +119,22 @@ class BugzillaBridge extends BridgeAbstract
             $item['timestamp'] = $comment['creation_time'];
             $item['author'] = $this->getUser($comment['creator']);
             $item['content'] = $comment['text'];
-            if (isset($comment['is_markdown']) and $comment['is_markdown']) {
+            if (isset($comment['is_markdown']) && $comment['is_markdown']) {
                 $item['content'] = markdownToHtml($item['content']);
             }
-            if (!is_null($comment['attachment_id'])) {
+            if ($comment['attachment_id'] !== null) {
                 $item['enclosures'] = [$this->instance . '/attachment.cgi?id=' . $comment['attachment_id']];
             }
             $this->items[] = $item;
         }
     }
 
-    protected function collectUpdates($url)
+    protected function collectUpdates($url): void
     {
         $json = self::getJSON($url);
 
         // Array of changesets which contain an array of changes
-        if (!isset($json['bugs']['0']['history'])) {
+        if (! isset($json['bugs']['0']['history'])) {
             throwClientException('Cannot find REST endpoint');
         }
 
@@ -171,10 +175,10 @@ class BugzillaBridge extends BridgeAbstract
         $url = $this->instance . '/rest/user/' . $user . '?include_fields=real_name';
         try {
             $json = self::getJSON($url);
-            if (isset($json['error']) and $json['error']) {
+            if (isset($json['error']) && $json['error']) {
                 throw new Exception();
             }
-        } catch (Exception $e) {
+        } catch (Exception) {
             $this->saveCacheValue($this->instance . 'userEndpointClosed', true);
             return $user;
         }
@@ -188,7 +192,10 @@ class BugzillaBridge extends BridgeAbstract
         return $username;
     }
 
-    protected static function getJSON($url)
+    /**
+     * @return array<string, mixed>
+     */
+    protected static function getJSON($url): mixed
     {
         $headers = [
             'Accept: application/json',

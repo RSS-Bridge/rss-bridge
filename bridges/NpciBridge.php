@@ -3,9 +3,13 @@
 class NpciBridge extends BridgeAbstract
 {
     const MAINTAINER = 'captn3m0';
+
     const NAME = 'NCPI Circulars';
+
     const URI = 'https://npci.org.in';
+
     const CACHE_TIMEOUT = 3600;
+
     const DESCRIPTION = 'Returns circulars from National Payments Corporation of India)';
 
     const URL_SUFFIX = [
@@ -40,12 +44,12 @@ class NpciBridge extends BridgeAbstract
                 'AePS' => 'aeps',
                 'BHIM Aadhaar' => 'bhim-aadhaar',
                 'e-RUPI' => 'e-rupi',
-                'Bharat BillPay' => 'bharat-billpay'
-            ]
-        ]
+                'Bharat BillPay' => 'bharat-billpay',
+            ],
+        ],
     ]];
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('product')) {
             return 'NPCI Circulars: ' . $this->getKey('product');
@@ -53,17 +57,17 @@ class NpciBridge extends BridgeAbstract
         return 'NPCI Circulars';
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $product = $this->getInput('product');
         return $product ? sprintf('%s/what-we-do/%s/%s', self::URI, $product, self::URL_SUFFIX[$product]) : self::URI;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOMCached($this->getURI());
         $year = date('Y');
-        $elements = $html->find("div[id=year$year] .pdf-item");
+        $elements = $html->find("div[id=year{$year}] .pdf-item");
 
         foreach ($elements as $element) {
             $title = $element->find('p', 0)->innertext;
@@ -71,6 +75,7 @@ class NpciBridge extends BridgeAbstract
             $link = $element->find('a', 0);
 
             $uri = null;
+            $pdfLink = null;
 
             if ($link) {
                 $pdfLink = $link->getAttribute('href');
@@ -81,10 +86,10 @@ class NpciBridge extends BridgeAbstract
                 'uri' => $uri,
                 'title' => $title,
                 'content' => $title,
-                'uid' => sha1($pdfLink),
+                'uid' => sha1($pdfLink ?? $title),
                 'enclosures' => [
-                    $uri
-                ]
+                    $uri,
+                ],
             ];
 
             $this->items[] = $item;

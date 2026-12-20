@@ -3,9 +3,13 @@
 class TCBScansBridge extends BridgeAbstract
 {
     const NAME = 'TCB Scans';
+
     const URI = 'https://tcbscans.me/';
+
     const DESCRIPTION = 'Returns the latest chapter from a TCB Scans project';
+
     const MAINTAINER = 'osvfj';
+
     const PARAMETERS = [[
         'manga' => [
             'name' => 'Manga',
@@ -36,17 +40,18 @@ class TCBScansBridge extends BridgeAbstract
             'name' => 'Load images in the item',
             'type' => 'checkbox',
             'title' => 'Activate to always load the full chapter',
-            'defaultValue' => 'checked'
+            'defaultValue' => 'checked',
         ],
         'hide_title' => [
             'name' => 'Hide title of the chapter',
             'type' => 'checkbox',
-            'title' => 'Activate to hide the title of the chapter and just show the number'
-        ]
+            'title' => 'Activate to hide the title of the chapter and just show the number',
+        ],
     ]];
+
     const CACHE_TIMEOUT = 60 * 15;
 
-    public function collectData()
+    public function collectData(): void
     {
         $manga = $this->getInput('manga');
         $html = getSimpleHTMLDOMCached($this->getURI() . $manga);
@@ -60,19 +65,17 @@ class TCBScansBridge extends BridgeAbstract
         $item['uri'] = $chapter->href;
         $item['uid'] = $chapter->href;
 
-
         if ($full_chapter) {
             $item['content'] = $this->getFullChapter($item['uri']);
         } else {
             $item['content'] = <<<EOD
                 <a href="{$item['uri']}" rel="nofollow noreferrer">Read chapter</a>
             EOD;
-            ;
         }
         $this->items[] = $item;
     }
 
-    private function getFullChapter($uri)
+    private function getFullChapter($uri): string
     {
         $html = getSimpleHTMLDOMCached($uri);
         $pictures = $html->find('picture.fixed-ratio');
@@ -86,16 +89,16 @@ class TCBScansBridge extends BridgeAbstract
         return $img_html;
     }
 
-    public function getName()
+    public function getName(): string
     {
-        if (!is_null($this->getKey('manga'))) {
+        if ($this->getKey('manga') !== null) {
             return $this->getKey('manga') . ' | ' . self::NAME;
         }
 
         return self::NAME;
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return $this->getURI() . '/files/favicon-32x32.png';
     }

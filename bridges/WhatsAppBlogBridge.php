@@ -5,9 +5,13 @@ declare(strict_types=1);
 class WhatsAppBlogBridge extends BridgeAbstract
 {
     const NAME = 'WhatsApp Blog';
+
     const URI = 'https://blog.whatsapp.com/';
+
     const DESCRIPTION = 'WhatsApp Blog';
+
     const MAINTAINER = 'latz';
+
     const PARAMETERS = [[
         'language' => [
             'name' => 'Language',
@@ -17,9 +21,10 @@ class WhatsAppBlogBridge extends BridgeAbstract
             'defaultValue' => 'en',
         ],
     ]];
+
     const CACHE_TIMEOUT = 3600; // 1h
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOMCached('https://blog.whatsapp.com/?lang=' . $this->getInput('language'));
 
@@ -57,7 +62,7 @@ class WhatsAppBlogBridge extends BridgeAbstract
                             $item['uri'] = $uri->href;
                         }
 
-                        $item['content'] = implode('', array_map(fn($e) => $e->outertext, $content->find('._aofe, picture')));
+                        $item['content'] = implode('', array_map(fn ($e) => $e->outertext, $content->find('._aofe, picture')));
 
                         $this->items[] = $item;
                     }

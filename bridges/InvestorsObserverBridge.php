@@ -4,14 +4,18 @@ declare(strict_types=1);
 
 class InvestorsObserverBridge extends BridgeAbstract
 {
-    const NAME          = 'InvestorsObserver';
-    const URI           = 'https://investorsobserver.com';
-    const DESCRIPTION   = 'Fetches the latest stock news';
-    const MAINTAINER    = 'tillcash';
-    const CACHE_TIMEOUT = 3600; // 1 hour
-    const MAX_ARTICLES  = 5;
+    const NAME = 'InvestorsObserver';
 
-    public function collectData()
+    const URI = 'https://investorsobserver.com';
+
+    const DESCRIPTION = 'Fetches the latest stock news';
+
+    const MAINTAINER = 'tillcash';
+
+    const CACHE_TIMEOUT = 3600; // 1 hour
+    const MAX_ARTICLES = 5;
+
+    public function collectData(): void
     {
         $urls = get_sitemap(self::URI . '/news-sitemap.xml');
 
@@ -19,10 +23,10 @@ class InvestorsObserverBridge extends BridgeAbstract
             $title = null;
             $pubDate = null;
 
-            $url     = trim((string) $entry['loc']);
+            $url = trim((string) $entry['loc']);
             $lastmod = trim((string) $entry['lastmod']);
 
-            if (!$url) {
+            if (! $url) {
                 continue;
             }
 
@@ -35,7 +39,7 @@ class InvestorsObserverBridge extends BridgeAbstract
                 }
             }
 
-            if (!$title) {
+            if (! $title) {
                 continue;
             }
 
@@ -59,17 +63,13 @@ class InvestorsObserverBridge extends BridgeAbstract
     {
         $html = getSimpleHTMLDOMCached($url);
 
-        if (!$html) {
-            return 'Unable to fetch article content';
-        }
-
         $article = $html->find('article', 0);
 
-        if (!$article) {
+        if (! $article) {
             return 'Unable to parse article content';
         }
 
-         // Remove unnecessary elements
+        // Remove unnecessary elements
         $removeSelectors = [
             'script',
             'style',

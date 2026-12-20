@@ -2,16 +2,18 @@
 
 class QwantzBridge extends FeedExpander
 {
-    const NAME           = 'Dinosaur Comics';
-    const URI            = 'https://qwantz.com/';
-    const DESCRIPTION    = 'Latest comic.';
+    const NAME = 'Dinosaur Comics';
 
-    public function collectData()
+    const URI = 'https://qwantz.com/';
+
+    const DESCRIPTION = 'Latest comic.';
+
+    public function collectData(): void
     {
         $this->collectExpandableDatas(self::URI . 'rssfeed.php');
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $item['author'] = 'Ryan North';
 
@@ -22,14 +24,14 @@ class QwantzBridge extends FeedExpander
         $comicURL = $content->find('img')[0]->{'src'};
         $subject = $content->find('a')[1]->{'href'};
         $subject = urldecode(substr($subject, strpos($subject, 'subject') + 8));
-        $p = (string)$content->find('P')[0];
+        $p = (string) $content->find('P')[0];
 
         $item['content'] = "{$subject}<figure><img src=\"{$comicURL}\"><figcaption><p>{$title}</p></figcaption></figure>{$p}";
 
         return $item;
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return self::URI . 'favicon.ico';
     }

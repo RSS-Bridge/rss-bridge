@@ -3,13 +3,16 @@
 class Shimmie2Bridge extends DanbooruBridge
 {
     const NAME = 'Shimmie v2';
+
     const URI = 'https://shimmie.shishnet.org/';
+
     const DESCRIPTION = 'Returns images from given page';
 
     const PATHTODATA = '.shm-thumb-link';
+
     const IDATTRIBUTE = 'data-post-id';
 
-    protected function getFullURI()
+    protected function getFullURI(): string
     {
         return $this->getURI()
         . 'post/list/'
@@ -18,11 +21,11 @@ class Shimmie2Bridge extends DanbooruBridge
         . $this->getInput('p');
     }
 
-    protected function getItemFromElement($element)
+    protected function getItemFromElement($element): array
     {
         $item = [];
         $item['uri'] = $this->getURI() . $element->href;
-        $item['id'] = (int)preg_replace('/[^0-9]/', '', $element->getAttribute(static::IDATTRIBUTE));
+        $item['id'] = (int) preg_replace('/[^0-9]/', '', $element->getAttribute(static::IDATTRIBUTE));
         $item['timestamp'] = time();
         $thumbnailUri = $this->getURI() . $element->find('img', 0)->src;
         $item['categories'] = explode(' ', $element->getAttribute('data-tags'));

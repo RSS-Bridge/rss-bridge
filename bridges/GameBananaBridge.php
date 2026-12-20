@@ -3,9 +3,13 @@
 class GameBananaBridge extends BridgeAbstract
 {
     const NAME = 'GameBanana';
+
     const MAINTAINER = 'phantop';
+
     const URI = 'https://gamebanana.com/';
+
     const DESCRIPTION = 'Returns mods from GameBanana.';
+
     const PARAMETERS = [
         'Game' => [
             'gid' => [
@@ -18,19 +22,19 @@ class GameBananaBridge extends BridgeAbstract
                 'name' => 'Get updates',
                 'type' => 'checkbox',
                 'required' => false,
-                'title' => 'Enable game updates in feed'
+                'title' => 'Enable game updates in feed',
             ],
-        ]
+        ],
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://images.gamebanana.com/static/img/favicon/favicon.ico';
     }
 
     private $title;
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = 'https://api.gamebanana.com/Core/List/New?itemtype=Mod&page=1&gameid=' . $this->getInput('gid');
         if ($this->getInput('updates')) {
@@ -72,7 +76,7 @@ class GameBananaBridge extends BridgeAbstract
 
             $item['enclosures'] = [];
             foreach ($element[4] as $file) { // Place mod downloads in enclosures
-                array_push($item['enclosures'], 'https://files.gamebanana.com/mods/' . $file['_sFile']);
+                $item['enclosures'][] = 'https://files.gamebanana.com/mods/' . $file['_sFile'];
             }
 
             // Get screenshots from element[3]
@@ -107,15 +111,14 @@ class GameBananaBridge extends BridgeAbstract
     public function getName()
     {
         $name = parent::getName();
-        if (isset($this->title)) {
-            $name .= " - $this->title";
+        if ($this->title !== null) {
+            $name .= " - {$this->title}";
         }
         return $name;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
-        $uri = parent::getURI() . 'games/' . $this->getInput('gid');
-        return $uri;
+        return parent::getURI() . 'games/' . $this->getInput('gid');
     }
 }

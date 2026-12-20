@@ -12,12 +12,9 @@
  */
 class ConnectivityAction implements ActionInterface
 {
-    private BridgeFactory $bridgeFactory;
-
     public function __construct(
-        BridgeFactory $bridgeFactory
+        private readonly BridgeFactory $bridgeFactory
     ) {
-        $this->bridgeFactory = $bridgeFactory;
     }
 
     public function __invoke(Request $request): Response
@@ -27,19 +24,19 @@ class ConnectivityAction implements ActionInterface
         }
 
         $bridgeName = $request->get('bridge');
-        if (!$bridgeName) {
+        if (! $bridgeName) {
             return new Response(render_template('connectivity.html.php'));
         }
         $bridgeClassName = $this->bridgeFactory->createBridgeClassName($bridgeName);
-        if (!$bridgeClassName) {
+        if (! $bridgeClassName) {
             return new Response('Bridge not found', 404);
         }
         return $this->reportBridgeConnectivity($bridgeClassName);
     }
 
-    private function reportBridgeConnectivity($bridgeClassName)
+    private function reportBridgeConnectivity(string $bridgeClassName): Response
     {
-        if (!$this->bridgeFactory->isEnabled($bridgeClassName)) {
+        if (! $this->bridgeFactory->isEnabled($bridgeClassName)) {
             throw new \Exception('Bridge is not whitelisted!');
         }
 
@@ -56,12 +53,14 @@ class ConnectivityAction implements ActionInterface
         try {
             $response = getContents($bridge::URI, [], $curl_opts, true);
             $result['http_code'] = $response->getCode();
-            if (in_array($result['http_code'], [200])) {
+            if ($result['http_code'] == 200) {
                 $result['successful'] = true;
             }
-        } catch (\Exception $e) {
+        } catch (\Exception) {
         }
 
-        return new Response(Json::encode($result), 200, ['content-type' => 'text/json']);
+        return new Response(Json::encode($result), 200, [
+            'content-type' => 'text/json',
+        ]);
     }
 }

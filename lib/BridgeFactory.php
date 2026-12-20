@@ -2,10 +2,20 @@
 
 final class BridgeFactory
 {
-    private CacheInterface $cache;
-    private Logger $logger;
+    private readonly CacheInterface $cache;
+
+    private readonly Logger $logger;
+
+    /**
+     * @var string[]
+     */
     private array $bridgeClassNames = [];
+
+    /**
+     * @var string[]
+     */
     private array $enabledBridges = [];
+
     private array $missingEnabledBridges = [];
 
     public function __construct(
@@ -54,26 +64,29 @@ final class BridgeFactory
     public function createBridgeClassName(string $bridgeName): ?string
     {
         $name = self::normalizeBridgeName($bridgeName);
-        $namesLoweredCase = array_map('strtolower', $this->bridgeClassNames);
+        $namesLoweredCase = array_map(strtolower(...), $this->bridgeClassNames);
         $nameLoweredCase = strtolower($name);
         if (! in_array($nameLoweredCase, $namesLoweredCase)) {
             return null;
         }
-        $index = array_search($nameLoweredCase, $namesLoweredCase);
+        $index = array_search($nameLoweredCase, $namesLoweredCase, true);
         return $this->bridgeClassNames[$index];
     }
 
-    public static function normalizeBridgeName(string $name)
+    public static function normalizeBridgeName(string $name): string
     {
         if (preg_match('/(.+)(?:\.php)/', $name, $matches)) {
             $name = $matches[1];
         }
-        if (!preg_match('/(Bridge)$/i', $name)) {
+        if (! preg_match('/(Bridge)$/i', $name)) {
             $name = sprintf('%sBridge', $name);
         }
         return $name;
     }
 
+    /**
+     * @return string[]
+     */
     public function getBridgeClassNames(): array
     {
         return $this->bridgeClassNames;

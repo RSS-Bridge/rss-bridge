@@ -3,14 +3,17 @@
 class DauphineLibereBridge extends FeedExpander
 {
     const MAINTAINER = 'qwertygc';
+
     const NAME = 'Dauphine';
+
     const URI = 'https://www.ledauphine.com/';
+
     const CACHE_TIMEOUT = 7200; // 2h
     const DESCRIPTION = 'Returns the newest articles.';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'u' => [
-            'name' => 'Catégorie de l\'article',
+            'name' => "Catégorie de l'article",
             'type' => 'list',
             'values' => [
                 'À la une' => '',
@@ -27,12 +30,12 @@ class DauphineLibereBridge extends FeedExpander
                 'Isère Sud' => 'isere-sud',
                 'Savoie' => 'savoie',
                 'Haute-Savoie' => 'haute-savoie',
-                'Vaucluse' => 'vaucluse'
-            ]
-        ]
+                'Vaucluse' => 'vaucluse',
+            ],
+        ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = self::URI . 'rss';
 
@@ -43,7 +46,7 @@ class DauphineLibereBridge extends FeedExpander
         $this->collectExpandableDatas($url, 10);
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         $item['content'] = $this->extractContent($item['uri']);
         return $item;

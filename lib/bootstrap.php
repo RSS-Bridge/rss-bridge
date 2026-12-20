@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 if (is_file(__DIR__ . '/../vendor/autoload.php')) {
     require __DIR__ . '/../vendor/autoload.php';
 }
@@ -11,7 +13,6 @@ const PATH_CACHE = __DIR__ . '/../cache/';
 $files = [
     __DIR__ . '/../lib/html.php',
     __DIR__ . '/../lib/contents.php',
-    __DIR__ . '/../lib/php8backports.php',
     __DIR__ . '/../lib/utils.php',
     __DIR__ . '/../lib/http.php',
     __DIR__ . '/../lib/logger.php',
@@ -27,7 +28,7 @@ foreach ($files as $file) {
     require_once $file;
 }
 
-spl_autoload_register(function ($className) {
+spl_autoload_register(function ($className): void {
     $folders = [
         __DIR__ . '/../actions/',
         __DIR__ . '/../bridges/',

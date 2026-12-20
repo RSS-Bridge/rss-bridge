@@ -3,9 +3,13 @@
 class ShanaprojectBridge extends BridgeAbstract
 {
     const MAINTAINER = 'logmanoriginal';
+
     const NAME = 'Shanaproject';
+
     const URI = 'https://www.shanaproject.com';
+
     const DESCRIPTION = 'Returns a list of anime from the current Season Anime List';
+
     const PARAMETERS = [
         [
             'min_episodes' => [
@@ -36,7 +40,7 @@ class ShanaprojectBridge extends BridgeAbstract
         return $this->uri ?? parent::getURI();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = $this->loadSeasonAnimeList();
 
@@ -66,7 +70,7 @@ class ShanaprojectBridge extends BridgeAbstract
             // Skip if https://static.shanaproject.com/no-art.jpg
             if (
                 $this->getInput('require_banner')
-                && strpos($this->extractAnimeBackgroundImage($anime), 'no-art') !== false
+                && str_contains($this->extractAnimeBackgroundImage($anime), 'no-art')
             ) {
                 continue;
             }
@@ -89,19 +93,17 @@ class ShanaprojectBridge extends BridgeAbstract
         $html = defaultLinkTo($html, self::URI . '/seasons');
 
         $season = $html->find('div.follows_menu > a', 1)
-            or throwServerException('Could not find \'Season Anime List\'!');
+            or throwServerException("Could not find 'Season Anime List'!");
 
         $html = getSimpleHTMLDOM($season->href);
 
         $this->uri = $season->href;
 
-        $html = defaultLinkTo($html, $season->href);
-
-        return $html;
+        return defaultLinkTo($html, $season->href);
     }
 
     // Extracts the anime title
-    private function extractAnimeTitle($anime)
+    private function extractAnimeTitle($anime): string
     {
         $title = $anime->find('a', 0)
             or throwServerException('Could not find anime title!');
@@ -117,11 +119,11 @@ class ShanaprojectBridge extends BridgeAbstract
     }
 
     // Extracts the anime release date (timestamp)
-    private function extractAnimeTimestamp($anime)
+    private function extractAnimeTimestamp($anime): int|false|null
     {
         $timestamp = $anime->find('span.header_info_block', 1);
 
-        if (!$timestamp) {
+        if (! $timestamp) {
             return null;
         }
 
@@ -129,11 +131,11 @@ class ShanaprojectBridge extends BridgeAbstract
     }
 
     // Extracts the anime studio name (author)
-    private function extractAnimeAuthor($anime)
+    private function extractAnimeAuthor($anime): ?string
     {
         $author = $anime->find('span.header_info_block', 2);
 
-        if (!$author) {
+        if (! $author) {
             return null; // Sometimes the studio is unknown, so leave empty
         }
 
@@ -141,19 +143,18 @@ class ShanaprojectBridge extends BridgeAbstract
     }
 
     // Extracts the episode information (x of y released)
-    private function extractAnimeEpisodeInformation($anime)
+    private function extractAnimeEpisodeInformation($anime): ?string
     {
         $episode = $anime->find('div.header_info_episode', 0)
             or throwServerException('Could not find anime episode information!');
 
         $retVal = preg_replace('/\r|\n/', ' ', $episode->plaintext);
-        $retVal = preg_replace('/\s+/', ' ', $retVal);
 
-        return $retVal;
+        return preg_replace('/\s+/', ' ', $retVal);
     }
 
     // Extracts the background image
-    private function extractAnimeBackgroundImage($anime)
+    private function extractAnimeBackgroundImage($anime): string
     {
         // Getting the picture is a little bit tricky as it is part of the style.
         // Luckily the style is part of the parent div :)
@@ -166,7 +167,7 @@ class ShanaprojectBridge extends BridgeAbstract
     }
 
     // Builds an URI to search for a specific anime (subber is left empty)
-    private function buildAnimeSearchUri($anime)
+    private function buildAnimeSearchUri($anime): string
     {
         return self::URI
         . '/search/?title='
@@ -175,7 +176,7 @@ class ShanaprojectBridge extends BridgeAbstract
     }
 
     // Builds the content string for a given anime
-    private function buildAnimeContent($anime)
+    private function buildAnimeContent($anime): string
     {
         // We'll use a template string to place our contents
         return '<a href="'

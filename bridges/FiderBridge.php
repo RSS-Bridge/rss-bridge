@@ -3,9 +3,13 @@
 class FiderBridge extends BridgeAbstract
 {
     const NAME = 'Fider';
+
     const URI = 'https://fider.io/';
+
     const DESCRIPTION = 'Bridge for any Fider instance';
+
     const MAINTAINER = 'Oliver Nutter';
+
     const PARAMETERS = [
         'global' => [
             'instance' => [
@@ -29,9 +33,11 @@ class FiderBridge extends BridgeAbstract
         ],
     ];
 
-    private $instance;
-    private $posturi;
-    private $title;
+    private ?string $instance = null;
+
+    private ?string $posturi = null;
+
+    private ?string $title = null;
 
     public function getName()
     {
@@ -43,15 +49,15 @@ class FiderBridge extends BridgeAbstract
         return $this->posturi ?? parent::getURI();
     }
 
-    protected function setTitle($title)
+    protected function setTitle($title): void
     {
         $html = getSimpleHTMLDOMCached($this->instance);
         $name = $html->find('title', 0)->innertext;
 
-        $this->title = "$title - $name";
+        $this->title = "{$title} - {$name}";
     }
 
-    protected function getItem($post, $response = false, $first = false)
+    protected function getItem($post, $response = false, $first = false): array
     {
         $item = [];
         $item['uri'] = $this->getURI();
@@ -62,7 +68,7 @@ class FiderBridge extends BridgeAbstract
         if ($response) {
             $item['uid'] = 'response';
             $item['content'] = $post->text;
-            $item['title'] = "{$item['author']} marked as $post->status {$datetime->format('M d, Y')}";
+            $item['title'] = "{$item['author']} marked as {$post->status} {$datetime->format('M d, Y')}";
         } elseif ($first) {
             $item['uid'] = 'post';
             $item['content'] = $post->description;
@@ -76,7 +82,9 @@ class FiderBridge extends BridgeAbstract
         $item['uid'] .= $item['author'] . $item['timestamp'];
 
         // parse markdown with implicit line breaks
-        $item['content'] = markdownToHtml($item['content'], ['breaksEnabled' => true]);
+        $item['content'] = markdownToHtml($item['content'], [
+            'breaksEnabled' => true,
+        ]);
 
         if (property_exists($post, 'editedAt')) {
             $item['title'] .= ' (edited)';
@@ -89,15 +97,15 @@ class FiderBridge extends BridgeAbstract
         return $item;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         // collect first post
         $this->instance = rtrim($this->getInput('instance'), '/');
 
         $num = $this->getInput('num');
-        $this->posturi = "$this->instance/posts/$num";
+        $this->posturi = "{$this->instance}/posts/{$num}";
 
-        $post_api_uri = "$this->instance/api/v1/posts/$num";
+        $post_api_uri = "{$this->instance}/api/v1/posts/{$num}";
         $post = json_decode(getContents($post_api_uri));
 
         $this->setTitle($post->title);
@@ -113,7 +121,7 @@ class FiderBridge extends BridgeAbstract
         }
 
         // collect comments
-        $comment_api_uri = "$post_api_uri/comments";
+        $comment_api_uri = "{$post_api_uri}/comments";
         $comments = json_decode(getContents($comment_api_uri));
 
         foreach ($comments as $post) {
@@ -121,11 +129,9 @@ class FiderBridge extends BridgeAbstract
             $this->items[] = $item;
         }
 
-        usort($this->items, function ($a, $b) {
-            return $b['timestamp'] <=> $a['timestamp'];
-        });
+        usort($this->items, fn (array $a, array $b): int => $b['timestamp'] <=> $a['timestamp']);
 
-        if ($this->getInput('limit') ?? 0 > 0) {
+        if (($this->getInput('limit') ?? 0) > 0) {
             $this->items = array_slice($this->items, 0, $this->getInput('limit'));
         }
     }

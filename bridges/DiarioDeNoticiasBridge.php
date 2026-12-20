@@ -3,17 +3,21 @@
 class DiarioDeNoticiasBridge extends BridgeAbstract
 {
     const NAME = 'Diário de Notícias (PT)';
+
     const URI = 'https://dn.pt';
+
     const DESCRIPTION = 'Diário de Notícias (DN.PT)';
+
     const MAINTAINER = 'somini';
+
     const PARAMETERS = [
         'Tag' => [
             'n' => [
                 'name' => 'Tag Name',
                 'required' => true,
                 'exampleValue' => 'rogerio-casanova',
-            ]
-        ]
+            ],
+        ],
     ];
 
     const MONPT = [
@@ -31,12 +35,12 @@ class DiarioDeNoticiasBridge extends BridgeAbstract
         'dez',
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://static.globalnoticias.pt/dn/common/images/favicons/favicon-128.png';
     }
 
-    public function getName()
+    public function getName(): string
     {
         switch ($this->queriedContext) {
             case 'Tag':
@@ -48,7 +52,7 @@ class DiarioDeNoticiasBridge extends BridgeAbstract
         return $name;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         switch ($this->queriedContext) {
             case 'Tag':
@@ -60,7 +64,7 @@ class DiarioDeNoticiasBridge extends BridgeAbstract
         return $url;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $archives = $this->getURI();
         $html = getSimpleHTMLDOMCached($archives);
@@ -80,7 +84,7 @@ class DiarioDeNoticiasBridge extends BridgeAbstract
             }
             preg_match('|edicao-do-dia\\/(?P<day>\d\d)-(?P<monpt>\w\w\w)-(?P<year>\d\d\d\d)|', $link->href, $d);
             if ($d) {
-                $item['timestamp'] = sprintf('%s-%s-%s', $d['year'], array_search($d['monpt'], self::MONPT) + 1, $d['day']);
+                $item['timestamp'] = sprintf('%s-%s-%s', $d['year'], array_search($d['monpt'], self::MONPT, true) + 1, $d['day']);
             }
 
             $this->items[] = $item;

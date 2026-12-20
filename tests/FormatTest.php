@@ -6,9 +6,9 @@ namespace RssBridge\Tests;
 
 use PHPUnit\Framework\TestCase;
 
-class FormatTest extends TestCase
+final class FormatTest extends TestCase
 {
-    public function testBridge()
+    public function testBridge(): void
     {
         $sut = new \MrssFormat();
 
@@ -43,7 +43,10 @@ class FormatTest extends TestCase
         ];
         $this->assertEquals($expected, $sut->getFeed());
 
-        $sut->setFeed(['foo' => 'bar', 'foo2' => 'bar2']);
+        $sut->setFeed([
+            'foo' => 'bar',
+            'foo2' => 'bar2',
+        ]);
         $expected = [
             'name'          => '',
             'uri'           => '',
@@ -60,13 +63,16 @@ class TestFormat extends \FormatAbstract
 {
     public function render(): string
     {
+        return '';
     }
 }
 
 class TestBridge extends \BridgeAbstract
 {
-    public function collectData()
+    public function collectData(): void
     {
-        $this->items[] = ['title' => 'kek'];
+        $this->items[] = [
+            'title' => 'kek',
+        ];
     }
 }

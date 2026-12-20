@@ -3,9 +3,13 @@
 class DuvarOrgBridge extends BridgeAbstract
 {
     const NAME = 'Duvar.org - Haberler';
+
     const MAINTAINER = 'yourname';
+
     const URI = 'https://duvar.org';
+
     const DESCRIPTION = 'Returns the latest articles from Duvar.org - News from Turkey and the world';
+
     const CACHE_TIMEOUT = 3600; // 60min
 
     const PARAMETERS = [[
@@ -32,7 +36,7 @@ class DuvarOrgBridge extends BridgeAbstract
         ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $postCount = $this->getInput('postcount');
         $urlSuffix = $this->getInput('urlsuffix');
@@ -78,7 +82,7 @@ class DuvarOrgBridge extends BridgeAbstract
                 if (count($this->items) >= $postCount) {
                     break;
                 }
-            } catch (Exception $e) {
+            } catch (Exception) {
                 continue;
             }
         }

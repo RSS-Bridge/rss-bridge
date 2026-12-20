@@ -5,12 +5,16 @@ declare(strict_types=1);
 class JustizAuktionBridge extends BridgeAbstract
 {
     const NAME = 'Justiz-Auktion Neu Eingestellt (Deutscheland & Österreich)';
-    const URI         = 'https://www.justiz-auktion.de/neu-eingestellt';
-    const DESCRIPTION = 'RSS feed for Justiz-Auktion Neu Eingestellt';
-    const MAINTAINER  = 'jummo4@yahoo.de';
-    const URI_LINKS   = 'https://www.justiz-auktion.de/';
 
-    public function collectData()
+    const URI = 'https://www.justiz-auktion.de/neu-eingestellt';
+
+    const DESCRIPTION = 'RSS feed for Justiz-Auktion Neu Eingestellt';
+
+    const MAINTAINER = 'jummo4@yahoo.de';
+
+    const URI_LINKS = 'https://www.justiz-auktion.de/';
+
+    public function collectData(): void
     {
         $dom = getSimpleHTMLDOM(self::URI);
         foreach ($dom->find('ul.auktionen li[id^="rlaid"]') as $entry) {

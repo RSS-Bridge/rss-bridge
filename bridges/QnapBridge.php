@@ -5,7 +5,9 @@ declare(strict_types=1);
 final class QnapBridge extends BridgeAbstract
 {
     const NAME = 'QNAP';
+
     const URI = 'https://www.qnap.com/fr-fr/security-news/2022';
+
     const DESCRIPTION = <<<'DESCRIPTION'
 <b>Use offical feed instead: https://www.qnap.com/fr-fr/security-news/feed </b><br><br>
 Unofficial feed for security news.
@@ -13,7 +15,7 @@ DESCRIPTION;
 
     const MAINTAINER = 'dvikan';
 
-    public function collectData()
+    public function collectData(): void
     {
         $thisYear = date('Y');
         $url = sprintf('https://www.qnap.com/api/v1/articles/security-news?locale=fr-fr&year=%s&page=1', $thisYear);
@@ -27,8 +29,6 @@ DESCRIPTION;
             $item['content'] = $image . '<br><br>' . $post->desc;
             $this->items[] = $item;
         }
-        usort($this->items, function ($a, $b) {
-            return $a['timestamp'] < $b['timestamp'];
-        });
+        usort($this->items, fn (array $a, array $b): int => $b['timestamp'] <=> $a['timestamp']);
     }
 }

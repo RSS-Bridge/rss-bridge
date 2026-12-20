@@ -3,34 +3,41 @@
 class StravaBridge extends BridgeAbstract
 {
     const NAME = 'Strava';
+
     const DESCRIPTION = "Returns an athlete's recent activities";
+
     const URI = 'https://www.strava.com';
+
     const PARAMETERS = [
         [
             'athleteID' => [
                 'name' => 'athleteID',
-                'required' => true
-            ]
+                'required' => true,
+            ],
         ],
     ];
 
-    public function detectParameters($url)
+    private ?string $feedName = null;
+
+    private ?string $iconURL = null;
+
+    public function detectParameters($url): ?array
     {
         if (preg_match('/strava\.com\/athletes\/([\d]+)/', $url, $matches) > 0) {
             return [
-                'athleteID' => $matches[1]
+                'athleteID' => $matches[1],
             ];
         }
         return null;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $athleteID = $this->getInput('athleteID');
 
         $dom = getSimpleHTMLDOM(self::URI . '/athletes/' . $athleteID);
         $scriptRegex = "/data-react-props='(.*?)'/";
-        preg_match($scriptRegex, $dom, $matches) or throwServerException('Could not find json');
+        preg_match($scriptRegex, $dom, $matches) || throwServerException('Could not find json');
         $jsonData = json_decode(html_entity_decode($matches[1]));
         $this->feedName = $jsonData->athlete->name . "'s Recent Activities";
         $this->iconURL = $jsonData->athlete->avatarUrl;
@@ -65,17 +72,15 @@ class StravaBridge extends BridgeAbstract
     {
         if (empty($this->feedName)) {
             return parent::getName();
-        } else {
-            return $this->feedName;
         }
+        return $this->feedName;
     }
 
     public function getIcon()
     {
         if (empty($this->iconURL)) {
             return parent::getIcon();
-        } else {
-            return $this->iconURL;
         }
+        return $this->iconURL;
     }
 }

@@ -4,17 +4,19 @@ class PepperBridgeAbstract extends BridgeAbstract
 {
     const CACHE_TIMEOUT = 3600;
 
-    public function collectData()
+    public $lang = [];
+
+    public function collectData(): void
     {
         switch ($this->queriedContext) {
             case $this->i8n('context-keyword'):
-                return $this->collectDataKeywords();
+                $this->collectDataKeywords();
                 break;
             case $this->i8n('context-group'):
-                return $this->collectDataGroup();
+                $this->collectDataGroup();
                 break;
             case $this->i8n('context-talk'):
-                return $this->collectDataTalk();
+                $this->collectDataTalk();
                 break;
         }
     }
@@ -22,7 +24,7 @@ class PepperBridgeAbstract extends BridgeAbstract
     /**
      * Get the Deal data from the choosen group in the choosed order
      */
-    protected function collectDataGroup()
+    protected function collectDataGroup(): void
     {
         $url = $this->getGroupURI();
         $this->collectDeals($url);
@@ -31,7 +33,7 @@ class PepperBridgeAbstract extends BridgeAbstract
     /**
      * Get the Deal data from the choosen keywords and parameters
      */
-    protected function collectDataKeywords()
+    protected function collectDataKeywords(): void
     {
         /* Even if the original website uses POST with the search page, GET works too */
         $url = $this->getSearchURI();
@@ -41,7 +43,7 @@ class PepperBridgeAbstract extends BridgeAbstract
     /**
      * Get the Deal data using the given URL
      */
-    protected function collectDeals($url)
+    protected function collectDeals($url): void
     {
         $html = getSimpleHTMLDOM($url);
         $list = $html->find('article[id][class*=thread--deal]]');
@@ -50,7 +52,7 @@ class PepperBridgeAbstract extends BridgeAbstract
         $selectorDescription = implode(
             ' ', /* Notice this is a space! */
             [
-                'overflow--wrap-break'
+                'overflow--wrap-break',
             ]
         );
 
@@ -99,7 +101,7 @@ class PepperBridgeAbstract extends BridgeAbstract
     /**
      * Get the Talk lastest comments
      */
-    protected function collectDataTalk()
+    protected function collectDataTalk(): void
     {
         $threadURL = $this->getInput('url');
         $onlyWithUrl = $this->getInput('only_with_url');
@@ -160,12 +162,12 @@ HEREDOC;
             'X-Pepper-Txn: threads.show',
             'X-Request-Type: application/vnd.pepper.v1+json',
             'X-Requested-With: XMLHttpRequest',
-            "Cookie: $cookiesHeaderValue",
+            "Cookie: {$cookiesHeaderValue}",
         ];
         // CURL Options
         $opts = [
             CURLOPT_POST => 1,
-            CURLOPT_POSTFIELDS => $queryJSON
+            CURLOPT_POSTFIELDS => $queryJSON,
         ];
         $json = getContents($url, $header, $opts);
         $objects = json_decode($json);
@@ -195,58 +197,46 @@ HEREDOC;
         }
     }
 
-    private function getCookiesHeaderValue($url)
+    private function getCookiesHeaderValue(string $url): string
     {
         $response = getContents($url, [], [], true);
         $setCookieHeaders = $response->getHeader('set-cookie', true);
-        $cookies = array_map(fn($c): string => explode(';', $c)[0], $setCookieHeaders);
+        $cookies = array_map(fn ($c): string => explode(';', $c)[0], $setCookieHeaders);
 
         return implode('; ', $cookies);
     }
 
     /**
-     * Check if the string $str contains any of the string of the array $arr
-     * @return boolean true if the string matched anything otherwise false
-     */
-    private function contains($str, array $arr)
-    {
-        foreach ($arr as $a) {
-            if (stripos($str, $a) !== false) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /**
      * Get the Price from a Deal if it exists
      * @return string String of the deal price
+     * @param array<string, mixed> $jsonDealData
      */
-    private function getPrice($jsonDealData)
+    private function getPrice(array $jsonDealData): string
     {
         if ($jsonDealData['props']['thread']['discountType'] == null) {
             $price = $jsonDealData['props']['thread']['price'];
-                return '<div>' . $this->i8n('price') . ' : '
-                . $price . ' ' . $this->i8n('currency') . '</div>';
-        } else {
-            return '';
+            return '<div>' . $this->i8n('price') . ' : '
+            . $price . ' ' . $this->i8n('currency') . '</div>';
         }
+        return '';
     }
 
     /**
      * Get the Publish Date from a Deal if it exists
-     * @return integer Timestamp of the published date of the deal
+     * @return int Timestamp of the published date of the deal
+     * @param array<string, mixed> $jsonDealData
      */
-    private function getPublishedDate($jsonDealData)
+    private function getPublishedDate(array $jsonDealData)
     {
         return $jsonDealData['props']['thread']['publishedAt'];
     }
 
     /**
      * Get the Deal Author from a Deal if it exists
-     * @return String Author of the deal
+     * @return string Author of the deal
+     * @param array<string, mixed> $jsonDealData
      */
-    private function getDealAuthor($jsonDealData)
+    private function getDealAuthor(array $jsonDealData)
     {
         return $jsonDealData['props']['thread']['user']['username'];
     }
@@ -254,11 +244,11 @@ HEREDOC;
     /**
      * Get the Title from a Deal if it exists
      * @return string String of the deal title
+     * @param array<string, mixed> $jsonDealData
      */
-    private function getTitle($jsonDealData)
+    private function getTitle(array $jsonDealData)
     {
-        $title = $jsonDealData['props']['thread']['title'];
-        return $title;
+        return $jsonDealData['props']['thread']['title'];
     }
 
     /**
@@ -283,7 +273,7 @@ HEREDOC;
      * Get the Title from a Group if it exists
      * @return string String of the Talk title
      */
-    private function getGroupTitle()
+    private function getGroupTitle(): string
     {
         $cacheKey = $this->getInput('group') . 'TITLE';
         $title = $this->loadCacheValue($cacheKey);
@@ -305,83 +295,81 @@ HEREDOC;
      * Get the HTML Title code from an item
      * @return string String of the deal title
      */
-    private function getHTMLTitle($jsonDealData)
+    private function getHTMLTitle($jsonDealData): string
     {
-        $html = '<h2><a href="' . $this->getDealURI($jsonDealData) . '">'
+        return '<h2><a href="' . $this->getDealURI($jsonDealData) . '">'
                 . $this->getTitle($jsonDealData) . '</a></h2>';
-
-        return $html;
     }
 
     /**
      * Get the URI from a Deal if it exists
      * @return string String of the deal URI
+     * @param array<string, mixed> $jsonDealData
      */
-    private function getDealURI($jsonDealData)
+    private function getDealURI(array $jsonDealData): string
     {
         $dealSlug = $jsonDealData['props']['thread']['titleSlug'];
         $dealId = $jsonDealData['props']['thread']['threadId'];
-        $uri = $this->i8n('bridge-uri') . $this->i8n('uri-deal') . $dealSlug . '-' . $dealId;
-        return $uri;
+        return $this->i8n('bridge-uri') . $this->i8n('uri-deal') . $dealSlug . '-' . $dealId;
     }
 
     /**
      * Get the Shipping costs from a Deal if it exists
      * @return string String of the deal shipping Cost
+     * @param array<string, mixed> $jsonDealData
      */
-    private function getShippingCost($jsonDealData)
+    private function getShippingCost(array $jsonDealData): string
     {
         $isFree = $jsonDealData['props']['thread']['shipping']['isFree'];
         $price = $jsonDealData['props']['thread']['shipping']['price'];
         if ($isFree !== null) {
-                return '<div>' . $this->i8n('shipping') . ' : '
-                    . $price . ' ' . $this->i8n('currency')
-                    . '</div>';
-        } else {
-            return '';
+            return '<div>' . $this->i8n('shipping') . ' : '
+                . $price . ' ' . $this->i8n('currency')
+                . '</div>';
         }
+        return '';
     }
 
     /**
      * Get the temperature from a Deal if it exists
      * @return string String of the deal temperature
+     * @param array<string, mixed> $data
      */
-    private function getTemperature($data)
+    private function getTemperature(array $data): string
     {
         return $data['props']['thread']['temperature'] . '°';
     }
-
 
     /**
      * Get the Deal data from the "data-vue2" JSON attribute
      * @return array Array containg the deal properties contained in the "data-vue2" attribute
      */
-    private function getDealJsonData($deal)
+    private function getDealJsonData($deal): mixed
     {
-        $data = Json::decode($deal->find('div[class=js-vue3]', 0)->getAttribute('data-vue3'));
-        return $data;
+        return Json::decode($deal->find('div[class=js-vue3]', 0)->getAttribute('data-vue3'));
     }
 
     /**
      * Get the source of a Deal if it exists
      * @return string String of the deal source
+     * @param array<string, mixed> $jsonData
      */
-    private function getSource($jsonData)
+    private function getSource(array $jsonData): string
     {
         if ($jsonData['props']['thread']['merchant'] != null) {
             $path = $this->i8n('uri-merchant') . $jsonData['props']['thread']['merchant']['merchantId'];
             $text = $jsonData['props']['thread']['merchant']['merchantName'];
             return '<div>' . $this->i8n('origin') . ' : <a href="' . static::URI . $path . '">' . $text . '</a></div>';
-        } else {
-            return '';
         }
+        return '';
     }
 
     /**
      * Get the original Price and discout from a Deal if it exists
      * @return string String of the deal original price and discount
+     * @param array<string, mixed> $jsonDealData
      */
-    private function getDiscount($jsonDealData)
+    private function getDiscount(array $jsonDealData): string
     {
         $oldPrice = $jsonDealData['props']['thread']['nextBestPrice'];
         $newPrice = $jsonDealData['props']['thread']['price'];
@@ -397,57 +385,35 @@ HEREDOC;
                 . '</span>&nbsp; -'
                 . $percentage
                 . ' %</div>';
-        } else {
-            return '';
         }
+        return '';
     }
 
     /**
      * Get the Deal location if it exists
      * @return string String of the deal location
+     * @param array<string, mixed> $jsonDealData
      */
-    private function getDealLocation($jsonDealData)
+    private function getDealLocation(array $jsonDealData): string
     {
         if ($jsonDealData['props']['thread']['isLocal']) {
-            $content = '<div>' . $this->i8n('deal-type') . ' : ' . $this->i8n('localdeal') . '</div>';
-        } else {
-            $content = '';
+            return '<div>' . $this->i8n('deal-type') . ' : ' . $this->i8n('localdeal') . '</div>';
         }
-        return $content;
+        return '';
     }
 
     /**
      * Get the Picture URL from a Deal if it exists
      * @return string String of the deal Picture URL
      */
-    private function getImage($deal)
+    private function getImage($deal): string
     {
         // Get thread Image JSON content
         $content = Json::decode($deal->find('div[class=js-vue3]', 0)->getAttribute('data-vue3'));
-        //return '<img src="' . $content['props']['threadImageUrl'] . '"/>';
+        // return '<img src="' . $content['props']['threadImageUrl'] . '"/>';
         return '<img src="' . $this->i8n('image-host') . $content['props']['thread']['mainImage']['path'] . '/'
             . $content['props']['thread']['mainImage']['name'] . '/re/202x202/qt/70/'
             . $content['props']['thread']['mainImage']['uid'] . '"/>';
-    }
-
-    /**
-     * Get the originating country from a Deal if it exists
-     * @return string String of the deal originating country
-     * DEPRECATED : the deal on the result list does not contain this info anymore
-     */
-    private function getShipsFrom($dealMeta)
-    {
-        $metas = $dealMeta['props']['metaRibbons'] ?? [];
-        $shipsFrom = null;
-        foreach ($metas as $meta) {
-            if ($meta['type'] == 'dispatched-from') {
-                $shipsFrom = $meta['text'];
-            }
-        }
-        if ($shipsFrom != null) {
-            return '<div>' . $shipsFrom . '</div>';
-        }
-        return '';
     }
 
     /**
@@ -456,19 +422,13 @@ HEREDOC;
      */
     public function getName()
     {
-        switch ($this->queriedContext) {
-            case $this->i8n('context-keyword'):
-                return $this->i8n('bridge-name') . ' - ' . $this->i8n('title-keyword') . ' : ' . $this->getInput('q');
-                break;
-            case $this->i8n('context-group'):
-                return $this->i8n('bridge-name') . ' - ' . $this->i8n('title-group') . ' : ' . $this->getGroupTitle();
-                break;
-            case $this->i8n('context-talk'):
-                return $this->i8n('bridge-name') . ' - ' . $this->i8n('title-talk') . ' : ' . $this->getTalkTitle();
-                break;
-            default: // Return default value
-                return static::NAME;
-        }
+        return match ($this->queriedContext) {
+            $this->i8n('context-keyword') => $this->i8n('bridge-name') . ' - ' . $this->i8n('title-keyword') . ' : ' . $this->getInput('q'),
+            $this->i8n('context-group') => $this->i8n('bridge-name') . ' - ' . $this->i8n('title-group') . ' : ' . $this->getGroupTitle(),
+            $this->i8n('context-talk') => $this->i8n('bridge-name') . ' - ' . $this->i8n('title-talk') . ' : ' . $this->getTalkTitle(),
+            // Return default value
+            default => static::NAME,
+        };
     }
 
     /**
@@ -477,33 +437,27 @@ HEREDOC;
      */
     public function getURI()
     {
-        switch ($this->queriedContext) {
-            case $this->i8n('context-keyword'):
-                return $this->getSearchURI();
-                break;
-            case $this->i8n('context-group'):
-                return $this->getGroupURI();
-                break;
-            case $this->i8n('context-talk'):
-                return $this->getTalkURI();
-                break;
-            default: // Return default value
-                return static::URI;
-        }
+        return match ($this->queriedContext) {
+            $this->i8n('context-keyword') => $this->getSearchURI(),
+            $this->i8n('context-group') => $this->getGroupURI(),
+            $this->i8n('context-talk') => $this->getTalkURI(),
+            // Return default value
+            default => static::URI,
+        };
     }
 
     /**
      * Returns the RSS Feed URI for a keyword Feed
      * @return string the RSS feed URI
      */
-    private function getSearchURI()
+    private function getSearchURI(): string
     {
         $q = $this->getInput('q');
         $hide_expired = $this->getInput('hide_expired');
         $hide_local = $this->getInput('hide_local');
         $priceFrom = $this->getInput('priceFrom');
         $priceTo = $this->getInput('priceTo');
-        $url = $this->i8n('bridge-uri')
+        return $this->i8n('bridge-uri')
             . 'search?q='
             . urlencode($q)
             . '&hide_expired=' . $hide_expired
@@ -516,14 +470,13 @@ HEREDOC;
              * time_frame : Search will not be on a limited timeframe
              */
             . '&search_fields[]=1&search_fields[]=2&search_fields[]=3&sort_by=new&time_frame=0';
-        return $url;
     }
 
     /**
      * Returns the RSS Feed URI for a group Feed
      * @return string the RSS feed URI
      */
-    private function getGroupURI()
+    private function getGroupURI(): string
     {
         $group = $this->getInput('group');
         $order = $this->getInput('order');
@@ -532,13 +485,11 @@ HEREDOC;
         // This permit to keep the existing Feed to work
         if ($order == $this->i8n('context-hot')) {
             $sortBy = 'temp';
-        } else if ($order == $this->i8n('context-new')) {
+        } else {
             $sortBy = 'new';
         }
-
-        $url = $this->i8n('bridge-uri')
+        return $this->i8n('bridge-uri')
             . $this->i8n('uri-group') . $group . '?sortBy=' . $sortBy . '&groups=' . $subgroups;
-        return $url;
     }
 
     /**
@@ -547,21 +498,19 @@ HEREDOC;
      */
     private function getTalkURI()
     {
-        $url = $this->getInput('url');
-        return $url;
+        return $this->getInput('url');
     }
 
     /**
      * This is some "localisation" function that returns the needed content using
      * the "$lang" class variable in the local class
-     * @return various the local content needed
+     * @return mixed the local content needed
      */
     protected function i8n($key)
     {
         if (array_key_exists($key, $this->lang)) {
             return $this->lang[$key];
-        } else {
-            return null;
         }
+        return null;
     }
 }

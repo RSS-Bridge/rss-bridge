@@ -5,31 +5,35 @@ declare(strict_types=1);
 class DjMagDotComBridge extends BridgeAbstract
 {
     const NAME = 'DJMag.com News';
+
     const URI = 'https://www.djmag.com/';
+
     const DESCRIPTION = 'News from DJMag.com';
+
     const MAINTAINER = 'skrollme';
+
     const CACHE_TIMEOUT = 60 * 60; // 1 hours
     const PARAMETERS = [[
-            'limit' => [
-                'name' => 'Limit',
-                'type' => 'number',
-                'title' => 'The number of news to get (max: 20)',
-                'defaultValue' => 10
-            ]
-        ]
+        'limit' => [
+            'name' => 'Limit',
+            'type' => 'number',
+            'title' => 'The number of news to get (max: 20)',
+            'defaultValue' => 10,
+        ],
+    ],
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://djmag.com/sites/default/files/favicons/favicon-32x32.png?v=2024';
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return self::URI . 'news';
     }
 
-    private function parseDateString($dateString)
+    private function parseDateString($dateString): ?int
     {
         // Expect formats like "30 December 2025, 12:10"
         $dateString = trim($dateString);
@@ -55,7 +59,10 @@ class DjMagDotComBridge extends BridgeAbstract
         return null;
     }
 
-    private function fetchArticleDetails($uri, $image, $title)
+    /**
+     * @return array<int, int|string|null>
+     */
+    private function fetchArticleDetails(string $uri, string $image, string $title): array
     {
         $itemHtml = getSimpleHTMLDOM($uri);
 
@@ -73,7 +80,7 @@ class DjMagDotComBridge extends BridgeAbstract
         return [$timestamp, $content, $author];
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $limit = max(0, min($this->getInput('limit'), 20));
         $url = $this->getUri();
@@ -86,7 +93,7 @@ class DjMagDotComBridge extends BridgeAbstract
         $uri = self::URI . $firstNewsItemHtml->find('h1 > a', 0)->href;
         $image = rtrim(self::URI, '/') . $firstNewsItemHtml->find('.teaser-media source', 0)->srcset;
 
-        list($timestamp, $content, $author) = $this->fetchArticleDetails($uri, $image, $title);
+        [$timestamp, $content, $author] = $this->fetchArticleDetails($uri, $image, $title);
 
         $this->items[] = [
             'title' => $title,
@@ -110,7 +117,7 @@ class DjMagDotComBridge extends BridgeAbstract
             $uri = self::URI . $newsItem->find('a', 0)->href;
             $image = rtrim(self::URI, '/') . $newsItem->find('source', 0)->srcset;
 
-            list($timestamp, $content, $author) = $this->fetchArticleDetails($uri, $image, $title);
+            [$timestamp, $content, $author] = $this->fetchArticleDetails($uri, $image, $title);
 
             $this->items[] = [
                 'title' => $title,

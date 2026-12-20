@@ -22,7 +22,7 @@
         "rss": "https://github.com/RSS-Bridge/rss-bridge/commits/master.atom"
     },
     "require": {
-        "php": ">=7.4",
+        "php": ">=8.2",
         "ext-mbstring": "*",
         "ext-curl": "*",
         "ext-openssl": "*",
@@ -33,8 +33,10 @@
         "ext-filter": "*"
     },
     "require-dev": {
-        "phpunit/phpunit": "^9",
-        "squizlabs/php_codesniffer": "^4"
+        "phpunit/phpunit": "^11.5",
+        "squizlabs/php_codesniffer": "^4",
+        "rector/rector": "^2.0",
+        "phpstan/phpstan": "^2.0"
     },
     "suggest": {
         "php-webdriver/webdriver": "Required for Selenium usage",
@@ -55,7 +57,7 @@
     },
     "config": {
         "platform": {
-            "php": "7.4"
+            "php": "8.2"
         }
     }
 }

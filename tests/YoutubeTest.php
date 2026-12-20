@@ -6,15 +6,15 @@ use PHPUnit\Framework\TestCase;
 
 // phpcs:ignoreFile
 
-class YoutubeTest extends TestCase
+final class YoutubeTest extends TestCase
 {
-    public function testHandleYoutubeIframe()
+    public function testHandleYoutubeIframe(): void
     {
         $config = [
             'youtube' => [
                 'iframe' => true,
                 'nocookie' => false,
-            ]
+            ],
         ];
         Configuration::loadConfiguration($config);
 
@@ -36,13 +36,13 @@ class YoutubeTest extends TestCase
         $this->assertSame($expected, handleYoutube('https://www.youtube.com/watch?v=GLrfqtf4txw'));
     }
 
-    public function testHandleYoutubeNotIframe()
+    public function testHandleYoutubeNotIframe(): void
     {
         $config = [
             'youtube' => [
                 'iframe' => false,
                 'nocookie' => false,
-            ]
+            ],
         ];
         Configuration::loadConfiguration($config);
 

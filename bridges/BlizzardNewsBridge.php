@@ -3,9 +3,13 @@
 class BlizzardNewsBridge extends BridgeAbstract
 {
     const NAME = 'Blizzard News';
+
     const URI = 'https://news.blizzard.com';
+
     const DESCRIPTION = 'Blizzard (game company) newsfeed';
+
     const MAINTAINER = 'Niehztog';
+
     const PARAMETERS = [
         '' => [
             'locale' => [
@@ -25,13 +29,14 @@ class BlizzardNewsBridge extends BridgeAbstract
                     'Português (AL)' => 'pt-br',
                     'Русский' => 'ru-ru',
                     'ภาษาไทย' => 'th-th',
-                    '繁體中文' => 'zh-tw'
+                    '繁體中文' => 'zh-tw',
                 ],
                 'defaultValue' => 'en-us',
-                'title' => 'Select your language'
-            ]
-        ]
+                'title' => 'Select your language',
+            ],
+        ],
     ];
+
     const CACHE_TIMEOUT = 3600;
 
     private const PRODUCT_IDS = [
@@ -49,23 +54,22 @@ class BlizzardNewsBridge extends BridgeAbstract
         'blt2caca37e42f19839',
         'blt90855744d00cd378',
         'bltec70ad0ea4fd6d1d',
-        'blt500c1f8b5470bfdb'
+        'blt500c1f8b5470bfdb',
     ];
 
     private const API_PATH = '/api/news/blizzard?';
 
     /**
      * Source Web page URL (should provide either HTML or XML content)
-     * @return string
      */
     private function getSourceUrl(): string
     {
         $locale = $this->getInput('locale');
         $baseUrl = 'https://news.blizzard.com/' . $locale . self::API_PATH;
-        return $baseUrl .= implode('&', array_map(fn($id) => 'feedCxpProductIds[]=' . $id, self::PRODUCT_IDS));
+        return $baseUrl .= implode('&', array_map(fn (string $id): string => 'feedCxpProductIds[]=' . $id, self::PRODUCT_IDS));
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $feedContent = json_decode(getContents($this->getSourceUrl()), true);
 
@@ -87,12 +91,12 @@ class BlizzardNewsBridge extends BridgeAbstract
         }
     }
 
-    private function filterChars($content)
+    private function filterChars($content): string
     {
         return htmlspecialchars($content, ENT_XML1);
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return <<<icon
 https://dfbmfbnnydoln.cloudfront.net/production/images/favicons/favicon.ba01bb119359d74970b02902472fd82e96b5aba7.ico

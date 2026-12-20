@@ -3,24 +3,28 @@
 class FirefoxAddonsBridge extends BridgeAbstract
 {
     const NAME = 'Firefox Add-ons';
+
     const URI = 'https://addons.mozilla.org/';
+
     const DESCRIPTION = 'Returns version history for a Firefox Add-on.';
+
     const MAINTAINER = 'VerifiedJoseph';
+
     const PARAMETERS = [[
-            'id' => [
-                'name' => 'Add-on ID',
-                'type' => 'text',
-                'required' => true,
-                'exampleValue' => 'save-to-the-wayback-machine',
-            ]
-        ]
+        'id' => [
+            'name' => 'Add-on ID',
+            'type' => 'text',
+            'required' => true,
+            'exampleValue' => 'save-to-the-wayback-machine',
+        ],
+    ],
     ];
 
     const CACHE_TIMEOUT = 3600;
 
     private $feedName = '';
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
 
@@ -34,6 +38,10 @@ class FirefoxAddonsBridge extends BridgeAbstract
             $item['uid'] = $item['title'];
             $item['uri'] = $this->getURI();
             $item['author'] = $author;
+
+            $size = '';
+            $downloadlink = '';
+            $xpiFilename = '';
 
             $releaseDateRegex = '/Released ([\w, ]+) - ([\w. ]+)/';
             if (preg_match($releaseDateRegex, $li->find('div.AddonVersionCard-fileInfo', 0)->plaintext, $match)) {
@@ -65,7 +73,7 @@ class FirefoxAddonsBridge extends BridgeAbstract
 <p><strong>License</strong></p>
 <p>{$license}</p>
 <p><strong>Download</strong></p>
-<p><a href="{$downloadlink}">{$xpiFilename}</a> ($size)</p>
+<p><a href="{$downloadlink}">{$xpiFilename}</a> ({$size})</p>
 EOD;
 
             $this->items[] = $item;
@@ -74,7 +82,7 @@ EOD;
 
     public function getURI()
     {
-        if (!is_null($this->getInput('id'))) {
+        if ($this->getInput('id') !== null) {
             return self::URI . 'en-US/firefox/addon/' . $this->getInput('id') . '/versions/';
         }
 
@@ -83,7 +91,7 @@ EOD;
 
     public function getName()
     {
-        if (!empty($this->feedName)) {
+        if (! empty($this->feedName)) {
             return $this->feedName . ' - Firefox Add-on';
         }
 
@@ -103,7 +111,7 @@ EOD;
         return $html->innertext;
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $params = [];
 

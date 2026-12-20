@@ -6,18 +6,21 @@
 class ThePirateBayBridge extends BridgeAbstract
 {
     const MAINTAINER = 'dvikan';
+
     const NAME = 'The Pirate Bay';
+
     const URI = 'https://thepiratebay.org';
+
     const DESCRIPTION = 'Returns results for the keywords. You can put several
  list of keywords by separating them with a semicolon (e.g. "one show;another
  show"). Category based search needs the category number as input. User based
  search takes the Uploader name. Search can be done in a specified category';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'q' => [
             'name' => 'keywords/username/category, separated by semicolons',
             'exampleValue' => 'simpsons',
-            'required' => true
+            'required' => true,
         ],
         'crit' => [
             'type' => 'list',
@@ -26,7 +29,7 @@ class ThePirateBayBridge extends BridgeAbstract
                 'search' => 'search',
                 'category' => 'cat',
                 'user' => 'usr',
-            ]
+            ],
         ],
         'catCheck' => [
             'type' => 'checkbox',
@@ -34,7 +37,7 @@ class ThePirateBayBridge extends BridgeAbstract
         ],
         'cat' => [
             'name' => 'Category number',
-            'exampleValue' => '100, 200… See TPB for category number'
+            'exampleValue' => '100, 200… See TPB for category number',
         ],
         'trusted' => [
             'type' => 'checkbox',
@@ -101,7 +104,7 @@ class ThePirateBayBridge extends BridgeAbstract
         '699' => 'Other',
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $keywords = explode(';', $this->getInput('q'));
 
@@ -110,7 +113,7 @@ class ThePirateBayBridge extends BridgeAbstract
         }
     }
 
-    private function processKeyword($keyword)
+    private function processKeyword(string $keyword): void
     {
         $keyword = trim($keyword);
         switch ($this->getInput('crit')) {
@@ -147,7 +150,7 @@ class ThePirateBayBridge extends BridgeAbstract
             // This is the check for whether to include results from Trusted or VIP users
             if (
                 $this->getInput('trusted')
-                && !in_array($torrent->status, ['vip', 'trusted'])
+                && ! in_array($torrent->status, ['vip', 'trusted'])
             ) {
                 continue;
             }
@@ -155,7 +158,7 @@ class ThePirateBayBridge extends BridgeAbstract
         }
     }
 
-    private function processTorrent($torrent)
+    private function processTorrent($torrent): void
     {
         // Extracted these trackers from the magnet links on thepiratebay.org
         $trackers = [
@@ -191,9 +194,9 @@ class ThePirateBayBridge extends BridgeAbstract
         $item['timestamp'] = $torrent->added;
         $item['author'] = $torrent->username;
 
-        $content  = '<b>Type:</b> '
+        $content = '<b>Type:</b> '
             . $this->renderCategory($torrent->category) . '<br>';
-        $content .= "<b>Files:</b> $torrent->num_files<br>";
+        $content .= "<b>Files:</b> {$torrent->num_files}<br>";
         $content .= '<b>Size:</b> ' . $this->renderSize($torrent->size) . '<br><br>';
 
         $content .= '<b>Uploaded:</b> '
@@ -222,30 +225,30 @@ HTML;
         $this->items[] = $item;
     }
 
-    private function renderSize($size)
+    private function renderSize($size): string
     {
         if ($size < 1024) {
             return $size . ' B';
         }
-        if ($size < pow(1024, 2)) {
+        if ($size < 1024 ** 2) {
             return round($size / 1024, 2) . ' KB';
         }
-        if ($size < pow(1024, 3)) {
-            return round($size / pow(1024, 2), 2) . ' MB';
+        if ($size < 1024 ** 3) {
+            return round($size / 1024 ** 2, 2) . ' MB';
         }
-        if ($size < pow(1024, 4)) {
-            return round($size / pow(1024, 3), 2) . ' GB';
+        if ($size < 1024 ** 4) {
+            return round($size / 1024 ** 3, 2) . ' GB';
         }
 
-        return round($size / pow(1024, 4), 2) . ' TB';
+        return round($size / 1024 ** 4, 2) . ' TB';
     }
 
-    private function renderUploadDate($added)
+    private function renderUploadDate($added): string
     {
         return date('Y-m-d', $added ?: time());
     }
 
-    private function renderCategory($category)
+    private function renderCategory($category): string
     {
         $mainCategory = sprintf(
             '<a href="%s/search.php?q=category:%s">%s</a>',
@@ -264,7 +267,7 @@ HTML;
         return sprintf('%s > %s', $mainCategory, $subCategory);
     }
 
-    private function renderUser($torrent)
+    private function renderUser($torrent): string
     {
         if ($torrent->username === 'Anonymous') {
             return $torrent->username . ' ' . $this->renderStatusImage($torrent->status);
@@ -278,7 +281,7 @@ HTML;
         );
     }
 
-    private function renderStatusImage($status)
+    private function renderStatusImage($status): string
     {
         if ($status == 'trusted') {
             return sprintf(
@@ -320,12 +323,12 @@ HTML;
         return '';
     }
 
-    private function renderImdbLink($imdb)
+    private function renderImdbLink($imdb): string
     {
         return sprintf(
             '<a href="%s">%s</a>',
-            "https://www.imdb.com/title/$imdb",
-            "https://www.imdb.com/title/$imdb"
+            "https://www.imdb.com/title/{$imdb}",
+            "https://www.imdb.com/title/{$imdb}"
         );
     }
 }

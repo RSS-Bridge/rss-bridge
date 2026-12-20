@@ -4,13 +4,16 @@
  * Gitea is a community managed lightweight code hosting solution.
  * https://docs.gitea.io/en-us/
  */
-
 class GiteaBridge extends BridgeAbstract
 {
     const NAME = 'Gitea';
+
     const URI = 'https://gitea.io';
+
     const DESCRIPTION = 'Returns the latest issues, commits or releases';
+
     const MAINTAINER = 'gileri';
+
     const CACHE_TIMEOUT = 300; // 5 minutes
 
     const PARAMETERS = [
@@ -80,7 +83,7 @@ class GiteaBridge extends BridgeAbstract
 
     private $title = '';
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://gitea.io/images/gitea.png';
     }
@@ -153,7 +156,7 @@ class GiteaBridge extends BridgeAbstract
         }
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
         $html = defaultLinkTo($html, $this->getURI());
@@ -171,8 +174,6 @@ class GiteaBridge extends BridgeAbstract
                 $this->collectPullRequestsData($html);
                 break;
             case 'Single issue':
-                $this->collectSingleIssueOrPrData($html);
-                break;
             case 'Single pull request':
                 $this->collectSingleIssueOrPrData($html);
                 break;
@@ -185,7 +186,7 @@ class GiteaBridge extends BridgeAbstract
         }
     }
 
-    protected function collectReleasesData($html)
+    protected function collectReleasesData($html): void
     {
         $releases = $html->find('#release-list > li')
             or throwServerException('Unable to find releases');
@@ -200,7 +201,7 @@ class GiteaBridge extends BridgeAbstract
         }
     }
 
-    protected function collectTagsData($html)
+    protected function collectTagsData($html): void
     {
         $tags = $html->find('table#tags-table > tbody > tr')
             or throwServerException('Unable to find tags');
@@ -213,7 +214,7 @@ class GiteaBridge extends BridgeAbstract
         }
     }
 
-    protected function collectCommitsData($html)
+    protected function collectCommitsData($html): void
     {
         $commits = $html->find('#commits-table tbody tr')
             or throwServerException('Unable to find commits');
@@ -229,7 +230,7 @@ class GiteaBridge extends BridgeAbstract
         }
     }
 
-    protected function collectIssuesData($html)
+    protected function collectIssuesData($html): void
     {
         $issues = $html->find('.issue.list li')
             or throwServerException('Unable to find issues');
@@ -256,15 +257,15 @@ class GiteaBridge extends BridgeAbstract
         }
     }
 
-    protected function collectSingleIssueOrPrData($html)
+    protected function collectSingleIssueOrPrData($html): void
     {
         $comments = $html->find('.comment')
             or throwServerException('Unable to find comments');
 
         foreach ($comments as $comment) {
             if (
-                strpos($comment->getAttribute('class'), 'form') !== false
-                || strpos($comment->getAttribute('class'), 'merge') !== false
+                str_contains($comment->getAttribute('class'), 'form')
+                || str_contains($comment->getAttribute('class'), 'merge')
             ) {
                 // Ignore comment form and merge information
                 continue;
@@ -290,7 +291,7 @@ class GiteaBridge extends BridgeAbstract
         $this->items = array_reverse($this->items);
     }
 
-    protected function collectPullRequestsData($html)
+    protected function collectPullRequestsData($html): void
     {
         $issues = $html->find('.issue.list li')
             or throwServerException('Unable to find pull requests');
