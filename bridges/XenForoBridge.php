@@ -79,6 +79,21 @@ class XenForoBridge extends BridgeAbstract
         return parent::getURI();
     }
 
+    /**
+     * Checks for a thread ID in the path ("/threads/slug.123/") or in the
+     * query string ("/index.php?threads/slug.123")
+     */
+    public static function hasThreadId(string $url): bool
+    {
+        $target = (string) parse_url($url, PHP_URL_PATH);
+        $query = parse_url($url, PHP_URL_QUERY);
+        if ($query !== null && $query !== false) {
+            $target .= '?' . $query;
+        }
+
+        return preg_match('/.+\.\d+[\/]{0,1}/', $target) === 1;
+    }
+
     public function collectData(): void
     {
         $this->threadurl = filter_var(
@@ -102,7 +117,7 @@ class XenForoBridge extends BridgeAbstract
         }
 
         // XenForo adds a thread ID to the URL, like "...-thread.454934283". It must be present
-        if (preg_match('/.+\.\d+[\/]{0,1}/', parse_URL($this->threadurl, PHP_URL_PATH)) == false) {
+        if (!self::hasThreadId($this->threadurl)) {
             throwClientException("The URL you provided doesn't link to a valid thread (ID missing)!");
         }
 
