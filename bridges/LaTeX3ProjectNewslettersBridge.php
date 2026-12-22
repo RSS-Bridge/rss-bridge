@@ -25,7 +25,7 @@ class LaTeX3ProjectNewslettersBridge extends BridgeAbstract
     /**
      * @return array<string, mixed>
      */
-    private function collectArticle($element): array
+    private function collectArticle(simple_html_dom_node $element): array
     {
         return [
             'uri' => static::URI . $element->find('td', 1)->find('a', 0)->href,

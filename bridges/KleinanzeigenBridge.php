@@ -153,7 +153,7 @@ class KleinanzeigenBridge extends BridgeAbstract
         return count($elements) > 0;
     }
 
-    private function addItem($element): void
+    private function addItem(simple_html_dom_node $element): void
     {
         $item = [];
 

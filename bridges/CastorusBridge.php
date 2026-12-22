@@ -34,7 +34,7 @@ class CastorusBridge extends BridgeAbstract
     ];
 
     // Extracts the title from an actitiy
-    private function extractActivityTitle($activity): string
+    private function extractActivityTitle(simple_html_dom_node $activity): string
     {
         $title = $activity->find('a', 0);
 
@@ -46,7 +46,7 @@ class CastorusBridge extends BridgeAbstract
     }
 
     // Extracts the url from an actitiy
-    private function extractActivityUrl($activity): string
+    private function extractActivityUrl(simple_html_dom_node $activity): string
     {
         $url = $activity->find('a', 0);
 
@@ -58,7 +58,7 @@ class CastorusBridge extends BridgeAbstract
     }
 
     // Extracts the time from an activity
-    private function extractActivityTime($activity): int|false
+    private function extractActivityTime(simple_html_dom_node $activity): int|false
     {
         // Unfortunately the time is part of the parent node,
         // so we have to clear all child nodes first
@@ -76,7 +76,7 @@ class CastorusBridge extends BridgeAbstract
     }
 
     // Extracts the price change
-    private function extractActivityPrice($activity)
+    private function extractActivityPrice(simple_html_dom_node $activity)
     {
         $price = $activity->find('span', 1);
 

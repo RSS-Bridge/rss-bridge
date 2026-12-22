@@ -218,7 +218,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
     }
 
     // -----------------------------------------------------
-    private function getMetaItemPropContent($elem, string $key)
+    private function getMetaItemPropContent(?simple_html_dom_node $elem, string $key)
     {
         if ($key !== '' && $elem !== null) {
             $metaElem = $elem->find('meta[itemprop=' . $key . ']', 0);

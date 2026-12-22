@@ -54,7 +54,7 @@ class BruegelBridge extends BridgeAbstract
         }
     }
 
-    private function getAuthor($article): string
+    private function getAuthor(simple_html_dom_node $article): string
     {
         $authorsElements = $article->find('.c-list-item__authors a');
 

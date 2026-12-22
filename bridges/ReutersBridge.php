@@ -298,7 +298,7 @@ class ReutersBridge extends BridgeAbstract
      * @param bool $is_article_uid {true|false} - A boolean flag to determined if using UID instead of url to fetch.
      * @return string A completed API URL to fetch data
      */
-    private function getAPIURL($endpoint, string $fetch_type, $is_article_uid = false): string
+    private function getAPIURL($endpoint, string $fetch_type, bool $is_article_uid = false): string
     {
         $base_url = self::URI . '/pf/api/v3/content/fetch/';
         $wire_url = 'https://wireapi.reuters.com/v8';
@@ -365,7 +365,7 @@ class ReutersBridge extends BridgeAbstract
         $this->items[] = $item;
     }
 
-    private function getArticle($feed_uri, $is_article_uid = false): array
+    private function getArticle($feed_uri, bool $is_article_uid = false): array
     {
         // Temp fix to try to avoid reuters anti-bot
         return [

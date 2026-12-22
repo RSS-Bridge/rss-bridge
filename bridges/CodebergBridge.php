@@ -376,7 +376,7 @@ HTML;
     /**
      * Extract downloads for a releases
      */
-    private function extractDownloads($html, $skipFirst = false): string
+    private function extractDownloads(?simple_html_dom_node $html, bool $skipFirst = false): string
     {
         $downloads = '';
 
@@ -413,7 +413,7 @@ EOD;
     /**
      * Strip SVG tag
      */
-    private function stripSvg($html)
+    private function stripSvg(?simple_html_dom_node $html)
     {
         if ($html === null) {
             return null;

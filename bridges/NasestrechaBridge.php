@@ -91,7 +91,7 @@ class NasestrechaBridge extends BridgeAbstract
      * @param object $article The article object.
      * @return array An array of image URLs.
      */
-    private function extractImages($article): array
+    private function extractImages(simple_html_dom_node $article): array
     {
         // Notice: We can have zero or more images (though it should mostly be 1)
         $elements = $article->find('img');
@@ -136,7 +136,7 @@ class NasestrechaBridge extends BridgeAbstract
      * @param object $article The article object.
      * @return string The URI of the news article.
      */
-    private function extractNewsUri($article)
+    private function extractNewsUri(simple_html_dom_node $article)
     {
         // Return URI of the article
         $element = $article->find('.thumbnail', 0)
@@ -151,7 +151,7 @@ class NasestrechaBridge extends BridgeAbstract
      * @param object $article The article object.
      * @return string The date of the news article.
      */
-    private function extractNewsDate($article): string
+    private function extractNewsDate(simple_html_dom_node $article): string
     {
         // Check if date is set
         $element = $article->find('div.post__info', 0)->find('span', 0)
@@ -169,7 +169,7 @@ class NasestrechaBridge extends BridgeAbstract
      * @param object $article The article object.
      * @return string The description of the news article.
      */
-    private function extractNewsDescription($article)
+    private function extractNewsDescription(simple_html_dom_node $article)
     {
         // Extract description
         $element = $article->find('p.post__text', 0)
@@ -184,7 +184,7 @@ class NasestrechaBridge extends BridgeAbstract
      * @param object $article The article object.
      * @return string The title of the news article.
      */
-    private function extractNewsTitle($article)
+    private function extractNewsTitle(simple_html_dom_node $article)
     {
         // Extract title
         $element = $article->find('a.post__title', 0)

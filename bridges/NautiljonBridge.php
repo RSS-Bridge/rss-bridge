@@ -24,7 +24,7 @@ class NautiljonBridge extends BridgeAbstract
         ],
     ];
 
-    private function formatDate($fright): int|false|null
+    private function formatDate(?simple_html_dom_node $fright): int|false|null
     {
         preg_match('#^(.*)</a>(.*)<a(.*)$#', $fright, $matches);
         if ($matches) {

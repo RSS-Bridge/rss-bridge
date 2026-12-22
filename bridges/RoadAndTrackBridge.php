@@ -29,7 +29,7 @@ class RoadAndTrackBridge extends BridgeAbstract
     /**
      * @return string[]
      */
-    private function fixImages($content): array
+    private function fixImages(?simple_html_dom_node $content): array
     {
         $enclosures = [];
         foreach ($content->find('img') as $image) {

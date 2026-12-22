@@ -145,7 +145,7 @@ class EconomistBridge extends FeedExpander
     /**
      * @return array<int, mixed>
      */
-    private function processContent(\simple_html_dom $html, $elem): array
+    private function processContent(\simple_html_dom $html, ?simple_html_dom_node $elem): array
     {
         // Remove extra styles
         $styles = $elem->find('style');

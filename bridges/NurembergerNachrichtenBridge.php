@@ -120,7 +120,7 @@ class NurembergerNachrichtenBridge extends BridgeAbstract
         return $item;
     }
 
-    private function getTeaser($content): string
+    private function getTeaser(?simple_html_dom_node $content): string
     {
         $teaser = $content->find('p[class=article__teaser]', 0);
         if ($teaser === null) {

@@ -157,7 +157,7 @@ class Drive2ruBridge extends BridgeAbstract
         }
     }
 
-    private function adjustContent($content)
+    private function adjustContent(?simple_html_dom_node $content)
     {
         foreach ($content->find('div.o-group') as $node) {
             $node->outertext = '';
@@ -187,7 +187,7 @@ class Drive2ruBridge extends BridgeAbstract
         return $content . '<br><a href="' . $url . '#comments">Перейти к комментариям</a>';
     }
 
-    private function addReadMoreLink($content, $url): string
+    private function addReadMoreLink(?simple_html_dom_node $content, $url): string
     {
         if ($content !== null) {
             return preg_replace('!\s+!', ' ', str_replace('Читать дальше', '', $content->plaintext)) .

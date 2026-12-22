@@ -80,7 +80,7 @@ class GBAtempBridge extends BridgeAbstract
         }
     }
 
-    private function fetchPostContent($uri): string
+    private function fetchPostContent(string $uri): string
     {
         $html = getSimpleHTMLDOMCached($uri);
         $var = $html->find('#review_main', 0);
@@ -90,7 +90,7 @@ class GBAtempBridge extends BridgeAbstract
         return $this->cleanupPostContent($var->innertext);
     }
 
-    private function buildItem($uri, string $title, $author, int|false $timestamp, $thumbnail, string $content): array
+    private function buildItem(string $uri, string $title, $author, int|false $timestamp, $thumbnail, string $content): array
     {
         $item = [];
         $item['uri'] = $uri;
@@ -129,7 +129,7 @@ class GBAtempBridge extends BridgeAbstract
         return 0;
     }
 
-    private function findItemImage($item, string $selector)
+    private function findItemImage(simple_html_dom_node $item, string $selector)
     {
         $img = extractFromDelimiters($item->find($selector, 0)->style, 'url(', ')');
         $paramPos = strpos($img, '?');

@@ -223,7 +223,7 @@ function parse_mime_type($url)
 /**
  * https://stackoverflow.com/a/2510459
  */
-function format_bytes(int $bytes, $precision = 2): string
+function format_bytes(int $bytes, int $precision = 2): string
 {
     $units = ['B', 'KB', 'MB', 'GB', 'TB'];
 

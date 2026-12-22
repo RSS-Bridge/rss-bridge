@@ -289,7 +289,7 @@ class AuctionetBridge extends BridgeAbstract
         return $url . '?' . http_build_query($query);
     }
 
-    private function getDocumentTitle($data): string
+    private function getDocumentTitle(string $data): string
     {
         $title_elem = '<title>';
         $title_start = strpos($data, $title_elem);
@@ -304,7 +304,7 @@ class AuctionetBridge extends BridgeAbstract
      * as a HTML entities encoded JSON structure
      * which is used to hydrate the React component for the list of auctions
      */
-    private function parsePageData($data): array
+    private function parsePageData(string $data): array
     {
         $key = 'data-react-props="';
         $keyLength = strlen($key);

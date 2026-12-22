@@ -81,14 +81,14 @@ class CeskaTelevizeBridge extends BridgeAbstract
         return $this->fixChars(str_replace('Přehled dílů — ', '', $title->plaintext));
     }
 
-    private function getEpisodeDescription($element): ?string
+    private function getEpisodeDescription(simple_html_dom_node $element): ?string
     {
         $paragraph = $element->find('p[class^=content-]', 0) ?? $element->find('p', -1);
 
         return $paragraph === null ? null : $this->fixChars($paragraph->plaintext);
     }
 
-    private function getBroadcastDate($element): ?string
+    private function getBroadcastDate(simple_html_dom_node $element): ?string
     {
         $span = $element->find('div[class^=playTime-] span', 0);
         $span ??= $element->find('[data-testid=episode-item-broadcast] span', 0);
@@ -96,7 +96,7 @@ class CeskaTelevizeBridge extends BridgeAbstract
         return $span === null ? null : preg_replace('/[^0-9.]/', '', $span->plaintext);
     }
 
-    private function getImageUrl($element): ?string
+    private function getImageUrl(simple_html_dom_node $element): ?string
     {
         $image = $element->find('img', 0);
         if ($image === null) {

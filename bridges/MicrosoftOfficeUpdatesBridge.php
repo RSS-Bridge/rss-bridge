@@ -58,7 +58,7 @@ class MicrosoftOfficeUpdatesBridge extends BridgeAbstract
         }
     }
 
-    private function collectContent($version): string
+    private function collectContent(simple_html_dom_node $version): string
     {
         $content = '';
         $sibling = $version->next_sibling();

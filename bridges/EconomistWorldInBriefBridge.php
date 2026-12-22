@@ -133,7 +133,7 @@ class EconomistWorldInBriefBridge extends BridgeAbstract
         ];
     }
 
-    private function collectArticles($articles): void
+    private function collectArticles(?simple_html_dom_node $articles): void
     {
         $i = 0;
         $today = new Datetime();
@@ -167,7 +167,7 @@ class EconomistWorldInBriefBridge extends BridgeAbstract
         }
     }
 
-    private function addQuote($quote): void
+    private function addQuote(?simple_html_dom_node $quote): void
     {
         $today = new Datetime();
         $today->setTime(0, 0, 0, 0);

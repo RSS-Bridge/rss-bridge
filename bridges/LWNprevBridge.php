@@ -53,7 +53,7 @@ class LWNprevBridge extends BridgeAbstract
         }
     }
 
-    private function collectEdition($content): void
+    private function collectEdition(string $content): void
     {
         // Because the LWN page is written in loose HTML and not XHTML,
         // Simple HTML Dom is not accurate enough for the job
