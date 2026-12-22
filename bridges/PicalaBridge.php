@@ -27,7 +27,7 @@ class PicalaBridge extends BridgeAbstract
         ],
     ];
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('type') !== null) {
             return sprintf('%s/%s', static::URI, $this->getInput('type'));
@@ -41,7 +41,7 @@ class PicalaBridge extends BridgeAbstract
         return 'https://picala-static.s3.amazonaws.com/static/img/favicon/favicon-32x32.png';
     }
 
-    public function getDescription()
+    public function getDescription(): string
     {
         if ($this->getInput('type') !== null) {
             return sprintf('%s - %s', static::DESCRIPTION, array_search($this->getInput('type'), self::TYPES, true));
@@ -50,7 +50,7 @@ class PicalaBridge extends BridgeAbstract
         return parent::getDescription();
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('type') !== null) {
             return sprintf('%s - %s', static::NAME, array_search($this->getInput('type'), self::TYPES, true));

@@ -45,7 +45,7 @@ class WikipediaBridge extends BridgeAbstract
         ],
     ]];
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('language') !== null) {
             return 'https://'
@@ -56,7 +56,7 @@ class WikipediaBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getName()
+    public function getName(): string
     {
         switch ($this->getInput('subject')) {
             case 'tfa':

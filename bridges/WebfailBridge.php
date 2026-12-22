@@ -38,7 +38,7 @@ class WebfailBridge extends BridgeAbstract
         ],
     ];
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('language') === null) {
             return parent::getURI();

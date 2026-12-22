@@ -44,7 +44,7 @@ class PornhubBridge extends BridgeAbstract
         ],
     ]];
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('type') !== null && $this->getInput('q') !== null) {
             return 'PornHub ' . $this->getInput('type') . ':' . $this->getInput('q');

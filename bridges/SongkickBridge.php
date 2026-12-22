@@ -32,7 +32,7 @@ class SongkickBridge extends BridgeAbstract
         return sprintf(self::ARTIST_URI, $this->getInput('artistid'));
     }
 
-    public function getName()
+    public function getName(): string
     {
         if (! empty($this->name)) {
             return $this->name . ' - ' . parent::getName();

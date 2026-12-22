@@ -112,7 +112,7 @@ EOD;
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         switch ($this->queriedContext) {
             case 'By user':
@@ -122,7 +122,7 @@ EOD;
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         switch ($this->queriedContext) {
             case 'By user':

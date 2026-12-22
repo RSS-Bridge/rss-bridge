@@ -75,7 +75,7 @@ class PickyWallpapersBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('s') !== null && $this->getInput('r') !== null && $this->getInput('c') !== null) {
             $subcategory = $this->getInput('s');
@@ -91,7 +91,7 @@ class PickyWallpapersBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('s') !== null) {
             $subcategory = $this->getInput('s');

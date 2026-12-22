@@ -245,7 +245,7 @@ EOD;
         return Json::decode($json, false);
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('channel') !== null) {
             return $this->getInput('channel') . ' twitch videos';
@@ -254,7 +254,7 @@ EOD;
         return parent::getName();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('channel') !== null) {
             return self::URI . $this->getInput('channel');

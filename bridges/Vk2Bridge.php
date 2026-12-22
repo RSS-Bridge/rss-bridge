@@ -63,7 +63,7 @@ class Vk2Bridge extends BridgeAbstract
 
     private string $rateLimitCacheKey = 'vk2_rate_limit';
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('u') !== null) {
             return urljoin(static::URI, urlencode($this->getInput('u')));

@@ -140,7 +140,7 @@ EOD
     // $Item variable needs to be accessible from multiple functions without passing
     private array $item = [];
 
-    public function getName()
+    public function getName(): string
     {
         switch ($this->queriedContext) {
             case 'By keyword or hashtag':

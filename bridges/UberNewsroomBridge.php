@@ -164,7 +164,7 @@ class UberNewsroomBridge extends BridgeAbstract
         return parent::getURI() . '/newsroom';
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('region') !== null) {
             return $this->regionName . ' - Uber Newsroom';

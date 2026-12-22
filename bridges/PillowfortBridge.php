@@ -70,7 +70,7 @@ class PillowfortBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         $name = $this->getUsername();
         if ($name != '') {
@@ -79,7 +79,7 @@ class PillowfortBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $name = $this->getUsername();
         if ($name != '') {

@@ -38,7 +38,7 @@ class TriabolosNewsBridge extends BridgeAbstract
         ],
     ];
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('category') !== null) {
             return sprintf('%s/news/%s', static::URI, $this->getInput('category'));
@@ -47,7 +47,7 @@ class TriabolosNewsBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getDescription()
+    public function getDescription(): string
     {
         if ($this->getInput('category') !== null) {
             return sprintf('%s - %s', static::DESCRIPTION, array_search($this->getInput('category'), self::CATEGORIES, true));
@@ -56,7 +56,7 @@ class TriabolosNewsBridge extends BridgeAbstract
         return parent::getDescription();
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('category') !== null) {
             return sprintf('%s - %s', static::NAME, array_search($this->getInput('category'), self::CATEGORIES, true));

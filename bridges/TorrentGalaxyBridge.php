@@ -99,7 +99,7 @@ HTML;
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('search') !== null) {
             return $this->getInput('search') . ' : ' . self::NAME;
@@ -107,7 +107,7 @@ HTML;
         return parent::getName();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('search') !== null) {
             return self::URI
@@ -117,7 +117,7 @@ HTML;
         return parent::getURI();
     }
 
-    public function getDescription()
+    public function getDescription(): string
     {
         if ($this->getInput('search') !== null) {
             return 'Latest torrents for "' . $this->getInput('search') . '"';
@@ -125,7 +125,7 @@ HTML;
         return parent::getDescription();
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         if ($this->getInput('search') !== null) {
             return self::URI . '/common/favicon/favicon.ico';

@@ -56,7 +56,7 @@ class VkBridge extends BridgeAbstract
 
     private string $urlRegex = '/vk\.com\/([\w.]+)/';
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('u') !== null) {
             return static::URI . urlencode($this->getInput('u'));

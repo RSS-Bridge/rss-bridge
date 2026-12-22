@@ -53,7 +53,7 @@ class WikiLeaksBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('category') !== null) {
             return static::URI . '/' . $this->getInput('category') . '.html';
@@ -62,7 +62,7 @@ class WikiLeaksBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('category') !== null) {
             $category = array_search(

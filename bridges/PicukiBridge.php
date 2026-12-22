@@ -36,7 +36,7 @@ class PicukiBridge extends BridgeAbstract
         ],
     ];
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('u') !== null) {
             return urljoin(self::URI, '/profile/' . $this->getInput('u'));
@@ -117,7 +117,7 @@ class PicukiBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('u') !== null) {
             return $this->getInput('u') . ' - Picuki';

@@ -131,7 +131,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if (! empty($this->feedUrl)) {
             return $this->feedUrl;
@@ -140,7 +140,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getName()
+    public function getName(): string
     {
         if (! empty($this->feedName)) {
             return $this->feedName . ' - YouTube Posts Tab';

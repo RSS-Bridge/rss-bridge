@@ -103,7 +103,7 @@ HTML;
         return parent::getIcon();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('u')) {
             return self::URI . $this->getInput('u') . '/' . $this->getInput('t');
@@ -112,7 +112,7 @@ HTML;
         return parent::getURI();
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->feedTitle) {
             return $this->feedTitle . ' - ' . ucfirst($this->getInput('t')) . ' - ' . self::NAME;

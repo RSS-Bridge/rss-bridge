@@ -50,7 +50,7 @@ class VkVideoBridge extends BridgeAbstract
 
     private ?string $feedName = null;
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('u')) {
             return self::URI . '/' . $this->extractChannelHandle($this->getInput('u'));
