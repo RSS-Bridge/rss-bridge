@@ -381,7 +381,7 @@ HTML;
         $downloads = '';
 
         foreach ($html->find('a') as $index => $a) {
-            if ($skipFirst === true && $index === 0) {
+            if ($skipFirst && $index === 0) {
                 continue;
             }
 
