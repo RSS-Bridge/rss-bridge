@@ -103,7 +103,7 @@ class GQMagazineBridge extends BridgeAbstract
                     default => $this->getDomain() . '/' . $uri,
                 };
                 $article = $this->loadFullArticle($item['uri']);
-                if ($article) {
+                if ($article instanceof \simple_html_dom_node) {
                     $item['content'] = $this->replaceUriInHtmlElement($article);
                 } else {
                     $item['content'] = "<strong>Article body couldn't be loaded</strong>. It must be a bug!";
