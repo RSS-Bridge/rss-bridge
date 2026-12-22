@@ -51,7 +51,7 @@ class GatesNotesBridge extends BridgeAbstract
         }
     }
 
-    protected function getItemContent($articleUri): string
+    protected function getItemContent(string $articleUri): string
     {
         // We need to change the headers as the normal desktop website
         // use canvas-based image carousels for some pictures

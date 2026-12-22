@@ -244,7 +244,7 @@ class InstagramBridge extends BridgeAbstract
     /**
      * @return array<int, list|string>
      */
-    protected function getInstagramSidecarData($uri, $postTitle, $mediaInfo, $textContent): array
+    protected function getInstagramSidecarData($uri, $postTitle, $mediaInfo, string $textContent): array
     {
         $enclosures = [];
         $content = '';
@@ -276,7 +276,7 @@ class InstagramBridge extends BridgeAbstract
     /**
      * @return array<int, mixed[]|string>
      */
-    protected function getInstagramVideoData($uri, $mediaURI, $mediaInfo, $textContent): array
+    protected function getInstagramVideoData($uri, $mediaURI, $mediaInfo, string $textContent): array
     {
         $videoUrl = $mediaInfo->video_url ?? '';
 

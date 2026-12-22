@@ -492,7 +492,7 @@ class TwitterClient
         return Json::decode(getContents($url, $this->createHttpHeaders($oauth)), false);
     }
 
-    private function createHttpHeaders($oauth = null): array
+    private function createHttpHeaders(?string $oauth = null): array
     {
         $headers = [
             'authorization' => sprintf('Bearer %s', $this->authorization),

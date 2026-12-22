@@ -411,7 +411,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
         $time_selector = null,
         $time_format = null,
         $content_cleanup = null,
-        $title_default = null,
+        ?string $title_default = null,
         $remove_styling = false
     ): array {
         $article_content = convertLazyLoading($entry_html);

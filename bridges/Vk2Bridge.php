@@ -335,7 +335,7 @@ class Vk2Bridge extends BridgeAbstract
     /**
      * @param array<string, mixed> $params
      */
-    protected function api($method, array $params, $expected_error_codes = [])
+    protected function api(string $method, array $params, array $expected_error_codes = [])
     {
         $access_token = $this->getOption('access_token');
         if (! $access_token) {
