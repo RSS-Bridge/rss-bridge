@@ -52,7 +52,7 @@ class VkBridge extends BridgeAbstract
 
     protected $pageName;
 
-    protected $tz = 0;
+    protected int $tz = 0;
 
     private string $urlRegex = '/vk\.com\/([\w.]+)/';
 

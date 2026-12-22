@@ -162,7 +162,7 @@ class ARDAudiothekBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         if (! empty($this->icon)) {
             return $this->icon;

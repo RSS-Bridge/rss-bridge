@@ -39,12 +39,12 @@ class FiderBridge extends BridgeAbstract
 
     private ?string $title = null;
 
-    public function getName()
+    public function getName(): string
     {
         return $this->title ?? parent::getName();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return $this->posturi ?? parent::getURI();
     }

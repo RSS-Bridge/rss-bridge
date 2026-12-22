@@ -573,7 +573,7 @@ EOD;
         usort($this->items, [self::class, 'compareTweetId']);
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return $this->feedIconUrl ?? parent::getIcon();
     }

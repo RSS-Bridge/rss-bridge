@@ -55,7 +55,7 @@ class Vk2Bridge extends BridgeAbstract
         ],
     ];
 
-    protected $ownerNames = [];
+    protected array $ownerNames = [];
 
     protected $pageName;
 

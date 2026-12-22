@@ -43,7 +43,7 @@ Returns feeds for bug comments';
 
     private string $bugid = '';
 
-    private $bugdesc = '';
+    private ?string $bugdesc = '';
 
     public function getIcon(): string
     {

@@ -22,7 +22,7 @@ class GitHubGistBridge extends BridgeAbstract
         ],
     ]];
 
-    private $filename;
+    private ?string $filename = null;
 
     public function getURI(): string
     {

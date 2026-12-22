@@ -55,7 +55,7 @@ class XenForoBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 7200; // 10 minutes
 
-    private $title = '';
+    private ?string $title = '';
 
     private string|false $threadurl = '';
 

@@ -56,7 +56,7 @@ class BugzillaBridge extends BridgeAbstract
 
     private ?string $title = null;
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->title !== null) {
             return $this->title;
@@ -64,7 +64,7 @@ class BugzillaBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return $this->buguri ?? parent::getURI();
     }

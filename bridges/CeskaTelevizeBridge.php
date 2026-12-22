@@ -130,12 +130,12 @@ class CeskaTelevizeBridge extends BridgeAbstract
         return html_entity_decode($text, ENT_QUOTES, 'UTF-8');
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return $this->feedUri ?? parent::getURI();
     }
 
-    public function getName()
+    public function getName(): string
     {
         return $this->feedName ?? parent::getName();
     }

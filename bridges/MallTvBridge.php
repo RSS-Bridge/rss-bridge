@@ -72,12 +72,12 @@ class MallTvBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return $this->feedUri ?? parent::getURI();
     }
 
-    public function getName()
+    public function getName(): string
     {
         return $this->feedName ?? parent::getName();
     }

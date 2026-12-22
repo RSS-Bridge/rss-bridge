@@ -24,7 +24,7 @@ class UrlebirdBridge extends BridgeAbstract
         ],
     ];
 
-    private $title;
+    private ?string $title = null;
 
     public function collectData(): void
     {
@@ -88,7 +88,7 @@ class UrlebirdBridge extends BridgeAbstract
         return str_replace($path, $encodedPath, $url);
     }
 
-    public function getName()
+    public function getName(): string
     {
         return $this->title ?: parent::getName();
     }

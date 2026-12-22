@@ -19,7 +19,7 @@ class NovelUpdatesBridge extends BridgeAbstract
         ],
     ]];
 
-    private $seriesTitle = '';
+    private ?string $seriesTitle = '';
 
     public function getURI(): string
     {

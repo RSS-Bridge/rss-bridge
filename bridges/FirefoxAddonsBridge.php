@@ -22,7 +22,7 @@ class FirefoxAddonsBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 3600;
 
-    private $feedName = '';
+    private ?string $feedName = '';
 
     public function collectData(): void
     {

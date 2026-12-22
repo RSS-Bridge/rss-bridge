@@ -80,7 +80,7 @@ class Drive2ruBridge extends BridgeAbstract
         ],
     ];
 
-    private $title;
+    private ?string $title = null;
 
     private function getUserContent(string $url): void
     {
@@ -221,7 +221,7 @@ class Drive2ruBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         return $this->title ?: parent::getName();
     }

@@ -24,7 +24,7 @@ class ScribdBridge extends BridgeAbstract
 
     private string $profileUrlRegex = '/scribd\.com\/(user\/[0-9]+\/[\w-]+)\/?/';
 
-    private $feedName = '';
+    private ?string $feedName = '';
 
     public function collectData(): void
     {

@@ -25,7 +25,7 @@ class SeznamZpravyBridge extends BridgeAbstract
 
     private ?string $feedName = null;
 
-    public function getName()
+    public function getName(): string
     {
         return $this->feedName ?? parent::getName();
     }
