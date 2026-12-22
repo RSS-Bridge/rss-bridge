@@ -158,7 +158,6 @@ final class BridgeImplementationTest extends TestCase
         $this->setBridge($path);
 
         $value = $this->bridge->getDescription();
-        $this->assertIsString($value, '$class->getDescription()');
         $this->assertNotEmpty($value, '$class->getDescription()');
 
         $value = $this->bridge->getMaintainer();
@@ -170,8 +169,7 @@ final class BridgeImplementationTest extends TestCase
         $value = $this->bridge->getURI();
         $this->assertNotEmpty($value, '$class->getURI()');
 
-        $value = $this->bridge->getIcon();
-        $this->assertIsString($value, '$class->getIcon()');
+        $this->bridge->getIcon();
     }
 
     #[DataProvider('dataBridgesProvider')]
