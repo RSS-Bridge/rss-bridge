@@ -193,7 +193,6 @@ abstract class XPathAbstract extends BridgeAbstract
 
     /**
      * Source Web page URL (should provide either HTML or XML content)
-     * @return string
      */
     protected function getSourceUrl(): string
     {
@@ -202,7 +201,6 @@ abstract class XPathAbstract extends BridgeAbstract
 
     /**
      * XPath expression for extracting the feed title from the source page
-     * @return string
      */
     protected function getExpressionTitle(): string
     {
@@ -211,7 +209,6 @@ abstract class XPathAbstract extends BridgeAbstract
 
     /**
      * XPath expression for extracting the feed favicon from the source page
-     * @return string
      */
     protected function getExpressionIcon(): string
     {
@@ -220,7 +217,6 @@ abstract class XPathAbstract extends BridgeAbstract
 
     /**
      * XPath expression for extracting the feed items from the source page
-     * @return string
      */
     protected function getExpressionItem(): string
     {
@@ -229,7 +225,6 @@ abstract class XPathAbstract extends BridgeAbstract
 
     /**
      * XPath expression for extracting an item title from the item context
-     * @return string
      */
     protected function getExpressionItemTitle(): string
     {
@@ -238,7 +233,6 @@ abstract class XPathAbstract extends BridgeAbstract
 
     /**
      * XPath expression for extracting an item's content from the item context
-     * @return string
      */
     protected function getExpressionItemContent(): string
     {
@@ -247,7 +241,6 @@ abstract class XPathAbstract extends BridgeAbstract
 
     /**
      * XPath expression for extracting an item link from the item context
-     * @return string
      */
     protected function getExpressionItemUri(): string
     {
@@ -256,7 +249,6 @@ abstract class XPathAbstract extends BridgeAbstract
 
     /**
      * XPath expression for extracting an item author from the item context
-     * @return string
      */
     protected function getExpressionItemAuthor(): string
     {
@@ -265,7 +257,6 @@ abstract class XPathAbstract extends BridgeAbstract
 
     /**
      * XPath expression for extracting an item timestamp from the item context
-     * @return string|null
      */
     protected function getExpressionItemTimestamp(): ?string
     {
@@ -275,7 +266,6 @@ abstract class XPathAbstract extends BridgeAbstract
     /**
      * XPath expression for extracting item enclosures (media content like
      * images or movies) from the item context
-     * @return string
      */
     protected function getExpressionItemEnclosures(): string
     {
@@ -284,7 +274,6 @@ abstract class XPathAbstract extends BridgeAbstract
 
     /**
      * XPath expression for extracting an item category from the item context
-     * @return string
      */
     protected function getExpressionItemCategories(): string
     {
@@ -310,8 +299,6 @@ abstract class XPathAbstract extends BridgeAbstract
     /**
      * Internal helper method for quickly accessing all the user defined constants
      * in derived classes
-     *
-     * @return bool|string|null
      */
     private function getParam(string $name): string|bool|null
     {
