@@ -33,7 +33,7 @@ class AcademiaBridge extends BridgeAbstract
         ],
     ];
 
-    public function getName()
+    public function getName(): string
     {
         $topic = $this->getInput('topic');
         if ($topic) {

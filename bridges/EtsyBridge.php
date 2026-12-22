@@ -72,7 +72,7 @@ class EtsyBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('query') !== null) {
             $uri = self::URI . '/search?q=' . urlencode($this->getInput('query'));

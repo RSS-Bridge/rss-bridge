@@ -26,7 +26,7 @@ class EBayBridge extends BridgeAbstract
         ],
     ]];
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('url')) {
             # make sure we order by the most recently listed offers
@@ -42,7 +42,7 @@ class EBayBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getName()
+    public function getName(): string
     {
         $url = $this->getInput('url');
         if (! $url) {

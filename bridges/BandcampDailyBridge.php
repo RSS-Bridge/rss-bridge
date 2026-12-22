@@ -131,7 +131,7 @@ class BandcampDailyBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         switch ($this->queriedContext) {
             case 'Latest articles':
@@ -147,7 +147,7 @@ class BandcampDailyBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         switch ($this->queriedContext) {
             case 'Latest articles':

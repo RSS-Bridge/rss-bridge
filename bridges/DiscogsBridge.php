@@ -176,7 +176,7 @@ class DiscogsBridge extends BridgeAbstract
         return self::URI;
     }
 
-    public function getName()
+    public function getName(): string
     {
         return static::NAME;
     }

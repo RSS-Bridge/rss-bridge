@@ -97,7 +97,7 @@ class AmazonBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('tld') !== null && $this->getInput('q') !== null) {
             return 'Amazon.' . $this->getInput('tld') . ': ' . $this->getInput('q');

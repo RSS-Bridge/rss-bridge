@@ -118,7 +118,7 @@ class AnimeUltimeBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('type') !== null) {
             return 'Latest ' . $this->getKey('type') . ' - Anime-Ultime';

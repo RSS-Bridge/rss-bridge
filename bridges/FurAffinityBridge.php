@@ -686,7 +686,7 @@ class FurAffinityBridge extends BridgeAbstract
         }
     }
 
-    public function getDescription()
+    public function getDescription(): string
     {
         switch ($this->queriedContext) {
             case 'Search':
@@ -719,7 +719,7 @@ class FurAffinityBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         switch ($this->queriedContext) {
             case 'Search':
@@ -839,7 +839,7 @@ class FurAffinityBridge extends BridgeAbstract
         return $html;
     }
 
-    private function getFASimpleHTMLDOM($url, bool $cache = false)
+    private function getFASimpleHTMLDOM($url, bool $cache = false): simple_html_dom
     {
         $header = [
             'Cookie: ' . $this->FA_AUTH_COOKIE,
@@ -867,7 +867,7 @@ class FurAffinityBridge extends BridgeAbstract
         }
     }
 
-    private function itemsFromJournalList($html, int $limit): void
+    private function itemsFromJournalList(\simple_html_dom $html, int $limit): void
     {
         foreach ($html->find('table[id^=jid:]') as $journal) {
             # allows limit = -1 to mean 'unlimited'
@@ -893,7 +893,7 @@ class FurAffinityBridge extends BridgeAbstract
         }
     }
 
-    private function itemsFromJournal($html): void
+    private function itemsFromJournal(\simple_html_dom $html): void
     {
         $this->setReferrerPolicy($html);
         $item = [];
@@ -993,7 +993,7 @@ class FurAffinityBridge extends BridgeAbstract
         }
     }
 
-    private function isHiddenSubmission($html): bool
+    private function isHiddenSubmission(\simple_html_dom $html): bool
     {
         // Disabled accounts prevents their userpage, gallery, favorites and journals from being viewed.
         // Submissions can require maturity limit or logged-in account.

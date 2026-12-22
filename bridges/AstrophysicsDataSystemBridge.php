@@ -29,7 +29,7 @@ class AstrophysicsDataSystemBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->queriedContext === 'Publications') {
             return self::URI . '/search/?q=' . urlencode($this->getInput('query'));

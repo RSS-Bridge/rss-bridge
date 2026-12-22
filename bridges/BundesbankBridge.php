@@ -37,7 +37,7 @@ class BundesbankBridge extends BridgeAbstract
         return self::URI . 'resource/crblob/1890/a7f48ee0ae35348748121770ba3ca009/mL/favicon-ico-data.ico';
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         switch ($this->getInput(self::PARAM_LANG)) {
             case self::LANG_EN:

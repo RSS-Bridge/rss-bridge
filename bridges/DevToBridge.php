@@ -49,7 +49,7 @@ class DevToBridge extends BridgeAbstract
         ],
     ];
 
-    public function getURI()
+    public function getURI(): string
     {
         switch ($this->queriedContext) {
             case self::CONTEXT_BY_TAG:
@@ -115,7 +115,7 @@ EOD;
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('tag') !== null) {
             return ucfirst($this->getInput('tag')) . ' - dev.to';

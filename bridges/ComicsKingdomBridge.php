@@ -52,7 +52,7 @@ class ComicsKingdomBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('comicname') !== null) {
             $params = [
@@ -70,7 +70,7 @@ class ComicsKingdomBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->comicName) {
             return $this->comicName . ' - Comics Kingdom';

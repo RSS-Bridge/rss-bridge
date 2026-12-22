@@ -60,7 +60,7 @@ class BakaUpdatesMangaReleasesBridge extends BridgeAbstract
         return self::URI;
     }
 
-    public function getName()
+    public function getName(): string
     {
         if (! empty($this->feedName)) {
             return $this->feedName . ' - ' . self::NAME;

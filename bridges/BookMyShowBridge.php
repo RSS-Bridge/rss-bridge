@@ -1435,7 +1435,7 @@ EOT;
     /**
      * Generates the RSS Feed title
      */
-    public function getName()
+    public function getName(): string
     {
         $city = $this->getInput('city');
         $category = $this->getInput('category');

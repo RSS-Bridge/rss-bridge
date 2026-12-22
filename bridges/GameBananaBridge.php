@@ -108,7 +108,7 @@ class GameBananaBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         $name = parent::getName();
         if ($this->title !== null) {

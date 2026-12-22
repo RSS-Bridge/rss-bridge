@@ -141,7 +141,7 @@ class AlpinePackagesBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         $packageName = $this->getInput('package');
         $branchName = $this->getInput('branch');
