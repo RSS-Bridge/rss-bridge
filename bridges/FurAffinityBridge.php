@@ -867,7 +867,7 @@ class FurAffinityBridge extends BridgeAbstract
         }
     }
 
-    private function itemsFromJournalList($html, int $limit): void
+    private function itemsFromJournalList(\simple_html_dom $html, int $limit): void
     {
         foreach ($html->find('table[id^=jid:]') as $journal) {
             # allows limit = -1 to mean 'unlimited'
@@ -893,7 +893,7 @@ class FurAffinityBridge extends BridgeAbstract
         }
     }
 
-    private function itemsFromJournal($html): void
+    private function itemsFromJournal(\simple_html_dom $html): void
     {
         $this->setReferrerPolicy($html);
         $item = [];
