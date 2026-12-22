@@ -140,7 +140,7 @@ class GithubPackagesBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         $packagetype = $this->getInput('packagetype');
         if ($this->getInput('organization')) {

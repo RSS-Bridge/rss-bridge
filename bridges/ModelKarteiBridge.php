@@ -112,7 +112,7 @@ class ModelKarteiBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         if (! empty($this->feedName)) {
             return $this->feedName . ' - ' . self::NAME;

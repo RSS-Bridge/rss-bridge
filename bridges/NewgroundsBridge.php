@@ -67,7 +67,7 @@ EOD;
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('username')) {
             return sprintf('%s - %s', $this->getInput('username'), self::NAME);
@@ -75,7 +75,7 @@ EOD;
         return parent::getName();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('username')) {
             return sprintf('https://%s.newgrounds.com/art', $this->getInput('username'));

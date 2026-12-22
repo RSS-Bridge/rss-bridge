@@ -172,7 +172,7 @@ class MangaDexBridge extends BridgeAbstract
         return $uri;
     }
 
-    public function getName()
+    public function getName(): string
     {
         switch ($this->queriedContext) {
             case 'Title Chapters':

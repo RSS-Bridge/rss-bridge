@@ -66,7 +66,7 @@ class GogsBridge extends BridgeAbstract
      * Note: detectParamters doesn't make sense for this bridge because there is
      * no "single" host for this service. Anyone can host it.
      */
-    public function getURI()
+    public function getURI(): string
     {
         switch ($this->queriedContext) {
             case 'Commits':
@@ -98,7 +98,7 @@ class GogsBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         switch ($this->queriedContext) {
             case 'Commits':

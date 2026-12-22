@@ -52,7 +52,7 @@ class NotAlwaysBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('filter') !== null) {
             return $this->getInput('filter') . ' - NotAlways';
@@ -61,7 +61,7 @@ class NotAlwaysBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('filter') !== null) {
             return self::URI . $this->getInput('filter') . '/';

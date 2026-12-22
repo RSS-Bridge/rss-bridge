@@ -126,7 +126,7 @@ class GoComicsBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('comicname') !== null) {
             return self::URI . urlencode($this->getInput('comicname'));
@@ -135,7 +135,7 @@ class GoComicsBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('comicname') !== null) {
             return $this->getInput('comicname') . ' - GoComics';

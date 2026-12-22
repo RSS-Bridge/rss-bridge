@@ -129,7 +129,7 @@ class GBAtempBridge extends BridgeAbstract
         return 0;
     }
 
-    private function findItemImage(simple_html_dom_node $item, string $selector)
+    private function findItemImage(simple_html_dom_node $item, string $selector): string
     {
         $img = extractFromDelimiters($item->find($selector, 0)->style, 'url(', ')');
         $paramPos = strpos($img, '?');
@@ -142,7 +142,7 @@ class GBAtempBridge extends BridgeAbstract
         return urljoin(self::URI, $img);
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('type') !== null) {
             return 'GBAtemp ' . $this->getKey('type');

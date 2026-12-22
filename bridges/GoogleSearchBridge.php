@@ -76,7 +76,7 @@ class GoogleSearchBridge extends BridgeAbstract
         usort($this->items, fn (array $a, array $b): int => $b['timestamp'] <=> $a['timestamp']);
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('q')) {
             $queryParameters = [
@@ -93,7 +93,7 @@ class GoogleSearchBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('q') !== null) {
             return $this->getInput('q') . ' - Google search';

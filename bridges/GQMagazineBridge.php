@@ -120,7 +120,7 @@ class GQMagazineBridge extends BridgeAbstract
      * @param $uri The article URI
      * @return simple_html_dom_node|null The article content
      */
-    private function loadFullArticle($uri)
+    private function loadFullArticle($uri): ?simple_html_dom_node
     {
         $html = getSimpleHTMLDOMCached($uri);
         return $html->find('article', 0);

@@ -106,7 +106,7 @@ class GitHubReleaseBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         $owner = $this->getInput('owner');
         $repo = $this->getInput('repo');
@@ -116,7 +116,7 @@ class GitHubReleaseBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $owner = $this->getInput('owner');
         $repo = $this->getInput('repo');

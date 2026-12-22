@@ -100,7 +100,7 @@ class ManyVidsBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->htmlDom instanceof \simple_html_dom) {
             $profileNameElement = $this->htmlDom->find('[class^="ProfileAboutMeUI_stageName__"]', 0);
@@ -118,7 +118,7 @@ class ManyVidsBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getUri()
+    public function getUri(): string
     {
         if ($this->parsedProfileInput !== null) {
             return sprintf('%s/Profile/%s/Store/Videos', self::URI, $this->parsedProfileInput);

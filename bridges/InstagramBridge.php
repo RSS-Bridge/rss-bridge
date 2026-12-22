@@ -370,7 +370,7 @@ class InstagramBridge extends BridgeAbstract
         return '';
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('u') !== null) {
             return $this->getInput('u') . ' - Instagram';
@@ -379,7 +379,7 @@ class InstagramBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('u') !== null) {
             return self::URI . urlencode($this->getInput('u')) . '/';

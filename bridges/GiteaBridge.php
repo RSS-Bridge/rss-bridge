@@ -88,7 +88,7 @@ class GiteaBridge extends BridgeAbstract
         return 'https://gitea.io/images/gitea.png';
     }
 
-    public function getName()
+    public function getName(): string
     {
         switch ($this->queriedContext) {
             case 'Commits':
@@ -106,7 +106,7 @@ class GiteaBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         switch ($this->queriedContext) {
             case 'Commits':

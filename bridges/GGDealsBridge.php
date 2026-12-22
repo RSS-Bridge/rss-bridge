@@ -106,7 +106,7 @@ class GGDealsBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         $name = parent::getName();
         if ($this->getInput('slug')) {
@@ -116,7 +116,7 @@ class GGDealsBridge extends BridgeAbstract
         return $name;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $uri = parent::getURI();
         if ($this->getInput('slug')) {

@@ -50,7 +50,7 @@ class KemonoBridge extends BridgeAbstract
         return str_contains($haystack, 'fans');
     }
 
-    private function baseURI()
+    private function baseURI(): string
     {
         if ($this->isCoomer()) {
             return 'https://coomer.st/';
@@ -105,7 +105,7 @@ class KemonoBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         $name = parent::getName();
         if ($this->author !== null) {

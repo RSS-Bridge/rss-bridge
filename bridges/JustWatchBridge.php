@@ -215,7 +215,7 @@ class JustWatchBridge extends BridgeAbstract
         return 'https://www.justwatch.com/' . $this->getInput('country');
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('country') !== null) {
             return 'JustWatch - ' . $this->getKey('country') . ' - ' . $this->getKey('mediatype');

@@ -35,7 +35,7 @@ EOF;
         ],
     ]];
 
-    private function getHostname()
+    private function getHostname(): string
     {
         $scheme = parse_url($this->getInput('url'), PHP_URL_SCHEME);
         $host = parse_url($this->getInput('url'), PHP_URL_HOST);

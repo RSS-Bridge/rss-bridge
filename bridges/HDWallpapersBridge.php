@@ -79,7 +79,7 @@ class HDWallpapersBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('c') !== null && $this->getInput('r') !== null) {
             return 'HDWallpapers - '

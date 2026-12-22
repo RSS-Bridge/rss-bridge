@@ -59,7 +59,7 @@ class NationalGeographicBridge extends BridgeAbstract
         '94d87d74-f41a-4a32-9acd-b591ba2df288-f5-m2',
     ];
 
-    public function getURI()
+    public function getURI(): string
     {
         switch ($this->queriedContext) {
             case self::CONTEXT_BY_TOPIC:
@@ -92,7 +92,7 @@ class NationalGeographicBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         switch ($this->queriedContext) {
             case self::CONTEXT_BY_TOPIC:

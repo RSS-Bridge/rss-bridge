@@ -68,7 +68,7 @@ class JustETFBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $uri = static::URI;
 

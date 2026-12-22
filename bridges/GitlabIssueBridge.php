@@ -56,7 +56,7 @@ class GitlabIssueBridge extends BridgeAbstract
         ],
     ];
 
-    public function getName()
+    public function getName(): string
     {
         $name = $this->getInput('h') . '/' . $this->getInput('u') . '/' . $this->getInput('p');
         switch ($this->queriedContext) {
@@ -222,7 +222,7 @@ class GitlabIssueBridge extends BridgeAbstract
         return $html;
     }
 
-    private function parseAuthor(\simple_html_dom $description_html)
+    private function parseAuthor(\simple_html_dom $description_html): ?string
     {
         $description_html = $this->fixImgSrc($description_html);
 

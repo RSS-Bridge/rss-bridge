@@ -70,7 +70,7 @@ class GithubIssueBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         $owner = $this->getInput('u');
         $repo = $this->getInput('p');
@@ -88,7 +88,7 @@ class GithubIssueBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $owner = $this->getInput('u');
         $repo = $this->getInput('p');

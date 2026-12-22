@@ -187,7 +187,7 @@ class MarktplaatsBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('q') !== null) {
             return $this->getInput('q') . ' - Marktplaats';
