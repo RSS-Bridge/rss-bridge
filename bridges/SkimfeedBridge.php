@@ -424,7 +424,7 @@ class SkimfeedBridge extends BridgeAbstract
         ],
     ];
 
-    public function getURI()
+    public function getURI(): string
     {
         switch ($this->queriedContext) {
             case self::CONTEXT_NEWS_BOX:
@@ -479,7 +479,7 @@ class SkimfeedBridge extends BridgeAbstract
         return null;
     }
 
-    public function getName()
+    public function getName(): string
     {
         switch ($this->queriedContext) {
             case self::CONTEXT_NEWS_BOX:

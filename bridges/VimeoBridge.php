@@ -33,7 +33,7 @@ class VimeoBridge extends BridgeAbstract
         ],
     ];
 
-    public function getURI()
+    public function getURI(): string
     {
         if (
             ($query = $this->getInput('q'))

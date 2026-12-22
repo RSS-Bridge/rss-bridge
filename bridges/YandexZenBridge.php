@@ -101,7 +101,7 @@ EOT);
         return $this->getInput('channelURL');
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->channelRealName === null) {
             return parent::getName();

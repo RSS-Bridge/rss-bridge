@@ -165,7 +165,7 @@ class PikabuBridge extends BridgeAbstract
         ],
     ];
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('tag')) {
             $uri = self::URI . '/tag/' . rawurlencode($this->getInput('tag'));
@@ -204,7 +204,7 @@ class PikabuBridge extends BridgeAbstract
         return 'https://cs.pikabu.ru/assets/images/apple-touch-icon-152x152.png';
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('tag')) {
             // old tag feeds with filter=hot have no label in the tag list

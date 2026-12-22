@@ -56,7 +56,7 @@ class PirateCommunityBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('t') !== null) {
             return self::URI

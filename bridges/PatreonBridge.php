@@ -294,7 +294,7 @@ class PatreonBridge extends BridgeAbstract
         return json_decode(getContents($url, $header, $opts));
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('creator') !== null) {
             $html = $this->getCreatorPage();
@@ -329,7 +329,7 @@ class PatreonBridge extends BridgeAbstract
         throwServerException('Too many redirects for ' . $this->getURI());
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('creator') !== null) {
             return self::URI . $this->getInput('creator');

@@ -169,7 +169,7 @@ EOD
         return null;
     }
 
-    public function getName()
+    public function getName(): string
     {
         switch ($this->queriedContext) {
             case 'By keyword or hashtag':
@@ -190,7 +190,7 @@ EOD
         return 'Twitter ' . $specific . $this->getInput($param);
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         switch ($this->queriedContext) {
             case 'By keyword or hashtag':

@@ -61,7 +61,7 @@ class XenForoBridge extends BridgeAbstract
 
     private ?string $version = null; // Holds the XenForo version
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->queriedContext == self::CONTEXT_THREAD) {
             return $this->title . ' - ' . static::NAME;

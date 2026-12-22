@@ -83,7 +83,7 @@ class ProjectMuseBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         $journalName = $this->getKey('journal');
         if ($journalName) {

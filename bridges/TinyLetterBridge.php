@@ -20,7 +20,7 @@ class TinyLetterBridge extends BridgeAbstract
         ],
     ];
 
-    public function getName()
+    public function getName(): string
     {
         $username = $this->getInput('username');
         if ($username !== null) {
@@ -30,7 +30,7 @@ class TinyLetterBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $username = $this->getInput('username');
         if ($username !== null) {

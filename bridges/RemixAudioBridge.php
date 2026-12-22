@@ -68,7 +68,7 @@ class RemixAudioBridge extends BridgeAbstract
         return parent::getIcon();
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->feedTitle) {
             return $this->feedTitle . ' - ' . self::NAME;
@@ -77,7 +77,7 @@ class RemixAudioBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $profile = $this->getProfile();
         if ($profile) {

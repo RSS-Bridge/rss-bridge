@@ -88,7 +88,7 @@ class PixivBridge extends BridgeAbstract
     // Hold the username for getName()
     private $username;
 
-    public function getName()
+    public function getName(): string
     {
         switch ($this->queriedContext) {
             case 'Tag':
@@ -105,7 +105,7 @@ class PixivBridge extends BridgeAbstract
         return 'Pixiv ' . $this->getKey('mode') . " from {$context} {$query}";
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         switch ($this->queriedContext) {
             case 'Tag':
