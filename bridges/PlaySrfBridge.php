@@ -79,7 +79,7 @@ class PlaySrfBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         if (! empty($this->title)) {
             return $this->title;

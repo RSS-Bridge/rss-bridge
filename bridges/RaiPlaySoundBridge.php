@@ -90,7 +90,7 @@ class RaiPlaySoundBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if (! empty($this->uri)) {
             return $this->uri;

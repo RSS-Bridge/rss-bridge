@@ -96,7 +96,7 @@ class GovTrackBridge extends FeedExpander
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         $name = parent::getName();
         if ($this->getInput('feed') != null) {

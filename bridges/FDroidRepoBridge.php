@@ -155,7 +155,7 @@ EOD;
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if (empty($this->queriedContext)) {
             return parent::getURI();
@@ -168,7 +168,7 @@ EOD;
         return $url;
     }
 
-    public function getName()
+    public function getName(): string
     {
         if (empty($this->queriedContext)) {
             return parent::getName();

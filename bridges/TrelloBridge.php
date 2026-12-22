@@ -454,7 +454,7 @@ class TrelloBridge extends BridgeAbstract
         return null;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         switch ($this->queriedContext) {
             case 'Board':
@@ -465,7 +465,7 @@ class TrelloBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         switch ($this->queriedContext) {
             case 'Board':

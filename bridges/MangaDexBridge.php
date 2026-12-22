@@ -184,7 +184,7 @@ class MangaDexBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         switch ($this->queriedContext) {
             case 'Title Chapters':

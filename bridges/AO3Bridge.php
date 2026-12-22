@@ -279,7 +279,7 @@ class AO3Bridge extends BridgeAbstract
         return self::URI . '/favicon.ico';
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $url = parent::getURI();
         switch ($this->queriedContext) {

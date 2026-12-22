@@ -31,7 +31,7 @@ class CachetBridge extends BridgeAbstract
 
     private array $componentCache = [];
 
-    public function getURI()
+    public function getURI(): string
     {
         return $this->getInput('host') ?? 'https://cachethq.io/';
     }

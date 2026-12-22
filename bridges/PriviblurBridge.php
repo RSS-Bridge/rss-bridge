@@ -69,7 +69,7 @@ class PriviblurBridge extends BridgeAbstract
         return $this->title ?? parent::getName();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return $this->getInput('url') ?? parent::getURI();
     }

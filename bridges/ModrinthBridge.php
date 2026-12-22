@@ -68,7 +68,7 @@ class ModrinthBridge extends BridgeAbstract
         return self::URI . $category . '/' . $name . '/versions';
     }
 
-    public function getName()
+    public function getName(): string
     {
         $name = $this->getInput('name');
         if (empty($name)) {

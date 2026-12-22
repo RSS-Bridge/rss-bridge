@@ -76,7 +76,7 @@ class GlassdoorBridge extends BridgeAbstract
         ],
     ];
 
-    public function getURI()
+    public function getURI(): string
     {
         switch ($this->queriedContext) {
             case self::CONTEXT_BLOG:

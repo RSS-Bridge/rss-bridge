@@ -222,7 +222,7 @@ class ScribbleHubBridge extends FeedExpander
         return $name;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $uri = parent::getURI();
         switch ($this->queriedContext) {

@@ -146,7 +146,7 @@ class ARDAudiothekBridge extends BridgeAbstract
         date_default_timezone_set($oldTz);
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if (! empty($this->uri)) {
             return $this->uri;
@@ -154,7 +154,7 @@ class ARDAudiothekBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getName()
+    public function getName(): string
     {
         if (! empty($this->title)) {
             return $this->title;

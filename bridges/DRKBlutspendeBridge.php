@@ -185,7 +185,7 @@ class DRKBlutspendeBridge extends FeedExpander
         return $item;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->queriedContext === self::CONTEXT_APPOINTMENTS) {
             return str_replace('.rss?', '?', self::buildAppointmentsURI());

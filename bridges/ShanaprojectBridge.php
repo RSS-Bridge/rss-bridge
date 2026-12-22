@@ -35,7 +35,7 @@ class ShanaprojectBridge extends BridgeAbstract
 
     private $uri;
 
-    public function getURI()
+    public function getURI(): string
     {
         return $this->uri ?? parent::getURI();
     }

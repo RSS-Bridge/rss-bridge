@@ -24,7 +24,7 @@ The default URI shows the Madara demo page.';
         ],
     ];
 
-    public function getName()
+    public function getName(): string
     {
         switch ($this->queriedContext) {
             case 'Manga Chapters':
@@ -35,7 +35,7 @@ The default URI shows the Madara demo page.';
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return $this->getInput('url') ?? self::URI;
     }

@@ -164,7 +164,7 @@ class FilterBridge extends FeedExpander
         return $keep_item ? $item : null;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $url = $this->getInput('url');
         if ($url) {
@@ -173,7 +173,7 @@ class FilterBridge extends FeedExpander
         return parent::getURI();
     }
 
-    public function getName()
+    public function getName(): string
     {
         $name = $this->getInput('name');
         if ($name) {

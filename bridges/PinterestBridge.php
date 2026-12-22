@@ -50,7 +50,7 @@ class PinterestBridge extends FeedExpander
         $this->items = $newitems;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->queriedContext === 'By username and board') {
             return self::URI . '/' . urlencode($this->getInput('u')) . '/' . urlencode($this->getInput('b'));
@@ -59,7 +59,7 @@ class PinterestBridge extends FeedExpander
         return parent::getURI();
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->queriedContext === 'By username and board') {
             return $this->getInput('u') . ' - ' . $this->getInput('b') . ' - ' . self::NAME;

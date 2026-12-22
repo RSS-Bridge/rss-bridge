@@ -65,12 +65,12 @@ abstract class BridgeAbstract
         ];
     }
 
-    public function getName()
+    public function getName(): string
     {
         return static::NAME ?? $this->getShortName();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return static::URI ?? 'https://github.com/RSS-Bridge/rss-bridge/';
     }

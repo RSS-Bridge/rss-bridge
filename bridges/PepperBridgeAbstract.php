@@ -420,7 +420,7 @@ HEREDOC;
      * Returns the RSS Feed title according to the parameters
      * @return string the RSS feed Tiyle
      */
-    public function getName()
+    public function getName(): string
     {
         return match ($this->queriedContext) {
             $this->i8n('context-keyword') => $this->i8n('bridge-name') . ' - ' . $this->i8n('title-keyword') . ' : ' . $this->getInput('q'),
@@ -435,7 +435,7 @@ HEREDOC;
      * Returns the RSS Feed URI according to the parameters
      * @return string the RSS feed Title
      */
-    public function getURI()
+    public function getURI(): string
     {
         return match ($this->queriedContext) {
             $this->i8n('context-keyword') => $this->getSearchURI(),

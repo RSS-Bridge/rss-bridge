@@ -176,12 +176,12 @@ abstract class XPathAbstract extends BridgeAbstract
      */
     private $feedIcon;
 
-    public function getName()
+    public function getName(): string
     {
         return $this->feedName ?: parent::getName();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return $this->feedUri ?: parent::getURI();
     }

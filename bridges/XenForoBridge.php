@@ -70,7 +70,7 @@ class XenForoBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->queriedContext == self::CONTEXT_THREAD) {
             return $this->threadurl;
