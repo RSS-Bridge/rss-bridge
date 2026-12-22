@@ -31,8 +31,6 @@ class RaiPlaySoundBridge extends BridgeAbstract
 
     /**
      * Holds the URI of the show
-     *
-     * @var string
      */
     private ?string $uri = null;
 
