@@ -993,7 +993,7 @@ class FurAffinityBridge extends BridgeAbstract
         }
     }
 
-    private function isHiddenSubmission($html): bool
+    private function isHiddenSubmission(\simple_html_dom $html): bool
     {
         // Disabled accounts prevents their userpage, gallery, favorites and journals from being viewed.
         // Submissions can require maturity limit or logged-in account.
