@@ -413,7 +413,7 @@ EOD;
     /**
      * Strip SVG tag
      */
-    private function stripSvg(?simple_html_dom_node $html)
+    private function stripSvg(?simple_html_dom_node $html): ?\simple_html_dom_node
     {
         if (!$html instanceof \simple_html_dom_node) {
             return null;
