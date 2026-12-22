@@ -95,7 +95,7 @@ class DesoutterBridge extends BridgeAbstract
 
     private ?string $title = null;
 
-    public function getURI()
+    public function getURI(): string
     {
         switch ($this->queriedContext) {
             case self::CATEGORY_NEWS:

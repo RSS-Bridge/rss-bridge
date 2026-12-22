@@ -83,7 +83,7 @@ class FunkBridge extends BridgeAbstract
         return 'https://www.funk.net/img/favicons/favicon-192x192.png';
     }
 
-    public function getName()
+    public function getName(): ?string
     {
         if ($this->queriedContext == 'Channel') {
             if (! empty($this->getInput('channel'))) {

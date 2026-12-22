@@ -50,7 +50,7 @@ class BugzillaBridge extends BridgeAbstract
 
     private ?string $instance = null;
 
-    private $bugid;
+    private ?int $bugid = null;
 
     private ?string $buguri = null;
 

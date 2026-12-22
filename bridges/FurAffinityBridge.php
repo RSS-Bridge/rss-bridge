@@ -651,7 +651,7 @@ class FurAffinityBridge extends BridgeAbstract
         return null;
     }
 
-    public function getName()
+    public function getName(): ?string
     {
         switch ($this->queriedContext) {
             case 'Search':

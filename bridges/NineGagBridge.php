@@ -213,7 +213,7 @@ class NineGagBridge extends BridgeAbstract
         return self::URI . $uri;
     }
 
-    protected function getGroup()
+    protected function getGroup(): ?string
     {
         if ($this->getInput('d')) {
             return 'default';
@@ -222,7 +222,7 @@ class NineGagBridge extends BridgeAbstract
         return $this->getInput('g');
     }
 
-    protected function getType()
+    protected function getType(): ?string
     {
         if ($this->getInput('d')) {
             return $this->getInput('d');

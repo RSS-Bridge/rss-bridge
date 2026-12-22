@@ -453,7 +453,7 @@ class ItakuBridge extends BridgeAbstract
         return $this->getData($url, false, true);
     }
 
-    private function getOwnerID($username)
+    private function getOwnerID(?string $username)
     {
         $url = self::URI . "/api/user_profiles/{$username}/?format=json";
         $data = $this->getData($url, true, true);

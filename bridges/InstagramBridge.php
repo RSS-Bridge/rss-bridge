@@ -111,7 +111,7 @@ class InstagramBridge extends BridgeAbstract
         return getContents($uri, $headers);
     }
 
-    protected function getInstagramUserId($username)
+    protected function getInstagramUserId(?string $username)
     {
         if (is_numeric($username)) {
             return $username;

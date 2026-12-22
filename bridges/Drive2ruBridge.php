@@ -107,7 +107,7 @@ class Drive2ruBridge extends BridgeAbstract
         }
     }
 
-    private function getLogbooksContent($url): void
+    private function getLogbooksContent(?string $url): void
     {
         $html = getSimpleHTMLDOM($url);
         $this->title = $html->find('title', 0)->innertext;

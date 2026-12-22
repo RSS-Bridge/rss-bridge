@@ -87,7 +87,7 @@ class FlickrBridge extends BridgeAbstract
         ],
     ];
 
-    private $username = '';
+    private ?string $username = '';
 
     public function collectData(): void
     {

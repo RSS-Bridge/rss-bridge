@@ -93,7 +93,7 @@ class PillowfortBridge extends BridgeAbstract
         return $this->getURI() . '/json/?p=1';
     }
 
-    protected function getUsername()
+    protected function getUsername(): ?string
     {
         return $this->getInput('username');
     }
