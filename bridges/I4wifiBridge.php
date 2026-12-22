@@ -171,7 +171,7 @@ class I4wifiBridge extends BridgeAbstract
      * @param simple_html_dom_node $article The article object.
      * @return string The description of the news article.
      */
-    private function extractNewsDescription(simple_html_dom_node $article)
+    private function extractNewsDescription(simple_html_dom_node $article): string
     {
         // Extract description
         $element = $article->find('p', 0)

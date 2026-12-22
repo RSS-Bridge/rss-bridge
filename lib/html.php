@@ -524,7 +524,7 @@ function stripRecursiveHTMLSection($string, string $tag_name, $tag_start)
  * @param array $config Parsedown options to control output
  * @return string output string in HTML format
  */
-function markdownToHtml($string, array $config = [])
+function markdownToHtml($string, array $config = []): string
 {
     $Parsedown = new Parsedown();
     foreach ($config as $option => $value) {

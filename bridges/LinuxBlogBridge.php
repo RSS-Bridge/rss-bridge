@@ -54,7 +54,7 @@ class LinuxBlogBridge extends BridgeAbstract
         }
     }
 
-    private function constructContent($url)
+    private function constructContent($url): string
     {
         $dom = getSimpleHTMLDOMCached($url);
         $article = $dom->find('section.entry.fix', 0);

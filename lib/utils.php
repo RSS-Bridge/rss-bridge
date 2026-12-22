@@ -164,7 +164,7 @@ function is_html(string $text): bool
  * @param string $url The URL or path to the file.
  * @return string The MIME type of the file.
  */
-function parse_mime_type($url)
+function parse_mime_type($url): string
 {
     static $mime = null;
 

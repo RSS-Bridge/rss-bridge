@@ -169,7 +169,7 @@ class NasestrechaBridge extends BridgeAbstract
      * @param simple_html_dom_node $article The article object.
      * @return string The description of the news article.
      */
-    private function extractNewsDescription(simple_html_dom_node $article)
+    private function extractNewsDescription(simple_html_dom_node $article): string
     {
         // Extract description
         $element = $article->find('p.post__text', 0)
@@ -184,7 +184,7 @@ class NasestrechaBridge extends BridgeAbstract
      * @param simple_html_dom_node $article The article object.
      * @return string The title of the news article.
      */
-    private function extractNewsTitle(simple_html_dom_node $article)
+    private function extractNewsTitle(simple_html_dom_node $article): string
     {
         // Extract title
         $element = $article->find('a.post__title', 0)
