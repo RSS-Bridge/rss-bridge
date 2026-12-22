@@ -117,7 +117,7 @@ class ElektroARGOSBridge extends BridgeAbstract
     /**
      * Extracts the images from the article.
      *
-     * @param object $article The article object.
+     * @param simple_html_dom_node $article The article object.
      * @return array An array of image URLs.
      */
     private function extractImages(simple_html_dom_node $article): array
@@ -231,7 +231,7 @@ class ElektroARGOSBridge extends BridgeAbstract
     /**
      * Extracts the URI of the news article.
      *
-     * @param object $article The article object.
+     * @param simple_html_dom_node $article The article object.
      * @return string The URI of the news article.
      */
     private function extractEventUri(simple_html_dom_node $article)
@@ -242,7 +242,7 @@ class ElektroARGOSBridge extends BridgeAbstract
     /**
      * Extracts the URI of the news article.
      *
-     * @param object $article The article object.
+     * @param simple_html_dom_node $article The article object.
      * @return string The URI of the news article.
      */
     private function extractNewsUri(simple_html_dom_node $article)
@@ -257,7 +257,7 @@ class ElektroARGOSBridge extends BridgeAbstract
     /**
      * Extracts the date of the news article.
      *
-     * @param object $article The article object.
+     * @param simple_html_dom_node $article The article object.
      * @return string The date of the news article.
      */
     private function extractDate(simple_html_dom_node $article)
@@ -272,7 +272,7 @@ class ElektroARGOSBridge extends BridgeAbstract
     /**
      * Extracts the description of the news article.
      *
-     * @param object $article The article object.
+     * @param simple_html_dom_node $article The article object.
      * @return string The description of the news article.
      */
     private function extractEventDescription(simple_html_dom_node $article)
@@ -286,7 +286,7 @@ class ElektroARGOSBridge extends BridgeAbstract
     /**
      * Extracts the title of the news article.
      *
-     * @param object $article The article object.
+     * @param simple_html_dom_node $article The article object.
      * @return string The title of the news article.
      */
     private function extractNewsTitle(simple_html_dom_node $article)
@@ -301,7 +301,7 @@ class ElektroARGOSBridge extends BridgeAbstract
     /**
      * Extracts the title of the news article.
      *
-     * @param object $article The article object.
+     * @param simple_html_dom_node $article The article object.
      * @return string The title of the news article.
      */
     private function extractEventTitle(simple_html_dom_node $article)
