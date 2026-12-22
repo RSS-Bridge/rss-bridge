@@ -100,7 +100,7 @@ class GlowficBridge extends BridgeAbstract
     {
         if ($this->getInput('post_id') !== null) {
             $post = $this->getPost();
-            return $post->{'content'};
+            return $post->{'content'} ?? parent::getName();
         }
         return parent::getName();
     }
