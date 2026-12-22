@@ -24,7 +24,7 @@ class AstrophysicsDataSystemBridge extends BridgeAbstract
     public function getName(): string
     {
         if ($this->queriedContext === 'Publications') {
-            return $this->feedTitle;
+            return $this->feedTitle ?? parent::getName();
         }
         return parent::getName();
     }

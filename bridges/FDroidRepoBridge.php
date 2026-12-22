@@ -174,7 +174,7 @@ EOD;
             return parent::getName();
         }
 
-        $name = $this->repo['repo']['name'];
+        $name = $this->repo['repo']['name'] ?? parent::getName();
         return match ($this->queriedContext) {
             'Latest Updates' => $name,
             'Follow Package' => $this->getInput('package') . ' - ' . $name,
