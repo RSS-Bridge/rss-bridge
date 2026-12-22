@@ -37,8 +37,6 @@ abstract class WebDriverAbstract extends BridgeAbstract
 
     /**
      * Returns the uri of the feed's icon.
-     *
-     * @return string
      */
     public function getIcon(): string
     {
