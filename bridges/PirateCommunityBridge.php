@@ -47,7 +47,7 @@ class PirateCommunityBridge extends BridgeAbstract
         return null;
     }
 
-    public function getName()
+    public function getName(): string
     {
         if (! empty($this->feedName)) {
             return $this->feedName;

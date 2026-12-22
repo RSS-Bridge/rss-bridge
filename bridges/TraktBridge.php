@@ -58,7 +58,7 @@ class TraktBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         if (empty($this->feedName)) {
             return parent::getName();
@@ -66,7 +66,7 @@ class TraktBridge extends BridgeAbstract
         return $this->feedName;
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         if (empty($this->iconURL)) {
             return parent::getIcon();

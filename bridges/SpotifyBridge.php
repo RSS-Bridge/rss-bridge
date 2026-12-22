@@ -352,7 +352,7 @@ class SpotifyBridge extends BridgeAbstract
         return $this->uri;
     }
 
-    public function getName()
+    public function getName(): string
     {
         if (empty($this->name)) {
             $this->getFirstEntry();

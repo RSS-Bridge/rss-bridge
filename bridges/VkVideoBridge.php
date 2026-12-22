@@ -61,7 +61,7 @@ class VkVideoBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getName()
+    public function getName(): string
     {
         return $this->feedName ?: parent::getName();
     }

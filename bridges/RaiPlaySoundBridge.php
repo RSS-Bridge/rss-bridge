@@ -82,7 +82,7 @@ class RaiPlaySoundBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         if (! empty($this->title)) {
             return $this->title;
@@ -98,7 +98,7 @@ class RaiPlaySoundBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         if (! empty($this->icon)) {
             return $this->icon;
