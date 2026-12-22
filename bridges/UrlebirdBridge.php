@@ -24,7 +24,7 @@ class UrlebirdBridge extends BridgeAbstract
         ],
     ];
 
-    private $title;
+    private ?string $title = null;
 
     public function collectData(): void
     {

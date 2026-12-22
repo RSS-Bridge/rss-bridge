@@ -80,7 +80,7 @@ class Drive2ruBridge extends BridgeAbstract
         ],
     ];
 
-    private $title;
+    private ?string $title = null;
 
     private function getUserContent(string $url): void
     {

@@ -134,7 +134,7 @@ class IndeedBridge extends BridgeAbstract
         'en-NG' => 'https://ng.indeed.com/',
     ];
 
-    private $title;
+    private ?string $title = null;
 
     public function collectData(): void
     {

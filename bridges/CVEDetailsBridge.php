@@ -35,11 +35,11 @@ class CVEDetailsBridge extends BridgeAbstract
         ],
     ]];
 
-    private $html;
+    private ?simple_html_dom $html = null;
 
-    private $vendor = '';
+    private ?string $vendor = '';
 
-    private $product = '';
+    private ?string $product = '';
 
     public function collectData(): void
     {

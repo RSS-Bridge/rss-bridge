@@ -21,7 +21,7 @@ class PirateCommunityBridge extends BridgeAbstract
         ]
     ]];
 
-    private $feedName = '';
+    private ?string $feedName = '';
 
     public function detectParameters($url): ?array
     {

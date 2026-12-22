@@ -98,7 +98,7 @@ class SpotifyBridge extends BridgeAbstract
 
     private $uri = '';
 
-    private $name = '';
+    private string $name = '';
 
     private $token = '';
 

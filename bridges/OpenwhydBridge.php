@@ -19,7 +19,7 @@ class OpenwhydBridge extends BridgeAbstract
         ],
     ]];
 
-    private $userName = '';
+    private ?string $userName = '';
 
     public function getIcon(): string
     {

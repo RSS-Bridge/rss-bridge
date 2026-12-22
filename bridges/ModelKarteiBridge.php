@@ -20,7 +20,7 @@ class ModelKarteiBridge extends BridgeAbstract
 
     const LIMIT_ITEMS = 10;
 
-    private $feedName = '';
+    private ?string $feedName = '';
 
     public function collectData(): void
     {

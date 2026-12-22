@@ -74,7 +74,7 @@ class AO3Bridge extends BridgeAbstract
         'Priority:',
     ];
 
-    private $title;
+    private ?string $title = null;
 
     /**
      * @param string[] $headers
