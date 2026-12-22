@@ -313,7 +313,7 @@ abstract class XPathAbstract extends BridgeAbstract
      *
      * @return bool|string|null
      */
-    private function getParam(string $name)
+    private function getParam(string $name): string|bool|null
     {
         return match ($name) {
             'url' => $this->getSourceUrl(),
