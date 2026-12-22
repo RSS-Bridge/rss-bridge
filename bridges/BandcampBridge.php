@@ -354,7 +354,7 @@ class BandcampBridge extends BridgeAbstract
         return json_decode($response);
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         switch ($this->queriedContext) {
             case 'By tag':
@@ -392,7 +392,7 @@ class BandcampBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getName()
+    public function getName(): string
     {
         switch ($this->queriedContext) {
             case 'By tag':

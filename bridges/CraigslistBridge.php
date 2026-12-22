@@ -55,7 +55,7 @@ class CraigslistBridge extends BridgeAbstract
         return null;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('region') !== null) {
             $domain = 'https://' . $this->getInput('region') . '.craigslist.org/search/';

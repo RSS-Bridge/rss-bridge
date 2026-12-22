@@ -41,7 +41,7 @@ class FicbookBridge extends BridgeAbstract
 
     protected $titleName;
 
-    public function getURI()
+    public function getURI(): string
     {
         switch ($this->queriedContext) {
             case 'Site News':

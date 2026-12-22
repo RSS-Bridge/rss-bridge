@@ -36,7 +36,7 @@ class AllocineFRBridge extends BridgeAbstract
         ],
     ]];
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('category') !== null) {
             $categories = [
@@ -74,7 +74,7 @@ class AllocineFRBridge extends BridgeAbstract
         return $seasonLink->href;
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('category') !== null) {
             return self::NAME . ' : ' . $this->getKey('category');

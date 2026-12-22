@@ -66,7 +66,7 @@ class ARMCommunityBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         $categoryname = $this->getKey('community');
 

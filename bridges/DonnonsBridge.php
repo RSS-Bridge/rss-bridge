@@ -117,7 +117,7 @@ class DonnonsBridge extends BridgeAbstract
         return $uri . '?page=' . $page;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('q') !== null) {
             return self::URI . $this->getInput('q');
@@ -126,7 +126,7 @@ class DonnonsBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('q') !== null) {
             return 'Donnons.org - ' . $this->getInput('q');

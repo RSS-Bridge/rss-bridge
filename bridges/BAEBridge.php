@@ -89,7 +89,7 @@ class BAEBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $uri = parent::getURI();
         if (! empty($this->getInput('type'))) {

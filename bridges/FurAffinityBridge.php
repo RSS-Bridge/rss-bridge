@@ -686,7 +686,7 @@ class FurAffinityBridge extends BridgeAbstract
         }
     }
 
-    public function getDescription()
+    public function getDescription(): string
     {
         switch ($this->queriedContext) {
             case 'Search':
@@ -719,7 +719,7 @@ class FurAffinityBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         switch ($this->queriedContext) {
             case 'Search':
@@ -839,7 +839,7 @@ class FurAffinityBridge extends BridgeAbstract
         return $html;
     }
 
-    private function getFASimpleHTMLDOM($url, bool $cache = false)
+    private function getFASimpleHTMLDOM($url, bool $cache = false): simple_html_dom
     {
         $header = [
             'Cookie: ' . $this->FA_AUTH_COOKIE,

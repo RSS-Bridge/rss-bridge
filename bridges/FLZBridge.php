@@ -197,7 +197,7 @@ class FLZBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         $fields = array_filter(array_keys(self::PARAMETERS[self::CONTEXT]), fn (string $field): bool => preg_match('~^[rg]_~', $field) && $this->getInput($field));
         $names = array_merge(array_map($this->label(...), $fields), $this->individualPlaces());

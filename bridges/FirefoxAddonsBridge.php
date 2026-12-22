@@ -80,7 +80,7 @@ EOD;
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('id') !== null) {
             return self::URI . 'en-US/firefox/addon/' . $this->getInput('id') . '/versions/';
@@ -89,7 +89,7 @@ EOD;
         return parent::getURI();
     }
 
-    public function getName()
+    public function getName(): string
     {
         if (! empty($this->feedName)) {
             return $this->feedName . ' - Firefox Add-on';

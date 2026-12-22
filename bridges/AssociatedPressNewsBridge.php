@@ -93,7 +93,7 @@ class AssociatedPressNewsBridge extends BridgeAbstract
         return null;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $path = $this->getInput('category');
         if ($path && $path !== '/') {

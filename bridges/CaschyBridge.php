@@ -38,7 +38,7 @@ class CaschyBridge extends FeedExpander
         );
     }
 
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): array
     {
         if (! str_starts_with($item['uri'], 'https://stadt-bremerhaven.de/')) {
             return $item;

@@ -36,7 +36,7 @@ class AutoJMBridge extends BridgeAbstract
         return self::URI . 'favicon.ico';
     }
 
-    public function getName()
+    public function getName(): string
     {
         switch ($this->queriedContext) {
             case 'Afficher les offres de véhicules disponible sur la recheche AutoJM':
@@ -141,7 +141,7 @@ class AutoJMBridge extends BridgeAbstract
         }
     }
 
-    private function getResults(int $page)
+    private function getResults(int $page): simple_html_dom
     {
         $user_input = $this->getInput('url');
         $search_data = preg_replace('#(recherche|recherche/[0-9]{1,10})\?#', 'recherche/' . $page . '?', $user_input);

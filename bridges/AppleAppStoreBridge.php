@@ -115,7 +115,7 @@ class AppleAppStoreBridge extends BridgeAbstract
         ];
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->name !== null) {
             return sprintf('%s - AppStore Updates', $this->name);

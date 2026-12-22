@@ -56,7 +56,7 @@ class ElektroARGOSBridge extends BridgeAbstract
      *
      * @return string The icon URL.
      */
-    public function getURI()
+    public function getURI(): string
     {
         $uri = static::URI;
 

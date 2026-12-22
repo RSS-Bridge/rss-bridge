@@ -174,7 +174,7 @@ class ComickBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->title) {
             return parent::getName() . ' - ' . $this->title;
@@ -182,7 +182,7 @@ class ComickBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('slug')) {
             return self::URI . 'comic/' . $this->getInput('slug');

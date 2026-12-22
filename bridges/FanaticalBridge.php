@@ -82,7 +82,7 @@ class FanaticalBridge extends BridgeAbstract
         return $name;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $uri = parent::getURI();
         $type = $this->getKey('type');

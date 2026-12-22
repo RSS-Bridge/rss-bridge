@@ -77,7 +77,7 @@ class DailymotionBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         switch ($this->queriedContext) {
             case 'By username':
@@ -101,7 +101,7 @@ class DailymotionBridge extends BridgeAbstract
         return $specific . ' : Dailymotion';
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $uri = self::URI;
 

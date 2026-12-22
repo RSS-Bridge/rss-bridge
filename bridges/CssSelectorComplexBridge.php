@@ -139,7 +139,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
         return $url;
     }
 
-    public function getName()
+    public function getName(): string
     {
         if (! empty($this->feedName)) {
             return $this->feedName;
@@ -356,7 +356,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
      * @param string $content_selector HTML selector for extracting content, e.g. "article.content"
      * @return simple_html_dom_node article DOM element
      */
-    protected function fetchArticleElementFromPage($entry_url, $content_selector)
+    protected function fetchArticleElementFromPage($entry_url, $content_selector): ?simple_html_dom_node
     {
         $entry_html = getSimpleHTMLDOMCached($entry_url, 86400, $this->getHeaders());
         $article_content = $entry_html->find($content_selector, 0);

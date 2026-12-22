@@ -204,7 +204,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
     }
 
     // -----------------------------------------------------
-    public function getURI()
+    public function getURI(): string
     {
         $country = $this->getInput('country') ?? '';
         $lURI = $this->getURIbyCountry($country);
