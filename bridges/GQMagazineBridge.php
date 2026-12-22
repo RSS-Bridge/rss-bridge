@@ -131,7 +131,7 @@ class GQMagazineBridge extends BridgeAbstract
      * @param $element A simplehtmldom element
      * @return string The $element->innertext with all URIs replaced
      */
-    private function replaceUriInHtmlElement($element): string
+    private function replaceUriInHtmlElement(?\simple_html_dom_node $element): string
     {
         $returned = $element->innertext;
         foreach (self::REPLACED_ATTRIBUTES as $initial => $final) {
