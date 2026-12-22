@@ -168,7 +168,7 @@ abstract class XPathAbstract extends BridgeAbstract
      * Internal storage for resulting feed name, automatically detected
      * @var string
      */
-    private $feedUri;
+    private string|bool|null $feedUri = null;
 
     /**
      * Internal storage for resulting feed favicon, automatically detected
