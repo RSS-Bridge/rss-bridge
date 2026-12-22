@@ -157,7 +157,7 @@ class Drive2ruBridge extends BridgeAbstract
         }
     }
 
-    private function adjustContent(?simple_html_dom_node $content)
+    private function adjustContent(?simple_html_dom_node $content): ?simple_html_dom_node
     {
         foreach ($content->find('div.o-group') as $node) {
             $node->outertext = '';
