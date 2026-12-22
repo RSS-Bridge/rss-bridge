@@ -156,7 +156,7 @@ class InternetArchiveBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    private function processUsername()
+    private function processUsername(): ?string
     {
         if (! str_starts_with($this->getInput('username'), '@')) {
             return '@' . $this->getInput('username');

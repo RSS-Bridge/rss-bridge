@@ -140,7 +140,7 @@ EOD;
         return parent::getName();
     }
 
-    private function getRepo()
+    private function getRepo(): ?string
     {
         if ($this->queriedContext === 'Official Image') {
             return $this->getInput('repo');

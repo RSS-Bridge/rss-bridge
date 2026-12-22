@@ -93,7 +93,7 @@ EOT);
         }
     }
 
-    public function getURI()
+    public function getURI(): ?string
     {
         if ($this->getInput('channelURL') === null) {
             return parent::getURI();

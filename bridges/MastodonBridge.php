@@ -225,7 +225,7 @@ class MastodonBridge extends BridgeAbstract
         return $item;
     }
 
-    public function getName()
+    public function getName(): ?string
     {
         if ($this->getInput('canusername')) {
             return $this->getInput('canusername');

@@ -139,7 +139,7 @@ class FeedMergeBridge extends FeedExpander
         return 'https://cdn.jsdelivr.net/npm/famfamfam-silk@1.0.0/dist/png/folder_feed.png';
     }
 
-    public function getName()
+    public function getName(): string
     {
         return $this->getInput('feed_name') ?: 'FeedMerge';
     }
