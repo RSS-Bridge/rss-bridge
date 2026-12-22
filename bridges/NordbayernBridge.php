@@ -175,7 +175,7 @@ class NordbayernBridge extends BridgeAbstract
         return $content;
     }
 
-    private function getTeaser($content): string
+    private function getTeaser(?simple_html_dom_node $content): string
     {
         $teaser = $content->find('p[class=article__teaser]', 0);
         if ($teaser === null) {
@@ -238,7 +238,7 @@ class NordbayernBridge extends BridgeAbstract
         return $item;
     }
 
-    private function findMostReadSection($main): ?simple_html_dom_node
+    private function findMostReadSection(?simple_html_dom_node $main): ?simple_html_dom_node
     {
         foreach ($main->find('section') as $section) {
             $header = $section->find('div[class=modul__header]', 0);
@@ -249,7 +249,7 @@ class NordbayernBridge extends BridgeAbstract
         return null;
     }
 
-    private function isInsideSection($article, ?\simple_html_dom_node $section): bool
+    private function isInsideSection(simple_html_dom_node $article, ?\simple_html_dom_node $section): bool
     {
         if (! $section instanceof \simple_html_dom_node) {
             return false;

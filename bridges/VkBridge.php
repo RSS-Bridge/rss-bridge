@@ -491,7 +491,7 @@ class VkBridge extends BridgeAbstract
         return $result[0];
     }
 
-    private function getTime($post)
+    private function getTime(simple_html_dom_node $post)
     {
         $accurateDateElement = $post->find('span.rel_date', 0);
         if ($accurateDateElement) {

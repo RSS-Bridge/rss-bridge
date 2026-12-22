@@ -104,7 +104,7 @@ class MaalaimalarBridge extends BridgeAbstract
         }
     }
 
-    private function constructContent($article): string
+    private function constructContent(simple_html_dom_node $article): string
     {
         $content = '';
         $imageElement = $article->find('div.ignore-autoplay img', 0);

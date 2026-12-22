@@ -117,10 +117,10 @@ class ElektroARGOSBridge extends BridgeAbstract
     /**
      * Extracts the images from the article.
      *
-     * @param object $article The article object.
+     * @param simple_html_dom_node $article The article object.
      * @return array An array of image URLs.
      */
-    private function extractImages($article): array
+    private function extractImages(simple_html_dom_node $article): array
     {
         // Notice: We can have zero or more images (though it should mostly be 1)
         $elements = $article->find('img');
@@ -231,10 +231,10 @@ class ElektroARGOSBridge extends BridgeAbstract
     /**
      * Extracts the URI of the news article.
      *
-     * @param object $article The article object.
+     * @param simple_html_dom_node $article The article object.
      * @return string The URI of the news article.
      */
-    private function extractEventUri($article)
+    private function extractEventUri(simple_html_dom_node $article)
     {
         return $article->href;
     }
@@ -242,10 +242,10 @@ class ElektroARGOSBridge extends BridgeAbstract
     /**
      * Extracts the URI of the news article.
      *
-     * @param object $article The article object.
+     * @param simple_html_dom_node $article The article object.
      * @return string The URI of the news article.
      */
-    private function extractNewsUri($article)
+    private function extractNewsUri(simple_html_dom_node $article)
     {
         // Return URI of the article
         $element = $article->find('a', 0) or
@@ -257,10 +257,10 @@ class ElektroARGOSBridge extends BridgeAbstract
     /**
      * Extracts the date of the news article.
      *
-     * @param object $article The article object.
+     * @param simple_html_dom_node $article The article object.
      * @return string The date of the news article.
      */
-    private function extractDate($article)
+    private function extractDate(simple_html_dom_node $article)
     {
         // Check if date is set
         $element = $article->find('div.com-news-common-prerex__date', 0) or
@@ -272,10 +272,10 @@ class ElektroARGOSBridge extends BridgeAbstract
     /**
      * Extracts the description of the news article.
      *
-     * @param object $article The article object.
+     * @param simple_html_dom_node $article The article object.
      * @return string The description of the news article.
      */
-    private function extractEventDescription($article)
+    private function extractEventDescription(simple_html_dom_node $article)
     {
         // Extract description
         $element = $article->find('.com-news-common-prerex__text', 0);
@@ -286,10 +286,10 @@ class ElektroARGOSBridge extends BridgeAbstract
     /**
      * Extracts the title of the news article.
      *
-     * @param object $article The article object.
+     * @param simple_html_dom_node $article The article object.
      * @return string The title of the news article.
      */
-    private function extractNewsTitle($article)
+    private function extractNewsTitle(simple_html_dom_node $article)
     {
         // Extract title
         $element = $article->find('img', 0) or
@@ -301,10 +301,10 @@ class ElektroARGOSBridge extends BridgeAbstract
     /**
      * Extracts the title of the news article.
      *
-     * @param object $article The article object.
+     * @param simple_html_dom_node $article The article object.
      * @return string The title of the news article.
      */
-    private function extractEventTitle($article)
+    private function extractEventTitle(simple_html_dom_node $article)
     {
         // Extract title
         $element = $article->find('div.com-news-common-prerex__right-box', 0)->find('h3', 0)

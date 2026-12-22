@@ -79,7 +79,7 @@ class HinduTamilBridge extends FeedExpander
         return $item;
     }
 
-    private function cleanContent($content): string
+    private function cleanContent(?simple_html_dom_node $content): string
     {
         foreach ($content->find('div[align="center"], script, .adsplacement') as $remove) {
             $remove->outertext = '';

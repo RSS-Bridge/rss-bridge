@@ -23,7 +23,7 @@ class KilledbyGoogleBridge extends BridgeAbstract
         $this->limitItems();
     }
 
-    private function handleJson($json): void
+    private function handleJson(string $json): void
     {
         $graveyard = json_decode($json, true);
 

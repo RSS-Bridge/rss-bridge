@@ -376,12 +376,12 @@ HTML;
     /**
      * Extract downloads for a releases
      */
-    private function extractDownloads($html, $skipFirst = false): string
+    private function extractDownloads(?simple_html_dom_node $html, bool $skipFirst = false): string
     {
         $downloads = '';
 
         foreach ($html->find('a') as $index => $a) {
-            if ($skipFirst === true && $index === 0) {
+            if ($skipFirst && $index === 0) {
                 continue;
             }
 
@@ -413,9 +413,9 @@ EOD;
     /**
      * Strip SVG tag
      */
-    private function stripSvg($html)
+    private function stripSvg(?simple_html_dom_node $html): ?\simple_html_dom_node
     {
-        if ($html === null) {
+        if (!$html instanceof \simple_html_dom_node) {
             return null;
         }
         if ($html->find('svg', 0)) {

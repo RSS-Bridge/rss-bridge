@@ -77,7 +77,7 @@ function raw(string $s): string
     return $s;
 }
 
-function truncate(string $s, int $length = 150, $marker = '...'): string
+function truncate(string $s, int $length = 150, string $marker = '...'): string
 {
     $s = trim($s);
     if (mb_strlen($s) <= $length) {
@@ -165,9 +165,9 @@ function html_tag(
  */
 function sanitize(
     $html,
-    $tags_to_remove = ['script', 'iframe', 'input', 'form'],
-    $attributes_to_keep = ['title', 'href', 'src'],
-    $text_to_keep = []
+    array $tags_to_remove = ['script', 'iframe', 'input', 'form'],
+    array $attributes_to_keep = ['title', 'href', 'src'],
+    array $text_to_keep = []
 ) {
     $htmlContent = str_get_html($html);
 
@@ -433,7 +433,7 @@ function convertLazyLoading($dom)
  * @return string|false Extracted string, e.g. `John Doe`, or false if the
  * delimiters were not found.
  */
-function extractFromDelimiters($string, $start, $end): string|false
+function extractFromDelimiters($string, string $start, string $end): string|false
 {
     if (str_contains($string, $start)) {
         $section_retrieved = substr($string, strpos($string, $start) + strlen($start));
@@ -450,7 +450,7 @@ function extractFromDelimiters($string, $start, $end): string|false
  * @param string $end End delimiter, e.g. `</script>`
  * @return string Cleaned string, e.g. `foobar`
  */
-function stripWithDelimiters($string, $start, $end)
+function stripWithDelimiters($string, string $start, string $end)
 {
     while (str_contains($string, $start)) {
         $section_to_remove = substr($string, strpos($string, $start));
@@ -479,7 +479,7 @@ function stripWithDelimiters($string, $start, $end)
  * | <-------- Section to remove -------> |
  * ```
  */
-function stripRecursiveHTMLSection($string, $tag_name, $tag_start)
+function stripRecursiveHTMLSection($string, string $tag_name, $tag_start)
 {
     $open_tag = '<' . $tag_name;
     $close_tag = '</' . $tag_name . '>';
@@ -524,7 +524,7 @@ function stripRecursiveHTMLSection($string, $tag_name, $tag_start)
  * @param array $config Parsedown options to control output
  * @return string output string in HTML format
  */
-function markdownToHtml($string, $config = [])
+function markdownToHtml($string, array $config = [])
 {
     $Parsedown = new Parsedown();
     foreach ($config as $option => $value) {

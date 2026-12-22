@@ -271,7 +271,7 @@ class IPBBridge extends FeedExpander
     /**
      * Returns all images from the provide HTML DOM
      */
-    private function findImages($html): array
+    private function findImages(?simple_html_dom_node $html): array
     {
         $images = [];
 
@@ -285,7 +285,7 @@ class IPBBridge extends FeedExpander
     /**
      * Sets the maximum width and height for all images
      */
-    private function scaleImages($html, $width = 400, $height = 400)
+    private function scaleImages($html, int $width = 400, int $height = 400)
     {
         foreach ($html->find('img') as $img) {
             $img->style = "max-width: {$width}px; max-height: {$height}px;";

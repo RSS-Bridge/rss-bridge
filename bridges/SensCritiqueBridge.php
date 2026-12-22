@@ -66,9 +66,9 @@ class SensCritiqueBridge extends BridgeAbstract
         }
     }
 
-    private function extractDataFromList($list): void
+    private function extractDataFromList(?simple_html_dom_node $list): void
     {
-        if ($list === null) {
+        if (!$list instanceof \simple_html_dom_node) {
             throwClientException('Cannot extract data from list');
         }
 

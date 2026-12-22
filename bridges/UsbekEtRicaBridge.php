@@ -115,7 +115,7 @@ class UsbekEtRicaBridge extends BridgeAbstract
      * @param $element A simplehtmldom element
      * @return string The $element->innertext with all URIs replaced
      */
-    private function replaceUriInHtmlElement($element): string
+    private function replaceUriInHtmlElement(?simple_html_dom_node $element): string
     {
         return str_replace('href="/', 'href="' . $this->getURI() . '/', $element->innertext);
     }

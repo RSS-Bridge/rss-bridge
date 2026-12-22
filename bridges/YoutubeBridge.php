@@ -634,7 +634,7 @@ class YoutubeBridge extends BridgeAbstract
         return $wrapper;
     }
 
-    private function addItem($videoId, $title, $author, $description, int|false|null $timestamp, $thumbnail = ''): void
+    private function addItem($videoId, $title, $author, $description, int|false|null $timestamp, string $thumbnail = ''): void
     {
         $description = nl2br($description);
 

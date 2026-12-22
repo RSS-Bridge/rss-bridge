@@ -76,7 +76,7 @@ class InvidiousHTMLBridge extends BridgeAbstract
         return getSimpleHTMLDOMCached($url);
     }
 
-    private function collectVideoData($yt_item): void
+    private function collectVideoData(simple_html_dom_node $yt_item): void
     {
         $this->video_info['id'] = $this->findVideoID($yt_item);
         $this->video_info['title'] = $this->findVideoTitle($yt_item);
@@ -99,7 +99,7 @@ class InvidiousHTMLBridge extends BridgeAbstract
         $this->items[] = $item;
     }
 
-    private function findVideoID($yt_item)
+    private function findVideoID(simple_html_dom_node $yt_item)
     {
         $href = $yt_item->getElementByTagName('a')->href;
 
@@ -108,7 +108,7 @@ class InvidiousHTMLBridge extends BridgeAbstract
         return $params['v'];
     }
 
-    private function findVideoTitle($yt_item)
+    private function findVideoTitle(simple_html_dom_node $yt_item)
     {
         $a = $yt_item->getElementsByTagName('a')[1];
         $p = $a->firstChild();
@@ -126,7 +126,7 @@ class InvidiousHTMLBridge extends BridgeAbstract
         return $document_wrapper->innertext;
     }
 
-    private function findVideoThumbnailURI($yt_item): string
+    private function findVideoThumbnailURI(simple_html_dom_node $yt_item): string
     {
         $img = $yt_item->getElementByTagName('img');
         return 'https://' . $this->getInput('invidious') . $img->src;
@@ -138,7 +138,7 @@ class InvidiousHTMLBridge extends BridgeAbstract
         return $span->innertext;
     }
 
-    private function findVideoUploadDate($yt_item): string
+    private function findVideoUploadDate(simple_html_dom_node $yt_item): string
     {
         $p = $yt_item->find('p.video-data', 0);
         return $this->parseRelativeTime($p->innertext);

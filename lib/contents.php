@@ -250,11 +250,11 @@ function getSimpleHTMLDOMCached(
     $url,
     $ttl = 86400,
     $header = [],
-    $opts = [],
-    $lowercase = true,
-    $forceTagsClosed = true,
+    ?array $opts = [],
+    bool $lowercase = true,
+    bool $forceTagsClosed = true,
     $target_charset = DEFAULT_TARGET_CHARSET,
-    $stripRN = true,
+    bool $stripRN = true,
     $defaultBRText = DEFAULT_BR_TEXT,
     $defaultSpanText = DEFAULT_SPAN_TEXT
 ): \simple_html_dom {

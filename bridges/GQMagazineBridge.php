@@ -62,7 +62,7 @@ class GQMagazineBridge extends BridgeAbstract
         return $this->getDomain() . '/' . $this->getInput('page');
     }
 
-    private function findTitleOf($link)
+    private function findTitleOf(simple_html_dom_node $link)
     {
         foreach (self::POSSIBLE_TITLES as $tag) {
             $title = $link->parent()->find($tag, 0);
