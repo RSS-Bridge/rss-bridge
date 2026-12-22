@@ -90,7 +90,7 @@ class GBAtempBridge extends BridgeAbstract
         return $this->cleanupPostContent($var->innertext);
     }
 
-    private function buildItem(string $uri, string $title, $author, int|false $timestamp, $thumbnail, string $content): array
+    private function buildItem(string $uri, string $title, $author, int|false $timestamp, ?string $thumbnail, string $content): array
     {
         $item = [];
         $item['uri'] = $uri;
