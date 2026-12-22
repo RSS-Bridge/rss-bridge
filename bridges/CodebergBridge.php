@@ -174,7 +174,7 @@ class CodebergBridge extends BridgeAbstract
         }
     }
 
-    private function getBranch(): ?string
+    private function getBranch(): string
     {
         if ($this->getInput('branch')) {
             return $this->getInput('branch');
