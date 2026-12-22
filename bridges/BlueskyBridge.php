@@ -75,7 +75,7 @@ class BlueskyBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         if ($this->profile !== null) {
             return $this->profile['avatar'];
@@ -83,7 +83,7 @@ class BlueskyBridge extends BridgeAbstract
         return parent::getIcon();
     }
 
-    public function getDescription()
+    public function getDescription(): string
     {
         if ($this->profile !== null) {
             return $this->profile['description'];

@@ -59,7 +59,7 @@ class RemixAudioBridge extends BridgeAbstract
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         if ($this->feedIcon) {
             return $this->feedIcon;

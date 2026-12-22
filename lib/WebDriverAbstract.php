@@ -40,7 +40,7 @@ abstract class WebDriverAbstract extends BridgeAbstract
      *
      * @return string
      */
-    public function getIcon()
+    public function getIcon(): string
     {
         return $this->feedIcon ?: parent::getIcon();
     }

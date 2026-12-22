@@ -62,7 +62,7 @@ abstract class FeedExpander extends BridgeAbstract
         return $this->feed['title'] ?? parent::getName();
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return $this->feed['icon'] ?? parent::getIcon();
     }

@@ -186,7 +186,7 @@ abstract class XPathAbstract extends BridgeAbstract
         return $this->feedUri ?: parent::getURI();
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return $this->feedIcon ?: parent::getIcon();
     }

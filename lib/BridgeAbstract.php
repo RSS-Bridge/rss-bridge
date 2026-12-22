@@ -80,7 +80,7 @@ abstract class BridgeAbstract
         return static::DONATION_URI;
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         if (static::URI) {
             // This favicon may or may not exist
@@ -97,7 +97,7 @@ abstract class BridgeAbstract
     /**
      * The description is only used in bridge card rendering on frontpage
      */
-    public function getDescription()
+    public function getDescription(): string
     {
         return static::DESCRIPTION;
     }
