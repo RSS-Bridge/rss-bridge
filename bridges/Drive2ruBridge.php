@@ -189,7 +189,7 @@ class Drive2ruBridge extends BridgeAbstract
 
     private function addReadMoreLink(?simple_html_dom_node $content, $url): string
     {
-        if ($content !== null) {
+        if ($content instanceof \simple_html_dom_node) {
             return preg_replace('!\s+!', ' ', str_replace('Читать дальше', '', $content->plaintext)) .
                 '<br><a href="' . $url . '">Читать далее</a>';
         }

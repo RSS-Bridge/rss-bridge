@@ -415,7 +415,7 @@ EOD;
      */
     private function stripSvg(?simple_html_dom_node $html)
     {
-        if ($html === null) {
+        if (!$html instanceof \simple_html_dom_node) {
             return null;
         }
         if ($html->find('svg', 0)) {
