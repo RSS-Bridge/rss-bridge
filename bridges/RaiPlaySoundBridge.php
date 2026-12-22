@@ -34,7 +34,7 @@ class RaiPlaySoundBridge extends BridgeAbstract
      *
      * @var string
      */
-    private $uri;
+    private ?string $uri = null;
 
     /**
      * Holds the icon of the feed
