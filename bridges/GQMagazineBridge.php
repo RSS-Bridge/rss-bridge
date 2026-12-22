@@ -103,7 +103,7 @@ class GQMagazineBridge extends BridgeAbstract
                     default => $this->getDomain() . '/' . $uri,
                 };
                 $article = $this->loadFullArticle($item['uri']);
-                if ($article) {
+                if ($article instanceof \simple_html_dom_node) {
                     $item['content'] = $this->replaceUriInHtmlElement($article);
                 } else {
                     $item['content'] = "<strong>Article body couldn't be loaded</strong>. It must be a bug!";
@@ -120,7 +120,7 @@ class GQMagazineBridge extends BridgeAbstract
      * @param $uri The article URI
      * @return simple_html_dom_node|null The article content
      */
-    private function loadFullArticle($uri)
+    private function loadFullArticle($uri): ?simple_html_dom_node
     {
         $html = getSimpleHTMLDOMCached($uri);
         return $html->find('article', 0);
@@ -131,7 +131,7 @@ class GQMagazineBridge extends BridgeAbstract
      * @param $element A simplehtmldom element
      * @return string The $element->innertext with all URIs replaced
      */
-    private function replaceUriInHtmlElement($element): string
+    private function replaceUriInHtmlElement(?\simple_html_dom_node $element): string
     {
         $returned = $element->innertext;
         foreach (self::REPLACED_ATTRIBUTES as $initial => $final) {

@@ -627,7 +627,7 @@ class GithubTrendingBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('language') !== null) {
             return self::NAME . ': ' . $this->getKey('language');

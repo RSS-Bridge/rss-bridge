@@ -65,7 +65,7 @@ class GoogleGroupsBridge extends XPathAbstract
         return $source . '/g/' . $this->getInput('group');
     }
 
-    protected function provideWebsiteContent()
+    protected function provideWebsiteContent(): string
     {
         return defaultLinkTo(getContents($this->getSourceUrl()), self::URI);
     }

@@ -87,7 +87,7 @@ class GlowficBridge extends BridgeAbstract
         return json_decode($jsonPost);
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('post_id') !== null) {
             $post = $this->getPost();

@@ -58,7 +58,7 @@ class ModrinthBridge extends BridgeAbstract
         ],
     ]];
 
-    public function getURI()
+    public function getURI(): string
     {
         $name = $this->getInput('name');
         $category = $this->getInput('category');

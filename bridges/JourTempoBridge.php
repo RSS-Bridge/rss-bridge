@@ -68,7 +68,7 @@ class JourTempoBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('signal') === 'pp') {
             return 'Jour Tempo : jours PP';

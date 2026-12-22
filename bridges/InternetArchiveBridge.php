@@ -137,7 +137,7 @@ class InternetArchiveBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('username') !== null && $this->getInput('content') !== null) {
             return self::URI . '/details/' . $this->processUsername() . '&tab=' . $this->getInput('content');
@@ -146,7 +146,7 @@ class InternetArchiveBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('username') !== null && $this->getInput('content') !== null) {
             return $this->getKey('content') . ' - '

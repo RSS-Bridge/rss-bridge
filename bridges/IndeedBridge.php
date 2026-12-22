@@ -169,7 +169,7 @@ class IndeedBridge extends BridgeAbstract
         } while (count($this->items) < $limit);
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if (
             $this->getInput('language')

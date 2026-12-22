@@ -252,7 +252,7 @@ HTML,
         return date_format($date, 'r');
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('u') !== null) {
             return urljoin(self::URI, '/' . $this->getInput('u') . '/');
@@ -271,7 +271,7 @@ HTML,
         return strlen($description) > 60 ? mb_substr($description, 0, 57) . '...' : $description;
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('u') !== null) {
             $types = [];

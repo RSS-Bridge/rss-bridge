@@ -52,7 +52,7 @@ class MediapartBlogsBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('slug')) {
             return self::NAME . ' | ' . $this->getInput('slug');

@@ -190,7 +190,7 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
         return parent::getURI() . '/nhkworld/';
     }
 
-    public function getName()
+    public function getName(): string
     {
         if (($this->getInput('show')) && ($this->getInput('language'))) {
             try {
