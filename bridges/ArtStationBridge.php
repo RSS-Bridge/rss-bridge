@@ -32,7 +32,7 @@ class ArtStationBridge extends BridgeAbstract
         return self::NAME . ': ' . $this->getInput('q');
     }
 
-    private function fetchSearch($searchQuery): mixed
+    private function fetchSearch(?string $searchQuery): mixed
     {
         $data = '{"query":"' . $searchQuery . '","page":1,"per_page":50,"sorting":"date",';
         $data .= '"pro_first":"1","filters":[],"additional_fields":[]}';

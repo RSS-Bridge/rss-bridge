@@ -140,7 +140,7 @@ class IPBBridge extends FeedExpander
         }
     }
 
-    private function collectTopic(\simple_html_dom $html, $limit): void
+    private function collectTopic(\simple_html_dom $html, ?int $limit): void
     {
         // There are multiple topic designs in use (depends on version?)
         // 1 - Uses articles (based on https://invisioncommunity.com/forums)
@@ -153,7 +153,7 @@ class IPBBridge extends FeedExpander
         };
     }
 
-    private function collectTopicHistory(\simple_html_dom $html, $limit, string $callback): void
+    private function collectTopicHistory(\simple_html_dom $html, ?int $limit, string $callback): void
     {
         // Make sure the callback is valid!
         if (! method_exists($this, $callback)) {

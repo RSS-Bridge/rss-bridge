@@ -628,7 +628,7 @@ class BlueskyBridge extends BridgeAbstract
         return $title;
     }
 
-    private function resolveHandle($handle)
+    private function resolveHandle(?string $handle)
     {
         $uri = 'https://public.api.bsky.app/xrpc/com.atproto.identity.resolveHandle?handle=' . urlencode($handle);
         $response = $this->cache->get($uri) ?? json_decode(getContents($uri), true);

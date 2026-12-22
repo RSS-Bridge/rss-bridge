@@ -166,7 +166,7 @@ HTML;
             . http_build_query($parameters);
     }
 
-    private function getUser($username): mixed
+    private function getUser(?string $username): mixed
     {
         $parameters = [
             'url' => self::URI . $username,
@@ -175,7 +175,7 @@ HTML;
         return $this->getApi('resolve', $parameters);
     }
 
-    private function getUserItems($userId, $type): mixed
+    private function getUserItems($userId, ?string $type): mixed
     {
         $parameters = [
             'limit' => 10,

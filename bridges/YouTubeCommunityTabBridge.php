@@ -149,7 +149,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    private function buildPostsUri($value, string $type): string
+    private function buildPostsUri(?string $value, string $type): string
     {
         return self::URI . '/' . $type . '/' . $value . '/posts';
     }

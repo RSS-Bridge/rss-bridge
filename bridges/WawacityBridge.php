@@ -139,7 +139,7 @@ class WawacityBridge extends BridgeAbstract
         return $cached ?? self::URI;
     }
 
-    private function collectCatalogueData($categorie, string $sousCategorie): void
+    private function collectCatalogueData(?string $categorie, string $sousCategorie): void
     {
         $query = 'p=' . rawurlencode($categorie);
         if ($sousCategorie !== '') {

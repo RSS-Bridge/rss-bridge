@@ -117,7 +117,7 @@ class ModrinthBridge extends BridgeAbstract
     }
 
     // Converts lists like `foo, bar, baz` to `["foo", "bar", "baz"]`
-    protected function parseInputList($input): ?string
+    protected function parseInputList(?string $input): ?string
     {
         if (empty($input)) {
             return null;

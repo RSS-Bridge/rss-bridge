@@ -340,7 +340,7 @@ class LeBonCoinBridge extends BridgeAbstract
     /**
      * @return array<string, mixed>
      */
-    private function getRange(string $field, $range_min, $range_max): array
+    private function getRange(string $field, ?int $range_min, ?int $range_max): array
     {
         if (
             $range_min !== null

@@ -119,7 +119,7 @@ The default URI shows the Madara demo page.';
      *
      * @return array
      */
-    protected function getMangaInfo($url)
+    protected function getMangaInfo(?string $url)
     {
         $url_cache = 'TitleInfo_' . preg_replace('/[^\w]/', '.', rtrim($url, '/'));
         $cache = $this->loadCacheValue($url_cache);

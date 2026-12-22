@@ -45,7 +45,7 @@ class ZDFMediathekBridge extends BridgeAbstract
         }
     }
 
-    private function getJSON($url)
+    private function getJSON(?string $url)
     {
         $html = getContents($url);
 
