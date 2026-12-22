@@ -97,7 +97,7 @@ class BugzillaBridge extends BridgeAbstract
                      substr($this->instance, 8);
     }
 
-    protected function collectComments($url): void
+    protected function collectComments(string $url): void
     {
         $json = self::getJSON($url);
 
@@ -129,7 +129,7 @@ class BugzillaBridge extends BridgeAbstract
         }
     }
 
-    protected function collectUpdates($url): void
+    protected function collectUpdates(string $url): void
     {
         $json = self::getJSON($url);
 
@@ -195,7 +195,7 @@ class BugzillaBridge extends BridgeAbstract
     /**
      * @return array<string, mixed>
      */
-    protected static function getJSON($url): mixed
+    protected static function getJSON(string $url): mixed
     {
         $headers = [
             'Accept: application/json',
