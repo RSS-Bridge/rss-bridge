@@ -4,7 +4,7 @@ class TeefuryBridge extends BridgeAbstract
 {
     const NAME = 'Teefury';
 
-    const URI = 'https://www.teefury.com';
+    const URI = 'https://teefury.com';
 
     const DESCRIPTION = 'Returns the daily designs';
 

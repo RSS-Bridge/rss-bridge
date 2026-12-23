@@ -52,9 +52,9 @@ class CubariProxyBridge extends BridgeAbstract
     {
         $limit = $this->getInput('limit') ?? 10;
 
-        $url = parent::getURI() . '/read/api/' . $this->getInput('service') . '/series/' . $this->getInput('series');
+        $url = parent::getURI() . '/read/api/' . $this->getInput('service') . '/series/' . $this->getInput('series') . '/';
         if ($this->getInput('service') == 'guya') {
-            $url = str_replace('/read/manga/', '/api/series/', $this->getinput('series'));
+            $url = rtrim(str_replace(['://guya.moe/', '/read/manga/'], ['://guya.cubari.moe/', '/api/series/'], $this->getInput('series')), '/') . '/';
         }
         $json = Json::decode(getContents($url));
         $this->title = $json['title'];

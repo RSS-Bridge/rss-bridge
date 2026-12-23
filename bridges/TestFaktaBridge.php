@@ -56,7 +56,7 @@ class TestFaktaBridge extends BridgeAbstract
 
     public function collectData(): void
     {
-        $NEWSURL = self::URI . '/sv';
+        $NEWSURL = self::URI . '/';
         $html = getSimpleHTMLDOMCached($NEWSURL, 18000);
 
         foreach ($html->find('.row-container') as $element) {

@@ -4,9 +4,9 @@ class HarvardHealthBlogBridge extends BridgeAbstract
 {
     const NAME = 'Harvard Health Blog';
 
-    const URI = 'https://www.health.harvard.edu/blog';
+    const URI = 'https://www.harvardhealth.org/blog';
 
-    const DESCRIPTION = 'Retrieve articles from health.harvard.edu';
+    const DESCRIPTION = 'Retrieve articles from harvardhealth.org';
 
     const MAINTAINER = 'tillcash';
 

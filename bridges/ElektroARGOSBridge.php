@@ -9,7 +9,7 @@ class ElektroARGOSBridge extends BridgeAbstract
 {
     const NAME = 'Elektro ARGOS';
 
-    const URI = 'https://www.argos.cz/';
+    const URI = 'https://argos.cz/';
 
     const DESCRIPTION = 'News, events and promotions on ARGOS electro shop - www.argos.cz - Czech Republic';
 
@@ -66,10 +66,10 @@ class ElektroARGOSBridge extends BridgeAbstract
                 $uri .= 'akce/nabidka/';
                 break;
             case 'Events':
-                $uri .= 'pobocka-praha-hostivar/akce/udalosti/';
+                $uri .= 'akce/udalosti/';
                 break;
             case 'Topics and Promos':
-                $uri .= 'pobocka-praha-hostivar/akce/temata/';
+                $uri .= 'akce/temata/';
                 break;
         }
 

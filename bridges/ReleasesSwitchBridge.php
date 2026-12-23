@@ -11,7 +11,7 @@ class ReleasesSwitchBridge extends Releases3DSBridge
 {
     const NAME = 'Switch Scene Releases';
 
-    const URI = 'http://nswdb.com/';
+    const URI = 'https://nswdb.com/';
 
     const DESCRIPTION = 'Returns the newest scene releases for Nintendo Switch.';
 

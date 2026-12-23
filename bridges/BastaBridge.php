@@ -6,7 +6,7 @@ class BastaBridge extends BridgeAbstract
 
     const NAME = 'Bastamag';
 
-    const URI = 'https://www.bastamag.net/';
+    const URI = 'https://basta.media/';
 
     const CACHE_TIMEOUT = 7200; // 2h
     const DESCRIPTION = 'Returns the newest articles.';

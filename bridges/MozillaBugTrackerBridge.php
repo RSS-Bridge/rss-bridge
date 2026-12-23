@@ -55,9 +55,8 @@ Returns feeds for bug comments';
         $limit = $this->getInput('limit');
         $sorting = $this->getInput('sorting');
 
-        // We use the print preview page for simplicity
         $html = getSimpleHTMLDOMCached(
-            $this->getURI() . '&format=multiple',
+            $this->getURI(),
             86400,
             null,
             null,
