@@ -161,7 +161,7 @@ class PixivBridge extends BridgeAbstract
             if ($this->getOption('cookie') !== null) {
                 switch ($json_key) {
                     case 'illust':
-                        $json = array_reduce($json, function (array $acc, array $i) {
+                        $json = array_reduce($json, function (array $acc, array $i): array {
                             if ($i['illustType'] === 0) {
                                 $acc[] = $i;
                             }
@@ -169,7 +169,7 @@ class PixivBridge extends BridgeAbstract
                         }, []);
                         break;
                     case 'manga':
-                        $json = array_reduce($json, function (array $acc, array $i) {
+                        $json = array_reduce($json, function (array $acc, array $i): array {
                             if ($i['illustType'] === 1) {
                                 $acc[] = $i;
                             }return $acc;
