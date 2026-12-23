@@ -9,7 +9,7 @@ class ArrayCache implements CacheInterface
 {
     private array $data = [];
 
-    public function get(string $key, $default = null)
+    public function get(string $key, $default = null): mixed
     {
         $item = $this->data[$key] ?? null;
         if (!$item) {
