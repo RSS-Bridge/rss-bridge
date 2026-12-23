@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 class NullCache implements CacheInterface
 {
-    public function get(string $key, $default = null)
+    public function get(string $key, $default = null): mixed
     {
         return $default;
     }

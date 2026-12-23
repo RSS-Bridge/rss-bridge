@@ -20,7 +20,7 @@ class MemcachedCache implements CacheInterface
         }
     }
 
-    public function get(string $key, $default = null)
+    public function get(string $key, $default = null): mixed
     {
         $value = $this->conn->get($this->createCacheKey($key));
         if ($value === false) {

@@ -24,7 +24,7 @@ class FileCache implements CacheInterface
         $this->config['path'] = rtrim($this->config['path'], '/') . '/';
     }
 
-    public function get(string $key, $default = null)
+    public function get(string $key, $default = null): mixed
     {
         $cacheFile = $this->createCacheFile($key);
         if (!file_exists($cacheFile)) {
