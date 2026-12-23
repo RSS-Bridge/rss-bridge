@@ -264,9 +264,9 @@ function defaultLinkTo($dom, $url)
 
     // Work around bug in simple_html_dom->getElementsByTagName
     if ($dom instanceof simple_html_dom) {
-        $findByTag = fn ($name) => $dom->getElementsByTagName($name, null);
+        $findByTag = fn (string $name): array => $dom->getElementsByTagName($name, null);
     } else {
-        $findByTag = fn ($name) => $dom->getElementsByTagName($name);
+        $findByTag = fn (string $name) => $dom->getElementsByTagName($name);
     }
 
     foreach ($findByTag('img') as $image) {

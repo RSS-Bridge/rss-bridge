@@ -247,7 +247,7 @@ class AssociatedPressNewsBridge extends BridgeAbstract
         $authorsDiv = $html->find('div.Page-authors', 0);
         if ($authorsDiv) {
             $nodes = $authorsDiv->find('a, span.Link');
-            $names = array_map(fn ($n) => $n->plaintext, $nodes);
+            $names = array_map(fn (simple_html_dom_node $n): string => $n->plaintext, $nodes);
             if ($names !== []) {
                 $item['author'] = implode(', ', $names);
             }

@@ -28,7 +28,7 @@ foreach ($files as $file) {
     require_once $file;
 }
 
-spl_autoload_register(function ($className): void {
+spl_autoload_register(function (string $className): void {
     $folders = [
         __DIR__ . '/../actions/',
         __DIR__ . '/../bridges/',

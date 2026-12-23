@@ -221,7 +221,7 @@ class HeiseBridge extends FeedExpander
 
             $authors = $header->find('.creator__names .creator__name');
             if ($authors) {
-                $item['author'] = implode(', ', array_map(fn ($e) => $e->plaintext, $authors));
+                $item['author'] = implode(', ', array_map(fn (simple_html_dom_node $e): string => $e->plaintext, $authors));
             }
         }
         foreach ($article->find('div.video__yt-container') as &$ytvideo) {

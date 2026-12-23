@@ -6,25 +6,25 @@ $container = new Container();
 
 $container[TestAction::class] = fn (): TestAction => new TestAction();
 
-$container[ConnectivityAction::class] = fn ($c): ConnectivityAction => new ConnectivityAction($c['bridge_factory']);
+$container[ConnectivityAction::class] = fn (Container $c): ConnectivityAction => new ConnectivityAction($c['bridge_factory']);
 
-$container[DetectAction::class] = fn ($c): DetectAction => new DetectAction($c['bridge_factory']);
+$container[DetectAction::class] = fn (Container $c): DetectAction => new DetectAction($c['bridge_factory']);
 
-$container[DisplayAction::class] = fn ($c): DisplayAction => new DisplayAction($c['cache'], $c['logger'], $c['bridge_factory']);
+$container[DisplayAction::class] = fn (Container $c): DisplayAction => new DisplayAction($c['cache'], $c['logger'], $c['bridge_factory']);
 
-$container[FindfeedAction::class] = fn ($c): FindfeedAction => new FindfeedAction($c['bridge_factory']);
+$container[FindfeedAction::class] = fn (Container $c): FindfeedAction => new FindfeedAction($c['bridge_factory']);
 
-$container[FrontpageAction::class] = fn ($c): FrontpageAction => new FrontpageAction($c['bridge_factory']);
+$container[FrontpageAction::class] = fn (Container $c): FrontpageAction => new FrontpageAction($c['bridge_factory']);
 
 $container[HealthAction::class] = fn (): HealthAction => new HealthAction();
 
-$container[ListAction::class] = fn ($c): ListAction => new ListAction($c['bridge_factory']);
+$container[ListAction::class] = fn (Container $c): ListAction => new ListAction($c['bridge_factory']);
 
-$container['bridge_factory'] = fn ($c): BridgeFactory => new BridgeFactory($c['cache'], $c['logger']);
+$container['bridge_factory'] = fn (Container $c): BridgeFactory => new BridgeFactory($c['cache'], $c['logger']);
 
 $container['http_client'] = fn (): CurlHttpClient => new CurlHttpClient();
 
-$container['cache_factory'] = fn ($c): CacheFactory => new CacheFactory($c['logger']);
+$container['cache_factory'] = fn (Container $c): CacheFactory => new CacheFactory($c['logger']);
 
 $container['logger'] = function (): SimpleLogger {
     $logger = new SimpleLogger('rssbridge');
@@ -44,7 +44,7 @@ $container['logger'] = function (): SimpleLogger {
     return $logger;
 };
 
-$container['cache'] = function ($c) {
+$container['cache'] = function (Container $c): CacheInterface {
     /** @var CacheFactory $cacheFactory */
     $cacheFactory = $c['cache_factory'];
     return $cacheFactory->create(Configuration::getConfig('cache', 'type'));

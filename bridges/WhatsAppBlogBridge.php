@@ -62,7 +62,7 @@ class WhatsAppBlogBridge extends BridgeAbstract
                             $item['uri'] = $uri->href;
                         }
 
-                        $item['content'] = implode('', array_map(fn ($e) => $e->outertext, $content->find('._aofe, picture')));
+                        $item['content'] = implode('', array_map(fn (simple_html_dom_node $e): string => $e->outertext, $content->find('._aofe, picture')));
 
                         $this->items[] = $item;
                     }

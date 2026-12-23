@@ -161,7 +161,7 @@ class PixivBridge extends BridgeAbstract
             if ($this->getOption('cookie') !== null) {
                 switch ($json_key) {
                     case 'illust':
-                        $json = array_reduce($json, function ($acc, array $i) {
+                        $json = array_reduce($json, function (array $acc, array $i): array {
                             if ($i['illustType'] === 0) {
                                 $acc[] = $i;
                             }
@@ -169,7 +169,7 @@ class PixivBridge extends BridgeAbstract
                         }, []);
                         break;
                     case 'manga':
-                        $json = array_reduce($json, function ($acc, array $i) {
+                        $json = array_reduce($json, function (array $acc, array $i): array {
                             if ($i['illustType'] === 1) {
                                 $acc[] = $i;
                             }return $acc;
@@ -203,7 +203,7 @@ class PixivBridge extends BridgeAbstract
         $proxy_url = $proxy_url ? rtrim($proxy_url, '/') : null;
 
         $content = $this->collectWorksArray();
-        $content = array_filter($content, fn ($v, $k): bool => ! array_key_exists('isAdContainer', $v), ARRAY_FILTER_USE_BOTH);
+        $content = array_filter($content, fn (array $v, int|string $k): bool => ! array_key_exists('isAdContainer', $v), ARRAY_FILTER_USE_BOTH);
 
         // Sort by updateDate to get newest works
         usort($content, fn (array $a, array $b): int => $b['updateDate'] <=> $a['updateDate']);

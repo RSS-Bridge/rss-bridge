@@ -261,7 +261,7 @@ class AnfrBridge extends BridgeAbstract
 
             $array_reduce = array_reduce(
                 $station['frequencies'],
-                static fn ($carry, $frequency): string => sprintf('%s<li>%s : %s</li>', $carry, $frequency['frequency'], $frequency['status']),
+                static fn (string $carry, $frequency): string => sprintf('%s<li>%s : %s</li>', $carry, $frequency['frequency'], $frequency['status']),
                 ''
             );
 

@@ -41,7 +41,7 @@ class SamMobileUpdateBridge extends BridgeAbstract
         foreach ($elementsDom as $elementDom) {
             $item = [];
 
-            $td = array_map(fn ($cell): string => trim($cell->plaintext), $elementDom->find('td'));
+            $td = array_map(fn (simple_html_dom_node $cell): string => trim($cell->plaintext), $elementDom->find('td'));
 
             $title = 'Security patch: ' . $td[2] . ' - Android version: ' . $td[3] . ' - PDA: ' . $td[4];
             $text = 'Model: ' . $td[0] . '<br>Country/Carrier: ' . $td[1] . '<br>Security patch: ' . $td[2] . '<br>OS version: Android ' . $td[3] . '<br>PDA: ' . $td[4];
