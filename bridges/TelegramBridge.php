@@ -440,7 +440,7 @@ EOD;
     }
 
     // todo: extract truncate
-    private function ellipsisTitle($text)
+    private function ellipsisTitle($text): string
     {
         $length = 100;
         if (strlen($text) > $length) {
