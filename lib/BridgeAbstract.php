@@ -286,9 +286,9 @@ abstract class BridgeAbstract
      * Can process multilevel arrays with two levels, the max level a list can have
      *
      * @param string $input The input name
-     * @return string|null The accompaning key to a given input or null if the input is not defined
+     * @return int|string|null The accompaning key to a given input or null if the input is not defined
      */
-    public function getKey($input)
+    public function getKey($input): int|string|null
     {
         if (! isset($this->inputs[$this->queriedContext][$input]['value'])) {
             return null;
