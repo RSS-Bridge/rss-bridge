@@ -10,7 +10,7 @@ class FeedMergeBridge extends FeedExpander
 
     const DESCRIPTION = <<<'TEXT'
         This bridge merges two or more feeds into a single feed. <br>
-        Max 10 latest items are fetched from each individual feed. <br>
+        Default 10 latest items are fetched from each individual feed. <br>
         Items with identical url or title are considered duplicates (and are removed). <br>
     TEXT;
 
@@ -69,6 +69,10 @@ class FeedMergeBridge extends FeedExpander
                 'name' => 'Exclude URL host when de-duplicating',
                 'type' => 'checkbox',
             ],
+            'ignore_individual_feed_limit' => [
+                'name' => 'Ignore the item limit for each individual feed.',
+                'type' => 'checkbox',
+            ],
         ],
     ];
 
@@ -79,6 +83,7 @@ class FeedMergeBridge extends FeedExpander
     {
         $limit = (int) ($this->getInput('limit') ?: 99);
         $excludeHost = $this->getInput('dedup_exclude_host');
+        $ignoreIndividualFeedLimit = $this->getInput('ignore_individual_feed_limit');
 
         $feeds = [
             $this->getInput('feed_1'),
@@ -97,7 +102,11 @@ class FeedMergeBridge extends FeedExpander
         $feeds = array_filter($feeds);
 
         foreach ($feeds as $feed) {
-            $this->collectExpandableDatas($feed, 10);
+            if ($ignoreIndividualFeedLimit) {
+                $this->collectExpandableDatas($feed, -1);
+            } else {
+                $this->collectExpandableDatas($feed, 10);
+            }
         }
 
         if (! $this->items) {
