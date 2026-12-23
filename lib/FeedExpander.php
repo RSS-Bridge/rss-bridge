@@ -44,10 +44,8 @@ abstract class FeedExpander extends BridgeAbstract
 
     /**
      * This method is overridden by bridges
-     *
-     * @return array|null
      */
-    protected function parseItem(array $item)
+    protected function parseItem(array $item): ?array
     {
         return $item;
     }

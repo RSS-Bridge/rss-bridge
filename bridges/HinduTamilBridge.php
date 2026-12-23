@@ -64,7 +64,7 @@ class HinduTamilBridge extends FeedExpander
         $this->collectExpandableDatas($url, $limit);
     }
 
-    protected function parseItem($item)
+    protected function parseItem($item): array
     {
         $dom = getSimpleHTMLDOMCached($item['uri']);
         $content = $dom->find('#pgContentPrint', 0);

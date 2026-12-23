@@ -17,7 +17,7 @@ class TheDriveBridge extends FeedExpander
         $this->collectExpandableDatas('https://www.thedrive.com/feed', 20);
     }
 
-    protected function parseItem($feedItem)
+    protected function parseItem($feedItem): ?array
     {
         $item = parent::parseItem($feedItem);
 
