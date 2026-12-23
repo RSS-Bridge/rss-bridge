@@ -160,7 +160,6 @@ abstract class XPathAbstract extends BridgeAbstract
 
     /**
      * Internal storage for resulting feed name, automatically detected
-     * @var string
      */
     private ?string $feedName = null;
 
@@ -172,7 +171,6 @@ abstract class XPathAbstract extends BridgeAbstract
 
     /**
      * Internal storage for resulting feed favicon, automatically detected
-     * @var string
      */
     private ?string $feedIcon = null;
 
