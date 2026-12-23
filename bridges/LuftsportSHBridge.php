@@ -16,11 +16,11 @@ class LuftsportSHBridge extends XPathAbstract
 
     const XPATH_EXPRESSION_ITEM = '//div[contains(@class, "mod_newslist")]/div';
 
-    const XPATH_EXPRESSION_ITEM_TITLE = './/*[@itemprop="name"]/a/text()';
+    const XPATH_EXPRESSION_ITEM_TITLE = './h2/a';
 
-    const XPATH_EXPRESSION_ITEM_CONTENT = './/div[@itemprop="description"]/p/text()';
+    const XPATH_EXPRESSION_ITEM_CONTENT = './div[contains(@class, "content-text")]';
 
-    const XPATH_EXPRESSION_ITEM_URI = './h3/a/@href';
+    const XPATH_EXPRESSION_ITEM_URI = './h2/a/@href';
 
     // const XPATH_EXPRESSION_ITEM_AUTHOR = './/';
     const XPATH_EXPRESSION_ITEM_TIMESTAMP = './/time/@datetime';
