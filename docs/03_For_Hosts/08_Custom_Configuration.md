@@ -112,6 +112,8 @@ This section provides the following parameters:
 
 - timeout
 - useragent
+- [allow_private_addresses](#allow_private_addresses)
+- [allow_reserved_addresses](#allow_reserved_addresses)
 
 ### timeout
 
@@ -122,6 +124,30 @@ Default network timeout.
 Overrides the user agent value. Note that the default value, together with a set of other detection-preventing options is set
 automatically by the [libcurl-impersonate](https://github.com/lexiforest/curl-impersonate), which is used by the default Docker container distributed together with RSS-Bridge. Use only if you know what you're doing, otherwise you may stop libcurl-impersonate
 from doing its job impersonating real browser.
+
+### allow_private_addresses
+
+Allow bridges to fetch from hosts on your local network, that is hosts with an address in
+`10.0.0.0/8`, `100.64.0.0/10`, `172.16.0.0/12` or `192.168.0.0/16`.
+
+Enable this if you see the error `Private addresses disallowed`, for example because a bridge reads from
+another container or from a server in your home network.
+
+_Notice_: Some bridges fetch a URL that the user enters. If this is enabled, anyone who can use your
+instance can also reach your local network through it (SSRF). Leave it disabled on a public instance.
+
+`true`  = enabled
+
+`false` = disabled (default)
+
+### allow_reserved_addresses
+
+The same for the error `Reserved addresses disallowed`. It covers `0.0.0.0/8`, `127.0.0.0/8` (localhost),
+`169.254.0.0/16` and `240.0.0.0/4`.
+
+`true`  = enabled
+
+`false` = disabled (default)
 
 ## Authentication
 
