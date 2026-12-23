@@ -33,7 +33,7 @@ class SamMobileUpdateBridge extends BridgeAbstract
     {
         $model = $this->getInput('model');
         $country = $this->getInput('country');
-        $uri = self::URI . $model . '/' . $country;
+        $uri = self::URI . $model . '/' . $country . '/';
         $html = getSimpleHTMLDOM($uri);
 
         $elementsDom = $html->find('.main-content-item__content.main-content-item__content-md table tbody tr');

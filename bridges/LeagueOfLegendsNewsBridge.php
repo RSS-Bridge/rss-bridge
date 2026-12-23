@@ -101,13 +101,13 @@ class LeagueOfLegendsNewsBridge extends BridgeAbstract
         $url = self::URI . '/' . $lang . '/news';
 
         if ($onlyPatchNotes) {
-            return $url . '/tags/patch-notes';
+            return $url . '/tags/patch-notes/';
         }
         if ($category === 'all') {
-            return $url;
+            return $url . '/';
         }
 
-        return $url . '/' . $category;
+        return $url . '/' . $category . '/';
     }
 
     private function getArticleUri($href)

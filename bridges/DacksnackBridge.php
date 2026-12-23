@@ -58,7 +58,7 @@ class DacksnackBridge extends BridgeAbstract
 
             $title = trim($element->find('h2', 0)->plaintext);
             $category = trim($element->find('.category-tag', 0)->plaintext);
-            $url = self::URI . $element->getAttribute('href');
+            $url = self::URI . rtrim($element->getAttribute('href'), '/') . '/';
             $published = $this->parseSwedishDates(trim($element->find('.published', 0)->plaintext));
 
             $article_html = getSimpleHTMLDOMCached($url, 18000);

@@ -64,7 +64,7 @@ class SplCenterBridge extends FeedExpander
                 $content = 'stories';
             }
 
-            return self::URI . '/resources/' . $content;
+            return self::URI . '/resources/' . $content . '/';
         }
 
         return parent::getURI();

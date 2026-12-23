@@ -6,7 +6,7 @@ class DjMagDotComBridge extends BridgeAbstract
 {
     const NAME = 'DJMag.com News';
 
-    const URI = 'https://www.djmag.com/';
+    const URI = 'https://djmag.com/';
 
     const DESCRIPTION = 'News from DJMag.com';
 

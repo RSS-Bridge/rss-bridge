@@ -20,6 +20,7 @@ class TheOatmealBridge extends FeedExpander
 
     protected function parseItem(array $item): array
     {
+        $item['uri'] = str_replace('http://', 'https://', $item['uri']);
         $page = getSimpleHTMLDOMCached($item['uri']);
         $comicImage = $page->find('#comic > p > img', 0);
         $item['content'] = $comicImage;

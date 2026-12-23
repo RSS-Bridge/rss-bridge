@@ -4,7 +4,7 @@ class ErowallBridge extends BridgeAbstract
 {
     const NAME = 'Erowall.com';
 
-    const URI = 'https://www.erowall.com/';
+    const URI = 'https://erowall.com/';
 
     const DESCRIPTION = 'Latest wallpapers from erowall.com';
 

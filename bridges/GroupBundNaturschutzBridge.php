@@ -113,6 +113,6 @@ class GroupBundNaturschutzBridge extends XPathAbstract
 
     protected function getSourceUrl(): string
     {
-        return 'https://' . $this->getInput('group') . '.bund-naturschutz.de/aktuelles';
+        return 'https://' . $this->getInput('group') . '.bund-naturschutz.de/aktuelle-meldungen';
     }
 }
