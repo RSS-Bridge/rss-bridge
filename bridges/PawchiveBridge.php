@@ -1,15 +1,11 @@
 <?php
 
-class KemonoBridge extends BridgeAbstract
+class PawchiveBridge extends BridgeAbstract
 {
-    const NAME = 'Kemono';
-
+    const NAME = 'Pawchive';
     const MAINTAINER = 'phantop';
-
-    const URI = 'https://kemono.cr/';
-
-    const DESCRIPTION = 'Returns posts from Kemono and Coomer.';
-
+    const URI = 'https://pawchive.pw/';
+    const DESCRIPTION = 'Returns posts from Pawchive.';
     const PARAMETERS = [[
         'service' => [
             'name' => 'Content service',
@@ -18,15 +14,7 @@ class KemonoBridge extends BridgeAbstract
             'values' => [
                 'Patreon' => 'patreon',
                 'Pixiv Fanbox' => 'fanbox',
-                'Fantia' => 'fantia',
-                'Boosty' => 'boosty',
-                'Gumroad' => 'gumroad',
                 'SubscribeStar' => 'subscribestar',
-                'DLSite' => 'dlsite',
-
-                'OnlyFans' => 'onlyfans',
-                'Fansly' => 'fansly',
-                'CandFans' => 'candfans',
             ],
         ],
         'user' => [
@@ -44,24 +32,15 @@ class KemonoBridge extends BridgeAbstract
 
     private ?string $author = null;
 
-    private function isCoomer(): bool
-    {
-        $haystack = $this->getInput('service') ?? '';
-        return str_contains($haystack, 'fans');
-    }
-
     private function baseURI(): string
     {
-        if ($this->isCoomer()) {
-            return 'https://coomer.st/';
-        }
         return parent::getURI();
     }
 
     private function getJson(string $endpoint): mixed
     {
         $api = $this->baseURI() . 'api/v1/' . $this->getInput('service');
-        $header = ['Accept: text/css']; // Required by API
+        $header = [ 'Accept: text/css' ]; // Required by API
 
         $api_response = getContents("{$api}{$endpoint}", $header);
         return Json::decode($api_response);
@@ -74,12 +53,9 @@ class KemonoBridge extends BridgeAbstract
         $this->author = ucfirst($profile['name']);
 
         $json = $this->getJson("{$user}/posts?q=" . urlencode($this->getInput('q')));
-        $elements = array_slice($json, 0, $this->getInput('limit'));
+        $posts = array_slice($json, 0, $this->getInput('limit'));
 
-        foreach ($elements as $element) {
-            $element = $this->getJson($user . '/post/' . $element['id']);
-            $post = $element['post'];
-
+        foreach ($posts as $post) {
             $item = [
                 'author' => $this->author,
                 'categories' => $post['tags'],
@@ -95,10 +71,10 @@ class KemonoBridge extends BridgeAbstract
                 $item['enclosures'][] = $post['embed']['url'];
             }
             if (array_key_exists('path', $post['file'])) {
-                $element['attachments'][] = $post['file'];
+                $post['attachments'][] = $post['file'];
             }
-            foreach ($element['attachments'] as $file) {
-                $item['enclosures'][] = $this->baseURI() . $file['path'];
+            foreach ($post['attachments'] as $file) {
+                $item['enclosures'][] = $file['server'] . '/data' . $file['path'];
             }
 
             $this->items[] = $item;
