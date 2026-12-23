@@ -148,7 +148,7 @@
     <div class="Page__header">
         <h1><a href="../For_Hosts/index.html">For Hosts</a> <svg class="Page__header--separator" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 477.175 477.175"><path d="M360.73 229.075l-225.1-225.1c-5.3-5.3-13.8-5.3-19.1 0s-5.3 13.8 0 19.1l215.5 215.5-215.5 215.5c-5.3 5.3-5.3 13.8 0 19.1 2.6 2.6 6.1 4 9.5 4 3.4 0 6.9-1.3 9.5-4l225.1-225.1c5.3-5.2 5.3-13.8.1-19z"/></svg> <a href="../For_Hosts/Custom_Configuration.html">Custom Configuration</a></h1>
                 <span class="ModifiedDate">
-            December 19, 2026 at 1:22 PM        </span>
+            December 23, 2026 at 6:01 AM        </span>
                         <span class="EditOn">
             <a href="https://github.com/RSS-Bridge/rss-bridge/tree/master/docs/03_For_Hosts/08_Custom_Configuration.md" target="_blank">
                 Edit on GitHub            </a>
@@ -252,6 +252,8 @@ automatically use the default settings from <code>config.default.ini.php</code>.
 <ul>
 <li>timeout</li>
 <li>useragent</li>
+<li><a href="#allow_private_addresses">allow_private_addresses</a></li>
+<li><a href="#allow_reserved_addresses">allow_reserved_addresses</a></li>
 </ul>
 <h3><a id="timeout" href="#timeout" class="Permalink" aria-hidden="true" tabindex="-1" title="Permalink">#</a>timeout</h3>
 <p>Default network timeout.</p>
@@ -259,6 +261,20 @@ automatically use the default settings from <code>config.default.ini.php</code>.
 <p>Overrides the user agent value. Note that the default value, together with a set of other detection-preventing options is set
 automatically by the <a href="https://github.com/lexiforest/curl-impersonate" class="Link--external" rel="noopener noreferrer">libcurl-impersonate</a>, which is used by the default Docker container distributed together with RSS-Bridge. Use only if you know what you’re doing, otherwise you may stop libcurl-impersonate
 from doing its job impersonating real browser.</p>
+<h3><a id="allow-private-addresses" href="#allow-private-addresses" class="Permalink" aria-hidden="true" tabindex="-1" title="Permalink">#</a>allow_private_addresses</h3>
+<p>Allow bridges to fetch from hosts on your local network, that is hosts with an address in
+<code>10.0.0.0/8</code>, <code>100.64.0.0/10</code>, <code>172.16.0.0/12</code> or <code>192.168.0.0/16</code>.</p>
+<p>Enable this if you see the error <code>Private addresses disallowed</code>, for example because a bridge reads from
+another container or from a server in your home network.</p>
+<p><em>Notice</em>: Some bridges fetch a URL that the user enters. If this is enabled, anyone who can use your
+instance can also reach your local network through it (SSRF). Leave it disabled on a public instance.</p>
+<p><code>true</code>  = enabled</p>
+<p><code>false</code> = disabled (default)</p>
+<h3><a id="allow-reserved-addresses" href="#allow-reserved-addresses" class="Permalink" aria-hidden="true" tabindex="-1" title="Permalink">#</a>allow_reserved_addresses</h3>
+<p>The same for the error <code>Reserved addresses disallowed</code>. It covers <code>0.0.0.0/8</code>, <code>127.0.0.0/8</code> (localhost),
+<code>169.254.0.0/16</code> and <code>240.0.0.0/4</code>.</p>
+<p><code>true</code>  = enabled</p>
+<p><code>false</code> = disabled (default)</p>
 <h2><a id="authentication" href="#authentication" class="Permalink" aria-hidden="true" tabindex="-1" title="Permalink">#</a>Authentication</h2>
 <p>This section provides following parameters:</p>
 <ul>
