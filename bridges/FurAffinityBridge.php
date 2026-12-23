@@ -914,7 +914,7 @@ class FurAffinityBridge extends BridgeAbstract
         $this->items[] = $item;
     }
 
-    private function itemsFromSubmissionList($html, int $limit): void
+    private function itemsFromSubmissionList(\simple_html_dom $html, int $limit): void
     {
         $cache = ($this->getInput('cache') === true);
 

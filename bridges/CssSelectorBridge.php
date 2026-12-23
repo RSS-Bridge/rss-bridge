@@ -252,7 +252,7 @@ class CssSelectorBridge extends BridgeAbstract
 
         $links = $this->filterUrlList(array_keys($link_to_item), $url_pattern, $limit);
 
-        if (empty($links)) {
+        if ($links === []) {
             throwClientException('No results for URL pattern');
         }
 

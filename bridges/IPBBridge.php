@@ -297,7 +297,7 @@ class IPBBridge extends FeedExpander
     /**
      * Removes all unnecessary tags and adds formatting
      */
-    private function fixContent($html): string
+    private function fixContent(\simple_html_dom_node $html): string
     {
         // Restore quote highlighting
         foreach ($html->find('blockquote') as $quote) {

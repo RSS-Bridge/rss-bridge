@@ -338,7 +338,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
         // Filter using the URL pattern
         $filtered_urls = $this->filterUrlList(array_keys($links_with_elements), $url_pattern, $limit);
 
-        if (empty($filtered_urls)) {
+        if ($filtered_urls === []) {
             throwClientException('No results for URL pattern');
         }
 

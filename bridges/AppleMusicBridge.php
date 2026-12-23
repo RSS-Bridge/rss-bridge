@@ -82,7 +82,7 @@ class AppleMusicBridge extends BridgeAbstract
         return $result;
     }
 
-    private function getArtist($json)
+    private function getArtist(array $json)
     {
         $nameArray = array_filter($json, fn ($obj): bool => $obj->wrapperType == 'artist');
 
