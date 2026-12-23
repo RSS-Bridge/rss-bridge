@@ -98,7 +98,7 @@ class RemixAudioBridge extends BridgeAbstract
         ];
     }
 
-    private function getProfile()
+    private function getProfile(): mixed
     {
         return $this->getInput(self::PROFILE_QUERY_PARAM);
     }
