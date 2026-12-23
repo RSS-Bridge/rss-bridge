@@ -18,7 +18,7 @@ EOF;
             'name' => 'Search URL',
             'title' => "Copy the URL from your browser's address bar after searching for your items and paste it here",
             'pattern' => '^(https:\/\/)?(www.)?olx\.(bg|kz|pl|pt|ro|ua|uz).*$',
-            'exampleValue' => 'https://www.olx.pl/d/oferty/q-cebula/',
+            'exampleValue' => 'https://www.olx.pl/oferty/q-cebula/',
             'required' => true,
         ],
         'includePostsWithoutPricetag' => [
@@ -46,12 +46,15 @@ EOF;
     public function getURI(): string
     {
         if ($this->getInput('url')) {
-            # make sure we order by the most recently listed offers
-            $uri = trim(preg_replace('/([?&])search%5Border%5D=[^&]+(&|$)/', '$1', $this->getInput('url')), '?&/');
-            $uri = preg_replace('/([?&])view=[^&]+(&|$)/', '', $uri);
-            $uri .= (parse_url($uri, PHP_URL_QUERY) ? '&' : '?') . 'search%5Border%5D=created_at:desc';
+            [$address, $query] = explode('?', $this->getInput('url'), 2) + [1 => ''];
 
-            return $uri;
+            # search pages used to start with /d/ and now need the slash at the end
+            $address = preg_replace('#^((?:https?://)?[^/]+)/d/#', '$1/', rtrim($address, '/') . '/');
+
+            # make sure we order by the most recently listed offers
+            $query = trim(preg_replace('/(?<=^|&)(?:search(?:%5B|\[)order(?:%5D|\])|view)=[^&]*(?:&|$)/i', '', $query), '&');
+
+            return $address . '?' . ($query === '' ? '' : $query . '&') . 'search%5Border%5D=created_at:desc';
         }
         return parent::getURI();
     }
