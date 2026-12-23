@@ -140,8 +140,8 @@ class EBayBridge extends BridgeAbstract
             // When an additional price detail or discount is defined, create the 'discountLine'.
             if ($additionalPrice || $discount) {
                 $discountLine = '<br /><em>('
-                    . trim($additionalPrice ?? '')
-                    . '; ' . trim($discount ?? '')
+                    . trim($additionalPrice)
+                    . '; ' . trim($discount)
                     . ')</em>';
             } else {
                 $discountLine = '';
