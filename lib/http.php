@@ -363,7 +363,7 @@ final class Response
      *
      * @return ($all is true ? string[]|null : string|null)
      */
-    public function getHeader(string $name, bool $all = false)
+    public function getHeader(string $name, bool $all = false): array|string|null
     {
         $name = mb_strtolower($name);
         $header = $this->headers[$name] ?? null;
