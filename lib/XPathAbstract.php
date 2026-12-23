@@ -323,7 +323,6 @@ abstract class XPathAbstract extends BridgeAbstract
     /**
      * Should provide the source website HTML content
      * can be easily overwritten for example if special headers or auth infos are required
-     * @return string
      */
     protected function provideWebsiteContent(): string
     {
@@ -360,8 +359,6 @@ abstract class XPathAbstract extends BridgeAbstract
 
     /**
      * Should provide the feed's items.
-     *
-     * @return \DOMNodeList|false
      */
     protected function provideFeedItems(\DOMXPath $xpath): \DOMNodeList|false
     {
@@ -497,7 +494,6 @@ abstract class XPathAbstract extends BridgeAbstract
      * Can be easily overwritten for in case the value needs to be transformed into something
      * else.
      * @param string $value
-     * @return string
      */
     protected function formatItemUri($value): string
     {
@@ -558,16 +554,12 @@ abstract class XPathAbstract extends BridgeAbstract
      * Can be easily overwritten for in case the values need to be transformed into something
      * else.
      * @param string|array $value
-     * @return array
      */
     protected function formatItemCategories($value): array
     {
         return is_array($value) ? $value : [$value];
     }
 
-    /**
-     * @return string|null
-     */
     protected function cleanMediaUrl($mediaUrl): ?string
     {
         $pattern = '~(?:http(?:s)?:)?[\/a-zA-Z0-9\-=_,\.\%]+\.(?:jpg|gif|png|jpeg|ico|mp3|webp){1}~i';
@@ -622,8 +614,6 @@ abstract class XPathAbstract extends BridgeAbstract
 
     /**
      * Allows overriding default mechanism determining items Uid's
-     *
-     * @return string|null
      */
     protected function generateItemId(array $item): ?string
     {
