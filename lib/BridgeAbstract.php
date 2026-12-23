@@ -50,7 +50,7 @@ abstract class BridgeAbstract
     ) {
     }
 
-    abstract public function collectData();
+    abstract public function collectData(): void;
 
     /**
      * @return array<string, mixed>
