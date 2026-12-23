@@ -117,7 +117,7 @@ abstract class BridgeAbstract
         return $this->items;
     }
 
-    public function getCacheTimeout()
+    public function getCacheTimeout(): int
     {
         return static::CACHE_TIMEOUT;
     }

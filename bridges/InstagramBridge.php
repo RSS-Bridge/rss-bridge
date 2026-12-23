@@ -86,7 +86,7 @@ class InstagramBridge extends BridgeAbstract
 
     private bool $fallbackMode = false;
 
-    public function getCacheTimeout()
+    public function getCacheTimeout(): int
     {
         $customTimeout = $this->getOption('cache_timeout');
         if ($customTimeout) {
