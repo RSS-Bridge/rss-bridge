@@ -221,23 +221,23 @@ class BandcampBridge extends BridgeAbstract
     /**
      * Builds a feed item from one entry of the discover_web API's "results" array.
      * Each $entry is a release object with the fields:
-     *   item_url       string   public URL of the album/track
+     *   itemUrl        string   public URL of the album/track
      *   title          string   release title
-     *   band_name      string   name the release is published under (band or label)
-     *   album_artist   ?string  artist name; null when it equals the band itself
-     *   primary_image  ?object  cover art; ->image_id (int) builds the art URL
-     *   result_type    string   'a' = album, 't' = track
+     *   bandName       string   name the release is published under (band or label)
+     *   albumArtist    ?string  artist name; null when it equals the band itself
+     *   primaryImage   ?object  cover art; ->imageId (int) builds the art URL
+     *   resultType     string   'a' = album, 't' = track
      *
      * @return array<string, mixed>
      */
     private function buildTagItem($entry): array
     {
-        $url = $entry->item_url;
-        // album_artist is null when the release artist is the band itself
-        $artist = $entry->album_artist ?? $entry->band_name;
+        $url = $entry->itemUrl;
+        // albumArtist is null when the release artist is the band itself
+        $artist = $entry->albumArtist ?? $entry->bandName;
         $title = $entry->title;
         // e.g. record label is the releaser, but not the artist
-        $releaser = $entry->band_name !== $artist ? $entry->band_name : null;
+        $releaser = $entry->bandName !== $artist ? $entry->bandName : null;
 
         $full_title = $artist . ' - ' . $title;
         $full_artist = $artist;
@@ -245,7 +245,7 @@ class BandcampBridge extends BridgeAbstract
             $full_title .= ' (' . $releaser . ')';
             $full_artist .= ' (' . $releaser . ')';
         }
-        $art_id = $entry->primary_image->image_id ?? null;
+        $art_id = $entry->primaryImage->imageId ?? null;
         $small_img = $this->getImageUrl($art_id, self::IMGSIZE_300PX);
         $img = $this->getImageUrl($art_id, self::IMGSIZE_700PX);
 
