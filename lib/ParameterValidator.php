@@ -127,7 +127,7 @@ class ParameterValidator
         }
     }
 
-    private function validateTextValue($value, $pattern = null)
+    private function validateTextValue($value, ?string $pattern = null)
     {
         if ($pattern === null) {
             // No filtering taking place
@@ -159,7 +159,7 @@ class ParameterValidator
         return filter_var($value, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
     }
 
-    private function validateListValue($value, $expectedValues)
+    private function validateListValue($value, array $expectedValues)
     {
         $filteredValue = filter_var($value);
         if ($filteredValue === false) {

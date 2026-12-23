@@ -29,7 +29,7 @@ class MemcachedCache implements CacheInterface
         return $value;
     }
 
-    public function set(string $key, $value, $ttl = null): void
+    public function set(string $key, $value, ?int $ttl = null): void
     {
         if ($ttl === 0) {
             return; // TTL is 0, do nothing

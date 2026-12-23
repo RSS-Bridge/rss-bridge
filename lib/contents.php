@@ -193,15 +193,15 @@ function getContents(
  * tags when returning plaintext.
  */
 function getSimpleHTMLDOM(
-    $url,
-    $header = [],
-    $opts = [],
-    $lowercase = true,
-    $forceTagsClosed = true,
-    $target_charset = DEFAULT_TARGET_CHARSET,
-    $stripRN = true,
-    $defaultBRText = DEFAULT_BR_TEXT,
-    $defaultSpanText = DEFAULT_SPAN_TEXT
+    string $url,
+    ?array $header = [],
+    ?array $opts = [],
+    bool $lowercase = true,
+    bool $forceTagsClosed = true,
+    string $target_charset = DEFAULT_TARGET_CHARSET,
+    bool $stripRN = true,
+    string $defaultBRText = DEFAULT_BR_TEXT,
+    string $defaultSpanText = DEFAULT_SPAN_TEXT
 ): \simple_html_dom {
     $html = getContents($url, $header ?? [], $opts ?? []);
     if ($html === '') {
@@ -247,16 +247,16 @@ function getSimpleHTMLDOM(
  * tags when returning plaintext.
  */
 function getSimpleHTMLDOMCached(
-    $url,
-    $ttl = 86400,
-    $header = [],
+    string $url,
+    int $ttl = 86400,
+    ?array $header = [],
     ?array $opts = [],
     bool $lowercase = true,
     bool $forceTagsClosed = true,
-    $target_charset = DEFAULT_TARGET_CHARSET,
+    string $target_charset = DEFAULT_TARGET_CHARSET,
     bool $stripRN = true,
-    $defaultBRText = DEFAULT_BR_TEXT,
-    $defaultSpanText = DEFAULT_SPAN_TEXT
+    string $defaultBRText = DEFAULT_BR_TEXT,
+    string $defaultSpanText = DEFAULT_SPAN_TEXT
 ): \simple_html_dom {
     global $container;
 

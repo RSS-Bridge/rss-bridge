@@ -276,7 +276,7 @@ abstract class BridgeAbstract
         }
     }
 
-    protected function getInput($input): mixed
+    protected function getInput(string $input): mixed
     {
         return $this->inputs[$this->queriedContext][$input]['value'] ?? null;
     }
@@ -288,7 +288,7 @@ abstract class BridgeAbstract
      * @param string $input The input name
      * @return int|string|null The accompaning key to a given input or null if the input is not defined
      */
-    public function getKey($input): int|string|null
+    public function getKey(string $input): int|string|null
     {
         if (! isset($this->inputs[$this->queriedContext][$input]['value'])) {
             return null;
@@ -319,7 +319,7 @@ abstract class BridgeAbstract
         return null;
     }
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         $regex = '/^(https?:\/\/)?(www\.)?(.+?)(\/)?$/';
 

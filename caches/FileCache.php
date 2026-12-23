@@ -45,7 +45,7 @@ class FileCache implements CacheInterface
         return $default;
     }
 
-    public function set($key, $value, ?int $ttl = null): void
+    public function set(string $key, $value, ?int $ttl = null): void
     {
         if ($ttl === 0) {
             return; // ttl is 0, do nothing

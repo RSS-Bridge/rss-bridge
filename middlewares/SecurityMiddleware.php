@@ -7,7 +7,7 @@ declare(strict_types=1);
  */
 class SecurityMiddleware implements Middleware
 {
-    public function __invoke(Request $request, $next): Response
+    public function __invoke(Request $request, callable $next): Response
     {
         foreach ($request->toArray() as $key => $value) {
             if (! is_string($value)) {

@@ -3,7 +3,7 @@
 // https://github.com/nette/utils/blob/master/src/Utils/Json.php
 final class Json
 {
-    public static function encode($value, $pretty = true, bool $asciiSafe = false): string
+    public static function encode($value, bool $pretty = true, bool $asciiSafe = false): string
     {
         $flags = JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES;
         if (! $asciiSafe) {
@@ -164,7 +164,7 @@ function is_html(string $text): bool
  * @param string $url The URL or path to the file.
  * @return string The MIME type of the file.
  */
-function parse_mime_type($url): string
+function parse_mime_type(string $url): string
 {
     static $mime = null;
 

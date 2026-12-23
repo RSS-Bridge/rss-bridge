@@ -232,7 +232,7 @@ final class Request
         return $self;
     }
 
-    public function get(string $key, $default = null): ?string
+    public function get(string $key, ?string $default = null): ?string
     {
         return $this->get[$key] ?? $default;
     }

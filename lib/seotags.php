@@ -2,10 +2,10 @@
 
 /**
  * Process HTML DOM to retrieve standard metadata intended for social media embeds and SEO.
- * @param string|object $html Webpage HTML. Supports HTML objects or string objects.
+ * @param string|simple_html_dom|simple_html_dom_node $html Webpage HTML. Supports HTML objects or string objects.
  * @return array Entry generated from Metadata: 'title', 'author', 'timestamp', etc.
  */
-function html_find_seo_metadata($html): array
+function html_find_seo_metadata(string|simple_html_dom|simple_html_dom_node $html): array
 {
     if (is_string($html)) {
         $html = getSimpleHTMLDOM($html);

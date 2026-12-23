@@ -7,7 +7,7 @@ declare(strict_types=1);
  */
 class BasicAuthMiddleware implements Middleware
 {
-    public function __invoke(Request $request, $next): Response
+    public function __invoke(Request $request, callable $next): Response
     {
         if (! Configuration::getConfig('authentication', 'enable')) {
             return $next($request);

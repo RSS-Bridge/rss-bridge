@@ -164,7 +164,7 @@ function html_tag(
  * already removes some of the tags (search for `remove_noise` in simple_html_dom.php).
  */
 function sanitize(
-    $html,
+    ?string $html,
     array $tags_to_remove = ['script', 'iframe', 'input', 'form'],
     array $attributes_to_keep = ['title', 'href', 'src'],
     array $text_to_keep = []
@@ -248,7 +248,7 @@ function backgroundToImg($htmlContent): simple_html_dom
  * @param string $url Fully qualified URL to the page containing relative links
  * @return (T is string ? string : T) Content with fixed URLs (same type as input).
  */
-function defaultLinkTo($dom, $url)
+function defaultLinkTo($dom, ?string $url)
 {
     if ($dom === '') {
         return $url;
@@ -433,7 +433,7 @@ function convertLazyLoading($dom)
  * @return string|false Extracted string, e.g. `John Doe`, or false if the
  * delimiters were not found.
  */
-function extractFromDelimiters($string, string $start, string $end): string|false
+function extractFromDelimiters(?string $string, string $start, string $end): string|false
 {
     if (str_contains($string, $start)) {
         $section_retrieved = substr($string, strpos($string, $start) + strlen($start));
@@ -450,7 +450,7 @@ function extractFromDelimiters($string, string $start, string $end): string|fals
  * @param string $end End delimiter, e.g. `</script>`
  * @return string|null Cleaned string, e.g. `foobar`, null for null input
  */
-function stripWithDelimiters($string, string $start, string $end): ?string
+function stripWithDelimiters(?string $string, string $start, string $end): ?string
 {
     while (str_contains($string, $start)) {
         $section_to_remove = substr($string, strpos($string, $start));
@@ -479,7 +479,7 @@ function stripWithDelimiters($string, string $start, string $end): ?string
  * | <-------- Section to remove -------> |
  * ```
  */
-function stripRecursiveHTMLSection($string, string $tag_name, $tag_start): ?string
+function stripRecursiveHTMLSection(?string $string, string $tag_name, string $tag_start): ?string
 {
     $open_tag = '<' . $tag_name;
     $close_tag = '</' . $tag_name . '>';

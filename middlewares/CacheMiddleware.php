@@ -9,7 +9,7 @@ class CacheMiddleware implements Middleware
     ) {
     }
 
-    public function __invoke(Request $request, $next): Response
+    public function __invoke(Request $request, callable $next): Response
     {
         $action = $request->getAttribute('action');
 
