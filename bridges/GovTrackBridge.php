@@ -52,7 +52,7 @@ class GovTrackBridge extends FeedExpander
         return $item;
     }
 
-    private function collectEvent(string $uri, $limit): void
+    private function collectEvent(string $uri, int $limit): void
     {
         $html = getSimpleHTMLDOMCached($uri);
         preg_match('/"csrfmiddlewaretoken" value="(.*)"/', $html, $preg);

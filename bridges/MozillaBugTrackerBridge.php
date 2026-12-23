@@ -137,11 +137,11 @@ Returns feeds for bug comments';
     /**
      * Adds styles as attributes to tags with known classes
      *
-     * @param object $html A simplehtmldom object
+     * @param simple_html_dom_node $html A simplehtmldom node
      * @return simple_html_dom_node Returns the original node with styles added as
      * attributes.
      */
-    private function inlineStyles($html): simple_html_dom_node
+    private function inlineStyles(simple_html_dom_node $html): simple_html_dom_node
     {
         foreach ($html->find('.bz_closed') as $element) {
             $element->style = 'text-decoration:line-through;';

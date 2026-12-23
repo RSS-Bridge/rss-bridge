@@ -46,7 +46,7 @@ class InstituteForTheStudyOfWarBridge extends BridgeAbstract
     /**
      * @return array<string, mixed>
      */
-    private function processEntry($entry): array
+    private function processEntry(simple_html_dom_node $entry): array
     {
         $h3 = $entry->find('h3.research-card-title', 0);
         $title = $h3->plaintext;

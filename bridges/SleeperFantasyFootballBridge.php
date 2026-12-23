@@ -36,7 +36,7 @@ class SleeperFantasyFootballBridge extends BridgeAbstract
     /**
      * @return array<string, bool|int|string>
      */
-    protected function processString($inputString): array
+    protected function processString(?string $inputString): array
     {
         $decodedString = str_replace(['&nbsp;', '&#8226;'], [' ', '|'], $inputString);
         $splitArray = explode(' | ', $decodedString);

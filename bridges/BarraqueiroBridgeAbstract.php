@@ -4,7 +4,7 @@ abstract class BarraqueiroBridgeAbstract extends BridgeAbstract
 {
     const MAINTAINER = 'FJSFerreira';
 
-    public function collectDataBarraqueiro($base_uri, $full_uri): void
+    public function collectDataBarraqueiro(string $base_uri, string $full_uri): void
     {
         $dom = getSimpleHTMLDOM($full_uri);
 

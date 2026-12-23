@@ -110,7 +110,7 @@ class SitemapBridge extends CssSelectorBridge
      * @param bool $is_site_map TRUE if the specified URL points directly to the sitemap XML
      * @return simple_html_dom Sitemap DOM (from parsed XML)
      */
-    protected function getSitemapXml(&$url, $is_site_map = false): simple_html_dom
+    protected function getSitemapXml(&$url, bool $is_site_map = false): simple_html_dom
     {
         if (! $is_site_map) {
             $robots_txt = getSimpleHTMLDOM(urljoin($url, '/robots.txt'))->outertext;
@@ -130,13 +130,13 @@ class SitemapBridge extends CssSelectorBridge
 
     /**
      * Retrieve N most recent URLs from Site Map
-     * @param object $sitemap Site map XML DOM
+     * @param simple_html_dom $sitemap Site map XML DOM
      * @param string $url_pattern Optional pattern to look for in URLs
      * @param int $limit Optional maximum amount of URLs to return
      * @param bool $keep_date TRUE to keep dates (url => date array instead of url array)
      * @return array Array of URLs
      */
-    protected function sitemapXmlToList($sitemap, $url_pattern = '', $limit = 0, $keep_date = false): array
+    protected function sitemapXmlToList(simple_html_dom $sitemap, string $url_pattern = '', int $limit = 0, bool $keep_date = false): array
     {
         $links = [];
 

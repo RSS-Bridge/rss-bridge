@@ -102,7 +102,7 @@ class RadioMelodieBridge extends BridgeAbstract
     /*
      * Function to rewrite image URL to use the real Image URL and not the resized one (which is very slow)
      */
-    private function rewriteImage($url): string
+    private function rewriteImage(string $url): string
     {
         $parts = explode('?', $url);
         parse_str(html_entity_decode($parts[1]), $params);

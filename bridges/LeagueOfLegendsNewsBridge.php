@@ -110,7 +110,7 @@ class LeagueOfLegendsNewsBridge extends BridgeAbstract
         return $url . '/' . $category . '/';
     }
 
-    private function getArticleUri($href)
+    private function getArticleUri(string|false $href)
     {
         $isInternalLink = str_starts_with($href, '/');
 

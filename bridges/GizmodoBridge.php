@@ -36,7 +36,7 @@ class GizmodoBridge extends FeedExpander
         $this->collectExpandableDatas(self::URI . '/rss', 20);
     }
 
-    private function stripTags($html): void
+    private function stripTags(simple_html_dom $html): void
     {
         foreach ($html->find('aside') as $aside) {
             $aside->outertext = '';
@@ -51,7 +51,7 @@ class GizmodoBridge extends FeedExpander
         }
     }
 
-    private function handleFigureTags($html): void
+    private function handleFigureTags(simple_html_dom $html): void
     {
         foreach ($html->find('figure') as $figure) {
             if (isset($figure->attr['data-id'])) {
@@ -72,7 +72,7 @@ EOD;
         }
     }
 
-    private function handleIframeTags($html): void
+    private function handleIframeTags(simple_html_dom $html): void
     {
         foreach ($html->find('iframe') as $iframe) {
             $iframe->src = urljoin($this->getURI(), $iframe->src);

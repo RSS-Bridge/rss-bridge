@@ -135,7 +135,7 @@ class CssSelectorBridge extends BridgeAbstract
      * @param int $limit Optional maximum amount of URLs to return
      * @return array Array of URLs
      */
-    protected function filterUrlList($links, $url_pattern, $limit = 0): array
+    protected function filterUrlList(array $links, ?string $url_pattern, int $limit = 0): array
     {
         if (! empty($url_pattern)) {
             $url_pattern = '/' . str_replace('/', '\/', $url_pattern) . '/';
@@ -168,7 +168,7 @@ class CssSelectorBridge extends BridgeAbstract
      * @param string $title_cleanup string to remove from webpage title, e.g. " | BlogName"
      * @return string Cleaned Title
      */
-    protected function titleCleanup($title, $title_cleanup)
+    protected function titleCleanup($title, ?string $title_cleanup)
     {
         if (! empty($title) && ! empty($title_cleanup)) {
             return trim(str_replace($title_cleanup, '', $title));
@@ -181,7 +181,7 @@ class CssSelectorBridge extends BridgeAbstract
      * @param string|object $content HTML content as HTML object or string
      * @return string|object Cleaned content (same type as input)
      */
-    protected function cleanArticleContent($content, $cleanup_selector)
+    protected function cleanArticleContent($content, ?string $cleanup_selector)
     {
         $string_convert = false;
         if (is_string($content)) {
@@ -210,7 +210,7 @@ class CssSelectorBridge extends BridgeAbstract
      * @param string $content_cleanup Optional selector for removing elements, e.g. "div.ads, div.comments"
      * @return array of items {'uri': entry_url, 'title': entry_title, ['content': when present in DOM] }
      */
-    protected function htmlFindEntries($page, $url_selector, $url_pattern = '', $limit = 0, $content_cleanup = null): array
+    protected function htmlFindEntries($page, ?string $url_selector, ?string $url_pattern = '', int $limit = 0, ?string $content_cleanup = null): array
     {
         if (is_string($page)) {
             $page = getSimpleHTMLDOM($page);
@@ -273,8 +273,13 @@ class CssSelectorBridge extends BridgeAbstract
      * @param string $title_default Optional title to use when could not extract title reliably
      * @return array Entry data: uri, title, content
      */
-    protected function expandEntryWithSelector($entry_url, $content_selector, $content_cleanup = null, $title_cleanup = null, $title_default = null): array
-    {
+    protected function expandEntryWithSelector(
+        string $entry_url,
+        ?string $content_selector,
+        ?string $content_cleanup = null,
+        ?string $title_cleanup = null,
+        ?string $title_default = null
+    ): array {
         if (empty($content_selector)) {
             throwClientException('Please specify a content selector');
         }

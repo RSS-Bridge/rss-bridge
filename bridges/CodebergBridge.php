@@ -188,7 +188,7 @@ class CodebergBridge extends BridgeAbstract
         return $this->getInput('username') . '/' . $this->getInput('repo');
     }
 
-    private function extractCommits($html): void
+    private function extractCommits(simple_html_dom $html): void
     {
         $table = $html->find('table#commits-table', 0);
         $tbody = $table->find('tbody.commit-list', 0);
@@ -220,7 +220,7 @@ class CodebergBridge extends BridgeAbstract
         }
     }
 
-    private function extractIssues($html): void
+    private function extractIssues(simple_html_dom $html): void
     {
         $issueList = $html->find('div#issue-list', 0);
 
@@ -253,7 +253,7 @@ class CodebergBridge extends BridgeAbstract
         }
     }
 
-    private function extractIssueComments($html): void
+    private function extractIssueComments(simple_html_dom $html): void
     {
         $this->issueTitle = $html->find('span#issue-title', 0)->plaintext
             . ' (' . $html->find('span.index', 0)->plaintext . ')';
@@ -284,7 +284,7 @@ class CodebergBridge extends BridgeAbstract
         }
     }
 
-    private function extractPulls($html): void
+    private function extractPulls(simple_html_dom $html): void
     {
         $div = $html->find('div#issue-list', 0);
 
@@ -325,7 +325,7 @@ class CodebergBridge extends BridgeAbstract
         }
     }
 
-    private function extractReleases($html): void
+    private function extractReleases(simple_html_dom $html): void
     {
         $ul = $html->find('ul#release-list', 0);
 
@@ -358,7 +358,7 @@ HTML;
         }
     }
 
-    private function extractTags($html): void
+    private function extractTags(simple_html_dom $html): void
     {
         $tags = $html->find('td.tag');
         if ($tags === []) {

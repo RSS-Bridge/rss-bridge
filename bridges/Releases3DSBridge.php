@@ -16,7 +16,7 @@ class Releases3DSBridge extends BridgeAbstract
         $this->collectDataUrl(self::URI . 'xml.php');
     }
 
-    protected function collectDataUrl($dataUrl): void
+    protected function collectDataUrl(string $dataUrl): void
     {
         $xml = getContents($dataUrl);
         $limit = 0;

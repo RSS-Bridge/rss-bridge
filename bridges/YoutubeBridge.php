@@ -461,7 +461,7 @@ class YoutubeBridge extends BridgeAbstract
         }
     }
 
-    private function fetch($url, bool $cache = false): \simple_html_dom
+    private function fetch(string $url, bool $cache = false): \simple_html_dom
     {
         // "SOCS=CAI" pre-accepts all cookies to avoid redirects to "consent.youtube.com".
         $header = ['Accept-Language: en-US', 'Cookie: SOCS=CAI'];
@@ -473,7 +473,7 @@ class YoutubeBridge extends BridgeAbstract
         return getSimpleHTMLDOM($url, $header, [], true, true, DEFAULT_TARGET_CHARSET, $stripNewlines);
     }
 
-    private function fetchFeed($url): ?\simple_html_dom
+    private function fetchFeed(string $url): ?\simple_html_dom
     {
         try {
             return $this->fetch($url);
@@ -654,7 +654,7 @@ class YoutubeBridge extends BridgeAbstract
         $this->items[] = $item;
     }
 
-    private function decodeTitle($title): string
+    private function decodeTitle(?string $title): string
     {
         // convert both &#1234; and &quot; to UTF-8
         return html_entity_decode($title, ENT_QUOTES, 'UTF-8');

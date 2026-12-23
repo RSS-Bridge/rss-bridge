@@ -46,7 +46,7 @@ class TwitterEngineeringBridge extends FeedExpander
     /**
      * @return string[]
      */
-    private function getCategoriesFromTags($article_html): array
+    private function getCategoriesFromTags(simple_html_dom $article_html): array
     {
         $tags_list_items = [$article_html->find('.post__tags > ul > li')];
         $categories = [];

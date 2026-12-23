@@ -78,7 +78,7 @@ class I4wifiBridge extends BridgeAbstract
      * We don't know the timezone, so just assume +00:00 (or whatever
      * DateTime chooses)
      */
-    private function fixDate($date): string
+    private function fixDate(string $date): string
     {
         $df = $this->parseDateTimeFromString($date);
 

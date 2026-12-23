@@ -66,7 +66,7 @@ class VkVideoBridge extends BridgeAbstract
         return $this->feedName ?: parent::getName();
     }
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         if (preg_match(self::PLAYLIST_REGEX, $url, $matches)) {
             return [

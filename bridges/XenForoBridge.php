@@ -163,7 +163,7 @@ class XenForoBridge extends BridgeAbstract
      * @param $html A simplehtmldom object
      * @param $url The url from which $html was loaded
      */
-    private function extractThreadPostsV1($html, $url): void
+    private function extractThreadPostsV1(simple_html_dom $html, string $url): void
     {
         $lang = $html->find('html', 0)->lang;
 
@@ -250,7 +250,7 @@ class XenForoBridge extends BridgeAbstract
         }
     }
 
-    private function extractThreadPostsV2($html, $url): void
+    private function extractThreadPostsV2(simple_html_dom $html, string $url): void
     {
         $lang = $html->find('html', 0)->lang;
 
@@ -285,7 +285,7 @@ class XenForoBridge extends BridgeAbstract
         }
     }
 
-    private function extractPagesV1($html): void
+    private function extractPagesV1(simple_html_dom $html): void
     {
         // A navigation bar becomes available if the number of posts grows too
         // high. When this happens we need to load further pages (from last backwards)
@@ -321,7 +321,7 @@ class XenForoBridge extends BridgeAbstract
         }
     }
 
-    private function extractPagesV2($html): void
+    private function extractPagesV2(simple_html_dom $html): void
     {
         // A navigation bar becomes available if the number of posts grows too
         // high. When this happens we need to load further pages (from last backwards)
@@ -373,7 +373,7 @@ class XenForoBridge extends BridgeAbstract
      * We don't know the timezone, so just assume +00:00 (or whatever
      * DateTime chooses)
      */
-    private function fixDate($date, $lang = 'en-US'): string
+    private function fixDate(?string $date, ?string $lang = 'en-US'): string
     {
         $mnamesen = [
             'January',

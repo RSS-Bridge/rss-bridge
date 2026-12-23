@@ -231,7 +231,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
     }
 
     // -----------------------------------------------------
-    private function getURIbyCountry($country): string
+    private function getURIbyCountry(string $country): string
     {
         return match (strtolower($country)) {
             'at' => 'https://www.bmd.com/at/ueber-bmd/blog-ohne-filter.html',

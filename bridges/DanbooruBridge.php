@@ -40,12 +40,12 @@ class DanbooruBridge extends BridgeAbstract
         . '&tags=' . urlencode($this->getInput('t'));
     }
 
-    protected function getTags($element)
+    protected function getTags(simple_html_dom_node $element)
     {
         return $element->find('img', 0)->getAttribute(static::TAGATTRIBUTE);
     }
 
-    protected function getItemFromElement($element): array
+    protected function getItemFromElement(simple_html_dom_node $element): array
     {
         // Fix links
         defaultLinkTo($element, $this->getURI());

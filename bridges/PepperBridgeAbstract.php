@@ -43,7 +43,7 @@ class PepperBridgeAbstract extends BridgeAbstract
     /**
      * Get the Deal data using the given URL
      */
-    protected function collectDeals($url): void
+    protected function collectDeals(string $url): void
     {
         $html = getSimpleHTMLDOM($url);
         $list = $html->find('article[id][class*=thread--deal]]');
@@ -295,7 +295,7 @@ HEREDOC;
      * Get the HTML Title code from an item
      * @return string String of the deal title
      */
-    private function getHTMLTitle($jsonDealData): string
+    private function getHTMLTitle(array $jsonDealData): string
     {
         return '<h2><a href="' . $this->getDealURI($jsonDealData) . '">'
                 . $this->getTitle($jsonDealData) . '</a></h2>';
@@ -506,7 +506,7 @@ HEREDOC;
      * the "$lang" class variable in the local class
      * @return string|null the local content needed
      */
-    protected function i8n($key): ?string
+    protected function i8n(string $key): ?string
     {
         if (array_key_exists($key, $this->lang)) {
             return $this->lang[$key];

@@ -94,7 +94,7 @@ class PanneauPocketBridge extends BridgeAbstract
         return $cityName;
     }
 
-    private function extractDate($text): string|int|false
+    private function extractDate(string $text): string|int|false
     {
         $text = trim($text);
 

@@ -73,7 +73,7 @@ class BakaUpdatesMangaReleasesBridge extends BridgeAbstract
         return hash('sha1', preg_replace('/[^a-zA-Z0-9\-\.]/', '', ucwords(strtolower($string))));
     }
 
-    private function filterText($text): string
+    private function filterText(string $text): string
     {
         return rtrim($text, '* ');
     }
@@ -83,7 +83,7 @@ class BakaUpdatesMangaReleasesBridge extends BridgeAbstract
         return $this->filterText(html_entity_decode($text));
     }
 
-    private function findID($manga): string|int
+    private function findID(simple_html_dom_node $manga): string|int
     {
         // sometimes new series are on the release list that have no ID. just drop them.
         if (@$this->filterHTML($manga->find('a', 0)->href) != null) {

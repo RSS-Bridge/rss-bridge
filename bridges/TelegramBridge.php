@@ -138,7 +138,7 @@ class TelegramBridge extends BridgeAbstract
         $this->items = array_reverse($this->items);
     }
 
-    private function processContent($messageDiv): string
+    private function processContent(simple_html_dom_node $messageDiv): string
     {
         $message = '';
 
@@ -227,7 +227,7 @@ class TelegramBridge extends BridgeAbstract
         return parent::getIcon();
     }
 
-    private function processReply($messageDiv): string
+    private function processReply(simple_html_dom_node $messageDiv): string
     {
         $reply = $messageDiv->find('a.tgme_widget_message_reply', 0);
         $author = $reply->find('span.tgme_widget_message_author_name', 0)->plaintext;
@@ -248,7 +248,7 @@ class TelegramBridge extends BridgeAbstract
 EOD;
     }
 
-    private function processSticker($messageDiv): simple_html_dom_node|string
+    private function processSticker(simple_html_dom_node $messageDiv): simple_html_dom_node|string
     {
         if (! $this->itemTitle) {
             $this->itemTitle = '@' . $this->normalizeUsername() . ' posted a sticker';
@@ -276,7 +276,7 @@ EOD;
         return '';
     }
 
-    private function processPoll($messageDiv): string
+    private function processPoll(simple_html_dom_node $messageDiv): string
     {
         $poll = $messageDiv->find('div.tgme_widget_message_poll', 0);
 
@@ -300,7 +300,7 @@ EOD;
 EOD;
     }
 
-    private function processLinkPreview($messageDiv): string
+    private function processLinkPreview(simple_html_dom_node $messageDiv): string
     {
         $image = '';
         $title = '';
@@ -338,7 +338,7 @@ EOD;
 EOD;
     }
 
-    private function processVideo($messageDiv): string
+    private function processVideo(simple_html_dom_node $messageDiv): string
     {
         if (! $this->itemTitle) {
             $this->itemTitle = '@' . $this->normalizeUsername() . ' posted a video';
@@ -365,7 +365,7 @@ EOD;
 EOD;
     }
 
-    private function processPhoto($messageDiv): string
+    private function processPhoto(simple_html_dom_node $messageDiv): string
     {
         if (! $this->itemTitle) {
             $this->itemTitle = '@' . $this->normalizeUsername() . ' posted a photo';
@@ -383,7 +383,7 @@ EOD;
         return $photos;
     }
 
-    private function processNotSupported($messageDiv): string
+    private function processNotSupported(simple_html_dom_node $messageDiv): string
     {
         if (! $this->itemTitle) {
             $this->itemTitle = '@' . $this->normalizeUsername() . ' posted a video';
@@ -406,7 +406,7 @@ EOD;
 EOD;
     }
 
-    private function processAttachment($messageDiv): string
+    private function processAttachment(simple_html_dom_node $messageDiv): string
     {
         $attachments = 'File attachments:<br>';
 
@@ -424,7 +424,7 @@ EOD;
         return $attachments;
     }
 
-    private function processLocation($messageDiv): string
+    private function processLocation(simple_html_dom_node $messageDiv): string
     {
         if (! $this->itemTitle) {
             $this->itemTitle = '@' . $this->normalizeUsername() . ' posted a location';

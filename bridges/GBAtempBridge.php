@@ -90,7 +90,7 @@ class GBAtempBridge extends BridgeAbstract
         return $this->cleanupPostContent($var->innertext);
     }
 
-    private function buildItem(string $uri, string $title, $author, int|false $timestamp, ?string $thumbnail, string $content): array
+    private function buildItem(string $uri, string $title, ?string $author, int|false $timestamp, ?string $thumbnail, string $content): array
     {
         $item = [];
         $item['uri'] = $uri;
@@ -104,14 +104,14 @@ class GBAtempBridge extends BridgeAbstract
         return $item;
     }
 
-    private function decodeHtmlEntities($text): string
+    private function decodeHtmlEntities(?string $text): string
     {
         $text = html_entity_decode($text);
         $convmap = [0x0, 0x2FFFF, 0, 0xFFFF];
         return trim(mb_decode_numericentity($text, $convmap, 'UTF-8'));
     }
 
-    private function cleanupPostContent($content): string
+    private function cleanupPostContent(?string $content): string
     {
         $content = defaultLinkTo($content, self::URI);
         $content = stripWithDelimiters($content, '<script', '</script>');
@@ -120,7 +120,7 @@ class GBAtempBridge extends BridgeAbstract
         return $this->decodeHtmlEntities($content);
     }
 
-    private function findItemDate($item): int|false
+    private function findItemDate(simple_html_dom|simple_html_dom_node $item): int|false
     {
         $dateField = $item->find('time', 0);
         if (is_object($dateField)) {

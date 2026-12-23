@@ -443,7 +443,7 @@ class VkBridge extends BridgeAbstract
         }
     }
 
-    private function getPhoto($a): simple_html_dom|string|null
+    private function getPhoto(simple_html_dom_node $a): simple_html_dom|string|null
     {
         $onclick = $a->getAttribute('onclick');
         preg_match('/return showPhoto\(.+?({.*})/', $onclick, $preg_match_result);
@@ -480,7 +480,7 @@ class VkBridge extends BridgeAbstract
         return backgroundToImg($a);
     }
 
-    private function getTitle($content): string
+    private function getTitle(string $content): string
     {
         $content = explode('<br>', $content)[0];
         $content = strip_tags($content);
@@ -560,7 +560,7 @@ class VkBridge extends BridgeAbstract
         return null;
     }
 
-    protected function appendVideo($video_title, $video_link, $previewImg, &$content_suffix): void
+    protected function appendVideo(string $video_title, string $video_link, simple_html_dom $previewImg, string &$content_suffix): void
     {
         if (! $video_title) {
             $video_title = '(empty)';

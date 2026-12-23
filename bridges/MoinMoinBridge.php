@@ -208,7 +208,7 @@ class MoinMoinBridge extends BridgeAbstract
     /**
      * Returns the anchor for a given section
      */
-    private function findSectionAnchor($section)
+    private function findSectionAnchor(string $section)
     {
         $html = str_get_html($section);
 
@@ -274,7 +274,7 @@ class MoinMoinBridge extends BridgeAbstract
      * Returns the original HTML with all anchors fixed (makes relative anchors
      * absolute)
      */
-    private function fixAnchors(\simple_html_dom $html, $source = null): \simple_html_dom
+    private function fixAnchors(\simple_html_dom $html, ?string $source = null): \simple_html_dom
     {
         $source = $source ?: $this->getURI();
 
@@ -301,7 +301,7 @@ class MoinMoinBridge extends BridgeAbstract
      * Loads the full article of a given anchor (if the anchor is from the same
      * wiki domain)
      */
-    private function followAnchor($anchor): ?\simple_html_dom
+    private function followAnchor(string $anchor): ?\simple_html_dom
     {
         if (! str_contains($anchor, $this->findDomain($this->getInput('source')))) {
             return null;
@@ -315,7 +315,7 @@ class MoinMoinBridge extends BridgeAbstract
     /**
      * Finds the domain for a given URI
      */
-    private function findDomain($uri): string
+    private function findDomain(string $uri): string
     {
         $matches = [];
         preg_match('/(http[s]{0,1}:\/\/.+?(?=\/))/', $uri, $matches);
@@ -323,7 +323,7 @@ class MoinMoinBridge extends BridgeAbstract
     }
 
     /* This function is a copy from CNETBridge */
-    private function stripWithDelimiters($string, string $start, string $end): string
+    private function stripWithDelimiters(string $string, string $start, string $end): string
     {
         while (str_contains($string, $start)) {
             $section_to_remove = substr($string, strpos($string, $start));
@@ -335,7 +335,7 @@ class MoinMoinBridge extends BridgeAbstract
     }
 
     /* This function is based on CNETBridge */
-    private function cleanArticle($article_html): string
+    private function cleanArticle(string $article_html): string
     {
         return $this->stripWithDelimiters($article_html, '<script', '</script>');
     }

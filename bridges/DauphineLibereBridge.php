@@ -52,7 +52,7 @@ class DauphineLibereBridge extends FeedExpander
         return $item;
     }
 
-    private function extractContent($url)
+    private function extractContent(string $url)
     {
         $html2 = getSimpleHTMLDOMCached($url);
         foreach ($html2->find('.noprint, link, script, iframe, .shareTool, .contentInfo') as $remove) {

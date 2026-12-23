@@ -93,7 +93,7 @@ class InternationalInstituteForStrategicStudiesBridge extends BridgeAbstract
         return [$result, $enclosures];
     }
 
-    private function getRenderArguments($script_text): mixed
+    private function getRenderArguments(string $script_text): mixed
     {
         $matches = [];
         preg_match('/React\.createElement\(Components\.\w+, {(.*)}\),/', $script_text, $matches);

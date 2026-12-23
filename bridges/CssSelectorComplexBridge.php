@@ -227,7 +227,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
      * @param int $limit Optional maximum amount of URLs to return
      * @return array Array of URLs
      */
-    protected function filterUrlList($links, $url_pattern, $limit = 0): array
+    protected function filterUrlList(array $links, ?string $url_pattern, int $limit = 0): array
     {
         if (! empty($url_pattern)) {
             $url_pattern = '/' . str_replace('/', '\/', $url_pattern) . '/';
@@ -247,7 +247,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
      * @param string $title_cleanup optional string to remove from webpage title, e.g. " | BlogName"
      * @return string Webpage title
      */
-    protected function getTitle($page, $title_cleanup): string
+    protected function getTitle($page, ?string $title_cleanup): string
     {
         if (is_string($page)) {
             $page = getSimpleHTMLDOMCached($page, 86400, $this->getHeaders());
@@ -265,7 +265,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
      * @param string|object $content HTML content as HTML object or string
      * @return string|object Cleaned content (same type as input)
      */
-    protected function cleanArticleContent($content, $cleanup_selector, $remove_styling)
+    protected function cleanArticleContent($content, ?string $cleanup_selector, ?bool $remove_styling)
     {
         $string_convert = false;
         if (is_string($content)) {
@@ -303,7 +303,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
      * @param int $limit Optional maximum amount of URLs to return
      * @return array of items { <uri> => <html-element> }
      */
-    protected function htmlFindEntryElements($page, $entry_selector, $url_selector, $url_pattern = '', $limit = 0): array
+    protected function htmlFindEntryElements($page, ?string $entry_selector, ?string $url_selector, ?string $url_pattern = '', int $limit = 0): array
     {
         if (is_string($page)) {
             $page = getSimpleHTMLDOM($page, $this->getHeaders());
@@ -356,7 +356,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
      * @param string $content_selector HTML selector for extracting content, e.g. "article.content"
      * @return simple_html_dom_node article DOM element
      */
-    protected function fetchArticleElementFromPage($entry_url, $content_selector): ?simple_html_dom_node
+    protected function fetchArticleElementFromPage(string $entry_url, ?string $content_selector): ?simple_html_dom_node
     {
         $entry_html = getSimpleHTMLDOMCached($entry_url, 86400, $this->getHeaders());
         $article_content = $entry_html->find($content_selector, 0);
@@ -367,7 +367,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
         return defaultLinkTo($article_content, $entry_url);
     }
 
-    protected function parseTimeStrAsTimestamp($timeStr, $format): int
+    protected function parseTimeStrAsTimestamp(string $timeStr, ?string $format): int
     {
         $date = date_parse_from_format($format, $timeStr);
         if ($date['error_count'] != 0) {
@@ -392,7 +392,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
 
     /**
      * Retrieve article content from its URL using content selector and return a feed item
-     * @param object $entry_html A DOM element containing the article
+     * @param simple_html_dom_node $entry_html A DOM element containing the article
      * @param string $title_selector A selector to the article title from the article
      * @param string $author_selector A selector to find the article author
      * @param string $time_selector A selector to get the article publication time.
@@ -404,15 +404,15 @@ class CssSelectorComplexBridge extends BridgeAbstract
      * @return array Entry data: uri, title, content
      */
     protected function parseEntryElement(
-        $entry_html,
-        $title_selector = null,
-        $author_selector = null,
-        $category_selector = null,
-        $time_selector = null,
-        $time_format = null,
-        $content_cleanup = null,
+        simple_html_dom_node $entry_html,
+        ?string $title_selector = null,
+        ?string $author_selector = null,
+        ?string $category_selector = null,
+        ?string $time_selector = null,
+        ?string $time_format = null,
+        ?string $content_cleanup = null,
         ?string $title_default = null,
-        $remove_styling = false
+        ?bool $remove_styling = false
     ): array {
         $article_content = convertLazyLoading($entry_html);
 

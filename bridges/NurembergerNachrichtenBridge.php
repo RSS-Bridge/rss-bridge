@@ -79,7 +79,7 @@ class NurembergerNachrichtenBridge extends BridgeAbstract
         }
     }
 
-    private function parseArticle(\simple_html_dom $article, $link): array
+    private function parseArticle(\simple_html_dom $article, string $link): array
     {
         $item = [];
         defaultLinkTo($article, self::URI);
@@ -131,7 +131,7 @@ class NurembergerNachrichtenBridge extends BridgeAbstract
         return '<p class="article__teaser">' . $teaser . '</p>';
     }
 
-    private function getUseFullContent($rawContent): string
+    private function getUseFullContent(?simple_html_dom_node $rawContent): string
     {
         $content = '';
         foreach ($rawContent->children as $element) {
@@ -165,7 +165,7 @@ class NurembergerNachrichtenBridge extends BridgeAbstract
         return $content;
     }
 
-    private function getValidImage($picture): string
+    private function getValidImage(simple_html_dom_node $picture): string
     {
         $img = $picture->find('img', 0);
         if ($img) {

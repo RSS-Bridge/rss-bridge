@@ -118,7 +118,7 @@ class WikipediaBridge extends BridgeAbstract
      * @param $element A simplehtmldom element
      * @return string The $element->innertext with all URIs replaced
      */
-    private function replaceUriInHtmlElement($element): string
+    private function replaceUriInHtmlElement(simple_html_dom_node $element): string
     {
         return str_replace('href="/', 'href="' . $this->getURI() . '/', $element->innertext);
     }
@@ -131,8 +131,8 @@ class WikipediaBridge extends BridgeAbstract
     * (e.g., -1 for the last)
     */
     private function addTodaysFeaturedArticleGeneric(
-        $element,
-        $fullArticle,
+        simple_html_dom_node $element,
+        ?bool $fullArticle,
         string $anchorText = '...',
         int $anchorFallbackIndex = 0
     ): void {
@@ -169,7 +169,7 @@ class WikipediaBridge extends BridgeAbstract
     /*
     * Adds a new item to $items using a generic operation (should work for most (all?) wikis)
     */
-    private function addDidYouKnowGeneric($element, $fullArticle): void
+    private function addDidYouKnowGeneric(simple_html_dom_node $element, ?bool $fullArticle): void
     {
         foreach ($element->find('ul', 0)->find('li') as $entry) {
             $item = [];
@@ -191,7 +191,7 @@ class WikipediaBridge extends BridgeAbstract
     /**
      * Loads the full article from a given URI
      */
-    private function loadFullArticle($uri): string
+    private function loadFullArticle(string $uri): string
     {
         $content_html = getSimpleHTMLDOMCached($uri);
 
@@ -217,7 +217,7 @@ class WikipediaBridge extends BridgeAbstract
     /**
      * Implementation for de.wikipedia.org
      */
-    private function getContentsDe($html, $subject, $fullArticle): void
+    private function getContentsDe(simple_html_dom $html, int $subject, ?bool $fullArticle): void
     {
         switch ($subject) {
             case WIKIPEDIA_SUBJECT_TFA:
@@ -236,7 +236,7 @@ class WikipediaBridge extends BridgeAbstract
     /**
      * Implementation for fr.wikipedia.org
      */
-    private function getContentsFr($html, $subject, $fullArticle): void
+    private function getContentsFr(simple_html_dom $html, int $subject, ?bool $fullArticle): void
     {
         switch ($subject) {
             case WIKIPEDIA_SUBJECT_TFA:
@@ -255,7 +255,7 @@ class WikipediaBridge extends BridgeAbstract
     /**
      * Implementation for en.wikipedia.org
      */
-    private function getContentsEn($html, $subject, $fullArticle): void
+    private function getContentsEn(simple_html_dom $html, int $subject, ?bool $fullArticle): void
     {
         switch ($subject) {
             case WIKIPEDIA_SUBJECT_TFA:
@@ -274,7 +274,7 @@ class WikipediaBridge extends BridgeAbstract
     /**
      * Implementation for ru.wikipedia.org
      */
-    private function getContentsRu($html, $subject, $fullArticle): void
+    private function getContentsRu(simple_html_dom $html, int $subject, ?bool $fullArticle): void
     {
         switch ($subject) {
             case WIKIPEDIA_SUBJECT_TFA:
@@ -293,7 +293,7 @@ class WikipediaBridge extends BridgeAbstract
     /**
      * Implementation for eo.wikipedia.org
      */
-    private function getContentsEo($html, $subject, $fullArticle): void
+    private function getContentsEo(simple_html_dom $html, int $subject, ?bool $fullArticle): void
     {
         switch ($subject) {
             case WIKIPEDIA_SUBJECT_TFA:
@@ -313,7 +313,7 @@ class WikipediaBridge extends BridgeAbstract
     /**
      * Implementation for nl.wikipedia.org
      */
-    private function getContentsNl($html, $subject, $fullArticle): void
+    private function getContentsNl(simple_html_dom $html, int $subject, ?bool $fullArticle): void
     {
         switch ($subject) {
             case WIKIPEDIA_SUBJECT_TFA:

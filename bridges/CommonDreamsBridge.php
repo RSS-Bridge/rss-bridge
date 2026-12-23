@@ -21,7 +21,7 @@ class CommonDreamsBridge extends FeedExpander
         return $item;
     }
 
-    private function extractContent($url)
+    private function extractContent(string $url)
     {
         $dom = getSimpleHTMLDOMCached($url);
         $summary = $dom->find('div.node__body', 0);

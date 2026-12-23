@@ -202,7 +202,7 @@ class DRKBlutspendeBridge extends FeedExpander
         return self::BASE_URI . '/blutspendetermine/termine.rss?date_to=' . $dateTo . '&radius=' . $radius . '&term=' . $term;
     }
 
-    private function parseImages($parentElement): array
+    private function parseImages(?simple_html_dom_node $parentElement): array
     {
         $images = [];
 
@@ -227,7 +227,7 @@ class DRKBlutspendeBridge extends FeedExpander
         return $images;
     }
 
-    private function parseOffers($offerElements): array
+    private function parseOffers(array $offerElements): array
     {
         $offers = [];
 
@@ -258,7 +258,7 @@ class DRKBlutspendeBridge extends FeedExpander
         return $offers;
     }
 
-    private function getCleanPlainText($htmlElement): string
+    private function getCleanPlainText(?simple_html_dom_node $htmlElement): string
     {
         return $htmlElement ? trim(preg_replace('/\s+/', ' ', html_entity_decode($htmlElement->plaintext))) : '';
     }

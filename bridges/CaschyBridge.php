@@ -54,7 +54,7 @@ class CaschyBridge extends FeedExpander
     /**
      * @param array<string, mixed> $item
      */
-    private function addArticleToItem(array $item, $article): array
+    private function addArticleToItem(array $item, simple_html_dom $article): array
     {
         // remove unwanted stuff
         foreach (

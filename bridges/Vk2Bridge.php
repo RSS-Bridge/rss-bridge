@@ -321,7 +321,7 @@ class Vk2Bridge extends BridgeAbstract
         $this->pageName = $this->ownerNames[$ownerId];
     }
 
-    protected function getTitle($content): string
+    protected function getTitle(string $content): string
     {
         $content = explode('<br>', $content)[0];
         $content = strip_tags($content);

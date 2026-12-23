@@ -313,7 +313,7 @@ class RedditBridge extends BridgeAbstract
     /**
      * @return array<string, mixed>
      */
-    private function createSearchParameters(?string $search, ?string $flareInput, $subreddit, bool $user, ?string $section, ?string $time, ?string $queriedContext): array
+    private function createSearchParameters(?string $search, ?string $flareInput, string $subreddit, bool $user, ?string $section, ?string $time, ?string $queriedContext): array
     {
         $keywords = '';
 

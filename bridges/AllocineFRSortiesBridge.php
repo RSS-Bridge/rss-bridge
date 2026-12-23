@@ -45,7 +45,7 @@ class AllocineFRSortiesBridge extends BridgeAbstract
         }
     }
 
-    private function frenchPubDateToTimestamp($date): int|false
+    private function frenchPubDateToTimestamp(?string $date): int|false
     {
         return strtotime(
             strtr(
