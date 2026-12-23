@@ -36,7 +36,8 @@
         "phpunit/phpunit": "^11.5",
         "squizlabs/php_codesniffer": "^4",
         "rector/rector": "^2.0",
-        "phpstan/phpstan": "^2.0"
+        "phpstan/phpstan": "^2.0",
+        "tomasvotruba/type-coverage": "^2.5"
     },
     "suggest": {
         "php-webdriver/webdriver": "Required for Selenium usage",

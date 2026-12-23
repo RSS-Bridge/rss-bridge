@@ -1,5 +1,14 @@
+includes:
+    - vendor/tomasvotruba/type-coverage/config/extension.neon
+
 parameters:
     level: 5
+
+    type_coverage:
+        return: 92
+        param: 60
+        property: 75
+        constant: 90
 
     paths:
         - actions
