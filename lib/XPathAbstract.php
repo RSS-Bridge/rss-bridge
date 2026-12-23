@@ -168,7 +168,7 @@ abstract class XPathAbstract extends BridgeAbstract
      * Internal storage for resulting feed name, automatically detected
      * @var string
      */
-    private $feedUri;
+    private string|bool|null $feedUri = null;
 
     /**
      * Internal storage for resulting feed favicon, automatically detected
@@ -193,81 +193,72 @@ abstract class XPathAbstract extends BridgeAbstract
 
     /**
      * Source Web page URL (should provide either HTML or XML content)
-     * @return string
      */
-    protected function getSourceUrl()
+    protected function getSourceUrl(): string
     {
         return static::FEED_SOURCE_URL;
     }
 
     /**
      * XPath expression for extracting the feed title from the source page
-     * @return string
      */
-    protected function getExpressionTitle()
+    protected function getExpressionTitle(): string
     {
         return static::XPATH_EXPRESSION_FEED_TITLE;
     }
 
     /**
      * XPath expression for extracting the feed favicon from the source page
-     * @return string
      */
-    protected function getExpressionIcon()
+    protected function getExpressionIcon(): string
     {
         return static::XPATH_EXPRESSION_FEED_ICON;
     }
 
     /**
      * XPath expression for extracting the feed items from the source page
-     * @return string
      */
-    protected function getExpressionItem()
+    protected function getExpressionItem(): string
     {
         return static::XPATH_EXPRESSION_ITEM;
     }
 
     /**
      * XPath expression for extracting an item title from the item context
-     * @return string
      */
-    protected function getExpressionItemTitle()
+    protected function getExpressionItemTitle(): string
     {
         return static::XPATH_EXPRESSION_ITEM_TITLE;
     }
 
     /**
      * XPath expression for extracting an item's content from the item context
-     * @return string
      */
-    protected function getExpressionItemContent()
+    protected function getExpressionItemContent(): string
     {
         return static::XPATH_EXPRESSION_ITEM_CONTENT;
     }
 
     /**
      * XPath expression for extracting an item link from the item context
-     * @return string
      */
-    protected function getExpressionItemUri()
+    protected function getExpressionItemUri(): string
     {
         return static::XPATH_EXPRESSION_ITEM_URI;
     }
 
     /**
      * XPath expression for extracting an item author from the item context
-     * @return string
      */
-    protected function getExpressionItemAuthor()
+    protected function getExpressionItemAuthor(): string
     {
         return static::XPATH_EXPRESSION_ITEM_AUTHOR;
     }
 
     /**
      * XPath expression for extracting an item timestamp from the item context
-     * @return string|null
      */
-    protected function getExpressionItemTimestamp()
+    protected function getExpressionItemTimestamp(): ?string
     {
         return static::XPATH_EXPRESSION_ITEM_TIMESTAMP;
     }
@@ -275,18 +266,16 @@ abstract class XPathAbstract extends BridgeAbstract
     /**
      * XPath expression for extracting item enclosures (media content like
      * images or movies) from the item context
-     * @return string
      */
-    protected function getExpressionItemEnclosures()
+    protected function getExpressionItemEnclosures(): string
     {
         return static::XPATH_EXPRESSION_ITEM_ENCLOSURES;
     }
 
     /**
      * XPath expression for extracting an item category from the item context
-     * @return string
      */
-    protected function getExpressionItemCategories()
+    protected function getExpressionItemCategories(): string
     {
         return static::XPATH_EXPRESSION_ITEM_CATEGORIES;
     }
@@ -310,10 +299,8 @@ abstract class XPathAbstract extends BridgeAbstract
     /**
      * Internal helper method for quickly accessing all the user defined constants
      * in derived classes
-     *
-     * @return bool|string|null
      */
-    private function getParam(string $name)
+    private function getParam(string $name): string|bool|null
     {
         return match ($name) {
             'url' => $this->getSourceUrl(),

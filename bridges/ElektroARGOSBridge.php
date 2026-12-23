@@ -260,7 +260,7 @@ class ElektroARGOSBridge extends BridgeAbstract
      * @param simple_html_dom_node $article The article object.
      * @return string The date of the news article.
      */
-    private function extractDate(simple_html_dom_node $article)
+    private function extractDate(simple_html_dom_node $article): string
     {
         // Check if date is set
         $element = $article->find('div.com-news-common-prerex__date', 0) or
@@ -304,7 +304,7 @@ class ElektroARGOSBridge extends BridgeAbstract
      * @param simple_html_dom_node $article The article object.
      * @return string The title of the news article.
      */
-    private function extractEventTitle(simple_html_dom_node $article)
+    private function extractEventTitle(simple_html_dom_node $article): string
     {
         // Extract title
         $element = $article->find('div.com-news-common-prerex__right-box', 0)->find('h3', 0)

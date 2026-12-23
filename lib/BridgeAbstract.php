@@ -112,7 +112,7 @@ abstract class BridgeAbstract
         return static::PARAMETERS;
     }
 
-    public function getItems()
+    public function getItems(): array
     {
         return $this->items;
     }
@@ -319,7 +319,7 @@ abstract class BridgeAbstract
         return null;
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $regex = '/^(https?:\/\/)?(www\.)?(.+?)(\/)?$/';
 

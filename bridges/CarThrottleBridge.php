@@ -101,7 +101,7 @@ class CarThrottleBridge extends BridgeAbstract
         }
     }
 
-    private function parseAuthor(\simple_html_dom $articlePage)
+    private function parseAuthor(\simple_html_dom $articlePage): string
     {
         $authorDivs = $articlePage->find('div address');
         if (! $authorDivs) {
