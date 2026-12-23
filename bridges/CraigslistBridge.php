@@ -91,7 +91,12 @@ class CraigslistBridge extends BridgeAbstract
             $location = $post->find('.location', 0)->plaintext ?? '';
             $item['content'] = sprintf('%s %s', $price, $location);
 
-            $images = $queryResultsImages[$i] ?? [];
+            // Craigslist's list of images has the same order but leaves some posts out, so pair by title
+            $images = [];
+            if (isset($queryResultsImages[$i]) && $queryResultsImages[$i]['title'] === $this->normalizeTitle($item['title'])) {
+                $images = $queryResultsImages[$i]['images'];
+                $i++;
+            }
             if (! empty($images)) {
                 $item['content'] .= '<br>';
                 foreach ($images as $imageUrl) {
@@ -100,7 +105,6 @@ class CraigslistBridge extends BridgeAbstract
                 }
             }
 
-            $i++;
             $this->items[] = $item;
         }
     }
@@ -118,19 +122,19 @@ class CraigslistBridge extends BridgeAbstract
 
             if (isset($jsonData->itemListElement) && is_array($jsonData->itemListElement)) {
                 foreach ($jsonData->itemListElement as $item) {
-                    if (isset($item->item->image) && is_array($item->item->image) && isset($item->position)) {
-                        $productImages = [];
-                        foreach ($item->item->image as $imageUrl) {
-                            $productImages[] = $imageUrl;
-                        }
-                        if ($productImages !== []) {
-                            $images[$item->position] = $productImages;
-                        }
-                    }
+                    $images[] = [
+                        'title' => $this->normalizeTitle($item->item->name ?? ''),
+                        'images' => (array) ($item->item->image ?? []),
+                    ];
                 }
             }
         }
 
         return $images;
+    }
+
+    private function normalizeTitle(string $title): string
+    {
+        return trim(preg_replace('/\s+/u', ' ', html_entity_decode($title, ENT_QUOTES | ENT_HTML5)));
     }
 }
