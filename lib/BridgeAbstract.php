@@ -50,7 +50,7 @@ abstract class BridgeAbstract
     ) {
     }
 
-    abstract public function collectData();
+    abstract public function collectData(): void;
 
     /**
      * @return array<string, mixed>
@@ -89,7 +89,7 @@ abstract class BridgeAbstract
         return '';
     }
 
-    public function getOption(string $name)
+    public function getOption(string $name): mixed
     {
         return $this->configuration[$name] ?? null;
     }
@@ -117,7 +117,7 @@ abstract class BridgeAbstract
         return $this->items;
     }
 
-    public function getCacheTimeout()
+    public function getCacheTimeout(): int
     {
         return static::CACHE_TIMEOUT;
     }
@@ -276,7 +276,7 @@ abstract class BridgeAbstract
         }
     }
 
-    protected function getInput($input)
+    protected function getInput($input): mixed
     {
         return $this->inputs[$this->queriedContext][$input]['value'] ?? null;
     }
@@ -286,9 +286,9 @@ abstract class BridgeAbstract
      * Can process multilevel arrays with two levels, the max level a list can have
      *
      * @param string $input The input name
-     * @return string|null The accompaning key to a given input or null if the input is not defined
+     * @return int|string|null The accompaning key to a given input or null if the input is not defined
      */
-    public function getKey($input)
+    public function getKey($input): int|string|null
     {
         if (! isset($this->inputs[$this->queriedContext][$input]['value'])) {
             return null;
@@ -336,7 +336,7 @@ abstract class BridgeAbstract
         return null;
     }
 
-    protected function loadCacheValue(string $key, $default = null)
+    protected function loadCacheValue(string $key, $default = null): mixed
     {
         return $this->cache->get($this->getShortName() . '_' . $key, $default);
     }

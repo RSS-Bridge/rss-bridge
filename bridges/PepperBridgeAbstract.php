@@ -496,7 +496,7 @@ HEREDOC;
      * Returns the RSS Feed URI for a Talk Feed
      * @return string the RSS feed URI
      */
-    private function getTalkURI()
+    private function getTalkURI(): mixed
     {
         return $this->getInput('url');
     }

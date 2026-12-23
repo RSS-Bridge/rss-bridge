@@ -61,7 +61,7 @@ class WebfailBridge extends BridgeAbstract
         };
     }
 
-    private function extractNews(\simple_html_dom $html, $type): void
+    private function extractNews(\simple_html_dom $html, int|string|null $type): void
     {
         $news = $html->find('#main', 0)->find('a.wf-list-news');
         foreach ($news as $element) {

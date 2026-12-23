@@ -51,7 +51,7 @@ class SQLiteCache implements CacheInterface
         $this->db->exec('PRAGMA synchronous = NORMAL');
     }
 
-    public function get(string $key, $default = null)
+    public function get(string $key, $default = null): mixed
     {
         $cacheKey = $this->createCacheKey($key);
         $stmt = $this->db->prepare('SELECT value, updated FROM storage WHERE key = :key');
