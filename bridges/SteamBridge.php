@@ -50,7 +50,11 @@ class SteamBridge extends BridgeAbstract
         $query = [
             'steamid' => $userid,
             'context' => ['language' => 'english', 'country_code' => $this->getCountry()],
-            'data_request' => ['include_assets' => true, 'include_screenshots' => true],
+            'data_request' => [
+                'include_assets' => true,
+                'include_screenshots' => true,
+                'include_all_purchase_options' => true,
+            ],
             // Newest first
             'sort_order' => 4,
             'page_size' => 100,
@@ -87,9 +91,13 @@ class SteamBridge extends BridgeAbstract
             $appHasDiscount = 0;
             $appIsFree = 0;
 
-            if (isset($element->best_purchase_option)) {
+            // Steam's best_purchase_option can be a bundle with other apps, then take the app's own package.
+            // Without one the app is free or not sold, its packages are only extras.
+            $packages = array_filter($element->purchase_options ?? [], fn($option): bool => isset($option->packageid));
+            $purchase = isset($element->best_purchase_option) ? reset($packages) : false;
+
+            if ($purchase) {
                 $appIsBuyable = 1;
-                $purchase = $element->best_purchase_option;
                 $appPrice = $purchase->formatted_final_price;
 
                 if (! empty($purchase->discount_pct)) {
@@ -111,13 +119,8 @@ class SteamBridge extends BridgeAbstract
                 }
             }
 
-            // Steam has a header image for every app, but doesn't list all of them
+            // Older apps have their header image under this name
             $coverUrl = self::ASSETS_URI . "steam/apps/{$id}/" . ($element->assets->header ?? 'header.jpg');
-
-            $screenshots = array_merge(
-                $element->screenshots->all_ages_screenshots ?? [],
-                $element->screenshots->mature_content_screenshots ?? []
-            );
 
             $item = [];
             $item['uri'] = "http://store.steampowered.com/app/{$id}/";
@@ -148,7 +151,7 @@ class SteamBridge extends BridgeAbstract
             $item['enclosures'] = [];
             $item['enclosures'][] = $coverUrl;
 
-            foreach (array_slice($screenshots, 0, 4) as $screenshot) {
+            foreach (array_slice($element->screenshots->all_ages_screenshots ?? [], 0, 4) as $screenshot) {
                 $item['enclosures'][] = self::ASSETS_URI . strtok($screenshot->filename, '?');
             }
 
