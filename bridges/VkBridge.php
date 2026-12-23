@@ -443,7 +443,7 @@ class VkBridge extends BridgeAbstract
         }
     }
 
-    private function getPhoto($a)
+    private function getPhoto($a): string|\simple_html_dom|null
     {
         $onclick = $a->getAttribute('onclick');
         preg_match('/return showPhoto\(.+?({.*})/', $onclick, $preg_match_result);
