@@ -289,7 +289,7 @@ class DeveloppezDotComBridge extends FeedExpander
         return $fullText;
     }
 
-    private function decodeParagraph($p)
+    private function decodeParagraph($p): string
     {
         // First we check if this paragraph is a video
         $videoUrl = $this->getVideoUrl($p);
@@ -344,7 +344,7 @@ class DeveloppezDotComBridge extends FeedExpander
     /**
      * Will add a space before paragraph when needed
      */
-    private function formatParagraph($txt)
+    private function formatParagraph($txt): string
     {
         // If the paragraph is an html tag, we add a space before
         if ($this->isHtmlTagNotTxt($txt)) {

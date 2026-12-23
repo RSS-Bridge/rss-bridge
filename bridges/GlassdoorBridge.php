@@ -160,7 +160,7 @@ class GlassdoorBridge extends BridgeAbstract
         }
     }
 
-    private function filterCompanyURI($uri)
+    private function filterCompanyURI($uri): string
     {
         /* Make sure the URI is a valid review page. Unfortunately there is no
          * simple way to determine if the URI is valid, because of automagic

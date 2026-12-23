@@ -108,14 +108,14 @@ class InvidiousHTMLBridge extends BridgeAbstract
         return $params['v'];
     }
 
-    private function findVideoTitle(simple_html_dom_node $yt_item)
+    private function findVideoTitle(simple_html_dom_node $yt_item): string
     {
         $a = $yt_item->getElementsByTagName('a')[1];
         $p = $a->firstChild();
         return $p->innertext;
     }
 
-    private function findVideoDescription()
+    private function findVideoDescription(): ?string
     {
         if (! $this->getInput('includedescription')) {
             return '';
@@ -132,7 +132,7 @@ class InvidiousHTMLBridge extends BridgeAbstract
         return 'https://' . $this->getInput('invidious') . $img->src;
     }
 
-    private function findVideoChannelName(\simple_html_dom $html)
+    private function findVideoChannelName(\simple_html_dom $html): ?string
     {
         $span = $html->find('span.channel-name', 0);
         return $span->innertext;

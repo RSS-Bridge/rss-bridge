@@ -821,7 +821,7 @@ class FurAffinityBridge extends BridgeAbstract
     /**
      * @param array<string, mixed> $data
      */
-    private function postFASimpleHTMLDOM(array $data)
+    private function postFASimpleHTMLDOM(array $data): \simple_html_dom
     {
         $opts = [
             CURLOPT_CUSTOMREQUEST => 'POST',

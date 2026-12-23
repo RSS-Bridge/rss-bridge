@@ -22,7 +22,7 @@ class GULPProjekteBridge extends WebDriverAbstract
      *
      * @return Facebook\WebDriver\Chrome\ChromeOptions
      */
-    protected function getBrowserOptions()
+    protected function getBrowserOptions(): \Facebook\WebDriver\Chrome\ChromeOptions
     {
         $chromeOptions = parent::getBrowserOptions();
         $chromeOptions->addArguments(['--accept-lang=de']);
@@ -63,7 +63,7 @@ class GULPProjekteBridge extends WebDriverAbstract
      *
      * @return string | false
      */
-    protected function getLogo(RemoteWebElement $item)
+    protected function getLogo(RemoteWebElement $item): string|false
     {
         try {
             $logo = $item->findElement(WebDriverBy::tagName('img'))->getAttribute('src');

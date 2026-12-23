@@ -242,7 +242,7 @@ class ReutersBridge extends BridgeAbstract
      * of story information.
      * @param array $data JSON collected from the Reuters Wire API
      */
-    private function processData($data)
+    private function processData($data): array
     {
         /**
          * Gets a list of wire items which are groups of templates

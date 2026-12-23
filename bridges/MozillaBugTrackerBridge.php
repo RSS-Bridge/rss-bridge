@@ -141,7 +141,7 @@ Returns feeds for bug comments';
      * @return object Returns the original object with styles added as
      * attributes.
      */
-    private function inlineStyles($html)
+    private function inlineStyles($html): simple_html_dom_node
     {
         foreach ($html->find('.bz_closed') as $element) {
             $element->style = 'text-decoration:line-through;';

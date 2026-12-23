@@ -61,7 +61,7 @@ class AppleMusicBridge extends BridgeAbstract
         }
     }
 
-    private function getJson()
+    private function getJson(): array
     {
         # Limit the amount of releases to 50
         if ($this->getInput('limit') > 50) {

@@ -18,7 +18,7 @@ class ScalableCapitalBlogBridge extends WebDriverAbstract
      *
      * @return Facebook\WebDriver\Chrome\ChromeOptions
      */
-    protected function getBrowserOptions()
+    protected function getBrowserOptions(): \Facebook\WebDriver\Chrome\ChromeOptions
     {
         $chromeOptions = parent::getBrowserOptions();
         $chromeOptions->addArguments(['--accept-lang=de']);

@@ -106,7 +106,7 @@ class SubstackProfileBridge extends BridgeAbstract
         return $item;
     }
 
-    private function fetchPost(string $id)
+    private function fetchPost(string $id): string
     {
         $json = getContents(parent::getURI() . "api/v1/posts/by-id/{$id}");
         $json = json_decode($json, true)['post'];
@@ -122,7 +122,7 @@ class SubstackProfileBridge extends BridgeAbstract
     /**
      * @param array<string, mixed> $attachment
      */
-    private function quoteAttachment(array $attachment)
+    private function quoteAttachment(array $attachment): string
     {
         $html = new simple_html_dom();
         $body = $html->createElement('div');
@@ -141,7 +141,7 @@ class SubstackProfileBridge extends BridgeAbstract
     /**
      * @param array<string, mixed> $json
      */
-    private function processBodyJson(array $json)
+    private function processBodyJson(array $json): simple_html_dom_node
     {
         $html = new simple_html_dom();
         $body = $html->createElement('div');

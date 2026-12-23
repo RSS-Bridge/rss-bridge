@@ -62,7 +62,7 @@ class DarkReadingBridge extends FeedExpander
         return $item;
     }
 
-    private function extractArticleContent(\simple_html_dom $article)
+    private function extractArticleContent(\simple_html_dom $article): string
     {
         $content = $article->find('div.ContentModule-Wrapper', 0)->innertext;
 

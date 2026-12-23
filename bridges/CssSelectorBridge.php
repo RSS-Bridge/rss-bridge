@@ -135,7 +135,7 @@ class CssSelectorBridge extends BridgeAbstract
      * @param int $limit Optional maximum amount of URLs to return
      * @return array Array of URLs
      */
-    protected function filterUrlList($links, $url_pattern, $limit = 0)
+    protected function filterUrlList($links, $url_pattern, $limit = 0): array
     {
         if (! empty($url_pattern)) {
             $url_pattern = '/' . str_replace('/', '\/', $url_pattern) . '/';

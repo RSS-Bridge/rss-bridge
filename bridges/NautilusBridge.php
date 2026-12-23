@@ -181,7 +181,7 @@ class NautilusBridge extends FeedExpander
         return $content . $article_main->innertext;
     }
 
-    private function prepareArticleContent($article_main)
+    private function prepareArticleContent($article_main): simple_html_dom|simple_html_dom_node
     {
         // Mostly YouTube videos
         foreach ($article_main->find('iframe') as $iframe) {

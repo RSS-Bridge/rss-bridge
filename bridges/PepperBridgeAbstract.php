@@ -506,7 +506,7 @@ HEREDOC;
      * the "$lang" class variable in the local class
      * @return mixed the local content needed
      */
-    protected function i8n($key)
+    protected function i8n($key): ?string
     {
         if (array_key_exists($key, $this->lang)) {
             return $this->lang[$key];

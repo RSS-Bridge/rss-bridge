@@ -86,7 +86,7 @@ class ShanaprojectBridge extends BridgeAbstract
     }
 
     // Returns an html object for the Season Anime List (latest season)
-    private function loadSeasonAnimeList()
+    private function loadSeasonAnimeList(): simple_html_dom
     {
         $html = getSimpleHTMLDOM(self::URI . '/seasons');
 
