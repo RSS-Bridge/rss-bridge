@@ -101,7 +101,7 @@ EOD;
     /**
      * Removes 'https://prod.outgoing.prod.webservices.mozgcp.net/v1/' from external links
      */
-    private function removeLinkRedirects(?simple_html_dom_node $html)
+    private function removeLinkRedirects(?simple_html_dom_node $html): string
     {
         $outgoingRegex = '/https:\/\/prod.outgoing\.prod\.webservices\.mozgcp\.net\/v1\/(?:[A-z0-9]+)\//';
         foreach ($html->find('a') as $a) {

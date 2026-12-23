@@ -222,7 +222,7 @@ function break_annoying_html_tags(string $html): string
  * @param string|simple_html_dom_node $htmlContent The HTML content
  * @return simple_html_dom The HTML content with all ocurrences replaced
  */
-function backgroundToImg($htmlContent)
+function backgroundToImg($htmlContent): simple_html_dom
 {
     $regex = '/background-image[ ]{0,}:[ ]{0,}url\([\'"]{0,}(.*?)[\'"]{0,}\)/';
     $htmlContent = str_get_html($htmlContent);
@@ -332,9 +332,9 @@ function parseSrcset(string $srcset): array
  * Parse a srcset HTML attribute value and return the URL of the largest image
  *
  * @param string $srcset Content of srcset html attribute
- * @return string Largest image URL
+ * @return string|null Largest image URL, null when the srcset is empty
  */
-function parseSrcsetLargestImageUrl(string $srcset)
+function parseSrcsetLargestImageUrl(string $srcset): ?string
 {
     $largest_image_url = null;
     $largest_image_size = -1;
@@ -445,12 +445,12 @@ function extractFromDelimiters($string, string $start, string $end): string|fals
 /**
  * Remove one or more part(s) of a string using a start and end delmiters
  *
- * @param string $string Input string, e.g. `foo<script>superscript()</script>bar`
+ * @param string|null $string Input string, e.g. `foo<script>superscript()</script>bar`, null when read from a missing node
  * @param string $start Start delimiter, e.g. `<script>`
  * @param string $end End delimiter, e.g. `</script>`
- * @return string Cleaned string, e.g. `foobar`
+ * @return string|null Cleaned string, e.g. `foobar`, null for null input
  */
-function stripWithDelimiters($string, string $start, string $end)
+function stripWithDelimiters($string, string $start, string $end): ?string
 {
     while (str_contains($string, $start)) {
         $section_to_remove = substr($string, strpos($string, $start));
@@ -463,10 +463,10 @@ function stripWithDelimiters($string, string $start, string $end)
 /**
  * Remove HTML sections containing one or more sections using the same HTML tag
  *
- * @param string $string Input string, e.g. `foo<div class="ads"><div>ads</div>ads</div>bar`
+ * @param string|null $string Input string, e.g. `foo<div class="ads"><div>ads</div>ads</div>bar`, null when read from a missing node
  * @param string $tag_name Name of the HTML tag, e.g. `div`
  * @param string $tag_start Start of the HTML tag to remove, e.g. `<div class="ads">`
- * @return string Cleaned String, e.g. `foobar`
+ * @return string|null Cleaned String, e.g. `foobar`, null for null input
  *
  * This function works by locating the desired tag start, then finding the appropriate
  * end by counting opening and ending tags until the amount of open tags reaches zero:
@@ -479,7 +479,7 @@ function stripWithDelimiters($string, string $start, string $end)
  * | <-------- Section to remove -------> |
  * ```
  */
-function stripRecursiveHTMLSection($string, string $tag_name, $tag_start)
+function stripRecursiveHTMLSection($string, string $tag_name, $tag_start): ?string
 {
     $open_tag = '<' . $tag_name;
     $close_tag = '</' . $tag_name . '>';

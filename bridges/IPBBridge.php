@@ -285,7 +285,7 @@ class IPBBridge extends FeedExpander
     /**
      * Sets the maximum width and height for all images
      */
-    private function scaleImages($html, int $width = 400, int $height = 400)
+    private function scaleImages($html, int $width = 400, int $height = 400): \simple_html_dom_node
     {
         foreach ($html->find('img') as $img) {
             $img->style = "max-width: {$width}px; max-height: {$height}px;";
@@ -297,7 +297,7 @@ class IPBBridge extends FeedExpander
     /**
      * Removes all unnecessary tags and adds formatting
      */
-    private function fixContent($html): string
+    private function fixContent(\simple_html_dom_node $html): string
     {
         // Restore quote highlighting
         foreach ($html->find('blockquote') as $quote) {

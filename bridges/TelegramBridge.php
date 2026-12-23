@@ -248,7 +248,7 @@ class TelegramBridge extends BridgeAbstract
 EOD;
     }
 
-    private function processSticker($messageDiv)
+    private function processSticker($messageDiv): simple_html_dom_node|string
     {
         if (! $this->itemTitle) {
             $this->itemTitle = '@' . $this->normalizeUsername() . ' posted a sticker';
@@ -440,7 +440,7 @@ EOD;
     }
 
     // todo: extract truncate
-    private function ellipsisTitle($text)
+    private function ellipsisTitle($text): ?string
     {
         $length = 100;
         if (strlen($text) > $length) {

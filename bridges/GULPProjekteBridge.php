@@ -1,5 +1,6 @@
 <?php
 
+use Facebook\WebDriver\Chrome\ChromeOptions;
 use Facebook\WebDriver\Exception\NoSuchElementException;
 use Facebook\WebDriver\Remote\RemoteWebElement;
 use Facebook\WebDriver\WebDriverBy;
@@ -22,7 +23,7 @@ class GULPProjekteBridge extends WebDriverAbstract
      *
      * @return Facebook\WebDriver\Chrome\ChromeOptions
      */
-    protected function getBrowserOptions()
+    protected function getBrowserOptions(): ChromeOptions
     {
         $chromeOptions = parent::getBrowserOptions();
         $chromeOptions->addArguments(['--accept-lang=de']);
@@ -60,10 +61,8 @@ class GULPProjekteBridge extends WebDriverAbstract
     /**
      * Returns the uri of the 'Projektanbieter' logo or false if there is
      * no logo present in the item.
-     *
-     * @return string | false
      */
-    protected function getLogo(RemoteWebElement $item)
+    protected function getLogo(RemoteWebElement $item): string|false
     {
         try {
             $logo = $item->findElement(WebDriverBy::tagName('img'))->getAttribute('src');

@@ -45,7 +45,7 @@ class GQMagazineBridge extends BridgeAbstract
         'h3',
     ];
 
-    private function getDomain()
+    private function getDomain(): string
     {
         $domain = $this->getInput('domain');
         if (empty($domain)) {
@@ -62,7 +62,7 @@ class GQMagazineBridge extends BridgeAbstract
         return $this->getDomain() . '/' . $this->getInput('page');
     }
 
-    private function findTitleOf(simple_html_dom_node $link)
+    private function findTitleOf(simple_html_dom_node $link): ?string
     {
         foreach (self::POSSIBLE_TITLES as $tag) {
             $title = $link->parent()->find($tag, 0);

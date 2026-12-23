@@ -61,7 +61,7 @@ class AlpinePackagesBridge extends BridgeAbstract
         ],
     ];
 
-    private function getADom($element)
+    private function getADom(?\simple_html_dom_node $element): ?simple_html_dom_node
     {
         return $element->find('a')[0];
     }
@@ -112,7 +112,7 @@ class AlpinePackagesBridge extends BridgeAbstract
         return $data;
     }
 
-    private function getTdClassDom(simple_html_dom_node $element, string $class)
+    private function getTdClassDom(simple_html_dom_node $element, string $class): ?simple_html_dom_node
     {
         return $element->find('td[class=' . $class . ']')[0];
     }

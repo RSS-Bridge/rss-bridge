@@ -124,7 +124,7 @@ EOD;
         return parent::getName();
     }
 
-    private function getFullArticle($url)
+    private function getFullArticle($url): simple_html_dom_node|string|null
     {
         $html = getSimpleHTMLDOMCached($url);
 

@@ -231,7 +231,7 @@ class NineGagBridge extends BridgeAbstract
         return $this->getInput('t');
     }
 
-    protected function getPages()
+    protected function getPages(): int
     {
         if ($this->p === null) {
             $value = (int) $this->getInput('p');
@@ -359,7 +359,7 @@ class NineGagBridge extends BridgeAbstract
     /**
      * @param array<string, mixed> $post
      */
-    protected static function getCategories(array $post)
+    protected static function getCategories(array $post): array
     {
         $params = self::PARAMETERS;
         $sections = $params['Sections']['g']['values'];

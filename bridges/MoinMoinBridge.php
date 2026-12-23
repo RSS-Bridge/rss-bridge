@@ -323,7 +323,7 @@ class MoinMoinBridge extends BridgeAbstract
     }
 
     /* This function is a copy from CNETBridge */
-    private function stripWithDelimiters($string, string $start, string $end)
+    private function stripWithDelimiters($string, string $start, string $end): string
     {
         while (str_contains($string, $start)) {
             $section_to_remove = substr($string, strpos($string, $start));
@@ -335,7 +335,7 @@ class MoinMoinBridge extends BridgeAbstract
     }
 
     /* This function is based on CNETBridge */
-    private function cleanArticle($article_html)
+    private function cleanArticle($article_html): string
     {
         return $this->stripWithDelimiters($article_html, '<script', '</script>');
     }

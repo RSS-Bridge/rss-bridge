@@ -248,7 +248,7 @@ class PatreonBridge extends BridgeAbstract
      * (e.g. an audio object), and an optional relationships object that links to more "included"
      * objects. (e.g. a poll object with related poll_choice(s))
      */
-    private function findInclude($data, string $type, $id)
+    private function findInclude($data, string $type, $id): ?object
     {
         foreach ($data->included as $include) {
             if ($include->type === $type && $include->id === $id) {

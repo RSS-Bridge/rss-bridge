@@ -173,7 +173,7 @@ class UberNewsroomBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    private function formatContent($html)
+    private function formatContent($html): simple_html_dom
     {
         $html = str_get_html($html);
 

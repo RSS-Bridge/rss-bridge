@@ -227,7 +227,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
      * @param int $limit Optional maximum amount of URLs to return
      * @return array Array of URLs
      */
-    protected function filterUrlList($links, $url_pattern, $limit = 0)
+    protected function filterUrlList($links, $url_pattern, $limit = 0): array
     {
         if (! empty($url_pattern)) {
             $url_pattern = '/' . str_replace('/', '\/', $url_pattern) . '/';
@@ -338,7 +338,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
         // Filter using the URL pattern
         $filtered_urls = $this->filterUrlList(array_keys($links_with_elements), $url_pattern, $limit);
 
-        if (empty($filtered_urls)) {
+        if ($filtered_urls === []) {
             throwClientException('No results for URL pattern');
         }
 

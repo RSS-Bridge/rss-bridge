@@ -449,7 +449,7 @@ class PikabuBridge extends BridgeAbstract
 
     // tag pages redirect to the tag's canonical case (e.g. /tag/it -> /tag/IT),
     // so follow redirects that stay on pikabu.ru
-    private function getContentsFollowingRedirects($url, int|float $max_redirects = 1)
+    private function getContentsFollowingRedirects($url, int|float $max_redirects = 1): string
     {
         try {
             return getContents($url);

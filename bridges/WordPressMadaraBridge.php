@@ -53,7 +53,7 @@ The default URI shows the Madara demo page.';
         }
     }
 
-    protected function queryAjaxChaptersNew()
+    protected function queryAjaxChaptersNew(): simple_html_dom
     {
         $uri = rtrim($this->getInput('url'), '/') . '/ajax/chapters/';
         $headers = [];
@@ -63,7 +63,7 @@ The default URI shows the Madara demo page.';
         return str_get_html(getContents($uri, $headers, $opts));
     }
 
-    protected function queryAjaxChaptersOld()
+    protected function queryAjaxChaptersOld(): simple_html_dom
     {
         $mangaInfo = $this->getMangaInfo($this->getInput('url'));
         $uri = rtrim($mangaInfo['root'], '/') . '/wp-admin/admin-ajax.php';
@@ -77,7 +77,7 @@ The default URI shows the Madara demo page.';
         return str_get_html(getContents($uri, $headers, $opts));
     }
 
-    protected function queryAjaxChapters()
+    protected function queryAjaxChapters(): simple_html_dom
     {
         $new = $this->queryAjaxChaptersNew();
         if ($new->find('.wp-manga-chapter')) {
@@ -116,10 +116,8 @@ The default URI shows the Madara demo page.';
      * The returned array contains 'title', 'author', and 'categories' keys for use in feed items.
      * The 'id' key contains the manga title id, used for the old ajax api.
      * The 'root' key contains the website root.
-     *
-     * @return array
      */
-    protected function getMangaInfo(?string $url)
+    protected function getMangaInfo(?string $url): array
     {
         $url_cache = 'TitleInfo_' . preg_replace('/[^\w]/', '.', rtrim($url, '/'));
         $cache = $this->loadCacheValue($url_cache);

@@ -40,7 +40,7 @@ class RadioFranceBridge extends BridgeAbstract
             ],
         ]];
 
-    private function getDomain()
+    private function getDomain(): string
     {
         $domain = $this->getInput('domain');
         if (empty($domain)) {

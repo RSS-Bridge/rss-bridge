@@ -643,7 +643,7 @@ class NintendoBridge extends XPathAbstract
         }
     }
 
-    protected function formatItemTitle($value)
+    protected function formatItemTitle($value): ?string
     {
         // Strip release date, e.g. "Ver. 1.2.1 (Released 16 April 2026)" or "Versão 3.0.3 [Lançada no dia 07/02/24]"
         $value = preg_replace('~ [(\[].*~s', '', $value);
@@ -655,7 +655,7 @@ class NintendoBridge extends XPathAbstract
         return $value;
     }
 
-    protected function formatItemContent($value)
+    protected function formatItemContent($value): string
     {
         $result = preg_match('~<div class="collapse" id="([a-z0-9]+)" rel="1">(.*)</div>~', $value, $matches);
         if ($result === 1) {

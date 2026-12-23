@@ -121,7 +121,7 @@ HTML;
         return parent::getName();
     }
 
-    private function getClientID()
+    private function getClientID(): string
     {
         $clientID = $this->cache->get('SoundCloudBridge_client_id');
 

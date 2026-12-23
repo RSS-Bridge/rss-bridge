@@ -76,7 +76,7 @@ class CastorusBridge extends BridgeAbstract
     }
 
     // Extracts the price change
-    private function extractActivityPrice(simple_html_dom_node $activity)
+    private function extractActivityPrice(simple_html_dom_node $activity): string
     {
         $price = $activity->find('span', 1);
 

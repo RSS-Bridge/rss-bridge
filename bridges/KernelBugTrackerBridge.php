@@ -140,10 +140,10 @@ Returns feeds for bug comments';
      * Adds styles as attributes to tags with known classes
      *
      * @param object $html A simplehtmldom object
-     * @return object Returns the original object with styles added as
+     * @return simple_html_dom_node Returns the original node with styles added as
      * attributes.
      */
-    private function inlineStyles($html)
+    private function inlineStyles($html): simple_html_dom_node
     {
         foreach ($html->find('.bz_obsolete') as $element) {
             $element->style = 'text-decoration:line-through;';

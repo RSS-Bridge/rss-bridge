@@ -111,7 +111,7 @@ class Vk2Bridge extends BridgeAbstract
     /**
      * @param array<string, mixed> $post
      */
-    protected function generateContentFromPost(array $post)
+    protected function generateContentFromPost(array $post): ?string
     {
         // it's what we will return
         $ret = $post['text'];

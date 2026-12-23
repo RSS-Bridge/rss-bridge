@@ -210,7 +210,7 @@ class GitlabIssueBridge extends BridgeAbstract
         return $item;
     }
 
-    private function fixImgSrc($html)
+    private function fixImgSrc($html): \simple_html_dom
     {
         if (is_string($html)) {
             $html = str_get_html($html);
