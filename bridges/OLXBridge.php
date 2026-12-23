@@ -66,7 +66,7 @@ EOF;
         $parsedUrl = Url::fromString($url);
         $paths = explode('/', $parsedUrl->getPath());
 
-        $query = array_reduce($paths, function (?array $q, $p): ?array {
+        $query = array_reduce($paths, function (?array $q, string $p): ?array {
             if (preg_match('/^q-(.+)$/i', $p, $matches)) {
                 $q[] = str_replace('-', ' ', urldecode($matches[1]));
             }

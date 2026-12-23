@@ -22,7 +22,7 @@ set_exception_handler(function (\Throwable $e) use ($logger): void {
     ]);
 });
 
-set_error_handler(function ($code, $message, $file, $line) use ($logger) {
+set_error_handler(function (int $code, string $message, string $file, int $line) use ($logger) {
     // Consider: ini_set('error_reporting', E_ALL & ~E_DEPRECATED);
     if ((error_reporting() & $code) === 0) {
         // Deprecation messages and other masked errors are typically ignored here

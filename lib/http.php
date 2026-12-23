@@ -130,7 +130,7 @@ final class CurlHttpClient implements HttpClient
             curl_setopt($ch, CURLOPT_MAXFILESIZE, $config['max_filesize']);
             curl_setopt($ch, CURLOPT_NOPROGRESS, false);
             // This progress function will monitor responses who omit the Content-Length header
-            curl_setopt($ch, CURLOPT_PROGRESSFUNCTION, function ($ch, $downloadSize, $downloaded, $uploadSize, $uploaded) use ($config): int {
+            curl_setopt($ch, CURLOPT_PROGRESSFUNCTION, function (CurlHandle $ch, int $downloadSize, int $downloaded, int $uploadSize, int $uploaded) use ($config): int {
                 if ($downloaded > $config['max_filesize']) {
                     // Return a non-zero value to abort the transfer
                     return -1;
@@ -154,7 +154,7 @@ final class CurlHttpClient implements HttpClient
 
         $responseStatusLines = [];
         $responseHeaders = [];
-        curl_setopt($ch, CURLOPT_HEADERFUNCTION, function ($ch, $rawHeader) use (&$responseHeaders, &$responseStatusLines): int {
+        curl_setopt($ch, CURLOPT_HEADERFUNCTION, function (CurlHandle $ch, string $rawHeader) use (&$responseHeaders, &$responseStatusLines): int {
             $len = strlen($rawHeader);
             if ($rawHeader === "\r\n") {
                 return $len;

@@ -50,7 +50,7 @@ class EBayBridge extends BridgeAbstract
         }
         $urlQueries = explode('&', parse_url($url, PHP_URL_QUERY));
 
-        $searchQuery = array_reduce($urlQueries, function (?array $q, $p): ?array {
+        $searchQuery = array_reduce($urlQueries, function (?array $q, string $p): ?array {
             if (preg_match('/^_nkw=(.+)$/i', $p, $matches)) {
                 $q[] = str_replace('+', ' ', urldecode($matches[1]));
             }
@@ -89,7 +89,7 @@ class EBayBridge extends BridgeAbstract
             $item = [];
 
             // Define a closure to shorten the ugliness of querying the current listing.
-            $find = fn ($query, $altText = '') => $listing->find($query, 0)->plaintext ?? $altText;
+            $find = fn (string $query, string $altText = '') => $listing->find($query, 0)->plaintext ?? $altText;
 
             $item['title'] = $find('.s-card__title');
             if (! $item['title']) {

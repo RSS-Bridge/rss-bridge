@@ -494,7 +494,7 @@ class FLZBridge extends BridgeAbstract
                 $cookies[trim($name)] = $value;
             }
         }
-        return implode('; ', array_map(fn ($name, $value): string => $name . '=' . $value, array_keys($cookies), $cookies));
+        return implode('; ', array_map(fn (int|string $name, $value): string => $name . '=' . $value, array_keys($cookies), $cookies));
     }
 
     private function fetch(string $url): string

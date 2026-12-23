@@ -84,7 +84,7 @@ class DRKBlutspendeBridge extends FeedExpander
         $offers = self::parseOffers($detailsElement->find('.angebote .item'));
 
         $images = self::parseImages($detailsElement->find('.fotos', 0));
-        usort($images, function ($imageA, $imageB): int {
+        usort($images, function (array $imageA, array $imageB): int {
             [$titleA] = $imageA;
             [$titleB] = $imageB;
             $prioA = 0;
@@ -123,7 +123,7 @@ class DRKBlutspendeBridge extends FeedExpander
             HTML;
         }
 
-        $majorOffers = array_filter($offers, fn ($title): bool => ! in_array($title, self::OFFER_LOW_PRIORITIES, true), ARRAY_FILTER_USE_KEY);
+        $majorOffers = array_filter($offers, fn (int|string $title): bool => ! in_array($title, self::OFFER_LOW_PRIORITIES, true), ARRAY_FILTER_USE_KEY);
         foreach ($majorOffers as $offerTitle => [$offerText, $offerImages]) {
             $itemContent .= <<<HTML
             <div>
@@ -161,7 +161,7 @@ class DRKBlutspendeBridge extends FeedExpander
             HTML;
         }
 
-        $minorOffers = array_filter($offers, fn ($title): bool => in_array($title, self::OFFER_LOW_PRIORITIES, true), ARRAY_FILTER_USE_KEY);
+        $minorOffers = array_filter($offers, fn (int|string $title): bool => in_array($title, self::OFFER_LOW_PRIORITIES, true), ARRAY_FILTER_USE_KEY);
         foreach ($minorOffers as $offerTitle => [$offerText]) {
             $itemContent .= <<<HTML
             <div>
@@ -175,7 +175,7 @@ class DRKBlutspendeBridge extends FeedExpander
         $item['content'] = $itemContent;
         $item['description'] = null;
         $item['enclosures'] = array_map(
-            function ($image): string {
+            function (array $image): string {
                 [$title, $url] = $image;
                 return $url . '#' . urlencode(str_replace(' ', '_', $title));
             },
