@@ -235,7 +235,7 @@ class TwitterClient
     {
         $id = '';
         $this->fetchGuestToken();
-        if ($operation == 'By list') {
+        if ($operation === 'By list') {
             try {
                 $listInfo = $this->fetchListInfoBySlug($query['screenName'], $query['listSlug']);
                 $id = $listInfo->id_str;
@@ -249,7 +249,7 @@ class TwitterClient
                     throw $e;
                 }
             }
-        } elseif ($operation == 'By list ID') {
+        } elseif ($operation === 'By list ID') {
             $id = $query['listId'];
         } else {
             throw new \Exception('Unknown operation to make list tweets');

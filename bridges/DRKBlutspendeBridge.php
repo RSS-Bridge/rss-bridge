@@ -206,7 +206,7 @@ class DRKBlutspendeBridge extends FeedExpander
     {
         $images = [];
 
-        if ($parentElement) {
+        if ($parentElement instanceof \simple_html_dom_node) {
             $elements = $parentElement->find('a[data-lightbox]');
             foreach ($elements as $i => $element) {
                 $url = trim($element->getAttribute('href'));
@@ -260,7 +260,7 @@ class DRKBlutspendeBridge extends FeedExpander
 
     private function getCleanPlainText(?simple_html_dom_node $htmlElement): string
     {
-        return $htmlElement ? trim(preg_replace('/\s+/', ' ', html_entity_decode($htmlElement->plaintext))) : '';
+        return $htmlElement instanceof \simple_html_dom_node ? trim(preg_replace('/\s+/', ' ', html_entity_decode($htmlElement->plaintext))) : '';
     }
 
     /**

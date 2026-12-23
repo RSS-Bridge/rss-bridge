@@ -106,7 +106,7 @@ class NextInkBridge extends FeedExpander
             $item = $this->parseItem($item);
             if ($item !== null) {
                 $this->items[] = $item;
-                if (--$limit == 0) {
+                if (--$limit === 0) {
                     break;
                 }
             }

@@ -441,23 +441,16 @@ abstract class XPathAbstract extends BridgeAbstract
     {
         $value = is_array($value) ? array_map(trim(...), $value) : trim($value);
         $value = is_array($value) ? array_map($this->fixEncoding(...), $value) : $this->fixEncoding($value);
-        switch ($param) {
-            case 'title':
-                return $this->formatItemTitle($value);
-            case 'content':
-                return $this->formatItemContent($value);
-            case 'uri':
-                return $this->formatItemUri($value);
-            case 'author':
-                return $this->formatItemAuthor($value);
-            case 'timestamp':
-                return $this->formatItemTimestamp($value);
-            case 'enclosures':
-                return $this->formatItemEnclosures($value);
-            case 'categories':
-                return $this->formatItemCategories($value);
-        }
-        return $value;
+        return match ($param) {
+            'title' => $this->formatItemTitle($value),
+            'content' => $this->formatItemContent($value),
+            'uri' => $this->formatItemUri($value),
+            'author' => $this->formatItemAuthor($value),
+            'timestamp' => $this->formatItemTimestamp($value),
+            'enclosures' => $this->formatItemEnclosures($value),
+            'categories' => $this->formatItemCategories($value),
+            default => $value,
+        };
     }
 
     /**
@@ -569,7 +562,6 @@ abstract class XPathAbstract extends BridgeAbstract
     }
 
     /**
-     * @param bool $returnXML
      * @return string
      * @throws Exception
      */

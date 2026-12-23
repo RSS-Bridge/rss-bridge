@@ -41,7 +41,7 @@ class MondeDiploBridge extends BridgeAbstract
     private function getItemTitle(string $title, string $datesAuteurs): string
     {
         $itemTitle = $this->cleanText($title);
-        if ((string) $datesAuteurs !== '') {
+        if ($datesAuteurs !== '') {
             $itemTitle .= ' - ' . $this->cleanText($datesAuteurs);
         }
         return $itemTitle;

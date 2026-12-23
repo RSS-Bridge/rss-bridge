@@ -1188,6 +1188,8 @@ class BookMyShowBridge extends BridgeAbstract
     /**
      * Generates a simple Table with event Data
      * @todo Add support for jsonGenre as a tags row
+     * @param array<string, string> $headers
+     * @param array<string, mixed> $event
      */
     private function generateEventDetailsTable(array $event, array $headers = self::TABLE_HEADERS): string
     {

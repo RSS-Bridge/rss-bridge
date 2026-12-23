@@ -68,6 +68,9 @@ class EDDHPiRepsBridge extends BridgeAbstract
         return trim($content);
     }
 
+    /**
+     * @param array<int, mixed> $texts
+     */
     protected function formatItemTitle(array $texts): string
     {
         $texts[5] = ltrim($texts[5], '(');

@@ -97,6 +97,9 @@ class VixenBridge extends BridgeAbstract
         return "<a href=\"{$URI}\">{$text}</a>";
     }
 
+    /**
+     * @param mixed[][] $models
+     */
     private function generateContent($imageURI, ?string $description, array $models): string
     {
         $content = "<img src=\"{$imageURI}\" referrerpolicy=\"no-referrer\"/><p>{$description}</p>";

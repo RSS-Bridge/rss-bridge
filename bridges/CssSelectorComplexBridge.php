@@ -427,12 +427,12 @@ class CssSelectorComplexBridge extends BridgeAbstract
         }
 
         $author = null;
-        if ($author_selector !== null && $author_selector != '') {
+        if ($author_selector !== null && $author_selector !== '') {
             $author = trim($entry_html->find($author_selector, 0)->innertext);
         }
 
         $categories = [];
-        if ($category_selector !== null && $category_selector != '') {
+        if ($category_selector !== null && $category_selector !== '') {
             $category_elements = $entry_html->find($category_selector);
             foreach ($category_elements as $category_element) {
                 $categories[] = trim($category_element->innertext);
@@ -440,7 +440,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
         }
 
         $time = null;
-        if ($time_selector !== null && $time_selector != '') {
+        if ($time_selector !== null && $time_selector !== '') {
             $time_element = $entry_html->find($time_selector, 0);
             $time = $time_element->getAttribute('datetime');
             if (empty($time)) {

@@ -285,7 +285,7 @@ class IPBBridge extends FeedExpander
     /**
      * Sets the maximum width and height for all images
      */
-    private function scaleImages(?simple_html_dom_node $html, int $width = 400, int $height = 400): \simple_html_dom_node
+    private function scaleImages(?simple_html_dom_node $html, int $width = 400, int $height = 400): ?\simple_html_dom_node
     {
         foreach ($html->find('img') as $img) {
             $img->style = "max-width: {$width}px; max-height: {$height}px;";

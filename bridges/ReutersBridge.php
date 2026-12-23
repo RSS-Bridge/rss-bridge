@@ -341,7 +341,7 @@ class ReutersBridge extends BridgeAbstract
                     'website' => 'reuters',
                 ];
 
-                if ($endpoint != '/home') {
+                if ($endpoint !== '/home') {
                     $query = array_merge($query, [
                         'fetch_type' => 'section',
                     ]);
