@@ -40,7 +40,7 @@ class FFXIVLodestoneNewsBridge extends BridgeAbstract
                     "Developers' Blog" => 'developers',
                 ],
                 'title' => 'Choose article category',
-                'defaultValue' => 'all',
+                'defaultValue' => 'feed',
             ],
         ],
     ];
