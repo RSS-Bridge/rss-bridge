@@ -219,7 +219,7 @@ class TelegramBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         if ($this->feedIcon) {
             return $this->feedIcon;

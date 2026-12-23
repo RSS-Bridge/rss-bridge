@@ -37,10 +37,8 @@ abstract class WebDriverAbstract extends BridgeAbstract
 
     /**
      * Returns the uri of the feed's icon.
-     *
-     * @return string
      */
-    public function getIcon()
+    public function getIcon(): string
     {
         return $this->feedIcon ?: parent::getIcon();
     }

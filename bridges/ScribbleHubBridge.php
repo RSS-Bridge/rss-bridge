@@ -86,7 +86,7 @@ class ScribbleHubBridge extends FeedExpander
         return $item;
     }
 
-    private function collectList($url): void
+    private function collectList(string $url): void
     {
         $html = getSimpleHTMLDOMCached($url);
         foreach ($html->find('.search_main_box') as $element) {
@@ -154,7 +154,7 @@ class ScribbleHubBridge extends FeedExpander
 
     protected $title = '';
 
-    private function collectSeries($url): void
+    private function collectSeries(string $url): void
     {
         $html = getSimpleHTMLDOMCached($url, 86400, [], [
             CURLOPT_COOKIE => 'toc_show=999',
@@ -222,7 +222,7 @@ class ScribbleHubBridge extends FeedExpander
         return $name;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $uri = parent::getURI();
         switch ($this->queriedContext) {

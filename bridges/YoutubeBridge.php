@@ -686,7 +686,7 @@ class YoutubeBridge extends BridgeAbstract
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         if (empty($this->feedIconUrl)) {
             return parent::getIcon();

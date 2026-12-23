@@ -225,7 +225,7 @@ class MastodonBridge extends BridgeAbstract
         return $item;
     }
 
-    public function getName(): ?string
+    public function getName(): string
     {
         if ($this->getInput('canusername')) {
             return $this->getInput('canusername');
@@ -245,7 +245,7 @@ class MastodonBridge extends BridgeAbstract
         return $matches[1];
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('canusername')) {
             // We parse webfinger to make sure the URL is correct. This is mostly because

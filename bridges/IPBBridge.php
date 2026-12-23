@@ -40,7 +40,7 @@ class IPBBridge extends FeedExpander
 
     const TOPIC_TYPE_DIV = 'div.post_block';
 
-    public function getURI()
+    public function getURI(): string
     {
         return $this->getInput('uri') ?: parent::getURI();
     }

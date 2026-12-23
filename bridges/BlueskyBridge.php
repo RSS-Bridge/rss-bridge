@@ -75,18 +75,18 @@ class BlueskyBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         if ($this->profile !== null) {
-            return $this->profile['avatar'];
+            return $this->profile['avatar'] ?? parent::getIcon();
         }
         return parent::getIcon();
     }
 
-    public function getDescription()
+    public function getDescription(): string
     {
         if ($this->profile !== null) {
-            return $this->profile['description'];
+            return $this->profile['description'] ?? parent::getDescription();
         }
         return parent::getDescription();
     }

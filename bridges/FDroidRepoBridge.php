@@ -155,7 +155,7 @@ EOD;
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if (empty($this->queriedContext)) {
             return parent::getURI();
@@ -168,13 +168,13 @@ EOD;
         return $url;
     }
 
-    public function getName()
+    public function getName(): string
     {
         if (empty($this->queriedContext)) {
             return parent::getName();
         }
 
-        $name = $this->repo['repo']['name'];
+        $name = $this->repo['repo']['name'] ?? parent::getName();
         return match ($this->queriedContext) {
             'Latest Updates' => $name,
             'Follow Package' => $this->getInput('package') . ' - ' . $name,

@@ -73,7 +73,7 @@ class CssSelectorBridge extends BridgeAbstract
 
     protected $homepageUrl = '';
 
-    public function getURI()
+    public function getURI(): string
     {
         $url = $this->homepageUrl;
         if (empty($url)) {
@@ -82,7 +82,7 @@ class CssSelectorBridge extends BridgeAbstract
         return $url;
     }
 
-    public function getName()
+    public function getName(): string
     {
         if (! empty($this->feedName)) {
             return $this->feedName;

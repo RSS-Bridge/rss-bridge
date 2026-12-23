@@ -88,7 +88,7 @@ class FarsideNitterBridge extends FeedExpander
         return $item;
     }
 
-    public function getName()
+    public function getName(): string
     {
         if (preg_match('/(.+) \//', parent::getName(), $matches) > 0) {
             return $matches[1];

@@ -120,7 +120,7 @@ class WordPressBridge extends FeedExpander
         return preg_replace('/<form.*\/form>/', '', $content);
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $url = $this->getInput('url');
         if (empty($url)) {

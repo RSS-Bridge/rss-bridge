@@ -232,7 +232,7 @@ class CentreFranceBridge extends BridgeAbstract
         return $item;
     }
 
-    public function getName()
+    public function getName(): string
     {
         if (empty($this->getInput('newspaper'))) {
             return static::NAME;

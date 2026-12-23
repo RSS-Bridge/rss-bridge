@@ -130,7 +130,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
 
     private string $feedName = '';
 
-    public function getURI()
+    public function getURI(): string
     {
         $url = $this->getInput('home_page');
         if (empty($url)) {

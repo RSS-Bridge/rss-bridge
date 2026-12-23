@@ -343,7 +343,7 @@ class SpotifyBridge extends BridgeAbstract
         return DateTime::createFromFormat('Y-m-d', $date)->getTimestamp();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if (empty($this->uri)) {
             $this->getFirstEntry();

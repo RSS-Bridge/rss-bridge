@@ -104,7 +104,7 @@ class AmazonPriceTrackerBridge extends BridgeAbstract
      * Returns name for the feed
      * Uses title (already scraped) if it has one
      */
-    public function getName()
+    public function getName(): string
     {
         return $this->title ?? parent::getName();
     }

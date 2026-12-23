@@ -93,12 +93,12 @@ class AppleMusicBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getName()
+    public function getName(): string
     {
         return $this->title ?? parent::getName();
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         if (empty($this->getInput('artist'))) {
             return parent::getIcon();

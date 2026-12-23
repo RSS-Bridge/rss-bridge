@@ -72,7 +72,7 @@ class Vk2Bridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->pageName) {
             return $this->pageName;

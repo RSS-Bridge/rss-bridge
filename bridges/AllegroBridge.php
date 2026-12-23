@@ -34,7 +34,7 @@ class AllegroBridge extends BridgeAbstract
         ],
     ]];
 
-    public function getName()
+    public function getName(): string
     {
         $url = $this->getInput('url');
         if (! $url) {
@@ -58,7 +58,7 @@ class AllegroBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $url = $this->getInput('url');
         if (! $url) {
