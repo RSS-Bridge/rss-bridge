@@ -249,7 +249,7 @@ final class Request
         return $clone;
     }
 
-    public function getAttribute(string $key, $default = null)
+    public function getAttribute(string $key, $default = null): mixed
     {
         return $this->attributes[$key] ?? $default;
     }
