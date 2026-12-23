@@ -152,7 +152,7 @@ class ScribbleHubBridge extends FeedExpander
         }
     }
 
-    protected $title = '';
+    protected ?string $title = '';
 
     private function collectSeries(string $url): void
     {

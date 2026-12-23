@@ -30,7 +30,7 @@ class MangaReaderBridge extends BridgeAbstract
         ],
     ];
 
-    protected $feedName = '';
+    protected string $feedName = '';
 
     public function getName(): string
     {

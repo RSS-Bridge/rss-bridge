@@ -25,7 +25,7 @@ abstract class WebDriverAbstract extends BridgeAbstract
      *
      * @var string | null
      */
-    private $feedIcon;
+    private ?string $feedIcon = null;
 
     /**
      * Returns the webdriver object.

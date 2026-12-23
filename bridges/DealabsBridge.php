@@ -92,7 +92,7 @@ Il faut alors saisir :
         ],
     ];
 
-    public $lang = [
+    public array $lang = [
         'bridge-uri' => self::URI,
         'bridge-name' => self::NAME,
         'context-keyword' => 'Recherche par Mot(s) clé(s)',

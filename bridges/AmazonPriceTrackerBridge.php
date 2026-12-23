@@ -57,7 +57,7 @@ class AmazonPriceTrackerBridge extends BridgeAbstract
 
     const WHITESPACE = " \t\n\r\0\x0B\xC2\xA0";
 
-    protected $title;
+    protected ?string $title = null;
 
     /**
      * Generates domain name given a amazon TLD

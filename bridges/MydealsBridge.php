@@ -91,7 +91,7 @@ Dann geben Sie ein:
         ],
     ];
 
-    public $lang = [
+    public array $lang = [
         'bridge-uri' => self::URI,
         'bridge-name' => self::NAME,
         'context-keyword' => 'Suche nach Stichworten',

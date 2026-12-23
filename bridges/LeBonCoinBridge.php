@@ -335,7 +335,7 @@ class LeBonCoinBridge extends BridgeAbstract
         ],
     ];
 
-    public static $LBC_API_KEY = 'ba0c2dad52b3ec';
+    public static string $LBC_API_KEY = 'ba0c2dad52b3ec';
 
     /**
      * @return array<string, mixed>
