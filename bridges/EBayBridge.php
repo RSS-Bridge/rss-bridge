@@ -89,7 +89,7 @@ class EBayBridge extends BridgeAbstract
             $item = [];
 
             // Define a closure to shorten the ugliness of querying the current listing.
-            $find = fn ($query, $altText = '') => $listing->find($query, 0)->plaintext ?? $altText;
+            $find = fn ($query, $altText = ''): string => $listing->find($query, 0)->plaintext ?? $altText;
 
             $item['title'] = $find('.s-card__title');
             if (! $item['title']) {

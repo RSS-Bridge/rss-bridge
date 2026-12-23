@@ -44,7 +44,7 @@ $container['logger'] = function (): SimpleLogger {
     return $logger;
 };
 
-$container['cache'] = function ($c) {
+$container['cache'] = function ($c): CacheInterface {
     /** @var CacheFactory $cacheFactory */
     $cacheFactory = $c['cache_factory'];
     return $cacheFactory->create(Configuration::getConfig('cache', 'type'));

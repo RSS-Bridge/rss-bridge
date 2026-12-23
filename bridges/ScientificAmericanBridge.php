@@ -134,7 +134,7 @@ class ScientificAmericanBridge extends FeedExpander
 
         $authors = $article->find('a[class^="article_authors__link"]');
         if ($authors) {
-            $author = implode('; ', array_map(fn ($a) => $a->plaintext, $authors));
+            $author = implode('; ', array_map(fn ($a): string => $a->plaintext, $authors));
             $item['author'] = $author;
         }
 
@@ -178,7 +178,7 @@ class ScientificAmericanBridge extends FeedExpander
         $footer = $article->find('footer[class*="footer"]', 0);
         if ($footer) {
             $bios = $footer->find('div[class^=bio]');
-            $bio = implode('', array_map(fn ($b) => $b->innertext, $bios));
+            $bio = implode('', array_map(fn ($b): string => $b->innertext, $bios));
             $res .= $bio;
         }
 
