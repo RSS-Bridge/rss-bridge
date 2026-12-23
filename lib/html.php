@@ -445,7 +445,7 @@ function extractFromDelimiters($string, string $start, string $end): string|fals
 /**
  * Remove one or more part(s) of a string using a start and end delmiters
  *
- * @param string $string Input string, e.g. `foo<script>superscript()</script>bar`
+ * @param string|null $string Input string, e.g. `foo<script>superscript()</script>bar`, null when read from a missing node
  * @param string $start Start delimiter, e.g. `<script>`
  * @param string $end End delimiter, e.g. `</script>`
  * @return string|null Cleaned string, e.g. `foobar`, null for null input
@@ -463,7 +463,7 @@ function stripWithDelimiters($string, string $start, string $end): ?string
 /**
  * Remove HTML sections containing one or more sections using the same HTML tag
  *
- * @param string $string Input string, e.g. `foo<div class="ads"><div>ads</div>ads</div>bar`
+ * @param string|null $string Input string, e.g. `foo<div class="ads"><div>ads</div>ads</div>bar`, null when read from a missing node
  * @param string $tag_name Name of the HTML tag, e.g. `div`
  * @param string $tag_start Start of the HTML tag to remove, e.g. `<div class="ads">`
  * @return string|null Cleaned String, e.g. `foobar`, null for null input
