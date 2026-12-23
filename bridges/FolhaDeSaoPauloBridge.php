@@ -35,8 +35,12 @@ class FolhaDeSaoPauloBridge extends FeedExpander
 
     protected function parseItem(array $item): array
     {
+        // Feed links lead through redir.folha.com.br, the article's own address follows the asterisk
+        $item['uri'] = explode('*', $item['uri'], 2)[1] ?? $item['uri'];
+
         if ($this->getInput('deep_crawl')) {
-            $articleHTMLContent = getSimpleHTMLDOMCached($item['uri']);
+            // Older entries have an http address, which redirects to https
+            $articleHTMLContent = getSimpleHTMLDOMCached(str_replace('http://', 'https://', $item['uri']));
             foreach ($articleHTMLContent->find('div.c-news__body .is-hidden') as $toRemove) {
                 $toRemove->innertext = '';
             }
@@ -45,10 +49,7 @@ class FolhaDeSaoPauloBridge extends FeedExpander
                 $text = $item_content->innertext;
                 $text = strip_tags($text, '<p><b><a><blockquote><figure><figcaption><img><strong><em><ul><li>');
                 $item['content'] = $text;
-                $item['uri'] = explode('*', $item['uri'])[1];
             }
-        } else {
-            $item['uri'] = explode('*', $item['uri'])[1];
         }
 
         return $item;
