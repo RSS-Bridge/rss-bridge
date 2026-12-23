@@ -4,7 +4,7 @@ class PepperBridgeAbstract extends BridgeAbstract
 {
     const CACHE_TIMEOUT = 3600;
 
-    public $lang = [];
+    public array $lang = [];
 
     public function collectData(): void
     {

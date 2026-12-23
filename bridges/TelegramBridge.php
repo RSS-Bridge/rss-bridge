@@ -61,7 +61,7 @@ class TelegramBridge extends BridgeAbstract
 
     private array $enclosures = [];
 
-    private $itemTitle = '';
+    private ?string $itemTitle = '';
 
     private const BACKGROUND_IMAGE_REGEX = "/background-image:url\('(.*)'\)/";
 

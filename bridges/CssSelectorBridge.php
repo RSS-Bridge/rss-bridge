@@ -69,9 +69,9 @@ class CssSelectorBridge extends BridgeAbstract
         ],
     ];
 
-    protected $feedName = '';
+    protected ?string $feedName = '';
 
-    protected $homepageUrl = '';
+    protected ?string $homepageUrl = '';
 
     public function getURI(): string
     {

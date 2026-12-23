@@ -30,7 +30,7 @@ class ThreadsBridge extends BridgeAbstract
         ],
     ];
 
-    protected $feedName = self::NAME;
+    protected string $feedName = self::NAME;
 
     public function getName(): string
     {

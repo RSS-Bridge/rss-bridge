@@ -134,7 +134,7 @@ class NineGagBridge extends BridgeAbstract
 
     const MAX_NBR_PAGE = 6;
 
-    protected $p;
+    protected ?int $p = null;
 
     public function collectData(): void
     {

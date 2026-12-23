@@ -22,10 +22,8 @@ abstract class WebDriverAbstract extends BridgeAbstract
 
     /**
      * Holds the uri of the feed's icon.
-     *
-     * @var string | null
      */
-    private $feedIcon;
+    private ?string $feedIcon = null;
 
     /**
      * Returns the webdriver object.
@@ -48,7 +46,7 @@ abstract class WebDriverAbstract extends BridgeAbstract
      *
      * @param string $iconurl
      */
-    protected function setIcon($iconurl): void
+    protected function setIcon(?string $iconurl): void
     {
         $this->feedIcon = $iconurl;
     }

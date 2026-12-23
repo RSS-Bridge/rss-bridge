@@ -8,7 +8,7 @@ class TwitterClient
 
     private readonly string $authorization;
 
-    private $data;
+    private array $data;
 
     private readonly string $tw_consumer_key;
 

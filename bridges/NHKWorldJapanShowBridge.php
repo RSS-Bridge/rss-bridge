@@ -64,7 +64,7 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
         ],
     ];
 
-    protected static $labels = [
+    protected static array $labels = [
         'length' => [
             'ar' => 'المدة:',
             'bn' => 'দৈর্ঘ্য:',
@@ -177,7 +177,7 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
         ],
     ];
 
-    protected static $rtlLanguages = [
+    protected static array $rtlLanguages = [
         'ar', 'fa', 'ur',
     ];
 

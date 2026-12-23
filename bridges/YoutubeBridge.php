@@ -72,7 +72,7 @@ class YoutubeBridge extends BridgeAbstract
         ],
     ];
 
-    private $feedName = '';
+    private string $feedName = '';
 
     private string $feeduri = '';
 
