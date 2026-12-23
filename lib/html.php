@@ -448,9 +448,9 @@ function extractFromDelimiters($string, string $start, string $end): string|fals
  * @param string $string Input string, e.g. `foo<script>superscript()</script>bar`
  * @param string $start Start delimiter, e.g. `<script>`
  * @param string $end End delimiter, e.g. `</script>`
- * @return string Cleaned string, e.g. `foobar`
+ * @return string|null Cleaned string, e.g. `foobar`, null for null input
  */
-function stripWithDelimiters($string, string $start, string $end): string
+function stripWithDelimiters($string, string $start, string $end): ?string
 {
     while (str_contains($string, $start)) {
         $section_to_remove = substr($string, strpos($string, $start));
@@ -466,7 +466,7 @@ function stripWithDelimiters($string, string $start, string $end): string
  * @param string $string Input string, e.g. `foo<div class="ads"><div>ads</div>ads</div>bar`
  * @param string $tag_name Name of the HTML tag, e.g. `div`
  * @param string $tag_start Start of the HTML tag to remove, e.g. `<div class="ads">`
- * @return string Cleaned String, e.g. `foobar`
+ * @return string|null Cleaned String, e.g. `foobar`, null for null input
  *
  * This function works by locating the desired tag start, then finding the appropriate
  * end by counting opening and ending tags until the amount of open tags reaches zero:
@@ -479,7 +479,7 @@ function stripWithDelimiters($string, string $start, string $end): string
  * | <-------- Section to remove -------> |
  * ```
  */
-function stripRecursiveHTMLSection($string, string $tag_name, $tag_start): string
+function stripRecursiveHTMLSection($string, string $tag_name, $tag_start): ?string
 {
     $open_tag = '<' . $tag_name;
     $close_tag = '</' . $tag_name . '>';

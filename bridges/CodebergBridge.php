@@ -399,7 +399,7 @@ EOD;
     /**
      * Ellipsis title to first 100 characters
      */
-    private function ellipsisTitle($text): string
+    private function ellipsisTitle($text): ?string
     {
         $length = 100;
 
