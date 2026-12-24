@@ -29,4 +29,18 @@ final class MrssFormatTest extends BaseFormatTestCase
         $expected = self::PATH_EXPECTED . $name . '.xml';
         $this->assertXmlStringEqualsXmlFile($expected, $data);
     }
+
+    public function testInvalidXmlCharacters(): void
+    {
+        $text = "a\x03b\u{FFFE}c";
+        $data = $this->formatData('Mrss', (object) [
+            'meta' => ['name' => $text, 'uri' => 'https://example.com/'],
+            'items' => [['uri' => 'https://example.com/' . $text, 'title' => $text, 'content' => $text, 'categories' => [$text]]],
+        ]);
+
+        $feed = simplexml_load_string($data);
+        $this->assertNotFalse($feed);
+        // Newer libxml versions replace control characters with U+FFFD
+        $this->assertSame('abc', str_replace("\u{FFFD}", '', (string) $feed->channel->item->description));
+    }
 }
