@@ -204,7 +204,7 @@ class InstagramBridge extends BridgeAbstract
                 $mediaURI = self::URI . 'p/' . $media->shortcode . '/media?size=l';
             }
 
-            $pattern = ['/\@([\w\.]+)/', '/#([\w\.]+)/'];
+            $pattern = ['/\@([\w\.]+)/', '/#([\w\.]+)/u'];
             $replace = [
                 '<a href="https://www.instagram.com/$1">@$1</a>',
                 '<a href="https://www.instagram.com/explore/tags/$1">#$1</a>'];
@@ -218,7 +218,7 @@ class InstagramBridge extends BridgeAbstract
                 case 'GraphImage':
                     $item['content'] = '<a href="' . htmlentities($item['uri']) . '" target="_blank">';
                     $item['content'] .= '<img src="' . htmlentities($mediaURI) . '" alt="' . $item['title'] . '" />';
-                    $item['content'] .= '</a><br><br>' . nl2br(preg_replace($pattern, $replace, htmlentities($textContent)));
+                    $item['content'] .= '</a><br><br>' . nl2br(preg_replace($pattern, $replace, htmlspecialchars($textContent, ENT_NOQUOTES)));
                     $item['enclosures'] = [$mediaURI];
                     break;
                 case 'GraphVideo':
@@ -267,7 +267,7 @@ class InstagramBridge extends BridgeAbstract
                 $enclosures[] = $singleMedia->display_url;
             }
         }
-        $content .= '<br>' . nl2br(htmlentities($textContent));
+        $content .= '<br>' . nl2br(htmlspecialchars($textContent, ENT_NOQUOTES));
 
         return [$content, $enclosures];
     }
@@ -284,7 +284,7 @@ class InstagramBridge extends BridgeAbstract
         $content .= '<source src="' . $videoUrl . '" poster="' . $mediaURI . '" type="video/mp4">';
         $content .= '<img src="' . $mediaURI . '" alt="">';
         $content .= '</video><br>';
-        $content .= '<br>' . nl2br(htmlentities($textContent));
+        $content .= '<br>' . nl2br(htmlspecialchars($textContent, ENT_NOQUOTES));
 
         return [$content, [$videoUrl]];
     }
