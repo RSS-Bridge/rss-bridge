@@ -44,7 +44,7 @@ class RoadAndTrackBridge extends BridgeAbstract
         return $enclosures;
     }
 
-    private function fetchArticle($articleLink): array
+    private function fetchArticle(string $articleLink): array
     {
         $articleLink = self::URI . $articleLink;
         $article = getSimpleHTMLDOM($articleLink);

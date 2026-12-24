@@ -137,13 +137,13 @@ class WebfailBridge extends BridgeAbstract
         }
     }
 
-    private function fixTitle($title): string
+    private function fixTitle(?string $title): string
     {
         // This fixes titles that include umlauts (in German language)
         return html_entity_decode($title, ENT_QUOTES | ENT_HTML401, 'UTF-8');
     }
 
-    private function getVideoId($onclick): string
+    private function getVideoId(?string $onclick): string
     {
         return substr($onclick, 21, 11);
     }

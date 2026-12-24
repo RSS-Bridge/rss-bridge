@@ -38,8 +38,8 @@ class TwitterClient
         string $method = 'GET',
         string $url = '',
         string $body = '',
-        $timestamp = null,
-        $oauth_nonce = null
+        ?int $timestamp = null,
+        ?string $oauth_nonce = null
     ): string {
         if (! $url) {
             return '';
@@ -231,11 +231,11 @@ class TwitterClient
     /**
      * @param array<string, mixed> $query
      */
-    public function fetchListTweets(array $query, $operation = ''): object
+    public function fetchListTweets(array $query, string $operation = ''): object
     {
         $id = '';
         $this->fetchGuestToken();
-        if ($operation == 'By list') {
+        if ($operation === 'By list') {
             try {
                 $listInfo = $this->fetchListInfoBySlug($query['screenName'], $query['listSlug']);
                 $id = $listInfo->id_str;
@@ -249,7 +249,7 @@ class TwitterClient
                     throw $e;
                 }
             }
-        } elseif ($operation == 'By list ID') {
+        } elseif ($operation === 'By list ID') {
             $id = $query['listId'];
         } else {
             throw new \Exception('Unknown operation to make list tweets');
@@ -353,7 +353,7 @@ class TwitterClient
         return Json::decode(getContents($url, $this->createHttpHeaders($oauth)), false);
     }
 
-    public function search($queryParam): mixed
+    public function search(array $queryParam): mixed
     {
         $url = sprintf(
             'https://api.twitter.com/1.1/search/tweets.json?%s',
@@ -363,7 +363,7 @@ class TwitterClient
         return Json::decode(getContents($url, $this->createHttpHeaders($oauth)), false);
     }
 
-    private function fetchListInfoBySlug($screenName, $listSlug)
+    private function fetchListInfoBySlug(string $screenName, string $listSlug)
     {
         if (isset($this->data[$screenName . '-' . $listSlug])) {
             return $this->data[$screenName . '-' . $listSlug];

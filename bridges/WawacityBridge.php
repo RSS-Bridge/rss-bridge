@@ -244,7 +244,7 @@ class WawacityBridge extends BridgeAbstract
         }
     }
 
-    private function toAbsoluteUri($link): string
+    private function toAbsoluteUri(string $link): string
     {
         return $this->baseUri . (str_starts_with($link, '/') ? $link : '/' . $link);
     }

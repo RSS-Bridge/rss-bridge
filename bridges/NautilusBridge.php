@@ -181,7 +181,7 @@ class NautilusBridge extends FeedExpander
         return $content . $article_main->innertext;
     }
 
-    private function prepareArticleContent($article_main): simple_html_dom|simple_html_dom_node
+    private function prepareArticleContent(simple_html_dom|simple_html_dom_node $article_main): simple_html_dom|simple_html_dom_node
     {
         // Mostly YouTube videos
         foreach ($article_main->find('iframe') as $iframe) {
@@ -205,7 +205,7 @@ class NautilusBridge extends FeedExpander
         return $article_main;
     }
 
-    private function removeNodes($nodes): void
+    private function removeNodes(array $nodes): void
     {
         foreach ($nodes as $node) {
             if ($node->parent) {

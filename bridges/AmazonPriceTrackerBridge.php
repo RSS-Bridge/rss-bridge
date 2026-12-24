@@ -109,7 +109,7 @@ class AmazonPriceTrackerBridge extends BridgeAbstract
         return $this->title ?? parent::getName();
     }
 
-    private function parseDynamicImage($attribute): int|string|null
+    private function parseDynamicImage(string|bool $attribute): int|string|null
     {
         $json = json_decode(html_entity_decode($attribute), true);
 

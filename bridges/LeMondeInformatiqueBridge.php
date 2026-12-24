@@ -36,7 +36,7 @@ class LeMondeInformatiqueBridge extends FeedExpander
         return $item;
     }
 
-    private function cleanArticle($article_html): string
+    private function cleanArticle(?string $article_html): string
     {
         $article_html = stripWithDelimiters($article_html, '<script', '</script>');
         return explode('<p class="contact-error', $article_html)[0] . '</div>';

@@ -49,7 +49,7 @@ class BooruprojectBridge extends DanbooruBridge
         . '&tags=' . urlencode($this->getInput('t'));
     }
 
-    protected function getTags($element): string
+    protected function getTags(simple_html_dom_node $element): string
     {
         $tags = parent::getTags($element);
         $tags = explode(' ', $tags);

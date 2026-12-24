@@ -176,7 +176,7 @@ class IPBBridge extends FeedExpander
         $this->items = array_slice($this->items, 0, $limit);
     }
 
-    private function collectTopicArticle($html, $firstrun = true)
+    private function collectTopicArticle(simple_html_dom $html, bool $firstrun = true)
     {
         $title = $html->find('h1.ipsType_pageTitle', 0)->plaintext;
 
@@ -219,7 +219,7 @@ class IPBBridge extends FeedExpander
         return null;
     }
 
-    private function collectTopicDiv($html, $firstrun = true)
+    private function collectTopicDiv(simple_html_dom $html, bool $firstrun = true)
     {
         $title = $html->find('h1.ipsType_pagetitle', 0)->plaintext;
 
@@ -285,7 +285,7 @@ class IPBBridge extends FeedExpander
     /**
      * Sets the maximum width and height for all images
      */
-    private function scaleImages($html, int $width = 400, int $height = 400): \simple_html_dom_node
+    private function scaleImages(?simple_html_dom_node $html, int $width = 400, int $height = 400): ?\simple_html_dom_node
     {
         foreach ($html->find('img') as $img) {
             $img->style = "max-width: {$width}px; max-height: {$height}px;";
@@ -297,7 +297,7 @@ class IPBBridge extends FeedExpander
     /**
      * Removes all unnecessary tags and adds formatting
      */
-    private function fixContent(\simple_html_dom_node $html): string
+    private function fixContent(?simple_html_dom_node $html): string
     {
         // Restore quote highlighting
         foreach ($html->find('blockquote') as $quote) {

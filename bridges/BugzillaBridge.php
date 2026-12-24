@@ -87,7 +87,7 @@ class BugzillaBridge extends BridgeAbstract
         }
     }
 
-    protected function getTitle($url): void
+    protected function getTitle(string $url): void
     {
         // Only request the summary for a faster request
         $json = self::getJSON($url . '?include_fields=summary');

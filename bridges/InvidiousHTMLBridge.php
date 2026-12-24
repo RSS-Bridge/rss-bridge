@@ -144,7 +144,7 @@ class InvidiousHTMLBridge extends BridgeAbstract
         return $this->parseRelativeTime($p->innertext);
     }
 
-    private function parseRelativeTime($relativeTime): string
+    private function parseRelativeTime(?string $relativeTime): string
     {
         $now = new DateTime();
         $relativeTime = trim($relativeTime);

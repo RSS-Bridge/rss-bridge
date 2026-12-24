@@ -236,7 +236,7 @@ class DeveloppezDotComBridge extends FeedExpander
     /**
      * Replace '~?' by a proper coma ','
      */
-    private function fixComaInTitle($txt): string
+    private function fixComaInTitle(string $txt): string
     {
         return str_replace('~?', ',', $txt);
     }
@@ -289,7 +289,7 @@ class DeveloppezDotComBridge extends FeedExpander
         return $fullText;
     }
 
-    private function decodeParagraph($p): string
+    private function decodeParagraph(simple_html_dom $p): string
     {
         // First we check if this paragraph is a video
         $videoUrl = $this->getVideoUrl($p);
@@ -332,7 +332,7 @@ class DeveloppezDotComBridge extends FeedExpander
     /**
      * Return true in $txt is a HTML tag and not plain text
      */
-    private function isHtmlTagNotTxt($txt): bool
+    private function isHtmlTagNotTxt(string $txt): bool
     {
         if ($txt === '') {
             return false;
@@ -344,7 +344,7 @@ class DeveloppezDotComBridge extends FeedExpander
     /**
      * Will add a space before paragraph when needed
      */
-    private function formatParagraph($txt): string
+    private function formatParagraph(string $txt): string
     {
         // If the paragraph is an html tag, we add a space before
         if ($this->isHtmlTagNotTxt($txt)) {
@@ -387,7 +387,7 @@ class DeveloppezDotComBridge extends FeedExpander
      * Retrieve URL video. We have to check for the src of an iframe
      * Work for Youtube. Will have to test for other video platform
      */
-    private function getVideoUrl($p): ?string
+    private function getVideoUrl(simple_html_dom $p): ?string
     {
         $divVideo = $p->find('div.video-container', 0);
         if (empty($divVideo)) {

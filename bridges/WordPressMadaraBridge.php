@@ -94,7 +94,7 @@ The default URI shows the Madara demo page.';
         }
     }
 
-    protected function parseChapterList($chapters, ?string $volume): void
+    protected function parseChapterList(simple_html_dom|simple_html_dom_node $chapters, ?string $volume): void
     {
         $mangaInfo = $this->getMangaInfo($this->getInput('url'));
         foreach ($chapters->find('li.wp-manga-chapter') as $chap) {

@@ -855,7 +855,7 @@ class FurAffinityBridge extends BridgeAbstract
         return defaultLinkTo($html, $url);
     }
 
-    private function saveLoggedInUser($html): void
+    private function saveLoggedInUser(simple_html_dom $html): void
     {
         $current_user = $html->find('#my-username', 0);
         if ($current_user !== null) {
@@ -980,7 +980,7 @@ class FurAffinityBridge extends BridgeAbstract
         }
     }
 
-    private function setReferrerPolicy(&$html): void
+    private function setReferrerPolicy(simple_html_dom|simple_html_dom_node &$html): void
     {
         foreach ($html->find('img') as $img) {
             /*

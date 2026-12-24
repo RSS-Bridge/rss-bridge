@@ -44,7 +44,7 @@ class WorldOfTanksBridge extends FeedExpander
      * @param $uri The article URI
      * @return string|null The article content
      */
-    private function loadFullArticle($uri): ?string
+    private function loadFullArticle(string $uri): ?string
     {
         $html = getSimpleHTMLDOMCached($uri);
 

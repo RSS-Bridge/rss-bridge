@@ -257,7 +257,7 @@ EOL,
     /**
      * Fixes URL encoding issues in input URL's
      */
-    private function encodeUri($uri): string
+    private function encodeUri(?string $uri): string
     {
         $uri ??= '';
         if (

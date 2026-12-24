@@ -106,7 +106,7 @@ class FicbookBridge extends BridgeAbstract
         }
     }
 
-    private function collectSiteNews($html): void
+    private function collectSiteNews(simple_html_dom $html): void
     {
         foreach ($html->find('.news_view') as $news) {
             $this->items[] = [
@@ -117,7 +117,7 @@ class FicbookBridge extends BridgeAbstract
         }
     }
 
-    private function collectCommentsData($html): void
+    private function collectCommentsData(simple_html_dom $html): void
     {
         foreach ($html->find('article.comment-container') as $article) {
             $this->items[] = [
@@ -131,7 +131,7 @@ class FicbookBridge extends BridgeAbstract
         }
     }
 
-    private function collectUpdatesData($html): void
+    private function collectUpdatesData(simple_html_dom $html): void
     {
         foreach ($html->find('ul.list-of-fanfic-parts > li') as $chapter) {
             $item = [

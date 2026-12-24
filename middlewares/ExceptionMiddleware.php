@@ -9,7 +9,7 @@ class ExceptionMiddleware implements Middleware
     ) {
     }
 
-    public function __invoke(Request $request, $next): Response
+    public function __invoke(Request $request, callable $next): Response
     {
         try {
             return $next($request);

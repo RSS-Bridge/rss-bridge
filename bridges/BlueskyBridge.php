@@ -651,7 +651,7 @@ class BlueskyBridge extends BridgeAbstract
     /**
      * @return array<string, mixed>
      */
-    private function getAuthorFeed($did, $filter): mixed
+    private function getAuthorFeed($did, string $filter): mixed
     {
         $uri = 'https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=' . urlencode($did) . '&filter=' . urlencode($filter) . '&limit=30';
 

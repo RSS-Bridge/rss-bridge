@@ -90,7 +90,7 @@ class EconomistWorldInBriefBridge extends BridgeAbstract
         }
     }
 
-    private function splitGobbets($gobbets): void
+    private function splitGobbets(array $gobbets): void
     {
         $today = new Datetime();
         $today->setTime(0, 0, 0, 0);
@@ -116,7 +116,7 @@ class EconomistWorldInBriefBridge extends BridgeAbstract
         }
     }
 
-    private function mergeGobbets($gobbets): void
+    private function mergeGobbets(array $gobbets): void
     {
         $today = new Datetime();
         $today->setTime(0, 0, 0, 0);

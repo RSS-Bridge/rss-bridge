@@ -186,7 +186,7 @@ class GiteaBridge extends BridgeAbstract
         }
     }
 
-    protected function collectReleasesData($html): void
+    protected function collectReleasesData(simple_html_dom $html): void
     {
         $releases = $html->find('#release-list > li')
             or throwServerException('Unable to find releases');
@@ -201,7 +201,7 @@ class GiteaBridge extends BridgeAbstract
         }
     }
 
-    protected function collectTagsData($html): void
+    protected function collectTagsData(simple_html_dom $html): void
     {
         $tags = $html->find('table#tags-table > tbody > tr')
             or throwServerException('Unable to find tags');
@@ -214,7 +214,7 @@ class GiteaBridge extends BridgeAbstract
         }
     }
 
-    protected function collectCommitsData($html): void
+    protected function collectCommitsData(simple_html_dom $html): void
     {
         $commits = $html->find('#commits-table tbody tr')
             or throwServerException('Unable to find commits');
@@ -230,7 +230,7 @@ class GiteaBridge extends BridgeAbstract
         }
     }
 
-    protected function collectIssuesData($html): void
+    protected function collectIssuesData(simple_html_dom $html): void
     {
         $issues = $html->find('.issue.list li')
             or throwServerException('Unable to find issues');
@@ -257,7 +257,7 @@ class GiteaBridge extends BridgeAbstract
         }
     }
 
-    protected function collectSingleIssueOrPrData($html): void
+    protected function collectSingleIssueOrPrData(simple_html_dom $html): void
     {
         $comments = $html->find('.comment')
             or throwServerException('Unable to find comments');
@@ -291,7 +291,7 @@ class GiteaBridge extends BridgeAbstract
         $this->items = array_reverse($this->items);
     }
 
-    protected function collectPullRequestsData($html): void
+    protected function collectPullRequestsData(simple_html_dom $html): void
     {
         $issues = $html->find('.issue.list li')
             or throwServerException('Unable to find pull requests');

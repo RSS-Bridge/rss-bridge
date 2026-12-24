@@ -87,7 +87,7 @@ class JapanExpoBridge extends BridgeAbstract
         }
     }
 
-    private function frenchPubDateToTimestamp($date_to_parse): int|false
+    private function frenchPubDateToTimestamp(?string $date_to_parse): int|false
     {
         return strtotime(
             strtr(

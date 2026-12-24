@@ -76,7 +76,7 @@ class AlfaBankByBridge extends BridgeAbstract
         return static::URI . '/local/images/favicon.ico';
     }
 
-    private function ruMonthsToEn($date): string
+    private function ruMonthsToEn(?string $date): string
     {
         $ruMonths = [
             'Января', 'Февраля', 'Марта', 'Апреля', 'Мая', 'Июня',

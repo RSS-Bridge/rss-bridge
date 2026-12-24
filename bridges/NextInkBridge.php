@@ -89,7 +89,7 @@ class NextInkBridge extends FeedExpander
         }
     }
 
-    protected function collectArticlesFromHtmlListing(string $url, $limit): void
+    protected function collectArticlesFromHtmlListing(string $url, int $limit): void
     {
         $html = getSimpleHTMLDOM($url);
         $html = convertLazyLoading($html);
@@ -106,7 +106,7 @@ class NextInkBridge extends FeedExpander
             $item = $this->parseItem($item);
             if ($item !== null) {
                 $this->items[] = $item;
-                if (--$limit == 0) {
+                if (--$limit === 0) {
                     break;
                 }
             }

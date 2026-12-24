@@ -11,7 +11,7 @@ class MondeDiploBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 21600; // 6h
     const DESCRIPTION = 'Returns most recent results from MondeDiplo.';
 
-    private function cleanText($text): string
+    private function cleanText(string $text): string
     {
         return trim(str_replace(['&nbsp;', '&nbsp'], ' ', $text));
     }
@@ -38,10 +38,10 @@ class MondeDiploBridge extends BridgeAbstract
         }
     }
 
-    private function getItemTitle($title, $datesAuteurs): string
+    private function getItemTitle(string $title, string $datesAuteurs): string
     {
         $itemTitle = $this->cleanText($title);
-        if ((string) $datesAuteurs !== '') {
+        if ($datesAuteurs !== '') {
             $itemTitle .= ' - ' . $this->cleanText($datesAuteurs);
         }
         return $itemTitle;

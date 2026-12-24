@@ -75,7 +75,7 @@ class TCBScansBridge extends BridgeAbstract
         $this->items[] = $item;
     }
 
-    private function getFullChapter($uri): string
+    private function getFullChapter(string $uri): string
     {
         $html = getSimpleHTMLDOMCached($uri);
         $pictures = $html->find('picture.fixed-ratio');

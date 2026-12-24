@@ -124,7 +124,7 @@ class RadioFranceBridge extends BridgeAbstract
         }
     }
 
-    private function readAuthorsNamesFrom($persons_array): string
+    private function readAuthorsNamesFrom(array $persons_array): string
     {
         $persons_names = array_map(fn ($person_element) => $person_element->name, $persons_array);
         return array_reduce($persons_names, function (string $a, $b): string {
@@ -171,7 +171,7 @@ class RadioFranceBridge extends BridgeAbstract
         }
     }
 
-    private function convertJsonChildrenToHTML($children): string
+    private function convertJsonChildrenToHTML(array $children): string
     {
         $converted = array_map($this->convertJsonElementToHTML(...), $children);
         return array_reduce($converted, fn (string $a, $b): string => $a . $b, '');

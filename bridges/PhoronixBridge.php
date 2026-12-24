@@ -57,7 +57,7 @@ but some RSS readers don\'t support this. "img" tag are supported by most browse
         return $item;
     }
 
-    private function extractContent($page): ?string
+    private function extractContent(simple_html_dom $page): ?string
     {
         $content = $page->find('.content', 0);
         $objects = $content->find('script[src^=//openbenchmarking.org]');

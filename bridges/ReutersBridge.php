@@ -242,7 +242,7 @@ class ReutersBridge extends BridgeAbstract
      * of story information.
      * @param array $data JSON collected from the Reuters Wire API
      */
-    private function processData($data): array
+    private function processData(array $data): array
     {
         /**
          * Gets a list of wire items which are groups of templates
@@ -298,7 +298,7 @@ class ReutersBridge extends BridgeAbstract
      * @param bool $is_article_uid {true|false} - A boolean flag to determined if using UID instead of url to fetch.
      * @return string A completed API URL to fetch data
      */
-    private function getAPIURL($endpoint, string $fetch_type, bool $is_article_uid = false): string
+    private function getAPIURL(string $endpoint, string $fetch_type, bool $is_article_uid = false): string
     {
         $base_url = self::URI . '/pf/api/v3/content/fetch/';
         $wire_url = 'https://wireapi.reuters.com/v8';
@@ -341,7 +341,7 @@ class ReutersBridge extends BridgeAbstract
                     'website' => 'reuters',
                 ];
 
-                if ($endpoint != '/home') {
+                if ($endpoint !== '/home') {
                     $query = array_merge($query, [
                         'fetch_type' => 'section',
                     ]);
@@ -353,7 +353,7 @@ class ReutersBridge extends BridgeAbstract
         throwServerException('unsupported endpoint');
     }
 
-    private function addStories($title, $content, $timestamp, $author, $url, $category): void
+    private function addStories($title, $content, $timestamp, string $author, $url, array|string $category): void
     {
         $item = [];
         $item['categories'] = $category;
@@ -429,7 +429,7 @@ class ReutersBridge extends BridgeAbstract
         ];
     }
 
-    private function handleImage($images): string
+    private function handleImage(array $images): string
     {
         $img_placeholder = '';
 

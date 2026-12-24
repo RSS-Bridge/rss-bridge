@@ -84,7 +84,7 @@ class FindfeedAction implements ActionInterface
     }
 
     // Get parameter name in the actual context, or in the global parameter
-    private function getParameterName(\BridgeAbstract $bridge, $context, int|string $key)
+    private function getParameterName(\BridgeAbstract $bridge, int|string $context, int|string $key)
     {
         if (isset($bridge::PARAMETERS[$context][$key]['name'])) {
             $name = $bridge::PARAMETERS[$context][$key]['name'];

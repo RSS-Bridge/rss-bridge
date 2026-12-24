@@ -102,7 +102,7 @@ class GitHubGistBridge extends BridgeAbstract
     /**
      * Removes all unnecessary tags and adds formatting
      */
-    private function fixContent($content): string
+    private function fixContent(simple_html_dom_node $content): string
     {
         // Restore code (inside <pre />) highlighting
         foreach ($content->find('pre') as $pre) {

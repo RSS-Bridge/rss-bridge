@@ -127,7 +127,7 @@ class NordbayernBridge extends BridgeAbstract
         $this->handleNewsblock($listSite);
     }
 
-    private function getValidImage($picture): string
+    private function getValidImage(simple_html_dom_node $picture): string
     {
         $img = $picture->find('img', 0);
         if ($img) {
@@ -139,7 +139,7 @@ class NordbayernBridge extends BridgeAbstract
         return '';
     }
 
-    private function getUseFullContent($rawContent): string
+    private function getUseFullContent(?simple_html_dom_node $rawContent): string
     {
         $content = '';
         foreach ($rawContent->children as $element) {

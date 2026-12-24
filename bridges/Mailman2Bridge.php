@@ -112,7 +112,7 @@ class Mailman2Bridge extends BridgeAbstract
      *
      * Based on https://gist.github.com/jbroadway/2836900
      */
-    private function render($text): string
+    private function render(string $text): string
     {
         $rules = [
             '/[\s\S]*?^Message-ID:[\s\S]*?>\n\n/m' => '', // Metadata

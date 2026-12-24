@@ -236,7 +236,7 @@ class FeedItem
         }
     }
 
-    public function addMisc($name, $value): void
+    public function addMisc(string $name, $value): void
     {
         $this->misc[$name] = $value;
     }

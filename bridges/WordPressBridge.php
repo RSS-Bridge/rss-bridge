@@ -113,7 +113,7 @@ class WordPressBridge extends FeedExpander
         return $item;
     }
 
-    private function cleanContent($content): ?string
+    private function cleanContent(?string $content): ?string
     {
         $content = stripWithDelimiters($content, '<script', '</script>');
         $content = preg_replace('/<div class="wpa".*/', '', $content);

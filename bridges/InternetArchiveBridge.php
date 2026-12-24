@@ -253,7 +253,7 @@ EOD;
     /**
      * @param array<string, mixed> $item
      */
-    private function processHiddenDetails($html, int $detailsDivNumber, array $item): array
+    private function processHiddenDetails(simple_html_dom $html, int $detailsDivNumber, array $item): array
     {
         $description = '';
 
@@ -281,7 +281,7 @@ EOD;
         return $item;
     }
 
-    private function processPosts($html): array
+    private function processPosts(simple_html_dom $html): array
     {
         $items = [];
 

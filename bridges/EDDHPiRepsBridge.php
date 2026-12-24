@@ -34,7 +34,7 @@ class EDDHPiRepsBridge extends BridgeAbstract
         return 'https://eddh.de/favicon.ico';
     }
 
-    private function extractTexts($nodes): array
+    private function extractTexts(array $nodes): array
     {
         $texts = [];
         $i = 0;
@@ -68,13 +68,16 @@ class EDDHPiRepsBridge extends BridgeAbstract
         return trim($content);
     }
 
-    protected function formatItemTitle($texts): string
+    /**
+     * @param array<int, mixed> $texts
+     */
+    protected function formatItemTitle(array $texts): string
     {
         $texts[5] = ltrim($texts[5], '(');
         return implode(' ', [$texts[1], $texts[2], $texts[3], $texts[5]]);
     }
 
-    protected function formatItemTimestamp($value): int|false
+    protected function formatItemTimestamp(string $value): int|false
     {
         $value = str_replace('Eintrag vom', '', $value);
         $value = trim($value);

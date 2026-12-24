@@ -32,7 +32,7 @@ class IvooxBridge extends BridgeAbstract
         $author_name,
         $episode_description,
         int|false $publication_date,
-        $episode_duration
+        ?string $episode_duration
     ): void {
         $item = [];
         $item['title'] = htmlspecialchars_decode($podcast_name . ': ' . $episode_title);

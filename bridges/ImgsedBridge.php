@@ -230,7 +230,7 @@ HTML,
         }
     }
 
-    private function parseDate($content): string
+    private function parseDate(?string $content): string
     {
         // Parse date, and transform the date into a timetamp, even in a case of a relative date
         $date = date_create();

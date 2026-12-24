@@ -95,7 +95,7 @@ class InstagramBridge extends BridgeAbstract
         return parent::getCacheTimeout();
     }
 
-    protected function getContents($uri)
+    protected function getContents(string $uri)
     {
         $headers = [];
         $sessionId = $this->getOption('session_id');
@@ -244,7 +244,7 @@ class InstagramBridge extends BridgeAbstract
     /**
      * @return array<int, list|string>
      */
-    protected function getInstagramSidecarData($uri, $postTitle, $mediaInfo, string $textContent): array
+    protected function getInstagramSidecarData(string $uri, string $postTitle, $mediaInfo, string $textContent): array
     {
         $enclosures = [];
         $content = '';
@@ -276,7 +276,7 @@ class InstagramBridge extends BridgeAbstract
     /**
      * @return array<int, mixed[]|string>
      */
-    protected function getInstagramVideoData($uri, $mediaURI, $mediaInfo, string $textContent): array
+    protected function getInstagramVideoData(string $uri, $mediaURI, $mediaInfo, string $textContent): array
     {
         $videoUrl = $mediaInfo->video_url ?? '';
 
@@ -298,7 +298,7 @@ class InstagramBridge extends BridgeAbstract
         return '(no text)';
     }
 
-    protected function getInstagramJSON($uri)
+    protected function getInstagramJSON(string $uri)
     {
         // Sets fallbackMode to false
         $this->fallbackMode = false;

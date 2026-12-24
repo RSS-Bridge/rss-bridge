@@ -28,7 +28,7 @@ class ScarletComicBridge extends FeedExpander
         $this->collectExpandableDatas($url, $limit);
     }
 
-    protected function parseItem($item): array
+    protected function parseItem(array $item): array
     {
         $html = getSimpleHTMLDOMCached($item['uri']);
         $comicImage = $html->find('div[id="spliced-comic"]', 0);

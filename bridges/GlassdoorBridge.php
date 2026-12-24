@@ -105,7 +105,7 @@ class GlassdoorBridge extends BridgeAbstract
         }
     }
 
-    private function collectBlogData($html, $limit): void
+    private function collectBlogData(simple_html_dom $html, ?int $limit): void
     {
         $posts = $html->find('div.post')
             or throwServerException('Unable to find blog posts!');
@@ -128,7 +128,7 @@ class GlassdoorBridge extends BridgeAbstract
         }
     }
 
-    private function collectReviewData($html, $limit): void
+    private function collectReviewData(simple_html_dom $html, ?int $limit): void
     {
         $reviews = $html->find('#ReviewsFeed li[id^="empReview]')
             or throwServerException('Unable to find reviews!');
@@ -160,7 +160,7 @@ class GlassdoorBridge extends BridgeAbstract
         }
     }
 
-    private function filterCompanyURI($uri): string
+    private function filterCompanyURI(?string $uri): string
     {
         /* Make sure the URI is a valid review page. Unfortunately there is no
          * simple way to determine if the URI is valid, because of automagic

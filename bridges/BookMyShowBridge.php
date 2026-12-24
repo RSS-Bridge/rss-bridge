@@ -1128,7 +1128,7 @@ class BookMyShowBridge extends BridgeAbstract
         $this->items = array_slice($this->items, 0, 15);
     }
 
-    private function makeUrl($category): string
+    private function makeUrl(?string $category): string
     {
         return self::URL_PREFIX . $category;
     }
@@ -1188,8 +1188,10 @@ class BookMyShowBridge extends BridgeAbstract
     /**
      * Generates a simple Table with event Data
      * @todo Add support for jsonGenre as a tags row
+     * @param array<string, string> $headers
+     * @param array<string, mixed> $event
      */
-    private function generateEventDetailsTable(array $event, $headers = self::TABLE_HEADERS): string
+    private function generateEventDetailsTable(array $event, array $headers = self::TABLE_HEADERS): string
     {
         $table = '';
         foreach ($headers as $key => $header) {
@@ -1351,7 +1353,7 @@ EOT;
         ];
     }
 
-    private function generateEventData($event, $category): ?array
+    private function generateEventData(array $event, ?string $category): ?array
     {
         if ($category == self::MOVIES) {
             return $this->generateMoviesData($event);
@@ -1416,7 +1418,7 @@ EOT;
         return true;
     }
 
-    private function matchesOnline($event): bool
+    private function matchesOnline(array $event): bool
     {
         if ($this->getInput('include_online')) {
             return true;
@@ -1427,7 +1429,7 @@ EOT;
     /**
      * Currently only checks if the language filter matches
      */
-    private function matchesFilters($event): bool
+    private function matchesFilters(array $event): bool
     {
         return $this->matchesLanguage() && $this->matchesOnline($event);
     }
@@ -1459,7 +1461,7 @@ EOT;
      * @param  string $city City Code
      * @return array<int, string> list of headers
      */
-    private function makeHeaders($city): array
+    private function makeHeaders(?string $city): array
     {
         $uniqid = uniqid();
         $rgn = urlencode("|Code={$city}|");

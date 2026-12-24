@@ -41,7 +41,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
 
     private string $jsonRegex = '/var ytInitialData = ([^<]*);<\/script>/';
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         $params = [];
 
@@ -157,7 +157,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
     /**
      * Extract JSON from page
      */
-    private function extractJson($html)
+    private function extractJson(?string $html)
     {
         if (! preg_match($this->jsonRegex, $html, $parts)) {
             throwServerException('Failed to extract data from page');
