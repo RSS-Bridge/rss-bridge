@@ -1,6 +1,6 @@
 <?php
 
-class MixologyBridge extends BridgeAbstract
+class MixologyBridge extends FeedExpander
 {
     const MAINTAINER = 'swofl';
 
@@ -11,47 +11,16 @@ class MixologyBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 6 * 60 * 60; // 6h
     const DESCRIPTION = 'Get latest blog posts from Mixology';
 
+    const PARAMETERS = [[
+        'limit' => self::LIMIT,
+    ]];
+
+    const FEED_URI = self::URI . '/rss.xml';
+
     public function collectData(): void
     {
-        $html = getSimpleHTMLDOM(self::URI);
-
-        $teasers = [];
-        $teaserElements = [];
-
-        $teaserElements[] = $html->find('.aufmacher .views-view-responsive-grid__item-inner', 0);
-        foreach ($html->find('.block-views-blockmixology-frontpage-block-2 .views-col') as $teaser) {
-            $teaserElements[] = $teaser;
-        }
-
-        foreach ($teaserElements as $teaser) {
-            $teasers[] = $this->parseTeaser($teaser);
-        }
-
-        foreach ($teasers as $article) {
-            $this->items[] = $this->parseItem($article);
-        }
-    }
-
-    protected function parseTeaser(?simple_html_dom_node $teaser): array
-    {
-        $result = [];
-
-        $title = $teaser->find('.views-field-title a', 0);
-        $result['title'] = $title->plaintext;
-        $result['uri'] = self::URI . $title->href;
-        $result['enclosures'] = [];
-        $result['enclosures'][] = self::URI . $teaser->find('img', 0)->src;
-        $result['uid'] = hash('sha256', $result['title']);
-
-        $categories = $teaser->find('.views-field-field-kategorie', 0);
-        if ($categories) {
-            $result['categories'] = [];
-            foreach ($categories->find('a') as $category) {
-                $result['categories'][] = $category->innertext;
-            }
-        }
-
-        return $result;
+        $limit = $this->getInput('limit') ?? 10;
+        $this->collectExpandableDatas(self::FEED_URI, $limit);
     }
 
     /**
@@ -59,27 +28,60 @@ class MixologyBridge extends BridgeAbstract
      */
     protected function parseItem(array $item): array
     {
-        $article = getSimpleHTMLDOMCached($item['uri']);
-
-        $authorLink = $article->find('.beitrag-author a', 0);
-        if (! empty($authorLink)) {
-            $item['author'] = $authorLink->plaintext;
+        $html = str_get_html($item['content']);
+        if (! $html) {
+            return $item;
         }
 
-        $timeElement = $article->find('.beitrag-date time', 0);
-        if (! empty($timeElement)) {
-            $item['timestamp'] = strtotime($timeElement->datetime);
+        $item['uid'] = hash('sha256', $item['title']);
+
+        $banner = $html->find('.field--name-field-banner', 0);
+        if ($banner) {
+            $banner->remove();
         }
 
-        $content = '';
-
-        $content .= '<img src="' . $item['enclosures'][0] . '"/>';
-
-        foreach ($article->find('article .wpb_content_element>.wpb_wrapper, article .field--type-text-with-summary>.wp-block-columns>.wp-block-column') as $element) {
-            $content .= $element->innertext;
+        $image = $html->find('.field--name-field-beitrag-alt-bild img', 0);
+        if ($image) {
+            $item['enclosures'] = [$image->src];
         }
 
-        $item['content'] = $content;
+        unset($item['author']);
+        $author = $html->find('.field--name-field-autor a', 0);
+        if ($author) {
+            $item['author'] = trim($author->plaintext);
+        }
+
+        $time = $html->find('.field--name-created time', 0);
+        if ($time && $time->datetime) {
+            $timestamp = strtotime($time->datetime);
+            if ($timestamp !== false) {
+                $item['timestamp'] = $timestamp;
+            }
+        }
+
+        $categories = [];
+        foreach ($html->find('.field--name-field-kategorie a') as $category) {
+            $categories[] = trim($category->plaintext);
+        }
+        foreach ($html->find('.field--name-field-schlagworte a') as $tag) {
+            $categories[] = trim($tag->plaintext);
+        }
+        $item['categories'] = array_values(array_unique(array_filter($categories)));
+
+        $body = $html->find('.field--name-body', 0);
+        if ($body) {
+            $content = sanitize(
+                $body->innertext,
+                ['script', 'iframe', 'input', 'form'],
+                ['title', 'href', 'src', 'alt']
+            );
+            $content = defaultLinkTo($content, self::URI);
+            $item['content'] = (string) $content;
+        }
+
+        if (isset($item['enclosures'][0])) {
+            $item['content'] = '<img src="' . $item['enclosures'][0] . '"/>' . ($item['content'] ?? '');
+        }
 
         return $item;
     }
