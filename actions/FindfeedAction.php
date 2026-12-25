@@ -16,6 +16,7 @@ class FindfeedAction implements ActionInterface
     {
         $url = $request->get('url');
         $format = $request->get('format');
+        $token = $request->getAttribute('token');
 
         if (! $url) {
             return new Response('You must specify a url', 400);
@@ -59,7 +60,8 @@ class FindfeedAction implements ActionInterface
             $bridgeParams['bridge'] = $bridgeClassName;
             $bridgeParams['format'] = $format;
             $content = [
-                'url' => './?action=display&' . http_build_query($bridgeParams),
+                // http_build_query() leaves out the token when it is null
+                'url' => './?action=display&' . http_build_query([...$bridgeParams, 'token' => $token]),
                 'bridgeParams' => $bridgeParams,
                 'bridgeData' => $bridgeData,
                 'bridgeMeta' => [
