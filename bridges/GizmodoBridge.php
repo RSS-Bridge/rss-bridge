@@ -33,7 +33,7 @@ class GizmodoBridge extends FeedExpander
 
     public function collectData(): void
     {
-        $this->collectExpandableDatas(self::URI . '/rss', 20);
+        $this->collectExpandableDatas(self::URI . '/feed', 20);
     }
 
     private function stripTags(simple_html_dom $html): void
