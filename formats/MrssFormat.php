@@ -191,6 +191,6 @@ class MrssFormat extends FormatAbstract
                 $entryCategory->appendChild($document->createTextNode($category));
             }
         }
-        return $document->saveXML();
+        return remove_invalid_xml_characters($document->saveXML());
     }
 }

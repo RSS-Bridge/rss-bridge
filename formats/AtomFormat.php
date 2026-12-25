@@ -199,6 +199,6 @@ class AtomFormat extends FormatAbstract
                 $thumbnail->setAttribute('url', $item->thumbnail);
             }
         }
-        return $document->saveXML();
+        return remove_invalid_xml_characters($document->saveXML());
     }
 }
