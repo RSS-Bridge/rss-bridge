@@ -145,11 +145,15 @@ final class Url implements \Stringable
 
     public function __toString(): string
     {
-        if (in_array($this->port, [80, 443], true)) {
+        // Trim port for schemes http and https
+        if ($this->port === 80 && $this->scheme === 'http') {
+            $port = '';
+        } elseif ($this->port === 443 && $this->scheme === 'https') {
             $port = '';
         } else {
             $port = ':' . $this->port;
         }
+
         if ($this->queryString) {
             $queryString = '?' . $this->queryString;
         } else {
