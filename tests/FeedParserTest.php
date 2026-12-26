@@ -135,6 +135,27 @@ final class FeedParserTest extends TestCase
         $this->assertSame('html', $item['content']);
     }
 
+    public function testAtomLinksWithoutRelDefaultToAlternate(): void
+    {
+        $xml = <<<XML
+        <feed xmlns="http://www.w3.org/2005/Atom">
+            <link rel="self" href="https://example.com/feed"/>
+            <link href="https://example.com/"/>
+            <entry>
+                <id>urn:example:1</id>
+                <link href="https://example.com/article"/>
+                <link rel="enclosure" href="https://example.com/audio.mp3"/>
+            </entry>
+        </feed>
+        XML;
+
+        $feed = $this->sut->parseFeed($xml);
+
+        $this->assertSame('https://example.com/', $feed['uri']);
+        $this->assertSame('https://example.com/article', $feed['items'][0]['uri']);
+        $this->assertSame(['https://example.com/audio.mp3'], $feed['items'][0]['enclosures']);
+    }
+
     public function testAppleItunesModule(): void
     {
         $xml = <<<XML
