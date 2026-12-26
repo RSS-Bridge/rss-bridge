@@ -4,7 +4,7 @@ class FSecureBlogBridge extends BridgeAbstract
 {
     const NAME = 'F-Secure Blog';
 
-    const URI = 'https://blog.f-secure.com';
+    const URI = 'https://www.f-secure.com';
 
     const DESCRIPTION = 'F-Secure Blog';
 
@@ -12,9 +12,9 @@ class FSecureBlogBridge extends BridgeAbstract
 
     const PARAMETERS = [
         '' => [
-            'categories' => [
-                'name' => 'Blog categories',
-                'exampleValue' => 'home-security',
+            'topics' => [
+                'name' => 'Blog topics',
+                'exampleValue' => 'hacking',
             ],
             'language' => [
                 'name' => 'Language',
@@ -28,106 +28,101 @@ class FSecureBlogBridge extends BridgeAbstract
         ],
     ];
 
-    private array $seen = [];
-
     private int $oldest = 0;
 
     public function getURI(): string
     {
         $lang = $this->getInput('language') or 'en';
-        if ($lang === 'en') {
-            return self::URI;
-        }
-        return self::URI . "/{$lang}";
+        return self::URI . "/apiv2/articles/{$lang}";
     }
 
     public function collectData(): void
     {
         $this->items = [];
-        $this->seen = [];
 
         $this->oldest = strtotime($this->getInput('oldest_date')) ?: 0;
 
-        $categories = $this->getInput('categories');
-        if (! empty($categories)) {
-            foreach (explode(',', $categories) as $cat) {
-                if (! empty($cat)) {
-                    $this->collectCategory($cat);
+        $topics = $this->getInput('topics');
+
+        $topicsArr = [];
+        if (!empty($topics)) {
+            foreach (explode(',', $topics) as $topic) {
+                if ($topic === 'all') {
+                    $topicsArr = [];
+                    break;
+                } elseif (!empty($topic)) {
+                    $topicsArr[] = $topic;
                 }
             }
-            return;
         }
 
-        $html = getSimpleHTMLDOMCached($this->getURI() . '/');
+        $responseData = getContents($this->getURI());
+        $articles = Json::decode($responseData);
 
-        foreach ($html->find('ul.c-header-menu-desktop__list li a') as $link) {
-            $url = parse_url($link->href);
-            if (($pos = strpos($url['path'], '/category/')) !== false) {
-                $cat = substr($url['path'], $pos + strlen('/category/'), -1);
-                $this->collectCategory($cat);
+        // Filter to articles and within the oldest date
+        $articles = array_filter($articles, function ($item) use ($topicsArr) {
+            $filter = $item['typeOfNews'] === 'article'
+                && strtotime($item['firstPublishedAt']) >= $this->oldest;
+
+            if ($filter && $topicsArr) {
+                $foundTopic = false;
+                foreach ($item['topic'] as $topic) {
+                    if (in_array($topic, $topicsArr, true)) {
+                        $foundTopic = true;
+                        break;
+                    }
+                }
+                $filter = $filter && $foundTopic;
             }
+
+            return $filter;
+        });
+        // Limit to 20 articles
+        $articles = array_splice($articles, 0, 20);
+
+        foreach ($articles as $article) {
+            $url = self::URI . $article['url'];
+            $this->collectArticle($url);
         }
     }
 
-    private function collectCategory(string $category): void
+    private function collectArticle($url): void
     {
-        $url = $this->getURI() . "/category/{$category}/";
-        while ($url) {
-            // Limit total amount of requests
-            if (count($this->items) >= 20) {
-                break;
-            }
-            $url = $this->collectListing($url);
-        }
-    }
-
-    // n.b. this relies on articles to be ordered by date so the cutoff works
-    private function collectListing($url)
-    {
-        $html = getSimpleHTMLDOMCached($url, 60 * 60);
-        $items = $html->find('section.b-blog .l-blog__content__listing div.c-listing-item');
-
-        foreach ($items as $item) {
-            $url = $item->getAttribute('data-url');
-            if (! $this->collectArticle($url)) {
-                return null; // Too old, stop collecting
-            }
-        }
-
-        // Point's to 404 for non-english blog
-        // $next = $html->find('link[rel=next]', 0);
-        $next = $html->find('ul.page-numbers a.next', 0);
-        return $next ? $next->href : null;
-    }
-
-    // Returns a boolean whether to continue collecting articles
-    // i.e. date is after oldest cutoff
-    private function collectArticle($url): bool
-    {
-        if (array_key_exists($url, $this->seen)) {
-            return true;
-        }
-        $html = getSimpleHTMLDOMCached($url);
-
         $rssItem = [
             'uri' => $url,
             'uid' => $url,
         ];
-        $rssItem['title'] = $html->find('meta[property=og:title]', 0)->content;
-        $dt = $html->find('meta[property=article:published_time]', 0)->content;
-        // Exit if too old
-        if (strtotime($dt) < $this->oldest) {
-            return false;
+
+        $html = getSimpleHTMLDOMCached($url);
+
+        // Grab the rendered HTML of the article
+        $content = $html->find('div[id^="article-content-"]', 0)->innertext;
+
+        // Get JSON encoded properties of the article
+        $pageData = $html->find('#__NEXT_DATA__', 0);
+        $data = Json::decode($pageData->innertext);
+        $properties = $data['props']['pageProps']['pageData']['properties'];
+
+        // Some properties are easiest found in the JSON schema
+        $author = null;
+        $categories = [];
+        $schemas = $html->find('script[type="application/ld+json"]');
+        foreach ($schemas as $schemaElem) {
+            $data = Json::decode($schemaElem->innertext);
+            if ($data['@type'] === 'Article') {
+                $author = $data['author']['name'];
+                $categories = $data['keywords'];
+            }
         }
-        $rssItem['timestamp'] = $dt;
-        $img = $html->find('meta[property=og:image]', 0);
-        $rssItem['enclosures'] = $img ? [$img->content] : [];
-        $rssItem['author'] = trim($html->find('.c-blog-author__text a', 0)->plaintext);
-        $rssItem['categories'] = array_map(fn (simple_html_dom_node $link): string => trim($link->plaintext), $html->find('.b-single-header__categories .c-category-list a'));
-        $rssItem['content'] = trim($html->find('article', 0)->innertext);
+
+        $rssItem['title'] = $properties['title'];
+        $rssItem['timestamp'] = $properties['firstPublishedAt'];
+        $rssItem['author'] = $author;
+        $img = $properties['ogImage'];
+        $rssItem['enclosures'] = $img ? [self::URI . $img] : [];
+        $rssItem['categories'] = $categories;
+        $rssItem['content'] = $content;
 
         $this->items[] = $rssItem;
-        $this->seen[$url] = 1;
-        return true;
     }
 }
