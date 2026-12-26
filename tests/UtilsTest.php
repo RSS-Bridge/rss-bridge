@@ -18,6 +18,10 @@ final class UtilsTest extends TestCase
         $html = '<img data-src="foo.png" src="">';
         $expected = '<img src="foo.png">';
         $this->assertSame($expected, convertLazyLoading($html));
+
+        $html = '<picture><source srcset="foo.webp" type="image/webp"><img src="foo.jpg"></picture>';
+        $expected = '<img type="image/webp" src="foo.webp">';
+        $this->assertSame($expected, convertLazyLoading($html));
     }
 
     public function testParseSrcSet(): void
@@ -29,6 +33,14 @@ final class UtilsTest extends TestCase
         ];
         $this->assertSame($expected, parseSrcset($srcset));
         $this->assertSame('elva-fairy-800w.jpg', parseSrcsetLargestImageUrl($srcset));
+
+        $this->assertSame(['1x' => 'foo.webp'], parseSrcset('foo.webp'));
+        $this->assertSame(['1x' => 'a.jpg', '2x' => 'b.jpg'], parseSrcset('a.jpg, b.jpg 2x'));
+        $this->assertSame(
+            ['640w' => 'a.png?s=640,640', '960w' => 'a.png?s=960,960'],
+            parseSrcset('a.png?s=640,640 640w,a.png?s=960,960 960w')
+        );
+        $this->assertSame('b.jpg', parseSrcsetLargestImageUrl('a.jpg 1x, b.jpg 1.5x'));
     }
 
     public function testTruncate(): void
