@@ -93,12 +93,13 @@ final class FeedParser
         $bom = pack('H*', 'EFBBBF');
         $xmlString = preg_replace("/^{$bom}/", '', $xmlString);
 
+        // These HTML entities are not defined in XML. The numeric form works in XML and in HTML inside CDATA.
         $problematicStrings = [
-            '&nbsp;',
-            '&raquo;',
-            '&rsquo;',
+            '&nbsp;' => '&#160;',
+            '&raquo;' => '&#187;',
+            '&rsquo;' => '&#8217;',
         ];
-        return str_replace($problematicStrings, '', $xmlString);
+        return strtr($xmlString, $problematicStrings);
     }
 
     public function parseAtomItem(\SimpleXMLElement $feedItem): array

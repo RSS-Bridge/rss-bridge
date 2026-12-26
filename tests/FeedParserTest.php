@@ -135,6 +135,44 @@ final class FeedParserTest extends TestCase
         $this->assertSame('html', $item['content']);
     }
 
+    public function testHtmlEntitiesArePreserved(): void
+    {
+        $xml = <<<XML
+        <?xml version="1.0" encoding="UTF-8"?>
+        <rss version="2.0">
+            <channel>
+                <title>News &raquo; Today&rsquo;s</title>
+
+                <item>
+                    <title>It&rsquo;s 10&nbsp;km &raquo; away</title>
+                    <description>It&rsquo;s 10&nbsp;km &raquo; away</description>
+                </item>
+                <item>
+                    <title><![CDATA[It&rsquo;s 10&nbsp;km &raquo; away]]></title>
+                    <description><![CDATA[<p>It&rsquo;s 10&nbsp;km &raquo; away &amp; caf&eacute;</p>]]></description>
+                </item>
+                <item>
+                    <description>&lt;p&gt;It&amp;rsquo;s 10&amp;nbsp;km &amp;raquo; away&lt;/p&gt;</description>
+                </item>
+            </channel>
+        </rss>
+        XML;
+
+        $feed = $this->sut->parseFeed($xml);
+
+        $this->assertSame("News \u{00BB} Today\u{2019}s", $feed['title']);
+
+        $text = "It\u{2019}s 10\u{00A0}km \u{00BB} away";
+        $this->assertSame($text, $feed['items'][0]['title']);
+        $this->assertSame($text, $feed['items'][0]['content']);
+
+        $this->assertSame($text, $feed['items'][1]['title']);
+        $this->assertSame('<p>It&#8217;s 10&#160;km &#187; away &amp; caf&eacute;</p>', $feed['items'][1]['content']);
+
+        // Escaped html was never affected
+        $this->assertSame('<p>It&rsquo;s 10&nbsp;km &raquo; away</p>', $feed['items'][2]['content']);
+    }
+
     public function testAppleItunesModule(): void
     {
         $xml = <<<XML
