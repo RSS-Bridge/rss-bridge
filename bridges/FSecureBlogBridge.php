@@ -60,7 +60,7 @@ class FSecureBlogBridge extends BridgeAbstract
         $articles = Json::decode($responseData);
 
         // Filter to articles and within the oldest date
-        $articles = array_filter($articles, function ($item) use ($topicsArr) {
+        $articles = array_filter($articles, function (array $item) use ($topicsArr): bool {
             $filter = $item['typeOfNews'] === 'article'
                 && strtotime($item['firstPublishedAt']) >= $this->oldest;
 
@@ -72,7 +72,7 @@ class FSecureBlogBridge extends BridgeAbstract
                         break;
                     }
                 }
-                $filter = $filter && $foundTopic;
+                $filter = $foundTopic;
             }
 
             return $filter;
@@ -86,7 +86,7 @@ class FSecureBlogBridge extends BridgeAbstract
         }
     }
 
-    private function collectArticle($url): void
+    private function collectArticle(string $url): void
     {
         $rssItem = [
             'uri' => $url,
