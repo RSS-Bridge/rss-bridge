@@ -52,7 +52,7 @@ class ScribbleHubBridge extends FeedExpander
         }
     }
 
-    protected $author = '';
+    protected string $author = '';
 
     protected function parseItem(array $item): array
     {

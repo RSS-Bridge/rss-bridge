@@ -206,7 +206,7 @@ class JustETFBridge extends BridgeAbstract
         }
     }
 
-    private function extractNewsUri(simple_html_dom_node $article)
+    private function extractNewsUri(simple_html_dom_node $article): string
     {
         $element = $article->find('a', 0)
             or throwServerException('Anchor not found!');

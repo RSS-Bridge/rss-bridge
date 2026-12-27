@@ -17,9 +17,9 @@ class SubstackProfileBridge extends BridgeAbstract
         ],
     ]];
 
-    private $name;
+    private ?string $name = null;
 
-    private $icon;
+    private ?string $icon = null;
 
     public function collectData(): void
     {

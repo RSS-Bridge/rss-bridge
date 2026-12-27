@@ -83,7 +83,7 @@ class NovayaGazetaEuropeBridge extends BridgeAbstract
         }
     }
 
-    private function convertBody($data): string
+    private function convertBody(object $data): string
     {
         $body = '';
         if ($data->previewUrl !== null && ! $data->isPreviewHidden) {
@@ -104,7 +104,7 @@ class NovayaGazetaEuropeBridge extends BridgeAbstract
         return $body;
     }
 
-    private static function convertElement($datum)
+    private static function convertElement(object $datum): ?string
     {
         switch ($datum->type) {
             case 'text':

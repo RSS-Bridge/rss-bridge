@@ -51,7 +51,7 @@ class BlueskyBridge extends BridgeAbstract
         ],
     ];
 
-    private $profile;
+    private ?array $profile = null;
 
     public function getName(): string
     {
@@ -94,7 +94,7 @@ class BlueskyBridge extends BridgeAbstract
     /**
      * @param array<string, mixed> $external
      */
-    private function parseExternal(array $external, $did): string
+    private function parseExternal(array $external, string $did): string
     {
         $description = '';
         $externalUri = $external['uri'];
@@ -505,7 +505,7 @@ class BlueskyBridge extends BridgeAbstract
     /**
      * @param array<string, mixed> $video
      */
-    private function getPostVideoDescription(array $video, $authorDID): string
+    private function getPostVideoDescription(array $video, string $authorDID): string
     {
         // https://video.bsky.app/watch/$did/$cid/thumbnail.jpg
         $videoCID = $video['ref']['$link'];
@@ -558,7 +558,7 @@ class BlueskyBridge extends BridgeAbstract
     /**
      * @param array<string, mixed> $author
      */
-    private function fallbackAuthor(array $author, string $reason)
+    private function fallbackAuthor(array $author, string $reason): string
     {
         if ($author['handle'] === 'handle.invalid') {
             switch ($reason) {
@@ -628,7 +628,7 @@ class BlueskyBridge extends BridgeAbstract
         return $title;
     }
 
-    private function resolveHandle(?string $handle)
+    private function resolveHandle(?string $handle): string
     {
         $uri = 'https://public.api.bsky.app/xrpc/com.atproto.identity.resolveHandle?handle=' . urlencode($handle);
         $response = $this->cache->get($uri) ?? json_decode(getContents($uri), true);
@@ -638,7 +638,7 @@ class BlueskyBridge extends BridgeAbstract
         return $response['did'];
     }
 
-    private function getProfile($did)
+    private function getProfile(string $did): ?array
     {
         $uri = 'https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=' . urlencode($did);
         $response = $this->cache->get($uri) ?? json_decode(getContents($uri), true);
@@ -651,7 +651,7 @@ class BlueskyBridge extends BridgeAbstract
     /**
      * @return array<string, mixed>
      */
-    private function getAuthorFeed($did, string $filter): mixed
+    private function getAuthorFeed(string $did, string $filter): mixed
     {
         $uri = 'https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=' . urlencode($did) . '&filter=' . urlencode($filter) . '&limit=30';
 

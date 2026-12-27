@@ -76,7 +76,7 @@ class YoutubeBridge extends BridgeAbstract
 
     private string $feeduri = '';
 
-    private $feedIconUrl = '';
+    private string $feedIconUrl = '';
 
     // This took from repo BetterVideoRss of VerifiedJoseph.
     const URI_REGEX = '/(https?:\/\/(?:www\.)?(?:[a-zA-Z0-9-.]{2,256}\.[a-z]{2,20})(\:[0-9]{2    ,4})?(?:\/[a-zA-Z0-9@:%_\+.,~#"\'!?&\/\/=\-*]+|\/)?)/ims'; // phpcs:ignore
@@ -242,7 +242,7 @@ class YoutubeBridge extends BridgeAbstract
         }
     }
 
-    private function fetchVideoDetails($videoId, ?string &$author, &$description, ?int &$timestamp): void
+    private function fetchVideoDetails(string $videoId, ?string &$author, ?string &$description, ?int &$timestamp): void
     {
         $url = self::URI . "/watch?v={$videoId}";
         $html = $this->fetch($url, true);
@@ -486,7 +486,7 @@ class YoutubeBridge extends BridgeAbstract
         }
     }
 
-    private function extractJsonFromHtml(\simple_html_dom $html)
+    private function extractJsonFromHtml(\simple_html_dom $html): ?object
     {
         // The JSON payload now has the potential to exceed 1 million characters.
         // This hits the default PCRE backtracking limit. Bypassing this by temporarily upping the limit.
@@ -589,7 +589,7 @@ class YoutubeBridge extends BridgeAbstract
         }
     }
 
-    private function wrapLockupViewModel($lockup): ?\stdClass
+    private function wrapLockupViewModel(object $lockup): ?\stdClass
     {
         $videoId = $lockup->contentId ?? null;
         $title = $lockup->metadata->lockupMetadataViewModel->title->content ?? null;
@@ -634,7 +634,7 @@ class YoutubeBridge extends BridgeAbstract
         return $wrapper;
     }
 
-    private function addItem($videoId, $title, $author, $description, int|false|null $timestamp, string $thumbnail = ''): void
+    private function addItem(string $videoId, ?string $title, ?string $author, ?string $description, int|false|null $timestamp, string $thumbnail = ''): void
     {
         $description = nl2br($description);
 

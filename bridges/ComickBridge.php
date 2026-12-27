@@ -109,7 +109,7 @@ class ComickBridge extends BridgeAbstract
         ],
     ]];
 
-    private $title;
+    private ?string $title = null;
 
     /**
      * @return array<string, mixed>

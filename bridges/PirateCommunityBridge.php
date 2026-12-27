@@ -23,7 +23,7 @@ class PirateCommunityBridge extends BridgeAbstract
 
     private ?string $feedName = '';
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         $parsed_url = parse_url($url);
 

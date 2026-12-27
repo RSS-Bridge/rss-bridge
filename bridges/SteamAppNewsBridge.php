@@ -81,7 +81,7 @@ class SteamAppNewsBridge extends BridgeAbstract
         return $item;
     }
 
-    private function replaceBBcodes($text): ?string
+    private function replaceBBcodes(string $text): ?string
     {
         // $text = strip_tags($text);
         $text = nl2br($text);

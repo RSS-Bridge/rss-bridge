@@ -221,7 +221,7 @@ class PikabuBridge extends BridgeAbstract
         return parent::getName() . ' - ' . $name;
     }
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         if (! in_array(parse_url($url, PHP_URL_HOST), ['pikabu.ru', 'www.pikabu.ru', 'm.pikabu.ru'], true)) {
             return null;

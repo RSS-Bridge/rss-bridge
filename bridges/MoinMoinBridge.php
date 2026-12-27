@@ -208,7 +208,7 @@ class MoinMoinBridge extends BridgeAbstract
     /**
      * Returns the anchor for a given section
      */
-    private function findSectionAnchor(string $section)
+    private function findSectionAnchor(string $section): string
     {
         $html = str_get_html($section);
 

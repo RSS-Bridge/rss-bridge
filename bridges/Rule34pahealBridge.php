@@ -12,7 +12,7 @@ class Rule34pahealBridge extends Shimmie2Bridge
 
     const PATHTODATA = '.shm-thumb';
 
-    protected function getItemFromElement($element): array
+    protected function getItemFromElement(simple_html_dom_node $element): array
     {
         $item = [];
         $item['uri'] = rtrim($this->getURI(), '/') . $element->find('.shm-thumb-link', 0)->href;

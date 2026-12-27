@@ -155,7 +155,7 @@ final class Configuration
         }
     }
 
-    public static function getConfig(string $section, string $key, $default = null): mixed
+    public static function getConfig(string $section, string $key, mixed $default = null): mixed
     {
         if (self::$config === []) {
             throw new \Exception('Config has not been loaded');
@@ -166,7 +166,7 @@ final class Configuration
     /**
      * @internal Please avoid usage
      */
-    public static function setConfig(string $section, string $key, $value): void
+    public static function setConfig(string $section, string $key, mixed $value): void
     {
         self::$config[strtolower($section)][strtolower($key)] = $value;
     }

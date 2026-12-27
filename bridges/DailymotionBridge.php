@@ -40,7 +40,7 @@ class DailymotionBridge extends BridgeAbstract
         ],
     ];
 
-    private $feedName = '';
+    private ?string $feedName = '';
 
     private string $apiUrl = 'https://api.dailymotion.com';
 
@@ -131,7 +131,7 @@ class DailymotionBridge extends BridgeAbstract
         return $uri;
     }
 
-    private function getPlaylistTitle()
+    private function getPlaylistTitle(): ?string
     {
         $apiJson = getContents($this->apiUrl . '/playlist/' . $this->getInput('p'));
         $apiData = json_decode($apiJson, true);

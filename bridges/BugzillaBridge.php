@@ -160,7 +160,7 @@ class BugzillaBridge extends BridgeAbstract
         }
     }
 
-    protected function getUser($user)
+    protected function getUser(string $user): string
     {
         // Check if the user endpoint is available
         if ($this->loadCacheValue($this->instance . 'userEndpointClosed')) {

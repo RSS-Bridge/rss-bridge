@@ -176,7 +176,7 @@ class IPBBridge extends FeedExpander
         $this->items = array_slice($this->items, 0, $limit);
     }
 
-    private function collectTopicArticle(simple_html_dom $html, bool $firstrun = true)
+    private function collectTopicArticle(simple_html_dom $html, bool $firstrun = true): ?string
     {
         $title = $html->find('h1.ipsType_pageTitle', 0)->plaintext;
 
@@ -219,7 +219,7 @@ class IPBBridge extends FeedExpander
         return null;
     }
 
-    private function collectTopicDiv(simple_html_dom $html, bool $firstrun = true)
+    private function collectTopicDiv(simple_html_dom $html, bool $firstrun = true): ?string
     {
         $title = $html->find('h1.ipsType_pagetitle', 0)->plaintext;
 

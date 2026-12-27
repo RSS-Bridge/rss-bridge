@@ -33,7 +33,7 @@ class ShanaprojectBridge extends BridgeAbstract
         ],
     ];
 
-    private $uri;
+    private ?string $uri = null;
 
     public function getURI(): string
     {
@@ -111,7 +111,7 @@ class ShanaprojectBridge extends BridgeAbstract
     }
 
     // Extracts the anime URI
-    private function extractAnimeUri(simple_html_dom_node $anime)
+    private function extractAnimeUri(simple_html_dom_node $anime): string
     {
         $uri = $anime->find('a', 0)
             or throwServerException('Could not find anime URI!');

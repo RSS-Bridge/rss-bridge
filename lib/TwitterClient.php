@@ -314,7 +314,7 @@ class TwitterClient
         return $userInfo;
     }
 
-    private function fetchTimeline($userId): mixed
+    private function fetchTimeline(string $userId): mixed
     {
         $variables = [
             'autoplay_enabled' => true,

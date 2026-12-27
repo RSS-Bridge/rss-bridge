@@ -19,7 +19,7 @@ class CubariBridge extends BridgeAbstract
         ],
     ]];
 
-    private $mangaTitle = '';
+    private string $mangaTitle = '';
 
     public function getName(): string
     {
@@ -87,7 +87,7 @@ class CubariBridge extends BridgeAbstract
     /**
      * @param array<string, mixed> $chapter
      */
-    protected function getItemFromChapter($chapnum, array $chapter): array
+    protected function getItemFromChapter(int|string $chapnum, array $chapter): array
     {
         $item = [];
 

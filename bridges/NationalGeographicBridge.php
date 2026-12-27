@@ -102,7 +102,7 @@ class NationalGeographicBridge extends BridgeAbstract
         }
     }
 
-    private function getTopicName($topic): int|string|false
+    private function getTopicName(?string $topic): int|string|false
     {
         return array_search($topic, static::PARAMETERS[self::CONTEXT_BY_TOPIC][self::PARAMETER_TOPIC]['values'], true);
     }
@@ -191,7 +191,10 @@ class NationalGeographicBridge extends BridgeAbstract
         $this->items[] = $item;
     }
 
-    private function filterArticleData($data)
+    /**
+     * @param mixed[][] $data
+     */
+    private function filterArticleData(array $data)
     {
         $article_module = array_filter(
             $data,
@@ -223,7 +226,7 @@ class NationalGeographicBridge extends BridgeAbstract
     /**
      * @param array<string, mixed> $image_module
      */
-    private function handleImages(array $image_module, $image_type): string
+    private function handleImages(array $image_module, string $image_type): string
     {
         $image_alt = '';
         $image_credit = '';
@@ -276,7 +279,7 @@ EOD;
     /**
      * @return array<string, mixed>
      */
-    private function getFullArticle($uri): array
+    private function getFullArticle(string $uri): array
     {
         $html = getContents($uri);
 

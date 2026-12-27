@@ -19,7 +19,7 @@ class Rue89Bridge extends BridgeAbstract
         }
     }
 
-    private function getArticle($articleInfo): array
+    private function getArticle(object $articleInfo): array
     {
         $articleJson = getContents($articleInfo->json_url);
         $article = json_decode($articleJson);

@@ -36,7 +36,7 @@ class RutubeBridge extends BridgeAbstract
         ],
     ];
 
-    protected $title;
+    protected ?string $title = null;
 
     public function getURI(): string
     {
@@ -80,7 +80,7 @@ class RutubeBridge extends BridgeAbstract
         return json_decode($jsonString, false);
     }
 
-    private function getVideosFromReduxState()
+    private function getVideosFromReduxState(): ?array
     {
         $link = $this->getURI();
 
@@ -112,7 +112,7 @@ class RutubeBridge extends BridgeAbstract
         return $videos;
     }
 
-    private function getVideosFromSearchAPI()
+    private function getVideosFromSearchAPI(): ?array
     {
         $contents = getContents(self::URI . '/api/search/video/?suggest=1&client=wdp&query=' . $this->getInput('s'));
         $json = json_decode($contents);

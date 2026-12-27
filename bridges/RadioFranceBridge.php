@@ -135,7 +135,7 @@ class RadioFranceBridge extends BridgeAbstract
         }, '');
     }
 
-    private function convertJsonElementToHTML($jsonElement)
+    private function convertJsonElementToHTML(object $jsonElement): string
     {
         $childText = isset($jsonElement->children) ? $this->convertJsonChildrenToHTML($jsonElement->children) : '';
         $valueText = $jsonElement->value ?? '';

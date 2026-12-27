@@ -35,7 +35,7 @@ class DerpibooruBridge extends BridgeAbstract
         ],
     ];
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         $params = [];
 

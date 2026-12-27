@@ -43,7 +43,7 @@ class FDroidRepoBridge extends BridgeAbstract
     ];
 
     // Stores repo information
-    private $repo;
+    private ?array $repo = null;
 
     public function collectData(): void
     {
@@ -126,7 +126,7 @@ EOD;
         }
     }
 
-    private function getPackage($package): void
+    private function getPackage(?string $package): void
     {
         if (! isset($this->repo['packages'][$package])) {
             throw new \Exception('Invalid Package Name');
@@ -182,7 +182,7 @@ EOD;
         };
     }
 
-    private function createAnchor($url): ?string
+    private function createAnchor(?string $url): ?string
     {
         if (empty($url)) {
             return null;

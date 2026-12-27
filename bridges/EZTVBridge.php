@@ -86,7 +86,7 @@ class EZTVBridge extends BridgeAbstract
         usort($this->items, fn (array $torrent1, array $torrent2): int => $torrent2['timestamp'] <=> $torrent1['timestamp']);
     }
 
-    protected function getEztvUri()
+    protected function getEztvUri(): string
     {
         $html = getSimpleHTMLDom('https://eztvstatus.org/');
 
@@ -105,7 +105,7 @@ class EZTVBridge extends BridgeAbstract
         throw new Exception('No valid EZTV URI available');
     }
 
-    protected function getItemFromTorrent($torrent): array
+    protected function getItemFromTorrent(object $torrent): array
     {
         $episode_url = $torrent->episode_url ?? null;
         $torrent_url = $torrent->torrent_url ?? null;

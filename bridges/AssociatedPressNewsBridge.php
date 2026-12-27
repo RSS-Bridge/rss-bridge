@@ -71,7 +71,7 @@ class AssociatedPressNewsBridge extends BridgeAbstract
 
     const PERSISTED_QUERY_HASH = '3bc305abbf62e9e632403a74cc86dc1cba51156d2313f09b3779efec51fc3acb';
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         $path = parse_url($url, PHP_URL_PATH) ?: '/';
 

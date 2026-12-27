@@ -32,7 +32,7 @@ class GameBananaBridge extends BridgeAbstract
         return 'https://images.gamebanana.com/static/img/favicon/favicon.ico';
     }
 
-    private $title;
+    private ?string $title = null;
 
     public function collectData(): void
     {

@@ -634,7 +634,7 @@ EXTERNAL;
      * @param object $tweetObject current Tweet JSON
      * @return object found User
      */
-    private function getTweetUser($tweetObject, $retweetedUsers, $includesUsers)
+    private function getTweetUser($tweetObject, ?array $retweetedUsers, ?array $includesUsers)
     {
         $matchedUser = new stdClass();
         if (isset($retweetedUsers)) {
@@ -662,7 +662,7 @@ EXTERNAL;
      * @param object $tweetObject current Tweet JSON
      * @return string modified tweet text
      */
-    private function createTweetMediaHTML(object $tweetObject, $includesMedia, $retweetedMedia): string
+    private function createTweetMediaHTML(object $tweetObject, ?array $includesMedia, ?array $retweetedMedia): string
     {
         $media_html = '';
         // Match media_keys in tweet to media list from, put matches into new array

@@ -80,7 +80,7 @@ class FeedItem
         return $this->uri;
     }
 
-    public function setURI($uri): void
+    public function setURI(mixed $uri): void
     {
         $this->uri = null;
 
@@ -107,7 +107,7 @@ class FeedItem
         return $this->title;
     }
 
-    public function setTitle($title): void
+    public function setTitle(mixed $title): void
     {
         $this->title = null;
         if (is_string($title)) {
@@ -120,7 +120,7 @@ class FeedItem
         return $this->timestamp;
     }
 
-    public function setTimestamp($datetime): void
+    public function setTimestamp(mixed $datetime): void
     {
         $this->timestamp = null;
         if (is_numeric($datetime)) {
@@ -138,7 +138,7 @@ class FeedItem
         return $this->author;
     }
 
-    public function setAuthor($author): void
+    public function setAuthor(mixed $author): void
     {
         $this->author = null;
         if (is_string($author)) {
@@ -175,7 +175,7 @@ class FeedItem
         return $this->enclosures;
     }
 
-    public function setEnclosures($enclosures): void
+    public function setEnclosures(mixed $enclosures): void
     {
         $this->enclosures = [];
 
@@ -200,7 +200,7 @@ class FeedItem
         return $this->categories;
     }
 
-    public function setCategories($categories): void
+    public function setCategories(mixed $categories): void
     {
         $this->categories = [];
 
@@ -219,7 +219,7 @@ class FeedItem
         return $this->uid;
     }
 
-    public function setUid($uid): void
+    public function setUid(mixed $uid): void
     {
         $this->uid = null;
         if (is_int($uid)) {
@@ -236,7 +236,7 @@ class FeedItem
         }
     }
 
-    public function addMisc(string $name, $value): void
+    public function addMisc(string $name, mixed $value): void
     {
         $this->misc[$name] = $value;
     }

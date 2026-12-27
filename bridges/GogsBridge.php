@@ -60,7 +60,7 @@ class GogsBridge extends BridgeAbstract
         'Releases' => [],
     ];
 
-    private $title = '';
+    private string $title = '';
 
     /**
      * Note: detectParamters doesn't make sense for this bridge because there is

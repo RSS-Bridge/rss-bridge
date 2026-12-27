@@ -336,12 +336,12 @@ abstract class BridgeAbstract
         return null;
     }
 
-    protected function loadCacheValue(string $key, $default = null): mixed
+    protected function loadCacheValue(string $key, mixed $default = null): mixed
     {
         return $this->cache->get($this->getShortName() . '_' . $key, $default);
     }
 
-    protected function saveCacheValue(string $key, $value, int $ttl = 86400): void
+    protected function saveCacheValue(string $key, mixed $value, int $ttl = 86400): void
     {
         $this->cache->set($this->getShortName() . '_' . $key, $value, $ttl);
     }

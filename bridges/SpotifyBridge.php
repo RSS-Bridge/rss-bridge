@@ -96,11 +96,11 @@ class SpotifyBridge extends BridgeAbstract
         ],
     ];
 
-    private $uri = '';
+    private string $uri = '';
 
     private string $name = '';
 
-    private $token = '';
+    private string $token = '';
 
     public function collectData(): void
     {

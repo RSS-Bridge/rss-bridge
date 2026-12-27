@@ -105,7 +105,7 @@ class UnogsBridge extends BridgeAbstract
         return json_decode($raw, true);
     }
 
-    private function getImage($nfid)
+    private function getImage(int|string $nfid): ?string
     {
         $url = self::URI . '/api/title/bgimages?netflixid=' . $nfid;
         $json = $this->getJSON($url);

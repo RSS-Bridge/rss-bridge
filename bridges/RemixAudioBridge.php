@@ -27,7 +27,7 @@ class RemixAudioBridge extends BridgeAbstract
 
     private ?string $feedTitle = null;
 
-    private $feedIcon;
+    private ?string $feedIcon = null;
 
     public function collectData(): void
     {

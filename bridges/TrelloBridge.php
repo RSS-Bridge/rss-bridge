@@ -330,9 +330,9 @@ class TrelloBridge extends BridgeAbstract
         'updateCustomFieldItem',
     ];
 
-    private $feedName = '';
+    private string $feedName = '';
 
-    private $feedURI = '';
+    private string $feedURI = '';
 
     /**
      * @param array<string, string> $params
@@ -343,7 +343,7 @@ class TrelloBridge extends BridgeAbstract
         return json_decode(getContents($url));
     }
 
-    private function renderAction($action, bool $textOnly = false): string
+    private function renderAction(object $action, bool $textOnly = false): string
     {
         if (! array_key_exists($action->display->translationKey, self::ACTION_TEXTS)) {
             return '';
@@ -437,7 +437,7 @@ class TrelloBridge extends BridgeAbstract
         }
     }
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         $regex = '/^(https?:\/\/)?trello\.com\/([bc])\/([^\/?\n]+)/';
         if (preg_match($regex, $url, $matches) > 0) {

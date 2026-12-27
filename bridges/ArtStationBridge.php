@@ -53,7 +53,7 @@ class ArtStationBridge extends BridgeAbstract
         return json_decode($jsonSearchStr);
     }
 
-    private function fetchProject($hashID): mixed
+    private function fetchProject(string $hashID): mixed
     {
         $jsonProjectURL = self::URI . '/projects/' . $hashID . '.json';
         $jsonProjectStr = getContents($jsonProjectURL);

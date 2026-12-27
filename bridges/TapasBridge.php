@@ -33,7 +33,7 @@ class TapasBridge extends FeedExpander
         ],
     ];
 
-    protected $id;
+    protected ?string $id = null;
 
     public function collectData(): void
     {

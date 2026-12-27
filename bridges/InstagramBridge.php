@@ -244,7 +244,7 @@ class InstagramBridge extends BridgeAbstract
     /**
      * @return array<int, list|string>
      */
-    protected function getInstagramSidecarData(string $uri, string $postTitle, $mediaInfo, string $textContent): array
+    protected function getInstagramSidecarData(string $uri, string $postTitle, object $mediaInfo, string $textContent): array
     {
         $enclosures = [];
         $content = '';
@@ -276,7 +276,7 @@ class InstagramBridge extends BridgeAbstract
     /**
      * @return array<int, mixed[]|string>
      */
-    protected function getInstagramVideoData(string $uri, $mediaURI, $mediaInfo, string $textContent): array
+    protected function getInstagramVideoData(string $uri, $mediaURI, object $mediaInfo, string $textContent): array
     {
         $videoUrl = $mediaInfo->video_url ?? '';
 
@@ -289,7 +289,7 @@ class InstagramBridge extends BridgeAbstract
         return [$content, [$videoUrl]];
     }
 
-    protected function getTextContent($media): string
+    protected function getTextContent(object $media): string
     {
         // Process the first element, that isn't in the node graph
         if (count($media->edge_media_to_caption->edges) > 0) {
@@ -393,7 +393,7 @@ class InstagramBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         $params = [];
 

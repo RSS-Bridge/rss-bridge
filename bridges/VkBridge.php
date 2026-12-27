@@ -50,7 +50,7 @@ class VkBridge extends BridgeAbstract
         ],
     ];
 
-    protected $pageName;
+    protected ?string $pageName = null;
 
     protected int $tz = 0;
 
@@ -74,7 +74,7 @@ class VkBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         if (preg_match($this->urlRegex, $url, $matches)) {
             return [
@@ -491,7 +491,7 @@ class VkBridge extends BridgeAbstract
         return $result[0];
     }
 
-    private function getTime(simple_html_dom_node $post)
+    private function getTime(simple_html_dom_node $post): int|string|false
     {
         $accurateDateElement = $post->find('span.rel_date', 0);
         if ($accurateDateElement) {
@@ -524,7 +524,7 @@ class VkBridge extends BridgeAbstract
             $date['hour'] . ':' . $date['minute']) - $this->tz;
     }
 
-    private function getContents()
+    private function getContents(): string
     {
         $httpHeaders = [
             'Accept-language: en',
@@ -557,7 +557,6 @@ class VkBridge extends BridgeAbstract
         }
 
         throwServerException('Too many redirects, while retreving content from VK');
-        return null;
     }
 
     protected function appendVideo(string $video_title, string $video_link, simple_html_dom $previewImg, string &$content_suffix): void

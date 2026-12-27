@@ -30,7 +30,7 @@ class IKWYDBridge extends BridgeAbstract
 
     private ?string $uri = null;
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         $params = [];
 

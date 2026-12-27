@@ -39,9 +39,9 @@ class SoundCloudBridge extends BridgeAbstract
 
     private string $widgetUrl = 'https://widget.sndcdn.com/';
 
-    private $feedTitle;
+    private ?string $feedTitle = null;
 
-    private $feedIcon;
+    private ?string $feedIcon = null;
 
     private string $clientIdRegex = '/client_id.*?"(.+?)"/';
 
@@ -175,7 +175,7 @@ HTML;
         return $this->getApi('resolve', $parameters);
     }
 
-    private function getUserItems($userId, ?string $type): mixed
+    private function getUserItems(int|string $userId, ?string $type): mixed
     {
         $parameters = [
             'limit' => 10,
@@ -216,7 +216,7 @@ HTML;
         }
     }
 
-    private function getTrackList($tracks): string
+    private function getTrackList(array $tracks): string
     {
         $trackids = '';
 

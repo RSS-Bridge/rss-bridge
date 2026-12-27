@@ -355,7 +355,7 @@ class ItakuBridge extends BridgeAbstract
     /**
      * @param array<string, mixed> $opt
      */
-    private function getImagesSearch(array $opt)
+    private function getImagesSearch(array $opt): mixed
     {
         $url = self::URI . "/api/galleries/images/?by_following=false&date_range={$opt['range']}&ordering={$opt['order']}&is_video={$opt['video_only']}";
         $url .= "&text={$opt['text']}&visibility=PUBLIC&visibility=PROFILE_ONLY&page=1&page_size=30&format=json";
@@ -391,7 +391,7 @@ class ItakuBridge extends BridgeAbstract
     /**
      * @param array<string, mixed> $opt
      */
-    private function getPostsSearch(array $opt)
+    private function getPostsSearch(array $opt): mixed
     {
         $url = self::URI . "/api/posts/?by_following=false&date_range={$opt['range']}&ordering={$opt['order']}";
         $url .= '&visibility=PUBLIC&visibility=PROFILE_ONLY&page=1&page_size=30&format=json';
@@ -427,7 +427,7 @@ class ItakuBridge extends BridgeAbstract
     /**
      * @param array<string, mixed> $opt
      */
-    private function getFeedData(array $opt, $ownerID = null)
+    private function getFeedData(array $opt, int|string|null $ownerID = null): mixed
     {
         $url = self::URI . "/api/feed/?date_range={$opt['range']}&ordering={$opt['order']}&page=1&page_size=30&format=json";
 
@@ -453,7 +453,7 @@ class ItakuBridge extends BridgeAbstract
         return $this->getData($url, false, true);
     }
 
-    private function getOwnerID(?string $username)
+    private function getOwnerID(?string $username): int|string
     {
         $url = self::URI . "/api/user_profiles/{$username}/?format=json";
         $data = $this->getData($url, true, true);
@@ -464,7 +464,7 @@ class ItakuBridge extends BridgeAbstract
     /**
      * @return array<string, mixed>
      */
-    private function getPost($id, ?array $metadata = null): array
+    private function getPost(int|string $id, ?array $metadata = null): array
     {
         if (isset($metadata) && count($metadata['gallery_images']) < $metadata['num_images']) {
             $metadata = null; // force re-fetch of metadata
@@ -539,7 +539,7 @@ class ItakuBridge extends BridgeAbstract
     /**
      * @return array<string, mixed>
      */
-    private function getCommission($id, ?array $metadata = null): array
+    private function getCommission(int|string $id, ?array $metadata = null): array
     {
         $url = self::URI . '/api/commissions/' . $id . '/?format=json';
         $uri = self::URI . '/commissions/' . $id;
@@ -614,7 +614,7 @@ class ItakuBridge extends BridgeAbstract
     /**
      * @return array<string, mixed>
      */
-    private function getImage($id /* array $metadata = null */): array // $metadata disabled due to no essential information available in ./api/feed/ or ./api/galleries/images/ results.
+    private function getImage(int|string $id /* array $metadata = null */): array // $metadata disabled due to no essential information available in ./api/feed/ or ./api/galleries/images/ results.
     {
         $uri = self::URI . '/images/' . $id;
         $url = self::URI . '/api/galleries/images/' . $id . '/?format=json';
@@ -683,7 +683,7 @@ class ItakuBridge extends BridgeAbstract
         ];
     }
 
-    private function getData(string $url, bool $cache = false, bool $getJSON = false, array $httpHeaders = [], array $curlOptions = [])
+    private function getData(string $url, bool $cache = false, bool $getJSON = false, array $httpHeaders = [], array $curlOptions = []): mixed
     {
         if ($getJSON) { // get JSON object
             if ($cache) {

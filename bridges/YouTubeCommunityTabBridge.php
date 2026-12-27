@@ -33,7 +33,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
 
     private string $feedUrl = '';
 
-    private $feedName = '';
+    private ?string $feedName = '';
 
     private string $itemTitle = '';
 
@@ -157,7 +157,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
     /**
      * Extract JSON from page
      */
-    private function extractJson(?string $html)
+    private function extractJson(?string $html): ?object
     {
         if (! preg_match($this->jsonRegex, $html, $parts)) {
             throwServerException('Failed to extract data from page');
@@ -175,7 +175,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
     /**
      * Check if channel has a posts tab
      */
-    private function hasPostsTab($json): bool
+    private function hasPostsTab(object $json): bool
     {
         foreach ($json->contents->twoColumnBrowseResultsRenderer->tabs as $tab) {
             if (
@@ -192,7 +192,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
     /**
      * Get posts from posts tab
      */
-    private function getPosts($json)
+    private function getPosts(object $json): ?array
     {
         foreach ($json->contents->twoColumnBrowseResultsRenderer->tabs as $tab) {
             if (
@@ -208,7 +208,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
     /**
      * Get text content for a post
      */
-    private function getText($runs): string
+    private function getText(array $runs): string
     {
         $text = '';
 
@@ -230,7 +230,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
     /**
      * Get attachments for posts
      */
-    private function getAttachments($details): string
+    private function getAttachments(object $details): string
     {
         $content = '';
 
@@ -311,7 +311,7 @@ EOD;
         return $text;
     }
 
-    private function formatUrls($content, $url)
+    private function formatUrls(string $content, ?string $url): string
     {
         if (str_starts_with(strval($url), '/')) {
             // fix relative URL

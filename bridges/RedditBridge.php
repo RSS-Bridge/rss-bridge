@@ -354,17 +354,17 @@ class RedditBridge extends BridgeAbstract
         return self::NAME;
     }
 
-    private function urlEncodePathParts($link): string
+    private function urlEncodePathParts(string $link): string
     {
         return self::URI . implode('/', array_map(urlencode(...), explode('/', $link)));
     }
 
-    private function createFigureLink($href, $src, $caption): string
+    private function createFigureLink(string $href, string $src, string $caption): string
     {
         return sprintf('<a href="%s"><figure><figcaption>%s</figcaption><img src="%s"/></figure></a>', $href, $caption, $src);
     }
 
-    private function createLink($href, $text): string
+    private function createLink(string $href, string $text): string
     {
         return sprintf('<a href="%s">%s</a>', $href, $text);
     }
@@ -379,7 +379,7 @@ class RedditBridge extends BridgeAbstract
         HTML;
     }
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         try {
             $urlObject = Url::fromString($url);

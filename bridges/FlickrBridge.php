@@ -254,7 +254,7 @@ class FlickrBridge extends BridgeAbstract
     /**
      * @param array<string, mixed> $model
      */
-    private function extractContentImage(array $model)
+    private function extractContentImage(array $model): ?string
     {
         $areas = [];
         $limit = 320 * 240;
@@ -276,7 +276,7 @@ class FlickrBridge extends BridgeAbstract
         return $this->fixURL($url);
     }
 
-    private function fixURL($url)
+    private function fixURL(?string $url): ?string
     {
         // For some reason the image URLs don't include the protocol (https)
         if (str_starts_with($url, '//')) {

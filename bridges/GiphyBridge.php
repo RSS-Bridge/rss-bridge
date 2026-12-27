@@ -43,7 +43,7 @@ class GiphyBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    protected function getGiphyItems($entries): void
+    protected function getGiphyItems(array $entries): void
     {
         foreach ($entries as $entry) {
             $createdAt = new \DateTime($entry->import_datetime);

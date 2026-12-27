@@ -39,7 +39,7 @@ class FarsideNitterBridge extends FeedExpander
         ],
     ];
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         if (preg_match('/^(https?:\/\/)?(www\.)?(nitter\.net|twitter\.com)\/([^\/?\n]+)/', $url, $matches) > 0) {
             return [

@@ -337,7 +337,7 @@ class NineGagBridge extends BridgeAbstract
         );
     }
 
-    protected static function getRichText($text = ''): string
+    protected static function getRichText(string $text = ''): string
     {
         $text = trim($text);
 

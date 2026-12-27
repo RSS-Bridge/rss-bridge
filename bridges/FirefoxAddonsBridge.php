@@ -111,7 +111,7 @@ EOD;
         return $html->innertext;
     }
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         $params = [];
 

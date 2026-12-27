@@ -25,7 +25,7 @@ class SongkickBridge extends BridgeAbstract
 
     const CALENDAR_URI = self::ARTIST_URI . 'calendar';
 
-    private $name = '';
+    private string $name = '';
 
     public function getURI(): string
     {

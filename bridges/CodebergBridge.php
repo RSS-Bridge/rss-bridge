@@ -399,7 +399,7 @@ EOD;
     /**
      * Ellipsis title to first 100 characters
      */
-    private function ellipsisTitle($text): ?string
+    private function ellipsisTitle(?string $text): ?string
     {
         $length = 100;
 
@@ -425,7 +425,7 @@ EOD;
         return $html;
     }
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         $params = [];
 

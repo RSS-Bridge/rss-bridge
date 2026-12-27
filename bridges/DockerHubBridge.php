@@ -55,7 +55,7 @@ class DockerHubBridge extends BridgeAbstract
 
     private string $officialImageUrlRegex = '/hub\.docker\.com\/_\/([\w-]+)\/?/';
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         $params = [];
 
@@ -168,7 +168,7 @@ EOD;
         return $url;
     }
 
-    private function getLayerUrl($name, $digest): string
+    private function getLayerUrl(string $name, ?string $digest): string
     {
         if ($this->queriedContext === 'Official Image') {
             return self::URI . '/layers/' . $this->getRepo() . '/library/' .
@@ -178,7 +178,7 @@ EOD;
         return self::URI . '/layers/' . $this->getRepo() . '/' . $name . '/images/' . $digest;
     }
 
-    private function getTagUrl($name): string
+    private function getTagUrl(string $name): string
     {
         $url = '';
 
@@ -193,7 +193,7 @@ EOD;
         return $url . '/tags/?&name=' . $name;
     }
 
-    private function getImagesTable($result): string
+    private function getImagesTable(object $result): string
     {
         $data = '';
 
@@ -226,7 +226,7 @@ EOD;
 EOD;
     }
 
-    private function getShortDigestId($digest): string
+    private function getShortDigestId(?string $digest): string
     {
         $parts = explode(':', $digest);
         return substr($parts[1], 0, 12);
