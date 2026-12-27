@@ -254,7 +254,7 @@ class FlickrBridge extends BridgeAbstract
     /**
      * @param array<string, mixed> $model
      */
-    private function extractContentImage(array $model)
+    private function extractContentImage(array $model): ?string
     {
         $areas = [];
         $limit = 320 * 240;
