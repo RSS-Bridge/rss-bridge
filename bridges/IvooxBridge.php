@@ -26,11 +26,11 @@ class IvooxBridge extends BridgeAbstract
     ];
 
     private function ivBridgeAddItem(
-        $episode_link,
-        $podcast_name,
-        $episode_title,
-        $author_name,
-        $episode_description,
+        ?string $episode_link,
+        ?string $podcast_name,
+        ?string $episode_title,
+        ?string $author_name,
+        ?string $episode_description,
         int|false $publication_date,
         ?string $episode_duration
     ): void {

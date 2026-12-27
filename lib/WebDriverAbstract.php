@@ -57,10 +57,8 @@ abstract class WebDriverAbstract extends BridgeAbstract
      * If the configuration parameter 'headless' is set to true, the
      * argument '--headless' is added. Override this to change or add
      * more options.
-     *
-     * @return ChromeOptions
      */
-    protected function getBrowserOptions()
+    protected function getBrowserOptions(): ChromeOptions
     {
         $chromeOptions = new ChromeOptions();
         if (Configuration::getConfig('webdriver', 'headless')) {

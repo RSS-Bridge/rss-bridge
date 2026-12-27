@@ -136,7 +136,7 @@ class NasestrechaBridge extends BridgeAbstract
      * @param simple_html_dom_node $article The article object.
      * @return string The URI of the news article.
      */
-    private function extractNewsUri(simple_html_dom_node $article)
+    private function extractNewsUri(simple_html_dom_node $article): string
     {
         // Return URI of the article
         $element = $article->find('.thumbnail', 0)

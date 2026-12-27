@@ -26,7 +26,7 @@ class BundesverbandFuerFreieKammernBridge extends XPathAbstract
     // const XPATH_EXPRESSION_ITEM_ENCLOSURES = './';
     // const XPATH_EXPRESSION_ITEM_CATEGORIES = './/';
 
-    protected function formatItemTimestamp($value): int
+    protected function formatItemTimestamp(string $value): int
     {
         $value = trim($value, '()');
         $dti = DateTimeImmutable::createFromFormat('d.m.Y', $value);

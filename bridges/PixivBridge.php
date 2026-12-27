@@ -140,7 +140,7 @@ class PixivBridge extends BridgeAbstract
         return $uri;
     }
 
-    private function getDataFromJSON($json, string $json_key)
+    private function getDataFromJSON(array $json, string $json_key): array
     {
         $key = $json_key;
         if (
@@ -181,7 +181,7 @@ class PixivBridge extends BridgeAbstract
         return $json;
     }
 
-    private function collectWorksArray()
+    private function collectWorksArray(): array
     {
         $content = $this->getData($this->getSearchURI(), true, true);
         if ($this->getInput('mode') == 'all') {

@@ -32,13 +32,13 @@ class EDDHPresseschauBridge extends XPathAbstract
         return 'https://eddh.de/favicon.ico';
     }
 
-    protected function formatItemAuthor($value): string
+    protected function formatItemAuthor(string $value): string
     {
         $parts = explode('(', $value);
         return trim($parts[0]);
     }
 
-    protected function formatItemTimestamp($value): int
+    protected function formatItemTimestamp(string $value): int
     {
         $parts = explode('(', $value);
         $ws = ["\n", "\t", ' ', ')'];

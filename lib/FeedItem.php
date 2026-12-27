@@ -154,7 +154,7 @@ class FeedItem
     /**
      * @param string|array|\simple_html_dom|\simple_html_dom_node $content The item content
      */
-    public function setContent($content): void
+    public function setContent(mixed $content): void
     {
         $this->content = null;
 

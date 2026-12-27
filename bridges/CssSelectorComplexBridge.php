@@ -247,7 +247,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
      * @param string $title_cleanup optional string to remove from webpage title, e.g. " | BlogName"
      * @return string Webpage title
      */
-    protected function getTitle($page, ?string $title_cleanup): string
+    protected function getTitle(string|object $page, ?string $title_cleanup): string
     {
         if (is_string($page)) {
             $page = getSimpleHTMLDOMCached($page, 86400, $this->getHeaders());
@@ -265,7 +265,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
      * @param string|object $content HTML content as HTML object or string
      * @return string|object Cleaned content (same type as input)
      */
-    protected function cleanArticleContent($content, ?string $cleanup_selector, ?bool $remove_styling)
+    protected function cleanArticleContent(string|object $content, ?string $cleanup_selector, ?bool $remove_styling): string|object
     {
         $string_convert = false;
         if (is_string($content)) {
@@ -303,7 +303,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
      * @param int $limit Optional maximum amount of URLs to return
      * @return array of items { <uri> => <html-element> }
      */
-    protected function htmlFindEntryElements($page, ?string $entry_selector, ?string $url_selector, ?string $url_pattern = '', int $limit = 0): array
+    protected function htmlFindEntryElements(string|object $page, ?string $entry_selector, ?string $url_selector, ?string $url_pattern = '', int $limit = 0): array
     {
         if (is_string($page)) {
             $page = getSimpleHTMLDOM($page, $this->getHeaders());

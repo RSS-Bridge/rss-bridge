@@ -502,7 +502,7 @@ class YoutubeBridge extends BridgeAbstract
         return json_decode($matches[1]);
     }
 
-    private function fetchItemsFromFromJsonData($jsonData): void
+    private function fetchItemsFromFromJsonData(?array $jsonData): void
     {
         $minimumDurationSeconds = ($this->getInput('duration_min') ?: -1) * 60;
         $maximumDurationSeconds = ($this->getInput('duration_max') ?: INF) * 60;

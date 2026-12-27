@@ -28,7 +28,7 @@ class LuftsportSHBridge extends XPathAbstract
     const XPATH_EXPRESSION_ITEM_ENCLOSURES = './/img/@src';
     // const XPATH_EXPRESSION_ITEM_CATEGORIES = './/';
 
-    protected function formatItemTimestamp($value): int
+    protected function formatItemTimestamp(string $value): int
     {
         $dti = DateTimeImmutable::createFromFormat(DateTimeInterface::ATOM, $value);
         return $dti->getTimestamp();

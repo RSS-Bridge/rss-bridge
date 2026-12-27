@@ -110,7 +110,7 @@ class SitemapBridge extends CssSelectorBridge
      * @param bool $is_site_map TRUE if the specified URL points directly to the sitemap XML
      * @return simple_html_dom Sitemap DOM (from parsed XML)
      */
-    protected function getSitemapXml(&$url, bool $is_site_map = false): simple_html_dom
+    protected function getSitemapXml(?string &$url, bool $is_site_map = false): simple_html_dom
     {
         if (! $is_site_map) {
             $robots_txt = getSimpleHTMLDOM(urljoin($url, '/robots.txt'))->outertext;

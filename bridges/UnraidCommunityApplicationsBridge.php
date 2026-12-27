@@ -14,12 +14,12 @@ class UnraidCommunityApplicationsBridge extends BridgeAbstract
 
     const APPSURI = 'https://raw.githubusercontent.com/Squidly271/AppFeed/master/applicationFeed.json';
 
-    private $apps = [];
+    private array $apps = [];
 
     private function fetchApps(): void
     {
-        $this->apps = getContents(self::APPSURI);
-        $this->apps = json_decode($this->apps, true)['applist'];
+        $apps = getContents(self::APPSURI);
+        $this->apps = json_decode($apps, true)['applist'];
     }
 
     private function sortApps(): void

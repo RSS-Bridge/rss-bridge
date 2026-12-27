@@ -32,10 +32,8 @@ class PlaySrfBridge extends BridgeAbstract
 
     /**
      * Holds the title of the current show
-     *
-     * @var string
      */
-    private $title;
+    private ?string $title = null;
 
     public function collectData(): void
     {

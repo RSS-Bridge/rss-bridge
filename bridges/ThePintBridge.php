@@ -120,7 +120,7 @@ class ThePintBridge extends BridgeAbstract
 
         return array_filter(
             $item,
-            static fn ($v): bool => $v !== null && $v !== ''
+            static fn (mixed $v): bool => $v !== null && $v !== ''
         );
     }
 

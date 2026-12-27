@@ -50,7 +50,7 @@ favicon-63b2904a073c89b52b19aa08cebc16a154bcf83fee8ecc6439968b1e6db569c7.ico';
         }
     }
 
-    private function fetchData(\simple_html_dom $html)
+    private function fetchData(\simple_html_dom $html): array
     {
         $scripts = $html->find('script');
 

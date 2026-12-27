@@ -93,7 +93,7 @@ class SteamBridge extends BridgeAbstract
 
             // Steam's best_purchase_option can be a bundle with other apps, then take the app's own package.
             // Without one the app is free or not sold, its packages are only extras.
-            $packages = array_filter($element->purchase_options ?? [], fn($option): bool => isset($option->packageid));
+            $packages = array_filter($element->purchase_options ?? [], fn(object $option): bool => isset($option->packageid));
             $purchase = isset($element->best_purchase_option) ? reset($packages) : false;
 
             if ($purchase) {

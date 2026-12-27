@@ -91,7 +91,7 @@ function html_input(array $attributes): string
     return html_tag('input', null, $attributes);
 }
 
-function html_option(string $name, $value, bool $selected = false): string
+function html_option(string $name, bool|int|string|null $value, bool $selected = false): string
 {
     return html_tag('option', $name, [
         'value'     => $value,
@@ -158,7 +158,7 @@ function html_tag(
  * attributes are removed).
  * @param array $text_to_keep A list of tags where the innertext replaces the tag
  * (i.e. `<p>Hello World!</p>` becomes `Hello World!`).
- * @return object A simplehtmldom object of the remaining contents.
+ * @return simple_html_dom A simplehtmldom object of the remaining contents.
  *
  * @todo Check if this implementation is still necessary, because simplehtmldom
  * already removes some of the tags (search for `remove_noise` in simple_html_dom.php).
@@ -168,7 +168,7 @@ function sanitize(
     array $tags_to_remove = ['script', 'iframe', 'input', 'form'],
     array $attributes_to_keep = ['title', 'href', 'src'],
     array $text_to_keep = []
-) {
+): \simple_html_dom {
     $htmlContent = str_get_html($html);
 
     foreach ($htmlContent->find('*') as $element) {
@@ -222,7 +222,7 @@ function break_annoying_html_tags(string $html): string
  * @param string|simple_html_dom_node $htmlContent The HTML content
  * @return simple_html_dom The HTML content with all ocurrences replaced
  */
-function backgroundToImg($htmlContent): simple_html_dom
+function backgroundToImg(string|\simple_html_dom|\simple_html_dom_node|null $htmlContent): simple_html_dom
 {
     $regex = '/background-image[ ]{0,}:[ ]{0,}url\([\'"]{0,}(.*?)[\'"]{0,}\)/';
     $htmlContent = str_get_html($htmlContent);
@@ -524,7 +524,7 @@ function stripRecursiveHTMLSection(?string $string, string $tag_name, string $ta
  * @param array $config Parsedown options to control output
  * @return string output string in HTML format
  */
-function markdownToHtml($string, array $config = []): string
+function markdownToHtml(?string $string, array $config = []): string
 {
     $Parsedown = new Parsedown();
     foreach ($config as $option => $value) {

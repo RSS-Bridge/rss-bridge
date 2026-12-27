@@ -154,7 +154,7 @@ class CssSelectorBridge extends BridgeAbstract
      * @param string|object $page URL or DOM to retrieve title from
      * @return string Webpage title
      */
-    protected function getPageTitle($page): string
+    protected function getPageTitle(string|object $page): string
     {
         if (is_string($page)) {
             $page = getSimpleHTMLDOMCached($page);
@@ -168,7 +168,7 @@ class CssSelectorBridge extends BridgeAbstract
      * @param string $title_cleanup string to remove from webpage title, e.g. " | BlogName"
      * @return string Cleaned Title
      */
-    protected function titleCleanup($title, ?string $title_cleanup)
+    protected function titleCleanup(?string $title, ?string $title_cleanup): ?string
     {
         if (! empty($title) && ! empty($title_cleanup)) {
             return trim(str_replace($title_cleanup, '', $title));
@@ -181,7 +181,7 @@ class CssSelectorBridge extends BridgeAbstract
      * @param string|object $content HTML content as HTML object or string
      * @return string|object Cleaned content (same type as input)
      */
-    protected function cleanArticleContent($content, ?string $cleanup_selector)
+    protected function cleanArticleContent(string|object $content, ?string $cleanup_selector): string|object
     {
         $string_convert = false;
         if (is_string($content)) {
@@ -210,7 +210,7 @@ class CssSelectorBridge extends BridgeAbstract
      * @param string $content_cleanup Optional selector for removing elements, e.g. "div.ads, div.comments"
      * @return array of items {'uri': entry_url, 'title': entry_title, ['content': when present in DOM] }
      */
-    protected function htmlFindEntries($page, ?string $url_selector, ?string $url_pattern = '', int $limit = 0, ?string $content_cleanup = null): array
+    protected function htmlFindEntries(string|object $page, ?string $url_selector, ?string $url_pattern = '', int $limit = 0, ?string $content_cleanup = null): array
     {
         if (is_string($page)) {
             $page = getSimpleHTMLDOM($page);

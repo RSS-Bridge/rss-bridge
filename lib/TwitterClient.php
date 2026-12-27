@@ -88,7 +88,7 @@ class TwitterClient
         return 'OAuth realm="http://api.twitter.com/", ' . implode(', ', $header_values);
     }
 
-    private function extractTweetAndUsersFromGraphQL($timeline): object
+    private function extractTweetAndUsersFromGraphQL(?object $timeline): object
     {
         $instructions = null;
         if (isset($timeline->data->user)) {
@@ -285,7 +285,7 @@ class TwitterClient
         $this->cache->set('twitter', $this->data);
     }
 
-    private function fetchUserInfoByScreenName(string $screenName)
+    private function fetchUserInfoByScreenName(string $screenName): ?object
     {
         if (isset($this->data[$screenName])) {
             return $this->data[$screenName];
@@ -363,7 +363,7 @@ class TwitterClient
         return Json::decode(getContents($url, $this->createHttpHeaders($oauth)), false);
     }
 
-    private function fetchListInfoBySlug(string $screenName, string $listSlug)
+    private function fetchListInfoBySlug(string $screenName, string $listSlug): ?object
     {
         if (isset($this->data[$screenName . '-' . $listSlug])) {
             return $this->data[$screenName . '-' . $listSlug];
@@ -434,7 +434,7 @@ class TwitterClient
         return $listInfo;
     }
 
-    private function fetchListTimeline($listId): mixed
+    private function fetchListTimeline(?string $listId): mixed
     {
         $features = [
             'android_graphql_skip_api_media_color_palette' => false,

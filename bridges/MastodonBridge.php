@@ -171,7 +171,7 @@ class MastodonBridge extends BridgeAbstract
     /**
      * @param array<string, mixed> $item
      */
-    protected function parseObject($object, array $item): array
+    protected function parseObject(array|string|null $object, array $item): array
     {
         // If object is a link to another object, fetch it
         if (is_string($object)) {

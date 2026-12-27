@@ -108,7 +108,7 @@ GQL;
                 'variables' => array_filter([
                     'first'    => $limit,
                     'category' => $category ?: null,
-                ], fn ($v): bool => $v !== null),
+                ], fn (mixed $v): bool => $v !== null),
             ]),
         ];
 

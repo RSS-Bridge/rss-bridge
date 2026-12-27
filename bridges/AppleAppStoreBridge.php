@@ -131,7 +131,7 @@ class AppleAppStoreBridge extends BridgeAbstract
         }
     }
 
-    private function getAppData()
+    private function getAppData(): array
     {
         $url = $this->resolveHtmlUrl();
         $this->debugLog(sprintf('Fetching HTML page for serialized data extraction: %s', $url));

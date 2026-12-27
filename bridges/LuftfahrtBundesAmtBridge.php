@@ -32,7 +32,7 @@ class LuftfahrtBundesAmtBridge extends XPathAbstract
         return parent::provideFeedIcon($xpath) . '?__blob=normal&v=3';
     }
 
-    protected function formatItemTimestamp($value): int
+    protected function formatItemTimestamp(string $value): int
     {
         $value = trim($value);
         if (str_contains($value, 'Uhr')) {
@@ -46,7 +46,7 @@ class LuftfahrtBundesAmtBridge extends XPathAbstract
     }
 
     // remove jsession part
-    protected function formatItemUri($value): string
+    protected function formatItemUri(string $value): string
     {
         $parts = explode(';', $value);
         return $parts[0];

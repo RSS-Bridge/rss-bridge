@@ -16,8 +16,6 @@ class ScalableCapitalBlogBridge extends WebDriverAbstract
 
     /**
      * Adds accept language german to the Chrome Options.
-     *
-     * @return Facebook\WebDriver\Chrome\ChromeOptions
      */
     protected function getBrowserOptions(): ChromeOptions
     {
@@ -70,10 +68,9 @@ class ScalableCapitalBlogBridge extends WebDriverAbstract
     /**
      * Converts the given date (dd.mm.yyyy) into a timestamp.
      *
-     * @param string $value
      * @return int
      */
-    protected function formatItemTimestamp($value): int|float|false
+    protected function formatItemTimestamp(string $value): int|float|false
     {
         $formatter = new IntlDateFormatter('de', IntlDateFormatter::LONG, IntlDateFormatter::NONE);
         return $formatter->parse($value);
