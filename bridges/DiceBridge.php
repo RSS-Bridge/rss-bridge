@@ -112,7 +112,7 @@ class DiceBridge extends BridgeAbstract
             // URL
             $uri = $masterLink->href;
             // $uri = substr($uri, 0, strrpos($uri, '?'));
-            $item['uri'] = substr($uri, 0, strrpos($uri, '?'));
+            $item['uri'] = explode('?', $uri)[0];
             // ID
             $item['id'] = $masterLink->value;
             // Image

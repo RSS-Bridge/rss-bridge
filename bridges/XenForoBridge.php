@@ -206,8 +206,9 @@ class XenForoBridge extends BridgeAbstract
 
             $title = trim($content->plaintext);
 
-            if (strlen($title) > 70) {
-                $item['title'] = substr($title, 0, strpos($title, ' ', 70)) . '...';
+            $end = strlen($title) > 70 ? strpos($title, ' ', 70) : false;
+            if ($end !== false) {
+                $item['title'] = substr($title, 0, $end) . '...';
             } else {
                 $item['title'] = $title;
             }
@@ -268,7 +269,7 @@ class XenForoBridge extends BridgeAbstract
 
             $title = $post->find('div[class~="message-content"] article', 0)->plaintext;
             $end = strpos($title, ' ', min(70, strlen($title)));
-            $item['title'] = substr($title, 0, $end);
+            $item['title'] = $end === false ? $title : substr($title, 0, $end);
 
             if ($post->find('time[datetime]', 0)) {
                 $item['timestamp'] = $post->find('time[datetime]', 0)->datetime;
