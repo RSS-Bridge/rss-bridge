@@ -38,10 +38,8 @@ class CachetBridge extends BridgeAbstract
 
     /**
      * Validates the ping request to the cache API
-     *
-     * @param string $ping
      */
-    private function validatePing($ping): bool
+    private function validatePing(string $ping): bool
     {
         $ping = json_decode($ping);
         if ($ping === null) {
@@ -54,9 +52,8 @@ class CachetBridge extends BridgeAbstract
      * Returns the component name of a cachat component
      *
      * @param int $id
-     * @return string
      */
-    private function getComponentName($id)
+    private function getComponentName(int|string|null $id): string
     {
         if ($id === 0) {
             return '';
@@ -87,7 +84,7 @@ class CachetBridge extends BridgeAbstract
             throwClientException('/api/v1/incidents returned no valid json');
         }
 
-        usort($incidents->data, function ($a, $b): int {
+        usort($incidents->data, function (object $a, object $b): int {
             $timeA = strtotime($a->updated_at);
             $timeB = strtotime($b->updated_at);
             return $timeA > $timeB ? -1 : 1;

@@ -353,7 +353,7 @@ class ReutersBridge extends BridgeAbstract
         throwServerException('unsupported endpoint');
     }
 
-    private function addStories($title, $content, $timestamp, string $author, $url, array|string $category): void
+    private function addStories(?string $title, ?string $content, int|string|null $timestamp, string $author, ?string $url, array|string $category): void
     {
         $item = [];
         $item['categories'] = $category;
@@ -464,7 +464,7 @@ class ReutersBridge extends BridgeAbstract
         return $author;
     }
 
-    private function handleArticleContent($contents): string
+    private function handleArticleContent(array|string|null $contents): string
     {
         $description = '';
         foreach ($contents as $content) {

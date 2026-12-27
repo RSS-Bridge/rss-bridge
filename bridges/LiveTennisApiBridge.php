@@ -492,10 +492,8 @@ class LiveTennisApiBridge extends BridgeAbstract
     /**
      * games is player-major: the first list is player 1's games per set, the second is
      * player 2's, so [[6, 3], [4, 4]] reads 6-4 in the first set and 3-4 in the second.
-     *
-     * @param mixed $games
      */
-    private function formatGamesBySet($games): string
+    private function formatGamesBySet(mixed $games): string
     {
         if (! is_array($games) || ! is_array($games[0] ?? null) || ! is_array($games[1] ?? null)) {
             return '';
@@ -622,10 +620,7 @@ class LiveTennisApiBridge extends BridgeAbstract
         return $categories;
     }
 
-    /**
-     * @param mixed $player
-     */
-    private function playerName($player, string $fallback = ''): string
+    private function playerName(mixed $player, string $fallback = ''): string
     {
         if (! is_array($player)) {
             return $fallback;
@@ -633,10 +628,7 @@ class LiveTennisApiBridge extends BridgeAbstract
         return $this->text($player['name'] ?? null, $fallback);
     }
 
-    /**
-     * @param mixed $player
-     */
-    private function playerLine($player, string $name): string
+    private function playerLine(mixed $player, string $name): string
     {
         if (! is_array($player)) {
             return $name;
@@ -686,10 +678,8 @@ class LiveTennisApiBridge extends BridgeAbstract
     /**
      * Every string field in this api is nullable and a null is a real state rather than
      * a gap, so read one to a string once and branch on emptiness.
-     *
-     * @param mixed $value
      */
-    private function text($value, string $fallback = ''): string
+    private function text(mixed $value, string $fallback = ''): string
     {
         if (is_string($value) && trim($value) !== '') {
             return trim($value);

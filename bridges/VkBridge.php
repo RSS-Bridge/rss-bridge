@@ -538,7 +538,7 @@ class VkBridge extends BridgeAbstract
                 CURLOPT_FOLLOWLOCATION => false,
             ], true);
 
-            if (in_array($response->getCode(), [200, 304])) {
+            if (in_array($response->getCode(), [200, 304], true)) {
                 return $response->getBody();
             }
 

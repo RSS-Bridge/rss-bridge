@@ -234,7 +234,7 @@ class ElektroARGOSBridge extends BridgeAbstract
      * @param simple_html_dom_node $article The article object.
      * @return string The URI of the news article.
      */
-    private function extractEventUri(simple_html_dom_node $article)
+    private function extractEventUri(simple_html_dom_node $article): string
     {
         return $article->href;
     }
@@ -245,7 +245,7 @@ class ElektroARGOSBridge extends BridgeAbstract
      * @param simple_html_dom_node $article The article object.
      * @return string The URI of the news article.
      */
-    private function extractNewsUri(simple_html_dom_node $article)
+    private function extractNewsUri(simple_html_dom_node $article): string
     {
         // Return URI of the article
         $element = $article->find('a', 0) or
@@ -275,7 +275,7 @@ class ElektroARGOSBridge extends BridgeAbstract
      * @param simple_html_dom_node $article The article object.
      * @return string The description of the news article.
      */
-    private function extractEventDescription(simple_html_dom_node $article)
+    private function extractEventDescription(simple_html_dom_node $article): ?string
     {
         // Extract description
         $element = $article->find('.com-news-common-prerex__text', 0);
@@ -289,7 +289,7 @@ class ElektroARGOSBridge extends BridgeAbstract
      * @param simple_html_dom_node $article The article object.
      * @return string The title of the news article.
      */
-    private function extractNewsTitle(simple_html_dom_node $article)
+    private function extractNewsTitle(simple_html_dom_node $article): string
     {
         // Extract title
         $element = $article->find('img', 0) or

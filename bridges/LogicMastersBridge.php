@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 class LogicMastersBridge extends XPathAbstract
 {
     const NAME = 'Logic Masters Deutschland e.V.';
@@ -25,7 +27,7 @@ class LogicMastersBridge extends XPathAbstract
     // const XPATH_EXPRESSION_ITEM_ENCLOSURES = './';
     // const XPATH_EXPRESSION_ITEM_CATEGORIES = './/';
 
-    protected function formatItemTimestamp($value): int|float|false
+    protected function formatItemTimestamp(string $value): int|float|false
     {
         $formatter = new IntlDateFormatter('de', IntlDateFormatter::LONG, IntlDateFormatter::NONE);
         return $formatter->parse($value);

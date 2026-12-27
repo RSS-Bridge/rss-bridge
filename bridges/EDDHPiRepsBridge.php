@@ -51,7 +51,7 @@ class EDDHPiRepsBridge extends BridgeAbstract
         return $texts;
     }
 
-    protected function formatItemAuthor(array $texts)
+    protected function formatItemAuthor(array $texts): ?string
     {
         $pos = array_search('Name:', $texts, true);
         return $pos === false ? '' : $texts[$pos + 1];

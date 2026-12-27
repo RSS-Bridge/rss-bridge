@@ -329,10 +329,8 @@ abstract class XPathAbstract extends BridgeAbstract
 
     /**
      * Should provide the feeds title
-     *
-     * @return string|null
      */
-    protected function provideFeedTitle(\DOMXPath $xpath)
+    protected function provideFeedTitle(\DOMXPath $xpath): ?string
     {
         $title = $xpath->query($this->getParam('feed_title'));
         if (count($title) === 1) {
@@ -343,10 +341,8 @@ abstract class XPathAbstract extends BridgeAbstract
 
     /**
      * Should provide the URL of the feed's favicon
-     *
-     * @return string|null
      */
-    protected function provideFeedIcon(\DOMXPath $xpath)
+    protected function provideFeedIcon(\DOMXPath $xpath): ?string
     {
         $icon = $xpath->query($this->getParam('feed_icon'));
         if (count($icon) === 1) {
@@ -437,7 +433,7 @@ abstract class XPathAbstract extends BridgeAbstract
     /**
      * @return string|array|int|false|null
      */
-    protected function formatParamValue(string $param, mixed $value)
+    protected function formatParamValue(string $param, mixed $value): string|array|int|float|false|null
     {
         $value = is_array($value) ? array_map(trim(...), $value) : trim($value);
         $value = is_array($value) ? array_map($this->fixEncoding(...), $value) : $this->fixEncoding($value);
@@ -458,10 +454,8 @@ abstract class XPathAbstract extends BridgeAbstract
      * as string.
      * Can be easily overwritten for in case the value needs to be transformed into something
      * else.
-     * @param string $value
-     * @return string
      */
-    protected function formatItemTitle($value)
+    protected function formatItemTitle(string $value): ?string
     {
         return $value;
     }
@@ -471,10 +465,8 @@ abstract class XPathAbstract extends BridgeAbstract
      * timestamp as integer.
      * Can be easily overwritten for example if a special format has to be expected on the
      * source website.
-     * @param string $value
-     * @return string
      */
-    protected function formatItemContent($value)
+    protected function formatItemContent(string $value): string
     {
         return $this->getParam('raw_content') ? $value : htmlspecialchars($value);
     }
@@ -484,11 +476,10 @@ abstract class XPathAbstract extends BridgeAbstract
      * as string.
      * Can be easily overwritten for in case the value needs to be transformed into something
      * else.
-     * @param string $value
      */
-    protected function formatItemUri($value): string
+    protected function formatItemUri(string $value): string
     {
-        if ((string) $value === '') {
+        if ($value === '') {
             return '';
         }
         if (
@@ -506,10 +497,8 @@ abstract class XPathAbstract extends BridgeAbstract
      * as string.
      * Can be easily overwritten for in case the value needs to be transformed into something
      * else.
-     * @param string $value
-     * @return string
      */
-    protected function formatItemAuthor($value)
+    protected function formatItemAuthor(string $value): string
     {
         return $value;
     }
@@ -519,9 +508,8 @@ abstract class XPathAbstract extends BridgeAbstract
      * timestamp as integer.
      * Can be easily overwritten for example if a special format has to be expected on the
      * source website.
-     * @param string $value
      */
-    protected function formatItemTimestamp($value): int|float|false
+    protected function formatItemTimestamp(string $value): int|float|false
     {
         return strtotime($value);
     }
@@ -531,10 +519,9 @@ abstract class XPathAbstract extends BridgeAbstract
      * formatted as array.
      * Can be easily overwritten for in case the values need to be transformed into something
      * else.
-     * @param string $value
      * @return array<int, string|null>
      */
-    protected function formatItemEnclosures($value): array
+    protected function formatItemEnclosures(string $value): array
     {
         return [$this->cleanMediaUrl($value)];
     }
@@ -544,9 +531,8 @@ abstract class XPathAbstract extends BridgeAbstract
      * formatted as array.
      * Can be easily overwritten for in case the values need to be transformed into something
      * else.
-     * @param string|array $value
      */
-    protected function formatItemCategories($value): array
+    protected function formatItemCategories(string|array $value): array
     {
         return is_array($value) ? $value : [$value];
     }
@@ -562,10 +548,9 @@ abstract class XPathAbstract extends BridgeAbstract
     }
 
     /**
-     * @return string
      * @throws Exception
      */
-    protected function getItemValueOrNodeValue(mixed $typedResult, bool $returnXML = false)
+    protected function getItemValueOrNodeValue(mixed $typedResult, bool $returnXML = false): string
     {
         if ($typedResult instanceof \DOMNodeList) {
             $typedResult = $typedResult->item(0);

@@ -49,17 +49,13 @@ class ARDAudiothekBridge extends BridgeAbstract
 
     /**
      * Holds the title of the current show
-     *
-     * @var string
      */
-    private $title;
+    private ?string $title = null;
 
     /**
      * Holds the URI of the show
-     *
-     * @var string
      */
-    private $uri;
+    private ?string $uri = null;
 
     /**
      * Holds the icon of the feed

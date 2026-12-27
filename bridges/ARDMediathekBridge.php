@@ -51,9 +51,8 @@ class ARDMediathekBridge extends BridgeAbstract
 
     /**
      * Title of the current show
-     * @var string
      */
-    private $title;
+    private ?string $title = null;
 
     const PARAMETERS = [
         [

@@ -194,7 +194,7 @@ class NationalGeographicBridge extends BridgeAbstract
     /**
      * @param mixed[][] $data
      */
-    private function filterArticleData(array $data)
+    private function filterArticleData(array $data): ?array
     {
         $article_module = array_filter(
             $data,

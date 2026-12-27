@@ -31,17 +31,6 @@ class LWNprevBridge extends BridgeAbstract
         }
     }
 
-    private function jumpToPreviousTag(&$node): void
-    {
-        while ($node && $node->nodeType === XML_TEXT_NODE) {
-            $previousNode = $node->previousSibling;
-            if (! $previousNode) {
-                break;
-            }
-            $node = $previousNode;
-        }
-    }
-
     public function collectData(): void
     {
         $archives = defaultLinkTo(getSimpleHTMLDOM(self::URI . 'Archives/'), self::URI);
@@ -154,7 +143,10 @@ EOD;
         return $items;
     }
 
-    private function getItemPrefix(&$cat, &$cats): string
+    /**
+     * @param array<int, mixed> $cats
+     */
+    private function getItemPrefix(\DOMElement $cat, array &$cats): string
     {
         $cat1 = '';
         $cat2 = '';
@@ -162,8 +154,7 @@ EOD;
         switch ($cat->getAttribute('class')) {
             case 'Cat3HL':
                 $cat3 = $cat->textContent;
-                $cat = $cat->previousSibling;
-                $this->jumpToPreviousTag($cat);
+                $cat = $cat->previousElementSibling;
                 $cats[2] = $cat3;
                 if ($cat->getAttribute('class') !== 'Cat2HL') {
                     break;
@@ -171,8 +162,7 @@ EOD;
                 // fall-through? Looks like a bug
             case 'Cat2HL':
                 $cat2 = $cat->textContent;
-                $cat = $cat->previousSibling;
-                $this->jumpToPreviousTag($cat);
+                $cat = $cat->previousElementSibling;
                 $cats[1] = $cat2;
                 if (empty($cat3)) {
                     $cats[2] = '';
@@ -223,8 +213,7 @@ EOD;
 
             $item['author'] = 'LWN';
 
-            $cat = $newsletters->previousSibling;
-            $this->jumpToPreviousTag($cat);
+            $cat = $newsletters->previousElementSibling;
             $prefix = $this->getItemPrefix($cat, $cats);
             $item['title'] = $prefix . ' ' . $newsletters->textContent;
 
@@ -258,10 +247,7 @@ EOD;
 
             $item = [];
 
-            $cat = $title->previousSibling;
-            $this->jumpToPreviousTag($cat);
-            $cat = $cat->previousSibling;
-            $this->jumpToPreviousTag($cat);
+            $cat = $title->previousElementSibling->previousElementSibling;
             $prefix = $this->getItemPrefix($cat, $cats);
             $item['title'] = $prefix . ' ' . $title->textContent;
             $items[] = array_merge($item, $this->getArticleContent($title));
@@ -281,10 +267,7 @@ EOD;
 
             $item = [];
 
-            $cat = $title->previousSibling;
-            $this->jumpToPreviousTag($cat);
-            $cat = $cat->previousSibling;
-            $this->jumpToPreviousTag($cat);
+            $cat = $title->previousElementSibling->previousElementSibling;
             $prefix = $this->getItemPrefix($cat, $cats);
             $item['title'] = $prefix . ' ' . $title->textContent;
             $items[] = array_merge($item, $this->getArticleContent($title));

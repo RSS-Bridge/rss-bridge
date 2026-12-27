@@ -140,7 +140,7 @@ class I4wifiBridge extends BridgeAbstract
      * @param simple_html_dom_node $article The article object.
      * @return string The URI of the news article.
      */
-    private function extractNewsUri(simple_html_dom_node $article)
+    private function extractNewsUri(simple_html_dom_node $article): string
     {
         // Return URI of the article
         $element = $article->find('a', 0)
@@ -186,7 +186,7 @@ class I4wifiBridge extends BridgeAbstract
      * @param simple_html_dom_node $article The article object.
      * @return string The title of the news article.
      */
-    private function extractNewsTitle(simple_html_dom_node $article)
+    private function extractNewsTitle(simple_html_dom_node $article): string
     {
         // Extract title
         $element = $article->find('img', 0)

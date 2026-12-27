@@ -20,8 +20,6 @@ class GULPProjekteBridge extends WebDriverAbstract
 
     /**
      * Adds accept language german to the Chrome Options.
-     *
-     * @return Facebook\WebDriver\Chrome\ChromeOptions
      */
     protected function getBrowserOptions(): ChromeOptions
     {

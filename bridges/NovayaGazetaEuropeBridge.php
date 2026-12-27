@@ -58,7 +58,7 @@ class NovayaGazetaEuropeBridge extends BridgeAbstract
                     'uri' => self::URI . '/articles/' . $block->slug,
                     'block' => $block,
                     'title' => $title,
-                    'author' => implode(', ', array_map(fn ($author) => $author->name, $block->authors)),
+                    'author' => implode(', ', array_map(fn (object $author) => $author->name, $block->authors)),
                     'timestamp' => $block->date / 1000,
                     'categories' => $block->tags,
                 ];

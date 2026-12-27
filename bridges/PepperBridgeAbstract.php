@@ -226,7 +226,7 @@ HEREDOC;
      * @return int Timestamp of the published date of the deal
      * @param array<string, mixed> $jsonDealData
      */
-    private function getPublishedDate(array $jsonDealData)
+    private function getPublishedDate(array $jsonDealData): int|string|null
     {
         return $jsonDealData['props']['thread']['publishedAt'];
     }
@@ -236,7 +236,7 @@ HEREDOC;
      * @return string Author of the deal
      * @param array<string, mixed> $jsonDealData
      */
-    private function getDealAuthor(array $jsonDealData)
+    private function getDealAuthor(array $jsonDealData): ?string
     {
         return $jsonDealData['props']['thread']['user']['username'];
     }
@@ -246,7 +246,7 @@ HEREDOC;
      * @return string String of the deal title
      * @param array<string, mixed> $jsonDealData
      */
-    private function getTitle(array $jsonDealData)
+    private function getTitle(array $jsonDealData): ?string
     {
         return $jsonDealData['props']['thread']['title'];
     }
@@ -255,7 +255,7 @@ HEREDOC;
      * Get the Title from a Talk if it exists
      * @return string String of the Talk title
      */
-    private function getTalkTitle()
+    private function getTalkTitle(): ?string
     {
         $cacheKey = $this->getInput('url') . 'TITLE';
         $title = $this->loadCacheValue($cacheKey);

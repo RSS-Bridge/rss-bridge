@@ -31,14 +31,13 @@ function get_sitemap(string $url): array
  * @param array $httpHeaders E.g. ['Content-type: text/plain']
  * @param array<int, mixed> $curlOptions Associative array e.g. [CURLOPT_MAXREDIRS => 3]
  * @param bool $returnFull Whether to return Response object
- * @return string|Response
  */
 function getContents(
     string $url,
     array $httpHeaders = [],
     array $curlOptions = [],
     bool $returnFull = false
-) {
+): string|Response {
     global $container;
 
     /** @var HttpClient $httpClient */
