@@ -57,7 +57,7 @@ class TelegramBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 60 * 60; // 1h
     private string $feedName = '';
 
-    private $feedIcon = '';
+    private string $feedIcon = '';
 
     private array $enclosures = [];
 
@@ -440,7 +440,7 @@ EOD;
     }
 
     // todo: extract truncate
-    private function ellipsisTitle($text): ?string
+    private function ellipsisTitle(?string $text): ?string
     {
         $length = 100;
         if (strlen($text) > $length) {
@@ -457,7 +457,7 @@ EOD;
         return ltrim($username, '@');
     }
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         $detectParamsRegex = '/^https?:\/\/(?:(?:t|telegram)\.me\/(?:s\/)?([\w]+)|([\w]+)\.t\.me\/?)$/';
         $params = [];

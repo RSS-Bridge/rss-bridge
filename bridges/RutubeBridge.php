@@ -36,7 +36,7 @@ class RutubeBridge extends BridgeAbstract
         ],
     ];
 
-    protected $title;
+    protected ?string $title = null;
 
     public function getURI(): string
     {

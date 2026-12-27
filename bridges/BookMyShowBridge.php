@@ -1133,7 +1133,7 @@ class BookMyShowBridge extends BridgeAbstract
         return self::URL_PREFIX . $category;
     }
 
-    private function getDatesHtml($dates): string
+    private function getDatesHtml(array $dates): string
     {
         $tz = new DateTimeZone(self::TIMEZONE);
         $firstDate = DateTime::createFromFormat('Ymd', $dates[0]['ShowDateCode'], $tz)
@@ -1168,7 +1168,7 @@ class BookMyShowBridge extends BridgeAbstract
      * Generates a simple Venue HTML, even for multiple venues
      * spread across multiple dates as a description list.
      */
-    private function generateVenueHtml($venues): string
+    private function generateVenueHtml(array $venues): string
     {
         $html = '<h3>Venues</h3><table><thead><tr><th>Venue</th><th>Directions</th></tr></thead><tbody>';
 
@@ -1241,7 +1241,7 @@ EOT;
      * Converts some movie details from child entries, such as language
      * into a single row item, either as a list, or as a Y/N
      */
-    private function generateInnerMovieDetails($data): string
+    private function generateInnerMovieDetails(array $data): string
     {
         // Show list of languages and list of formats
         $headers = ['EventLanguage', 'EventDimension'];

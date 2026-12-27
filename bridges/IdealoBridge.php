@@ -102,7 +102,7 @@ class IdealoBridge extends BridgeAbstract
      * Returns the Price as float
      * @return float rhe price converted in float
      */
-    private function convertPriceToFloat($price): ?float
+    private function convertPriceToFloat(?string $price): ?float
     {
         // Every price is stored / displayed as "xxx,xx €", but PHP can't convert it as float
 
@@ -121,7 +121,7 @@ class IdealoBridge extends BridgeAbstract
      * Returns the Price Trend emoji
      * @return string the Price Trend Emoji
      */
-    private function getPriceTrend($NewPrice, $OldPrice): string
+    private function getPriceTrend(?string $NewPrice, ?string $OldPrice): string
     {
         $NewPrice = $this->convertPriceToFloat($NewPrice);
         $OldPrice = $this->convertPriceToFloat($OldPrice);

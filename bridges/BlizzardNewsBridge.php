@@ -91,7 +91,7 @@ class BlizzardNewsBridge extends BridgeAbstract
         }
     }
 
-    private function filterChars($content): string
+    private function filterChars(?string $content): string
     {
         return htmlspecialchars($content, ENT_XML1);
     }

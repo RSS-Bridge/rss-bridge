@@ -85,7 +85,7 @@ favicon-63b2904a073c89b52b19aa08cebc16a154bcf83fee8ecc6439968b1e6db569c7.ico';
         return [];
     }
 
-    private function findJsonForShot(simple_html_dom_node $shot, $json)
+    private function findJsonForShot(simple_html_dom_node $shot, array $json)
     {
         foreach ($json as $element) {
             if (str_contains($shot->getAttribute('id'), (string) $element['id'])) {
@@ -96,7 +96,7 @@ favicon-63b2904a073c89b52b19aa08cebc16a154bcf83fee8ecc6439968b1e6db569c7.ico';
         return null;
     }
 
-    private function getImageTag($preview_path, $title): string
+    private function getImageTag(string $preview_path, string $title): string
     {
         return sprintf(
             '<br /> <a href="%s"><img srcset="%s" alt="%s" /></a>',
@@ -106,7 +106,7 @@ favicon-63b2904a073c89b52b19aa08cebc16a154bcf83fee8ecc6439968b1e6db569c7.ico';
         );
     }
 
-    private function getFullSizeImagePath($preview_path): string
+    private function getFullSizeImagePath(string $preview_path): string
     {
         // Get last image from srcset
         $src_set_urls = explode(',', $preview_path);

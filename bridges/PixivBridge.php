@@ -86,7 +86,7 @@ class PixivBridge extends BridgeAbstract
     ];
 
     // Hold the username for getName()
-    private $username;
+    private ?string $username = null;
 
     public function getName(): string
     {

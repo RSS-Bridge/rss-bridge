@@ -51,7 +51,7 @@ class SQLiteCache implements CacheInterface
         $this->db->exec('PRAGMA synchronous = NORMAL');
     }
 
-    public function get(string $key, $default = null): mixed
+    public function get(string $key, mixed $default = null): mixed
     {
         $cacheKey = $this->createCacheKey($key);
         $stmt = $this->db->prepare('SELECT value, updated FROM storage WHERE key = :key');
@@ -79,7 +79,7 @@ class SQLiteCache implements CacheInterface
         return $default;
     }
 
-    public function set(string $key, $value, ?int $ttl = null): void
+    public function set(string $key, mixed $value, ?int $ttl = null): void
     {
         if ($ttl === 0) {
             return; // ttl is 0, do nothing

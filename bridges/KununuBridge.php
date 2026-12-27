@@ -46,7 +46,7 @@ class KununuBridge extends BridgeAbstract
         ],
     ];
 
-    private $companyName = '';
+    private string $companyName = '';
 
     public function getURI(): string
     {

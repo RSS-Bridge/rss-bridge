@@ -49,7 +49,7 @@ class FiderBridge extends BridgeAbstract
         return $this->posturi ?? parent::getURI();
     }
 
-    protected function setTitle($title): void
+    protected function setTitle(string $title): void
     {
         $html = getSimpleHTMLDOMCached($this->instance);
         $name = $html->find('title', 0)->innertext;
@@ -57,7 +57,7 @@ class FiderBridge extends BridgeAbstract
         $this->title = "{$title} - {$name}";
     }
 
-    protected function getItem($post, bool $response = false, bool $first = false): array
+    protected function getItem(object $post, bool $response = false, bool $first = false): array
     {
         $item = [];
         $item['uri'] = $this->getURI();

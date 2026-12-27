@@ -25,7 +25,7 @@ class AppleMusicBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 60 * 60 * 6; // 6 hours
 
-    private $title;
+    private ?string $title = null;
 
     public function collectData(): void
     {

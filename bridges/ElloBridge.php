@@ -59,7 +59,7 @@ class ElloBridge extends BridgeAbstract
         }
     }
 
-    private function findText($path)
+    private function findText(array $path)
     {
         foreach ($path as $summaryElement) {
             if ($summaryElement->kind == 'text') {
@@ -70,7 +70,7 @@ class ElloBridge extends BridgeAbstract
         return '';
     }
 
-    private function getPostContent($path): string
+    private function getPostContent(array $path): string
     {
         $content = '';
         foreach ($path as $summaryElement) {
@@ -88,7 +88,7 @@ class ElloBridge extends BridgeAbstract
         return $content;
     }
 
-    private function getEnclosures($post, $postData): array
+    private function getEnclosures(object $post, object $postData): array
     {
         $assets = [];
         foreach ($post->links->assets as $asset) {
@@ -103,7 +103,7 @@ class ElloBridge extends BridgeAbstract
         return $assets;
     }
 
-    private function getUsername($post, $postData)
+    private function getUsername(object $post, object $postData): ?string
     {
         foreach ($postData->linked->users as $user) {
             if ($user->id == $post->links->author->id) {

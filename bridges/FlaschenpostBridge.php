@@ -229,7 +229,7 @@ class FlaschenpostBridge extends BridgeAbstract
         return $js;
     }
 
-    private function addArticle($article, $product): void
+    private function addArticle(object $article, object $product): void
     {
         $regularPrice = $article->trackingDefaultPrice;
         $discountPrice = $article->crossedPrice;

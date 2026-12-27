@@ -39,7 +39,7 @@ class SfeedFormat extends FormatAbstract
     /**
      * @param array<int, mixed> $enclosures
      */
-    private function getFirstEnclosure(array $enclosures)
+    private function getFirstEnclosure(array $enclosures): string
     {
         if (count($enclosures) >= 1) {
             return $enclosures[0];

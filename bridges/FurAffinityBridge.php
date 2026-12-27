@@ -609,7 +609,7 @@ class FurAffinityBridge extends BridgeAbstract
      */
     private ?string $FA_AUTH_COOKIE = null;
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         $params = [];
 
@@ -839,7 +839,7 @@ class FurAffinityBridge extends BridgeAbstract
         return $html;
     }
 
-    private function getFASimpleHTMLDOM($url, bool $cache = false): simple_html_dom
+    private function getFASimpleHTMLDOM(string $url, bool $cache = false): simple_html_dom
     {
         $header = [
             'Cookie: ' . $this->FA_AUTH_COOKIE,

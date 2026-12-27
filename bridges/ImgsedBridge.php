@@ -261,12 +261,12 @@ HTML,
         return parent::getURI();
     }
 
-    private function convertURLToInstagram($url): string
+    private function convertURLToInstagram(string $url): string
     {
         return str_replace(self::URI, self::INSTAGRAMURI, $url);
     }
 
-    private function descriptionToTitle($description)
+    private function descriptionToTitle(string $description): string
     {
         return strlen($description) > 60 ? mb_substr($description, 0, 57) . '...' : $description;
     }
@@ -303,7 +303,7 @@ HTML,
         return parent::getName();
     }
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         $params = [
             'post' => 'on',

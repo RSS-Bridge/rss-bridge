@@ -12,7 +12,7 @@ final class FormatImplementationTest extends TestCase
     private ?object $obj = null;
 
     #[DataProvider('dataFormatsProvider')]
-    public function testClassName($path): void
+    public function testClassName(string $path): void
     {
         $this->setFormat($path);
         $this->assertSame(ucfirst($this->class), $this->class, 'class name must start with uppercase character');
@@ -21,7 +21,7 @@ final class FormatImplementationTest extends TestCase
     }
 
     #[DataProvider('dataFormatsProvider')]
-    public function testClassType($path): void
+    public function testClassType(string $path): void
     {
         $this->setFormat($path);
         $this->assertInstanceOf(FormatAbstract::class, $this->obj);
@@ -36,7 +36,7 @@ final class FormatImplementationTest extends TestCase
         return $formats;
     }
 
-    private function setFormat($path): void
+    private function setFormat(string $path): void
     {
         $this->class = basename($path, '.php');
         $this->assertTrue(class_exists($this->class), 'class ' . $this->class . " doesn't exist");

@@ -57,7 +57,7 @@ class Vk2Bridge extends BridgeAbstract
 
     protected array $ownerNames = [];
 
-    protected $pageName;
+    protected ?string $pageName = null;
 
     private string $urlRegex = '/vk\.com\/([\w.]+)/';
 
@@ -81,7 +81,7 @@ class Vk2Bridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         if (preg_match($this->urlRegex, $url, $matches)) {
             return [
@@ -214,7 +214,7 @@ class Vk2Bridge extends BridgeAbstract
     /**
      * @param array<array<string, mixed>> $items
      */
-    protected function getImageURLWithLargestWidth(array $items)
+    protected function getImageURLWithLargestWidth(array $items): string
     {
         usort($items, fn (array $a, array $b): int|float => $b['width'] - $a['width']);
         return $items[0]['url'];

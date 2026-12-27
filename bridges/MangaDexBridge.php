@@ -105,7 +105,7 @@ class MangaDexBridge extends BridgeAbstract
 
     const TITLE_REGEX = '#title/(?<uuid>[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})#';
 
-    protected $feedName = '';
+    protected string $feedName = '';
 
     protected string $feedURI = '';
 
@@ -217,7 +217,7 @@ class MangaDexBridge extends BridgeAbstract
         }
     }
 
-    protected function getChapters($content): void
+    protected function getChapters(array $content): void
     {
         foreach ($content as $chapter) {
             $item = [];

@@ -144,7 +144,7 @@ EOD;
         return $username;
     }
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         if (preg_match('/tiktok\.com\/(@[\w]+)/', $url, $matches) > 0) {
             return [

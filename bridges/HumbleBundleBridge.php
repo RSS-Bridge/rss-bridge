@@ -90,7 +90,7 @@ class HumbleBundleBridge extends BridgeAbstract
         }
     }
 
-    private function image($url): string
+    private function image(mixed $url): string
     {
         if (! is_string($url) || ! str_starts_with($url, 'https://')) {
             return '';
@@ -163,7 +163,7 @@ class HumbleBundleBridge extends BridgeAbstract
     /**
      * @param array<string, mixed> $rows
      */
-    private function description($text, array $rows): string
+    private function description(mixed $text, array $rows): string
     {
         if (is_string($text) && preg_match('/^\$([a-f0-9]+)$/D', $text, $m)) {
             $text = $rows[$m[1]] ?? '';

@@ -263,7 +263,7 @@ class CentreFranceBridge extends BridgeAbstract
         return 'https://www.' . $this->getInput('newspaper') . '/favicon.ico';
     }
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         $regex = '/^(https?:\/\/)?(www\.)?([a-z-]+\.fr)(\/)?([a-z-]+-[0-9]{5})?(\/)?$/';
         $url = strtolower($url);

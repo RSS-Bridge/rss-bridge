@@ -72,7 +72,7 @@ class GoogleGroupsBridge extends XPathAbstract
 
     const URL_REGEX = '#^https://groups.google.com(?:/a/(?<account>\S+))?(?:/g/(?<group>\S+))#';
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         $params = [];
         if (preg_match(self::URL_REGEX, $url, $matches)) {

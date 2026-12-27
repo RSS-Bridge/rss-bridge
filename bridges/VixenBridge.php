@@ -92,7 +92,7 @@ class VixenBridge extends BridgeAbstract
         return $param ? "{$param} Bridge" : self::NAME;
     }
 
-    private function makeLink(string $URI, $text): string
+    private function makeLink(string $URI, string $text): string
     {
         return "<a href=\"{$URI}\">{$text}</a>";
     }
@@ -100,7 +100,7 @@ class VixenBridge extends BridgeAbstract
     /**
      * @param mixed[][] $models
      */
-    private function generateContent($imageURI, ?string $description, array $models): string
+    private function generateContent(?string $imageURI, ?string $description, array $models): string
     {
         $content = "<img src=\"{$imageURI}\" referrerpolicy=\"no-referrer\"/><p>{$description}</p>";
         $modelLinks = array_map(

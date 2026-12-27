@@ -158,7 +158,7 @@ class ThePirateBayBridge extends BridgeAbstract
         }
     }
 
-    private function processTorrent($torrent): void
+    private function processTorrent(object $torrent): void
     {
         // Extracted these trackers from the magnet links on thepiratebay.org
         $trackers = [
@@ -248,7 +248,7 @@ HTML;
         return date('Y-m-d', $added ?: time());
     }
 
-    private function renderCategory($category): string
+    private function renderCategory(string $category): string
     {
         $mainCategory = sprintf(
             '<a href="%s/search.php?q=category:%s">%s</a>',
@@ -267,7 +267,7 @@ HTML;
         return sprintf('%s > %s', $mainCategory, $subCategory);
     }
 
-    private function renderUser($torrent): string
+    private function renderUser(object $torrent): string
     {
         if ($torrent->username === 'Anonymous') {
             return $torrent->username . ' ' . $this->renderStatusImage($torrent->status);
@@ -281,39 +281,39 @@ HTML;
         );
     }
 
-    private function renderStatusImage($status): string
+    private function renderStatusImage(string $status): string
     {
-        if ($status == 'trusted') {
+        if ($status === 'trusted') {
             return sprintf(
                 '<img src="%s/images/trusted.png" title="Trusted"/>',
                 self::STATIC_SERVER
             );
         }
-        if ($status == 'vip') {
+        if ($status === 'vip') {
             return sprintf(
                 '<img src="%s/images/vip.gif" title="VIP"/>',
                 self::STATIC_SERVER
             );
         }
-        if ($status == 'helper') {
+        if ($status === 'helper') {
             return sprintf(
                 '<img src="%s/images/helper.png" title="Helper"/>',
                 self::STATIC_SERVER
             );
         }
-        if ($status == 'moderator') {
+        if ($status === 'moderator') {
             return sprintf(
                 '<img src="%s/images/moderator.gif" title="Moderator"/>',
                 self::STATIC_SERVER
             );
         }
-        if ($status == 'supermod') {
+        if ($status === 'supermod') {
             return sprintf(
                 '<img src="%s/images/supermod.png" title="Super Mod"/>',
                 self::STATIC_SERVER
             );
         }
-        if ($status == 'admin') {
+        if ($status === 'admin') {
             return sprintf(
                 '<img src="%s/images/admin.gif" title="Admin"/>',
                 self::STATIC_SERVER
@@ -323,7 +323,7 @@ HTML;
         return '';
     }
 
-    private function renderImdbLink($imdb): string
+    private function renderImdbLink(?string $imdb): string
     {
         return sprintf(
             '<a href="%s">%s</a>',

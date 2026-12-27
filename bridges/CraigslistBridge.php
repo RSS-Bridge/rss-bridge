@@ -49,7 +49,7 @@ class CraigslistBridge extends BridgeAbstract
 
     const URL_REGEX = '/^https:\/\/(?<region>\w+).craigslist.org\/search\/(?<search>.+)/';
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         if (preg_match(self::URL_REGEX, $url, $matches)) {
             return [

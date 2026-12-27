@@ -152,7 +152,7 @@ class DesoutterBridge extends BridgeAbstract
         }
     }
 
-    private function getFullNewsArticle($uri): ?simple_html_dom_node
+    private function getFullNewsArticle(string $uri): ?simple_html_dom_node
     {
         $html = getSimpleHTMLDOMCached($uri);
 

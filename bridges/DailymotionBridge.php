@@ -40,7 +40,7 @@ class DailymotionBridge extends BridgeAbstract
         ],
     ];
 
-    private $feedName = '';
+    private ?string $feedName = '';
 
     private string $apiUrl = 'https://api.dailymotion.com';
 

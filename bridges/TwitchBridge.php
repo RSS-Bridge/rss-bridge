@@ -200,7 +200,7 @@ EOD;
     }
 
     // e.g. 01:53:27
-    private function formatTimestampTime($seconds): string
+    private function formatTimestampTime(int|float $seconds): string
     {
         $floor = floor($seconds / 3600);
         $i = intval($seconds / 60) % 60;
@@ -263,7 +263,7 @@ EOD;
         return parent::getURI();
     }
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         $params = [];
 

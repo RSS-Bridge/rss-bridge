@@ -437,7 +437,7 @@ abstract class XPathAbstract extends BridgeAbstract
     /**
      * @return string|array|int|false|null
      */
-    protected function formatParamValue(string $param, $value)
+    protected function formatParamValue(string $param, mixed $value)
     {
         $value = is_array($value) ? array_map(trim(...), $value) : trim($value);
         $value = is_array($value) ? array_map($this->fixEncoding(...), $value) : $this->fixEncoding($value);
@@ -551,7 +551,7 @@ abstract class XPathAbstract extends BridgeAbstract
         return is_array($value) ? $value : [$value];
     }
 
-    protected function cleanMediaUrl($mediaUrl): ?string
+    protected function cleanMediaUrl(?string $mediaUrl): ?string
     {
         $pattern = '~(?:http(?:s)?:)?[\/a-zA-Z0-9\-=_,\.\%]+\.(?:jpg|gif|png|jpeg|ico|mp3|webp){1}~i';
         $result = preg_match($pattern, $mediaUrl, $matches);
@@ -565,7 +565,7 @@ abstract class XPathAbstract extends BridgeAbstract
      * @return string
      * @throws Exception
      */
-    protected function getItemValueOrNodeValue($typedResult, bool $returnXML = false)
+    protected function getItemValueOrNodeValue(mixed $typedResult, bool $returnXML = false)
     {
         if ($typedResult instanceof \DOMNodeList) {
             $typedResult = $typedResult->item(0);

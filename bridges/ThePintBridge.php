@@ -124,7 +124,7 @@ class ThePintBridge extends BridgeAbstract
         );
     }
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         if (preg_match('#^https?://(www\\.)?thepint\\.news(?:/archive)?/?$#i', $url)) {
             return [];

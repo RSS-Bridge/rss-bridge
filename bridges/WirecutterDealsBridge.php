@@ -91,7 +91,7 @@ class WirecutterDealsBridge extends BridgeAbstract
         return '';
     }
 
-    private function generateContent($deal): string
+    private function generateContent(object $deal): string
     {
         $img_link = $deal->image->source;
         $content = "<p><img src=\"https://cdn.thewirecutter.com/{$img_link}?width=314&amp;quality=75&amp;crop=3:2&amp;auto=webp\"></p>";

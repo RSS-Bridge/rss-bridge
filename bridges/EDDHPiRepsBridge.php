@@ -84,7 +84,7 @@ class EDDHPiRepsBridge extends BridgeAbstract
         return strtotime($value);
     }
 
-    protected function formatItemUri($value): string
+    protected function formatItemUri(string $value): string
     {
         return 'https://eddh.de/info/' . $value;
     }

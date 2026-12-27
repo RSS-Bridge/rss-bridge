@@ -129,7 +129,7 @@ EOD
 
     private ?string $feedIconUrl = null;
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         $params = [];
 
@@ -217,7 +217,7 @@ EOD
         }
     }
 
-    private function getFullText($id): mixed
+    private function getFullText(string $id): mixed
     {
         $url = sprintf(
             'https://cdn.syndication.twimg.com/tweet-result?id=%s&lang=en&token=449yf2pc4g',

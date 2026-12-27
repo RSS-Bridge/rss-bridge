@@ -267,7 +267,7 @@ class MastodonBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    protected function fetchAP($url)
+    protected function fetchAP(string $url)
     {
         $d = new DateTime();
         $d->setTimezone(new DateTimeZone('GMT'));

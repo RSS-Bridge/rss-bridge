@@ -180,7 +180,7 @@ class DisplayAction implements ActionInterface
         return $item;
     }
 
-    private function logBridgeError(string $bridgeName, int|string $code)
+    private function logBridgeError(string $bridgeName, int|string $code): int
     {
         // todo: it's not really necessary to json encode $report
         $cacheKey = 'error_reporting_' . $bridgeName . '_' . $code;

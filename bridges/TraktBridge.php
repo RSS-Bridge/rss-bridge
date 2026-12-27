@@ -27,7 +27,7 @@ class TraktBridge extends BridgeAbstract
 
     private ?string $iconURL = null;
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         if (preg_match('/trakt\.tv\/users\/(.*?)\//', $url, $matches) > 0) {
             return [

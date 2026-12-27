@@ -12,7 +12,7 @@ class MspabooruBridge extends GelbooruBridge
 
     const DESCRIPTION = 'Returns images from given page';
 
-    protected function buildThumbnailURI($element): string
+    protected function buildThumbnailURI(object $element): string
     {
         return $this->getURI() . 'thumbnails/' . $element->directory
         . '/thumbnail_' . $element->image;

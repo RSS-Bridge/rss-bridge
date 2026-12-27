@@ -81,7 +81,7 @@ class GiteaBridge extends BridgeAbstract
         'Tags' => [],
     ];
 
-    private $title = '';
+    private string $title = '';
 
     public function getIcon(): string
     {

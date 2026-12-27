@@ -70,7 +70,7 @@ class AppleAppStoreBridge extends BridgeAbstract
         ],
     ]];
 
-    private $name;
+    private ?string $name = null;
 
     private function makeHtmlUrl(): string
     {

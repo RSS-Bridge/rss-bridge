@@ -59,7 +59,7 @@ class InternetArchiveBridge extends BridgeAbstract
 
     private string $detectParamsRegex = '/https?:\/\/archive\.org\/details\/@([\w]+)(?:\?tab=([a-z-]+))?/';
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         $params = [];
 

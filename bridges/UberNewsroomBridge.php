@@ -131,7 +131,7 @@ class UberNewsroomBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 3600;
 
-    private $regionName = '';
+    private string $regionName = '';
 
     public function collectData(): void
     {
@@ -173,7 +173,7 @@ class UberNewsroomBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    private function formatContent($html): simple_html_dom
+    private function formatContent(string $html): simple_html_dom
     {
         $html = str_get_html($html);
 

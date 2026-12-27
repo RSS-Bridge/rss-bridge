@@ -46,7 +46,7 @@ class CubariProxyBridge extends BridgeAbstract
         'limit' => self::LIMIT,
     ]];
 
-    private $title;
+    private ?string $title = null;
 
     public function collectData(): void
     {

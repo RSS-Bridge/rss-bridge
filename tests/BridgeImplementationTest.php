@@ -15,7 +15,7 @@ final class BridgeImplementationTest extends TestCase
     private BridgeAbstract $bridge;
 
     #[DataProvider('dataBridgesProvider')]
-    public function testClassName($path): void
+    public function testClassName(string $path): void
     {
         $this->setBridge($path);
         $this->assertSame(ucfirst($this->className), $this->className, 'class name must start with uppercase character');
@@ -24,14 +24,14 @@ final class BridgeImplementationTest extends TestCase
     }
 
     #[DataProvider('dataBridgesProvider')]
-    public function testClassType($path): void
+    public function testClassType(string $path): void
     {
         $this->setBridge($path);
         $this->assertInstanceOf(BridgeAbstract::class, $this->bridge);
     }
 
     #[DataProvider('dataBridgesProvider')]
-    public function testConstants($path): void
+    public function testConstants(string $path): void
     {
         $this->setBridge($path);
 
@@ -50,7 +50,7 @@ final class BridgeImplementationTest extends TestCase
     }
 
     #[DataProvider('dataBridgesProvider')]
-    public function testParameters($path): void
+    public function testParameters(string $path): void
     {
         $this->setBridge($path);
 
@@ -153,7 +153,7 @@ final class BridgeImplementationTest extends TestCase
     }
 
     #[DataProvider('dataBridgesProvider')]
-    public function testMethodValues($path): void
+    public function testMethodValues(string $path): void
     {
         $this->setBridge($path);
 
@@ -173,7 +173,7 @@ final class BridgeImplementationTest extends TestCase
     }
 
     #[DataProvider('dataBridgesProvider')]
-    public function testUri($path): void
+    public function testUri(string $path): void
     {
         $this->setBridge($path);
 
@@ -190,7 +190,7 @@ final class BridgeImplementationTest extends TestCase
         return $bridges;
     }
 
-    private function setBridge($path): void
+    private function setBridge(string $path): void
     {
         $this->className = '\\' . basename($path, '.php');
         $this->assertTrue(class_exists($this->className), 'class ' . $this->className . " doesn't exist");

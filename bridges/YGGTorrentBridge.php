@@ -137,7 +137,7 @@ class YGGTorrentBridge extends BridgeAbstract
     /**
      * Convert special characters like é to %C3%A9 in the url
      */
-    private function processLink($url): string
+    private function processLink(string $url): string
     {
         $url = explode('/', $url);
         foreach ($url as $index => $value) {

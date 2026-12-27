@@ -37,7 +37,7 @@ class ThreadsBridge extends BridgeAbstract
         return $this->feedName;
     }
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         // By username
         $regex = '/^(https?:\/\/)?(www\.)?threads\.com\/(@)?([^\/?\n]+)/';

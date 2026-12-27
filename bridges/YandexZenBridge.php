@@ -39,7 +39,7 @@ class YandexZenBridge extends BridgeAbstract
 
     const _ACCOUNT_URL_WITH_CHANNEL_NAME_REGEX = '#^https?://dzen\.ru/(?<channelName>[\w\.]+)#';
 
-    private $channelRealName;  # as shown in the webpage, not in the URL
+    private ?string $channelRealName = null;  # as shown in the webpage, not in the URL
 
     public function collectData(): void
     {

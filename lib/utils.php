@@ -3,7 +3,7 @@
 // https://github.com/nette/utils/blob/master/src/Utils/Json.php
 final class Json
 {
-    public static function encode($value, bool $pretty = true, bool $asciiSafe = false): string
+    public static function encode(mixed $value, bool $pretty = true, bool $asciiSafe = false): string
     {
         $flags = JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES;
         if (! $asciiSafe) {

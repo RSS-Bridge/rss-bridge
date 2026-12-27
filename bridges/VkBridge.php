@@ -50,7 +50,7 @@ class VkBridge extends BridgeAbstract
         ],
     ];
 
-    protected $pageName;
+    protected ?string $pageName = null;
 
     protected int $tz = 0;
 
@@ -74,7 +74,7 @@ class VkBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         if (preg_match($this->urlRegex, $url, $matches)) {
             return [

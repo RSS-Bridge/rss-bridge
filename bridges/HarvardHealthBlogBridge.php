@@ -51,7 +51,7 @@ class HarvardHealthBlogBridge extends BridgeAbstract
         }
     }
 
-    private function constructContent($url): string
+    private function constructContent(string $url): string
     {
         $dom = getSimpleHTMLDOMCached($url);
 

@@ -457,7 +457,7 @@ class SkimfeedBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         if (! str_starts_with($url, (string) static::URI)) {
             return null;

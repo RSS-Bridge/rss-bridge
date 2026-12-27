@@ -28,7 +28,7 @@ class ComicsKingdomBridge extends BridgeAbstract
         ],
     ]];
 
-    protected $comicName;
+    protected ?string $comicName = null;
 
     public function collectData(): void
     {

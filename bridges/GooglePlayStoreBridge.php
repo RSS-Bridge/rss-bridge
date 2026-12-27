@@ -42,7 +42,7 @@ class GooglePlayStoreBridge extends BridgeAbstract
         $this->items[] = $item;
     }
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         // Example: https://play.google.com/store/apps/details?id=com.ichi2.anki
 

@@ -104,7 +104,7 @@ class BandcampBridge extends BridgeAbstract
 
     const IMGSIZE_700PX = 16;
 
-    private $feedName;
+    private ?string $feedName = null;
 
     public function getIcon(): string
     {
@@ -230,7 +230,7 @@ class BandcampBridge extends BridgeAbstract
      *
      * @return array<string, mixed>
      */
-    private function buildTagItem($entry): array
+    private function buildTagItem(object $entry): array
     {
         $url = $entry->itemUrl;
         // albumArtist is null when the release artist is the band itself
@@ -258,7 +258,7 @@ class BandcampBridge extends BridgeAbstract
         ];
     }
 
-    private function buildTralbumItem($tralbum_data): array
+    private function buildTralbumItem(object $tralbum_data): array
     {
         $band_data = $tralbum_data->band;
 
@@ -338,7 +338,7 @@ class BandcampBridge extends BridgeAbstract
         return json_encode($requestJson);
     }
 
-    private function getImageUrl($id, int $size): string
+    private function getImageUrl(int|string|null $id, int $size): string
     {
         return self::IMGURI . 'img/a' . $id . '_' . $size . '.jpg';
     }
@@ -429,7 +429,7 @@ class BandcampBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         $params = [];
 
