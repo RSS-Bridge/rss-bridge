@@ -122,12 +122,13 @@ class InstagramBridge extends BridgeAbstract
 
         if (! $pk) {
             $data = $this->getContents(self::URI . 'web/search/topsearch/?query=' . $username);
-            if (! $data) {
-                foreach (json_decode($data)->users as $user) {
-                    if (strtolower($user->user->username) === strtolower($username)) {
-                        $pk = $user->user->pk;
-                    }
+            foreach (json_decode($data)->users ?? [] as $user) {
+                if (strtolower($user->user->username) === strtolower($username)) {
+                    $pk = $user->user->pk;
                 }
+            }
+            if ($pk) {
+                $this->cache->set($cacheKey, $pk);
             }
         }
         return $pk;
@@ -307,7 +308,7 @@ class InstagramBridge extends BridgeAbstract
                 $userId = $this->getInstagramUserId($this->getInput('u'));
 
                 // If the Userid is not null, try to load the data from the graphql
-                if (! $userId) {
+                if ($userId) {
                     $data = $this->getContents(self::URI .
                                 'graphql/query/?query_hash=' .
                                  self::USER_QUERY_HASH .
