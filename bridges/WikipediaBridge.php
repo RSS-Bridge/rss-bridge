@@ -123,6 +123,14 @@ class WikipediaBridge extends BridgeAbstract
         return str_replace('href="/', 'href="' . $this->getURI() . '/', $element->innertext);
     }
 
+    /**
+     * Converts the inner HTML of a list entry to a plain text title
+     */
+    public static function titleFromHtml(string $html): string
+    {
+        return html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    }
+
     /*
     * Adds a new item to $items using a generic operation (should work for most
     * (all?) wikis) $anchorText can be specified if the wiki in question doesn't
@@ -176,7 +184,7 @@ class WikipediaBridge extends BridgeAbstract
 
             // We can only use the first anchor, there is no way of finding the 'correct' one if there are multiple
             $item['uri'] = urljoin($this->getURI(), $entry->find('a', 0)->href);
-            $item['title'] = strip_tags($entry->innertext);
+            $item['title'] = self::titleFromHtml($entry->innertext);
 
             if (! $fullArticle) {
                 $item['content'] = $this->replaceUriInHtmlElement($entry);
