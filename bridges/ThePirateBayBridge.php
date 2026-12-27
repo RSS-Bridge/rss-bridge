@@ -225,7 +225,7 @@ HTML;
         $this->items[] = $item;
     }
 
-    private function renderSize($size): string
+    private function renderSize(int $size): string
     {
         if ($size < 1024) {
             return $size . ' B';
@@ -243,7 +243,7 @@ HTML;
         return round($size / 1024 ** 4, 2) . ' TB';
     }
 
-    private function renderUploadDate($added): string
+    private function renderUploadDate(int $added): string
     {
         return date('Y-m-d', $added ?: time());
     }

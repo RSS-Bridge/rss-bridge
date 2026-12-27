@@ -85,7 +85,7 @@ favicon-63b2904a073c89b52b19aa08cebc16a154bcf83fee8ecc6439968b1e6db569c7.ico';
         return [];
     }
 
-    private function findJsonForShot(simple_html_dom_node $shot, array $json)
+    private function findJsonForShot(simple_html_dom_node $shot, array $json): ?array
     {
         foreach ($json as $element) {
             if (str_contains($shot->getAttribute('id'), (string) $element['id'])) {

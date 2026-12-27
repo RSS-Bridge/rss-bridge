@@ -99,7 +99,7 @@ class InvidiousHTMLBridge extends BridgeAbstract
         $this->items[] = $item;
     }
 
-    private function findVideoID(simple_html_dom_node $yt_item)
+    private function findVideoID(simple_html_dom_node $yt_item): string
     {
         $href = $yt_item->getElementByTagName('a')->href;
 

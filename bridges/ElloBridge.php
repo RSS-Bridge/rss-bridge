@@ -59,7 +59,7 @@ class ElloBridge extends BridgeAbstract
         }
     }
 
-    private function findText(array $path)
+    private function findText(array $path): string
     {
         foreach ($path as $summaryElement) {
             if ($summaryElement->kind == 'text') {
@@ -113,7 +113,7 @@ class ElloBridge extends BridgeAbstract
         return null;
     }
 
-    private function getAPIKey()
+    private function getAPIKey(): string
     {
         $cacheKey = 'ElloBridge_key';
         $apiKey = $this->cache->get($cacheKey);

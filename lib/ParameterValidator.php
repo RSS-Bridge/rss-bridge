@@ -65,7 +65,7 @@ class ParameterValidator
     /**
      * @param array<int|string, mixed> $parameters
      */
-    public function getQueriedContext(array $input, array $parameters)
+    public function getQueriedContext(array $input, array $parameters): int|string|false|null
     {
         $queriedContexts = [];
 
@@ -127,7 +127,7 @@ class ParameterValidator
         }
     }
 
-    private function validateTextValue(mixed $value, ?string $pattern = null)
+    private function validateTextValue(mixed $value, ?string $pattern = null): ?string
     {
         if ($pattern === null) {
             // No filtering taking place
@@ -159,7 +159,7 @@ class ParameterValidator
         return filter_var($value, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
     }
 
-    private function validateListValue(mixed $value, array $expectedValues)
+    private function validateListValue(mixed $value, array $expectedValues): ?string
     {
         $filteredValue = filter_var($value);
         if ($filteredValue === false) {

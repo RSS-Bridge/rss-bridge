@@ -298,7 +298,7 @@ EOD;
     }
 
     // https://stackoverflow.com/a/3975706/421140
-    private function recursiveFind(array $haystack, string $needle)
+    private function recursiveFind(array $haystack, string $needle): mixed
     {
         $iterator = new \RecursiveArrayIterator($haystack);
         $recursive = new \RecursiveIteratorIterator(

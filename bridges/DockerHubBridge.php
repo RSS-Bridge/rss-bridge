@@ -226,7 +226,7 @@ EOD;
 EOD;
     }
 
-    private function getShortDigestId($digest): string
+    private function getShortDigestId(?string $digest): string
     {
         $parts = explode(':', $digest);
         return substr($parts[1], 0, 12);

@@ -157,7 +157,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
     /**
      * Extract JSON from page
      */
-    private function extractJson(?string $html)
+    private function extractJson(?string $html): ?object
     {
         if (! preg_match($this->jsonRegex, $html, $parts)) {
             throwServerException('Failed to extract data from page');

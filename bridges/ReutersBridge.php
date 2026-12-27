@@ -281,7 +281,7 @@ class ReutersBridge extends BridgeAbstract
         return $reuters_wireitem_templates;
     }
 
-    private function getSectionEndpoint()
+    private function getSectionEndpoint(): ?string
     {
         $endpoint = $this->getInput('feed');
         if (isset(self::BACKWARD_COMPATIBILITY[$endpoint])) {

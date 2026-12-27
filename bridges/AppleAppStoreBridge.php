@@ -81,7 +81,7 @@ class AppleAppStoreBridge extends BridgeAbstract
 
     // Apple answers /{country}/app/id{id} with a 301 to the slugged URL,
     // which getContents() does not follow. The lookup API returns that URL.
-    private function resolveHtmlUrl()
+    private function resolveHtmlUrl(): string
     {
         $id = $this->getInput('id');
         $country = strtolower($this->getInput('country'));

@@ -242,7 +242,7 @@ class YoutubeBridge extends BridgeAbstract
         }
     }
 
-    private function fetchVideoDetails($videoId, ?string &$author, &$description, ?int &$timestamp): void
+    private function fetchVideoDetails(string $videoId, ?string &$author, ?string &$description, ?int &$timestamp): void
     {
         $url = self::URI . "/watch?v={$videoId}";
         $html = $this->fetch($url, true);
@@ -486,7 +486,7 @@ class YoutubeBridge extends BridgeAbstract
         }
     }
 
-    private function extractJsonFromHtml(\simple_html_dom $html)
+    private function extractJsonFromHtml(\simple_html_dom $html): ?object
     {
         // The JSON payload now has the potential to exceed 1 million characters.
         // This hits the default PCRE backtracking limit. Bypassing this by temporarily upping the limit.
@@ -634,7 +634,7 @@ class YoutubeBridge extends BridgeAbstract
         return $wrapper;
     }
 
-    private function addItem(string $videoId, ?string $title, $author, $description, int|false|null $timestamp, string $thumbnail = ''): void
+    private function addItem(string $videoId, ?string $title, ?string $author, ?string $description, int|false|null $timestamp, string $thumbnail = ''): void
     {
         $description = nl2br($description);
 

@@ -1477,7 +1477,7 @@ EOT;
      * Generates various URLs as per https://tools.ietf.org/html/rfc5870
      * and other standards
      */
-    private function generateDirectionsHtml($lat, $long, $address = ''): string
+    private function generateDirectionsHtml($lat, $long, string $address = ''): string
     {
         $address = urlencode($address);
 

@@ -56,7 +56,7 @@ class ThreadsBridge extends BridgeAbstract
 
     // https://stackoverflow.com/a/3975706/421140
     // Found this in FlaschenpostBridge, modified to return an array and take an object.
-    private function recursiveFind($haystack, string $needle): array
+    private function recursiveFind(array|object $haystack, string $needle): array
     {
         $found = [];
         $iterator = new \RecursiveArrayIterator($haystack);
