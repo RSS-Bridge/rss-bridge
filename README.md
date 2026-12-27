@@ -282,7 +282,7 @@ Browse http://localhost:3000/
 [![Deploy on Scalingo](https://cdn.scalingo.com/deploy/button.svg)](https://my.scalingo.com/deploy?source=https://github.com/sebsauvage/rss-bridge)
 [![Deploy to Heroku](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy)
 [![Deploy to Cloudron](https://cloudron.io/img/button.svg)](https://www.cloudron.io/store/com.rssbridgeapp.cloudronapp.html)
-[![Run on PikaPods](https://www.pikapods.com/static/run-button.svg)](https://www.pikapods.com/pods?run=rssbridge)
+[![Run on PikaPods](https://www.pikapods.com/static/run-button.svg)](https://www.pikapods.com/apps/rssbridge)
 [![Deploy to ZopDay](https://zop.dev/deploytozopday-inkhard.svg)](https://zop.dev/zopday/app/deploy?image=rssbridge/rss-bridge:latest&port=80&name=rss-bridge&utm_source=github&utm_medium=one_click&utm_content=rss-bridge)
 [![Deploy on Pethost](https://pethost.dev/button.svg)](https://pethost.dev/templates/rss-bridge/)
 [![Deploy on Podway](https://podway.io/img/deploy-on-podway.svg)](https://podway.io/start?app=rss-bridge&ref=docs-rss-bridge)
