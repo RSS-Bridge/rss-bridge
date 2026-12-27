@@ -140,6 +140,9 @@ class PixivBridge extends BridgeAbstract
         return $uri;
     }
 
+    /**
+     * @param array<string, mixed> $json
+     */
     private function getDataFromJSON(array $json, string $json_key): array
     {
         $key = $json_key;

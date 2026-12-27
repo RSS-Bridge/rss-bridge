@@ -124,6 +124,9 @@ class RadioFranceBridge extends BridgeAbstract
         }
     }
 
+    /**
+     * @param object[] $persons_array
+     */
     private function readAuthorsNamesFrom(array $persons_array): string
     {
         $persons_names = array_map(fn (object $person_element) => $person_element->name, $persons_array);

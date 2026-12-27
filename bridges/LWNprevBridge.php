@@ -143,6 +143,9 @@ EOD;
         return $items;
     }
 
+    /**
+     * @param array<int, mixed> $cats
+     */
     private function getItemPrefix(\DOMElement $cat, array &$cats): string
     {
         $cat1 = '';

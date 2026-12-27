@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 class LogicMastersBridge extends XPathAbstract
 {
     const NAME = 'Logic Masters Deutschland e.V.';
