@@ -5,8 +5,8 @@ parameters:
     level: 5
 
     type_coverage:
-        return: 96
-        param: 94
+        return: 98
+        param: 95
         property: 97
         constant: 90
 
