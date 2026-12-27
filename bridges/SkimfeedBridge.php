@@ -651,19 +651,27 @@ class SkimfeedBridge extends BridgeAbstract
 
     private function getTarget(?simple_html_dom_node $anchor): ?string
     {
-        // Anchors are linked to Skimfeed, luckily the target URI is encoded
-        // in that URI via '&u=<URI>':
-        $query = parse_url($anchor->href, PHP_URL_QUERY);
-
-        foreach (explode('&', $query) as $parameter) {
-            [$key, $value] = explode('=', $parameter);
-
-            if ($key !== 'u') {
-                continue;
-            }
-
-            return urldecode($value);
+        $href = html_entity_decode($anchor->href ?? '');
+        parse_str((string) parse_url($href, PHP_URL_QUERY), $params);
+        if (is_string($params['u'] ?? null)) {
+            return $params['u'];
         }
-        return null;
+
+        $encoded = $params['h'] ?? null;
+        if (! is_string($encoded)) {
+            return null;
+        }
+
+        // Skimfeed moves the last two characters of the base64 string to the front.
+        $target = base64_decode(substr($encoded, 2) . substr($encoded, 0, 2), true);
+        if ($target === false) {
+            return null;
+        }
+
+        // Some links contain the URL directly, including its own escapes and plus signs.
+        if (preg_match('/^https?%3a/i', $target)) {
+            $target = urldecode($target);
+        }
+        return preg_match('~^https?://~i', $target) ? $target : null;
     }
 }
