@@ -294,7 +294,7 @@ class RedditBridge extends BridgeAbstract
                 } elseif (isset($data->media) && $data->media->type == 'youtube.com') {
                     // Youtube link
                     $item['content'] = handleYoutube($data->url);
-                } elseif (explode('.', $data->domain)[0] == 'self') {
+                } elseif (explode('.', $data->domain)[0] === 'self') {
                     // Crossposted text post
                     // TODO (optionally?) Fetch content of the original post.
                     $item['content'] = $this->createLink($this->urlEncodePathParts($data->permalink), 'Crossposted from r/' . explode('.', $data->domain)[1]);

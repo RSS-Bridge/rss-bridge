@@ -441,7 +441,7 @@ class TrelloBridge extends BridgeAbstract
     {
         $regex = '/^(https?:\/\/)?trello\.com\/([bc])\/([^\/?\n]+)/';
         if (preg_match($regex, $url, $matches) > 0) {
-            if ($matches[2] == 'b') {
+            if ($matches[2] === 'b') {
                 $context = 'Board';
             } else {
                 $context = 'Card';

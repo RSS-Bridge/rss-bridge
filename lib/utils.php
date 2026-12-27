@@ -254,26 +254,17 @@ final class ClientException extends \Exception
 {
 }
 
-/**
- * @return never
- */
-function throwClientException(string $message = ''): void
+function throwClientException(string $message = ''): never
 {
     throw new ClientException($message, 400);
 }
 
-/**
- * @return never
- */
-function throwServerException(string $message = ''): void
+function throwServerException(string $message = ''): never
 {
     throw new \Exception($message, 500);
 }
 
-/**
- * @return never
- */
-function throwRateLimitException(string $message = ''): void
+function throwRateLimitException(string $message = ''): never
 {
     throw new RateLimitException($message);
 }
@@ -281,7 +272,7 @@ function throwRateLimitException(string $message = ''): void
 /**
  * @deprecated Use throwClientException() instead
  */
-function returnClientError(string $message = ''): void
+function returnClientError(string $message = ''): never
 {
     throw new \Exception($message);
 }
@@ -289,7 +280,7 @@ function returnClientError(string $message = ''): void
 /**
  * @deprecated Use throwServerException() instead
  */
-function returnServerError(string $message = ''): void
+function returnServerError(string $message = ''): never
 {
     throw new \Exception($message);
 }
