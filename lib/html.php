@@ -313,16 +313,14 @@ function parseSrcset(string $srcset): array
     //   To summarize, each srcset entry has the following format:
     //     1. Leading spaces and comma. Zero or more spaces, zero or at most one comma
     //     2. Any amount of characters up to the next whitespace (space, tab, newline...): This is the URL
-    //     3. A nonnegative number followed by lowercase w, x or h: This is the image size
+    //     3. Optionally, a nonnegative number followed by lowercase w, x or h: This is the image size, 1x if omitted
     //   We parse the srcset entries using a regex to mimick the above parser/tokenizer behavior.
-    $preg_status = preg_match_all('/[\s]*,?[\s]*([^\s]+)\s+([0-9]+[wxh])/', $srcset, $matches);
+    $preg_status = preg_match_all('/([^\s,](?:\S*[^\s,])?)(?=,*(?:\s|$))(?:\s+([0-9]*\.?[0-9]+[wxh]))?[^,]*/', $srcset, $matches);
     $entries = [];
     if ($preg_status !== false && $preg_status > 0) {
         foreach ($matches[1] as $index => $url) {
-            if (array_key_exists($index, $matches[2])) {
-                $size = $matches[2][$index];
-                $entries[$size] = html_entity_decode($url);
-            }
+            $size = $matches[2][$index] ?: '1x';
+            $entries[$size] = html_entity_decode($url);
         }
     }
     return $entries;
@@ -340,9 +338,9 @@ function parseSrcsetLargestImageUrl(string $srcset): ?string
     $largest_image_size = -1;
     $entries = parseSrcset($srcset);
     foreach ($entries as $size => $url) {
-        $size_int = intval(substr($size, 0, strlen($size) - 1));
-        if ($size_int > $largest_image_size) {
-            $largest_image_size = $size_int;
+        $size_number = (float) $size;
+        if ($size_number > $largest_image_size) {
+            $largest_image_size = $size_number;
             $largest_image_url = $url;
         }
     }
