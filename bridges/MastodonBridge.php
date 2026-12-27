@@ -184,7 +184,7 @@ class MastodonBridge extends BridgeAbstract
         if (isset($object['name'])) {
             $item['title'] = $object['name'];
         } elseif (mb_strlen($strippedContent) > 75) {
-            $contentSubstring = mb_substr($strippedContent, 0, mb_strpos(wordwrap($strippedContent, 75), "\n"));
+            $contentSubstring = explode("\n", wordwrap($strippedContent, 75), 2)[0];
             $item['title'] .= $contentSubstring . '...';
         } else {
             $item['title'] .= $strippedContent;

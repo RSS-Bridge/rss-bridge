@@ -110,7 +110,7 @@ class ManyVidsBridge extends BridgeAbstract
 
             $profileNameElementContent = $profileNameElement->innertext;
             $index = strpos($profileNameElementContent, '<');
-            $profileName = substr($profileNameElementContent, 0, $index);
+            $profileName = $index === false ? $profileNameElementContent : substr($profileNameElementContent, 0, $index);
 
             return 'ManyVids: ' . $profileName;
         }

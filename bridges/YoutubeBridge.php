@@ -420,7 +420,7 @@ class YoutubeBridge extends BridgeAbstract
             }
 
             $commandUrl = parse_url($commandMetadata->url);
-            if ($commandUrl['path'] === '/redirect') {
+            if (($commandUrl['path'] ?? '') === '/redirect') {
                 parse_str($commandUrl['query'], $commandUrlQuery);
                 $enhancement['url'] = urldecode($commandUrlQuery['q']);
             } elseif (isset($commandUrl['host'])) {
