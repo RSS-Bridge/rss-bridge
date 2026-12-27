@@ -77,8 +77,10 @@ class PicukiBridge extends BridgeAbstract
             // $author = trim($element->find('.single-photo-nickname', 0)->plaintext);
 
             $date = date_create();
-            $relativeDate = str_replace(' ago', '', $element->find('.time', 0)->plaintext);
-            date_sub($date, date_interval_create_from_date_string($relativeDate));
+            $relativeDate = date_interval_create_from_date_string(str_replace(' ago', '', $element->find('.time', 0)->plaintext));
+            if ($relativeDate) {
+                date_sub($date, $relativeDate);
+            }
 
             $description = trim($element->find('.photo-action-description', 0)->plaintext);
 
