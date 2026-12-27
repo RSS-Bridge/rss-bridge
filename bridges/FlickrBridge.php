@@ -276,7 +276,7 @@ class FlickrBridge extends BridgeAbstract
         return $this->fixURL($url);
     }
 
-    private function fixURL(?string $url)
+    private function fixURL(?string $url): ?string
     {
         // For some reason the image URLs don't include the protocol (https)
         if (str_starts_with($url, '//')) {

@@ -1133,6 +1133,9 @@ class BookMyShowBridge extends BridgeAbstract
         return self::URL_PREFIX . $category;
     }
 
+    /**
+     * @param array<int, mixed> $dates
+     */
     private function getDatesHtml(array $dates): string
     {
         $tz = new DateTimeZone(self::TIMEZONE);
