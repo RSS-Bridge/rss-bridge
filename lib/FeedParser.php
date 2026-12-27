@@ -66,7 +66,7 @@ final class FeedParser
             } else {
                 $feed['uri'] = '';
                 foreach ($xml->link as $link) {
-                    if (strtolower((string) $link['rel']) === 'alternate') {
+                    if (!isset($link['rel']) || strtolower((string) $link['rel']) === 'alternate') {
                         $feed['uri'] = (string) $link['href'];
                         break;
                     }
@@ -134,7 +134,7 @@ final class FeedParser
             $item['uri'] = (string) $feedItem->link[0]['href'];
         } else {
             foreach ($feedItem->link as $link) {
-                if (strtolower((string) $link['rel']) === 'alternate') {
+                if (!isset($link['rel']) || strtolower((string) $link['rel']) === 'alternate') {
                     $item['uri'] = (string) $link['href'];
                 }
                 if (strtolower((string) $link['rel']) === 'enclosure') {
