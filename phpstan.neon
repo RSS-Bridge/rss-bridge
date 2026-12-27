@@ -5,9 +5,9 @@ parameters:
     level: 5
 
     type_coverage:
-        return: 92
-        param: 60
-        property: 75
+        return: 96
+        param: 94
+        property: 97
         constant: 90
 
     paths:
