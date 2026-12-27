@@ -32,7 +32,7 @@ class AppleMusicBridge extends BridgeAbstract
         $items = $this->getJson();
         $artist = $this->getArtist($items);
 
-        $this->title = $artist->artistName;
+        $this->title = $artist?->artistName;
 
         foreach ($items as $item) {
             if ($item->wrapperType === 'collection') {
@@ -53,7 +53,7 @@ class AppleMusicBridge extends BridgeAbstract
          alt=\"Cover of {$escapedCollectionName}\"
          style=\"display: block; margin: 0 auto;\" />
     <figcaption>
-        from <a href=\"{$artist->artistLinkUrl}\">{$item->artistName}</a><br />{$copyright}
+        from <a href=\"{$artist?->artistLinkUrl}\">{$item->artistName}</a><br />{$copyright}
     </figcaption>
 </figure>",
                 ];
@@ -82,15 +82,15 @@ class AppleMusicBridge extends BridgeAbstract
         return $result;
     }
 
-    private function getArtist(array $json)
+    private function getArtist(array $json): ?object
     {
-        $nameArray = array_filter($json, fn ($obj): bool => $obj->wrapperType == 'artist');
+        $nameArray = array_filter($json, fn (object $obj): bool => $obj->wrapperType == 'artist');
 
         if (count($nameArray) === 1) {
             return $nameArray[0];
         }
 
-        return parent::getName();
+        return null;
     }
 
     public function getName(): string
