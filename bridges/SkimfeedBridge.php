@@ -465,12 +465,15 @@ class SkimfeedBridge extends BridgeAbstract
 
         foreach (self::PARAMETERS as $context => $channels) {
             foreach ($channels as $box_name => $box) {
-                foreach ($box['values'] as $name => $channel_url) {
-                    if (static::URI . $channel_url === $url) {
-                        return [
-                            'context' => $context,
-                            $box_name => $name,
-                        ];
+                foreach ($box['values'] ?? [] as $channel_urls) {
+                    // tech channels are grouped
+                    foreach ((array) $channel_urls as $channel_url) {
+                        if (static::URI . $channel_url === $url) {
+                            return [
+                                'context' => $context,
+                                $box_name => $channel_url,
+                            ];
+                        }
                     }
                 }
             }

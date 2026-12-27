@@ -396,6 +396,10 @@ class RedditBridge extends BridgeAbstract
             return null;
         }
 
+        if (($pathSegments[2] ?? '') === '') {
+            return null;
+        }
+
         if ($pathSegments[1] == 'r') {
             return [
                 'context' => 'single',

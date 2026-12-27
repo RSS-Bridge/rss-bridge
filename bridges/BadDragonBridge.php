@@ -151,14 +151,14 @@ class BadDragonBridge extends BridgeAbstract
         // Clearance
         $regex = '/^(https?:\/\/)?bad-dragon\.com\/shop\/clearance/';
         if (preg_match($regex, $url, $matches) > 0) {
-            parse_str(parse_url($url, PHP_URL_QUERY), $urlParams);
+            parse_str(parse_url($url, PHP_URL_QUERY) ?: '', $urlParams);
 
             $this->setParam($urlParams, $params, 'type', 'ready_made');
             $this->setParam($urlParams, $params, 'type', 'flop');
 
             if (isset($urlParams['skus'])) {
                 $skus = [];
-                foreach ($urlParams['skus'] as $sku) {
+                foreach ((array) $urlParams['skus'] as $sku) {
                     if (is_string($sku)) {
                         $skus[] = $sku;
                     }

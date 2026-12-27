@@ -171,7 +171,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
 
         // if no country available, find language by browser
         if ($lang === '') {
-            $srvLanguages = explode(';', $_SERVER['HTTP_ACCEPT_LANGUAGE']);
+            $srvLanguages = explode(';', $_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '');
             $languages = explode(',', $srvLanguages[0]);
             for ($i = 0; $i < count($languages); $i++) {
                 $langDetails = explode('-', $languages[$i]);
