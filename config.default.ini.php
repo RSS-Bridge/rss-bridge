@@ -198,6 +198,12 @@ token = ""
 ; Max pages to fetch (1 page => 20 messages), min=1 max=100
 max_pages = 1
 
+[ContextDevBridge]
+
+; Each uncached search can use credits. Set only on a trusted instance.
+; Without a key the bridge remains listed but makes no search requests.
+api_key = ""
+
 [LiveTennisApiBridge]
 
 ; Sets the Live Tennis API key the bridge authenticates with. Without one the
