@@ -79,4 +79,25 @@ final class UtilsTest extends TestCase
 
         $this->assertSame($rel, $url);
     }
+
+    public function testStripWithDelimiters(): void
+    {
+        $this->assertSame('foobar', stripWithDelimiters('foo<i>a</i>bar<i>b</i>', '<i>', '</i>'));
+
+        // Sections which are never closed are left as they are
+        $unclosed = '<p>foo</p><meta itemprop="image" content="bar"';
+        $this->assertSame($unclosed, stripWithDelimiters($unclosed, '<meta itemprop="image"', '>'));
+        $this->assertSame('foo<i>b', stripWithDelimiters('<i>a</i>foo<i>b', '<i>', '</i>'));
+    }
+
+    public function testStripRecursiveHTMLSection(): void
+    {
+        $start = '<div class="ads">';
+        $this->assertSame('foobar', stripRecursiveHTMLSection('foo<div class="ads"><div>ads</div>ads</div>bar', 'div', $start));
+
+        // Sections which are never closed are left as they are
+        $this->assertSame('foo<div class="ads">b', stripRecursiveHTMLSection('<div class="ads">a</div>foo<div class="ads">b', 'div', $start));
+        $unclosed = '<p>' . str_repeat('foo ', 20) . '</p><div class="ads"><div>bar</div>';
+        $this->assertSame($unclosed, stripRecursiveHTMLSection($unclosed, 'div', $start));
+    }
 }

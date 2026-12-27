@@ -454,7 +454,12 @@ function stripWithDelimiters(?string $string, string $start, string $end): ?stri
 {
     while (str_contains($string, $start)) {
         $section_to_remove = substr($string, strpos($string, $start));
-        $section_to_remove = substr($section_to_remove, 0, strpos($section_to_remove, $end) + strlen($end));
+        $section_end = strpos($section_to_remove, $end);
+        if ($section_end === false) {
+            // The section is never closed, leave it as it is
+            return $string;
+        }
+        $section_to_remove = substr($section_to_remove, 0, $section_end + strlen($end));
         $string = str_replace($section_to_remove, '', $string);
     }
     return $string;
@@ -501,6 +506,10 @@ function stripRecursiveHTMLSection(?string $string, string $tag_name, string $ta
                 $max_recursion--;
                 // Move on to the next occurrence of "</tag"
                 $section_end = strpos($string, $close_tag, $search_offset);
+                if ($section_end === false) {
+                    // The section is never closed, leave the rest of the string as it is
+                    return $string;
+                }
                 $search_offset = $section_end + $close_tag_length;
                 // If the next "</tag" is the correct one, then this is the section we must remove:
                 $section_to_remove = substr($string, $section_start, $section_end - $section_start + $close_tag_length);
