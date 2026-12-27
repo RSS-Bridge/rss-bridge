@@ -63,6 +63,16 @@ final class UtilsTest extends TestCase
         $this->assertSame($sanitized, _sanitize_path_name($raw, '/home/satoshi/rss-bridge'));
     }
 
+    public function testRemoveInvalidXmlCharacters(): void
+    {
+        $this->assertSame('foobar', remove_invalid_xml_characters("foo\x00\x03\x08\x0B\x0C\x0E\x1F\u{FFFE}\u{FFFF}bar"));
+        // Invalid utf-8 is left as is
+        $this->assertSame("foo\xE9bar", remove_invalid_xml_characters("foo\xE9bar"));
+
+        $allowed = "\t\n\r ~\x7F\u{85}\u{D7FF}\u{E000}\u{FFFD}\u{10000}\u{10FFFF}";
+        $this->assertSame($allowed, remove_invalid_xml_characters($allowed));
+    }
+
     public function testCreateRandomString(): void
     {
         $this->assertSame(2, strlen(create_random_string(1)));

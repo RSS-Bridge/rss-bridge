@@ -151,6 +151,17 @@ function is_html(string $text): bool
 }
 
 /**
+ * Remove characters that are not allowed in XML 1.0, not even when escaped.
+ *
+ * https://www.w3.org/TR/xml/#charsets
+ */
+function remove_invalid_xml_characters(string $xml): string
+{
+    // Control characters except tab, newline and carriage return, and the utf-8 bytes of U+FFFE and U+FFFF
+    return preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F]|\xEF\xBF[\xBE\xBF]/', '', $xml);
+}
+
+/**
  * Determines the MIME type from a URL/Path file extension.
  *
  * _Remarks_:
