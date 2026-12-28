@@ -238,4 +238,42 @@ final class FeedParserTest extends TestCase
         $actual = $feed['items'][0]['media'];
         $this->assertSame($expected, $actual);
     }
+
+    public function testAtomSummary(): void
+    {
+        $xml = <<<XML
+        <?xml version="1.0" encoding="UTF-8"?>
+        <feed xmlns="http://www.w3.org/2005/Atom">
+            <title>hello feed</title>
+            <entry>
+                <title>text summary</title>
+                <summary>just a summary</summary>
+            </entry>
+            <entry>
+                <title>html summary</title>
+                <summary type="html">&lt;p&gt;hello&lt;/p&gt;</summary>
+            </entry>
+            <entry>
+                <title>xhtml summary</title>
+                <summary type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><b>hello</b></div></summary>
+            </entry>
+            <entry>
+                <title>summary and content</title>
+                <summary>just a summary</summary>
+                <content type="html">full text</content>
+            </entry>
+            <entry>
+                <title>neither</title>
+            </entry>
+        </feed>
+        XML;
+
+        $items = $this->sut->parseFeed($xml)['items'];
+
+        $this->assertSame('just a summary', $items[0]['content']);
+        $this->assertSame('<p>hello</p>', $items[1]['content']);
+        $this->assertSame('<div xmlns="http://www.w3.org/1999/xhtml"><b>hello</b></div>', $items[2]['content']);
+        $this->assertSame('full text', $items[3]['content']);
+        $this->assertSame('', $items[4]['content']);
+    }
 }
