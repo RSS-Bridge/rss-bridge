@@ -8,8 +8,7 @@ Folder | Description
 [`contrib/`](https://github.com/RSS-Bridge/rss-bridge/tree/master/contrib) | Contains various helpers for development and release process.
 [`docs/`](https://github.com/RSS-Bridge/rss-bridge/tree/master/docs) | Contains this documentation.
 [`formats/`](https://github.com/RSS-Bridge/rss-bridge/tree/master/formats) | Contains all export formats.
-[`lib/`](https://github.com/RSS-Bridge/rss-bridge/tree/master/lib) | Contains the core API and helper functions.
+[`lib/`](https://github.com/RSS-Bridge/rss-bridge/tree/master/lib) | Contains the core API, helper functions and third-party libraries.
 [`static/`](https://github.com/RSS-Bridge/rss-bridge/tree/master/static) | Contains all static assets for the web front-end, including images, style sheets and JavaScript code.
 [`templates/`](https://github.com/RSS-Bridge/rss-bridge/tree/master/templates) | Contains templates for producing the HTML of the web front-end.
 [`tests/`](https://github.com/RSS-Bridge/rss-bridge/tree/master/tests) | Contains the test suite and fixtures.
-[`vendor/`](https://github.com/RSS-Bridge/rss-bridge/tree/master/vendor) | Contains third-party libraries used by **RSS-Bridge**. Development of all files in this folder must be done in the vendor specific repository (not part of **RSS-Bridge**)
