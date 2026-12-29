@@ -58,6 +58,10 @@ var rssbridge_feed_finder = (function() {
             findfeedresults.innerHTML = 'Searching for matching feeds ...';
             let baseurl = window.location.protocol + window.location.pathname;
             let url = baseurl + '?action=findfeed&format=Html&url=' + content;
+            const token = new URLSearchParams(window.location.search).get('token');
+            if (token) {
+                url += '&token=' + encodeURIComponent(token);
+            }
             const response = await fetch(url);
             if (response.ok) {
                 const data = await response.json();
