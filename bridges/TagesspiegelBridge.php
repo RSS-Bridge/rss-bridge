@@ -74,6 +74,11 @@ class TagesspiegelBridge extends FeedExpander
         $url = $this->getInput('category');
         $limit = $this->getInput('limit') ?: 5;
 
+        // Saved category URLs still use tagesspiegel.de and a trailing slash.
+        if ($url) {
+            $url = rtrim(str_replace('https://tagesspiegel.de/', self::URI, $url), '/');
+        }
+
         $this->collectExpandableDatas($url, $limit);
     }
 
