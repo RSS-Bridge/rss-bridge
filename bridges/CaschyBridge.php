@@ -59,7 +59,7 @@ class CaschyBridge extends FeedExpander
         // remove unwanted stuff
         foreach (
             $article->find('div.aawp, p.aawp-disclaimer, iframe.wp-embedded-content, 
-            div.wp-embed, p.wp-caption-text, script, .cb-bookmark-container') as $element
+            div.wp-embed, p.wp-caption-text, script, .cb-bookmark-container, div.cb-topic-box') as $element
         ) {
             $element->remove();
         }
