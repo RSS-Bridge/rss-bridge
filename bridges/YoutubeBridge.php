@@ -165,7 +165,15 @@ class YoutubeBridge extends BridgeAbstract
                 $channel_id = '';
                 if (isset($jsonData->contents)) {
                     $channel_id = $jsonData->metadata->channelMetadataRenderer->externalId;
-                    $jsonData = $jsonData->contents->twoColumnBrowseResultsRenderer->tabs[1];
+                    $tabs = $jsonData->contents->twoColumnBrowseResultsRenderer->tabs ?? [];
+                    // tabs[1] is Videos only if the channel has a Home tab, so prefer the selected tab
+                    $jsonData = $tabs[1] ?? null;
+                    foreach ($tabs as $tab) {
+                        if (! empty($tab->tabRenderer->selected)) {
+                            $jsonData = $tab;
+                            break;
+                        }
+                    }
                     $jsonData = $jsonData->tabRenderer->content->richGridRenderer->contents;
                     // $jsonData = $jsonData->itemSectionRenderer->contents[0]->gridRenderer->items;
                     $this->fetchItemsFromFromJsonData($jsonData);
