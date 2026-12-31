@@ -128,7 +128,8 @@ function html_tag(
 
     foreach ($attributes as $k => $v) {
         if (in_array($k, $strings, true)) {
-            if ($v) {
+            // Without a value attribute, browsers submit the text of an <option>
+            if ($v || ($k === 'value' && $v !== null)) {
                 $s .= sprintf(' %s="%s"', $k, e($v));
             }
         } elseif (in_array($k, $booleans, true)) {
