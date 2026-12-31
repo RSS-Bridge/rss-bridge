@@ -91,6 +91,9 @@ final class BridgeCardTest extends TestCase
         $this->assertSame('<option value="val">name</option>', html_option('name', 'val'));
         $this->assertSame('<option value="val">name</option>', html_option('name', 'val', false));
         $this->assertSame('<option value="val" selected>name</option>', html_option('name', 'val', true));
+        $this->assertSame('<option value="">name</option>', html_option('name', ''));
+        $this->assertSame('<option value="0">name</option>', html_option('name', 0));
+        $this->assertSame('<option>name</option>', html_option('name', null));
 
         // test label
         $this->assertSame('<label class="showless" for="for2">Show less</label>', html_tag('label', 'Show less', [
