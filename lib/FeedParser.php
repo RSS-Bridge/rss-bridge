@@ -116,16 +116,18 @@ final class FeedParser
         if (isset($feedItem->author)) {
             $item['author'] = (string) $feedItem->author->name;
         }
-        if (isset($feedItem->content)) {
-            $contentChildren = $feedItem->content->children();
-            if (count($contentChildren) > 0) {
+        // An entry without a "content" field often carries its text in "summary"
+        if (isset($feedItem->content) || isset($feedItem->summary)) {
+            $text = $feedItem->content ?? $feedItem->summary;
+            $textChildren = $text->children();
+            if (count($textChildren) > 0) {
                 $content = '';
-                foreach ($contentChildren as $contentChild) {
-                    $content .= $contentChild->asXML();
+                foreach ($textChildren as $textChild) {
+                    $content .= $textChild->asXML();
                 }
                 $item['content'] = $content;
             } else {
-                $item['content'] = (string) $feedItem->content;
+                $item['content'] = (string) $text;
             }
         }
 
