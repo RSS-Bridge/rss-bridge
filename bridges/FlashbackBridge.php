@@ -111,7 +111,7 @@ class FlashbackBridge extends BridgeAbstract
             throwClientException('Missing input');
         }
 
-        $html = getSimpleHTMLDOM($page);
+        $html = $this->getPage($page);
 
         if ($this->getInput('c') || $this->getInput('a')) {
             $category = $this->getInput('c');
@@ -198,6 +198,23 @@ class FlashbackBridge extends BridgeAbstract
                 $item['uid'] = preg_split('/(\#|\/)/', $element->find('div.post-body a', 0)->href)[1];
                 $this->items[] = $item;
             }
+        }
+    }
+
+    /**
+     * Flashback redirects /f249 to the address with the name of the category, and /t1420554s to the last page.
+     * Redirects are not followed by default, so follow it here, staying on www.flashback.org.
+     */
+    private function getPage(string $url): \simple_html_dom
+    {
+        try {
+            return getSimpleHTMLDOM($url);
+        } catch (HttpException $e) {
+            $location = urljoin($url, $e->response->getHeader('location') ?? '');
+            if ($e->getCode() !== 301 || ! str_starts_with($location, self::URI . '/')) {
+                throw $e;
+            }
+            return getSimpleHTMLDOM($location);
         }
     }
 }
