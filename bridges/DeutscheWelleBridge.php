@@ -48,7 +48,9 @@ class DeutscheWelleBridge extends FeedExpander
 
     public function collectData(): void
     {
-        $this->collectExpandableDatas($this->getInput('feed'));
+        // The list keeps the old addresses, so that existing feeds stay valid
+        $url = str_replace(['http://rss.dw.com/', 'http://rss.dw.de/'], 'https://rss.dw.com/', $this->getInput('feed'));
+        $this->collectExpandableDatas($url);
     }
 
     protected function parseItem(array $item): array
