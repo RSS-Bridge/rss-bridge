@@ -46,7 +46,7 @@ class GitHubGistBridge extends BridgeAbstract
     public function collectData(): void
     {
         $html = getSimpleHTMLDOM(
-            $this->getURI(),
+            $this->getGistUrl(),
             null,
             null,
             true,
@@ -97,6 +97,25 @@ class GitHubGistBridge extends BridgeAbstract
 
             $this->items[] = $item;
         }
+    }
+
+    /**
+     * GitHub redirects /ID to /USER/ID. Redirects are not followed by default,
+     * so read the full address here, staying on gist.github.com.
+     */
+    private function getGistUrl(): string
+    {
+        $url = $this->getURI();
+        try {
+            getContents($url);
+        } catch (HttpException $e) {
+            $location = urljoin($url, $e->response->getHeader('location') ?? '');
+            if ($e->getCode() !== 302 || ! str_starts_with($location, static::URI . '/')) {
+                throw $e;
+            }
+            return $location;
+        }
+        return $url;
     }
 
     /**

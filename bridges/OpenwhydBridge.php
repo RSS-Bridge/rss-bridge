@@ -30,7 +30,7 @@ class OpenwhydBridge extends BridgeAbstract
     {
         if (strlen(preg_replace('/[^0-9a-f]/', '', $this->getInput('u'))) === 24) {
             // is input the userid ?
-            $html = getSimpleHTMLDOM(
+            $html = $this->getProfile(
                 self::URI . '/u/' . preg_replace('/[^0-9a-f]/', '', $this->getInput('u'))
             );
         } else { // input may be the username
@@ -58,6 +58,23 @@ class OpenwhydBridge extends BridgeAbstract
             $item['id'] = self::URI . $track->find('a.no-ajaxy', 0)->getAttribute('href');
             $item['uri'] = self::URI . $track->find('a.no-ajaxy', 0)->getAttribute('href');
             $this->items[] = $item;
+        }
+    }
+
+    /**
+     * Openwhyd redirects /u/ID to the page under the username.
+     * Redirects are not followed by default, so follow it here, staying on openwhyd.org.
+     */
+    private function getProfile(string $url): \simple_html_dom
+    {
+        try {
+            return getSimpleHTMLDOM($url);
+        } catch (HttpException $e) {
+            $location = urljoin($url, $e->response->getHeader('location') ?? '');
+            if ($e->getCode() !== 307 || ! str_starts_with($location, self::URI . '/')) {
+                throw $e;
+            }
+            return getSimpleHTMLDOM($location);
         }
     }
 

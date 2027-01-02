@@ -93,8 +93,7 @@ class WikipediaBridge extends BridgeAbstract
 
         $fullArticle = $this->getInput('fullarticle');
 
-        // This will automatically send us to the correct main page in any language (try it!)
-        $html = getSimpleHTMLDOM($this->getURI() . '/wiki');
+        $html = $this->getMainPage();
 
         /*
         * Now read content depending on the language (make sure to create one function per language!)
@@ -111,6 +110,24 @@ class WikipediaBridge extends BridgeAbstract
         * The method takes care of creating all items.
         */
         $this->{$function}($html, $subject, $fullArticle);
+    }
+
+    /**
+     * Wikipedia redirects /wiki to the main page in any language (try it!).
+     * Redirects are not followed by default, so follow it here, staying on the same wiki.
+     */
+    private function getMainPage(): \simple_html_dom
+    {
+        $url = $this->getURI() . '/wiki';
+        try {
+            return getSimpleHTMLDOM($url);
+        } catch (HttpException $e) {
+            $location = urljoin($url, $e->response->getHeader('location') ?? '');
+            if ($e->getCode() !== 301 || ! str_starts_with($location, $this->getURI() . '/')) {
+                throw $e;
+            }
+            return getSimpleHTMLDOM($location);
+        }
     }
 
     /**

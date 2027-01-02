@@ -4,7 +4,7 @@ class SteamCommunityBridge extends BridgeAbstract
 {
     const NAME = 'Steam Community';
 
-    const URI = 'https://www.steamcommunity.com';
+    const URI = 'https://steamcommunity.com';
 
     const DESCRIPTION = 'Get the latest community updates for a game on Steam.';
 
